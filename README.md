@@ -320,7 +320,23 @@ The integration supports finite and scoped research, not arbitrary
 conjecture invention, independent held-out theorem-solving performance
 or solutions of the open Millennium problems. Full mathematical
 refinement and independently supplied advanced evaluations remain
-outstanding. New CI is pending.
+outstanding. The [merged integration verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46185700380) passed.
+
+## Mathematical intelligence evaluation and proof reconstruction
+
+The [theorem reconstruction benchmark](docs/portfolio/THEOREM_BENCHMARK.md)
+supports precommitted external UMIR corpora with explicit provenance,
+train/test split validation, blind proof and refutation search, fixed-tactic
+and cold/warm adaptive comparisons, and fresh-kernel replay of portable
+proof evidence. The included 15-case public-source starter corpus uses
+pinned Mathlib declarations and authored negative controls. A manual
+workflow exports the corpus, engine revision, digest, summary and replay
+package.
+
+This starter corpus is not independently held out or an advanced
+mathematical performance result. Semantic review, independently curated
+advanced problems, resource-isolated repeated trials and expert novelty
+assessment remain outstanding. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
