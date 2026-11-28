@@ -233,7 +233,24 @@ modal projection, local triad cancellation and conditional energy bounds.
 There is no fixed application-level frequency, mode-count or integer
 Sobolev-order ceiling. This unforced periodic spectral model does not
 establish global regularity, verified time evolution, or the full Clay
-problem. New CI is pending.
+problem. The [PR #371 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46182838817) passed.
+
+## Specialized Birch and Swinnerton-Dyer arithmetic geometry research
+
+The [BSD arithmetic geometry engine](docs/portfolio/BSD_RESEARCH.md)
+provides exact rational arithmetic on nonsingular integral short
+Weierstrass curves, discriminant and j-invariants, good-prime point
+counts with independently checked fiber counts, Frobenius traces,
+local Euler factors, multiplicative Dirichlet coefficients and
+nontorsion witnesses using good-reduction torsion bounds. The pinned
+Lean/Mathlib contracts connect model invariants and rational-point
+group laws to the library's elliptic curve definitions.
+
+No fixed application-level prime, scalar or local exponent ceiling
+is imposed. The engine does not determine general Mordell-Weil rank,
+analytic rank, the complete L-function or the BSD conjecture.
+The arithmetic certificates are not fully refined in Lean.
+New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
