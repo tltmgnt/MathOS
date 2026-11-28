@@ -34,23 +34,23 @@ theorem hodge_reconstruction {U V W : Type*}
   abel
 
 /-- Scalar Fourier multiplier estimate behind two-derivative gain. -/
-theorem green_multiplier (λ : ℝ) (h : 1 ≤ λ) :
-    (1+λ)^2 ≤ 4*λ^2 := by
-  have ha : 0 ≤ λ-1 := sub_nonneg.mpr h
-  have hb : 0 ≤ 3*λ+1 := by linarith
+theorem green_multiplier (lam : ℝ) (h : 1 ≤ lam) :
+    (1+lam)^2 ≤ 4*lam^2 := by
+  have ha : 0 ≤ lam-1 := sub_nonneg.mpr h
+  have hb : 0 ≤ 3*lam+1 := by linarith
   nlinarith [mul_nonneg ha hb]
 
 /-- An affine Einstein scale is positive strictly before its extinction. -/
-theorem ricci_scale_positive (c λ t : ℝ) (hλ : 0 < λ)
-    (ht : t < c/(2*λ)) : 0 < c-2*λ*t := by
-  have h := (lt_div_iff₀ (by positivity : 0 < 2*λ)).mp ht
+theorem ricci_scale_positive (c lam t : ℝ) (hlam : 0 < lam)
+    (ht : t < c/(2*lam)) : 0 < c-2*lam*t := by
+  have h := (lt_div_iff₀ (by positivity : 0 < 2*lam)).mp ht
   nlinarith
 
 /-- The time derivative in the explicit Einstein scaling ansatz. -/
-theorem ricci_scale_derivative (c λ t : ℝ) :
-    HasDerivAt (fun x : ℝ => c-2*λ*x) (-2*λ) t := by
+theorem ricci_scale_derivative (c lam t : ℝ) :
+    HasDerivAt (fun x : ℝ => c-2*lam*x) (-2*lam) t := by
   simpa only [mul_one, zero_sub, neg_mul] using
-    (hasDerivAt_const t c).sub ((hasDerivAt_id t).const_mul (2*λ))
+    (hasDerivAt_const t c).sub ((hasDerivAt_id t).const_mul (2*lam))
 
 end MathOS.GlobalGeometry
 

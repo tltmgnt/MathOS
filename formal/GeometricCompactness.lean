@@ -23,10 +23,10 @@ theorem nearest_lift (x L : ℝ) (hL : 0 ≤ L) (hx : |x| ≤ L/2) :
   · nlinarith [mul_nonneg hL (show 0 ≤ L-2*x by linarith)]
   · nlinarith [mul_nonneg hL (show 0 ≤ L+2*x by linarith)]
 
-/-- A scale bounded below by 2 λ τ gives a normalized curvature bound. -/
-theorem normalized_curvature (s λ τ : ℝ) (hl : 0 < λ) (ht : 0 < τ)
-    (hs : 2*λ*τ ≤ s) : τ/s ≤ 1/(2*λ) := by
-  have hp : 0 < 2*λ := by positivity
+/-- A scale bounded below by 2 lam τ gives a normalized curvature bound. -/
+theorem normalized_curvature (s lam τ : ℝ) (hl : 0 < lam) (ht : 0 < τ)
+    (hs : 2*lam*τ ≤ s) : τ/s ≤ 1/(2*lam) := by
+  have hp : 0 < 2*lam := by positivity
   have hq : 0 < s := lt_of_lt_of_le (by positivity) hs
   apply (div_le_div_iff₀ hq hp).2
   simpa [mul_comm, mul_left_comm, mul_assoc] using hs
