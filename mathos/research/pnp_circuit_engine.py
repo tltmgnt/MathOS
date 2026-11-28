@@ -257,3 +257,33 @@ def fold_family(n, op, *, balanced=True):
         for i in range(2,n+1):
             out = merge(out,i)
     return circuit(n,gates,out)
+
+
+def _output_poly(c, cert):
+    if c["output"] <= c["n"]:
+        return {1 << (c["output"]-1)}
+    return {int(m,16) for m in cert["trace"][c["output"]-c["n"]-1]}
+
+
+def compare_algebraic(a, b):
+    """Compare exact Boolean functions by their unique multilinear ANFs."""
+    a, b = _read(a), _read(b)
+    if a["n"] != b["n"]:
+        raise ValueError("different input universes")
+    x, y = algebraic_certificate(a), algebraic_certificate(b)
+    return {"version": "circuit-anf-comparison/v1", "left": x, "right": y,
+            "status": "equivalent" if _output_poly(a,x)==_output_poly(b,y) else "different"}
+
+
+def verify_algebraic_comparison(a, b, result):
+    try:
+        a, b = _read(a), _read(b)
+        if (a["n"] != b["n"] or set(result) != {"version","left","right","status"}
+                or result["version"] != "circuit-anf-comparison/v1"):
+            return False
+        x, y = result["left"], result["right"]
+        return (verify_algebraic(a,x) and verify_algebraic(b,y) and
+                result["status"] == ("equivalent" if _output_poly(a,x)==_output_poly(b,y)
+                                     else "different"))
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return False
