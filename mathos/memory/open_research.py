@@ -284,3 +284,44 @@ def parity_objectives(n):
         for variables in combinations(range(1, n + 1), width):
             for rhs in (0, 1):
                 yield variables, rhs
+
+
+def normalize(n, clauses):
+    """Canonical duplicate/tautology removal, preserving the shared universe."""
+    return tuple(sorted({tuple(sorted(c)) for c in cnf(n, clauses)
+                         if not any(-x in c for x in c)}))
+
+
+def export_bundle(n, start, transformations, variables, rhs, *, solver=solve_sat):
+    """Compose arbitrary caller-proposed CNFs and certify the endpoint goal.
+
+    The portable bundle uses only JSON-compatible data. A failed candidate
+    transformation cannot enter the bundle.
+    """
+    start = current = cnf(n, start)
+    edges = []
+    for candidate in transformations:
+        after = cnf(n, candidate)
+        edges.append({"before": current, "after": after,
+                      "evidence": prove_equivalence(n, current, after, solver=solver)})
+        current = after
+    variables = list(variables)
+    return {"version": "open-research/v2", "n": n, "start": start, "edges": edges,
+            "end": current, "variables": variables, "rhs": rhs,
+            "endpoint": prove_parity(n, current, variables, rhs, solver=solver)}
+
+
+def verify_bundle(bundle):
+    """Verify original-seed status by equivalence and endpoint certificate."""
+    try:
+        if set(bundle) != {"version", "n", "start", "edges", "end",
+                          "variables", "rhs", "endpoint"}:
+            return False
+        if bundle["version"] != "open-research/v2":
+            return False
+        n, start, end = bundle["n"], bundle["start"], bundle["end"]
+        return (verify_chain(n, start, bundle["edges"], end) and
+                verify_parity(n, end, bundle["variables"], bundle["rhs"],
+                              bundle["endpoint"]))
+    except (ValueError, TypeError, KeyError, AttributeError):
+        return False
