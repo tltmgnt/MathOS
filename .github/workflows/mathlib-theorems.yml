@@ -5,6 +5,11 @@ on:
       - 'mathos/memory/universal_ir.py'
       - 'mathos/memory/general_theorem.py'
       - 'mathos/memory/mathlib_adapter.py'
+      - 'mathos/research/analytic_intervals.py'
+      - 'mathos/research/riemann_engine.py'
+      - 'tests/test_riemann_engine.py'
+      - 'formal/AnalyticNumberTheory.lean'
+      - 'docs/portfolio/ANALYTIC_NUMBER_THEORY.md'
       - 'mathos/memory/theorem_memory.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
@@ -52,6 +57,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_theory_discovery.py' -v
       - run: python -m unittest discover -s tests -p 'test_parallel_research.py' -v
+      - run: python -m unittest discover -s tests -p 'test_riemann_engine.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -100,3 +106,9 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_parallel_research.py' -v
+
+      - name: Replay pinned analytic number theory contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/AnalyticNumberTheory.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"

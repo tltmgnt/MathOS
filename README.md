@@ -202,7 +202,22 @@ lemmas establish gate semantics and abstract miter equivalence.
 This is the first specialized domain-engine milestone. It does not establish
 asymptotic superpolynomial bounds, polynomial-time SAT or a P versus NP
 solution. Full Lean refinement and other Millennium domain engines remain
-outstanding. New CI is pending.
+outstanding. The [PR #369 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46181679361) passed.
+
+## Specialized Riemann hypothesis analytic number theory research
+
+The [analytic number theory engine](docs/portfolio/ANALYTIC_NUMBER_THEORY.md)
+provides outward-rounded exact rational interval arithmetic, complex zeta
+and eta point enclosures with explicit analytic tail bounds, replayable
+certificates, lazy precision refinement and exact finite prime-counting
+certificates. The formal Mathlib contracts bind the actual RiemannHypothesis
+proposition and replay known zeta identities, symmetry and nonvanishing in
+the right half-plane.
+
+There is no fixed application-level precision or term-count ceiling.
+Point enclosures are not zero counts or whole-region proofs. The analytic
+remainder arguments and Python implementation are not fully refined in
+Lean, and the Riemann hypothesis remains unresolved. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
