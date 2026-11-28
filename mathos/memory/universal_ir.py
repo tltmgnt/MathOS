@@ -12,7 +12,7 @@ import re
 INIT_CONSTANTS = frozenset({
     "Nat", "Int", "Bool", "List", "Option", "Prod", "Sum", "Fin",
     "True", "False", "Eq", "And", "Or", "Not", "Iff", "Exists",
-    "Nat.zero", "Nat.succ", "Nat.add", "Nat.mul", "Nat.le", "Nat.lt",
+    "Nat.zero", "Nat.succ", "Nat.add", "Nat.mul", "Nat.le", "Nat.lt", "LE.le",
     "Int.add", "Int.mul", "Bool.true", "Bool.false", "List.nil", "List.cons",
     "Eq.refl", "True.intro", "And.intro", "And.left", "And.right",
     "Or.inl", "Or.inr", "False.elim", "Iff.intro", "Exists.intro", "id",

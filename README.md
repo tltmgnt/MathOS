@@ -336,7 +336,23 @@ package.
 This starter corpus is not independently held out or an advanced
 mathematical performance result. Semantic review, independently curated
 advanced problems, resource-isolated repeated trials and expert novelty
-assessment remain outstanding. New CI is pending.
+assessment remain outstanding. The [PR #381 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46186787105) passed; the full public experiment is not confirmed.
+
+## Counterexample-guided mathematical conjecture discovery
+
+The [conjecture laboratory](docs/portfolio/CONJECTURE_DISCOVERY.md)
+generates exact natural-arithmetic law candidates, expands sample sets,
+checks concrete counterinstances in pinned Lean, proposes discriminating
+premises, and sends universal conjectures through durable adaptive
+proof search. It supports scoped abstraction from replayed theorems,
+formal strength-comparison obligations and local alpha/schema novelty
+screening. Samples and candidate provenance are never theorem evidence.
+
+The initial term vocabulary is finite and caller-selected, with no fixed
+application-level candidate, sample or premise count ceiling. General
+cross-domain conjecture generation, systematic term synthesis, independent
+novelty review and advanced discovery experiments remain outstanding.
+New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
