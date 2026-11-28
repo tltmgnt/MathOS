@@ -21,6 +21,7 @@ on:
       - 'tests/test_xor_topology.py'
       - 'tests/test_recursive_optimization.py'
       - 'tests/test_research_frontier.py'
+      - 'tests/test_research_metacognition.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -31,6 +32,7 @@ on:
       - 'docs/portfolio/XOR_TOPOLOGY.md'
       - 'docs/portfolio/RECURSIVE_OPTIMIZATION.md'
       - 'docs/portfolio/RESEARCH_FRONTIER.md'
+      - 'docs/portfolio/RESEARCH_METACOGNITION.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -103,6 +105,14 @@ jobs:
         with:
           name: mathos-research-frontier
           path: artifacts/discovery/frontier.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_research_metacognition.py' -v
+      - run: python -m mathos.memory.metacognition_benchmark --output artifacts/discovery/metacognition.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-research-metacognition
+          path: artifacts/discovery/metacognition.json
           if-no-files-found: error
           retention-days: 14
       - name: Install pinned Lean 4.14.0

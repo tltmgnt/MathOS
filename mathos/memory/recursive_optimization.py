@@ -141,6 +141,10 @@ class RecursiveOptimizer:
         else:
             self._history[context, route] = attempts, hits
 
+    def _observe(self, context, route, result):
+        """Extension point for optional route telemetry; default unchanged."""
+        self._record(context, route, result.get("status") == PROVED)
+
     def prove(self, raw, *, persist=False, scan_limit=MAX_SCAN):
         _bounded(scan_limit, MAX_SCAN)
         p = xor_problem(raw)
@@ -170,7 +174,7 @@ class RecursiveOptimizer:
                     statement, {"indices": r["certificate_indices"],
                                 "axiom_model": r["axiom_model"]}):
                 raise RuntimeError("route certificate replay failed")
-            self._record(context, route, success)
+            self._observe(context, route, r)
             attempts.append({"route": route, "hit": success,
                              "reason": r.get("reason", r.get("fallback_reason")),
                              "rule_checks": r.get("rule_checks", 0),
