@@ -10,6 +10,8 @@ on:
       - 'mathos/research/lean_first.py'
       - 'docs/research/LEAN_FIRST_CLAIMS.v1.json'
       - 'formal/SATSupport.lean'
+      - 'formal/CertifiedTransform.lean'
+      - 'docs/research/LEAN_TRANSFORM_CLAIMS.v1.json'
       - 'mathos/__init__.py'
       - 'tests/test_memory_verify.py'
       - 'tests/test_knowledge_integration.py'
@@ -25,6 +27,7 @@ on:
       - 'tests/test_higher_abstraction.py'
       - 'tests/test_mathematical_ir.py'
       - 'tests/test_cross_domain_discovery.py'
+      - 'tests/test_certified_integration.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -39,6 +42,7 @@ on:
       - 'docs/portfolio/HIGHER_ABSTRACTION.md'
       - 'docs/portfolio/MATHEMATICAL_IR.md'
       - 'docs/portfolio/CROSS_DOMAIN_DISCOVERY.md'
+      - 'docs/portfolio/CERTIFIED_INTEGRATION.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -145,6 +149,14 @@ jobs:
           path: artifacts/discovery/cross-domain.json
           if-no-files-found: error
           retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_certified_integration.py' -v
+      - run: python -m mathos.memory.certified_integration_benchmark --output artifacts/discovery/certified-integration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-certified-integration
+          path: artifacts/discovery/certified-integration.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
@@ -160,3 +172,12 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
+
+      - name: Kernel replay of registered transformation lemmas
+        run: python -m mathos.research.lean_first verify --registry docs/research/LEAN_TRANSFORM_CLAIMS.v1.json --output artifacts/discovery/lean-transform.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-lean-transform
+          path: artifacts/discovery/lean-transform.json
+          if-no-files-found: error
+          retention-days: 14
