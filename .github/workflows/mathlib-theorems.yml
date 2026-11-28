@@ -27,6 +27,11 @@ on:
       - 'mathos/research/finite_algebra.py'
       - 'mathos/research/finite_categories.py'
       - 'mathos/research/category_limits.py'
+      - 'mathos/research/symbolic_polynomials.py'
+      - 'mathos/research/symbolic_sequences.py'
+      - 'tests/test_symbolic_infinite.py'
+      - 'formal/SymbolicInfinite.lean'
+      - 'docs/portfolio/SYMBOLIC_INFINITE.md'
       - 'tests/test_finite_categories.py'
       - 'formal/CategoryAbstraction.lean'
       - 'docs/portfolio/CATEGORY_ABSTRACTION.md'
@@ -126,6 +131,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_dependent_theory.py' -v
       - run: python -m unittest discover -s tests -p 'test_finite_algebra.py' -v
       - run: python -m unittest discover -s tests -p 'test_finite_categories.py' -v
+      - run: python -m unittest discover -s tests -p 'test_symbolic_infinite.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -246,5 +252,13 @@ jobs:
       - name: Replay category abstraction and universal property contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/CategoryAbstraction.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay universal polynomial and symbolic sequence theorems
+        run: python -m unittest discover -s tests -p 'test_symbolic_infinite.py' -v
+      - name: Replay recurrence and infinite-domain algebra contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/SymbolicInfinite.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
