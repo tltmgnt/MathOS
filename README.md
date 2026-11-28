@@ -171,7 +171,23 @@ work budgets.
 This is scoped structural theory discovery, not unrestricted invariant
 invention or higher-order unification. Candidate parameter domains are
 caller-supplied and the initial proof patterns cover equality reflexivity
-and identity implications. New CI is pending.
+and identity implications. The [PR #367 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46180610400) passed.
+
+## Parallel continuous mathematical research
+
+The [parallel research coordinator](docs/portfolio/PARALLEL_RESEARCH.md)
+supports durable leased work queues, isolated local worker processes,
+competing proof methods and a central theorem admission gate. Expired leases
+can be reclaimed and stale results cannot be published. Workers exchange
+dependency-first portable theorem records; the trusted central verifier
+replays them against the exact submitted goal before shared admission.
+Continuous CLI polling and persistent worker scratch databases support
+ongoing research with caller-defined resource budgets.
+
+This is a local multi-process coordinator with data-only interfaces for
+external transports, not a deployed multi-host cluster. Automatic lease
+renewal, authenticated transport, live knowledge replication and distributed
+consensus are not implemented. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -383,6 +399,7 @@ These are development and evaluation goals, not evidence of completed validation
 - [x] Implement initial quantified schema specialization and structural anti-unification (new CI pending)
 - [x] Implement persistent adaptive proof-method prioritization and resumable research rounds (new CI pending)
 - [x] Implement initial hierarchical theorem discovery and checked proof patterns (new CI pending)
+- [x] Implement leased parallel research coordination and portable proof replay (new CI pending)
 - [ ] Extend type inference, invariant discovery and general proof-pattern synthesis
 - [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
