@@ -101,3 +101,49 @@ def verify_bubbles(profiles,lip,c):
         return _same(c,bubbles(profiles,lip))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def cube_energy(amplitude,scale,radius):
+    """Exact cumulative gradient energy in a centered l-infinity cube.
+    The nonnegative density gives a monotone function of the radius.
+    This is not a PDE monotonicity formula with a scale factor.
+    """
+    a,s,R=map(rational,(amplitude,scale,radius))
+    if s<=0 or R<0:
+        raise ValueError("positive scale and nonnegative radius required")
+    z=min(Fraction(1),R/s)
+    def square_integral(p):
+        q=_mul(p,p)
+        return sum((2*c*z**(i+1)/(i+1) for i,c in enumerate(q) if i%2==0),Fraction(0))
+    energy=4*a*a*square_integral([0,-4,0,4])*square_integral([1,0,-2,0,1])**3
+    total=unpack(profile(a,s)["gradient_squared"])
+    if not 0<=energy<=total:
+        raise ArithmeticError("invalid cumulative energy")
+    return {"schema":"critical-cube-energy/v1","amplitude":pack(a),"scale":pack(s),
+            "radius":pack(R),"energy":pack(energy),"total_energy":pack(total)}
+
+
+def verify_cube(amplitude,scale,radius,c):
+    try:
+        return _same(c,cube_energy(amplitude,scale,radius))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
+
+
+def monotonicity(amplitude,scale,first,second):
+    a,b=map(rational,(first,second))
+    if b<a:
+        raise ValueError("ordered radii required")
+    x,y=cube_energy(amplitude,scale,a),cube_energy(amplitude,scale,b)
+    diff=unpack(y["energy"])-unpack(x["energy"])
+    if diff<0:
+        raise ArithmeticError("cumulative energy decreased")
+    return {"schema":"critical-cube-monotonicity/v1","first":x,"second":y,
+            "annular_energy":pack(diff)}
+
+
+def verify_monotonicity(amplitude,scale,first,second,c):
+    try:
+        return _same(c,monotonicity(amplitude,scale,first,second))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
