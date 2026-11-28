@@ -61,6 +61,13 @@ on:
       - 'formal/InfiniteTopologyTransport.lean'
       - 'formal/GeometricArithmeticCohomology.lean'
       - 'formal/NonabelianSobolev.lean'
+      - 'formal/GlobalGeometry.lean'
+      - 'mathos/research/riemannian_jets.py'
+      - 'mathos/research/global_flat_bundles.py'
+      - 'mathos/research/flat_hodge.py'
+      - 'mathos/research/geometric_flow.py'
+      - 'tests/test_global_geometry.py'
+      - 'docs/portfolio/GLOBAL_GEOMETRY.md'
       - 'mathos/research/nonabelian_forms.py'
       - 'mathos/research/periodic_sobolev.py'
       - 'mathos/research/torus_de_rham.py'
@@ -196,6 +203,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_infinite_topology_transport.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_arithmetic_cohomology.py' -v
       - run: python -m unittest discover -s tests -p 'test_nonabelian_sobolev.py' -v
+      - run: python -m unittest discover -s tests -p 'test_global_geometry.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -392,3 +400,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-axioms.log"; then exit 1; fi
+
+      - name: Replay global geometry contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/GlobalGeometry.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/global-geometry-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/global-geometry-axioms.log"; then exit 1; fi
