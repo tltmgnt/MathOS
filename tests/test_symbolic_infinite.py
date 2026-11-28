@@ -7,7 +7,7 @@ from mathos.research.symbolic_polynomials import certify,verify,theorem
 from mathos.research.symbolic_sequences import (
     summation_certificate,verify_summation,summation_graph,prove_summation,
 )
-from mathos.memory.theorem_memory import TheoremMemory,MATHLIB_PROFILE
+from mathos.memory.theorem_memory import TheoremMemory,MATHLIB_PROFILE,ReplayFailure
 from mathos.memory.universal_ir import render
 from mathos.memory.mathlib_adapter import MATHLIB_CONSTANTS
 
@@ -102,7 +102,10 @@ class SymbolicInfiniteTests(unittest.TestCase):
             r=theorem(m,DISTRIBUTIVE,4,5,certify(DISTRIBUTIVE,4,5))
             self.assertEqual(r["status"],"counterinstance_checked")
             for u,p,q,k in ((ODD,4,5,1),(TRIANGULAR,2,3,2)):
-                r=prove_summation(m,u,p,q,k,summation_certificate(u,p,q,k))
+                try:
+                    r=prove_summation(m,u,p,q,k,summation_certificate(u,p,q,k))
+                except ReplayFailure as exc:
+                    self.fail(str(exc.report))
                 self.assertEqual(m.replay(r["proof"])["evidence"]["status"],"kernel_checked")
             with self.assertRaises(ValueError):
                 prove_summation(m,ODD,4,5,2,summation_certificate(ODD,4,5,2))
