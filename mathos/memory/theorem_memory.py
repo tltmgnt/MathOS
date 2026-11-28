@@ -62,6 +62,11 @@ def _dependencies(recipe):
         if type(args) is not list or not args:
             raise ValueError("application requires theorem arguments")
         return list(dict.fromkeys(_id(x) for x in [recipe["function"], *args]))
+    if kind == "specialize" and set(recipe) == {"kind", "function", "terms"}:
+        terms = recipe["terms"]
+        if type(terms) is not list or not terms:
+            raise ValueError("specialization requires closed term arguments")
+        return [_id(recipe["function"])]
     if kind == "construct" and set(recipe) == {"kind", "rule", "arguments"}:
         rule = recipe["rule"]
         if type(rule) is not str or rule not in _CONSTRUCTORS:
@@ -131,6 +136,20 @@ def _application(recipe, resolved):
     nodes.append({"op": "app", "fn": roots[recipe["function"]],
                   "args": [roots[x] for x in recipe["arguments"]]})
     return {"nodes": nodes, "root": len(nodes) - 1}
+
+
+def _specialization(recipe, resolved):
+    item = resolved[recipe["function"]]
+    if item["term"] is None:
+        raise ValueError("specialization requires an explicit proof term")
+    nodes = []
+    proof = _append(nodes, item["term"])
+    typ = _append(nodes, item["record"]["graph"])
+    fn = len(nodes)
+    nodes.append({"op": "ascribe", "left": proof, "right": typ})
+    args = [_append(nodes, term) for term in recipe["terms"]]
+    nodes.append({"op": "app", "fn": fn, "args": args})
+    return {"nodes": nodes, "root": len(nodes)-1}
 
 
 def _construction(recipe, resolved):
@@ -218,9 +237,14 @@ class TheoremMemory:
         if any(resolved[d]["record"]["profile"] != profile for d in body["dependencies"]):
             raise ValueError("cross-profile proof composition is not certified")
         kind = recipe["kind"]
+        if kind == "specialize":
+            for arg in recipe["terms"]:
+                # Validate each argument independently before appending it.
+                _contract(profile, arg)
         term = (recipe["term"] if kind == "term" else
                 _application(recipe, resolved) if kind == "apply" else
-                _construction(recipe, resolved) if kind == "construct" else None)
+                _construction(recipe, resolved) if kind == "construct" else
+                _specialization(recipe, resolved) if kind == "specialize" else None)
         kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
                   else {"proof_term": term})
         if profile == INIT_PROFILE:
@@ -289,6 +313,18 @@ class TheoremMemory:
     def compose(self, graph, function, arguments, *, profile=INIT_PROFILE):
         return self.admit(graph, {"kind": "apply", "function": function,
                                   "arguments": list(arguments)}, profile=profile)
+
+    def specialize(self, graph, function, terms, *, profile=INIT_PROFILE):
+        return self.admit(graph, {"kind": "specialize", "function": function,
+                                  "terms": list(terms)}, profile=profile)
+
+    def schema_candidates(self, *, profile=INIT_PROFILE):
+        """Indexed outer-forall records; candidates still require replay."""
+        if profile not in (INIT_PROFILE, MATHLIB_PROFILE):
+            raise ValueError("unknown theorem profile")
+        yield from (rid for (rid,) in self.db.execute(
+            "SELECT id FROM theorem_feature WHERE profile=? AND feature='root:forall' ORDER BY id",
+            (profile,)))
 
     def exact_candidates(self, graph, *, profile=INIT_PROFILE):
         claim = _contract(profile, graph)

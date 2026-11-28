@@ -7,6 +7,9 @@ on:
       - 'mathos/memory/mathlib_adapter.py'
       - 'mathos/memory/theorem_memory.py'
       - 'mathos/memory/proof_discovery.py'
+      - 'mathos/memory/theorem_schema.py'
+      - 'tests/test_theorem_schema.py'
+      - 'docs/portfolio/THEOREM_SCHEMA.md'
       - 'tests/test_proof_discovery.py'
       - 'docs/portfolio/PROOF_DISCOVERY.md'
       - 'tests/test_theorem_memory.py'
@@ -34,6 +37,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
       - run: python -m unittest discover -s tests -p 'test_theorem_memory.py' -v
       - run: python -m unittest discover -s tests -p 'test_proof_discovery.py' -v
+      - run: python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -62,3 +66,8 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_proof_discovery.py' -v
+
+      - name: Replay quantified theorem generalization and specialization
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
