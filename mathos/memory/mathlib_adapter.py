@@ -30,6 +30,7 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
     "MeasureTheory.Measure", "CategoryTheory.Category",
     "HAdd.hAdd", "HMul.hMul", "HSub.hSub", "Neg.neg", "LE.le", "LT.lt",
     "Set.Subset", "Set.inter", "Set.union",
+    "Finset.range", "Finset.sum",
     "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
     "add_left_comm", "mul_left_comm", "le_refl", "le_trans",
 })
@@ -39,6 +40,11 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "nonlinear_arithmetic": "intros; nlinarith",
     "normalize_numbers": "intros; norm_num",
     "library_search": "intros; exact?",
+    "nat_sum_induction": ("intro n\n  induction n with\n"
+                          "  | zero => norm_num [Finset.range_zero]\n"
+                          "  | succ n ih =>\n"
+                          "    simp only [Nat.succ_eq_add_one, Finset.sum_range_succ, Nat.mul_add, ih]\n"
+                          "    all_goals ring"),
 }
 _VERSION = re.compile(r"^Lean \(version 4\.14\.0(?:,|\))")
 
