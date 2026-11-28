@@ -69,11 +69,30 @@ python -m unittest discover -s tests -p 'test_open_research.py' -v
 lean formal/OpenResearch.lean
 ```
 
-**Verification status:** In the [first PR #360 CI run](https://github.com/tltmgnt/MathOS/actions/runs/46176501821), the new Python regression suite and preceding memory checks passed. The new Lean check failed at the recursive gate-chain proof; formal verification of the complete new Lean file remains outstanding. Tests cover 160-variable parity, 256-variable linear systems, 40-edge chains and 46 candidate evaluations across a restart. These are designed regression cases, not an independently replicated performance benchmark.
+**Verification status:** In the [first PR #360 CI run](https://github.com/tltmgnt/MathOS/actions/runs/46176501821), the new Python regression suite and preceding memory checks passed. The new Lean check initially failed at the recursive gate-chain proof. The correction subsequently passed the [PR #360 memory workflow](https://github.com/tltmgnt/MathOS/actions/runs/46177013726). Tests cover 160-variable parity, 256-variable linear systems, 40-edge chains and 46 candidate evaluations across a restart. These are designed regression cases, not an independently replicated performance benchmark.
 
 **Long-term objective:** build an extensible research system that can pursue all Millennium Prize problem domains through reusable verified mathematical knowledge, symbolic abstraction, general proof decomposition and specialized mathematical engines. The v2 implementation is currently finite Boolean/GF(2) only; general Mathlib integration, heterogeneous proof graphs, distributed search, infinite-dimensional reasoning and independent mathematical discovery remain research goals. Removing fixed software ceilings does not guarantee termination, efficient SAT solving or solutions to open problems.
 
 [Implementation and usage guide](docs/portfolio/OPEN_RESEARCH.md) · [Python source](mathos/memory/open_research.py) · [Lean source](formal/OpenResearch.lean) · [Regression suite](tests/test_open_research.py)
+
+## General theorem reasoning and Mathlib integration
+
+The [general theorem foundation](docs/portfolio/GENERAL_THEOREM.md) introduces
+a data-only mathematical expression graph for types, functions, dependent
+binders, quantified propositions and explicit proof terms. The pinned Lean
+core checks exact goals, with a transitive axiom audit.
+
+The [Mathlib theorem-library profile](docs/portfolio/MATHLIB_THEOREM_LIBRARY.md)
+extends that contract to Lean 4.14.0 and Mathlib revision
+`4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`. It supports direct application of
+reviewed library lemmas, plus symbolic strategies such as ring normalization,
+linear arithmetic and library search. The initial replay tests target
+real, complex and rational-number identities. The reviewed constant
+vocabulary can grow; this is not yet a general mathematical domain engine.
+
+See the setup guide and [dedicated verification workflow](.github/workflows/mathlib-theorems.yml).
+The new Mathlib execution is pending CI. No open-problem theorem, independent
+mathematical novelty, or universal proof-search capability is claimed.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -277,8 +296,10 @@ These are development and evaluation goals, not evidence of completed validation
 
 - [x] Add opt-in symbolic Boolean/GF(2) research without fixed numerical problem-size ceilings
 - [x] Add resumable conjecture enumeration and arbitrary-length certified CNF transformation chains
-- [ ] Complete generalized Lean verification and formal refinement of executable algorithms
-- [ ] Integrate general typed mathematical obligations, Mathlib and specialized domain engines
+- [x] Check generalized Lean chain and gate lemmas
+- [ ] Formally refine the executable algorithms
+- [x] Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)
+- [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
 - [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
 

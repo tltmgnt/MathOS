@@ -1,0 +1,71 @@
+import os
+import tempfile
+import unittest
+
+from mathos.memory.mathlib_adapter import check, contract, MATHLIB_REV
+from mathos.memory.universal_ir import obligation
+
+
+def graph(*nodes):
+    return {"nodes": list(nodes), "root": len(nodes) - 1}
+
+
+def commutative_goal(type_name):
+    return graph(
+        {"op": "const", "name": type_name},
+        {"op": "var", "binder": 0},
+        {"op": "var", "binder": 1},
+        {"op": "const", "name": "HAdd.hAdd"},
+        {"op": "app", "fn": 3, "args": [1, 2]},
+        {"op": "app", "fn": 3, "args": [2, 1]},
+        {"op": "eq", "left": 4, "right": 5},
+        {"op": "forall", "binder": 1, "domain": 0, "body": 6},
+        {"op": "forall", "binder": 0, "domain": 0, "body": 7},
+    )
+
+
+def commutative_proof(type_name):
+    return graph(
+        {"op": "const", "name": type_name},
+        {"op": "var", "binder": 0}, {"op": "var", "binder": 1},
+        {"op": "const", "name": "add_comm"},
+        {"op": "app", "fn": 3, "args": [1, 2]},
+        {"op": "lambda", "binder": 1, "domain": 0, "body": 4},
+        {"op": "lambda", "binder": 0, "domain": 0, "body": 5},
+    )
+
+
+class MathlibTests(unittest.TestCase):
+    def test_profile_and_policy(self):
+        real = commutative_goal("Real")
+        self.assertIn(MATHLIB_REV, contract(real)["profile"])
+        self.assertEqual(contract(real), contract(dict(real)))
+        with self.assertRaises(ValueError):
+            obligation(real)
+        with self.assertRaises(ValueError):
+            contract(graph({"op": "const", "name": "sorryAx"}))
+        with self.assertRaises(ValueError):
+            check(real, mathlib_root=".", strategy="ring\naxiom fake : False")
+
+    def test_unavailable_is_not_refutation(self):
+        with tempfile.TemporaryDirectory() as path:
+            result = check(commutative_goal("Real"), mathlib_root=path, strategy="ring")
+        self.assertEqual(result["status"], "unavailable")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"), "requires pinned Mathlib")
+    def test_library_reuse_and_symbolic_proofs(self):
+        root = os.environ["MATHOS_MATHLIB_ROOT"]
+        for name in ("Real", "Complex", "Rat"):
+            goal = commutative_goal(name)
+            for kwargs in ({"strategy": "ring"}, {"proof_term": commutative_proof(name)}):
+                result = check(goal, mathlib_root=root, **kwargs)
+                self.assertEqual(result["status"], "kernel_checked", result)
+                self.assertEqual(result["mathlib_revision"], MATHLIB_REV)
+                self.assertEqual(result["id"], contract(goal)["id"])
+        false = graph({"op": "const", "name": "False"})
+        rejected = check(false, mathlib_root=root, proof_term=commutative_proof("Real"))
+        self.assertEqual(rejected["status"], "rejected", rejected)
+
+
+if __name__ == "__main__":
+    unittest.main()

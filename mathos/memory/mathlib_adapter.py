@@ -1,0 +1,141 @@
+"""Pinned Mathlib replay for UMIR theorem obligations.
+
+The caller supplies a trusted checkout of the exact Mathlib revision and its
+built dependencies. This is not a sandbox for untrusted build artifacts.
+Only data-only graphs, reviewed constant names and fixed tactic templates
+enter generated Lean source. All conclusions are exact formal goals.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from mathos.memory.universal_ir import INIT_CONSTANTS, render
+from mathos.memory.general_theorem import STRATEGIES, THEOREM
+from mathos.research.lean_first import _parse_axioms
+
+MATHLIB_REV = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+LEAN_TOOLCHAIN = "leanprover/lean4:v4.14.0"
+PROFILE = "mathlib4-4.14.0/" + MATHLIB_REV
+
+# Initial reviewed symbols. Extending this catalog requires code review,
+# not a mathematical size/depth change. The kernel is the type authority.
+MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
+    "Real", "Rat", "Complex", "Set", "Finset", "Filter", "Polynomial",
+    "Matrix", "Submodule", "Ideal", "RingHom", "LinearMap",
+    "TopologicalSpace", "Continuous", "MeasurableSpace", "Measurable",
+    "MeasureTheory.Measure", "CategoryTheory.Category",
+    "HAdd.hAdd", "HMul.hMul", "HSub.hSub", "Neg.neg", "LE.le", "LT.lt",
+    "Set.Subset", "Set.inter", "Set.union",
+    "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
+    "add_left_comm", "mul_left_comm", "le_refl", "le_trans",
+})
+MATHLIB_STRATEGIES = {**STRATEGIES,
+    "ring": "intros; ring",
+    "linear_arithmetic": "intros; linarith",
+    "nonlinear_arithmetic": "intros; nlinarith",
+    "normalize_numbers": "intros; norm_num",
+    "library_search": "intros; exact?",
+}
+_VERSION = re.compile(r"^Lean \(version 4\.14\.0(?:,|\))")
+
+
+def contract(graph):
+    goal = render(graph, allowed_constants=MATHLIB_CONSTANTS)
+    canonical = json.dumps(graph, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    identity = hashlib.sha256((PROFILE + "\n" + canonical + "\n" + goal).encode()).hexdigest()
+    return {"id": identity, "profile": PROFILE, "goal": goal}
+
+
+def _source(goal, proof_term, strategy):
+    if (proof_term is None) == (strategy is None):
+        raise ValueError("specify exactly one proof term or strategy")
+    if strategy is not None:
+        if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
+            raise ValueError("unknown reviewed Mathlib strategy")
+        proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
+    else:
+        proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)
+    return ("import Mathlib\nset_option autoImplicit false\n"
+            "set_option warningAsError true\n"
+            "namespace MathOSUMIR\n"
+            "theorem checked : " + goal + " := " + proof + "\n"
+            "end MathOSUMIR\n#print axioms " + THEOREM + "\n")
+
+
+def _run(argv, root, timeout):
+    return subprocess.run(argv, cwd=root, text=True, capture_output=True,
+                          check=False, timeout=timeout,
+                          env={k: v for k, v in os.environ.items()
+                               if k not in ("LEAN_PATH", "LEAN_SRC_PATH")})
+
+
+def _checked(argv, root, timeout):
+    p = _run(argv, root, timeout)
+    if p.returncode:
+        raise RuntimeError("environment check failed: " + (p.stdout + p.stderr)[-2000:])
+    return p.stdout.strip()
+
+
+def _environment(root, timeout):
+    root = Path(root).resolve()
+    if _checked(["git", "rev-parse", "--show-toplevel"], root, timeout) != str(root):
+        raise RuntimeError("expected the trusted Mathlib checkout root")
+    head = _checked(["git", "rev-parse", "HEAD"], root, timeout)
+    if head != MATHLIB_REV:
+        raise RuntimeError("Mathlib checkout revision mismatch")
+    if _checked(["git", "status", "--porcelain", "--untracked-files=no"], root, timeout):
+        raise RuntimeError("tracked Mathlib checkout is modified")
+    if (root / "lean-toolchain").read_text().strip() != LEAN_TOOLCHAIN:
+        raise RuntimeError("Mathlib toolchain mismatch")
+    manifest = (root / "lake-manifest.json").read_bytes()
+    version = _checked(["lake", "env", "lean", "--version"], root, timeout)
+    if not _VERSION.match(version):
+        raise RuntimeError("Lean version mismatch")
+    return root, {"mathlib_revision": head, "lean_version": version,
+                  "manifest_sha256": hashlib.sha256(manifest).hexdigest()}
+
+
+def check(graph, *, mathlib_root, proof_term=None, strategy=None, timeout=None):
+    if timeout is not None and (type(timeout) not in (int, float) or timeout <= 0):
+        raise ValueError("invalid timeout")
+    claim = contract(graph)
+    source = _source(claim["goal"], proof_term, strategy)
+    result = {**claim, "strategy": strategy,
+              "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+              "semantic_review": "not_performed"}
+    try:
+        root, environment = _environment(mathlib_root, timeout)
+    except subprocess.TimeoutExpired:
+        return {**result, "status": "deferred", "diagnostic": "environment timeout"}
+    except (OSError, RuntimeError) as exc:
+        return {**result, "status": "unavailable", "diagnostic": str(exc)}
+    with tempfile.TemporaryDirectory(prefix="mathos-mathlib-") as directory:
+        path = Path(directory) / "Check.lean"
+        path.write_text(source, encoding="utf-8")
+        try:
+            p = _run(["lake", "env", "lean", str(path)], root, timeout)
+            if p.returncode or path.read_text(encoding="utf-8") != source:
+                return {**result, "status": "rejected", "diagnostic": p.stdout + p.stderr}
+            axioms = _parse_axioms(p.stdout, THEOREM)
+            _, after = _environment(root, timeout)
+            if after != environment:
+                raise RuntimeError("environment changed during replay")
+        except subprocess.TimeoutExpired:
+            return {**result, "status": "deferred", "diagnostic": "replay timeout"}
+        except (OSError, RuntimeError) as exc:
+            return {**result, "status": "rejected", "diagnostic": str(exc)}
+    return {**result, **environment, "status": "kernel_checked",
+            "transitive_axioms": axioms}
+
+
+def search(graph, *, mathlib_root, strategies=tuple(MATHLIB_STRATEGIES), timeout=None):
+    """Lazy search; exhaustion does not establish falsity."""
+    for strategy in strategies:
+        result = check(graph, mathlib_root=mathlib_root, strategy=strategy, timeout=timeout)
+        yield result
+        if result["status"] in ("kernel_checked", "unavailable"):
+            return
