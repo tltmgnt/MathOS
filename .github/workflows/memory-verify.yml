@@ -15,10 +15,12 @@ on:
       - 'tests/test_knowledge_integration.py'
       - 'tests/test_formal_memory.py'
       - 'tests/test_discovery_benchmark.py'
+      - 'tests/test_xor_abstraction.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
       - 'docs/portfolio/DISCOVERY_BENCHMARK.md'
+      - 'docs/portfolio/XOR_ABSTRACTION.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -43,6 +45,14 @@ jobs:
         with:
           name: mathos-discovery-transfer
           path: artifacts/discovery/transfer.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_xor_abstraction.py' -v
+      - run: python -m mathos.memory.abstraction_benchmark --seed 1729 --output artifacts/discovery/abstraction.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-xor-abstraction
+          path: artifacts/discovery/abstraction.json
           if-no-files-found: error
           retention-days: 14
       - name: Install pinned Lean 4.14.0
