@@ -523,6 +523,22 @@ work; the existing scoped measure/compactness and functional-analysis
 modules are complementary. Python evidence is not Lean refinement;
 new CI is pending. No new Millennium Prize theorem is claimed.
 
+## Infinite-dimensional topology, homotopy and invariant transport
+
+The [infinite topology and invariant transport engine](docs/portfolio/INFINITE_TOPOLOGY_TRANSPORT.md)
+constructs quantitative nets for the countable bounded real cube,
+weak-star pairing moduli for bounded moving spikes, oriented rational
+simplicial cohomology pullbacks with explicit coboundary primitives,
+contravariant composition, prism identities for contiguous maps, and explicit finite homotopy
+equivalence witnesses with inverse induced maps.
+
+Nine scoped pinned Mathlib contracts cover arbitrary-filter product
+and weak-star convergence, Tychonoff compactness, Banach-Alaoglu, compact subsequences,
+homotopy composition and abstract cochain transport. Full Python-to-Lean
+refinement, general weak/Sobolev compactness, bundles and geometric
+cohomology comparisons remain outstanding. New CI is pending; no prize
+theorem or canonical claim promotion is asserted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

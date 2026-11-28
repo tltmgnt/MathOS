@@ -100,6 +100,12 @@ def infrastructure_report():
             "spectral": "docs/portfolio/FUNCTIONAL_ANALYSIS.md",
             "nonlinear_limits": "docs/portfolio/NONLINEAR_PDE.md",
         },
+        "scoped_topology_transport": {
+            "product_and_weakstar": "mathos.research.product_topology",
+            "homotopy_and_cohomology": "mathos.research.simplicial_transport",
+            "formal_contracts": "formal/InfiniteTopologyTransport.lean",
+            "scope": "Scoped partial implementation; general integration benchmarks remain open",
+        },
         "mathematical_certification": "NOT_CERTIFIED",
         "canonical_claim_promotions": 0,
     }
