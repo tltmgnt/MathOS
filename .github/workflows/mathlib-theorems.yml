@@ -64,6 +64,12 @@ on:
       - 'formal/GlobalGeometry.lean'
       - 'formal/GeometricCompactness.lean'
       - 'formal/CriticalLimits.lean'
+      - 'formal/PDEEnergy.lean'
+      - 'mathos/research/ns_local_energy.py'
+      - 'mathos/research/ns_h1_regularity.py'
+      - 'mathos/research/pde_energy_stability.py'
+      - 'tests/test_pde_energy_regularity.py'
+      - 'docs/portfolio/PDE_ENERGY_REGULARITY.md'
       - 'mathos/research/concentration_profiles.py'
       - 'mathos/research/critical_sobolev.py'
       - 'mathos/research/nonlinear_limit_bounds.py'
@@ -218,6 +224,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_global_geometry.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
+      - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -438,3 +445,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/critical-limits-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/critical-limits-axioms.log"; then exit 1; fi
+
+      - name: Replay PDE energy and regularity contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/PDEEnergy.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/pde-energy-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/pde-energy-axioms.log"; then exit 1; fi
