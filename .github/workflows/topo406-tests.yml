@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Preserve independent main/manual evidence; supersede only automatic feature runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && github.run_id || 'latest' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.event_name != 'workflow_dispatch' }}
+
 jobs:
   verify-topo406:
     name: Run TOPO-406 Tests
