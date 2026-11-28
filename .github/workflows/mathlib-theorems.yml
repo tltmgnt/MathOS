@@ -15,6 +15,12 @@ on:
       - 'mathos/research/yang_mills_engine.py'
       - 'mathos/research/finite_spectral_gap.py'
       - 'mathos/research/poincare_engine.py'
+      - 'mathos/research/domain_router.py'
+      - 'mathos/research/unified_research.py'
+      - 'mathos/research/domain_evaluation.py'
+      - 'mathos/research/unified_cli.py'
+      - 'tests/test_unified_research.py'
+      - 'docs/portfolio/UNIFIED_MILLENNIUM_RESEARCH.md'
       - 'tests/test_poincare_engine.py'
       - 'formal/TopologyValidation.lean'
       - 'docs/portfolio/POINCARE_VALIDATION.md'
@@ -86,6 +92,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_hodge_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_yang_mills_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_poincare_engine.py' -v
+      - run: python -m unittest discover -s tests -p 'test_unified_research.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -170,3 +177,8 @@ jobs:
           CONTRACT="$GITHUB_WORKSPACE/formal/TopologyValidation.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
+
+      - name: Replay unified formal queue and cross-domain controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_unified_research.py' -v
