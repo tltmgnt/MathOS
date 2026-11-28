@@ -15,7 +15,8 @@ theorem weighted_tail {ι : Type*} (s : Finset ι) (w x : ι → ℝ)
 theorem net_radius (tail rounding ε : ℝ)
     (ht : tail < ε^2 / 4) (hr : rounding ≤ ε^2 / 4)
     (he : 0 < ε) : tail + rounding < ε^2 := by
-  nlinarith [sq_pos_of_pos he]
+  have hp : 0 < ε^2 := by positivity
+  linarith
 
 /-- The energy of a weighted cell residual is minimized by its average. -/
 theorem cell_projection (a b x : ℝ) (h : 0 ≤ a) :
