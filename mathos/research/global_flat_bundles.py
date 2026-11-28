@@ -124,9 +124,10 @@ def verify_parallel(d,r,generators,inverses,c):
 
 
 def chart_overlap(d,point,first,second):
-    """Coordinate changes on quotient charts of side length <1.
-    The supplied point is a common lift; chart origins differ by integers.
-    Local coordinate changes are translations, with identity derivative.
+    """Coordinate changes between translated lifts of a small quotient chart.
+    Choose an open cube of side <1 around the given lift x; its image
+    is injective under the quotient. Translates of that lift by -a and
+    -b give two charts on the same open subset, with identity Jacobian.
     """
     _nat(d)
     a,b=_lattice(d,first),_lattice(d,second)
@@ -138,3 +139,10 @@ def chart_overlap(d,point,first,second):
             "first_coordinates":_pack([u-i for u,i in zip(x,a)]),
             "second_coordinates":_pack([u-i for u,i in zip(x,b)]),
             "translation":[i-j for i,j in zip(a,b)],"jacobian":_pack(_id(d))}
+
+
+def verify_chart(d,point,first,second,c):
+    try:
+        return _same(c,chart_overlap(d,point,first,second))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
