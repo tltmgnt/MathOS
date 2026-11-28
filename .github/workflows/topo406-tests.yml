@@ -5,10 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Preserve independent main/manual evidence; supersede only automatic feature runs.
+# Preserve every verification run independently so newer pushes cannot cancel evidence.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && github.run_id || 'latest' }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.event_name != 'workflow_dispatch' }}
+  group: ${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
 
 jobs:
   verify-topo406:
