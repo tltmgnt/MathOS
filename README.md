@@ -506,6 +506,23 @@ end-to-end Lean proof of compactness. General measures, arbitrary
 weak subsequence extraction and nonlinear Galerkin-to-continuum
 convergence remain outstanding. New CI is pending.
 
+## Certified topology and topological gap analysis
+
+The [certified topology foundation](docs/portfolio/CERTIFIED_TOPOLOGY.md)
+checks finite specialization preorders, open sets, closure, interior,
+connected components, separation, finite covers, continuous maps,
+homeomorphisms, exact rational metrics and eventually periodic limits.
+The seven-track TGA campaign includes a separately replayed infrastructure
+gap overlay with shared dependency accounting and explicit non-promotion
+of canonical Clay claims.
+
+Four scoped Mathlib contracts cover continuity, compact images, open
+preimages and filter convergence composition. General infinite-dimensional compactness, Sobolev integration,
+homotopy and geometric/arithmetic cohomology integration remain future
+work; the existing scoped measure/compactness and functional-analysis
+modules are complementary. Python evidence is not Lean refinement;
+new CI is pending. No new Millennium Prize theorem is claimed.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

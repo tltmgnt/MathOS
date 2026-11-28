@@ -17,6 +17,7 @@ from mathos.research import millennium_followup_round2 as round2
 from mathos.research import millennium_followup_round3 as round3
 from mathos.research import millennium_followup_round4 as round4
 from mathos.research.tga_u003 import joint_gap
+from mathos.research import topological_gaps, topology_foundations
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -107,6 +108,7 @@ def topology():
         "registered_external_poincare_joint": external,
         "joint_factorization": {"project": check1, "external_poincare": check2},
         "core_research_model_u003": joint_gap(),
+        "topology_infrastructure": topological_gaps.infrastructure_report(),
         "registry_source_sha256": audit["source_sha256"],
         "external_claims_as_of": audit["external_claims_as_of"],
         "scope": "Registered stronger BSD/reconstruction model and separate U003 core model; not interchangeable.",
@@ -147,6 +149,7 @@ def campaign(out, workers=7):
     # Snapshot provenance for actual inputs; Git SHA identifies the checkout,
     # not an independent external attestation.
     sources = (Path(__file__), Path(round1.__file__), Path(round2.__file__), Path(round3.__file__), Path(round4.__file__),
+               Path(topological_gaps.__file__), Path(topology_foundations.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
