@@ -33,6 +33,12 @@ on:
       - 'mathos/research/polynomial_analysis.py'
       - 'tests/test_certified_analysis.py'
       - 'formal/CertifiedAnalysis.lean'
+      - 'formal/CertifiedTopology.lean'
+      - 'mathos/research/topology_foundations.py'
+      - 'mathos/research/topological_gaps.py'
+      - 'mathos/research/tga_all_problems.py'
+      - 'tests/test_topology_foundations.py'
+      - 'docs/portfolio/CERTIFIED_TOPOLOGY.md'
       - 'docs/portfolio/CERTIFIED_ANALYSIS.md'
       - 'tests/test_symbolic_infinite.py'
       - 'formal/SymbolicInfinite.lean'
@@ -138,6 +144,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_finite_categories.py' -v
       - run: python -m unittest discover -s tests -p 'test_symbolic_infinite.py' -v
       - run: python -m unittest discover -s tests -p 'test_certified_analysis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -272,5 +279,11 @@ jobs:
       - name: Replay convergence and differentiation contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/CertifiedAnalysis.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay certified topology contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/CertifiedTopology.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
