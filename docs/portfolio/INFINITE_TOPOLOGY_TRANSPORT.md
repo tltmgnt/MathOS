@@ -99,6 +99,10 @@ assert st.verify_transport(circle,circle,[1,0,2],c)
 # The induced degree-one map reverses orientation.
 ```
 
+The composition certificate checks the contravariant identity
+(g ∘ f)* = f* g* in every cohomology degree, with explicit zero-degree
+padding for complexes of different dimensions.
+
 ## Homotopy witnesses
 
 Two simplicial maps f,g are contiguous when the union of their vertex
@@ -124,7 +128,7 @@ assert st.verify_equivalence([[4,8]],[[9]],[9,9],[4],[[4,4],[4,8]],[[9]],c)
 ## Pinned formal verification
 
 The Lean contract file imports actual pinned Mathlib statements for
-arbitrary-filter product convergence, Tychonoff interval products,
+arbitrary-filter product and weak-star evaluation convergence, Tychonoff interval products,
 Banach-Alaoglu weak-star closed-ball compactness, first-countable
 compact subsequence extraction, and homotopy composition.
 It also proves three abstract rational cochain transport laws.
