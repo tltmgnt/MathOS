@@ -4,13 +4,13 @@ from mathos.verify.rup import check_refutation, check_model
 from mathos.research.pnp_bounded_matching import Limit, Meter, check, normalize
 from mathos.research.pnp_hall_witness_memory import guards
 from mathosx import autonomy
+from mathos.memory.wide_xor import KIND as WIDE_XOR, verify_entailment as _wide_xor
 
 MAX_STATEMENT = 4_000_000
 RUP = "rup/v1"
 HALL = "hall-guards/v1"
 XOR = "finite-xor/v1"
 LEAN = "lean-registered/v1"
-from mathos.memory.wide_xor import KIND as WIDE_XOR, verify_entailment as _wide_xor
 
 
 def encode(kind, claim):
