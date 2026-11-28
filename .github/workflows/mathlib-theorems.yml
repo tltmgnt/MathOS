@@ -18,6 +18,11 @@ on:
       - 'mathos/research/domain_router.py'
       - 'mathos/research/unified_research.py'
       - 'mathos/research/domain_evaluation.py'
+      - 'mathos/research/theorem_benchmark.py'
+      - 'mathos/research/public_theorem_corpus.py'
+      - 'mathos/research/theorem_benchmark_cli.py'
+      - 'tests/test_theorem_benchmark.py'
+      - 'docs/portfolio/THEOREM_BENCHMARK.md'
       - 'mathos/research/unified_cli.py'
       - 'tests/test_unified_research.py'
       - 'docs/portfolio/UNIFIED_MILLENNIUM_RESEARCH.md'
@@ -93,6 +98,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_yang_mills_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_poincare_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_unified_research.py' -v
+      - run: python -m unittest discover -s tests -p 'test_theorem_benchmark.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -182,3 +188,9 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_unified_research.py' -v
+
+      - name: Replay theorem evaluation proof and refutation controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+          MATHOS_BENCHMARK_MATHLIB: '1'
+        run: python -m unittest discover -s tests -p 'test_theorem_benchmark.py' -v
