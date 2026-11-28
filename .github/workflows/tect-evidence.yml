@@ -4,6 +4,11 @@ on:
   pull_request:
 permissions:
   contents: read
+# Preserve independent main/manual evidence; supersede only automatic feature runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && github.run_id || 'latest' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.event_name != 'workflow_dispatch' }}
+
 jobs:
   local-evidence-check:
     runs-on: ubuntu-latest
