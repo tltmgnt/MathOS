@@ -138,7 +138,24 @@ similarity or agreement on examples is not evidence of universality.
 This initial abstraction layer uses a caller-supplied parameter domain and
 closed inferred arguments. Higher-order unification, automatic domain
 inference, hierarchical theory discovery and cross-profile reasoning remain
-future work. New CI is pending.
+future work. The [PR #365 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46179510165) passed.
+
+## Adaptive proof-strategy research and metacognition
+
+The [adaptive research engine](docs/portfolio/ADAPTIVE_RESEARCH.md)
+coordinates reviewed Lean/Mathlib tactics and recursive proof discovery
+through persistent, context-specific strategy observations. Smoothed
+success estimates and exploration bonuses prioritize methods while
+preserving a turn for alternatives. Each accepted theorem is replayed
+through the pinned kernel; failures and deferrals are not refutations.
+A durable research round can resume after restart or a caller-selected
+work budget, and retry with updated mathematical knowledge.
+
+The initial learning policy ranks a reviewed finite catalog rather than
+inventing new tactics or inference rules. It is single-writer and serial;
+held-out performance comparisons, difficulty calibration, distributed
+research and automatic proof-pattern synthesis remain outstanding.
+New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -348,7 +365,8 @@ These are development and evaluation goals, not evidence of completed validation
 - [x] Implement indexed persistent theorem memory and checked proof-term application
 - [x] Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)
 - [x] Implement initial quantified schema specialization and structural anti-unification (new CI pending)
-- [ ] Extend hierarchical abstraction, type inference and adaptive proof search
+- [x] Implement persistent adaptive proof-method prioritization and resumable research rounds (new CI pending)
+- [ ] Extend hierarchical abstraction, type inference and automatic proof-pattern synthesis
 - [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
 - [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
