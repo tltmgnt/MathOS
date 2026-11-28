@@ -31,6 +31,21 @@ on:
       - 'mathos/research/symbolic_sequences.py'
       - 'mathos/research/certified_convergence.py'
       - 'mathos/research/polynomial_analysis.py'
+      - 'mathos/research/hilbert_operators.py'
+      - 'mathos/research/infinite_hilbert.py'
+      - 'mathos/research/nonlinear_heat.py'
+      - 'mathos/research/step_measure.py'
+      - 'mathos/research/weak_compactness.py'
+      - 'tests/test_measure_compactness.py'
+      - 'formal/MeasureCompactness.lean'
+      - 'docs/portfolio/MEASURE_COMPACTNESS.md'
+      - 'mathos/research/elliptic_variational.py'
+      - 'tests/test_nonlinear_pde.py'
+      - 'formal/NonlinearPDE.lean'
+      - 'docs/portfolio/NONLINEAR_PDE.md'
+      - 'tests/test_functional_analysis.py'
+      - 'formal/FunctionalAnalysis.lean'
+      - 'docs/portfolio/FUNCTIONAL_ANALYSIS.md'
       - 'tests/test_certified_analysis.py'
       - 'formal/CertifiedAnalysis.lean'
       - 'formal/CertifiedTopology.lean'
@@ -144,6 +159,9 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_finite_categories.py' -v
       - run: python -m unittest discover -s tests -p 'test_symbolic_infinite.py' -v
       - run: python -m unittest discover -s tests -p 'test_certified_analysis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_functional_analysis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_nonlinear_pde.py' -v
+      - run: python -m unittest discover -s tests -p 'test_measure_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
       - name: Install pinned Lean
         run: |
@@ -279,6 +297,24 @@ jobs:
       - name: Replay convergence and differentiation contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/CertifiedAnalysis.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay functional analysis and fixed-point contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/FunctionalAnalysis.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay nonlinear PDE and variational contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/NonlinearPDE.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay measure projection and compactness contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/MeasureCompactness.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 

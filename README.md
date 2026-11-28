@@ -454,6 +454,58 @@ rational replay, not end-to-end kernel refinement. General metric spaces,
 completion, arbitrary series and infinite-dimensional analysis remain
 outstanding. New CI is pending.
 
+## Certified functional analysis and infinite Hilbert structures
+
+The [functional analysis engine](docs/portfolio/FUNCTIONAL_ANALYSIS.md)
+certifies Euclidean operator norm bounds by exact PSD factorization,
+affine contraction and Picard residual errors, infinite square-summable
+geometric-tail vectors, exact inner products and projection errors,
+eventually constant diagonal operator norms and spectra, infinite
+fixed points and weighted Fourier coefficient energies. Five scoped
+pinned Mathlib contracts cover general operator norms, complete metric
+fixed-point existence and uniqueness, and residual bounds.
+
+There is no fixed application-level dimension, iteration, tail index
+or weight-order ceiling. Infinite vectors and operators are restricted
+symbolic families, and the rational checker is not formally refined
+end to end. General Banach spaces, arbitrary spectral measures and
+nonlinear PDE existence remain outstanding. The [PR #393 pinned verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46193355622) passed on its feature branch.
+
+## Certified nonlinear analysis and periodic PDE approximation
+
+The [nonlinear PDE engine](docs/portfolio/NONLINEAR_PDE.md)
+constructs full Fourier/time-polynomial residuals for the scalar
+semilinear heat equation and certifies local mild solutions in an
+infinite weighted Wiener space using explicit contraction and
+invariant-ball bounds. It also provides exact residual moments,
+Taylor approximations, and coercive periodic elliptic variational
+certificates with L2, derivative and H1 error estimates. Five
+scoped pinned Mathlib contracts cover the underlying algebra and
+metric inequalities.
+
+No fixed application-level frequency, time-polynomial degree or
+weight-order ceiling is imposed. The analytic theorem dependencies
+are not fully formalized in Lean. General nonlinear vector PDEs,
+compactness, global regularity and continuum quantum field theory
+remain outstanding. The [PR #394 pinned verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46193530676) passed on its feature branch.
+
+## Exact measure integration, weak convergence and compactness
+
+The [measure and compactness engine](docs/portfolio/MEASURE_COMPACTNESS.md)
+provides exact rational step-function Lebesgue integrals, integer Lp
+powers, conditional expectations and dyadic L2 approximation moduli,
+distributional jump measures, finite epsilon-net certificates for
+entire weighted infinite l2 balls, and explicit weak versus strong
+convergence and lower semicontinuity witnesses for moving modes.
+Six scoped pinned Mathlib contracts cover tail, energy, projection
+and jump inequalities.
+
+There are no fixed application-level partition, precision, grid
+dimension or index ceilings. The numerical evidence is not an
+end-to-end Lean proof of compactness. General measures, arbitrary
+weak subsequence extraction and nonlinear Galerkin-to-continuum
+convergence remain outstanding. New CI is pending.
+
 ## Certified topology and topological gap analysis
 
 The [certified topology foundation](docs/portfolio/CERTIFIED_TOPOLOGY.md)
@@ -465,9 +517,10 @@ gap overlay with shared dependency accounting and explicit non-promotion
 of canonical Clay claims.
 
 Four scoped Mathlib contracts cover continuity, compact images, open
-preimages and filter convergence composition. Infinite-dimensional
-compactness, Sobolev theory, homotopy and geometric/arithmetic cohomology
-integration remain future work. Python evidence is not Lean refinement;
+preimages and filter convergence composition. General infinite-dimensional compactness, Sobolev integration,
+homotopy and geometric/arithmetic cohomology integration remain future
+work; the existing scoped measure/compactness and functional-analysis
+modules are complementary. Python evidence is not Lean refinement;
 new CI is pending. No new Millennium Prize theorem is claimed.
 
 ## Millennium Ω research assurance (proposed implementation)

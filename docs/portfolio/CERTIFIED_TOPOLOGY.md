@@ -93,3 +93,13 @@ mathematical implementation should be precise weak/weak-star topology
 and measure/Sobolev integration, then compactness and nonlinear limit
 passage, with explicit domains and theorem-level evidence. The other
 topological structures remain pending integration benchmarks.
+
+## Integration with recent analysis milestones
+
+The existing [functional analysis](FUNCTIONAL_ANALYSIS.md),
+[measure and compactness](MEASURE_COMPACTNESS.md), and
+[nonlinear PDE](NONLINEAR_PDE.md) modules supply scoped exact witnesses
+for diagonal operators, step integration, weighted Hilbert nets,
+weak moving-mode limits, and local scalar PDE/elliptic models.
+The corresponding overlay nodes remain pending for general typed
+integration and kernel refinement, not because those modules are absent.

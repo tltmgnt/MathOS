@@ -94,6 +94,12 @@ def infrastructure_report():
         "tracks": packets, "joint": joint, "optional_pnp_topology": optional,
         "boundaries": dict(BOUNDARIES),
         "finite_foundations": "mathos.research.topology_foundations",
+        "existing_partial_coverage": {
+            "measure_sobolev": "docs/portfolio/MEASURE_COMPACTNESS.md",
+            "weak_compactness": "docs/portfolio/MEASURE_COMPACTNESS.md",
+            "spectral": "docs/portfolio/FUNCTIONAL_ANALYSIS.md",
+            "nonlinear_limits": "docs/portfolio/NONLINEAR_PDE.md",
+        },
         "mathematical_certification": "NOT_CERTIFIED",
         "canonical_claim_promotions": 0,
     }
