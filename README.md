@@ -581,6 +581,23 @@ vorticity continuation theorems.
 No fixed application-level cutoff or derivative-order ceiling is
 introduced. New CI and full formal refinement remain outstanding.
 
+## Navier–Stokes spectral energy cascade and dynamic critical tails
+
+The [spectral cascade engine](docs/portfolio/NS_CASCADE.md) computes
+exact signed dyadic-shell transfers, checks antisymmetry and full
+residual-aware energy balances, and bounds integrated continuum
+flux using replayed robust continuation uncertainty. Dynamic
+critical-tail comparison tests sufficient finite-time or invariant
+barrier inequalities, with energy-derived default bounds and
+explicitly labeled tighter unverified hypotheses. Five scoped
+Mathlib contracts support the scalar inequalities.
+
+There is no fixed frequency, time-polynomial degree or cutoff
+ceiling. These are sufficient conditions and finite-interval
+diagnostics, not a proof of arbitrary-data cascade suppression.
+The analytic dependencies are documented rather than fully
+kernel refined. New CI confirmation is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
