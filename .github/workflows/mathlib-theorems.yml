@@ -19,6 +19,10 @@ on:
       - 'mathos/research/unified_research.py'
       - 'mathos/research/domain_evaluation.py'
       - 'mathos/research/theorem_benchmark.py'
+      - 'mathos/research/nat_conjectures.py'
+      - 'mathos/research/conjecture_lab.py'
+      - 'tests/test_conjecture_lab.py'
+      - 'docs/portfolio/CONJECTURE_DISCOVERY.md'
       - 'mathos/research/public_theorem_corpus.py'
       - 'mathos/research/theorem_benchmark_cli.py'
       - 'tests/test_theorem_benchmark.py'
@@ -99,6 +103,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_poincare_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_unified_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_theorem_benchmark.py' -v
+      - run: python -m unittest discover -s tests -p 'test_conjecture_lab.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -194,3 +199,8 @@ jobs:
           MATHOS_TEST_LEAN: '1'
           MATHOS_BENCHMARK_MATHLIB: '1'
         run: python -m unittest discover -s tests -p 'test_theorem_benchmark.py' -v
+
+      - name: Replay conjecture discovery and checked counterinstances
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_conjecture_lab.py' -v
