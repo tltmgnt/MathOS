@@ -187,7 +187,22 @@ ongoing research with caller-defined resource budgets.
 This is a local multi-process coordinator with data-only interfaces for
 external transports, not a deployed multi-host cluster. Automatic lease
 renewal, authenticated transport, live knowledge replication and distributed
-consensus are not implemented. New CI is pending.
+consensus are not implemented. The [PR #368 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46181116603) passed.
+
+## Specialized P versus NP circuit research
+
+The [Boolean circuit research engine](docs/portfolio/PNP_CIRCUIT_RESEARCH.md)
+provides explicit fan-in-two circuits, arbitrary finite AND/OR/XOR families,
+SAT/RUP disagreement certificates and exact algebraic normal form
+comparison with replayable local traces. It derives restricted-basis
+depth and binary-gate lower bounds from polynomial degree and essential
+input support. The tests include 128-, 257- and 300-input families; Lean
+lemmas establish gate semantics and abstract miter equivalence.
+
+This is the first specialized domain-engine milestone. It does not establish
+asymptotic superpolynomial bounds, polynomial-time SAT or a P versus NP
+solution. Full Lean refinement and other Millennium domain engines remain
+outstanding. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
