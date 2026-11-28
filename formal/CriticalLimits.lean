@@ -29,6 +29,7 @@ theorem fourth_scaling (s a : ℝ) (hs : s ≠ 0) :
 theorem gradient_scaling (s a : ℝ) (hs : s ≠ 0) :
     (a/s^2)^2*s^4=a^2 := by
   field_simp
+  exact Or.inl (by ring)
 
 /-- A positive annular contribution makes cumulative energy monotone. -/
 theorem cumulative_energy (a b annulus : ℝ)
