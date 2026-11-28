@@ -217,7 +217,23 @@ the right half-plane.
 There is no fixed application-level precision or term-count ceiling.
 Point enclosures are not zero counts or whole-region proofs. The analytic
 remainder arguments and Python implementation are not fully refined in
-Lean, and the Riemann hypothesis remains unresolved. New CI is pending.
+Lean, and the Riemann hypothesis remains unresolved. The [PR #370 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46182359784) passed.
+
+## Specialized Navier–Stokes Fourier research
+
+The [exact Fourier–Galerkin engine](docs/portfolio/NAVIER_STOKES_RESEARCH.md)
+computes three-dimensional incompressible periodic vector-field transport,
+Leray projection, pressure, viscosity, energy and Sobolev norms using
+Gaussian rational coefficients. It checks exact instantaneous energy
+dissipation and reports the full projected derivative outside the retained
+spectral modes, distinguishing truncated equilibria from genuine stationary
+solutions of the stated periodic equations. Lean/Mathlib contracts cover
+modal projection, local triad cancellation and conditional energy bounds.
+
+There is no fixed application-level frequency, mode-count or integer
+Sobolev-order ceiling. This unforced periodic spectral model does not
+establish global regularity, verified time evolution, or the full Clay
+problem. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
