@@ -29,6 +29,7 @@ theorem young_absorption (x y nu : ℝ) (hn : 0 < nu) :
 theorem critical_scaling (a k d : ℝ) (hk : k ≠ 0) (hd : d ≠ 0) :
     (d*a)/(d*k) = a/k := by
   field_simp [hk, hd]
+  ring
 
 end MathOS.NSCritical
 
