@@ -539,6 +539,23 @@ refinement, general weak/Sobolev compactness, bundles and geometric
 cohomology comparisons remain outstanding. New CI is pending; no prize
 theorem or canonical claim promotion is asserted.
 
+## Geometric and arithmetic cohomology, bundles and characteristic classes
+
+The [geometric-arithmetic cohomology milestone](docs/portfolio/GEOMETRIC_ARITHMETIC_COHOMOLOGY.md)
+checks finite simplicial principal cyclic covers, their transition and
+gauge cocycles, sign-line first Stiefel-Whitney classes, integral Chern
+classes of known split projective-product bundles, sparse polynomial
+exterior calculus and affine de Rham contraction, abelian curvature,
+rational simplicial cup products, finite cyclic cohomology and
+continuous finite-field Galois H^1 with a scoped Kummer comparison.
+
+Nine scoped Mathlib contracts and adversarial tests are configured for
+pinned verification. The TGA overlay records supporting capabilities
+and remaining gaps across all seven tracks. Smooth nonabelian bundles,
+global Hodge/de Rham comparison, general etale and number-field
+cohomology, and full Lean refinement remain outstanding; new CI is
+pending. No canonical proof claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
