@@ -80,23 +80,24 @@ def alpha_equal(a, b, *, profile=INIT_PROFILE):
 
 
 def match_schema(schema, target, *, profile=INIT_PROFILE):
-    """Infer closed explicit arguments for a leading forall telescope."""
+    """Infer closed arguments for a full or partial leading forall telescope."""
     _contract(profile, schema)
     _contract(profile, target)
     nodes, root = schema["nodes"], schema["root"]
-    params = []
+    params, prefixes = [], []
     while nodes[root]["op"] == "forall":
         binder = nodes[root]["binder"]
         if binder in params:
-            return None
+            break
         params.append(binder)
         root = nodes[root]["body"]
-    if not params:
-        return None
-    matches = _match(schema, root, target, metas=params, profile=profile)
-    if matches is None or any(p not in matches for p in params):
-        return None
-    return [matches[p] for p in params]
+        prefixes.append((tuple(params), root))
+    # A partial specialization may itself be universally quantified.
+    for parameters, body in reversed(prefixes):
+        matches = _match(schema, body, target, metas=parameters, profile=profile)
+        if matches is not None and all(p in matches for p in parameters):
+            return [matches[p] for p in parameters]
+    return None
 
 
 def specialize_matching(memory, target, *, profile=INIT_PROFILE):
