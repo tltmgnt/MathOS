@@ -33,6 +33,11 @@ on:
       - 'mathos/research/polynomial_analysis.py'
       - 'mathos/research/hilbert_operators.py'
       - 'mathos/research/infinite_hilbert.py'
+      - 'mathos/research/nonlinear_heat.py'
+      - 'mathos/research/elliptic_variational.py'
+      - 'tests/test_nonlinear_pde.py'
+      - 'formal/NonlinearPDE.lean'
+      - 'docs/portfolio/NONLINEAR_PDE.md'
       - 'tests/test_functional_analysis.py'
       - 'formal/FunctionalAnalysis.lean'
       - 'docs/portfolio/FUNCTIONAL_ANALYSIS.md'
@@ -144,6 +149,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_symbolic_infinite.py' -v
       - run: python -m unittest discover -s tests -p 'test_certified_analysis.py' -v
       - run: python -m unittest discover -s tests -p 'test_functional_analysis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_nonlinear_pde.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -284,5 +290,11 @@ jobs:
       - name: Replay functional analysis and fixed-point contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/FunctionalAnalysis.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay nonlinear PDE and variational contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/NonlinearPDE.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
