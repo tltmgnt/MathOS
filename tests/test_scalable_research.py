@@ -85,6 +85,8 @@ class ScalableResearch(unittest.TestCase):
 
     def test_incremental_basis_and_projection(self):
         p = chain(32)
+        # Deliberately include a redundant row so setup has measurable XOR work.
+        p["axioms"].append(eq(["x000"], 1))
         p["conclusion"] = eq(["free", "x031"], 0)
         session = WideSession(p)
         goals = [eq(["x031"], 1), eq(["free"], 0), eq(["x000"], 0)]
