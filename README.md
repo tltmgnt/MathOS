@@ -557,6 +557,25 @@ work; the existing scoped measure/compactness and functional-analysis
 modules are complementary. Python evidence is not Lean refinement;
 new CI is pending. No new Millennium Prize theorem is claimed.
 
+## Scale-critical Navier–Stokes and frequency concentration
+
+The [critical-space engine](docs/portfolio/NS_CRITICAL.md) implements
+homogeneous Fourier norms, integer dilation identities, strict critical
+small-data estimates, symbolic higher-order Gronwall bounds and
+regularity-related time integrals on replayed continuation prefixes.
+The [concentration engine](docs/portfolio/NS_CONCENTRATION.md) adds
+exact sparse dyadic shells, minimal instantaneous critical-tail cutoffs,
+conditional high-frequency absorption estimates allowing large low modes,
+and uniform high-tail bounds on certified mild-solution prefixes.
+Eight scoped Mathlib inequality contracts support these two engines.
+
+The high-tail hypothesis must hold over the whole proposed interval;
+an initial spectrum alone is not evidence of singularity exclusion.
+The documented necessary concentration condition for finite-time blowup
+is not an end-to-end Lean proof or a proof of arbitrary-data regularity.
+No fixed application-level cutoff or derivative-order ceiling is
+introduced. New CI and full formal refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
