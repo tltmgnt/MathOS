@@ -94,6 +94,8 @@ def verify_result(raw, result):
         p = normalize(raw)
         rows, names = _rows(p)
         status, cert = result["status"], result["certificate"]
+        if type(cert) is not dict:
+            return False
         if status == PROVED:
             return verify_entailment(p, cert)
         if status == INCONSISTENT:
