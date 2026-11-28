@@ -41,6 +41,14 @@ def _contract(profile, graph):
     raise ValueError("unknown theorem profile")
 
 
+_CONSTRUCTORS = {
+    "and": ("And.intro", 2),
+    "or_left": ("Or.inl", 1),
+    "or_right": ("Or.inr", 1),
+    "iff": ("Iff.intro", 2),
+}
+
+
 def _dependencies(recipe):
     if type(recipe) is not dict:
         raise ValueError("invalid proof recipe")
@@ -54,6 +62,14 @@ def _dependencies(recipe):
         if type(args) is not list or not args:
             raise ValueError("application requires theorem arguments")
         return list(dict.fromkeys(_id(x) for x in [recipe["function"], *args]))
+    if kind == "construct" and set(recipe) == {"kind", "rule", "arguments"}:
+        rule = recipe["rule"]
+        if type(rule) is not str or rule not in _CONSTRUCTORS:
+            raise ValueError("unknown proof constructor")
+        args = recipe["arguments"]
+        if type(args) is not list or len(args) != _CONSTRUCTORS[rule][1]:
+            raise ValueError("invalid constructor arguments")
+        return list(dict.fromkeys(_id(x) for x in args))
     raise ValueError("unknown proof recipe")
 
 
@@ -114,6 +130,21 @@ def _application(recipe, resolved):
         nodes.append({"op": "ascribe", "left": p, "right": t})
     nodes.append({"op": "app", "fn": roots[recipe["function"]],
                   "args": [roots[x] for x in recipe["arguments"]]})
+    return {"nodes": nodes, "root": len(nodes) - 1}
+
+
+def _construction(recipe, resolved):
+    nodes = [{"op": "const", "name": _CONSTRUCTORS[recipe["rule"]][0]}]
+    args = []
+    for rid in recipe["arguments"]:
+        item = resolved[rid]
+        if item["term"] is None:
+            raise ValueError("construction requires explicit proof terms")
+        p = _append(nodes, item["term"])
+        t = _append(nodes, item["record"]["graph"])
+        args.append(len(nodes))
+        nodes.append({"op": "ascribe", "left": p, "right": t})
+    nodes.append({"op": "app", "fn": 0, "args": args})
     return {"nodes": nodes, "root": len(nodes) - 1}
 
 
@@ -188,7 +219,8 @@ class TheoremMemory:
             raise ValueError("cross-profile proof composition is not certified")
         kind = recipe["kind"]
         term = (recipe["term"] if kind == "term" else
-                _application(recipe, resolved) if kind == "apply" else None)
+                _application(recipe, resolved) if kind == "apply" else
+                _construction(recipe, resolved) if kind == "construct" else None)
         kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
                   else {"proof_term": term})
         if profile == INIT_PROFILE:
