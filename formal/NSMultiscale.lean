@@ -5,7 +5,7 @@ namespace MathOS.NSMultiscale
 /-- Amplitude scaling cancels the inverse frequency weight. -/
 theorem critical_weight (a k d : ℝ) (hk : k ≠ 0) (hd : d ≠ 0) :
     (d*a)/(d*k) = a/k := by
-  field_simp [hk, hd]
+  field_simp [hk, hd] <;> ring
 
 /-- Time compression cancels two powers in a quartic flux scaling. -/
 theorem integrated_flux (a d : ℝ) (hd : d ≠ 0) :
