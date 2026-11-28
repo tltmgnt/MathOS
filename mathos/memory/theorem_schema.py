@@ -176,9 +176,36 @@ def generalize_pair(a, b, domain, *, profile=INIT_PROFILE):
             "instances": [[p[0] for p in holes], [p[1] for p in holes]]}
 
 
+def reflexive_schema_term(graph):
+    """Propose an explicit lambda proof for a quantified reflexive equality."""
+    nodes, root = [], graph["root"]
+    binders = []
+    while graph["nodes"][root]["op"] == "forall":
+        n = graph["nodes"][root]
+        binders.append(n)
+        root = n["body"]
+    n = graph["nodes"][root]
+    if n["op"] != "eq":
+        return None
+    # Retain original indices and wrap the open left-hand term in its
+    # original telescope. Lean decides if the right-hand term is equal.
+    _append(nodes, graph)
+    fn = len(nodes)
+    nodes.append({"op": "const", "name": "Eq.refl"})
+    nodes.append({"op": "app", "fn": fn, "args": [n["left"]]})
+    for b in reversed(binders):
+        nodes.append({"op": "lambda", "binder": b["binder"],
+                      "domain": b["domain"], "body": len(nodes)-1})
+    return {"nodes": nodes, "root": len(nodes)-1}
+
+
 def verify_generalization(memory, candidate, *, proof_term=None,
-                          strategy="intro_reflexivity", profile=INIT_PROFILE):
+                          strategy=None, profile=INIT_PROFILE):
     """A generalized conjecture must receive its own fresh proof."""
+    if proof_term is None and strategy is None:
+        proof_term = reflexive_schema_term(candidate["graph"])
+        if proof_term is None:
+            strategy = "intro_reflexivity"
     recipe = ({"kind": "term", "term": proof_term} if proof_term is not None
               else {"kind": "strategy", "strategy": strategy})
     try:
