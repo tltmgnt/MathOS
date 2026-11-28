@@ -606,6 +606,19 @@ quantized characteristic forms, arbitrary-domain compactness, global
 projective and arithmetic comparisons and full Lean refinement remain
 outstanding. New CI is pending; no canonical proof claim is promoted.
 
+## Global differential geometry and reconstruction
+
+The [global geometry milestone](docs/portfolio/GLOBAL_GEOMETRY.md)
+adds exact Levi-Civita and curvature jets for positive polynomial
+coframes, flat quotient-torus bundles from commuting holonomy, global
+Fourier Hodge decomposition and elliptic estimates, explicit product
+Einstein Ricci flow and a commuting-sector Yang-Mills heat flow.
+
+The seven-track TGA records scoped evidence and open barriers; eight
+separate pinned Lean contracts and adversarial Python tests are wired
+into CI. These explicit models do not reconstruct arbitrary manifolds,
+prove geometric compactness or solve a Millennium problem.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
