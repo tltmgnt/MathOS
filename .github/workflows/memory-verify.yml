@@ -23,6 +23,7 @@ on:
       - 'tests/test_research_frontier.py'
       - 'tests/test_research_metacognition.py'
       - 'tests/test_higher_abstraction.py'
+      - 'tests/test_mathematical_ir.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -35,6 +36,7 @@ on:
       - 'docs/portfolio/RESEARCH_FRONTIER.md'
       - 'docs/portfolio/RESEARCH_METACOGNITION.md'
       - 'docs/portfolio/HIGHER_ABSTRACTION.md'
+      - 'docs/portfolio/MATHEMATICAL_IR.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -125,6 +127,14 @@ jobs:
           path: artifacts/discovery/higher-abstraction.json
           if-no-files-found: error
           retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
+      - run: python -m mathos.memory.mathematical_ir_benchmark --output artifacts/discovery/mathematical-ir.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-mathematical-ir
+          path: artifacts/discovery/mathematical-ir.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
@@ -135,3 +145,8 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_formal_memory.py' -v
+
+      - name: Replay typed registered Lean adapter
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
