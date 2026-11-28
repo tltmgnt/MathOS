@@ -14,6 +14,10 @@ on:
       - 'mathos/research/projective_hodge.py'
       - 'mathos/research/yang_mills_engine.py'
       - 'mathos/research/finite_spectral_gap.py'
+      - 'mathos/research/poincare_engine.py'
+      - 'tests/test_poincare_engine.py'
+      - 'formal/TopologyValidation.lean'
+      - 'docs/portfolio/POINCARE_VALIDATION.md'
       - 'tests/test_yang_mills_engine.py'
       - 'formal/GaugeResearch.lean'
       - 'docs/portfolio/YANG_MILLS_RESEARCH.md'
@@ -81,6 +85,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_bsd_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_hodge_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_yang_mills_engine.py' -v
+      - run: python -m unittest discover -s tests -p 'test_poincare_engine.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -157,5 +162,11 @@ jobs:
       - name: Replay lattice gauge and spectral positivity contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/GaugeResearch.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay topological group and boundary contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/TopologyValidation.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
