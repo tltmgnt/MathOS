@@ -560,9 +560,12 @@ new CI is pending. No new Millennium Prize theorem is claimed.
 ## Scale-critical Navier–Stokes and frequency concentration
 
 The [critical-space engine](docs/portfolio/NS_CRITICAL.md) implements
-homogeneous Fourier norms, integer dilation identities, strict critical
-small-data estimates, symbolic higher-order Gronwall bounds and
-regularity-related time integrals on replayed continuation prefixes.
+exact homogeneous Fourier norms, integer dilation identities, a
+scale-invariant strict small-data condition, uniform-in-cutoff dissipation,
+full nonlinear critical majorants and symbolic higher-order Gronwall bounds.
+It integrates velocity and vorticity upper bounds on replayed continuation
+prefixes. The documented continuum argument uses uniform higher-order
+estimates and compactness.
 The [concentration engine](docs/portfolio/NS_CONCENTRATION.md) adds
 exact sparse dyadic shells, minimal instantaneous critical-tail cutoffs,
 conditional high-frequency absorption estimates allowing large low modes,
@@ -573,6 +576,8 @@ The high-tail hypothesis must hold over the whole proposed interval;
 an initial spectrum alone is not evidence of singularity exclusion.
 The documented necessary concentration condition for finite-time blowup
 is not an end-to-end Lean proof or a proof of arbitrary-data regularity.
+The critical-space diagnostics do not formally establish Prodi–Serrin or
+vorticity continuation theorems.
 No fixed application-level cutoff or derivative-order ceiling is
 introduced. New CI and full formal refinement remain outstanding.
 
