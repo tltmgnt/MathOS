@@ -23,6 +23,7 @@ from mathos.research import cyclic_bundles, characteristic_classes, polynomial_f
 from mathos.research import arithmetic_cohomology, simplicial_cup
 from mathos.research import nonabelian_forms, periodic_sobolev, torus_de_rham
 from mathos.research import riemannian_jets, global_flat_bundles, flat_hodge, geometric_flow
+from mathos.research import gh_correspondence, flat_metric_compactness, singularity_models
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -163,6 +164,8 @@ def campaign(out, workers=7):
                Path(torus_de_rham.__file__),
                Path(riemannian_jets.__file__), Path(global_flat_bundles.__file__),
                Path(flat_hodge.__file__), Path(geometric_flow.__file__),
+               Path(gh_correspondence.__file__), Path(flat_metric_compactness.__file__),
+               Path(singularity_models.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
