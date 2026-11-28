@@ -16,6 +16,8 @@ MAX_QUERIES = 64
 def verify_bridge(registry, report):
     """Replay the wide result, deterministic encoding and any SAT certificate."""
     try:
+        if type(report) is not dict or report.get("version") != "wide-xor-cnf/v1":
+            return False
         p = normalize(json.loads(report["source_statement"])["claim"])
         if report["source_statement"] != encode(KIND, p):
             return False
