@@ -19,6 +19,7 @@ on:
       - 'tests/test_xor_planner.py'
       - 'tests/test_adaptive_discovery.py'
       - 'tests/test_xor_topology.py'
+      - 'tests/test_recursive_optimization.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -27,6 +28,7 @@ on:
       - 'docs/portfolio/XOR_PLANNING.md'
       - 'docs/portfolio/ADAPTIVE_DISCOVERY.md'
       - 'docs/portfolio/XOR_TOPOLOGY.md'
+      - 'docs/portfolio/RECURSIVE_OPTIMIZATION.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -83,6 +85,14 @@ jobs:
         with:
           name: mathos-xor-topology
           path: artifacts/discovery/topology.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_recursive_optimization.py' -v
+      - run: python -m mathos.memory.optimization_benchmark --output artifacts/discovery/optimization.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-recursive-optimization
+          path: artifacts/discovery/optimization.json
           if-no-files-found: error
           retention-days: 14
       - name: Install pinned Lean 4.14.0
