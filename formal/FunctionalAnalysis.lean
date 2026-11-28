@@ -9,7 +9,7 @@ theorem operator_bound {E F : Type*} [NormedAddCommGroup E]
   A.le_opNorm x
 
 /-- The residual controls the distance to a fixed point in any metric space. -/
-theorem residual_bound {X : Type*} [MetricSpace X] {q : ℝ≥0}
+theorem residual_bound {X : Type*} [MetricSpace X] {q : NNReal}
     {T : X → X} (h : ContractingWith q T) (x y : X)
     (hy : Function.IsFixedPt T y) :
     dist x y ≤ dist x (T x) / (1 - (q : ℝ)) :=
@@ -17,7 +17,7 @@ theorem residual_bound {X : Type*} [MetricSpace X] {q : ℝ≥0}
 
 /-- Existence and uniqueness in a complete nonempty metric space. -/
 theorem fixed_point_exists_unique {X : Type*} [MetricSpace X]
-    [CompleteSpace X] [Nonempty X] {q : ℝ≥0}
+    [CompleteSpace X] [Nonempty X] {q : NNReal}
     {T : X → X} (h : ContractingWith q T) :
     ∃! x, Function.IsFixedPt T x := by
   refine ⟨ContractingWith.fixedPoint T h, h.fixedPoint_isFixedPt, ?_⟩
