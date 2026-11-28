@@ -52,7 +52,9 @@ def _hall(claim, cert):
     if encode(HALL, claim) != encode(HALL, hall_claim(n, clauses)):
         return False
     b = Meter(2_000_000, 15)
-    return check(n, clauses, cert, b) is True and normalize(n, clauses, b) == guards(cert, b)
+    return (check(n, clauses, cert, b) is True
+            and {abs(x) for g in cert["groups"] for x in g} == set(range(1, n + 1))
+            and normalize(n, clauses, b) == guards(cert, b))
 
 
 def _xor(claim, cert):
