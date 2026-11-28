@@ -41,11 +41,10 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "normalize_numbers": "intros; norm_num",
     "library_search": "intros; exact?",
     "nat_sum_induction": ("intro n\n  induction n with\n"
-                          "  | zero => simp <;> ring\n"
+                          "  | zero => norm_num [Finset.range_zero]\n"
                           "  | succ n ih =>\n"
-                          "    simp only [Nat.succ_eq_add_one, Finset.sum_range_succ]\n"
-                          "    rw [Nat.mul_add, ih]\n"
-                          "    ring"),
+                          "    simp only [Nat.succ_eq_add_one, Finset.sum_range_succ, Nat.mul_add, ih]\n"
+                          "    all_goals ring"),
 }
 _VERSION = re.compile(r"^Lean \(version 4\.14\.0(?:,|\))")
 
