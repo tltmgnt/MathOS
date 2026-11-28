@@ -6,6 +6,7 @@ from mathos.memory.knowledge import Knowledge
 from mathos.memory.abstraction_benchmark import eq, problem
 from mathos.memory.discovery_benchmark import oracle, _check_result
 from mathos.memory.research_frontier import explore_frontier
+from mathos.memory.frontier_journal import FrontierJournal
 from mathos.memory.research_metacognition import (
     MetacognitiveOptimizer, work_proxy, summarize_attempts, problem_orbit, audit_split,
 )
@@ -83,6 +84,40 @@ class ResearchMetacognition(unittest.TestCase):
             self.assertEqual(row["result"]["status"], oracle(row["problem"]))
             self.assertTrue(_check_result(row["problem"], row["result"]))
         self.assertEqual(before, self.k.memory.export())
+
+    def test_journal_restart_and_report_integrity(self):
+        p = problem("job", [eq("a", 1), eq("b", 0)], eq("ab", 1))
+        with TemporaryDirectory() as d:
+            path = str(Path(d) / "memory.db")
+            k = Knowledge(path)
+            try:
+                journal = FrontierJournal(k)
+                jid = journal.enqueue([p], max_evaluations=1)
+                self.assertEqual(jid, journal.enqueue([p], max_evaluations=1))
+                self.assertEqual(journal.jobs(), [{"id": jid, "status": "queued"}])
+            finally:
+                k.close()
+            k = Knowledge(path)
+            try:
+                journal = FrontierJournal(k)
+                before = k.memory.export()
+                self.assertEqual(journal.run_next()["id"], jid)
+                self.assertIsNone(journal.run_next())
+                self.assertEqual(journal.read_report(jid)["summary"]["verified"], 1)
+                self.assertEqual(k.memory.export(), before)
+            finally:
+                k.close()
+            k = Knowledge(path)
+            try:
+                journal = FrontierJournal(k)
+                self.assertEqual(journal.jobs(), [{"id": jid, "status": "complete"}])
+                self.assertIsNotNone(journal.read_report(jid))
+                with k.memory.db:
+                    k.memory.db.execute("UPDATE xor_frontier_job_v1 SET report='{}' WHERE id=?", (jid,))
+                with self.assertRaises(ValueError):
+                    journal.read_report(jid)
+            finally:
+                k.close()
 
     def test_frozen_paired_benchmark(self):
         report = run()
