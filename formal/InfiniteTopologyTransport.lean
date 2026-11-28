@@ -22,6 +22,16 @@ theorem weakstar_closed_ball {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     IsCompact (WeakDual.toNormedDual ⁻¹' Metric.closedBall c r) :=
   WeakDual.isCompact_closedBall c r
 
+/-- Filter convergence in the actual weak-star topology is equivalent to
+    convergence against every evaluation test, without a norm-topology assumption. -/
+theorem weakstar_filter_convergence {E A : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {l : Filter A} {f : A → WeakDual ℝ E} {x : WeakDual ℝ E} :
+    Tendsto f l (nhds x) ↔
+      ∀ y, Tendsto (fun i => topDualPairing ℝ E (f i) y) l
+        (nhds (topDualPairing ℝ E x y)) :=
+  WeakDual.tendsto_iff_forall_eval_tendsto_topDualPairing
+
 /-- A first-countable compact set supports subsequence extraction. -/
 theorem compact_subsequence {X : Type*} [TopologicalSpace X] [FirstCountableTopology X]
     {s : Set X} {u : ℕ → X} (hs : IsCompact s) (hu : ∀ n, u n ∈ s) :
@@ -73,6 +83,7 @@ end MathOS.InfiniteTopologyTransport
 #print axioms MathOS.InfiniteTopologyTransport.product_convergence
 #print axioms MathOS.InfiniteTopologyTransport.compact_cube
 #print axioms MathOS.InfiniteTopologyTransport.weakstar_closed_ball
+#print axioms MathOS.InfiniteTopologyTransport.weakstar_filter_convergence
 #print axioms MathOS.InfiniteTopologyTransport.compact_subsequence
 #print axioms MathOS.InfiniteTopologyTransport.homotopy_composition
 #print axioms MathOS.InfiniteTopologyTransport.transport_cocycle
