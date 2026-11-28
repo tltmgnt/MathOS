@@ -21,6 +21,13 @@ on:
       - 'mathos/research/theorem_benchmark.py'
       - 'mathos/research/nat_conjectures.py'
       - 'mathos/research/conjecture_lab.py'
+      - 'mathos/research/typed_grammar.py'
+      - 'mathos/research/grammar_research.py'
+      - 'mathos/research/dependent_theory.py'
+      - 'tests/test_dependent_theory.py'
+      - 'docs/portfolio/DEPENDENT_THEORY.md'
+      - 'tests/test_typed_grammar.py'
+      - 'docs/portfolio/TYPED_GRAMMAR.md'
       - 'tests/test_conjecture_lab.py'
       - 'docs/portfolio/CONJECTURE_DISCOVERY.md'
       - 'mathos/research/public_theorem_corpus.py'
@@ -104,6 +111,8 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_unified_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_theorem_benchmark.py' -v
       - run: python -m unittest discover -s tests -p 'test_conjecture_lab.py' -v
+      - run: python -m unittest discover -s tests -p 'test_typed_grammar.py' -v
+      - run: python -m unittest discover -s tests -p 'test_dependent_theory.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -204,3 +213,13 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_conjecture_lab.py' -v
+
+      - name: Replay typed grammar synthesis and theorem rule application
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_typed_grammar.py' -v
+
+      - name: Replay dependent definitions and contextual proof chains
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_dependent_theory.py' -v

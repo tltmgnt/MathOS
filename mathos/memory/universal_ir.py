@@ -14,7 +14,8 @@ INIT_CONSTANTS = frozenset({
     "True", "False", "Eq", "And", "Or", "Not", "Iff", "Exists",
     "Nat.zero", "Nat.succ", "Nat.add", "Nat.mul", "Nat.le", "Nat.lt", "LE.le",
     "Int.add", "Int.mul", "Bool.true", "Bool.false", "List.nil", "List.cons",
-    "Eq.refl", "True.intro", "And.intro", "And.left", "And.right",
+    "Eq.refl", "Eq.trans", "congrArg", "Sigma", "Sigma.mk", "Subtype", "Subtype.mk",
+    "Prod.mk", "Fin.mk", "Nat.zero_lt_succ", "True.intro", "And.intro", "And.left", "And.right",
     "Or.inl", "Or.inr", "False.elim", "Iff.intro", "Exists.intro", "id",
 })
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*\Z")
