@@ -21,7 +21,7 @@ theorem global_ball (M K B x : ℝ) (hK : 0 ≤ K)
   have hs : x^2 ≤ B^2 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr hB) (show 0 ≤ B+x by linarith)]
   have hm := mul_le_mul_of_nonneg_left hs hK
-  linarith
+  exact (add_le_add_left hm M).trans h
 
 /-- A decaying norm majorant also bounds the squared norm. -/
 theorem squared_energy_bound (x B d : ℝ) (hx : 0 ≤ x)
