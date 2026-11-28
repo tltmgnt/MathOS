@@ -680,6 +680,22 @@ ceiling is imposed. General Lp Calderón–Zygmund constants, Euclidean
 localization, weak pressure compactness and end-to-end Lean
 refinement remain outstanding. New CI is pending.
 
+## Weak pressure compactness and nonlinear continuum limits
+
+The [weak compactness engine](docs/portfolio/NS_WEAK_COMPACTNESS.md)
+computes uniform exact-Galerkin energy and negative-Sobolev time
+derivative budgets, symbolic finite-dimensional spacetime
+approximation dimensions, exact time-cell projections and
+nonlinear tensor/pressure stability estimates. It checks
+distributional momentum pairings and documents the strong-L2
+compactness argument for classical periodic weak existence.
+Five scoped Mathlib contracts support the arithmetic.
+
+No fixed application-level cutoff, time-cell count, degree or
+precision ceiling is imposed. The full weak existence argument
+is not kernel refined, and general local energy defect passage
+and suitability remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
