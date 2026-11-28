@@ -14,9 +14,11 @@ on:
       - 'tests/test_memory_verify.py'
       - 'tests/test_knowledge_integration.py'
       - 'tests/test_formal_memory.py'
+      - 'tests/test_discovery_benchmark.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
+      - 'docs/portfolio/DISCOVERY_BENCHMARK.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -35,6 +37,14 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_memory_verify.py' -v
       - run: python -m unittest discover -s tests -p 'test_knowledge_integration.py' -v
       - run: python -m unittest discover -s tests -p 'test_formal_memory.py' -v
+      - run: python -m unittest discover -s tests -p 'test_discovery_benchmark.py' -v
+      - run: python -m mathos.memory.discovery_benchmark --seed 1729 --output artifacts/discovery/transfer.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-discovery-transfer
+          path: artifacts/discovery/transfer.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
