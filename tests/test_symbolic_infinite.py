@@ -1,0 +1,114 @@
+import json
+import os
+import unittest
+
+from mathos.research import nat_conjectures as nat
+from mathos.research.symbolic_polynomials import certify,verify,theorem
+from mathos.research.symbolic_sequences import (
+    summation_certificate,verify_summation,summation_graph,prove_summation,
+)
+from mathos.memory.theorem_memory import TheoremMemory,MATHLIB_PROFILE
+from mathos.memory.universal_ir import render
+from mathos.memory.mathlib_adapter import MATHLIB_CONSTANTS
+
+
+def universe(n,*nodes):
+    return nat.universe(n,list(nodes))
+
+
+def var(i): return {"op":"var","index":i}
+def num(n): return {"op":"nat","value":n}
+def add(a,b): return {"op":"add","left":a,"right":b}
+def mul(a,b): return {"op":"mul","left":a,"right":b}
+
+
+DISTRIBUTIVE=universe(3,var(0),var(1),var(2),add(1,2),mul(0,3),
+                      mul(0,1),mul(0,2),add(5,6))
+# sum (2*i+1) = n*n
+ODD=universe(1,var(0),num(2),num(1),mul(1,0),add(3,2),mul(0,0))
+# 2 * sum (i+1) = n*(n+1)
+TRIANGULAR=universe(1,var(0),num(1),add(0,1),mul(0,2))
+
+
+class SymbolicInfiniteTests(unittest.TestCase):
+    def test_universal_identity_and_refutation(self):
+        u=DISTRIBUTIVE
+        c=certify(u,4,7)
+        self.assertEqual(c["status"],"identity")
+        self.assertTrue(verify(u,4,7,json.loads(json.dumps(c))))
+        bad=certify(u,4,5)
+        self.assertEqual(bad["status"],"counterexample")
+        self.assertTrue(verify(u,4,5,bad))
+        w=bad["witness"]
+        xs=[int(x,16) for x in w["assignment"]]
+        v=nat.values(u,xs)
+        self.assertNotEqual(v[4],v[5])
+        w["assignment"]=["0"]*3
+        self.assertFalse(verify(u,4,5,bad))
+        c["trace"][4]=[]
+        self.assertFalse(verify(u,4,7,c))
+
+    def test_symbolic_depth_and_large_exponents(self):
+        nodes=[var(0)]
+        for i in range(1,301):
+            nodes.append(mul(i-1,i-1))
+        u=nat.universe(1,nodes)
+        c=certify(u,300,300)
+        self.assertEqual(c["trace"][-1],[[[2**300],"1"]])
+        self.assertTrue(verify(u,300,300,c))
+        # 90 variables, no enumeration of the Cartesian domain.
+        u=universe(90,var(89),var(0),mul(0,1),mul(1,0))
+        self.assertTrue(verify(u,2,3,certify(u,2,3)))
+        self.assertEqual(certify(u,2,3)["status"],"identity")
+        u=universe(0,num(4),num(5))
+        self.assertTrue(verify(u,0,1,certify(u,0,1)))
+
+    def test_telescoping_and_exact_graph(self):
+        for u,p,q,k in ((ODD,4,5,1),(TRIANGULAR,2,3,2)):
+            c=summation_certificate(u,p,q,k)
+            self.assertEqual(c["status"],"telescoping")
+            self.assertTrue(verify_summation(u,p,q,k,json.loads(json.dumps(c))))
+            for n in range(15):
+                self.assertEqual(k*sum(nat.values(u,[i])[p] for i in range(n)),nat.values(u,[n])[q])
+            g=summation_graph(u,p,q,k)
+            s=render(g,allowed_constants=MATHLIB_CONSTANTS)
+            self.assertIn("«Finset».«sum»",s)
+            self.assertIn("∀",s)
+            self.assertIn("fun",s)
+            self.assertFalse(verify_summation(u,p,q,k+1,c))
+            c["base"]="1"
+            self.assertFalse(verify_summation(u,p,q,k,c))
+        fail=summation_certificate(ODD,4,5,2)
+        self.assertEqual(fail["status"],"conditions_failed")
+        self.assertTrue(verify_summation(ODD,4,5,2,fail))
+
+    def test_wrong_initial_value(self):
+        # q(n)=n+1 satisfies the increment equation for p=1,
+        # but is not the partial sum starting at zero.
+        u=universe(1,var(0),num(1),add(0,1))
+        c=summation_certificate(u,1,2)
+        self.assertEqual(c["recurrence"]["status"],"identity")
+        self.assertEqual(c["status"],"conditions_failed")
+        self.assertTrue(verify_summation(u,1,2,1,c))
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_universal_kernel_replay(self):
+        m=TheoremMemory(":memory:",mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"],timeout=60)
+        try:
+            c=certify(DISTRIBUTIVE,4,7)
+            r=theorem(m,DISTRIBUTIVE,4,7,c)
+            self.assertEqual(r["status"],"universal_identity_checked")
+            self.assertEqual(m.replay(r["proof"])["evidence"]["status"],"kernel_checked")
+            r=theorem(m,DISTRIBUTIVE,4,5,certify(DISTRIBUTIVE,4,5))
+            self.assertEqual(r["status"],"counterinstance_checked")
+            for u,p,q,k in ((ODD,4,5,1),(TRIANGULAR,2,3,2)):
+                r=prove_summation(m,u,p,q,k,summation_certificate(u,p,q,k))
+                self.assertEqual(m.replay(r["proof"])["evidence"]["status"],"kernel_checked")
+            with self.assertRaises(ValueError):
+                prove_summation(m,ODD,4,5,2,summation_certificate(ODD,4,5,2))
+        finally:
+            m.close()
+
+
+if __name__=="__main__":
+    unittest.main()
