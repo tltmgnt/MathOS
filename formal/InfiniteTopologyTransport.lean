@@ -20,7 +20,7 @@ theorem compact_cube {I : Type*} (B : ℝ) :
 theorem weakstar_closed_ball {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (c : NormedSpace.Dual ℝ E) (r : ℝ) :
     IsCompact (WeakDual.toNormedDual ⁻¹' Metric.closedBall c r) :=
-  WeakDual.isCompact_closedBall c r
+  WeakDual.isCompact_closedBall ℝ c r
 
 /-- Filter convergence in the actual weak-star topology is equivalent to
     convergence against every evaluation test, without a norm-topology assumption. -/
@@ -30,7 +30,7 @@ theorem weakstar_filter_convergence {E A : Type*}
     Tendsto f l (nhds x) ↔
       ∀ y, Tendsto (fun i => topDualPairing ℝ E (f i) y) l
         (nhds (topDualPairing ℝ E x y)) :=
-  WeakDual.tendsto_iff_forall_eval_tendsto_topDualPairing
+  _root_.tendsto_iff_forall_eval_tendsto_topDualPairing
 
 /-- A first-countable compact set supports subsequence extraction. -/
 theorem compact_subsequence {X : Type*} [TopologicalSpace X] [FirstCountableTopology X]
