@@ -419,7 +419,24 @@ There is no fixed application-level object, arrow, diagram-size or
 candidate-count cap. Universal properties are relative to the supplied
 finite ambient category. Infinite categories, higher categories, general
 theorem transport and full Lean refinement remain outstanding. New CI
-is pending.
+passed in the [PR #390 pinned verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46190420718) on its feature branch.
+
+## Symbolic infinite-domain polynomial and sequence reasoning
+
+The [symbolic infinite-domain engine](docs/portfolio/SYMBOLIC_INFINITE.md)
+normalizes natural-number polynomial DAGs exactly over the entire
+infinite domain, constructs separating natural assignments without
+Cartesian model enumeration, checks polynomial telescoping conditions,
+and generates universal partial-sum formulas for pinned Mathlib
+induction replay. Separate formal contracts cover recurrence uniqueness,
+scaled telescoping and additive maps on Nat. The verified category
+abstraction from #390 is included for integration into main.
+
+There is no fixed application-level variable, polynomial degree or
+summation-index ceiling. Polynomial expansion and backend resource
+costs remain; convergence, directed limits, metric completion, arbitrary
+infinite structures and general induction synthesis are outstanding.
+New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
