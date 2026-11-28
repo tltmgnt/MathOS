@@ -40,10 +40,12 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "nonlinear_arithmetic": "intros; nlinarith",
     "normalize_numbers": "intros; norm_num",
     "library_search": "intros; exact?",
-    "nat_sum_induction": ("intro n; induction n with\n"
+    "nat_sum_induction": ("intro n\n  induction n with\n"
                           "  | zero => simp <;> ring\n"
-                          "  | succ n ih => simp only [Finset.sum_range_succ, "
-                          "Nat.succ_eq_add_one, Nat.mul_add, ih] <;> ring"),
+                          "  | succ n ih =>\n"
+                          "    simp only [Nat.succ_eq_add_one, Finset.sum_range_succ]\n"
+                          "    rw [Nat.mul_add, ih]\n"
+                          "    ring"),
 }
 _VERSION = re.compile(r"^Lean \(version 4\.14\.0(?:,|\))")
 
