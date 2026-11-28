@@ -10,6 +10,7 @@ RUP = "rup/v1"
 HALL = "hall-guards/v1"
 XOR = "finite-xor/v1"
 LEAN = "lean-registered/v1"
+from mathos.memory.wide_xor import KIND as WIDE_XOR, verify_entailment as _wide_xor
 
 
 def encode(kind, claim):
@@ -78,7 +79,7 @@ class CheckerRegistry:
     """Only code-defined checker versions are trusted; no dynamic loading."""
     def __init__(self):
         from mathos.memory.lean_bridge import verify_registered
-        self._checkers = {RUP: _rup, HALL: _hall, XOR: _xor, LEAN: verify_registered}
+        self._checkers = {RUP: _rup, HALL: _hall, XOR: _xor, LEAN: verify_registered, WIDE_XOR: _wide_xor}
 
     def kind(self, statement):
         if type(statement) is not str or len(statement) > MAX_STATEMENT:
