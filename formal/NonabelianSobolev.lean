@@ -44,7 +44,7 @@ theorem weighted_tail {I : Type*} (s : Finset I) (w x : I → ℝ)
   exact Finset.sum_le_sum (fun i hi => mul_le_mul_of_nonneg_right (h i hi) (sq_nonneg _))
 
 /-- Elementary bound used after the L2 Cauchy-Schwarz product estimate. -/
-theorem product_error (B e a b c d : ℝ) (hB : 0 ≤ B) (he : 0 ≤ e)
+theorem product_error (B e a b c d : ℝ) (he : 0 ≤ e)
     (ha : 0 ≤ a) (hc : 0 ≤ c) (hab : a ≤ B) (hbb : b ≤ e)
     (hcb : c ≤ B) (hdb : d ≤ e) :
     a*b+c*d ≤ 2*B*e := by
