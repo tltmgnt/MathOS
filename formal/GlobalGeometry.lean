@@ -15,7 +15,6 @@ theorem holonomy_fixed {V : Type*} [AddCommGroup V]
 theorem coframe_positive {I : Type*} [Fintype I] [DecidableEq I]
     (v : I → ℝ) (i : I) (h : v i ≠ 0) :
     0 < ∑ j : I, (v j)^2 := by
-  classical
   have hi : 0 < (v i)^2 := sq_pos_of_ne_zero h
   have hs : (v i)^2 ≤ ∑ j : I, (v j)^2 :=
     Finset.single_le_sum (fun j _ => sq_nonneg (v j)) (Finset.mem_univ i)
@@ -50,7 +49,8 @@ theorem ricci_scale_positive (c λ t : ℝ) (hλ : 0 < λ)
 /-- The time derivative in the explicit Einstein scaling ansatz. -/
 theorem ricci_scale_derivative (c λ t : ℝ) :
     HasDerivAt (fun x : ℝ => c-2*λ*x) (-2*λ) t := by
-  convert (hasDerivAt_const t c).sub ((hasDerivAt_id t).const_mul (2*λ)) using 1 <;> ring
+  simpa only [mul_one, zero_sub, neg_mul] using
+    (hasDerivAt_const t c).sub ((hasDerivAt_id t).const_mul (2*λ))
 
 end MathOS.GlobalGeometry
 
