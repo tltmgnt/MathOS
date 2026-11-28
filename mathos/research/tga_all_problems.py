@@ -18,6 +18,7 @@ from mathos.research import millennium_followup_round3 as round3
 from mathos.research import millennium_followup_round4 as round4
 from mathos.research.tga_u003 import joint_gap
 from mathos.research import topological_gaps, topology_foundations
+from mathos.research import product_topology, simplicial_transport
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -150,6 +151,7 @@ def campaign(out, workers=7):
     # not an independent external attestation.
     sources = (Path(__file__), Path(round1.__file__), Path(round2.__file__), Path(round3.__file__), Path(round4.__file__),
                Path(topological_gaps.__file__), Path(topology_foundations.__file__),
+               Path(product_topology.__file__), Path(simplicial_transport.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
