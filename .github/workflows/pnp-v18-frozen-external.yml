@@ -1,0 +1,47 @@
+name: PNP v18 frozen external evaluation
+on:
+  pull_request:
+    paths:
+      - 'tests/independent_pnp_v18_external_probe.py'
+      - 'mathos/research/pnp_v18_frozen_external_manifest.json'
+      - '.github/workflows/pnp-v18-frozen-external.yml'
+      - 'docs/research/PNP_V18_FROZEN_EXTERNAL_EVALUATION.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mitchellh/go-sat
+          ref: fc0e735aff48989326f256121b5ed6fc585858c3
+          path: external-satlib
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'python-sat==1.8.dev24'
+      - run: |
+          set -euo pipefail
+          git diff --exit-code 837e2083970b9af0a873a399b9035aa474eda9fe HEAD -- 'mathos/research/*.py'
+          mkdir -p artifacts/pnp-v18-frozen-external
+          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v18-frozen-external/source.json > /dev/null
+          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v18-frozen-external/source.json --checkpoint artifacts/pnp-v18-frozen-external/scheduler.json > /dev/null
+          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-v18-frozen-external/source.json --scheduler artifacts/pnp-v18-frozen-external/scheduler.json --checkpoint artifacts/pnp-v18-frozen-external/failures.json > /dev/null
+          export PYTHONPATH=.
+          python tests/independent_pnp_v18_external_probe.py --corpus external-satlib --benchmark artifacts/pnp-v18-frozen-external/source.json --scheduler artifacts/pnp-v18-frozen-external/scheduler.json --failures artifacts/pnp-v18-frozen-external/failures.json --report artifacts/pnp-v18-frozen-external/report.json
+          python tests/independent_pnp_v18_external_probe.py --corpus external-satlib --benchmark artifacts/pnp-v18-frozen-external/source.json --scheduler artifacts/pnp-v18-frozen-external/scheduler.json --failures artifacts/pnp-v18-frozen-external/failures.json --audit artifacts/pnp-v18-frozen-external/report.json | tee artifacts/pnp-v18-frozen-external/audit.json
+          (cd artifacts/pnp-v18-frozen-external && sha256sum *.json > SHA256SUMS && sha256sum --check SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pnp-v18-frozen-external
+          path: artifacts/pnp-v18-frozen-external/
+          if-no-files-found: error
