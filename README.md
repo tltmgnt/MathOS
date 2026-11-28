@@ -305,6 +305,23 @@ MathOS has solved the six open Millennium Prize problems. Ricci flow,
 complete sphere recognition, end-to-end Lean refinement and independent
 advanced research evaluation remain outstanding. New CI is pending.
 
+## Unified Millennium research frontier
+
+The [unified research coordinator](docs/portfolio/UNIFIED_MILLENNIUM_RESEARCH.md)
+integrates nineteen exact operation contracts across all seven initial
+domain engines and the existing Lean/Mathlib theorem queue. It provides
+typed automatic routing, durable leased tasks, separately replayed domain
+evidence and formal proof admission, persistent provenance, reviewed
+cross-domain follow-ups, continuous local worker polling and an external
+JSONL evaluation runner.
+
+Domain evidence is explicitly not kernel-checked theorem evidence.
+The integration supports finite and scoped research, not arbitrary
+conjecture invention, independent held-out theorem-solving performance
+or solutions of the open Millennium problems. Full mathematical
+refinement and independently supplied advanced evaluations remain
+outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
