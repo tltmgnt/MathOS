@@ -64,7 +64,7 @@ class PartialRegularityTests(unittest.TestCase):
         check=r.threshold(u,p,"2/3","1/2",center,10**10)
         self.assertIn("candidate_is_a_suitable_weak_solution",check["unverified_premises"])
         self.assertEqual(check["status"],"candidate_only_threshold_met")
-        a=r.quantities([[monomial(1)]],[],2,1,CENTER)
+        a=r.quantities([[monomial(1)],[],[]],[],2,1,CENTER)
         self.assertEqual(unpack(a["C_upper"]),1)
 
     def test_comparison_premises(self):
