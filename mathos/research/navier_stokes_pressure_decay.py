@@ -168,3 +168,36 @@ def verify_iteration(initial_error,contraction,forcing,scale_power,decay_power,l
         return c==iteration(initial_error,contraction,forcing,scale_power,decay_power,levels)
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def polynomial_campanato(velocity,pressure,viscosity,radius,center):
+    """Uniform all-center parabolic oscillation bounds on the normalized box.
+
+    For any backward cube cylinder of radius rho<=1 contained in
+    the unit box, the oscillation from its own spacetime average
+    is bounded pointwise by rho times the reported Lipschitz constant.
+    Pressure is first put in the fixed outer cube gauge.
+    """
+    nu,r,c,v,p=pr._normalize(velocity,pressure,viscosity,radius,center)
+    p,_=pr._gauge(p)
+    def bound(f):
+        # Within the unit box every coordinate has absolute value <=1.
+        # Spatial diameter per coordinate <=2*rho, temporal <=rho^2.
+        return sum((abs(a)*(t+2*(x+y+z))
+                    for (t,x,y,z),a in f.items()),Q(0))
+    U=sum(map(bound,v),Q(0))
+    P=bound(p)
+    return {"version":"ns-polynomial-campanato/v1",
+            "velocity":[l.rows(f,True) for f in v],"pressure_gauged":l.rows(p,True),
+            "viscosity":pack(nu),"radius":pack(r),"center":[pack(x) for x in c],
+            "velocity_oscillation_factor":pack(U),"pressure_oscillation_factor":pack(P),
+            "velocity_mean_squared_factor":pack(U*U),
+            "pressure_mean_squared_factor":pack(P*P),
+            "radius_power":2,"scope":"all_contained_unit_box_cylinders_polynomial_only"}
+
+
+def verify_polynomial_campanato(velocity,pressure,viscosity,radius,center,c):
+    try:
+        return c==polynomial_campanato(velocity,pressure,viscosity,radius,center)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
