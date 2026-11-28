@@ -61,8 +61,9 @@ class PartialRegularityTests(unittest.TestCase):
                     "A_upper","E_upper","velocity_L2_moment","velocity_L4_moment","pressure_L2_moment"):
             self.assertEqual(c[key],w[key])
         self.assertEqual(c["solution_scope"],"polynomial_candidate_only")
-        self.assertIn("candidate_is_a_suitable_weak_solution",
-                      r.threshold(u,p,"2/3","1/2",center,10**10)["unverified_premises"])
+        check=r.threshold(u,p,"2/3","1/2",center,10**10)
+        self.assertIn("candidate_is_a_suitable_weak_solution",check["unverified_premises"])
+        self.assertEqual(check["status"],"candidate_only_threshold_met")
         a=r.quantities([[monomial(1)]],[],2,1,CENTER)
         self.assertEqual(unpack(a["C_upper"]),1)
 
