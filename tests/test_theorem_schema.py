@@ -48,14 +48,21 @@ class SchemaTests(unittest.TestCase):
         self.assertIsNone(match_schema(result["graph"], eq(123, 124)))
 
     def test_capture_rejected(self):
-        # forall P : Prop, forall x : Prop, P -> x
+        # forall P : Prop, True ∧ (forall x : Prop, P -> x)
         schema = graph({"op": "prop"}, {"op": "var", "binder": 0},
                        {"op": "var", "binder": 1},
                        {"op": "arrow", "left": 1, "right": 2},
                        {"op": "forall", "binder": 1, "domain": 0, "body": 3},
-                       {"op": "forall", "binder": 0, "domain": 0, "body": 4})
-        # Cannot infer a closed P from a target with an open x.
-        self.assertIsNone(match_schema(schema, identity(9)))
+                       {"op": "const", "name": "True"},
+                       {"op": "and", "left": 5, "right": 4},
+                       {"op": "forall", "binder": 0, "domain": 0, "body": 6})
+        target = graph({"op": "prop"}, {"op": "var", "binder": 9},
+                       {"op": "arrow", "left": 1, "right": 1},
+                       {"op": "forall", "binder": 9, "domain": 0, "body": 2},
+                       {"op": "const", "name": "True"},
+                       {"op": "and", "left": 4, "right": 3})
+        # P cannot be instantiated with the locally bound x.
+        self.assertIsNone(match_schema(schema, target))
 
     def test_deep_alpha_traversal(self):
         nodes = [{"op": "const", "name": "True"}]
