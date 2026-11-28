@@ -84,8 +84,8 @@ def summation_graph(u,p,q,scale=1):
     typ=emit("const",name="Nat")
     n=emit("var",binder=0)
     i=emit("var",binder=1)
-    add=emit("const",name="Nat.add")
-    mul=emit("const",name="Nat.mul")
+    add=emit("const",name="HAdd.hAdd")
+    mul=emit("const",name="HMul.hMul")
     def terms(variable):
         refs=[]
         for b in u["nodes"]:
