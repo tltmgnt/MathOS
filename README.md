@@ -454,6 +454,23 @@ rational replay, not end-to-end kernel refinement. General metric spaces,
 completion, arbitrary series and infinite-dimensional analysis remain
 outstanding. New CI is pending.
 
+## Certified functional analysis and infinite Hilbert structures
+
+The [functional analysis engine](docs/portfolio/FUNCTIONAL_ANALYSIS.md)
+certifies Euclidean operator norm bounds by exact PSD factorization,
+affine contraction and Picard residual errors, infinite square-summable
+geometric-tail vectors, exact inner products and projection errors,
+eventually constant diagonal operator norms and spectra, infinite
+fixed points and weighted Fourier coefficient energies. Five scoped
+pinned Mathlib contracts cover general operator norms, complete metric
+fixed-point existence and uniqueness, and residual bounds.
+
+There is no fixed application-level dimension, iteration, tail index
+or weight-order ceiling. Infinite vectors and operators are restricted
+symbolic families, and the rational checker is not formally refined
+end to end. General Banach spaces, arbitrary spectral measures and
+nonlinear PDE existence remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
