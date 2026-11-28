@@ -38,6 +38,10 @@ on:
       - 'mathos/research/weak_compactness.py'
       - 'mathos/research/navier_stokes_continuum.py'
       - 'mathos/research/navier_stokes_continuation.py'
+      - 'mathos/research/navier_stokes_critical.py'
+      - 'tests/test_navier_stokes_critical.py'
+      - 'formal/NSCritical.lean'
+      - 'docs/portfolio/NS_CRITICAL.md'
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
       - 'formal/NSContinuation.lean'
@@ -173,6 +177,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_measure_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuum.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuation.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
       - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
       - name: Install pinned Lean
         run: |
@@ -344,5 +349,11 @@ jobs:
       - name: Replay Navier-Stokes continuation and energy contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/NSContinuation.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay scale-critical Navier-Stokes inequalities
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/NSCritical.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
