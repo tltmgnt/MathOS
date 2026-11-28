@@ -8,6 +8,10 @@ on:
       - 'mathos/research/analytic_intervals.py'
       - 'mathos/research/riemann_engine.py'
       - 'mathos/research/navier_stokes_engine.py'
+      - 'mathos/research/bsd_engine.py'
+      - 'tests/test_bsd_engine.py'
+      - 'formal/ArithmeticGeometry.lean'
+      - 'docs/portfolio/BSD_RESEARCH.md'
       - 'tests/test_navier_stokes_engine.py'
       - 'formal/FourierNavierStokes.lean'
       - 'docs/portfolio/NAVIER_STOKES_RESEARCH.md'
@@ -63,6 +67,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_parallel_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_riemann_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_engine.py' -v
+      - run: python -m unittest discover -s tests -p 'test_bsd_engine.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -121,5 +126,11 @@ jobs:
       - name: Replay Fourier Navier-Stokes modal contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/FourierNavierStokes.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay elliptic curve arithmetic geometry contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/ArithmeticGeometry.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
