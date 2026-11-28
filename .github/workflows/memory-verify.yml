@@ -7,11 +7,16 @@ on:
       - 'mathos/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_*hall*.py'
       - 'mathosx/autonomy.py'
+      - 'mathos/research/lean_first.py'
+      - 'docs/research/LEAN_FIRST_CLAIMS.v1.json'
+      - 'formal/SATSupport.lean'
       - 'mathos/__init__.py'
       - 'tests/test_memory_verify.py'
       - 'tests/test_knowledge_integration.py'
+      - 'tests/test_formal_memory.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
+      - 'docs/portfolio/FORMAL_MEMORY.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -19,7 +24,7 @@ permissions:
 jobs:
   evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -29,3 +34,14 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p 'test_memory_verify.py' -v
       - run: python -m unittest discover -s tests -p 'test_knowledge_integration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_formal_memory.py' -v
+      - name: Install pinned Lean 4.14.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay registered Lean claims through persistent memory
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_formal_memory.py' -v
