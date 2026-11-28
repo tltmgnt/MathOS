@@ -118,7 +118,7 @@ def graph(u,c,*,assignment=None,negate=False,profile=INIT_PROFILE):
         return len(nodes)-1
     nat=emit("const",name="Nat")
     constants={op:emit("const",name=name) for op,name in
-               (("add","Nat.add"),("mul","Nat.mul"),("le","Nat.le"))}
+               (("add","Nat.add"),("mul","Nat.mul"),("le","LE.le"))}
     vars_=[emit("var",binder=i) if assignment is None else emit("nat",value=assignment[i])
            for i in range(u["variables"])]
     terms=[]
