@@ -1,0 +1,292 @@
+"""Persistent, replay-gated theorem memory for structured Lean obligations.
+
+Records are immutable content-addressed proof recipes, not assertions of truth.
+Every usable read rechecks the exact goal in the pinned backend, including
+transitive dependencies. Index matches are retrieval hints, never proofs.
+"""
+import hashlib
+import json
+import re
+import sqlite3
+from collections import Counter
+
+from mathos.memory import general_theorem, mathlib_adapter
+from mathos.memory.universal_ir import obligation
+
+INIT_PROFILE = "lean-init-4.14.0"
+MATHLIB_PROFILE = mathlib_adapter.PROFILE
+_ID = re.compile(r"[0-9a-f]{64}\Z")
+
+
+def _json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False)
+
+
+def _digest(value):
+    return hashlib.sha256(_json(value).encode("utf-8")).hexdigest()
+
+
+def _id(value):
+    if type(value) is not str or not _ID.fullmatch(value):
+        raise ValueError("invalid theorem record identity")
+    return value
+
+
+def _contract(profile, graph):
+    if profile == INIT_PROFILE:
+        return obligation(graph)
+    if profile == MATHLIB_PROFILE:
+        return mathlib_adapter.contract(graph)
+    raise ValueError("unknown theorem profile")
+
+
+def _dependencies(recipe):
+    if type(recipe) is not dict:
+        raise ValueError("invalid proof recipe")
+    kind = recipe.get("kind")
+    if kind == "term" and set(recipe) == {"kind", "term"}:
+        return []
+    if kind == "strategy" and set(recipe) == {"kind", "strategy"}:
+        return []
+    if kind == "apply" and set(recipe) == {"kind", "function", "arguments"}:
+        args = recipe["arguments"]
+        if type(args) is not list or not args:
+            raise ValueError("application requires theorem arguments")
+        return list(dict.fromkeys(_id(x) for x in [recipe["function"], *args]))
+    raise ValueError("unknown proof recipe")
+
+
+def _features(graph):
+    """Index reachable symbols and constructor types, ignoring binder labels."""
+    pending = [graph["root"]]
+    seen, features = set(), set()
+    while pending:
+        i = pending.pop()
+        if i in seen:
+            continue
+        seen.add(i)
+        node = graph["nodes"][i]
+        op = node["op"]
+        features.add("op:" + op)
+        if op == "const":
+            features.add("const:" + node["name"])
+        for key in ("left", "right", "arg", "fn", "domain", "body"):
+            if key in node:
+                pending.append(node[key])
+        pending.extend(node.get("args", []))
+    features.add("root:" + graph["nodes"][graph["root"]]["op"])
+    return features
+
+
+def _append(nodes, graph):
+    """Copy a validated closed graph, adjusting only node references."""
+    offset = len(nodes)
+    for original in graph["nodes"]:
+        node = dict(original)
+        for key in ("left", "right", "arg", "fn", "domain", "body"):
+            if key in node:
+                node[key] += offset
+        if "args" in node:
+            node["args"] = [j + offset for j in node["args"]]
+        nodes.append(node)
+    return offset + graph["root"]
+
+
+def _application(recipe, resolved):
+    """Instantiate checked closed proof terms with exact type ascriptions.
+
+    No textual substitution of variables and no introduction of axioms.
+    Tactic-only recipes are replayable but not exportable as proof terms yet.
+    """
+    nodes = []
+    roots = {}
+    for rid in [recipe["function"], *recipe["arguments"]]:
+        if rid in roots:
+            continue
+        item = resolved[rid]
+        term = item["term"]
+        if term is None:
+            raise ValueError("composition requires exportable explicit proof terms")
+        p = _append(nodes, term)
+        t = _append(nodes, item["record"]["graph"])
+        roots[rid] = len(nodes)
+        nodes.append({"op": "ascribe", "left": p, "right": t})
+    nodes.append({"op": "app", "fn": roots[recipe["function"]],
+                  "args": [roots[x] for x in recipe["arguments"]]})
+    return {"nodes": nodes, "root": len(nodes) - 1}
+
+
+class ReplayFailure(RuntimeError):
+    """A replay attempt was not kernel checked; never a refutation."""
+    def __init__(self, report):
+        self.report = report
+        super().__init__("theorem replay: " + report.get("status", "unknown"))
+
+
+class TheoremMemory:
+    """SQLite store, with no fixed record count or dependency-depth ceiling.
+
+    Single trusted writer, trusted pinned backend. Quarantine affects all
+    dependent usable reads. An index is rebuildable and is not proof evidence.
+    """
+    def __init__(self, path, *, lean=None, mathlib_root=None, timeout=None):
+        self.lean, self.mathlib_root, self.timeout = lean, mathlib_root, timeout
+        self.db = sqlite3.connect(path)
+        self.db.execute("PRAGMA foreign_keys = ON")
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS theorem_record (
+            id TEXT PRIMARY KEY, profile TEXT NOT NULL, goal_id TEXT NOT NULL,
+            body TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS theorem_exact
+            ON theorem_record(profile, goal_id, id);
+        CREATE TABLE IF NOT EXISTS theorem_feature (
+            profile TEXT NOT NULL, feature TEXT NOT NULL, id TEXT NOT NULL
+                REFERENCES theorem_record(id),
+            PRIMARY KEY(profile, feature, id)
+        );
+        CREATE TABLE IF NOT EXISTS theorem_dependency (
+            parent TEXT NOT NULL REFERENCES theorem_record(id),
+            child TEXT NOT NULL REFERENCES theorem_record(id),
+            PRIMARY KEY(parent, child)
+        );
+        CREATE INDEX IF NOT EXISTS theorem_reverse_dependency
+            ON theorem_dependency(child, parent);
+        CREATE TABLE IF NOT EXISTS theorem_quarantine (
+            id TEXT PRIMARY KEY REFERENCES theorem_record(id), reason TEXT NOT NULL
+        );
+        """)
+
+    def close(self):
+        self.db.close()
+
+    def _load(self, rid):
+        _id(rid)
+        row = self.db.execute(
+            "SELECT profile, goal_id, body FROM theorem_record WHERE id=?", (rid,)
+        ).fetchone()
+        if row is None:
+            raise ValueError("missing theorem record")
+        if self.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?", (rid,)).fetchone():
+            raise ValueError("quarantined theorem record")
+        profile, goal_id, raw = row
+        body = json.loads(raw)
+        if (type(body) is not dict or set(body) != {
+                "version", "profile", "graph", "recipe", "dependencies"}
+                or body["version"] != "theorem-memory/v1" or _digest(body) != rid
+                or body["profile"] != profile
+                or _contract(profile, body["graph"])["id"] != goal_id
+                or _dependencies(body["recipe"]) != body["dependencies"]):
+            raise ValueError("corrupt theorem identity or dependency recipe")
+        return body
+
+    def _verify(self, body, resolved):
+        profile, graph, recipe = body["profile"], body["graph"], body["recipe"]
+        claim = _contract(profile, graph)
+        if any(resolved[d]["record"]["profile"] != profile for d in body["dependencies"]):
+            raise ValueError("cross-profile proof composition is not certified")
+        kind = recipe["kind"]
+        term = (recipe["term"] if kind == "term" else
+                _application(recipe, resolved) if kind == "apply" else None)
+        kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
+                  else {"proof_term": term})
+        if profile == INIT_PROFILE:
+            report = general_theorem.check(graph, lean=self.lean, timeout=self.timeout, **kwargs)
+        elif self.mathlib_root is not None:
+            report = mathlib_adapter.check(graph, mathlib_root=self.mathlib_root,
+                                          timeout=self.timeout, **kwargs)
+        else:
+            raise ReplayFailure({"status": "unavailable", "diagnostic": "Mathlib root missing"})
+        if (report.get("status") != "kernel_checked" or
+                any(report.get(k) != v for k, v in claim.items())):
+            raise ReplayFailure(report)
+        return {"record": body, "term": term, "evidence": report}
+
+    def _resolve(self, roots):
+        """Iterative postorder replay; a shared dependency is checked once per read."""
+        resolved, active, stack = {}, set(), [(rid, None) for rid in reversed(roots)]
+        while stack:
+            rid, body = stack.pop()
+            if rid in resolved:
+                continue
+            if body is not None:
+                resolved[rid] = self._verify(body, resolved)
+                active.remove(rid)
+                continue
+            if rid in active:
+                raise ValueError("cyclic theorem dependency")
+            body = self._load(rid)
+            active.add(rid)
+            stack.append((rid, body))
+            stack.extend((d, None) for d in reversed(body["dependencies"]))
+        return resolved
+
+    def replay(self, rid):
+        item = self._resolve([rid])[rid]
+        return {"id": rid, **item}
+
+    def admit(self, graph, recipe, *, profile=INIT_PROFILE):
+        # Normalize caller-owned data before checking and storing.
+        graph, recipe = json.loads(_json(graph)), json.loads(_json(recipe))
+        claim = _contract(profile, graph)
+        deps = _dependencies(recipe)
+        body = {"version": "theorem-memory/v1", "profile": profile,
+                "graph": graph, "recipe": recipe, "dependencies": deps}
+        rid = _digest(body)
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            resolved = self._resolve(deps)
+            self._verify(body, resolved)
+            if self.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?", (rid,)).fetchone():
+                raise ValueError("cannot readmit quarantined theorem")
+            self.db.execute("INSERT OR IGNORE INTO theorem_record VALUES (?, ?, ?, ?)",
+                            (rid, profile, claim["id"], _json(body)))
+            if self._load(rid) != body:
+                raise ValueError("existing theorem record mismatch")
+            self.db.executemany("INSERT OR IGNORE INTO theorem_feature VALUES (?, ?, ?)",
+                                ((profile, f, rid) for f in _features(graph)))
+            self.db.executemany("INSERT OR IGNORE INTO theorem_dependency VALUES (?, ?)",
+                                ((rid, d) for d in deps))
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
+        return rid
+
+    def compose(self, graph, function, arguments, *, profile=INIT_PROFILE):
+        return self.admit(graph, {"kind": "apply", "function": function,
+                                  "arguments": list(arguments)}, profile=profile)
+
+    def exact_candidates(self, graph, *, profile=INIT_PROFILE):
+        claim = _contract(profile, graph)
+        rows = self.db.execute(
+            "SELECT id FROM theorem_record WHERE profile=? AND goal_id=? ORDER BY id",
+            (profile, claim["id"]))
+        yield from (rid for (rid,) in rows)
+
+    def candidates(self, graph, *, profile=INIT_PROFILE):
+        """Rank indexed overlap; this is neither unification nor equivalence."""
+        _contract(profile, graph)
+        scores = Counter()
+        for feature in _features(graph):
+            for rid, in self.db.execute(
+                    "SELECT id FROM theorem_feature WHERE profile=? AND feature=?",
+                    (profile, feature)):
+                scores[rid] += 1
+        yield from sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+    def quarantine(self, rid, reason):
+        _id(rid)
+        if type(reason) is not str or not reason.strip():
+            raise ValueError("quarantine requires a reason")
+        with self.db:
+            if self.db.execute("SELECT 1 FROM theorem_record WHERE id=?", (rid,)).fetchone() is None:
+                raise ValueError("missing theorem record")
+            self.db.execute("INSERT OR IGNORE INTO theorem_quarantine VALUES (?, ?)", (rid, reason))
+
+    def dependents(self, rid):
+        """Direct indexed reverse edges, informational until full record replay."""
+        _id(rid)
+        yield from (parent for (parent,) in self.db.execute(
+            "SELECT parent FROM theorem_dependency WHERE child=? ORDER BY parent", (rid,)))
