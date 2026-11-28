@@ -633,6 +633,24 @@ imposed. General ancient solutions, weak local energy inequalities,
 epsilon regularity and full formal refinement remain outstanding.
 New CI is pending.
 
+## Navier–Stokes epsilon-regularity quantities and partial regularity
+
+The [partial regularity engine](docs/portfolio/NS_PARTIAL_REGULARITY.md)
+normalizes Euclidean polynomial fields to viscosity-one parabolic
+cylinders, computes exact cube majorants for the classical local
+velocity, pressure and dissipation quantities, and performs outward
+dyadic square and fourth root enclosure. It supports conditional
+epsilon comparisons with explicit suitability and threshold premises,
+optional comparison error hypotheses, and disjoint equal-scale
+dissipation mass counts. Five scoped Mathlib contracts support
+the arithmetic.
+
+No fixed application-level degree, radius, precision or count ceiling
+is imposed. The supplied epsilon is not a proven universal constant,
+and finite-cell counts are not singular-set dimension estimates.
+General weak solution comparison, epsilon regularity and partial
+regularity theorems are not fully formalized. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
