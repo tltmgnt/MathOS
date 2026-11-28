@@ -40,6 +40,11 @@ on:
       - 'mathos/research/navier_stokes_continuation.py'
       - 'mathos/research/navier_stokes_critical.py'
       - 'mathos/research/navier_stokes_concentration.py'
+      - 'mathos/research/navier_stokes_cascade.py'
+      - 'mathos/research/navier_stokes_tail_barrier.py'
+      - 'tests/test_navier_stokes_cascade.py'
+      - 'formal/NSCascade.lean'
+      - 'docs/portfolio/NS_CASCADE.md'
       - 'tests/test_navier_stokes_critical.py'
       - 'tests/test_navier_stokes_concentration.py'
       - 'formal/NSCritical.lean'
@@ -184,6 +189,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_concentration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_cascade.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -362,3 +368,8 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSCritical.lean"
           lake env lean "$GITHUB_WORKSPACE/formal/NSConcentration.lean"
+
+      - name: Replay spectral transfer and dynamic tail inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCascade.lean"
