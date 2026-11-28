@@ -22,6 +22,7 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_budget_scheduler.py' -v
+          python -m unittest discover -s tests -p 'test_pnp_learned_gate.py' -v
           mkdir -p artifacts/pnp-learned-gate
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-learned-gate/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-learned-gate/source.json --checkpoint artifacts/pnp-learned-gate/scheduler.json > /dev/null
