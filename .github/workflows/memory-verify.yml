@@ -12,6 +12,10 @@ on:
       - 'formal/SATSupport.lean'
       - 'formal/CertifiedTransform.lean'
       - 'formal/OpenResearch.lean'
+      - 'formal/CircuitResearch.lean'
+      - 'mathos/research/pnp_circuit_engine.py'
+      - 'tests/test_pnp_circuit_engine.py'
+      - 'docs/portfolio/PNP_CIRCUIT_RESEARCH.md'
       - 'tests/test_open_research.py'
       - 'docs/portfolio/OPEN_RESEARCH.md'
       - 'docs/research/LEAN_TRANSFORM_CLAIMS.v1.json'
@@ -171,6 +175,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_open_research.py' -v
+      - run: python -m unittest discover -s tests -p 'test_pnp_circuit_engine.py' -v
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
@@ -198,3 +203,6 @@ jobs:
 
       - name: Kernel check generalized research lemmas
         run: lean formal/OpenResearch.lean
+
+      - name: Check circuit gate and miter semantics
+        run: lean formal/CircuitResearch.lean
