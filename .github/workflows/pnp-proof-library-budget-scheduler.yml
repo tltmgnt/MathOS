@@ -1,0 +1,36 @@
+name: PNP protected reserve adaptive scheduler v17.18
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/pnp_budget_scheduler*.py'
+      - 'tests/test_pnp_budget_scheduler.py'
+      - '.github/workflows/pnp-proof-library-budget-scheduler.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m unittest discover -s tests -p 'test_pnp_budget_scheduler.py' -v
+          mkdir -p artifacts/pnp-budget-scheduler
+          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-budget-scheduler/source.json > /dev/null
+          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-budget-scheduler/source.json --checkpoint artifacts/pnp-budget-scheduler/scheduler.json > /dev/null
+          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --checkpoint artifacts/pnp-budget-scheduler/failures.json > /dev/null
+          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --checkpoint artifacts/pnp-budget-scheduler/v17.json > /dev/null
+          python -m mathos.research.pnp_budget_scheduler_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --v17 artifacts/pnp-budget-scheduler/v17.json --checkpoint artifacts/pnp-budget-scheduler/report.json
+          python -m mathos.research.pnp_budget_scheduler_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --v17 artifacts/pnp-budget-scheduler/v17.json --audit artifacts/pnp-budget-scheduler/report.json > artifacts/pnp-budget-scheduler/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnp-budget-scheduler-evidence
+          path: artifacts/pnp-budget-scheduler/
+          if-no-files-found: ignore
