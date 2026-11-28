@@ -285,6 +285,26 @@ not quantum Yang–Mills existence, continuum reconstruction or a uniform
 physical mass gap. Full Lean refinement remains outstanding. New CI is
 pending.
 
+The [PR #376 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46184597118) passed.
+
+## Specialized Poincaré geometric topology validation
+
+The [Poincaré validation engine](docs/portfolio/POINCARE_VALIDATION.md)
+checks closed connected finite simplicial 3-manifolds through spherical
+vertex links, constructs fundamental-group presentations, replays Tietze
+generator elimination and validates all four three-dimensional bistellar
+moves. It can recognize specific 3-spheres using the already-established
+Poincaré theorem, and can reuse rational cohomology certificates from
+the Hodge research engine. Pinned Lean/Mathlib contracts cover local
+group and boundary algebra.
+
+No fixed application-level tetrahedron, generator or move-count ceiling
+is imposed. The seven initial domain-engine milestones now have
+implementations; this is infrastructure coverage, not a claim that
+MathOS has solved the six open Millennium Prize problems. Ricci flow,
+complete sphere recognition, end-to-end Lean refinement and independent
+advanced research evaluation remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
