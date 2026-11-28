@@ -4,7 +4,7 @@
 
 REMETHEON is the public-facing mathematical research and learning brand built on the **MathOS** codebase and its **TECT-X** proof-assurance toolkit. The existing GitHub repository, Python imports, research filenames, workflows and legacy project identifiers remain **MathOS / TECT-X** for compatibility.
 
-The current implementation includes TECT-X proof-gap analysis, evidence audits and **scoped** Lean verification. Temporal mathematical memory (`Remetheon Chronicle`), a unified researcher experience (`Remetheon Research`) and a student learning assistant (`Remetheon Scholar`) are **planned product experiences**, not shipped persistent memory or AI tutoring services. The brand does not imply proof of open conjectures or formalization fidelity for arbitrary informal mathematical arguments.
+The current implementation includes TECT-X proof-gap analysis, evidence audits and **scoped** Lean verification. Temporal mathematical memory (`Remetheon Chronicle`), a unified researcher experience (`Remetheon Research`) and a student learning assistant (`Remetheon Scholar`) are **planned product experiences**, not shipped hosted product services or AI tutoring services. Repository-local mathematical memory and the opt-in v2 research agenda are separate implemented backend components. The brand does not imply proof of open conjectures or formalization fidelity for arbitrary informal mathematical arguments.
 
 [REMETHEON brand and product guide](docs/brand/REMETHEON.md) · [Versioned brand identity](docs/brand/remetheon.brand.json)
 
@@ -24,6 +24,56 @@ The hosted interface requires ChatGPT sign-in and access to the private Site. It
 MathOS connects mathematical reasoning, Topological Gap Analysis Ω, DTI Ω, and HedgeOps Ω into a disciplined workflow for analyzing systems, diagnosing structural gaps, designing interventions, and learning from observed outcomes.
 
 > **Core principle:** A result becomes useful knowledge when we can check it, explain why it works, identify where it applies, and recognize where it fails.
+
+## Open-ended certified mathematical research (v2)
+
+The [open research engine](docs/portfolio/OPEN_RESEARCH.md) extends the [certified integration pipeline](docs/portfolio/CERTIFIED_INTEGRATION.md) with an opt-in symbolic research path. Its design removes predetermined numerical ceilings on finite Boolean/GF(2) input size, transformation length, parity width, candidate count and portable bundle size, rather than merely increasing the old limits.
+
+| Capability | Open research v2 |
+|---|---|
+| Symbolic SAT | Iterative DPLL, unit propagation, replayable SAT assignments and RUP refutations |
+| Linear algebra | GF(2) Gaussian elimination with model or original-row contradiction certificates |
+| Cross-representation discovery | SAT-guided affine hull construction, certified in both directions |
+| Parity reasoning | Arbitrary finite width using linear-size auxiliary XOR-gate encodings |
+| Transformation planning | Caller-proposed, arbitrary finite CNF equivalence chains with independently replayable evidence |
+| Mathematical research memory | SQLite agenda with verified per-objective records and restartable conjecture enumeration |
+| Formal foundations | Lean statements for arbitrary-length equivalence, entailment preservation and recursive parity semantics |
+
+The v2 path has no fixed six-variable, 128-clause, 768-literal, three-edge, 24-candidate or two-million-byte application-level ceiling. Mandatory full-model enumeration is replaced by symbolic methods; general SAT may still require exponential search and proof size. The existing bounded v1 APIs and immutable proof identities remain available for compatibility.
+
+### Quick start: symbolic research and persistent discovery
+
+```python
+from mathos.memory.open_research import export_bundle, verify_bundle, normalize
+from mathos.memory.open_affine import recognize, verify_recognition
+from mathos.memory.open_agenda import ResearchAgenda
+
+n = 16
+seed = [[1], [2], [1, -1]]
+
+bundle = export_bundle(n, seed, [normalize(n, seed)], [1, 2], 0)
+assert verify_bundle(bundle)
+
+report = recognize(n, seed)
+assert verify_recognition(n, seed, report)
+
+agenda = ResearchAgenda("agenda.sqlite", n, seed)
+try:
+    print(agenda.step())  # Commit one checked objective; resume on restart.
+finally:
+    agenda.close()
+```
+
+```sh
+python -m unittest discover -s tests -p 'test_open_research.py' -v
+lean formal/OpenResearch.lean
+```
+
+**Verification status:** In the [first PR #360 CI run](https://github.com/tltmgnt/MathOS/actions/runs/46176501821), the new Python regression suite and preceding memory checks passed. The new Lean check failed at the recursive gate-chain proof; formal verification of the complete new Lean file remains outstanding. Tests cover 160-variable parity, 256-variable linear systems, 40-edge chains and 46 candidate evaluations across a restart. These are designed regression cases, not an independently replicated performance benchmark.
+
+**Long-term objective:** build an extensible research system that can pursue all Millennium Prize problem domains through reusable verified mathematical knowledge, symbolic abstraction, general proof decomposition and specialized mathematical engines. The v2 implementation is currently finite Boolean/GF(2) only; general Mathlib integration, heterogeneous proof graphs, distributed search, infinite-dimensional reasoning and independent mathematical discovery remain research goals. Removing fixed software ceilings does not guarantee termination, efficient SAT solving or solutions to open problems.
+
+[Implementation and usage guide](docs/portfolio/OPEN_RESEARCH.md) · [Python source](mathos/memory/open_research.py) · [Lean source](formal/OpenResearch.lean) · [Regression suite](tests/test_open_research.py)
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -207,6 +257,7 @@ MathOS/
 │   ├── portfolio/              # scoped implementation/integration status
 │   └── releases/               # release candidate notes
 ├── mathos/                     # core, CLI, proof review and research tools
+│   └── memory/                 # verified memory and open-ended symbolic research
 ├── mathosx/                    # bounded finite proof/discovery proposals
 ├── formal/                     # Lean proof artifacts
 ├── experiments/                # arithmetic and activation experiments
@@ -218,11 +269,18 @@ MathOS/
 
 ## Status
 
-**Bounded research software and evolving specification.** Implemented modules include `mathos/core.py`, agents/CLI, EFO integration, R3B reporting, internal-reasoning experiments and TOPO406 verification tests. The broader mathematical framework remains a research proposal, and independent external validation is not yet established. These components are not a universal theorem prover or a validated measure of general intelligence. Numerical and operational claims require their scoped evidence and tests. See the evidence levels and lab evaluation path above.
+**Research software with bounded legacy paths and an opt-in open-ended finite symbolic research engine.** Implemented modules include `mathos/core.py`, agents/CLI, EFO integration, R3B reporting, internal-reasoning experiments and TOPO406 verification tests. The broader mathematical framework remains a research proposal, and independent external validation is not yet established. These components are not a universal theorem prover or a validated measure of general intelligence. Numerical and operational claims require their scoped evidence and tests. See the evidence levels and lab evaluation path above.
 
 ## Roadmap
 
 These are development and evaluation goals, not evidence of completed validation. Existing partial implementations retain their documented scope.
+
+- [x] Add opt-in symbolic Boolean/GF(2) research without fixed numerical problem-size ceilings
+- [x] Add resumable conjecture enumeration and arbitrary-length certified CNF transformation chains
+- [ ] Complete generalized Lean verification and formal refinement of executable algorithms
+- [ ] Integrate general typed mathematical obligations, Mathlib and specialized domain engines
+- [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
+- [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
 
 - [ ] Preregister a bounded lab evaluation with held-out cases and matched baselines
 - [ ] Publish outcomes, preparation costs, uncertainty, and negative results
