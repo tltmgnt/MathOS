@@ -589,6 +589,23 @@ and remaining gaps across all seven tracks. Smooth nonabelian bundles,
 global Hodge/de Rham comparison, general etale and number-field
 cohomology, and full Lean refinement remain outstanding; prior pinned CI passed. No canonical proof claim is promoted.
 
+## Nonabelian differential geometry, Sobolev compactness and global comparison
+
+The [nonabelian and global comparison milestone](docs/portfolio/NONABELIAN_SOBOLEV_COMPARISON.md)
+checks polynomial matrix connections on trivial affine bundles,
+noncommutative curvature, covariant squares, Bianchi identities, exact
+polynomial gauge covariance, unnormalized Chern-Weil trace forms and
+Chern-Simons transgression. It also provides periodic Sobolev and L2
+time-space finite-rank approximation moduli with exact Fourier-polynomial
+witnesses, and global split-torus algebraic de Rham classes, normalized
+periods, cup products and monomial pullbacks.
+
+Scoped Python evidence and nine separate pinned Lean contracts are
+integrated into the seven-track TGA campaign. General smooth bundles,
+quantized characteristic forms, arbitrary-domain compactness, global
+projective and arithmetic comparisons and full Lean refinement remain
+outstanding. New CI is pending; no canonical proof claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
