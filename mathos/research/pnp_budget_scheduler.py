@@ -77,7 +77,11 @@ def verify(n,formula,index,recipe,budget):
     return proof
 
 
-def solve(n,formula,index,budget,*,policy="adaptive"):
+def gate_bucket(features):
+    return "units%d_cores%d" % (bool(features["new_units"]),bool(features["new_cores"]))
+
+
+def solve(n,formula,index,budget,*,policy="adaptive",skip_buckets=None):
     if policy not in POLICIES:
         raise ValueError("unknown schedule")
     initial=budget.max_steps-budget.steps
@@ -88,6 +92,7 @@ def solve(n,formula,index,budget,*,policy="adaptive"):
     prefix=[]
     order=()
     features=None
+    bucket=None
     def left():
         return max(0,ceiling-budget.steps)
     def route(name,quota,fn):
@@ -102,7 +107,8 @@ def solve(n,formula,index,budget,*,policy="adaptive"):
     def output(status,**extra):
         return {"status":status,"policy":policy,"reserve":reserve,
                 "initial":initial,"attempts":attempts,"order":order,
-                "features":features,"guard_units":len(records),**extra}
+                "features":features,"guard_units":len(records),
+                **({"gate_bucket":bucket} if skip_buckets is not None else {}),**extra}
     def finish(kind,transfers,tail):
         recipe={"schema":SCHEMA,"kind":kind,"prefix":records if kind!="raw" else [],
                 "transfers":transfers,"tail":tail}
@@ -130,11 +136,17 @@ def solve(n,formula,index,budget,*,policy="adaptive"):
     # Charge identical feature computation in all arms.
     def planner(b):
         o,f=plan(n,formula,index,prefix,policy,b)
+        if skip_buckets is not None:
+            b.tick()
         return {"status":"planned","order":o,"features":f}
     p=route("plan",left(),planner)
     if p["status"]!="planned":
         return output("resource_exhausted")
     order,features=p["order"],p["features"]
+    if skip_buckets is not None:
+        bucket=gate_bucket(features)
+        if bucket in skip_buckets:
+            return output("abstained")
     for j,name in enumerate(order):
         if not left():
             break
