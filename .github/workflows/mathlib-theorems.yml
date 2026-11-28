@@ -9,6 +9,12 @@ on:
       - 'mathos/research/riemann_engine.py'
       - 'mathos/research/navier_stokes_engine.py'
       - 'mathos/research/bsd_engine.py'
+      - 'mathos/research/rational_cohomology.py'
+      - 'mathos/research/rational_ideals.py'
+      - 'mathos/research/projective_hodge.py'
+      - 'tests/test_hodge_engine.py'
+      - 'formal/HodgeResearch.lean'
+      - 'docs/portfolio/HODGE_RESEARCH.md'
       - 'tests/test_bsd_engine.py'
       - 'formal/ArithmeticGeometry.lean'
       - 'docs/portfolio/BSD_RESEARCH.md'
@@ -68,6 +74,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_riemann_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_engine.py' -v
       - run: python -m unittest discover -s tests -p 'test_bsd_engine.py' -v
+      - run: python -m unittest discover -s tests -p 'test_hodge_engine.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -132,5 +139,11 @@ jobs:
       - name: Replay elliptic curve arithmetic geometry contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/ArithmeticGeometry.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay cohomology and ideal algebra contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/HodgeResearch.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"

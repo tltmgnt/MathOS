@@ -250,7 +250,24 @@ No fixed application-level prime, scalar or local exponent ceiling
 is imposed. The engine does not determine general Mordell-Weil rank,
 analytic rank, the complete L-function or the BSD conjecture.
 The arithmetic certificates are not fully refined in Lean.
-New CI is pending.
+The [PR #373 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46183437925) passed.
+
+## Specialized Hodge conjecture algebraic and cohomological research
+
+The [Hodge research engine](docs/portfolio/HODGE_RESEARCH.md)
+provides sparse exact rational polynomial ideals, Gröbner basis certificates
+with original-generator provenance, ideal membership and nonmembership
+witnesses, finite rational cochain complexes with checked ranks and
+harmonic representatives, and explicit cycle-class calculations for
+products of complex projective spaces using their known cohomology ring.
+Pinned Lean/Mathlib contracts cover differential exactness, zero-energy
+and ideal closure principles.
+
+No fixed application-level variable count, degree or complex dimension
+ceiling is imposed. The projective-family model is a known special case,
+not an algorithm for arbitrary smooth projective varieties. General Hodge
+structures, geometric cycle-class maps and end-to-end Lean refinement
+remain outstanding. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
