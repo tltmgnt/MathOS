@@ -43,6 +43,10 @@ on:
       - 'mathos/research/navier_stokes_cascade.py'
       - 'mathos/research/navier_stokes_multiscale.py'
       - 'mathos/research/navier_stokes_localized.py'
+      - 'mathos/research/navier_stokes_partial_regularity.py'
+      - 'tests/test_navier_stokes_partial_regularity.py'
+      - 'formal/NSPartialRegularity.lean'
+      - 'docs/portfolio/NS_PARTIAL_REGULARITY.md'
       - 'mathos/research/navier_stokes_ancient.py'
       - 'tests/test_navier_stokes_localized.py'
       - 'formal/NSLocalized.lean'
@@ -201,6 +205,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_cascade.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_multiscale.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -394,3 +399,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSLocalized.lean"
+
+      - name: Replay partial regularity arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPartialRegularity.lean"
