@@ -1,0 +1,58 @@
+[
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-94.cnf",
+    "blob": "401588e654ce46cd386b9bc98a6046a5fa271c79",
+    "size": 16894
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-57.cnf",
+    "blob": "42f6a17a12558e9a97953d50542362ef5e216673",
+    "size": 16843
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-34.cnf",
+    "blob": "437469a8ef38785c049b0c8eb479f373de6878d5",
+    "size": 16849
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-42.cnf",
+    "blob": "45b3886199d24aa86747ab42d960c6c9905a009a",
+    "size": 16849
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-24.cnf",
+    "blob": "46c2dcfb21ec0c4615bb959c09b5f1fe699c598e",
+    "size": 16882
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-47.cnf",
+    "blob": "4bf657fb08dc97ec6fa13cee50dff121cfe706e2",
+    "size": 16840
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-72.cnf",
+    "blob": "4e327fea5ed971f6ecff3ed0c7d7dc5b796d5093",
+    "size": 16876
+  },
+  {
+    "group": "flat_next",
+    "expected": "sat",
+    "path": "testdata/satlib/sat-flat125-301/flat125-95.cnf",
+    "blob": "4f9f61b1e34cf98ec1908e137e5af80a90685ae9",
+    "size": 16816
+  }
+]
