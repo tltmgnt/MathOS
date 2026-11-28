@@ -9,6 +9,7 @@ MAX_STATEMENT = 4_000_000
 RUP = "rup/v1"
 HALL = "hall-guards/v1"
 XOR = "finite-xor/v1"
+LEAN = "lean-registered/v1"
 
 
 def encode(kind, claim):
@@ -76,7 +77,8 @@ def _xor(claim, cert):
 class CheckerRegistry:
     """Only code-defined checker versions are trusted; no dynamic loading."""
     def __init__(self):
-        self._checkers = {RUP: _rup, HALL: _hall, XOR: _xor}
+        from mathos.memory.lean_bridge import verify_registered
+        self._checkers = {RUP: _rup, HALL: _hall, XOR: _xor, LEAN: verify_registered}
 
     def kind(self, statement):
         if type(statement) is not str or len(statement) > MAX_STATEMENT:

@@ -21,6 +21,8 @@ class Knowledge:
     def __init__(self, path):
         self.memory = MathMemory(path)
         self.registry = CheckerRegistry()
+        from mathos.memory.lifecycle import initialize
+        initialize(self.memory.db)
 
     def close(self):
         self.memory.close()
@@ -36,6 +38,8 @@ class Knowledge:
             if lid in done:
                 return done[lid]
             active.add(lid)
+            if self.memory.db.execute("SELECT 1 FROM quarantine WHERE id=?", (lid,)).fetchone():
+                raise ValueError("quarantined record")
             row = self.memory.db.execute(
                 "SELECT statement,certificate,cert_hash,checker,family FROM lemma "
                 "WHERE id=? AND status='verified'", (lid,)).fetchone()
@@ -76,6 +80,8 @@ class Knowledge:
 
     def admit(self, statement, certificate, *, dependencies=()):
         kind = self.registry.kind(statement)
+        if self.memory.db.execute("SELECT 1 FROM quarantine WHERE id=?", (_h(statement),)).fetchone():
+            raise ValueError("quarantined statement; explicit recovery required")
         if (type(certificate) is not dict or
                 len(json.dumps(certificate, allow_nan=False)) > MAX_CERTIFICATE):
             raise ValueError("certificate size or type")
