@@ -38,3 +38,7 @@ jobs:
           name: remetheon-synthetic-demo
           path: ${{ runner.temp }}/remetheon-demo.json
           retention-days: 7
+      - name: Validate synthetic acquisition funnel
+        run: |
+          python -m unittest commercialization.acquisition.test_pipeline -v
+          python -m commercialization.acquisition.pipeline commercialization/acquisition/pipeline.synthetic.json
