@@ -1,0 +1,36 @@
+name: PNP guarded library portfolio v17.17
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/pnp_guarded_library_portfolio*.py'
+      - 'tests/test_pnp_guarded_library_portfolio.py'
+      - '.github/workflows/pnp-proof-library-guarded-portfolio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m unittest discover -s tests -p 'test_pnp_guarded_library_portfolio.py' -v
+          mkdir -p artifacts/pnp-guarded-portfolio
+          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guarded-portfolio/source.json > /dev/null
+          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guarded-portfolio/source.json --checkpoint artifacts/pnp-guarded-portfolio/scheduler.json > /dev/null
+          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --checkpoint artifacts/pnp-guarded-portfolio/failures.json > /dev/null
+          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --checkpoint artifacts/pnp-guarded-portfolio/v17.json > /dev/null
+          python -m mathos.research.pnp_guarded_library_portfolio_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --v17 artifacts/pnp-guarded-portfolio/v17.json --checkpoint artifacts/pnp-guarded-portfolio/report.json
+          python -m mathos.research.pnp_guarded_library_portfolio_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --v17 artifacts/pnp-guarded-portfolio/v17.json --audit artifacts/pnp-guarded-portfolio/report.json > artifacts/pnp-guarded-portfolio/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnp-guarded-portfolio-evidence
+          path: artifacts/pnp-guarded-portfolio/
+          if-no-files-found: ignore
