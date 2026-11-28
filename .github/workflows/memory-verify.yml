@@ -16,11 +16,13 @@ on:
       - 'tests/test_formal_memory.py'
       - 'tests/test_discovery_benchmark.py'
       - 'tests/test_xor_abstraction.py'
+      - 'tests/test_xor_planner.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
       - 'docs/portfolio/DISCOVERY_BENCHMARK.md'
       - 'docs/portfolio/XOR_ABSTRACTION.md'
+      - 'docs/portfolio/XOR_PLANNING.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -53,6 +55,14 @@ jobs:
         with:
           name: mathos-xor-abstraction
           path: artifacts/discovery/abstraction.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_xor_planner.py' -v
+      - run: python -m mathos.memory.planning_benchmark --seed 1729 --output artifacts/discovery/planning.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-xor-planning
+          path: artifacts/discovery/planning.json
           if-no-files-found: error
           retention-days: 14
       - name: Install pinned Lean 4.14.0
