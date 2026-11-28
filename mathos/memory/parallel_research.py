@@ -215,13 +215,16 @@ class ResearchQueue:
         return {"id":rid,"status":state,"proof":proof,"attempts":attempts}
 
 
-def execute_task(queue, task, memory):
-    """Run an isolated worker using a caller-owned persistent scratch memory.
+def compute_task(task, memory):
+    """Compute a candidate from a data-only leased task using scratch memory.
 
     One scratch database per worker, never the central verification store.
     Lease renewal is the caller's responsibility during long kernel calls.
     """
-    body = queue._validate(task["id"], task["body"])
+    body = task["body"]
+    if (_digest(body) != task["id"] or
+            _contract(body["profile"], body["graph"])["id"] != body["goal"]):
+        raise ValueError("corrupt task identity")
     graph, profile, method = body["graph"], body["profile"], body["method"]
     proof = None
     status = "unresolved"
@@ -253,7 +256,12 @@ def execute_task(queue, task, memory):
                     proof, status = event.get("proof"), event["status"]
                     break
     if proof is not None:
-        queue.report(task,status="candidate",root=proof,records=export_records(memory,proof))
-        return "candidate"
-    queue.report(task,status=status)
-    return status
+        return {"status":"candidate","root":proof,"records":export_records(memory,proof)}
+    return {"status":status}
+
+
+def execute_task(queue, task, memory):
+    """Compute and stage a candidate using the local queue transport."""
+    result = compute_task(task, memory)
+    queue.report(task, **result)
+    return result["status"]
