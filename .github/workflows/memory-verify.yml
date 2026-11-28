@@ -28,6 +28,7 @@ on:
       - 'tests/test_mathematical_ir.py'
       - 'tests/test_cross_domain_discovery.py'
       - 'tests/test_certified_integration.py'
+      - 'tests/test_scalable_research.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -43,6 +44,7 @@ on:
       - 'docs/portfolio/MATHEMATICAL_IR.md'
       - 'docs/portfolio/CROSS_DOMAIN_DISCOVERY.md'
       - 'docs/portfolio/CERTIFIED_INTEGRATION.md'
+      - 'docs/portfolio/SCALABLE_RESEARCH.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -155,6 +157,14 @@ jobs:
         with:
           name: mathos-certified-integration
           path: artifacts/discovery/certified-integration.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_scalable_research.py' -v
+      - run: python -m mathos.memory.scalable_research_benchmark --seed 1729 --output artifacts/discovery/scalable-research.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-scalable-research
+          path: artifacts/discovery/scalable-research.json
           if-no-files-found: error
           retention-days: 14
       - name: Install pinned Lean 4.14.0

@@ -10,13 +10,15 @@ from itertools import islice, product
 
 from mathos.memory.registry import RUP, HALL, XOR, LEAN, encode, xor_problem
 from mathos.memory.store import _h
+from mathos.memory.wide_xor import KIND as WIDE_XOR, normalize as wide_normalize
 from mathos.memory.xor_transfer import PROVED
 from mathosx import autonomy
 
 MAX_BRIDGE_VARIABLES = 6
 MAX_GRAPH_RECORDS = 64
 TYPES = {XOR: "finite-parity-entailment", RUP: "boolean-cnf-decision",
-         HALL: "hall-guard-unsatisfiability", LEAN: "registered-lean-proposition"}
+         HALL: "hall-guard-unsatisfiability", LEAN: "registered-lean-proposition",
+         WIDE_XOR: "wide-parity-entailment"}
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,9 @@ class MathematicalObject:
         if kind == XOR:
             if encode(XOR, xor_problem(claim)) != statement:
                 raise ValueError("noncanonical XOR object")
+        elif kind == WIDE_XOR:
+            if encode(WIDE_XOR, wide_normalize(claim)) != statement:
+                raise ValueError("noncanonical wide XOR object")
         elif kind == RUP:
             if (set(claim) != {"cnf", "decision"} or claim["decision"] not in ("sat", "unsat")
                     or type(claim["cnf"]) is not list
