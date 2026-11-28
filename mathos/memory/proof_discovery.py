@@ -165,6 +165,13 @@ class ProofDiscovery:
                     return {"status": "deferred", "goal": gid}
             except ValueError:
                 pass
+        # Import lazily: schema matching uses this module's subgraph extractor.
+        from mathos.memory.theorem_schema import specialize_matching
+        matched = specialize_matching(self.memory, graph, profile=self.profile)
+        if matched["status"] == "proved":
+            return self._proof(gid, matched["proof"])
+        if matched["status"] == "deferred":
+            return {"status": "deferred", "goal": gid}
         target = _contract(self.profile, graph)["goal"]
         # Snapshot candidates before writing discovery tables; index hits are
         # hints only. Stored implications can introduce additional obligations.
