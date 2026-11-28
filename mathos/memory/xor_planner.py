@@ -14,7 +14,7 @@ def _equation(key):
 
 
 def prove_planned(knowledge, raw, *, template_ids=None, max_rule_checks=MAX_RULE_CHECKS,
-                  max_depth=8, persist=False):
+                  max_depth=8, persist=False, fallback_to_cold=True):
     """Plan from actual target axioms, not from unproved intermediate assumptions.
 
     Exact variable names and RHS only. Select candidate rules automatically
@@ -50,7 +50,8 @@ def prove_planned(knowledge, raw, *, template_ids=None, max_rule_checks=MAX_RULE
     rules = []
 
     def fallback(reason):
-        return {**knowledge.prove_xor(raw, reuse=False), "mode": "cold",
+        result = knowledge.prove_xor(raw, reuse=False) if fallback_to_cold else {"search_calls": 0}
+        return {**result, "mode": "cold" if fallback_to_cold else "unavailable",
                 "source_ids": [], "plan": [], "explored_steps": len(trace),
                 "rule_checks": checks, "candidate_count": len(ids),
                 "candidate_truncated": truncated, "fallback_reason": reason}
