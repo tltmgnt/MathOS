@@ -29,6 +29,11 @@ on:
       - 'mathos/research/category_limits.py'
       - 'mathos/research/symbolic_polynomials.py'
       - 'mathos/research/symbolic_sequences.py'
+      - 'mathos/research/certified_convergence.py'
+      - 'mathos/research/polynomial_analysis.py'
+      - 'tests/test_certified_analysis.py'
+      - 'formal/CertifiedAnalysis.lean'
+      - 'docs/portfolio/CERTIFIED_ANALYSIS.md'
       - 'tests/test_symbolic_infinite.py'
       - 'formal/SymbolicInfinite.lean'
       - 'docs/portfolio/SYMBOLIC_INFINITE.md'
@@ -132,6 +137,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_finite_algebra.py' -v
       - run: python -m unittest discover -s tests -p 'test_finite_categories.py' -v
       - run: python -m unittest discover -s tests -p 'test_symbolic_infinite.py' -v
+      - run: python -m unittest discover -s tests -p 'test_certified_analysis.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -260,5 +266,11 @@ jobs:
       - name: Replay recurrence and infinite-domain algebra contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/SymbolicInfinite.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay convergence and differentiation contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/CertifiedAnalysis.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
