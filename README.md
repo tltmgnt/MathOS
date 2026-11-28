@@ -354,6 +354,24 @@ cross-domain conjecture generation, systematic term synthesis, independent
 novelty review and advanced discovery experiments remain outstanding.
 New CI is pending.
 
+## Open-ended typed symbolic grammar and theorem-rule discovery
+
+The [typed grammar research engine](docs/portfolio/TYPED_GRAMMAR.md)
+generates arbitrarily large well-sorted Nat, Bool and Prop expressions
+in finite cost layers, persists its expression DAG and dual proof/refutation
+frontier, and supports replay-checked rule specialization, implication
+application and size-decreasing equality witnesses. Unlike the earlier
+fixed term universe, the reviewed constructor grammar expands without a
+predetermined expression-size ceiling. Every generated proposition remains
+unproved until pinned Lean replay. Rule registration requires explicit
+checked theorem evidence.
+
+New CI is pending. The fixed sort/constructor catalog, caller-selected
+variable slots and explicit rule registration remain policy boundaries;
+automatic dependent type discovery and contextual rewriting are not
+implemented. The preceding conjecture lab's Nat order decidability
+repair also requires real-kernel CI confirmation.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
