@@ -4,7 +4,7 @@ Replace a narrow consumer premise by a wide-guard producer's conclusion.
 The macro is ordinary RUP, not a new inference rule.
 """
 from itertools import permutations, product
-from .pnp_proof_library import mapped, verify_certificate, canonical_structure
+from .pnp_proof_library import clause, mapped, verify_certificate, canonical_structure
 from .pnp_library_canonical import canonical
 from .pnp_library_ablation import independent_replay
 from .pnp_evidence_benchmark import digest
@@ -45,8 +45,9 @@ def compose(a,b,premise,n,e,budget):
             or any(type(x) is not int or not 0<abs(x)<=n for x in e)
             or len({abs(x) for x in e})!=len(e)):
         raise ValueError("invalid macro alignment")
-    premise=tuple(premise)
-    bg={tuple(c) for c in b["axioms"]}
+    # Compare clauses by their canonical literal order, as mapped() does.
+    premise=clause(premise)
+    bg={clause(c) for c in b["axioms"]}
     if premise not in bg or not 1<=len(premise)<=2 or mapped(a["steps"][-1],e)!=premise:
         raise ValueError("consumer premise not supplied")
     if any(len(c)<3 for c in a["axioms"]):
@@ -87,7 +88,7 @@ def build(base,budget):
             if len(new)>=PER_LEVEL or attempts>=ATTEMPT_CAP:
                 break
             b=library[j]
-            for premise in sorted({tuple(c) for c in b["axioms"] if 1<=len(c)<=2}):
+            for premise in sorted({clause(c) for c in b["axioms"] if 1<=len(c)<=2}):
                 if len(new)>=PER_LEVEL or attempts>=ATTEMPT_CAP:
                     break
                 for i in producers:
