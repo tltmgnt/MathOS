@@ -39,9 +39,13 @@ on:
       - 'mathos/research/navier_stokes_continuum.py'
       - 'mathos/research/navier_stokes_continuation.py'
       - 'mathos/research/navier_stokes_critical.py'
+      - 'mathos/research/navier_stokes_concentration.py'
       - 'tests/test_navier_stokes_critical.py'
+      - 'tests/test_navier_stokes_concentration.py'
       - 'formal/NSCritical.lean'
+      - 'formal/NSConcentration.lean'
       - 'docs/portfolio/NS_CRITICAL.md'
+      - 'docs/portfolio/NS_CONCENTRATION.md'
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
       - 'formal/NSContinuation.lean'
@@ -177,8 +181,9 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_measure_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuum.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuation.py' -v
-      - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
       - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_concentration.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -352,8 +357,8 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 
-      - name: Replay scale-critical Navier-Stokes inequalities
+      - name: Replay critical and concentration inequalities
         run: |
-          CONTRACT="$GITHUB_WORKSPACE/formal/NSCritical.lean"
           cd "$MATHOS_MATHLIB_ROOT"
-          lake env lean "$CONTRACT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCritical.lean"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSConcentration.lean"

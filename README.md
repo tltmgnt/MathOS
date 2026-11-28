@@ -540,24 +540,6 @@ is imposed. Global results are restricted to certified small-data
 conditions, not arbitrary-data regularity or singularity exclusion.
 The analytic arguments are not fully refined in Lean. New CI is pending.
 
-## Scale-critical Navier–Stokes analysis and regularity diagnostics
-
-The [critical-space engine](docs/portfolio/NS_CRITICAL.md) implements
-exact homogeneous Fourier norms, integer dilation identities, a
-scale-invariant strict small-data condition, uniform-in-cutoff
-dissipation and symbolic higher-order Gronwall bounds. It checks
-full nonlinear critical majorants and integrates velocity and
-vorticity upper bounds on replayed continuation prefixes. The
-documented continuum argument uses uniform higher-order estimates
-and compactness; four scoped Mathlib inequality contracts support
-the arithmetic.
-
-No fixed frequency or order ceiling is introduced. These are
-sufficient small-data conditions and finite-interval diagnostics,
-not a proof of arbitrary-data regularity or formal Prodi–Serrin
-and vorticity continuation theorems. End-to-end Lean refinement
-and new CI confirmation remain outstanding.
-
 ## Certified topology and topological gap analysis
 
 The [certified topology foundation](docs/portfolio/CERTIFIED_TOPOLOGY.md)
@@ -574,6 +556,30 @@ homotopy and geometric/arithmetic cohomology integration remain future
 work; the existing scoped measure/compactness and functional-analysis
 modules are complementary. Python evidence is not Lean refinement;
 new CI is pending. No new Millennium Prize theorem is claimed.
+
+## Scale-critical Navier–Stokes and frequency concentration
+
+The [critical-space engine](docs/portfolio/NS_CRITICAL.md) implements
+exact homogeneous Fourier norms, integer dilation identities, a
+scale-invariant strict small-data condition, uniform-in-cutoff dissipation,
+full nonlinear critical majorants and symbolic higher-order Gronwall bounds.
+It integrates velocity and vorticity upper bounds on replayed continuation
+prefixes. The documented continuum argument uses uniform higher-order
+estimates and compactness.
+The [concentration engine](docs/portfolio/NS_CONCENTRATION.md) adds
+exact sparse dyadic shells, minimal instantaneous critical-tail cutoffs,
+conditional high-frequency absorption estimates allowing large low modes,
+and uniform high-tail bounds on certified mild-solution prefixes.
+Eight scoped Mathlib inequality contracts support these two engines.
+
+The high-tail hypothesis must hold over the whole proposed interval;
+an initial spectrum alone is not evidence of singularity exclusion.
+The documented necessary concentration condition for finite-time blowup
+is not an end-to-end Lean proof or a proof of arbitrary-data regularity.
+The critical-space diagnostics do not formally establish Prodi–Serrin or
+vorticity continuation theorems.
+No fixed application-level cutoff or derivative-order ceiling is
+introduced. New CI and full formal refinement remain outstanding.
 
 ## Millennium Ω research assurance (proposed implementation)
 
