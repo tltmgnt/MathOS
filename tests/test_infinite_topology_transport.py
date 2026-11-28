@@ -110,7 +110,27 @@ class SimplicialTransportTests(unittest.TestCase):
         self.assertTrue(st.verify_equivalence(edge,point,[9,9],[4],[[4,4],[4,8]],[[9]],c))
         self.assertFalse(st.verify_equivalence(edge,point,[9,9],[4],[[4,8]],[[9]],c))
         with self.assertRaises(ValueError):
-            st.equivalence(CIRCLE,point,[9,9,9],[9-9],[[0,0,0],[0,1,2]],[[9]])
+            st.equivalence(CIRCLE,point,[9,9,9],[0],[[0,0,0],[0,1,2]],[[9]])
+
+    def test_contravariant_composition(self):
+        c=st.composition(CIRCLE,CIRCLE,CIRCLE,[1,0,2],[1,0,2])
+        self.assertTrue(st.verify_composition(CIRCLE,CIRCLE,CIRCLE,[1,0,2],[1,0,2],c))
+        self.assertEqual(unpack(c["degree_products"][1]["entries"][0][0]),1)
+        # The middle complex can have a strictly higher dimension.
+        c=st.composition(CIRCLE,DISK,[[7]],[0,1,2],[7,7,7])
+        self.assertTrue(st.verify_composition(CIRCLE,DISK,[[7]],[0,1,2],[7,7,7],c))
+        self.assertEqual(len(c["degree_products"]),3)
+        c["degree_products"][0]["entries"][0][0]=["0","1"]
+        self.assertFalse(st.verify_composition(CIRCLE,DISK,[[7]],[0,1,2],[7,7,7],c))
+
+    def test_tga_overlay_remains_open(self):
+        from mathos.research import topological_gaps
+        r=topological_gaps.infrastructure_report()
+        self.assertEqual(r["canonical_claim_promotions"],0)
+        self.assertEqual(r["mathematical_certification"],"NOT_CERTIFIED")
+        self.assertEqual(r["joint"]["status"],"BLOCKED")
+        self.assertEqual(r["scoped_topology_transport"]["homotopy_and_cohomology"],
+                         "mathos.research.simplicial_transport")
 
     def test_forged_prism_and_input(self):
         c=st.contiguity(DISK,DISK,[0,1,2],[0,0,0])
