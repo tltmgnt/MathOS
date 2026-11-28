@@ -105,5 +105,53 @@ class SustainabilityTests(unittest.TestCase):
         self.assertFalse(r["distribution_authorized"])
 
 
+class AllocationTests(unittest.TestCase):
+    def setUp(self):
+        from commercialization.allocation import propose
+        self.propose = propose
+        root = Path(__file__).parent
+        self.data = json.loads((root / "sustainability.synthetic.json").read_text())
+        self.policy = json.loads((root / "allocation.synthetic.json").read_text())
+
+    def test_synthetic_proposal(self):
+        r = self.propose(self.data, self.policy)
+        self.assertEqual(r["status"], "SYNTHETIC_PLAN_ONLY")
+        self.assertEqual(r["proposed_envelope_cents"], 30900)
+        self.assertEqual(r["proposed_buckets_cents"]["retained_buffer"], 9270)
+        self.assertEqual(r["proposed_discretionary_spend_cents"], 21630)
+        self.assertFalse(r["distribution_authorized"])
+        self.assertFalse(r["transfers_performed"])
+
+    def test_failed_policy_blocks_allocation(self):
+        self.data["months"][0]["compute_budget_cents"] = 0
+        r = self.propose(self.data, self.policy)
+        self.assertEqual(r["proposed_envelope_cents"], 0)
+
+    def test_commitments_and_existing_reservations(self):
+        self.policy["additional_commitments_cents"] = 10000
+        self.policy["prior_reserved_allocations_cents"] = 10000
+        self.assertEqual(self.propose(self.data, self.policy)["proposed_envelope_cents"], 10900)
+        self.policy["current_available_cash_cents"] = 350000
+        self.assertEqual(self.propose(self.data, self.policy)["proposed_envelope_cents"], 0)
+
+    def test_rounding_conserves_cash(self):
+        self.policy["max_allocation_cents"] = 101
+        r = self.propose(self.data, self.policy)
+        self.assertEqual(sum(r["proposed_buckets_cents"].values()), 101)
+
+    def test_invalid_weights_and_retention(self):
+        self.policy["weights_bps"]["retained_buffer"] = 1000
+        with self.assertRaises(ValueError):
+            self.propose(self.data, self.policy)
+        self.policy["weights_bps"]["research"] += 2000
+        with self.assertRaises(ValueError):
+            self.propose(self.data, self.policy)
+
+    def test_date_mismatch(self):
+        self.policy["as_of"] = "2026-11-29"
+        with self.assertRaises(ValueError):
+            self.propose(self.data, self.policy)
+
+
 if __name__ == "__main__":
     unittest.main()
