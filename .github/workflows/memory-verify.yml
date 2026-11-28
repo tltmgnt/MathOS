@@ -22,6 +22,7 @@ on:
       - 'tests/test_recursive_optimization.py'
       - 'tests/test_research_frontier.py'
       - 'tests/test_research_metacognition.py'
+      - 'tests/test_higher_abstraction.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -33,6 +34,7 @@ on:
       - 'docs/portfolio/RECURSIVE_OPTIMIZATION.md'
       - 'docs/portfolio/RESEARCH_FRONTIER.md'
       - 'docs/portfolio/RESEARCH_METACOGNITION.md'
+      - 'docs/portfolio/HIGHER_ABSTRACTION.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -113,6 +115,14 @@ jobs:
         with:
           name: mathos-research-metacognition
           path: artifacts/discovery/metacognition.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_higher_abstraction.py' -v
+      - run: python -m mathos.memory.higher_abstraction_benchmark --output artifacts/discovery/higher-abstraction.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-higher-abstraction
+          path: artifacts/discovery/higher-abstraction.json
           if-no-files-found: error
           retention-days: 14
       - name: Install pinned Lean 4.14.0
