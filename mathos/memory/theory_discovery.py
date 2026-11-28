@@ -92,6 +92,34 @@ def generalize_scoped(a, b, domain, *, profile=INIT_PROFILE):
             "instances": [[p[0] for p in holes], [p[1] for p in holes]]}
 
 
+def pattern_term(graph):
+    """Propose reusable equality or identity-implication lambda proofs.
+
+    These are reviewed structural templates, not inferred inference rules.
+    In both cases the exact goal must pass the kernel.
+    """
+    term = reflexive_schema_term(graph)
+    if term is not None:
+        return term
+    root, telescope = graph["root"], []
+    while graph["nodes"][root]["op"] == "forall":
+        binder = graph["nodes"][root]
+        telescope.append(binder)
+        root = binder["body"]
+    goal = graph["nodes"][root]
+    if goal["op"] != "arrow":
+        return None
+    nodes = []
+    _append(nodes, graph)
+    fresh = max((n.get("binder", -1) for n in nodes), default=-1)+1
+    nodes.append({"op":"var","binder":fresh})
+    nodes.append({"op":"lambda","binder":fresh,"domain":goal["left"],"body":len(nodes)-1})
+    for b in reversed(telescope):
+        nodes.append({"op":"lambda","binder":b["binder"],"domain":b["domain"],
+                      "body":len(nodes)-1})
+    return {"nodes":nodes,"root":len(nodes)-1}
+
+
 class TheoryDiscovery:
     """Persistent pair frontier and certified abstraction hierarchy.
 
@@ -193,7 +221,7 @@ class TheoryDiscovery:
                 return self._record(job,"skipped")
             goal = candidate["graph"]
             # Only explicit, reusable proof terms can create hierarchy edges.
-            term = reflexive_schema_term(goal)
+            term = pattern_term(goal)
             if term is None:
                 return self._record(job,"unresolved_candidate")
             existing = None
