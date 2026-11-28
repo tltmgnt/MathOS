@@ -62,7 +62,8 @@ def _verify_result(knowledge, p, result):
 
 def explore_frontier(knowledge, seeds, *, max_evaluations=MAX_EVALUATIONS,
                      max_pair_checks=MAX_PAIR_CHECKS, max_depth=MAX_DEPTH,
-                     persist=False, persistent_feedback=False, metacognition=False):
+                     persist=False, persistent_feedback=False, metacognition=False,
+                     schema_abstraction=False):
     """Select, test and recursively expand new objectives from bounded seeds.
 
     The seed conclusion guides priority; no goal is assumed. Topological
@@ -72,7 +73,7 @@ def explore_frontier(knowledge, seeds, *, max_evaluations=MAX_EVALUATIONS,
     for v, cap in ((max_evaluations, MAX_EVALUATIONS),
                    (max_pair_checks, MAX_PAIR_CHECKS), (max_depth, MAX_DEPTH)):
         _bounded(v, cap)
-    if any(type(v) is not bool for v in (persist, persistent_feedback, metacognition)):
+    if any(type(v) is not bool for v in (persist, persistent_feedback, metacognition, schema_abstraction)):
         raise ValueError("persistence flag")
     raw_seeds = list(islice(seeds, MAX_SEEDS + 1))
     if not 1 <= len(raw_seeds) <= MAX_SEEDS:
@@ -144,7 +145,11 @@ def explore_frontier(knowledge, seeds, *, max_evaluations=MAX_EVALUATIONS,
             propose(state, key, "topological-gap", 1)
         expand(state)
 
-    if metacognition:
+    if schema_abstraction:
+        from mathos.memory.higher_abstraction import SchemaOptimizer
+        optimizer = SchemaOptimizer(knowledge, persistent_feedback=persistent_feedback,
+                                    metacognition=metacognition)
+    elif metacognition:
         from mathos.memory.research_metacognition import MetacognitiveOptimizer
         optimizer = MetacognitiveOptimizer(knowledge, persistent_feedback=persistent_feedback)
     else:
