@@ -104,10 +104,26 @@ explicit stored proof terms and quarantine propagation. Every usable theorem
 read requires fresh proof replay; retrieval similarity alone is not proof.
 No fixed application-level library-size or dependency-depth cap is imposed.
 
-The new layer is opt-in, single-writer and pending its own CI verification.
+The layer is opt-in and single-writer; the [PR #363 Mathlib and theorem-memory workflow](https://github.com/tltmgnt/MathOS/actions/runs/46178308441) passed.
 Tactic-only recipes support exact reuse but not exported proof-term
 composition yet. General unification, recursive proof planning and
 distributed mathematical knowledge storage remain future work.
+
+## Recursive mathematical proof discovery
+
+The [recursive proof-discovery agenda](docs/portfolio/PROOF_DISCOVERY.md)
+automatically decomposes supported closed logical goals into intermediate
+lemmas, explores alternative disjunction routes and retrieves stored
+implications to construct additional obligations. Every admitted intermediate
+proof and final conclusion is independently replayed in Lean through the
+persistent theorem-memory layer. SQLite checkpoints preserve pending goals
+and routes across restarts without fixed application-level depth or goal-count
+ceilings. Unresolved and deferred outcomes are not mathematical refutations.
+
+This initial planner supports closed logical constructors and exact rendered
+consequent matching; quantified schema instantiation, contextual hypotheses,
+induction, generalized abstraction and distributed research remain future
+work. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -314,7 +330,9 @@ These are development and evaluation goals, not evidence of completed validation
 - [x] Check generalized Lean chain and gate lemmas
 - [ ] Formally refine the executable algorithms
 - [x] Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)
-- [x] Implement indexed persistent theorem memory and checked proof-term application (new CI pending)
+- [x] Implement indexed persistent theorem memory and checked proof-term application
+- [x] Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)
+- [ ] Extend schema instantiation, mathematical abstraction and adaptive proof search
 - [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
 - [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
