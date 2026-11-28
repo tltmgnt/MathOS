@@ -283,3 +283,43 @@ def verify_equivalence(source,target,forward,backward,source_steps,target_steps,
         return _same(c,equivalence(source,target,forward,backward,source_steps,target_steps))
     except (ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError):
         return False
+
+
+def composition(source,middle,target,first,second):
+    """Check contravariant functoriality f* g* = (g f)* on all degrees.
+
+    The intermediate harmonic bases are canonical for the oriented
+    complex. Zero degrees above each complex's dimension are padded
+    explicitly rather than truncating away a possible obstruction.
+    """
+    x,y,z=_faces(source),_faces(middle),_faces(target)
+    composite=_compose(x,y,z,first,second)
+    a=transport(source,middle,first)
+    b=transport(middle,target,second)
+    c=transport(source,target,composite)
+    n=max(len(x),len(y),len(z))
+    def get(packet,k,rows,cols):
+        if k>=len(packet["degrees"]):
+            return rc._zeros(rows,cols)
+        return _unpack_matrix(packet["degrees"][k]["induced"])
+    checks=[]
+    for k in range(n):
+        # If a complex has no simplices in degree k, its cohomology is zero.
+        def betti(packet,key):
+            ds=packet[key]["degrees"]
+            return ds[k]["betti"] if k<len(ds) else 0
+        bx,by,bz=betti(a,"source_cohomology"),betti(a,"target_cohomology"),betti(b,"target_cohomology")
+        A,B,C=get(a,k,bx,by),get(b,k,by,bz),get(c,k,bx,bz)
+        AB=rc._mul(A,B)
+        if AB!=C:
+            raise ArithmeticError("contravariant composition mismatch")
+        checks.append(rc._packed(AB))
+    return {"schema":"simplicial-cohomology-composition/v1",
+            "first":a,"second":b,"composite":c,"degree_products":checks}
+
+
+def verify_composition(source,middle,target,first,second,c):
+    try:
+        return _same(c,composition(source,middle,target,first,second))
+    except (ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError):
+        return False
