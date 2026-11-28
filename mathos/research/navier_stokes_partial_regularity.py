@@ -127,10 +127,14 @@ def threshold(velocity,pressure,viscosity,radius,center,epsilon,*,bits=64,
         D=2*(D+f)
         premises.extend(["target_is_a_suitable_weak_solution",
                          "normalized_comparison_integral_bounds_with_compatible_pressure_gauge"])
+    status="inconclusive"
+    if C+D<eps:
+        status=("candidate_only_threshold_met" if errors is None and
+                q["solution_scope"]=="polynomial_candidate_only" else "conditional_threshold_met")
     return {"version":"ns-epsilon-conditional/v1","quantities":q,"epsilon":pack(eps),
             "comparison_errors":errors,"C_upper":pack(C),"D_upper":pack(D),
             "combined_upper":pack(C+D),"unverified_premises":premises,
-            "status":"conditional_threshold_met" if C+D<eps else "inconclusive"}
+            "status":status}
 
 
 def verify_threshold(velocity,pressure,viscosity,radius,center,epsilon,c,*,bits=64,
