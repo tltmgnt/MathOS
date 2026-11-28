@@ -296,3 +296,56 @@ def verify_sphere(facets,cert):
                                     else "unresolved"))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def _move(tets,move):
+    """Local bistellar 1-4/4-1 and 2-3/3-2 moves with exact preconditions."""
+    if type(move) is not dict or set(move)!={"kind","simplex","opposite"}:
+        raise ValueError("invalid bistellar move")
+    kind=move["kind"]
+    sizes={"1-4":(4,1),"4-1":(1,4),"2-3":(3,2),"3-2":(2,3)}
+    if kind not in sizes:
+        raise ValueError("unknown move")
+    a,b=move["simplex"],move["opposite"]
+    if (type(a) is not list or type(b) is not list or (len(a),len(b))!=sizes[kind]
+            or any(type(v) is not int or v<0 for v in a+b) or len(set(a+b))!=5):
+        raise ValueError("invalid disjoint move simplices")
+    a,b=tuple(sorted(a)),tuple(sorted(b))
+    s=set(tets)
+    star={t for t in s if set(a)<=set(t)}
+    old={tuple(sorted(a+f)) for f in combinations(b,len(b)-1)}
+    new={tuple(sorted(b+f)) for f in combinations(a,len(a)-1)}
+    if star!=old or not old<=s or any(set(b)<=set(t) for t in s):
+        raise ValueError("move requires exact link and absent opposite simplex")
+    return sorted((s-old)|new)
+
+
+def transform(facets,moves):
+    """Replay a finite sequence of PL-homeomorphism-preserving moves.
+
+    Each move replaces A*boundary(B) by boundary(A)*B where B is
+    absent and link(A)=boundary(B). The input is a checked closed
+    combinatorial 3-manifold. Every resulting state is revalidated.
+    """
+    start=manifold(facets)
+    tets=tetrahedra(facets)
+    steps=[]
+    for move in moves:
+        tets=_move(tets,move)
+        checked=manifold([list(t) for t in tets])
+        steps.append({"move":{"kind":move["kind"],"simplex":move["simplex"][:],
+                              "opposite":move["opposite"][:]},"f_vector":checked["f_vector"]})
+    return {"version":"pl-bistellar/v1","start":start["tetrahedra"],"steps":steps,
+            "end":[list(t) for t in tets]}
+
+
+def verify_transform(facets,target,certificate):
+    try:
+        if (type(certificate) is not dict or set(certificate)!={"version","start","steps","end"}
+                or certificate["version"]!="pl-bistellar/v1"
+                or type(certificate["steps"]) is not list):
+            return False
+        replay=transform(facets,(s["move"] for s in certificate["steps"]))
+        return replay==certificate and replay["end"]==[list(t) for t in tetrahedra(target)]
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
