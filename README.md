@@ -529,11 +529,11 @@ The [infinite topology and invariant transport engine](docs/portfolio/INFINITE_T
 constructs quantitative nets for the countable bounded real cube,
 weak-star pairing moduli for bounded moving spikes, oriented rational
 simplicial cohomology pullbacks with explicit coboundary primitives,
-prism identities for contiguous maps, and explicit finite homotopy
+contravariant composition, prism identities for contiguous maps, and explicit finite homotopy
 equivalence witnesses with inverse induced maps.
 
-Eight scoped pinned Mathlib contracts cover arbitrary-filter product
-convergence, Tychonoff compactness, Banach-Alaoglu, compact subsequences,
+Nine scoped pinned Mathlib contracts cover arbitrary-filter product
+and weak-star convergence, Tychonoff compactness, Banach-Alaoglu, compact subsequences,
 homotopy composition and abstract cochain transport. Full Python-to-Lean
 refinement, general weak/Sobolev compactness, bundles and geometric
 cohomology comparisons remain outstanding. New CI is pending; no prize
