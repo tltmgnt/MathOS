@@ -185,6 +185,12 @@ def verify_cell(velocity,horizon,cutoff,cells,index,c):
         return False
 
 
+def _scalar_negative_norm(f,T):
+    # Preserve rational negative powers instead of Python int ** negative.
+    v={key:(a,ns._Z,ns._Z) for key,a in f.items()}
+    return _pair(v,v,T,-2)
+
+
 def nonlinear_stability(first,second,horizon,bits=64):
     """Exact pairwise tensor/pressure discrepancy and strong-L2 majorants.
 
@@ -212,8 +218,8 @@ def nonlinear_stability(first,second,horizon,bits=64):
             for key,z in G[i][j].items():
                 pressure._add(f,key,ns._neg(z))
             diffs.append(f)
-    tensor=sum((pressure._norm(f,T,-2) for f in diffs),Q(0))
-    actual=pressure._norm(p,T,-2)
+    tensor=sum((_scalar_negative_norm(f,T) for f in diffs),Q(0))
+    actual=_scalar_negative_norm(p,T)
     bound=256*E*D
     if not 0<=actual<=tensor<=bound:
         raise ArithmeticError("negative Sobolev stability failed")
