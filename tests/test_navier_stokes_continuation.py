@@ -6,6 +6,7 @@ from fractions import Fraction as Q
 from mathos.research.analytic_intervals import unpack
 from mathos.research import navier_stokes_continuation as g
 from mathos.research import navier_stokes_continuum as local
+from mathos.research import navier_stokes_vorticity as vort
 
 
 def shear(a):
@@ -88,6 +89,31 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual(attempts[-1]["step"]["horizon"],"16")
         with self.assertRaises(ValueError):
             list(g.adaptive_slab([],1,1,0,0,1,1,6))
+
+    def test_full_vorticity_balance(self):
+        c=vort.certify(SMALL,1,1)
+        self.assertEqual(unpack(c["initial_enstrophy"]),Q(1,10**8))
+        self.assertEqual(c["initial_enstrophy"],c["final_enstrophy"])
+        self.assertEqual(unpack(c["viscous_dissipation"]),Q(2,10**8))
+        self.assertEqual(c["viscous_dissipation"],c["defect_pairing"])
+        self.assertEqual(c["stretching"],[])
+        self.assertTrue(vort.verify(SMALL,1,1,c))
+        # Interacting, genuinely three-dimensional modes, including imaginary
+        # coefficients created by the nonlinear Taylor step.
+        initial=SMALL+[
+            {"k":[0,k,0],"j":0,"u":[["1/5000",0],[0,0],["1/2000",0]]}
+            for k in (-1,1)
+        ]+[
+            {"k":[0,0,k],"j":0,"u":[["1/2000",0],["1/3000",0],[0,0]]}
+            for k in (-1,1)
+        ]
+        v=local.taylor(initial,1,1)
+        c=vort.certify(v,1,"1/16")
+        self.assertTrue(c["stretching"])
+        self.assertEqual(unpack(c["transport_pairing"]),0)
+        self.assertTrue(vort.verify(v,1,"1/16",json.loads(json.dumps(c))))
+        c["curl_residual"]=[]
+        self.assertFalse(vort.verify(v,1,"1/16",c))
 
     def test_long_chain_and_high_order(self):
         plan=[step([],T=1,R="1/100",H=6) for _ in range(80)]
