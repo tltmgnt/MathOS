@@ -62,7 +62,7 @@ def _verify_result(knowledge, p, result):
 
 def explore_frontier(knowledge, seeds, *, max_evaluations=MAX_EVALUATIONS,
                      max_pair_checks=MAX_PAIR_CHECKS, max_depth=MAX_DEPTH,
-                     persist=False, persistent_feedback=False):
+                     persist=False, persistent_feedback=False, metacognition=False):
     """Select, test and recursively expand new objectives from bounded seeds.
 
     The seed conclusion guides priority; no goal is assumed. Topological
@@ -72,7 +72,7 @@ def explore_frontier(knowledge, seeds, *, max_evaluations=MAX_EVALUATIONS,
     for v, cap in ((max_evaluations, MAX_EVALUATIONS),
                    (max_pair_checks, MAX_PAIR_CHECKS), (max_depth, MAX_DEPTH)):
         _bounded(v, cap)
-    if type(persist) is not bool or type(persistent_feedback) is not bool:
+    if any(type(v) is not bool for v in (persist, persistent_feedback, metacognition)):
         raise ValueError("persistence flag")
     raw_seeds = list(islice(seeds, MAX_SEEDS + 1))
     if not 1 <= len(raw_seeds) <= MAX_SEEDS:
@@ -144,7 +144,11 @@ def explore_frontier(knowledge, seeds, *, max_evaluations=MAX_EVALUATIONS,
             propose(state, key, "topological-gap", 1)
         expand(state)
 
-    optimizer = RecursiveOptimizer(knowledge, persistent_feedback=persistent_feedback)
+    if metacognition:
+        from mathos.memory.research_metacognition import MetacognitiveOptimizer
+        optimizer = MetacognitiveOptimizer(knowledge, persistent_feedback=persistent_feedback)
+    else:
+        optimizer = RecursiveOptimizer(knowledge, persistent_feedback=persistent_feedback)
     records = []
     while len(records) < max_evaluations:
         active = [s for s in states if s["pending"]]
