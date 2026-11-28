@@ -5,7 +5,6 @@ Weak convergence of moving-coordinate perturbations is certified for
 all l2 tests mathematically, with computable moduli for represented tests.
 """
 from fractions import Fraction
-from itertools import product
 from math import isqrt
 from mathos.research.analytic_intervals import rational,pack,unpack
 from mathos.research.infinite_hilbert import _vector,_vrecord,_entry,_norm,tail_modulus,fourier_energy
@@ -67,8 +66,16 @@ def centers(energy,order,epsilon,c):
     if not verify_compactness(energy,order,epsilon,c):
         raise ValueError("invalid net certificate")
     N,m,h=c["dimension"],c["grid_radius"],unpack(c["spacing"])
-    for indices in product(range(-m,m+1),repeat=N):
+    indices=[-m]*N
+    while True:
         yield [pack(i*h) for i in indices]
+        j=N-1
+        while j>=0 and indices[j]==m:
+            indices[j]=-m
+            j-=1
+        if j<0:
+            return
+        indices[j]+=1
 
 
 def locate(v,energy,order,epsilon,c):
