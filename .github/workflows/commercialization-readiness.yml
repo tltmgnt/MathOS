@@ -27,7 +27,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run readiness and synthetic demo tests
-        run: python -m unittest commercialization.test_readiness commercialization.test_demo -v
+        run: python -m unittest commercialization.test_readiness commercialization.test_demo commercialization.test_reconcile -v
+      - name: Reconcile synthetic transactions
+        run: python -m commercialization.reconcile commercialization/ledger.synthetic.json
       - name: Generate and replay synthetic evidence
         run: |
           python -m commercialization.demo > "$RUNNER_TEMP/remetheon-demo.json"
