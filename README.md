@@ -370,7 +370,23 @@ New CI is pending. The fixed sort/constructor catalog, caller-selected
 variable slots and explicit rule registration remain policy boundaries;
 automatic dependent type discovery and contextual rewriting are not
 implemented. The preceding conjecture lab's Nat order decidability
-repair also requires real-kernel CI confirmation.
+repair passed [real-kernel CI](https://github.com/tltmgnt/MathOS/actions/runs/46188176899); the [grammar workflow](https://github.com/tltmgnt/MathOS/actions/runs/46188394889) passed on its feature branch.
+
+## Dependent mathematical theory construction
+
+The [dependent theory engine](docs/portfolio/DEPENDENT_THEORY.md)
+provides immutable typed inline definitions, checked inhabitant synthesis
+for caller-supplied dependent function types (including finite-index
+families), and dependency-preserving contextual equality and transitivity
+recipes. Definitions and equality proofs replay in pinned Lean; portable
+proof exchange and quarantine use the existing theorem-memory contracts.
+The prior open-ended grammar implementation is included for integration
+into main.
+
+These are checked inline structures, not new trusted Lean declarations
+or automatic discovery of arbitrary dependent types. Contextual equality
+currently uses closed nondependent functions and explicit proof terms.
+New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
