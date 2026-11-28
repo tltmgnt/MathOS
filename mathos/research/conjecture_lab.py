@@ -72,7 +72,7 @@ class ConjectureLab:
         self.u=nat._read(universe)
         # Validate the profile even before generating the first relation.
         _contract(profile,{"nodes":[{"op":"const","name":"True"}],"root":0})
-        self.project=_digest({"version":"nat-cegis/v1","name":name,
+        self.project=_digest({"version":"nat-cegis/v2","name":name,
                               "profile":profile,"universe":self.u})
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS conjecture_sample (
@@ -204,8 +204,10 @@ class ConjectureLab:
                     proof=self.memory.admit(instance,{"kind":"strategy","strategy":"decide"},
                                             profile=self.profile)
                     self._checked(proof,instance)
-                except (ReplayFailure,ValueError):
-                    return self._record(rid,"deferred",witness=a)
+                except ReplayFailure as exc:
+                    return {**self._record(rid,"deferred",witness=a),"diagnostic":exc.report}
+                except ValueError as exc:
+                    return {**self._record(rid,"deferred",witness=a),"diagnostic":str(exc)}
                 return self._record(rid,"counterinstance_checked",proof=proof,witness=a)
         if novelty is None:
             novelty=screen(self.memory,goal,profile=self.profile)
