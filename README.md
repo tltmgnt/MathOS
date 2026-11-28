@@ -647,6 +647,22 @@ compactness extraction, PDE epsilon-regularity, energy quantization
 and end-to-end Lean refinement remain outstanding. No canonical proof
 claim is promoted.
 
+## Nonlinear PDE energy methods and regularity
+
+The [PDE energy milestone](docs/portfolio/PDE_ENERGY_REGULARITY.md)
+adds full Fourier-time local energy identities with pressure and
+residual work, an independent periodic H1 small-data continuation
+criterion, conditional endpoint Serrin and relative-energy estimates,
+exact Fourier Sobolev interpolation, and commuting-sector Yang-Mills
+energy dissipation.
+
+Three engines, ten regression methods and seven scoped Lean contracts
+are wired into pinned CI and the seven-track gap overlay. Classical
+local existence and continuation remain stated dependencies; arbitrary
+large-data regularity, suitable weak solution partial regularity,
+general gauge flow and full formal refinement remain outstanding.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
