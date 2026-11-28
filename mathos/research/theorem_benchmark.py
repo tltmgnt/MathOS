@@ -9,7 +9,6 @@ import json
 import math
 import time
 from collections import Counter
-from pathlib import Path
 
 from mathos.memory.theorem_memory import (
     TheoremMemory, ReplayFailure, _contract, _digest, _json,
@@ -64,9 +63,9 @@ def validate_corpus(corpus):
         # be trivially moved across the split.
         opposite="test" if c["split"]=="train" else "train"
         for other in previous.get((c["profile"],opposite),[]):
-            if (alpha_equal(c["graph"],other,c["profile"]) or
-                    alpha_equal(negation(c["graph"]),other,c["profile"]) or
-                    alpha_equal(c["graph"],negation(other),c["profile"])):
+            if (alpha_equal(c["graph"],other,profile=c["profile"]) or
+                    alpha_equal(negation(c["graph"]),other,profile=c["profile"]) or
+                    alpha_equal(c["graph"],negation(other),profile=c["profile"])):
                 raise ValueError("alpha-equivalent or negated split leakage")
         previous.setdefault((c["profile"],c["split"]),[]).append(c["graph"])
         ids[c["id"]]=c
