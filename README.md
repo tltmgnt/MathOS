@@ -91,8 +91,23 @@ real, complex and rational-number identities. The reviewed constant
 vocabulary can grow; this is not yet a general mathematical domain engine.
 
 See the setup guide and [dedicated verification workflow](.github/workflows/mathlib-theorems.yml).
-The new Mathlib execution is pending CI. No open-problem theorem, independent
+The [PR #362 Mathlib workflow](https://github.com/tltmgnt/MathOS/actions/runs/46177738431) completed successfully. No open-problem theorem, independent
 mathematical novelty, or universal proof-search capability is claimed.
+
+## Persistent mathematical theorem intelligence
+
+The [indexed theorem-memory layer](docs/portfolio/THEOREM_MEMORY.md)
+stores content-addressed general theorem graphs and replayable proof recipes
+in SQLite, with exact-goal and structural-symbol indexes. It supports pinned
+Lean/Mathlib replay, transitive dependency verification, checked application of
+explicit stored proof terms and quarantine propagation. Every usable theorem
+read requires fresh proof replay; retrieval similarity alone is not proof.
+No fixed application-level library-size or dependency-depth cap is imposed.
+
+The new layer is opt-in, single-writer and pending its own CI verification.
+Tactic-only recipes support exact reuse but not exported proof-term
+composition yet. General unification, recursive proof planning and
+distributed mathematical knowledge storage remain future work.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -299,6 +314,7 @@ These are development and evaluation goals, not evidence of completed validation
 - [x] Check generalized Lean chain and gate lemmas
 - [ ] Formally refine the executable algorithms
 - [x] Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)
+- [x] Implement indexed persistent theorem memory and checked proof-term application (new CI pending)
 - [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
 - [ ] Evaluate on independent unseen advanced theorems across Millennium research domains

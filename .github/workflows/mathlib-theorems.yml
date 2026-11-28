@@ -5,6 +5,9 @@ on:
       - 'mathos/memory/universal_ir.py'
       - 'mathos/memory/general_theorem.py'
       - 'mathos/memory/mathlib_adapter.py'
+      - 'mathos/memory/theorem_memory.py'
+      - 'tests/test_theorem_memory.py'
+      - 'docs/portfolio/THEOREM_MEMORY.md'
       - 'mathos/research/lean_first.py'
       - 'tests/test_universal_ir.py'
       - 'tests/test_mathlib_adapter.py'
@@ -26,6 +29,7 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p 'test_universal_ir.py' -v
       - run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
+      - run: python -m unittest discover -s tests -p 'test_theorem_memory.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -44,3 +48,8 @@ jobs:
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
+
+      - name: Replay persisted theorem recipes and actual proof composition
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_theorem_memory.py' -v
