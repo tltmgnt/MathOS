@@ -134,7 +134,9 @@ class AdaptiveDiscovery:
             name))
 
     def prove(self, raw, *, persist=False, max_mappings=MAX_MAPPINGS,
-              max_checks=MAX_CHECKS, max_depth=8):
+              max_checks=MAX_CHECKS, max_depth=8, topology=False):
+        if type(topology) is not bool:
+            raise ValueError("topology flag")
         target = xor_problem(raw)
         target_id = _h(encode(XOR, target))
         hit = self.knowledge.lookup(target_id)
@@ -164,7 +166,19 @@ class AdaptiveDiscovery:
             if success:
                 return {**result, "mode": route, "route_attempts": attempts,
                         "candidate_truncated": truncated}
-        # Neither reuse route is allowed to call the cold solver.
+        if topology:
+            from mathos.memory.xor_topology import prove_gap
+            result = prove_gap(self.knowledge, raw, template_ids=ids, persist=persist)
+            success = result.get("status") == PROVED
+            attempts.append({"route": "gap-plan", "hit": success,
+                             "rule_checks": result["rule_checks"],
+                             "pair_checks": result["pair_checks"],
+                             "reason": result.get("reason"),
+                             "frontier_feedback": result["frontier_feedback"]})
+            if success:
+                return {**result, "route_attempts": attempts,
+                        "candidate_truncated": truncated}
+        # No reuse route is allowed to call the cold solver.
         result = self.knowledge.prove_xor(raw, reuse=persist)
         return {**result, "mode": "cold", "route_attempts": attempts,
                 "candidate_truncated": truncated}
