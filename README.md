@@ -504,7 +504,41 @@ There are no fixed application-level partition, precision, grid
 dimension or index ceilings. The numerical evidence is not an
 end-to-end Lean proof of compactness. General measures, arbitrary
 weak subsequence extraction and nonlinear Galerkin-to-continuum
-convergence remain outstanding. New CI is pending.
+convergence remain outstanding. The [PR #395 pinned verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46194228415) passed.
+
+## Quantitative Galerkin-to-continuum Navier–Stokes reasoning
+
+The [Galerkin continuum engine](docs/portfolio/GALERKIN_CONTINUUM.md)
+constructs full projected Fourier/time-polynomial residuals for
+three-dimensional periodic incompressible Navier–Stokes, checks local
+infinite Wiener-space contraction conditions, and certifies uniform
+strong convergence of exact cubic Galerkin trajectories on the common
+time horizon. It provides explicit rational tail-error bounds and
+cutoff moduli without materializing the Fourier cube. Five scoped
+pinned Mathlib contracts cover comparison and tail inequalities.
+
+No fixed application-level cutoff, degree or precision ceiling is
+introduced. These are sufficient local conditions with documented
+analytic dependencies, not end-to-end Lean PDE proofs. General weak
+compactness, global continuation and Millennium regularity remain
+outstanding. New CI is pending.
+
+## Robust Navier–Stokes continuation and global small-data research
+
+The [continuation engine](docs/portfolio/NS_CONTINUATION.md) propagates
+certified endpoint uncertainty through contiguous time slabs, proposes
+adaptive shorter slabs, and checks a sufficient infinite-horizon
+mean-zero small-data condition with exponential Wiener-norm decay.
+It can attach a global tail to a replayed finite continuation chain.
+Exact Fourier-time vorticity and integrated enstrophy balances retain
+all vortex stretching and curl-residual terms. Conditional kinetic
+energy and dissipation estimates and five scoped pinned Mathlib
+contracts support the research path.
+
+No fixed application-level slab count, frequency or weight ceiling
+is imposed. Global results are restricted to certified small-data
+conditions, not arbitrary-data regularity or singularity exclusion.
+The analytic arguments are not fully refined in Lean. New CI is pending.
 
 ## Certified topology and topological gap analysis
 
