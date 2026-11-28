@@ -122,6 +122,11 @@ def theorem(memory,u,left,right,certificate):
         xs=[int(s,16) for s in certificate["witness"]["assignment"]]
         goal=nat.graph(u,c,assignment=xs,negate=True,profile=MATHLIB_PROFILE)
         strategy="decide"
+    # Use class projections in Mathlib so algebraic tactics see the
+    # reviewed semiring operations directly; the Nat binders fix the types.
+    for node in goal["nodes"]:
+        if node.get("op")=="const" and node["name"] in ("Nat.add","Nat.mul"):
+            node["name"]={"Nat.add":"HAdd.hAdd","Nat.mul":"HMul.hMul"}[node["name"]]
     rid=memory.admit(goal,{"kind":"strategy","strategy":strategy},profile=MATHLIB_PROFILE)
     return {"proof":rid,"status":"universal_identity_checked" if strategy=="ring" else "counterinstance_checked",
             "goal":_contract(MATHLIB_PROFILE,goal)["id"]}
