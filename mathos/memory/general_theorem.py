@@ -36,6 +36,9 @@ def _source(goal, proof_term, strategy):
     return ("import Init\nset_option autoImplicit false\n"
             "set_option warningAsError true\n"
             "namespace MathOSUMIR\n"
+            # Generated proofs may validly ignore hypotheses (weakening).
+            # Keep all other warnings fatal and retain kernel/axiom checks.
+            "set_option linter.unusedVariables false in\n"
             "theorem checked : " + goal + " := " + term + "\n"
             "end MathOSUMIR\n#print axioms " + THEOREM + "\n")
 
