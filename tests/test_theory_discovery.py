@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theory_discovery import TheoryDiscovery, generalize_scoped
+from mathos.memory.theory_discovery import TheoryDiscovery, generalize_scoped, pattern_term
 from mathos.memory.theorem_schema import alpha_equal, match_schema, reflexive_schema_term
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.universal_ir import obligation
@@ -98,6 +98,19 @@ class TheoryTests(unittest.TestCase):
         args=match_schema(universal,goal)
         rid=mem.specialize(goal,second["schema"],args)
         self.assertEqual(mem.replay(rid)["evidence"]["id"],obligation(goal)["id"])
+        mem.close()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN")=="1","requires pinned Lean")
+    def test_actual_propositional_pattern(self):
+        mem=TheoremMemory(":memory:")
+        theory=TheoryDiscovery(mem,"identity implication")
+        for name in ("True","False"):
+            g=graph({"op":"const","name":name},{"op":"arrow","left":0,"right":0})
+            theory.add(mem.admit(g,{"kind":"term","term":pattern_term(g)}))
+        theory.add_domain(graph({"op":"prop"}))
+        result=theory.step()
+        self.assertEqual(result["status"],"generalized",result)
+        self.assertEqual(len(list(theory.edges())),2)
         mem.close()
 
 
