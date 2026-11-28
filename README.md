@@ -598,6 +598,23 @@ diagnostics, not a proof of arbitrary-data cascade suppression.
 The analytic dependencies are documented rather than fully
 kernel refined. New CI confirmation is pending.
 
+## Navier–Stokes multiscale rescaling and periodic recurrence
+
+The [multiscale engine](docs/portfolio/NS_MULTISCALE.md) verifies
+exact integer parabolic rescaling of Fourier-time residuals, integrated
+energy and flux balances, and critical tails at paired cutoffs. It
+transports order-zero robust continuation chains with scaled uncertainty
+and unchanged contraction factors. Replayable fixed-torus recurrence
+tests use quantitative energy and geometric mismatch gaps to exclude
+specified amplified profiles. Five scoped Mathlib contracts cover
+the scalar scaling and comparison inequalities.
+
+No fixed application-level covering factor, frequency, degree or
+cutoff ceiling is imposed. Fixed-torus integer coverings are distinct
+from localized Euclidean blowup zooms; general self-similar profile
+analysis and arbitrary-data singularity exclusion remain outstanding.
+The analytic dependencies are not fully refined in Lean. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
