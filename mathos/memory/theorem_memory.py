@@ -265,6 +265,22 @@ class TheoremMemory:
             (profile, claim["id"]))
         yield from (rid for (rid,) in rows)
 
+    def reuse_exact(self, graph, *, profile=INIT_PROFILE):
+        """Return the first freshly replayed exact proof, or None if unavailable.
+
+        Failure to find a usable proof is not a negative theorem.
+        Use replay(id) to inspect individual replay failures.
+        """
+        claim = _contract(profile, graph)
+        for rid in self.exact_candidates(graph, profile=profile):
+            try:
+                item = self.replay(rid)
+            except (ValueError, ReplayFailure):
+                continue
+            if item["evidence"]["id"] == claim["id"]:
+                return item
+        return None
+
     def candidates(self, graph, *, profile=INIT_PROFILE):
         """Rank indexed overlap; this is neither unification nor equivalence."""
         _contract(profile, graph)
