@@ -24,6 +24,12 @@ on:
       - 'mathos/research/typed_grammar.py'
       - 'mathos/research/grammar_research.py'
       - 'mathos/research/dependent_theory.py'
+      - 'mathos/research/finite_algebra.py'
+      - 'mathos/research/algebra_morphisms.py'
+      - 'mathos/research/algebra_equations.py'
+      - 'tests/test_finite_algebra.py'
+      - 'formal/AlgebraicHierarchy.lean'
+      - 'docs/portfolio/ALGEBRAIC_HIERARCHY.md'
       - 'tests/test_dependent_theory.py'
       - 'docs/portfolio/DEPENDENT_THEORY.md'
       - 'tests/test_typed_grammar.py'
@@ -113,6 +119,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_conjecture_lab.py' -v
       - run: python -m unittest discover -s tests -p 'test_typed_grammar.py' -v
       - run: python -m unittest discover -s tests -p 'test_dependent_theory.py' -v
+      - run: python -m unittest discover -s tests -p 'test_finite_algebra.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -223,3 +230,9 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_dependent_theory.py' -v
+
+      - name: Replay algebraic hierarchy and structure transport contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/AlgebraicHierarchy.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"

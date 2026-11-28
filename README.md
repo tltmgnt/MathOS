@@ -386,7 +386,24 @@ into main.
 These are checked inline structures, not new trusted Lean declarations
 or automatic discovery of arbitrary dependent types. Contextual equality
 currently uses closed nondependent functions and explicit proof terms.
-New CI is pending.
+The [PR #388 pinned verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46189208297) passed.
+
+## Finite algebraic hierarchy and structure discovery
+
+The [algebraic hierarchy engine](docs/portfolio/ALGEBRAIC_HIERARCHY.md)
+constructs and checks explicit finite groups, rings, fields and left
+modules, discovers field promotions and homomorphisms, verifies
+isomorphisms and inverses, constructs binary products with concrete
+universal-property witnesses, and transports typed universal equations
+and counterexamples through verified isomorphisms. Scoped pinned
+Lean/Mathlib contracts cover homomorphism preservation, transport and
+product uniqueness.
+
+No fixed application-level carrier size, equation depth or search
+candidate ceiling is introduced. The results are replayed finite-model
+evidence, not automatically kernel-admitted theorems. General infinite
+algebraic hierarchies, arbitrary type-class inference, full Lean refinement
+and original advanced discoveries remain outstanding. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
