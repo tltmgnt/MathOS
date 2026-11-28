@@ -4,7 +4,9 @@
 
 PR #404's repaired pinned workflow 46201283802 passed. The repaired
 #407 pinned workflow 46202268843 and #408 workflow 46202275231 were
-running at branch creation; #408's eleven-test Python step passed.
+running at branch creation. #408's eleven-test Python step and full
+pinned Lean workflow have since passed, including the prerequisite
+#407 geometry declarations.
 This branch is stacked on #408. The targeted audit inspected
 singularity_models.py (explicit geometric energy scaling),
 periodic_sobolev.py (periodic finite-rank compactness and product
