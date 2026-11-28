@@ -471,6 +471,24 @@ symbolic families, and the rational checker is not formally refined
 end to end. General Banach spaces, arbitrary spectral measures and
 nonlinear PDE existence remain outstanding. New CI is pending.
 
+## Certified nonlinear analysis and periodic PDE approximation
+
+The [nonlinear PDE engine](docs/portfolio/NONLINEAR_PDE.md)
+constructs full Fourier/time-polynomial residuals for the scalar
+semilinear heat equation and certifies local mild solutions in an
+infinite weighted Wiener space using explicit contraction and
+invariant-ball bounds. It also provides exact residual moments,
+Taylor approximations, and coercive periodic elliptic variational
+certificates with L2, derivative and H1 error estimates. Five
+scoped pinned Mathlib contracts cover the underlying algebra and
+metric inequalities.
+
+No fixed application-level frequency, time-polynomial degree or
+weight-order ceiling is imposed. The analytic theorem dependencies
+are not fully formalized in Lean. General nonlinear vector PDEs,
+compactness, global regularity and continuum quantum field theory
+remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
