@@ -42,6 +42,11 @@ on:
       - 'mathos/research/navier_stokes_concentration.py'
       - 'mathos/research/navier_stokes_cascade.py'
       - 'mathos/research/navier_stokes_multiscale.py'
+      - 'mathos/research/navier_stokes_localized.py'
+      - 'mathos/research/navier_stokes_ancient.py'
+      - 'tests/test_navier_stokes_localized.py'
+      - 'formal/NSLocalized.lean'
+      - 'docs/portfolio/NS_LOCALIZED.md'
       - 'tests/test_navier_stokes_multiscale.py'
       - 'formal/NSMultiscale.lean'
       - 'docs/portfolio/NS_MULTISCALE.md'
@@ -195,6 +200,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_concentration.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_cascade.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_multiscale.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -383,3 +389,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSMultiscale.lean"
+
+      - name: Replay localized scaling and backward-profile inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSLocalized.lean"
