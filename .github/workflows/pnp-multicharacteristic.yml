@@ -1,0 +1,44 @@
+name: PNP multicharacteristic obstruction
+on:
+  push:
+    paths:
+      - 'mathos/research/pnp_multicharacteristic*.py'
+      - 'mathos/research/pnp_field_portfolio.py'
+      - 'mathos/research/pnp_expander_size.py'
+      - 'mathos/research/pnp_growing_width.py'
+      - 'tests/test_pnp_multicharacteristic.py'
+      - '.github/workflows/pnp-multicharacteristic.yml'
+  pull_request:
+    paths:
+      - 'mathos/research/pnp_multicharacteristic*.py'
+      - 'mathos/research/pnp_field_portfolio.py'
+      - 'mathos/research/pnp_expander_size.py'
+      - 'mathos/research/pnp_growing_width.py'
+      - 'tests/test_pnp_multicharacteristic.py'
+      - '.github/workflows/pnp-multicharacteristic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m unittest discover -s tests -p 'test_pnp_multicharacteristic.py' -v
+          mkdir -p artifacts/pnp-multicharacteristic
+          python -m mathos.research.pnp_multicharacteristic_frontier --checkpoint artifacts/pnp-multicharacteristic/report.json > /dev/null
+          python -m mathos.research.pnp_multicharacteristic_frontier --audit artifacts/pnp-multicharacteristic/report.json > artifacts/pnp-multicharacteristic/audit.json
+          python -c "import json; r=json.load(open('artifacts/pnp-multicharacteristic/report.json')); print(json.dumps(r['summary'],indent=2)); assert r['completion']=='completed' and r['summary']['mixed_field_refutations']==5"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnp-multicharacteristic-evidence
+          path: artifacts/pnp-multicharacteristic/
+          if-no-files-found: ignore
