@@ -34,6 +34,7 @@ class Grid:
             raise ValueError("precision must be a positive integer")
         self.bits, self.scale = bits, 1 << bits
         self.eps = Fraction(1, self.scale)
+        self._log2 = None
 
     def box(self, lo, hi=None):
         lo, hi = Fraction(lo), Fraction(lo if hi is None else hi)
@@ -91,16 +92,16 @@ class Grid:
         if type(n) is not int or n < 1:
             raise ValueError("positive integer logarithm required")
         k = n.bit_length()-1
+        if self._log2 is None:
+            self._log2 = self._log_unit(Fraction(2))
         return self.add(self._log_unit(Fraction(n,1<<k)),
-                        self.scale_by(self._log_unit(Fraction(2)),k))
+                        self.scale_by(self._log2,k))
 
     def _exp_point(self, x):
         # Reduce to [0,1], sum positive Taylor terms, then square.
         x = Fraction(x)
-        if x < 0:
-            # Invert the exact rational endpoints before outward rounding.
-            lo,hi = self._exp_point(-x)
-            return self.box(1/hi,1/lo)
+        negative = x < 0
+        x = abs(x)
         k = 0
         while x > 1:
             x /= 2
@@ -114,7 +115,7 @@ class Grid:
             tail = 2*term*x/(j+1)
             if tail <= self.eps:
                 break
-        out = self.box(total,total+tail)
+        out = self.box(1/(total+tail),1/total) if negative else self.box(total,total+tail)
         for _ in range(k):
             out = self.square(out)
         return out
