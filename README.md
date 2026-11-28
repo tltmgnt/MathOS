@@ -651,6 +651,22 @@ and finite-cell counts are not singular-set dimension estimates.
 General weak solution comparison, epsilon regularity and partial
 regularity theorems are not fully formalized. New CI is pending.
 
+## Navier–Stokes pressure decomposition and local energy decay
+
+The [pressure and decay engine](docs/portfolio/NS_PRESSURE_DECAY.md)
+constructs exact polynomial pressure Poisson particular solutions,
+checks harmonic remainders and pressure defects, and certifies
+nested spatial pressure oscillation bounds and residual-aware
+interior energy estimates. It also supports symbolic geometric
+excess iteration under explicit recurrence hypotheses and uniform
+all-center Campanato oscillation bounds for smooth polynomials.
+Five scoped Mathlib contracts include all-level scalar induction.
+
+No fixed application-level degree, precision or iteration ceiling
+is introduced. General rough-pressure estimates, nonlinear excess
+contraction, Campanato embedding and epsilon regularity for suitable
+weak solutions remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
