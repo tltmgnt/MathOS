@@ -50,5 +50,60 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual(r["operating_surplus_after_reserve_cents"], 125180)
 
 
+class SustainabilityTests(unittest.TestCase):
+    def setUp(self):
+        from commercialization.sustainability import assess
+        self.assess = assess
+        self.data = json.loads(Path(__file__).with_name("sustainability.synthetic.json").read_text())
+
+    def test_synthetic_only_even_when_policy_passes(self):
+        r = self.assess(self.data)
+        self.assertTrue(r["policy_pass"])
+        self.assertEqual(r["self_funding"], "SYNTHETIC_ONLY")
+        self.assertEqual(r["three_month_receipts_cents"], 900000)
+        self.assertEqual(r["three_month_operating_surplus_cents"], 378540)
+        self.assertEqual(r["required_reserve_cents"], 347640)
+        self.assertEqual(r["cash_above_reserve_cents"], 30900)
+        self.assertFalse(r["distribution_authorized"])
+
+    def test_compute_budget_and_external_funding(self):
+        self.data["months"][0]["compute_budget_cents"] = 9999
+        self.data["months"][1]["external_funding_cents"] = 100
+        r = self.assess(self.data)
+        self.assertFalse(r["policy_pass"])
+        self.assertIn("2026-08:compute_within_budget", r["blockers"])
+        self.assertIn("2026-09:no_external_funding", r["blockers"])
+
+    def test_cash_mismatch_and_reserve(self):
+        self.data["months"][2]["closing_available_cash_cents"] = 0
+        r = self.assess(self.data)
+        self.assertIn("2026-10:available_cash_balanced", r["blockers"])
+        self.assertIn("reserve_shortfall", r["blockers"])
+
+    def test_recent_completed_months_required(self):
+        self.data["as_of"] = "2026-12-01"
+        with self.assertRaises(ValueError):
+            self.assess(self.data)
+
+    def test_mixed_modes_and_duplicate_entries(self):
+        self.data["months"][1]["ledger"]["mode"] = "operator_reported_actual"
+        with self.assertRaises(ValueError):
+            self.assess(self.data)
+        self.data["months"][1]["ledger"]["mode"] = "synthetic"
+        self.data["months"][1]["ledger"]["entries"][0]["id"] = self.data["months"][0]["ledger"]["entries"][0]["id"]
+        with self.assertRaises(ValueError):
+            self.assess(self.data)
+
+    def test_operator_reported_not_audited(self):
+        self.data["mode"] = "operator_reported_actual"
+        for m in self.data["months"]:
+            m["ledger"]["mode"] = self.data["mode"]
+            for row in m["ledger"]["entries"]:
+                row["mode"] = self.data["mode"]
+        r = self.assess(self.data)
+        self.assertEqual(r["self_funding"], "OPERATOR_REPORTED_CRITERIA_MET_NOT_AUDITED")
+        self.assertFalse(r["distribution_authorized"])
+
+
 if __name__ == "__main__":
     unittest.main()
