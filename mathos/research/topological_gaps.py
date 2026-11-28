@@ -1,0 +1,103 @@
+"""Separate infrastructure-gap overlay for the seven registered research tracks.
+
+This does not alter the canonical Clay routes, claim states or sufficiency
+assumptions. Open nodes mean that a complete integration/verification
+benchmark has not been established by this overlay, not that Mathlib or
+MathOS lacks every component.
+"""
+import json
+
+from mathos.proof_analysis.gap_analysis import Claim
+from mathos.proof_analysis.tga_level6 import report, replay
+
+WORK = {
+    "general_topology": "Integrate Mathlib spaces, filters, continuous maps and compact images with typed replay",
+    "measure_sobolev": "Bind measure, integration, Lp and Sobolev spaces to exact domain and boundary conditions",
+    "weak_compactness": "Replay weak/weak-star compactness and subsequence extraction with applicable hypotheses",
+    "nonlinear_limits": "Verify distributional derivatives, lower semicontinuity and nonlinear limit passage",
+    "gauge_bundles": "Integrate principal bundles, connections, gauge quotients and curvature",
+    "quantum_limits": "Verify tightness, reflection positivity and reconstruction for a specified continuum model",
+    "spectral": "Verify operator domains, resolvents, spectral measures and the relevant convergence mode",
+    "complex_analysis": "Verify analytic continuation and locally uniform convergence on specified domains",
+    "cohomology": "Integrate singular, de Rham and sheaf cohomology with comparison maps",
+    "hodge_cycles": "Verify Hodge decomposition and geometric rational cycle-class maps",
+    "arithmetic": "Integrate elliptic curves, schemes, etale/Galois cohomology and arithmetic comparison maps",
+    "manifold_flow": "Verify manifold structures, Ricci flow, geometric compactness, surgery and extinction",
+    "complexity": "Verify computational models, polynomial reductions and actual bit-cost bounds",
+    "invariant_bounds": "For any selected topological obstruction, prove a complexity lower-bound transfer in a specified model",
+    "formal_refinement": "Connect domain evidence to exact kernel-checked statements with dependency and axiom audits",
+}
+
+TRACKS = {
+    "Navier-Stokes": ("general_topology", "measure_sobolev", "weak_compactness",
+                      "nonlinear_limits", "formal_refinement"),
+    "Yang-Mills": ("general_topology", "measure_sobolev", "weak_compactness",
+                   "gauge_bundles", "quantum_limits", "spectral", "formal_refinement"),
+    "Riemann": ("general_topology", "complex_analysis", "spectral", "formal_refinement"),
+    "Hodge": ("general_topology", "cohomology", "measure_sobolev", "hodge_cycles",
+              "formal_refinement"),
+    "Birch-Swinnerton-Dyer": ("arithmetic", "complex_analysis", "cohomology",
+                             "formal_refinement"),
+    "Poincare": ("general_topology", "cohomology", "weak_compactness", "manifold_flow",
+                 "formal_refinement"),
+    "P-versus-NP": ("complexity", "formal_refinement"),
+}
+
+BOUNDARIES = {
+    "Navier-Stokes": "Weak solutions and finite Galerkin limits do not establish global smoothness or admissible breakdown.",
+    "Yang-Mills": "Classical gauge compactness and finite gaps do not construct quantum Yang-Mills or a physical mass gap.",
+    "Riemann": "A spectral route is optional and requires an independent operator and exact all-zero correspondence.",
+    "Hodge": "Harmonic/cohomological representation alone does not realize rational classes by algebraic cycles.",
+    "Birch-Swinnerton-Dyer": "Ordinary topology and local arithmetic data do not determine global rank equality.",
+    "Poincare": "Externally established theorem; independent MathOS reconstruction is a distinct benchmark.",
+    "P-versus-NP": "Topology is exploratory, not a prerequisite for either complexity-class separation or equality.",
+}
+
+
+def infrastructure_graph():
+    graph = {k: Claim(v, "open", note="Integration benchmark pending; existing library coverage not audited.")
+             for k, v in WORK.items()}
+    for key, deps in TRACKS.items():
+        graph["INFRA:" + key] = Claim(
+            key + " proposed infrastructure integration", "derived", (deps,),
+            "Engineering checklist only; not a sufficient proof route.")
+    graph["INFRA:P-versus-NP:optional-topology"] = Claim(
+        "Optional topological complexity research", "derived",
+        (TRACKS["P-versus-NP"] + ("general_topology", "invariant_bounds"),),
+        "Exploratory route, not required by the official conjecture.")
+    graph["INFRA:ALL"] = Claim("All seven baseline integration tracks", "derived",
+                               (tuple("INFRA:" + key for key in TRACKS),),
+                               "Shared tasks are deduplicated; no theorem implication.")
+    return graph
+
+
+def infrastructure_report():
+    graph = infrastructure_graph()
+    packets = {}
+    for key in TRACKS:
+        packet = report(graph, "INFRA:" + key)
+        if packet.get("finite_oracle", {}).get("status") != "PASS":
+            raise ValueError("infrastructure oracle did not pass: " + key)
+        replay(packet)
+        packets[key] = packet
+    joint = report(graph, "INFRA:ALL")
+    optional = report(graph, "INFRA:P-versus-NP:optional-topology")
+    replay(joint)
+    replay(optional)
+    # All baseline tracks are conjunctions; independent set-union check.
+    expected = sorted(set().union(*(set(deps) for deps in TRACKS.values())))
+    if joint["minimal_completion_sets"] != [expected]:
+        raise ValueError("shared dependency union mismatch")
+    return {
+        "schema": "mathos.topology-infrastructure/1",
+        "scope": "Proposed integration benchmarks, not canonical Clay proof obligations or repository-wide capability audit",
+        "tracks": packets, "joint": joint, "optional_pnp_topology": optional,
+        "boundaries": dict(BOUNDARIES),
+        "finite_foundations": "mathos.research.topology_foundations",
+        "mathematical_certification": "NOT_CERTIFIED",
+        "canonical_claim_promotions": 0,
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(infrastructure_report(), indent=2, sort_keys=True))
