@@ -405,6 +405,22 @@ evidence, not automatically kernel-admitted theorems. General infinite
 algebraic hierarchies, arbitrary type-class inference, full Lean refinement
 and original advanced discoveries remain outstanding. New CI is pending.
 
+## Finite category theory and universal mathematical abstraction
+
+The [category abstraction engine](docs/portfolio/CATEGORY_ABSTRACTION.md)
+checks finite category axioms, functors, natural transformations and
+quasi-inverse equivalences, and enumerates limits and colimits of
+arbitrary supplied finite diagram shapes with unique mediator witnesses.
+A bridge constructs full finite subcategories of the reviewed algebraic
+hierarchy from actual homomorphisms and their composition. Scoped pinned
+Mathlib contracts cover functoriality, naturality and universal properties.
+
+There is no fixed application-level object, arrow, diagram-size or
+candidate-count cap. Universal properties are relative to the supplied
+finite ambient category. Infinite categories, higher categories, general
+theorem transport and full Lean refinement remain outstanding. New CI
+is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
