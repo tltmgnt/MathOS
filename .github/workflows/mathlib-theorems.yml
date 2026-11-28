@@ -44,6 +44,10 @@ on:
       - 'mathos/research/navier_stokes_multiscale.py'
       - 'mathos/research/navier_stokes_localized.py'
       - 'mathos/research/navier_stokes_partial_regularity.py'
+      - 'mathos/research/navier_stokes_pressure_decay.py'
+      - 'tests/test_navier_stokes_pressure_decay.py'
+      - 'formal/NSPressureDecay.lean'
+      - 'docs/portfolio/NS_PRESSURE_DECAY.md'
       - 'tests/test_navier_stokes_partial_regularity.py'
       - 'formal/NSPartialRegularity.lean'
       - 'docs/portfolio/NS_PARTIAL_REGULARITY.md'
@@ -206,6 +210,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_multiscale.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -404,3 +409,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSPartialRegularity.lean"
+
+      - name: Replay pressure decomposition and decay arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPressureDecay.lean"
