@@ -52,7 +52,9 @@ theorem gate_chain_correct (xs : List Bool) (z : Bool) :
     · intro h
       rcases h with ⟨w, hw, hz⟩
       have he := (ih w).mp hw
-      exact he ▸ hz
+      change z = xorBit a (parity rest)
+      rw [he] at hz
+      exact hz
     · intro h
       exact ⟨parity rest, (ih (parity rest)).mpr rfl, h⟩
 
