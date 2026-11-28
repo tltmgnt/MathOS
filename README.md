@@ -155,7 +155,23 @@ The initial learning policy ranks a reviewed finite catalog rather than
 inventing new tactics or inference rules. It is single-writer and serial;
 held-out performance comparisons, difficulty calibration, distributed
 research and automatic proof-pattern synthesis remain outstanding.
-New CI is pending.
+The [PR #366 adaptive research CI workflow](https://github.com/tltmgnt/MathOS/actions/runs/46179935674) passed.
+
+## Hierarchical mathematical theory discovery
+
+The [theory-discovery frontier](docs/portfolio/THEORY_DISCOVERY.md)
+proposes higher-level quantified abstractions from verified theorem families,
+including shared binder structure and type-level parameters. Reviewed proof
+patterns generate candidate explicit proofs; Lean must establish the new
+theorem independently. Checked partial specializations witness abstraction
+edges back to the source theorems. Newly verified schemas can become inputs
+to subsequent abstraction rounds, with durable frontier state and optional
+work budgets.
+
+This is scoped structural theory discovery, not unrestricted invariant
+invention or higher-order unification. Candidate parameter domains are
+caller-supplied and the initial proof patterns cover equality reflexivity
+and identity implications. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -366,7 +382,8 @@ These are development and evaluation goals, not evidence of completed validation
 - [x] Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)
 - [x] Implement initial quantified schema specialization and structural anti-unification (new CI pending)
 - [x] Implement persistent adaptive proof-method prioritization and resumable research rounds (new CI pending)
-- [ ] Extend hierarchical abstraction, type inference and automatic proof-pattern synthesis
+- [x] Implement initial hierarchical theorem discovery and checked proof patterns (new CI pending)
+- [ ] Extend type inference, invariant discovery and general proof-pattern synthesis
 - [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
 - [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
