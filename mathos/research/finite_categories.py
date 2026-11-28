@@ -242,3 +242,76 @@ def group_category(group):
     t=g["tables"]
     return checked(category(1,[[0,0] for _ in range(n)],t["one"],
                             [t["mul"][i*n:(i+1)*n] for i in range(n)]))
+
+
+def discover_functors(c,d):
+    """Enumerate every functor between two given finite categories."""
+    c,d=checked(c),checked(d)
+    for o in product(range(d["objects"]),repeat=c["objects"]):
+        pools=[_hom(d,o[s],o[t]) for s,t in c["arrows"]]
+        for x,i in enumerate(c["identities"]):
+            pools[i]=[d["identities"][o[x]]]
+        for a in product(*pools):
+            try:
+                yield _functor(c,d,list(o),list(a))
+            except ValueError:
+                continue
+
+
+def discover_equivalences(c,d):
+    """Search quasi-inverse functors with both natural isomorphisms."""
+    c,d=checked(c),checked(d)
+    for f in discover_functors(c,d):
+        for g in discover_functors(d,c):
+            gf=compose(c,d,c,f,g)
+            fg=compose(d,c,d,g,f)
+            for u in discover_natural(c,c,identity(c),gf,isomorphisms=True):
+                for v in discover_natural(d,d,fg,identity(d),isomorphisms=True):
+                    yield equivalence(c,d,f,g,u["components"],v["components"])
+
+
+def algebra_category(objects):
+    """Full finite subcategory on an explicit list of same-kind finite algebras.
+
+    Enumerates every reviewed homomorphism between each pair, including
+    endomorphisms. Objects are list positions, so isomorphic objects
+    need not be identified. This category need not contain all products
+    or limits of the ambient algebraic category.
+    """
+    from mathos.research.finite_algebra import checked as algebra_checked
+    from mathos.research.algebra_morphisms import discover
+    from mathos.memory.theorem_memory import _json
+    if type(objects) is not list:
+        raise ValueError("expected algebra objects")
+    objects=[algebra_checked(a) for a in objects]
+    if len({a["kind"] for a in objects})>1:
+        raise ValueError("same-kind algebra objects required")
+    arrows,maps,index=[],[],{}
+    for i,a in enumerate(objects):
+        for j,b in enumerate(objects):
+            for f in discover(a,b):
+                m=f["map"]
+                index[i,j,_json(m)]=len(arrows)
+                arrows.append([i,j])
+                maps.append(m)
+    ids=[index[i,i,_json({s:list(range(n)) for s,n in a["sizes"].items()})]
+         for i,a in enumerate(objects)]
+    comp=[]
+    for g,(v,w) in enumerate(arrows):
+        row=[]
+        for f,(u,t) in enumerate(arrows):
+            if t!=v:
+                row.append(None)
+                continue
+            m={s:[maps[g][s][x] for x in values] for s,values in maps[f].items()}
+            row.append(index[u,w,_json(m)])
+        comp.append(row)
+    return {"version":"finite-algebra-category/v1","objects":objects,
+            "category":checked(category(len(objects),arrows,ids,comp)),"maps":maps}
+
+
+def verify_algebra_category(objects,certificate):
+    try:
+        return certificate==algebra_category(objects)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
