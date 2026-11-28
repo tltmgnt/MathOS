@@ -27,9 +27,9 @@ _FIELDS = {
     "lambda": ("binder", "domain", "body"),
     "arrow": ("left", "right"), "eq": ("left", "right"),
     "and": ("left", "right"), "or": ("left", "right"),
-    "iff": ("left", "right"), "not": ("arg",),
+    "iff": ("left", "right"), "ascribe": ("left", "right"), "not": ("arg",),
 }
-_BINARY = {"arrow": "→", "eq": "=", "and": "∧", "or": "∨", "iff": "↔"}
+_BINARY = {"arrow": "→", "eq": "=", "and": "∧", "or": "∨", "iff": "↔", "ascribe": ":"}
 
 
 def _natural(value):
