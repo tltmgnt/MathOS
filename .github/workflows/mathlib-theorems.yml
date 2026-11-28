@@ -10,6 +10,11 @@ on:
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
       - 'mathos/memory/theory_discovery.py'
+      - 'mathos/memory/parallel_research.py'
+      - 'mathos/memory/portable_theorems.py'
+      - 'mathos/memory/research_cli.py'
+      - 'tests/test_parallel_research.py'
+      - 'docs/portfolio/PARALLEL_RESEARCH.md'
       - 'tests/test_theory_discovery.py'
       - 'docs/portfolio/THEORY_DISCOVERY.md'
       - 'tests/test_adaptive_research.py'
@@ -46,6 +51,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
       - run: python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_theory_discovery.py' -v
+      - run: python -m unittest discover -s tests -p 'test_parallel_research.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -89,3 +95,8 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_theory_discovery.py' -v
+
+      - name: Replay parallel research worker and central admission controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_parallel_research.py' -v
