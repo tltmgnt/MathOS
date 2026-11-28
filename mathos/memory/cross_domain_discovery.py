@@ -7,7 +7,7 @@ checker and target algebra uses the existing XOR registry.
 from itertools import combinations, islice
 
 from mathos.memory.registry import RUP, XOR, encode, xor_problem
-from mathos.memory.mathematical_ir import MathematicalObject, _rup_tree, _translate
+from mathos.memory.mathematical_ir import MathematicalObject, _rup_tree
 from mathos.memory.higher_abstraction import SchemaOptimizer
 from mathos.memory.xor_transfer import PROVED
 from mathosx import autonomy
@@ -171,6 +171,8 @@ def verify_hybrid(registry, evidence):
         query = _query(report, goal)
         source = MathematicalObject.parse(registry, evidence["sat_statement"])
         claim = source.statement
+        if evidence.get("sat_id") is not None and evidence["sat_id"] != source.object_id:
+            return False
         status = evidence["status"]
         sat = evidence["sat_certificate"]
         decision = "sat" if status == "COUNTERMODEL_FOUND" else "unsat"
@@ -186,12 +188,17 @@ def verify_hybrid(registry, evidence):
             return False
         if report["status"] == "nonaffine":
             # SAT-only fallback cannot claim an XOR proof.
-            return evidence["algebra"] is None and status != "INCONSISTENT_AXIOMS"
+            return (evidence["algebra"] is None and evidence.get("xor_id") is None
+                    and status != "INCONSISTENT_AXIOMS")
         algebra = evidence["algebra"]
         p = xor_problem(_algebra_problem(report, goal))
         rows, names = autonomy._rows(p)
         if algebra["statement"] != encode(XOR, p) or algebra["status"] != status:
             return False
+        if evidence.get("xor_id") is not None:
+            obj = MathematicalObject.parse(registry, algebra["statement"])
+            if status != PROVED or evidence["xor_id"] != obj.object_id:
+                return False
         cert = algebra["certificate"]
         if status == PROVED:
             return registry.verify(algebra["statement"], cert)
