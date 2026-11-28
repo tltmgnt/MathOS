@@ -123,7 +123,22 @@ ceilings. Unresolved and deferred outcomes are not mathematical refutations.
 This initial planner supports closed logical constructors and exact rendered
 consequent matching; quantified schema instantiation, contextual hypotheses,
 induction, generalized abstraction and distributed research remain future
-work. New CI is pending.
+work. The [PR #364 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46179001938) passed.
+
+## Mathematical abstraction and quantified theorem schemas
+
+The [theorem-schema engine](docs/portfolio/THEOREM_SCHEMA.md) proposes
+universal conjectures by structural anti-unification of two binder-free
+examples, matches quantified theorem patterns with binder-aware syntax,
+and specializes stored explicit proofs through checked applications.
+The recursive discovery agenda now tries schema reuse automatically.
+An abstraction is only a conjecture until a fresh Lean proof succeeds;
+similarity or agreement on examples is not evidence of universality.
+
+This initial abstraction layer uses a caller-supplied parameter domain and
+closed inferred arguments. Higher-order unification, automatic domain
+inference, hierarchical theory discovery and cross-profile reasoning remain
+future work. New CI is pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
@@ -332,7 +347,8 @@ These are development and evaluation goals, not evidence of completed validation
 - [x] Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)
 - [x] Implement indexed persistent theorem memory and checked proof-term application
 - [x] Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)
-- [ ] Extend schema instantiation, mathematical abstraction and adaptive proof search
+- [x] Implement initial quantified schema specialization and structural anti-unification (new CI pending)
+- [ ] Extend hierarchical abstraction, type inference and adaptive proof search
 - [ ] Expand Mathlib theorem coverage and specialized domain engines
 - [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
 - [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
