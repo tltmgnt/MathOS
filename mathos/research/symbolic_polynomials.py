@@ -55,12 +55,28 @@ def _roots(u,left,right):
 
 
 def _separate(a,b,n):
-    # Kronecker substitution: exponents in radix r encode monomials
-    # injectively, and base B exceeds each coefficient. Thus two
-    # distinct normal forms have distinct integer values.
-    radix=1+max((max(m,default=0) for p in (a,b) for m in p),default=0)
-    base=1+max([1,*a.values(),*b.values()])
-    return [base**(radix**i) for i in range(n)]
+    # Specialize one coordinate at a time, preserving a nonzero signed
+    # polynomial in the remaining variables. A nonzero coefficient
+    # polynomial in the chosen coordinate has finitely many roots.
+    # This avoids a Cartesian-product enumeration or enormous mandatory
+    # Kronecker-encoded assignments.
+    diff={m:a.get(m,0)-b.get(m,0) for m in a.keys()|b.keys()}
+    diff={m:c for m,c in diff.items() if c}
+    xs=[]
+    for _ in range(n):
+        x=0
+        while True:
+            reduced={}
+            for m,c in diff.items():
+                tail=m[1:]
+                reduced[tail]=reduced.get(tail,0)+c*x**m[0]
+            reduced={m:c for m,c in reduced.items() if c}
+            if reduced:
+                xs.append(x)
+                diff=reduced
+                break
+            x+=1
+    return xs
 
 
 def certify(u,left,right):
