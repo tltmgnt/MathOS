@@ -134,3 +134,47 @@ def verify_elliptic(n,k,rows,order,c):
         return pf._same(c,elliptic_estimate(n,k,rows,order))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def abelian_sector_yang_mills(n,rank,generator,rows):
+    """Exact modal Yang-Mills heat flow in a fixed so(rank) direction.
+
+    A(t)=X a(t), with X a constant skew real matrix and delta a=0.
+    Since every coefficient lies in span(X), brackets vanish and
+    a_k(t)=exp(-|k|^2 t) a_k(0). The exponential is symbolic, not
+    a numerical enclosure. Check the equation mode by mode.
+    """
+    from mathos.research.global_flat_bundles import _mat,_nat
+    _nat(rank)
+    X=_mat(rank,generator)
+    if any(X[i][j]!=-X[j][i] for i in range(rank) for j in range(rank)):
+        raise ValueError("real skew-symmetric generator required")
+    a=_read(n,1,rows)
+    if _delta(a)!=({}, {}):
+        raise ValueError("Coulomb condition required")
+    lap=_delta(_d(a))
+    if lap!=tuple(_scale(x) for x in a):
+        raise ArithmeticError("Yang-Mills heat symbol failed")
+    normX=sum((v*v for row in X for v in row),Fraction(0))
+    by_rate={}
+    for part in a:
+        for (e,w),c in part.items():
+            lam=sum(i*i for i in e)
+            by_rate[lam]=by_rate.get(lam,Fraction(0))+c*c
+    from mathos.research.riemannian_jets import _pack
+    return {"schema":"flat-torus-abelian-sector-yang-mills-flow/v1",
+            "dimension":n,"rank":rank,"generator":_pack(X),
+            "initial_form":_record(a),
+            "modes":[{"frequency":e,"wedge":w,"coefficient":z,
+                      "decay_rate":sum(i*i for i in e)} for e,w,z in _record(a)],
+            "energy_terms":[{"decay_rate":2*lam,"coefficient":pack(normX*lam*q/2)}
+                            for lam,q in sorted(by_rate.items()) if lam and normX*q],
+            "energy_model":"sum coefficient * exp(-decay_rate*t), t>=0",
+            "scope":"commuting fixed Lie-algebra direction; not general nonabelian flow"}
+
+
+def verify_yang_mills(n,rank,generator,rows,c):
+    try:
+        return pf._same(c,abelian_sector_yang_mills(n,rank,generator,rows))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
