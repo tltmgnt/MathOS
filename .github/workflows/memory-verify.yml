@@ -10,6 +10,8 @@ on:
       - 'mathos/research/lean_first.py'
       - 'docs/research/LEAN_FIRST_CLAIMS.v1.json'
       - 'formal/SATSupport.lean'
+      - 'formal/CertifiedTransform.lean'
+      - 'docs/research/LEAN_TRANSFORM_CLAIMS.v1.json'
       - 'mathos/__init__.py'
       - 'tests/test_memory_verify.py'
       - 'tests/test_knowledge_integration.py'
@@ -18,6 +20,14 @@ on:
       - 'tests/test_xor_abstraction.py'
       - 'tests/test_xor_planner.py'
       - 'tests/test_adaptive_discovery.py'
+      - 'tests/test_xor_topology.py'
+      - 'tests/test_recursive_optimization.py'
+      - 'tests/test_research_frontier.py'
+      - 'tests/test_research_metacognition.py'
+      - 'tests/test_higher_abstraction.py'
+      - 'tests/test_mathematical_ir.py'
+      - 'tests/test_cross_domain_discovery.py'
+      - 'tests/test_certified_integration.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
       - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - 'docs/portfolio/FORMAL_MEMORY.md'
@@ -25,6 +35,14 @@ on:
       - 'docs/portfolio/XOR_ABSTRACTION.md'
       - 'docs/portfolio/XOR_PLANNING.md'
       - 'docs/portfolio/ADAPTIVE_DISCOVERY.md'
+      - 'docs/portfolio/XOR_TOPOLOGY.md'
+      - 'docs/portfolio/RECURSIVE_OPTIMIZATION.md'
+      - 'docs/portfolio/RESEARCH_FRONTIER.md'
+      - 'docs/portfolio/RESEARCH_METACOGNITION.md'
+      - 'docs/portfolio/HIGHER_ABSTRACTION.md'
+      - 'docs/portfolio/MATHEMATICAL_IR.md'
+      - 'docs/portfolio/CROSS_DOMAIN_DISCOVERY.md'
+      - 'docs/portfolio/CERTIFIED_INTEGRATION.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -75,6 +93,70 @@ jobs:
           path: artifacts/discovery/adaptive.json
           if-no-files-found: error
           retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_xor_topology.py' -v
+      - run: python -m mathos.memory.topology_benchmark --output artifacts/discovery/topology.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-xor-topology
+          path: artifacts/discovery/topology.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_recursive_optimization.py' -v
+      - run: python -m mathos.memory.optimization_benchmark --output artifacts/discovery/optimization.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-recursive-optimization
+          path: artifacts/discovery/optimization.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_research_frontier.py' -v
+      - run: python -m mathos.memory.frontier_benchmark --output artifacts/discovery/frontier.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-research-frontier
+          path: artifacts/discovery/frontier.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_research_metacognition.py' -v
+      - run: python -m mathos.memory.metacognition_benchmark --output artifacts/discovery/metacognition.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-research-metacognition
+          path: artifacts/discovery/metacognition.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_higher_abstraction.py' -v
+      - run: python -m mathos.memory.higher_abstraction_benchmark --output artifacts/discovery/higher-abstraction.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-higher-abstraction
+          path: artifacts/discovery/higher-abstraction.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
+      - run: python -m mathos.memory.mathematical_ir_benchmark --output artifacts/discovery/mathematical-ir.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-mathematical-ir
+          path: artifacts/discovery/mathematical-ir.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_cross_domain_discovery.py' -v
+      - run: python -m mathos.memory.cross_domain_benchmark --output artifacts/discovery/cross-domain.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-cross-domain-discovery
+          path: artifacts/discovery/cross-domain.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: python -m unittest discover -s tests -p 'test_certified_integration.py' -v
+      - run: python -m mathos.memory.certified_integration_benchmark --output artifacts/discovery/certified-integration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-certified-integration
+          path: artifacts/discovery/certified-integration.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
@@ -85,3 +167,17 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_formal_memory.py' -v
+
+      - name: Replay typed registered Lean adapter
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
+
+      - name: Kernel replay of registered transformation lemmas
+        run: python -m mathos.research.lean_first verify --registry docs/research/LEAN_TRANSFORM_CLAIMS.v1.json --output artifacts/discovery/lean-transform.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathos-lean-transform
+          path: artifacts/discovery/lean-transform.json
+          if-no-files-found: error
+          retention-days: 14
