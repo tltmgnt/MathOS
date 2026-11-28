@@ -67,6 +67,10 @@ def _dependencies(recipe):
         if type(terms) is not list or not terms:
             raise ValueError("specialization requires closed term arguments")
         return [_id(recipe["function"])]
+    if kind == "congruence" and set(recipe) == {"kind", "context", "equality"}:
+        return [_id(recipe["equality"])]
+    if kind == "transitivity" and set(recipe) == {"kind", "left", "right"}:
+        return list(dict.fromkeys(_id(x) for x in (recipe["left"], recipe["right"])))
     if kind == "construct" and set(recipe) == {"kind", "rule", "arguments"}:
         rule = recipe["rule"]
         if type(rule) is not str or rule not in _CONSTRUCTORS:
@@ -167,6 +171,26 @@ def _construction(recipe, resolved):
     return {"nodes": nodes, "root": len(nodes) - 1}
 
 
+def _equality_composition(recipe, resolved):
+    """Build a closed congrArg or Eq.trans term with replayed dependencies."""
+    congruence = recipe["kind"] == "congruence"
+    nodes = [{"op": "const", "name": "congrArg" if congruence else "Eq.trans"}]
+    args = [_append(nodes, recipe["context"])] if congruence else []
+    ids = [recipe["equality"]] if congruence else [recipe["left"], recipe["right"]]
+    for rid in ids:
+        item = resolved[rid]
+        if item["term"] is None:
+            raise ValueError("equality composition requires an explicit proof term")
+        g = item["record"]["graph"]
+        if g["nodes"][g["root"]]["op"] != "eq":
+            raise ValueError("closed equality dependency required")
+        p, t = _append(nodes, item["term"]), _append(nodes, g)
+        args.append(len(nodes))
+        nodes.append({"op": "ascribe", "left": p, "right": t})
+    nodes.append({"op": "app", "fn": 0, "args": args})
+    return {"nodes": nodes, "root": len(nodes)-1}
+
+
 class ReplayFailure(RuntimeError):
     """A replay attempt was not kernel checked; never a refutation."""
     def __init__(self, report):
@@ -241,10 +265,13 @@ class TheoremMemory:
             for arg in recipe["terms"]:
                 # Validate each argument independently before appending it.
                 _contract(profile, arg)
+        if kind == "congruence":
+            _contract(profile, recipe["context"])
         term = (recipe["term"] if kind == "term" else
                 _application(recipe, resolved) if kind == "apply" else
                 _construction(recipe, resolved) if kind == "construct" else
-                _specialization(recipe, resolved) if kind == "specialize" else None)
+                _specialization(recipe, resolved) if kind == "specialize" else
+                _equality_composition(recipe, resolved) if kind in ("congruence", "transitivity") else None)
         kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
                   else {"proof_term": term})
         if profile == INIT_PROFILE:
