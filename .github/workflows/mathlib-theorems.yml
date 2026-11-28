@@ -60,6 +60,12 @@ on:
       - 'formal/CertifiedTopology.lean'
       - 'formal/InfiniteTopologyTransport.lean'
       - 'formal/GeometricArithmeticCohomology.lean'
+      - 'formal/NonabelianSobolev.lean'
+      - 'mathos/research/nonabelian_forms.py'
+      - 'mathos/research/periodic_sobolev.py'
+      - 'mathos/research/torus_de_rham.py'
+      - 'tests/test_nonabelian_sobolev.py'
+      - 'docs/portfolio/NONABELIAN_SOBOLEV_COMPARISON.md'
       - 'mathos/research/cyclic_bundles.py'
       - 'mathos/research/characteristic_classes.py'
       - 'mathos/research/polynomial_forms.py'
@@ -189,6 +195,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
       - run: python -m unittest discover -s tests -p 'test_infinite_topology_transport.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_arithmetic_cohomology.py' -v
+      - run: python -m unittest discover -s tests -p 'test_nonabelian_sobolev.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -377,3 +384,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/geometric-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/geometric-axioms.log"; then exit 1; fi
+
+      - name: Replay nonabelian geometry and Sobolev comparison contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/NonabelianSobolev.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-axioms.log"; then exit 1; fi
