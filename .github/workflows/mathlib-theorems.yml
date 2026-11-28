@@ -36,6 +36,10 @@ on:
       - 'mathos/research/nonlinear_heat.py'
       - 'mathos/research/step_measure.py'
       - 'mathos/research/weak_compactness.py'
+      - 'mathos/research/navier_stokes_continuum.py'
+      - 'tests/test_navier_stokes_continuum.py'
+      - 'formal/GalerkinContinuum.lean'
+      - 'docs/portfolio/GALERKIN_CONTINUUM.md'
       - 'tests/test_measure_compactness.py'
       - 'formal/MeasureCompactness.lean'
       - 'docs/portfolio/MEASURE_COMPACTNESS.md'
@@ -156,6 +160,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_functional_analysis.py' -v
       - run: python -m unittest discover -s tests -p 'test_nonlinear_pde.py' -v
       - run: python -m unittest discover -s tests -p 'test_measure_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuum.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -308,5 +313,11 @@ jobs:
       - name: Replay measure projection and compactness contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/MeasureCompactness.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay Galerkin convergence contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/GalerkinContinuum.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"

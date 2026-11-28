@@ -506,6 +506,23 @@ end-to-end Lean proof of compactness. General measures, arbitrary
 weak subsequence extraction and nonlinear Galerkin-to-continuum
 convergence remain outstanding. New CI is pending.
 
+## Quantitative Galerkin-to-continuum Navier–Stokes reasoning
+
+The [Galerkin continuum engine](docs/portfolio/GALERKIN_CONTINUUM.md)
+constructs full projected Fourier/time-polynomial residuals for
+three-dimensional periodic incompressible Navier–Stokes, checks local
+infinite Wiener-space contraction conditions, and certifies uniform
+strong convergence of exact cubic Galerkin trajectories on the common
+time horizon. It provides explicit rational tail-error bounds and
+cutoff moduli without materializing the Fourier cube. Five scoped
+pinned Mathlib contracts cover comparison and tail inequalities.
+
+No fixed application-level cutoff, degree or precision ceiling is
+introduced. These are sufficient local conditions with documented
+analytic dependencies, not end-to-end Lean PDE proofs. General weak
+compactness, global continuation and Millennium regularity remain
+outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
