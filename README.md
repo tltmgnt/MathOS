@@ -267,7 +267,23 @@ No fixed application-level variable count, degree or complex dimension
 ceiling is imposed. The projective-family model is a known special case,
 not an algorithm for arbitrary smooth projective varieties. General Hodge
 structures, geometric cycle-class maps and end-to-end Lean refinement
-remain outstanding. New CI is pending.
+remain outstanding. The [PR #375 verification workflow](https://github.com/tltmgnt/MathOS/actions/runs/46184091478) passed.
+
+## Specialized Yang–Mills gauge and finite spectral research
+
+The [Yang–Mills research engine](docs/portfolio/YANG_MILLS_RESEARCH.md)
+supports exact Gaussian rational SU(n) matrices, traceless anti-Hermitian
+Lie algebra elements, nonabelian periodic lattice links, Wilson plaquette
+actions and checked gauge covariance. A finite covariant Laplacian and
+rational spectral-gap checker use rank witnesses and nonnegative
+diagonal factorizations. Pinned Lean/Mathlib contracts cover plaquette
+covariance, trace invariance and spectral positivity.
+
+No fixed application-level lattice size or matrix dimension ceiling is
+introduced. These are finite classical lattice and operator certificates,
+not quantum Yang–Mills existence, continuum reconstruction or a uniform
+physical mass gap. Full Lean refinement remains outstanding. New CI is
+pending.
 
 ## Millennium Ω research assurance (proposed implementation)
 
