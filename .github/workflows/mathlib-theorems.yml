@@ -7,6 +7,10 @@ on:
       - 'mathos/memory/mathlib_adapter.py'
       - 'mathos/research/analytic_intervals.py'
       - 'mathos/research/riemann_engine.py'
+      - 'mathos/research/navier_stokes_engine.py'
+      - 'tests/test_navier_stokes_engine.py'
+      - 'formal/FourierNavierStokes.lean'
+      - 'docs/portfolio/NAVIER_STOKES_RESEARCH.md'
       - 'tests/test_riemann_engine.py'
       - 'formal/AnalyticNumberTheory.lean'
       - 'docs/portfolio/ANALYTIC_NUMBER_THEORY.md'
@@ -58,6 +62,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_theory_discovery.py' -v
       - run: python -m unittest discover -s tests -p 'test_parallel_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_riemann_engine.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_engine.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -110,5 +115,11 @@ jobs:
       - name: Replay pinned analytic number theory contracts
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/AnalyticNumberTheory.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay Fourier Navier-Stokes modal contracts
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/FourierNavierStokes.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
