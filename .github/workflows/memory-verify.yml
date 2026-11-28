@@ -13,6 +13,8 @@ on:
       - 'formal/CertifiedTransform.lean'
       - 'formal/OpenResearch.lean'
       - 'tests/test_open_research.py'
+      - 'tests/test_universal_ir.py'
+      - 'docs/portfolio/GENERAL_THEOREM.md'
       - 'docs/portfolio/OPEN_RESEARCH.md'
       - 'docs/research/LEAN_TRANSFORM_CLAIMS.v1.json'
       - 'mathos/__init__.py'
@@ -171,6 +173,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_open_research.py' -v
+      - run: python -m unittest discover -s tests -p 'test_universal_ir.py' -v
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
@@ -198,3 +201,8 @@ jobs:
 
       - name: Kernel check generalized research lemmas
         run: lean formal/OpenResearch.lean
+
+      - name: Check general structured theorem contracts in Lean
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_universal_ir.py' -v
