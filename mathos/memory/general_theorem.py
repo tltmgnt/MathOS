@@ -56,7 +56,7 @@ def check(graph, *, proof_term=None, strategy=None, lean=None, timeout=None):
         executable, version = _lean_executable(lean)
     except RuntimeError as exc:
         return {**result, "status": "unavailable", "diagnostic": str(exc)}
-    executable = str(Path(executable).resolve()) if os.path.sep in executable else executable
+    executable = os.path.abspath(executable) if os.path.sep in executable else executable
     with tempfile.TemporaryDirectory(prefix="mathos-umir-") as directory:
         path = Path(directory) / "Check.lean"
         path.write_text(source, encoding="utf-8")
