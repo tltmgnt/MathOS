@@ -540,6 +540,24 @@ is imposed. Global results are restricted to certified small-data
 conditions, not arbitrary-data regularity or singularity exclusion.
 The analytic arguments are not fully refined in Lean. New CI is pending.
 
+## Scale-critical Navier–Stokes analysis and regularity diagnostics
+
+The [critical-space engine](docs/portfolio/NS_CRITICAL.md) implements
+exact homogeneous Fourier norms, integer dilation identities, a
+scale-invariant strict small-data condition, uniform-in-cutoff
+dissipation and symbolic higher-order Gronwall bounds. It checks
+full nonlinear critical majorants and integrates velocity and
+vorticity upper bounds on replayed continuation prefixes. The
+documented continuum argument uses uniform higher-order estimates
+and compactness; four scoped Mathlib inequality contracts support
+the arithmetic.
+
+No fixed frequency or order ceiling is introduced. These are
+sufficient small-data conditions and finite-interval diagnostics,
+not a proof of arbitrary-data regularity or formal Prodi–Serrin
+and vorticity continuation theorems. End-to-end Lean refinement
+and new CI confirmation remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
