@@ -42,3 +42,7 @@ jobs:
         run: |
           python -m unittest commercialization.acquisition.test_pipeline -v
           python -m commercialization.acquisition.pipeline commercialization/acquisition/pipeline.synthetic.json
+      - name: Validate preview release allowlist and gates
+        run: |
+          python -m unittest commercialization.test_release -v
+          python -m commercialization.release commercialization/release.preview.json "$RUNNER_TEMP/remetheon-preview"
