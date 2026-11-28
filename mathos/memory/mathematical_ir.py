@@ -117,7 +117,14 @@ def verify_translation(registry, bridge):
         if source.checker != XOR or target.checker != RUP:
             return False
         p, names, cnf = _translate(json.loads(source.statement)["claim"])
-        if bridge["variable_map"] != {v: i + 1 for i, v in enumerate(names)}:
+        mapping = bridge["variable_map"]
+        if (type(mapping) is not dict or any(type(v) is not int for v in mapping.values())
+                or mapping != {v: i + 1 for i, v in enumerate(names)}):
+            return False
+        if bridge.get("source_id") is not None and (bridge["source_id"] != source.object_id
+                or bridge["source_status"] != PROVED):
+            return False
+        if bridge.get("target_id") is not None and bridge["target_id"] != target.object_id:
             return False
         rows, _ = autonomy._rows(p)
         status = bridge["source_status"]
