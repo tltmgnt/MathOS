@@ -4,9 +4,14 @@ on:
     paths:
       - 'mathos/memory/**'
       - 'mathos/verify/**'
+      - 'mathos/research/pnp_bounded_matching.py'
+      - 'mathos/research/pnp_*hall*.py'
+      - 'mathosx/autonomy.py'
       - 'mathos/__init__.py'
       - 'tests/test_memory_verify.py'
+      - 'tests/test_knowledge_integration.py'
       - 'docs/portfolio/OPEN_ITEMS.*'
+      - 'docs/portfolio/VERIFIED_KNOWLEDGE.md'
       - '.github/workflows/memory-verify.yml'
   workflow_dispatch:
 permissions:
@@ -23,3 +28,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p 'test_memory_verify.py' -v
+      - run: python -m unittest discover -s tests -p 'test_knowledge_integration.py' -v
