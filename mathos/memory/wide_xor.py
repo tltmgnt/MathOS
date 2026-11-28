@@ -130,29 +130,58 @@ def _assignment(basis):
     return model
 
 
-def solve(raw):
-    """Eliminate axioms once, then insert the negated goal and back-substitute."""
-    p = normalize(raw)
-    rows, names = _rows(p)
-    basis, meter = {}, [0]
-    def indices(s):
-        return [i for i in range(len(rows)) if s & (1 << i)]
-    def result(status, cert):
+class WideSession:
+    """Reuse one elimination basis across goals over the declared universe."""
+    def __init__(self, raw):
+        p = normalize(raw)
+        rows, names = _rows(p)
+        self.axioms = p["axioms"]
+        self.names = tuple(names)
+        self.basis, meter = {}, [0]
+        self.contradiction = None
+        for i, row in enumerate(rows[:-1]):
+            bad = _insert(self.basis, row, 1 << i, meter)
+            if bad is not None:
+                self.contradiction = bad
+                break
+        self.setup_row_xors = meter[0]
+        self.witness = _assignment(self.basis) if self.contradiction is None else None
+
+    def prove(self, goal):
+        p = normalize({"id": "wide-query", "axioms": self.axioms, "conclusion": goal})
+        rows, names = _rows(p)
+        if not set(names) <= set(self.names):
+            raise ValueError("goal outside declared session universe")
+        index = {v: i for i, v in enumerate(self.names)}
+        mask = sum(1 << index[v] for v in p["conclusion"]["variables"])
+        bit = p["conclusion"]["rhs"]
+        meter = [0]
+        def indices(s):
+            return [i for i in range(len(rows)) if s & (1 << i)]
+        def project(model):
+            return sum(((model >> index[v]) & 1) << i for i, v in enumerate(names))
+        if self.contradiction is not None:
+            status, cert = INCONSISTENT, {"indices": indices(self.contradiction)}
+        else:
+            basis = dict(self.basis)
+            bad = _insert(basis, (mask, bit ^ 1), 1 << (len(rows)-1), meter)
+            if bad is not None:
+                status, cert = PROVED, {"indices": indices(bad), "axiom_model": project(self.witness)}
+            else:
+                status, cert = COUNTER, {"model": project(_assignment(basis))}
         r = {"status": status, "certificate": cert, "row_xors": meter[0],
              "variables": len(names), "novelty_established": False}
         if not verify_result(p, r):
             raise RuntimeError("wide XOR replay failed")
         return r
-    for i, row in enumerate(rows[:-1]):
-        bad = _insert(basis, row, 1 << i, meter)
-        if bad is not None:
-            return result(INCONSISTENT, {"indices": indices(bad)})
-    witness = _assignment(basis)
-    mask, bit = rows[-1]
-    bad = _insert(basis, (mask, bit ^ 1), 1 << (len(rows)-1), meter)
-    if bad is not None:
-        return result(PROVED, {"indices": indices(bad), "axiom_model": witness})
-    return result(COUNTER, {"model": _assignment(basis)})
+
+
+def solve(raw):
+    """Eliminate axioms once, then insert the negated goal and back-substitute."""
+    p = normalize(raw)
+    session = WideSession(p)
+    result = session.prove(p["conclusion"])
+    return {**result, "row_xors": result["row_xors"] + session.setup_row_xors}
 
 
 def compile_cnf(raw):
