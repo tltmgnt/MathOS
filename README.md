@@ -438,6 +438,22 @@ costs remain; convergence, directed limits, metric completion, arbitrary
 infinite structures and general induction synthesis are outstanding.
 New CI is pending.
 
+## Certified mathematical analysis and convergence
+
+The [certified analysis engine](docs/portfolio/CERTIFIED_ANALYSIS.md)
+computes exact epsilon-N and Cauchy moduli for reviewed geometric and
+reciprocal sequences, absolute tails and sum enclosures for geometric
+and p-series, uniform convergence witnesses for polynomial geometric
+families, and polynomial continuity and differentiation moduli on real
+domains. Seven scoped pinned Mathlib contracts cover known convergence,
+summability, derivative and Cauchy results.
+
+No fixed application-level precision, sequence index or polynomial
+degree ceiling is introduced. The numerical certificates use exact
+rational replay, not end-to-end kernel refinement. General metric spaces,
+completion, arbitrary series and infinite-dimensional analysis remain
+outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
