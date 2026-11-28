@@ -615,6 +615,24 @@ from localized Euclidean blowup zooms; general self-similar profile
 analysis and arbitrary-data singularity exclusion remain outstanding.
 The analytic dependencies are not fully refined in Lean. New CI is pending.
 
+## Euclidean local energy and backward self-similar profiles
+
+The [localized profile engine](docs/portfolio/NS_LOCALIZED.md) checks
+exact pressure-aware localized energy balances for divergence-free
+Euclidean spacetime polynomials, arbitrary rational parabolic zooms
+around rational centers, and backward self-similar profile residuals
+and drift-aware energy identities. It distinguishes exact ancient
+polynomial fields from nonzero-residual candidates and checks
+restricted integrability and compact-support profile obstructions.
+Five scoped Mathlib contracts support the arithmetic.
+
+Unlike integer coverings of the torus, Euclidean local energy and
+integrated dissipation scale by the inverse zoom factor. No fixed
+application-level polynomial degree or zoom precision ceiling is
+imposed. General ancient solutions, weak local energy inequalities,
+epsilon regularity and full formal refinement remain outstanding.
+New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
