@@ -47,6 +47,10 @@ on:
       - 'mathos/research/navier_stokes_pressure_decay.py'
       - 'mathos/research/navier_stokes_nonlocal_pressure.py'
       - 'mathos/research/navier_stokes_weak_compactness.py'
+      - 'mathos/research/navier_stokes_suitable_energy.py'
+      - 'tests/test_navier_stokes_suitable_energy.py'
+      - 'formal/NSSuitableEnergy.lean'
+      - 'docs/portfolio/NS_SUITABLE_ENERGY.md'
       - 'tests/test_navier_stokes_weak_compactness.py'
       - 'formal/NSWeakCompactness.lean'
       - 'docs/portfolio/NS_WEAK_COMPACTNESS.md'
@@ -221,6 +225,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_nonlocal_pressure.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_weak_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_suitable_energy.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -434,3 +439,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSWeakCompactness.lean"
+
+      - name: Replay weighted local energy and suitable limit arithmetic
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSSuitableEnergy.lean"
