@@ -107,7 +107,30 @@ def _contract(A,B,e):
     return C
 
 
-def _integral(words):
+def _tree_reduce(shape,words):
+    # A spanning forest of the support graph suffices. For invariant
+    # closed-loop traces its links may be set to identity, with the
+    # remaining independent Haar variables unchanged.
+    V,E,_=cg.geometry(shape)
+    parent={v:v for v in V}
+    def root(v):
+        while parent[v]!=v:
+            v=parent[v]
+        return v
+    tree=set()
+    for j in sorted({abs(e) for w in words for e in w}):
+        v,i=E[j-1]
+        u=v[:i]+(v[i]+1,)+v[i+1:]
+        a,b=root(v),root(u)
+        if a!=b:
+            parent[a]=b
+            tree.add(j)
+    return [[e for e in w if abs(e) not in tree] for w in words],sorted(tree)
+
+
+def _integral(words,shape=None):
+    if shape is not None:
+        words,_=_tree_reduce(shape,words)
     F=[_trace(w) for w in words]
     trace=[]
     while F:
@@ -159,11 +182,12 @@ def _validate(shape,words):
 
 def network(shape,words):
     _validate(shape,words)
-    value,trace=_integral(words)
+    value,trace=_integral(words,shape)
+    _,tree=_tree_reduce(shape,words)
     if abs(value)>2**len(words):
         raise ArithmeticError("character bound failed")
     return {"schema":"su2-fundamental-haar-network/v1","shape":shape[:],
-            "words":words,"haar_integral":pack(value),"contraction_trace":trace,
+            "words":words,"tree_gauge_links":tree,"haar_integral":pack(value),"contraction_trace":trace,
             "scope":"exact compact SU2 Haar integrals of bounded closed fundamental trace networks"}
 
 
