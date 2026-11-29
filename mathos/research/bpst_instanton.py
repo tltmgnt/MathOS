@@ -28,6 +28,41 @@ def _star(i,j):
     return k,l,(-1)**sum(w[a]>w[b] for a in range(4) for b in range(a+1,4))
 
 
+def global_symbol_identity():
+    """Verify the homogeneous quadratic curvature numerator identity.
+
+    Values on e_i and e_i+e_j determine every coefficient of a
+    homogeneous quadratic over Q by polarization.
+    """
+    basis=[tuple(Q(int(i==j)) for i in range(4)) for j in range(4)]
+    samples=basis+[add(a,b) for a,b in combinations(basis,2)]
+    for i,j in combinations(range(4),2):
+        k,l,s=_star(i,j)
+        if eta(i,j)!=scale(eta(k,l),s):
+            raise ArithmeticError("global symbol duality failed")
+        for x in samples:
+            B=[]
+            for h in (i,j):
+                b=ZERO
+                for p in range(4):
+                    b=add(b,scale(eta(h,p),x[p]))
+                B.append(b)
+            rhs=add(add(scale(eta(i,j),dot(x,x)),scale(B[1],x[i])),
+                    scale(B[0],-x[j]))
+            if cross(*B)!=rhs:
+                raise ArithmeticError("global quadratic symbol identity failed")
+    return {"schema":"bpst-quadratic-symbol/v1","quadratic_coefficients_per_pair":10,
+            "pairs_checked":6,"global_curvature_numerator_identity":True,
+            "global_symbol_self_duality":True}
+
+
+def verify_symbol_identity(c):
+    try:
+        return _same(c,global_symbol_identity())
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
+
+
 def instanton(radius,point):
     rho=rational(radius)
     if rho<=0 or type(point) is not list or len(point)!=4:
@@ -74,6 +109,7 @@ def instanton(radius,point):
             "connection":[list(map(pack,a)) for a in A],"curvature":rows,
             "curvature_norm_squared":pack(norm),"energy_density":pack(norm/2),
             "self_dual":True,"bianchi":True,"yang_mills_equation":True,
+            "global_symbol_certificate":global_symbol_identity(),
             "scope":"classical SU(2) BPST instanton on Euclidean R4; not a quantum construction"}
 
 
