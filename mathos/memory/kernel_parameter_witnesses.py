@@ -195,7 +195,7 @@ def _branch(n,fs,A,B,o,c,index):
         elif r=="!=":
             lines+=["  have h"+str(i)+" : "+target+" := "+source]
         else:
-            lines+=["  have h"+str(i)+" : "+target+" := by linarith only ["+source+"]"]
+            lines+=["  have h"+str(i)+" : "+target+" := "+("lt_of_not_ge" if r in ("<",">") else "le_of_not_gt")+" "+source]
     # Instantiate inverse variables with 1/f, and prove every encoded
     # constraint independently. Explicit ring equality bridges the
     # normalized polynomial syntax and its factored inverse expression.
@@ -255,8 +255,7 @@ def _branch(n,fs,A,B,o,c,index):
     lines+=["  have cert : "+ml.contract(graph)["goal"]+" := "+proof.splitlines()[0]]
     lines+=_indent(proof.splitlines()[1:])
     call="cert"+"".join(" ("+v+")" for v in args+gp+hp)
-    lines+=["  have impossible : (0 : ℝ) ≤ -1 := by",
-            "    simpa only [Nat.cast_zero, Nat.cast_one, zero_add] using "+call,
+    lines+=["  have impossible := "+call,
             "  norm_num at impossible"]
     return lines
 
