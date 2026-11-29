@@ -57,6 +57,10 @@ on:
       - 'mathos/research/navier_stokes_near_invariant.py'
       - 'mathos/research/navier_stokes_lyapunov.py'
       - 'mathos/research/navier_stokes_polynomial_lyapunov.py'
+      - 'mathos/research/semialgebraic_certificates.py'
+      - 'tests/test_semialgebraic_certificates.py'
+      - 'formal/NSSemialgebraic.lean'
+      - 'docs/portfolio/NS_SEMIALGEBRAIC.md'
       - 'tests/test_navier_stokes_polynomial_lyapunov.py'
       - 'formal/NSPolynomialLyapunov.lean'
       - 'docs/portfolio/NS_POLYNOMIAL_LYAPUNOV.md'
@@ -271,6 +275,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_near_invariant.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_lyapunov.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_polynomial_lyapunov.py' -v
+      - run: python -m unittest discover -s tests -p 'test_semialgebraic_certificates.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -534,3 +539,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSPolynomialLyapunov.lean"
+
+      - name: Replay semialgebraic certificate inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSSemialgebraic.lean"
