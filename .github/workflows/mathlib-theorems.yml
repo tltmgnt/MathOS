@@ -82,6 +82,12 @@ on:
       - 'formal/HodgePeriods.lean'
       - 'formal/LegendreVariation.lean'
       - 'formal/KaehlerAnalysis.lean'
+      - 'formal/MongeAmpere.lean'
+      - 'mathos/research/complex_monge_ampere.py'
+      - 'mathos/research/separable_calabi_yau.py'
+      - 'mathos/research/monge_ampere_stability.py'
+      - 'tests/test_monge_ampere.py'
+      - 'docs/portfolio/MONGE_AMPERE.md'
       - 'mathos/research/kaehler_symbols.py'
       - 'mathos/research/dolbeault_hodge.py'
       - 'mathos/research/fubini_study.py'
@@ -346,6 +352,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_hodge_periods.py' -v
       - run: python -m unittest discover -s tests -p 'test_legendre_variation.py' -v
       - run: python -m unittest discover -s tests -p 'test_kaehler_analysis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_monge_ampere.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -710,3 +717,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/kaehler-analysis-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/kaehler-analysis-axioms.log"; then exit 1; fi
+
+      - name: Replay nonlinear Monge-Ampere contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/MongeAmpere.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/monge-ampere-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/monge-ampere-axioms.log"; then exit 1; fi
