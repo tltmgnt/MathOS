@@ -54,6 +54,21 @@ claim, scientific novelty, benchmark superiority or canonical prize status
 is promoted. CI publishes an evidence-free baseline and runs adversarial tests,
 including actual pinned Lean proof replay.
 
+## Repeated comparative trials
+
+Run separate fresh processes for each policy and repetition, rotate policy order,
+apply the same configured trial wall and action limits, and include every
+timed-out or failed trial in the denominator:
+
+    python -m mathos.research.competitive_trials corpus.json trials.json --digest FROZEN_DIGEST --revision SOURCE_COMMIT --repetitions 3 --policy fixed_tactics --policy cold_adaptive --mathlib-root /trusted/mathlib4
+    python -m mathos.research.competitive_trials corpus.json trials.json --digest FROZEN_DIGEST --verify --mathlib-root /trusted/mathlib4
+
+Select external_proposer explicitly after configuring the provider. The same
+action budget does not mean equal model computation, tokens or CPU cost.
+Proof content, complete trial coverage and summary arithmetic are replayed;
+execution timing and isolation remain externally measured. This tooling does
+not close the live-provider or competitive-results gate on its own.
+
 ## Local dashboard
 
 The existing loopback-only REMETHEON dashboard exposes a separate read-only
