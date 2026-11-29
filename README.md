@@ -705,6 +705,22 @@ integration distinguish these models from interacting four-dimensional
 nonabelian Yang-Mills and full Osterwalder-Schrader reconstruction.
 No canonical claim is promoted.
 
+## Nonabelian compact-group Haar measures and strong-coupling analysis
+
+The [nonabelian Haar milestone](docs/portfolio/NONABELIAN_HAAR.md)
+adds exact SU(2)/SU(3) character arithmetic, positive central Haar
+densities, open planar nonabelian quantum gauge measures, rectangular
+Wilson character laws, block convolution, compact-group Markov
+reflection Gram and spectral benchmarks, and volume-uniform
+strong-coupling polymer and Dobrushin correlation majorants.
+
+The scaling obstruction distinguishes fixed strong-coupling lattice
+decay from finite physical continuum tension. Scoped Lean contracts
+and regressions retain explicit representation-theoretic and
+cluster/comparison theorem dependencies. Weak-coupling continuum
+control, full OS reconstruction and interacting physical mass gap
+remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
