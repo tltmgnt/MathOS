@@ -131,10 +131,14 @@ def translate(c):
     for i,t in enumerate(c["multipliers"]):
         rhs="("+rhs+" + "+_poly(p.read(t,n))+" * "+_poly(h[i])+")"
     steps.append("have identity : "+_poly(f)+" = "+rhs+" := by ring")
-    steps.append("rw [identity]")
+    steps.append("have nonnegative : 0 ≤ "+total+" := "+proof)
     if h:
-        steps.append("simp only ["+", ".join("hh"+str(i) for i in range(len(h)))+", mul_zero, add_zero]")
-    steps.append("exact "+proof)
+        steps.append("have reduced : "+_poly(f)+" = "+total+" := by")
+        steps.append("  rw [identity]")
+        steps.append("  all_goals simp only ["+", ".join("hh"+str(i) for i in range(len(h)))+", mul_zero, add_zero]")
+        steps.append("exact reduced.symm ▸ nonnegative")
+    else:
+        steps.append("exact identity.symm ▸ nonnegative")
     return graph,"by\n  "+"\n  ".join(steps)
 
 
