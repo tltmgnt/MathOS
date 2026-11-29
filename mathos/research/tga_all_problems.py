@@ -44,6 +44,7 @@ from mathos.research import mixed_tate_filtrations, projective_k0, elliptic_peri
 from mathos.research import legendre_periods, legendre_monodromy, legendre_hodge_loci
 from mathos.research import kaehler_symbols, dolbeault_hodge, fubini_study
 from mathos.research import complex_monge_ampere, separable_calabi_yau, monge_ampere_stability
+from mathos.research import torus_ricci_estimates, discrete_log_flow, rosenau_flow
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -216,6 +217,7 @@ def campaign(out, workers=7):
                Path(legendre_periods.__file__), Path(legendre_monodromy.__file__), Path(legendre_hodge_loci.__file__),
                Path(kaehler_symbols.__file__), Path(dolbeault_hodge.__file__), Path(fubini_study.__file__),
                Path(complex_monge_ampere.__file__), Path(separable_calabi_yau.__file__), Path(monge_ampere_stability.__file__),
+               Path(torus_ricci_estimates.__file__), Path(discrete_log_flow.__file__), Path(rosenau_flow.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
