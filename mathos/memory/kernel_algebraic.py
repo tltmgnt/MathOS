@@ -136,9 +136,9 @@ def translate(c):
         steps.append("have reduced : "+_poly(f)+" = "+total+" := by")
         steps.append("  rw [identity]")
         steps.append("  all_goals simp only ["+", ".join("hh"+str(i) for i in range(len(h)))+", mul_zero, add_zero]")
-        steps.append("exact reduced.symm ▸ nonnegative")
+        steps.append("exact le_trans nonnegative (le_of_eq reduced.symm)")
     else:
-        steps.append("exact identity.symm ▸ nonnegative")
+        steps.append("exact le_trans nonnegative (le_of_eq identity.symm)")
     return graph,"by\n  "+"\n  ".join(steps)
 
 
@@ -179,3 +179,38 @@ def admit_sturm(memory,polynomial):
     from mathos.memory.theorem_memory import MATHLIB_PROFILE
     return [memory.admit(g,{"kind":"strategy","strategy":"ring"},profile=MATHLIB_PROFILE)
             for g in sturm_identities(polynomial)]
+
+
+def sturm_endpoint_goals(polynomial,points):
+    """Closed exact sign propositions for every chain term at each rational point.
+
+    The signs are computed by the domain engine but proved independently
+    by norm_num on real expressions, not asserted as hypotheses.
+    """
+    from mathos.research.analytic_intervals import rational
+    f=sturm.read(polynomial)
+    if not f or type(points) is not list:
+        raise ValueError("nonzero polynomial and rational point list required")
+    chain=sturm._sturm(sturm._squarefree(f))
+    goals=[]
+    for raw in points:
+        x=rational(raw)
+        for term in chain:
+            G=_Graph(0)
+            value=G.num(Q(0))
+            for k,z in sorted(term.items()):
+                v=G.app("HMul.hMul",G.num(z),G.app("HPow.hPow",G.num(x),G.nat(k)))
+                value=G.app("HAdd.hAdd",value,v)
+            zero=G.num(Q(0))
+            sign=sturm._sign(sturm._eval(term,x))
+            root=(G.app("LT.lt",zero,value) if sign>0 else
+                  G.app("LT.lt",value,zero) if sign<0 else
+                  G.node("eq",left=value,right=zero))
+            goals.append(G.finish(root))
+    return goals
+
+
+def admit_sturm_endpoints(memory,polynomial,points):
+    from mathos.memory.theorem_memory import MATHLIB_PROFILE
+    return [memory.admit(g,{"kind":"strategy","strategy":"normalize_numbers"},profile=MATHLIB_PROFILE)
+            for g in sturm_endpoint_goals(polynomial,points)]
