@@ -765,6 +765,287 @@ is introduced. General rough-pressure estimates, nonlinear excess
 contraction, Campanato embedding and epsilon regularity for suitable
 weak solutions remain outstanding. New CI is pending.
 
+## Periodic singular multipliers and nonlocal pressure
+
+The [nonlocal pressure engine](docs/portfolio/NS_NONLOCAL_PRESSURE.md)
+implements exact double Riesz Fourier multipliers, L2 and Sobolev
+contraction bounds, full zero-mean pressure reconstruction with
+Poisson and momentum-residual checks, high-frequency localization
+commutators and pressure-error estimates on replayed continuation
+prefixes. Five scoped Mathlib contracts support the arithmetic.
+No fixed application-level frequency, degree, order or cutoff
+ceiling is imposed. General Lp Calderón–Zygmund constants, Euclidean
+localization, weak pressure compactness and end-to-end Lean
+refinement remain outstanding. New CI is pending.
+
+## Weak pressure compactness and nonlinear continuum limits
+
+The [weak compactness engine](docs/portfolio/NS_WEAK_COMPACTNESS.md)
+computes uniform exact-Galerkin energy and negative-Sobolev time
+derivative budgets, symbolic finite-dimensional spacetime
+approximation dimensions, exact time-cell projections and
+nonlinear tensor/pressure stability estimates. It checks
+distributional momentum pairings and documents the strong-L2
+compactness argument for classical periodic weak existence.
+Five scoped Mathlib contracts support the arithmetic.
+
+No fixed application-level cutoff, time-cell count, degree or
+precision ceiling is imposed. The full weak existence argument
+is not kernel refined, and general local energy defect passage
+and suitability remain outstanding. New CI is pending.
+
+## Suitable weak solution research and local energy passage
+
+The [weighted local energy engine](docs/portfolio/NS_SUITABLE_ENERGY.md)
+checks exact periodic pressure-aware energy identities for squared
+real cutoff polynomials, resolves and bounds discarded Galerkin
+residual work, verifies weighted dissipation dual minorants, and
+computes conditional strong-L3 interpolation and pairwise cubic and
+pressure-flux error bounds. Five scoped Mathlib contracts cover
+weighted comparison and limit-passage bookkeeping.
+
+No fixed application-level frequency, degree, precision or test-count
+ceiling is imposed. General suitability still requires independent
+proof of pressure integrability and vanishing local approximation
+defects. The conditional analytic limit argument is not fully
+kernel refined. New CI is pending.
+
+## Divergence-preserving mollified evolution and suitable approximation
+
+The [mollified evolution engine](docs/portfolio/NS_MOLLIFIED.md)
+implements exact rational resolvent smoothing, projected ODE Taylor
+proposals, mixed-advection pressure reconstruction and local energy
+balances. It derives a quantitative inverse-cutoff local defect bound
+for exact regularized Galerkin trajectories at fixed regularization,
+and a vanishing smoothing error under uniform energy budgets. The
+documented ordered limits connect these estimates to the classical
+periodic suitable weak existence argument, with explicit analytic
+dependencies. Five scoped Mathlib contracts cover scalar estimates.
+
+No fixed application-level degree, frequency, cutoff or regularization
+resolution ceiling is imposed. General Sobolev and Lp pressure
+theorems, infinite limit extraction and full formal refinement remain
+outstanding. New CI is pending.
+
+## Relative energy, weak–strong uniqueness and stability
+
+The [relative energy engine](docs/portfolio/NS_RELATIVE_ENERGY.md)
+checks exact Fourier-time relative energy balances and full residual
+comparisons, with symbolic Gronwall envelopes for energy distance and
+accumulated dissipation. It replays successful order-one-or-higher
+continuation prefixes for weak–strong stability and uses the strict
+critical small-data certificate for uniform global comparison.
+Five scoped Mathlib contracts support the scalar inequalities.
+
+Weak comparison requires a Leray–Hopf competitor and the documented
+strong-reference argument. Failed slabs never extend coverage;
+inconclusive small-data criteria do not imply nonuniqueness.
+No fixed application-level degree, frequency, chain length or
+exponent ceiling is imposed. General large-data uniqueness and
+end-to-end formal refinement remain outstanding. New CI is pending.
+
+## Adaptive global regularity and continuation strategy search
+
+The [adaptive strategy engine](docs/portfolio/NS_STRATEGY.md)
+uses a transactional SQLite FIFO frontier to explore continuation
+prefixes fairly across Taylor degrees, dyadic time shrinkage and
+radius choices. It replays each admitted prefix, checks the initial
+critical and endpoint Wiener global criteria, and composes finite
+prefix pressure, cascade, concentration and relative energy evidence.
+Five scoped Mathlib contracts support the continuation arithmetic.
+
+There is no fixed application-level search-depth, candidate-count
+or degree ceiling. A caller budget pauses the search; failure to
+find a sufficient criterion is inconclusive. Global criteria remain
+restricted to their documented hypotheses, and full formal PDE
+refinement remains outstanding. New CI is pending.
+
+## Counterexample-guided critical criterion synthesis
+
+The [criterion synthesis engine](docs/portfolio/NS_CRITERION_SYNTHESIS.md)
+decides rational universal Leray column constants by a sum-of-squares
+identity, constructs exact integer-frequency counterexamples to invalid
+bounds, and lazily refines the optimal constant without a precision cap.
+It combines the sharp diffusion comparison with a synthesized strict
+critical absorption margin, extending the conservative initial small-data
+route from nu/9 to a limiting threshold nu/(3 C_*), where
+C_*=(1+sqrt(3))/2. The adaptive continuation engine replays this new
+route and preserves legacy v1 certificate verification.
+
+Template obstructions do not imply fluid singularities. The global
+smoothness implication uses the documented critical Galerkin argument,
+not an end-to-end kernel refinement. Five scoped Mathlib contracts
+support universal algebra; new CI is pending. Arbitrary-data regularity
+and general Euclidean criteria remain outstanding.
+
+## Direction-adapted quadratic Fourier norms
+
+The [anisotropic norm engine](docs/portfolio/NS_ANISOTROPIC.md)
+detects exact invariant frequency planes and collinear support,
+constructs positive definite rational coefficient metrics, and
+couples the Euclidean divergence, Leray and diffusion symbols.
+It selects a positive normal weight to accommodate arbitrarily
+large passive components when the active critical norm is small,
+and provides an exact heat-evolution route for collinear data.
+Radical enclosures refine lazily without a fixed precision ceiling.
+The opt-in directional strategy wrapper preserves legacy replay.
+
+Six scoped Mathlib contracts support the projection and metric
+algebra. The smooth continuum argument is documented rather than
+fully kernel refined. General full-rank anisotropic optimization
+and arbitrary-data global regularity remain outstanding. New CI
+is pending.
+
+## Nonlinear interaction geometry and invariant spectral spans
+
+The [interaction geometry engine](docs/portfolio/NS_INTERACTION_GEOMETRY.md)
+checks polarized projected Fourier interactions against the rotational
+identity, encloses helical energies and constructs exact helical
+components when the frequency length is rational. It groups nonlinear
+heat-orbit interactions by exact decay rate, distinguishing instantaneous
+cancellation from an exact global heat solution. It also checks arbitrary
+finite real spectral spans for full linear and polarized quadratic
+closure, with exact sparse rational coordinates and a lazy independent
+residual expansion. An opt-in strategy wrapper adds the exact heat and
+initial shell-span routes without modifying legacy certificates.
+
+The global invariant-ODE implication uses the documented energy
+argument. Six scoped Mathlib contracts support the algebra. No fixed
+application-level amplitude, frequency, precision or span dimension
+ceiling is imposed. General near-invariant stability and arbitrary-data
+global regularity remain outstanding. New CI is pending.
+
+## Near-invariant stability around large exact heat solutions
+
+The [near-invariant stability engine](docs/portfolio/NS_NEAR_INVARIANT.md)
+replays exact heat-orbit references, computes rational critical-distance
+enclosures and integrates the reference's squared Fourier mass on the
+infinite horizon. A strict perturbation barrier yields global smoothness
+under the documented Galerkin limit argument, including neighborhoods
+of large-amplitude exact periodic flows. Exponential growth is retained
+symbolically, with exact comparisons that avoid allocating enormous powers.
+The reference proposer tests shell and rational helical projections;
+dyadic radii and radical precision refine lazily. An opt-in strategy
+wrapper preserves legacy certificates.
+
+Six scoped Mathlib contracts support the scalar inequalities. The
+analytic global implication is not fully kernel refined. No fixed
+application-level amplitude, frequency, order or refinement ceiling
+is imposed; finite resources remain. Arbitrary-data regularity and
+general time-dependent reference stability remain outstanding.
+New CI is pending.
+
+## Time-dependent Lyapunov metrics and invariant nonlinear references
+
+The [Lyapunov metric engine](docs/portfolio/NS_LYAPUNOV.md)
+replays finite invariant nonlinear ODE closure, constructs rational
+Sobolev fluctuation Gram matrices and exact PSD certificates,
+and verifies cancellation of every cubic derivative coefficient.
+Exponential time weights and integrated dissipation bounds give
+global reference mass budgets without time sampling. The engine
+checks critical perturbation barriers around these references,
+including equal nonzero means, and discovers nearest L2 reference
+fields by exact orthogonal projection into a supplied invariant span.
+Metric orders, dyadic radii and precision refine lazily.
+
+Six scoped Mathlib contracts support the algebra. The continuum
+regularity implication is documented, not fully kernel refined.
+There is no fixed application-level metric order, radius resolution,
+frequency or precision ceiling. General polynomial Lyapunov synthesis,
+arbitrary invariant-span discovery and arbitrary-data regularity remain
+unresolved. New CI is pending.
+
+## Polynomial Lyapunov functionals and rational SOS discovery
+
+The [polynomial Lyapunov engine](docs/portfolio/NS_POLYNOMIAL_LYAPUNOV.md)
+reconstructs the polynomial ODE on a certified invariant spectral
+span, verifies exact Lie derivatives and weighted sum-of-squares
+identities, and checks global or invariant-sublevel dissipation
+bounds. Rational Gram search solves coefficient matching exactly
+and lazily enumerates free parameters; verified PSD matrices convert
+to weighted squares. Constructive higher-degree functional discovery,
+rational point counterexamples and a polynomial-budget critical
+perturbation route extend the quadratic metric engine.
+
+Seven regression cases and six scoped Mathlib contracts support
+the implementation. No fixed application-level polynomial degree,
+Gram search height or dimension ceiling is imposed. General SOS
+feasibility may not terminate; failed certificates do not establish
+negativity. The analytic continuum implications are documented,
+not fully kernel refined. Arbitrary-data regularity remains
+unresolved. New CI is pending.
+
+## Semialgebraic proof discovery and coupled invariant regions
+
+The [semialgebraic certificate engine](docs/portfolio/NS_SEMIALGEBRAIC.md)
+checks exact rational preordering and ideal identities, PSD Gram
+blocks, algebraic infeasibility witnesses and certified optimization
+bounds. It dovetails proof degrees and rational free parameters
+and verifies coupled polynomial invariant regions of replayed
+finite spectral ODEs, with constrained Lyapunov dissipation budgets.
+Seven regression cases and six scoped Mathlib contracts are included.
+
+There is no fixed application-level degree or search-height ceiling.
+The rational search is not a complete real-algebraic decision
+procedure. Coupled barrier and continuum arguments are documented,
+not fully kernel refined. Arbitrary-data regularity remains
+unresolved. New CI is pending.
+
+## Real algebraic root isolation and univariate quantifier elimination
+
+The [real algebraic engine](docs/portfolio/REAL_ALGEBRAIC_QE.md)
+uses rational polynomial GCDs, squarefree root unions, Sturm
+isolation and exact sign-invariant cells to decide parameter-free
+single-real-variable quantified formulas. It supports irrational
+algebraic witnesses, strict inequalities and Boolean combinations,
+and independently replays supplied root covers. A univariate
+semialgebraic adapter decides constrained positivity without
+requiring SOS feasibility or rational counterexamples.
+
+Seven regression cases and six scoped Mathlib contracts are included.
+There is no fixed application-level degree, coefficient size or
+precision ceiling. The classical Sturm and cell arguments are
+documented, not fully kernel refined. Multivariate quantifier
+elimination and arbitrary-data regularity remain outstanding.
+New CI is pending.
+
+## Bivariate cylindrical algebraic decomposition
+
+The [bivariate CAD engine](docs/portfolio/BIVARIATE_CAD.md)
+projects exact rational-function Euclidean operations and resultants
+onto the outer real variable, then lifts over rational and algebraic
+base samples using ordered exact field arithmetic and Sturm counts.
+It handles degree drops and nullification at exceptional base roots,
+all four two-variable quantifier combinations, and constrained
+nonnegativity with algebraic counterexamples. The verifier replays
+supplied base and fiber root covers.
+
+Seven regression cases and six scoped Mathlib contracts are included.
+No fixed application-level degree, coefficient size or precision cap
+is imposed. The classical projection and lifting argument is documented,
+not fully kernel refined. General higher-dimensional CAD, free
+parameters and continuum PDE integration remain outstanding.
+New CI is pending.
+
+## Recursive real algebraic decomposition
+
+The [recursive CAD engine](docs/portfolio/RECURSIVE_REAL_CAD.md)
+projects coefficient and symmetric Bezout rank indicators for
+individual polynomials and pair products, including possible degree
+drops. It lifts at nested exact algebraic sample fields, handles
+nullification on positive-dimensional base cells, and evaluates
+closed rational polynomial sentences with arbitrary finite quantifier
+sequences. Flat stack certificates support independent root-cover
+and sign replay. The semialgebraic adapter extends constrained
+nonnegativity decisions to arbitrary finite coordinate dimension.
+
+Seven regression cases and six scoped Mathlib contracts are included.
+There is no fixed application-level dimension, degree or precision
+ceiling. Projection growth, field nesting and finite resources
+remain costs. Classical CAD soundness is documented rather than
+fully kernel refined. Free-parameter output formulas and PDE
+integration remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
