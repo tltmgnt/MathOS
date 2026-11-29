@@ -1088,6 +1088,25 @@ is introduced; certificate search need not terminate. General CAD
 kernel refinement, automatic guard/witness discovery, algebraic
 witness functions and alternating quantified proofs remain outstanding.
 
+## Autonomous dependent polynomial strategy synthesis
+
+The [dependent strategy engine](docs/portfolio/KERNEL_DEPENDENT_STRATEGIES.md)
+constructs guarded positive and negative strategies for arbitrary
+finite alternating real quantifier sequences, with polynomial moves
+depending only on free parameters and earlier opponent coordinates.
+It extracts equality-derived witness proposals, dovetails rational
+polynomial tables and terminal refutation searches, and generates
+exact Lean proof recipes for the original quantified proposition
+or negated suffix. The dependent_strategy recipe requires pinned
+kernel replay before portable theorem-memory admission.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI remains pending.
+No fixed application-level quantifier length, degree or coefficient
+height ceiling is imposed. Search need not terminate. General algebraic
+root witnesses, automatic guard discovery, persistent strategy search
+and full CAD kernel refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
