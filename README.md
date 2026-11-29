@@ -619,6 +619,34 @@ separate pinned Lean contracts and adversarial Python tests are wired
 into CI. These explicit models do not reconstruct arbitrary manifolds,
 prove geometric compactness or solve a Millennium problem.
 
+## Geometric compactness, singularity analysis and continuum models
+
+The [geometric compactness milestone](docs/portfolio/GEOMETRIC_COMPACTNESS.md)
+adds exact finite Gromov-Hausdorff correspondence bounds, intrinsic
+flat-torus geodesics, injectivity radii, quantitative GH family nets
+including collapsed axes, Type-I rescaling of explicit product Einstein
+Ricci flows, and exact four-dimensional gauge curvature-energy
+concentration benchmarks.
+
+Seven scoped Lean contracts and adversarial Python tests are wired into
+pinned CI. The TGA overlay records all seven tracks without claim
+promotion. General Cheeger-Gromov compactness, entropy, PDE bubbling,
+singularity classification and formal refinement remain outstanding.
+
+## Concentration compactness and critical nonlinear limits
+
+The [critical limits milestone](docs/portfolio/CRITICAL_LIMITS.md)
+adds explicit tightness, vanishing and dichotomy benchmarks, weak
+atomic and L2 defect measures, scale-critical R4 tensor profiles,
+disjoint bubble energies and cumulative energy witnesses, conditional
+uniform integrability/Vitali moduli and nonlinear power convergence.
+
+Seven scoped Lean contracts and adversarial regressions are integrated
+with pinned CI and the seven-track gap overlay. General concentration
+compactness extraction, PDE epsilon-regularity, energy quantization
+and end-to-end Lean refinement remain outstanding. No canonical proof
+claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
