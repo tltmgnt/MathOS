@@ -126,3 +126,39 @@ def verify_infinite_moment(shape,bond_rate,insertions,c):
         return _same(c,infinite_moment(shape,bond_rate,insertions))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def reflection(bond_rate,width,masks):
+    """Two time slices of width <=4; arbitrary sign-character combinations."""
+    from mathos.research import rational_cohomology as rc
+    from mathos.research.operator_states import _psd
+    r=rate(bond_rate)
+    if type(width) is not int or not 1<=width<=4:
+        raise ValueError("width 1..4 required")
+    n=1<<width
+    if type(masks) is not list or not 1<=len(masks)<=16 or any(type(m) is not int or not 0<=m<n for m in masks):
+        raise ValueError("1..16 sign character masks required")
+    D=[]
+    for x in range(n):
+        w=Q(1)
+        for j in range(width-1):
+            w*=1+r*(-1)**(((x>>j)^(x>>(j+1)))&1)
+        D.append(w)
+    K=rc.matrix(n,n,[[(1+r)**(width-(x^y).bit_count())*(1-r)**(x^y).bit_count()/n for y in range(n)] for x in range(n)])
+    Z=sum(D[x]*K["entries"][x][y]*D[y] for x in range(n) for y in range(n))/n
+    if Z!=_moment_data([2,width],r,[])[2]:
+        raise ArithmeticError("slab partition mismatch")
+    W=rc.matrix(n,len(masks),[[D[x]*(-1)**((x&m).bit_count()) for m in masks] for x in range(n)])
+    G=rc._mul(rc._transpose(W),rc._mul(K,W))
+    G=rc.matrix(len(masks),len(masks),[[v/(n*Z) for v in row] for row in G["entries"]])
+    return {"schema":"scalar-sign-slab-reflection/v1","width":width,"masks":masks[:],
+            "partition":pack(Z),"reflection_gram":rc._packed(G),"psd":_psd(G),
+            "temporal_eigenvalues_by_mask":[pack(r**m.bit_count()) for m in range(n)],
+            "scope":"exact finite sign-character reflection form; independent magnitudes factor under reflection"}
+
+
+def verify_reflection(bond_rate,width,masks,c):
+    try:
+        return _same(c,reflection(bond_rate,width,masks))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
