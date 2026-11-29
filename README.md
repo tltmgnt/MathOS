@@ -837,6 +837,46 @@ is imposed; finite resources remain. Arbitrary-data regularity and
 general time-dependent reference stability remain outstanding.
 New CI is pending.
 
+## Time-dependent Lyapunov metrics and invariant nonlinear references
+
+The [Lyapunov metric engine](docs/portfolio/NS_LYAPUNOV.md)
+replays finite invariant nonlinear ODE closure, constructs rational
+Sobolev fluctuation Gram matrices and exact PSD certificates,
+and verifies cancellation of every cubic derivative coefficient.
+Exponential time weights and integrated dissipation bounds give
+global reference mass budgets without time sampling. The engine
+checks critical perturbation barriers around these references,
+including equal nonzero means, and discovers nearest L2 reference
+fields by exact orthogonal projection into a supplied invariant span.
+Metric orders, dyadic radii and precision refine lazily.
+
+Six scoped Mathlib contracts support the algebra. The continuum
+regularity implication is documented, not fully kernel refined.
+There is no fixed application-level metric order, radius resolution,
+frequency or precision ceiling. General polynomial Lyapunov synthesis,
+arbitrary invariant-span discovery and arbitrary-data regularity remain
+unresolved. New CI is pending.
+
+## Polynomial Lyapunov functionals and rational SOS discovery
+
+The [polynomial Lyapunov engine](docs/portfolio/NS_POLYNOMIAL_LYAPUNOV.md)
+reconstructs the polynomial ODE on a certified invariant spectral
+span, verifies exact Lie derivatives and weighted sum-of-squares
+identities, and checks global or invariant-sublevel dissipation
+bounds. Rational Gram search solves coefficient matching exactly
+and lazily enumerates free parameters; verified PSD matrices convert
+to weighted squares. Constructive higher-degree functional discovery,
+rational point counterexamples and a polynomial-budget critical
+perturbation route extend the quadratic metric engine.
+
+Seven regression cases and six scoped Mathlib contracts support
+the implementation. No fixed application-level polynomial degree,
+Gram search height or dimension ceiling is imposed. General SOS
+feasibility may not terminate; failed certificates do not establish
+negativity. The analytic continuum implications are documented,
+not fully kernel refined. Arbitrary-data regularity remains
+unresolved. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
