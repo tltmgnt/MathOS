@@ -177,7 +177,8 @@ PROOFS = {
                         "(fun h => funext (fun x => by change h (d (e x)) = h x; rw [hl x])), (fun f => rfl)⟩"),
     "adjunction_triangles": (
         "intro I J H K L R lm rm hi ki hc kc phi psi invk invh hir kil nx ny; "
-        "exact ⟨(fun x => by rw [← nx, hir, invk]), (fun y => by rw [← ny, kil, invh])⟩"),
+        "exact ⟨(fun x => by rw [← nx x (R (L x)) (L x) (phi x (L x) (ki (L x))) (hi (R (L x))), hir, invk]), "
+        "(fun y => by rw [← ny (R y) (L (R y)) y (ki (L (R y))) (psi (R y) y (hi (R y))), kil, invh])⟩"),
 }
 PROOFS["product_comonad"] = (
     "intro A B C p x; cases x; exact ⟨rfl, rfl, rfl, rfl, rfl⟩")
