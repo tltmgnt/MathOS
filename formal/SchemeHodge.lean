@@ -4,7 +4,7 @@ namespace MathOS.SchemeHodge
 
 theorem localization_unit {R : Type*} [CommRing R] (f t : R)
     (h : t*f=1) : IsUnit f := by
-  exact isUnit_of_mul_eq_one f t (by rw [mul_comm, h])
+  exact ⟨⟨f, t, by rw [mul_comm, h], h⟩, rfl⟩
 
 theorem saturation_consequence {R : Type*} [CommRing R] (I : Ideal R)
     (f t g : R) (h : t*f=1) (k : ℕ) (hg : f^k*g ∈ I) :
