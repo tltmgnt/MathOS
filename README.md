@@ -1205,6 +1205,7 @@ bundles, not generated Lean typeclass instances; necessary hypotheses and
 general group, ring, field and vector-space synthesis remain open.
 
 The [algebraic hierarchy laboratory](docs/portfolio/KERNEL_ALGEBRAIC_HIERARCHY.md)
+- [Kernel categorical discovery and dependent universal properties](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md): reviewed function-category laws, product functor and naturality, binary products/coproducts, dependent products, durable exact kernel replay.
 constructs inherited additive-group, commutative semiring/ring, field and
 regular-module law profiles. It checks reviewed morphisms, generates
 abstract distributivity transport in both directions under explicit
