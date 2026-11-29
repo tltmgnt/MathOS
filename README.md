@@ -853,6 +853,16 @@ and Landen isogeny loci of elliptic products. These are classical
 family benchmarks, not a complete Hodge locus computation.
 No canonical claim is promoted.
 
+## Kaehler symbols, Dolbeault Hodge decomposition and Fubini-Study geometry
+
+The [Kaehler analysis milestone](docs/portfolio/KAEHLER_ANALYSIS.md)
+adds exact Gaussian-rational Fourier Dolbeault symbols and metric
+adjoints, Kaehler and Lefschetz commutators, the real Hodge star,
+harmonic/exact/coexact decomposition and Green elliptic estimates
+on diagonal flat complex tori, and nonflat Fubini-Study metric
+and Ricci certificates. General compact Kaehler analysis and
+nonlinear Calabi-Yau metrics remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
