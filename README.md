@@ -1194,6 +1194,16 @@ Definition names are MathOS aliases, not global Lean declarations.
 Unrestricted invariant, dependent definition and structure synthesis
 remain research goals. Regression and actual-kernel CI are provided.
 
+The [algebraic invariant laboratory](docs/portfolio/KERNEL_INVARIANT_THEORY.md)
+mines operation/carrier candidates from replayed theorems, checks concrete
+laws, assembles evidence-bearing algebraic structure profiles, discovers
+guarded polymorphic translation invariants, and transfers them through
+checked specialization and application. It enumerates all subsets of the
+reviewed guard vocabulary and separately proves a homomorphism preservation
+theorem. Its SQLite frontier is recoverable. Structure profiles are law
+bundles, not generated Lean typeclass instances; necessary hypotheses and
+general group, ring, field and vector-space synthesis remain open.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
