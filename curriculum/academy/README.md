@@ -13,6 +13,25 @@ This academy is a **navigation and quality-assurance layer** over existing cours
 
 No track claims to prove a Millennium problem. Per-course prerequisite waivers and progression require documented human assessment. All seven Clay specializations remain governed by their existing scope and unresolved obligations.
 
+## Academy 2.0 — advanced research pathway
+
+The original six courses and seven specializations remain. Ten four-week courses add 40 weeks of advanced study; the full formal route through the capstone is a longer, modular sequence, not an accredited degree. The default prerequisites are in the catalog (MATH-510 also requires the existing agentic Clay course).
+
+| Course | Title | Prerequisites |
+|---|---|---|
+| [MATH-501](advanced/MATH-501.md) | Certified polynomial algebra | proof |
+| [MATH-502](advanced/MATH-502.md) | Real algebraic geometry and quantifier elimination | math-501 |
+| [MATH-503](advanced/MATH-503.md) | Constructive witnesses and dependent strategies | math-502 |
+| [MATH-504](advanced/MATH-504.md) | Autonomous theorem discovery | proof |
+| [MATH-505](advanced/MATH-505.md) | Persistent and distributed mathematical research | math-503, math-504 |
+| [MATH-506](advanced/MATH-506.md) | AI-assisted proof synthesis | math-504 |
+| [MATH-507](advanced/MATH-507.md) | Autonomous theory formation | math-503, math-504 |
+| [MATH-508](advanced/MATH-508.md) | Continuous adaptive research | math-505, math-506, math-507 |
+| [MATH-509](advanced/MATH-509.md) | Advanced Topological Gap Analysis | topo406, math-504 |
+| [MATH-510](advanced/MATH-510.md) | Independent mathematical research capstone | agentic-clay, math-508, math-509 |
+
+Every advanced course has four weekly labs and an assessor-led practical exam. See [private evidence and adaptive progression](PROGRESSION.md) for the local planner. It recommends prerequisite study, the next incomplete assessment or revision of a recorded weak rubric dimension; it never awards automatic completion or certification.
+
 ## Reproducible structure check
 
 From the repository root:

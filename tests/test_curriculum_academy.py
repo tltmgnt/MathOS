@@ -61,5 +61,29 @@ class AcademyCatalogTests(unittest.TestCase):
         self.assertTrue(any("evidence_type" in x for x in validate(data)))
 
 
+    def test_advanced_exam_required(self):
+        data = copy.deepcopy(self.catalog)
+        course = next(c for c in data["courses"] if c["id"] == "math-501")
+        course["assessments"].pop()
+        self.assertTrue(any("exam required" in x for x in validate(data)))
+
+    def test_advanced_source_required(self):
+        data = copy.deepcopy(self.catalog)
+        course = next(c for c in data["courses"] if c["id"] == "math-502")
+        course["source"] = "../README.md"
+        self.assertTrue(any("source" in x for x in validate(data)))
+
+    def test_all_ten_advanced_courses_present(self):
+        advanced = [c for c in self.catalog["courses"] if c["id"].startswith("math-")]
+        self.assertEqual(len(advanced), 10)
+        self.assertEqual(sum(c["duration_weeks"] for c in advanced), 40)
+        self.assertEqual(sum(len(c["assessments"]) for c in advanced), 50)
+
+    def test_malformed_ids_rejected_without_crash(self):
+        data = copy.deepcopy(self.catalog)
+        data["courses"][0]["id"] = []
+        self.assertTrue(validate(data))
+
+
 if __name__ == "__main__":
     unittest.main()
