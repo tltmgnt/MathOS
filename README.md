@@ -935,6 +935,16 @@ running-coupling intervals. The interacting spatial RG and
 nonperturbative continuum mass gap remain open.
 No canonical claim is promoted.
 
+## Constructive scalar Schwinger moments and continuum time
+
+The [constructive Schwinger milestone](docs/portfolio/CONSTRUCTIVE_SCHWINGER.md)
+adds Wick-quartic tilted OU measures with explicit symmetric time-cutoff
+error and path tightness, rational interval quadrature of interacting
+Schwinger moments, reflection positivity by Markov factorization, and
+a small-coupling quartic oscillator gap and infinite-time comparison.
+These are scalar quantum mechanics, not four-dimensional Yang-Mills.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
