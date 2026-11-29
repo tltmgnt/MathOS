@@ -721,6 +721,17 @@ cluster/comparison theorem dependencies. Weak-coupling continuum
 control, full OS reconstruction and interacting physical mass gap
 remain open. No canonical claim is promoted.
 
+## Compact heat-kernel weak-coupling and multiscale benchmarks
+
+The [weak-coupling milestone](docs/portfolio/WEAK_COUPLING.md)
+adds SU(2)/SU(3) Casimir multipliers and certified heat-trace tails,
+near-identity concentration, exact planar heat-kernel area refinement,
+conditional representation-sector universality, compact Markov gap
+and a rational one-loop running-coupling benchmark. These explicit
+models overcome the earlier planar character-envelope obstruction,
+not the four-dimensional interacting Yang-Mills continuum gap.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
