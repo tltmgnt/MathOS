@@ -125,14 +125,14 @@ def bsd():
     x,y=Q(25,4),Q(75,8)
     require(y*y==x**3-25*x and x.denominator!=1,"rational point")
     rows=[]
-    for p in [3,7,11,29,41]:
+    for p in [7,11,19,29,41]:
         counts=[1+sum((y*y-x**3+d*d*x)%p==0 for x in range(p) for y in range(p)) for d in (1,5)]
         require(counts[0]==counts[1],"local trace alias")
         for d in (1,5):
             replay("elliptic.local",{"curve":{"a":-d*d,"b":0},"prime":p},p+1-counts[0])
         rows.append({"prime":p,"trace":p+1-counts[0]})
     return {"matching_traces":rows,"repository_replay":replay("elliptic.nontorsion",
-        {"curve":{"a":-25,"b":0},"point":["25/4","75/8"],"primes":[3,7,11]},"nontorsion")}
+        {"curve":{"a":-25,"b":0},"point":["25/4","75/8"],"primes":[7,11,19]},"nontorsion")}
 
 
 def poincare():
