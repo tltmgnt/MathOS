@@ -214,8 +214,11 @@ def run(corpus,expected_digest,*,actions,timeout,policies=POLICIES,lean=None,mat
                 results.append({"case":c["id"],"policy":policy,**raw,"score":score})
     finally:
         training.close()
+    config={"actions":actions,"timeout":timeout,"policies":policies}
+    if "external_proposer" in policies:
+        config["provider_model"]=getattr(proposer,"model","caller-supplied")
     return {"version":"theorem-benchmark-evidence/v1","corpus_sha256":digest,
-            "configuration":{"actions":actions,"timeout":timeout,"policies":policies},
+            "configuration":config,
             "training":train_results,"results":results}
 
 
@@ -228,7 +231,12 @@ def verify_package(corpus,expected_digest,package,*,lean=None,mathlib_root=None,
                 or package["corpus_sha256"]!=digest):
             return False
         config=package["configuration"]
-        if set(config)!={"actions","timeout","policies"}:
+        expected_keys={"actions","timeout","policies"}
+        if "external_proposer" in config["policies"]:
+            expected_keys.add("provider_model")
+            if not _string(config.get("provider_model")):
+                return False
+        if set(config)!=expected_keys:
             return False
         _budget(config["actions"],config["timeout"])
         policies=config["policies"]
