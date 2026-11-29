@@ -929,6 +929,25 @@ not fully kernel refined. General higher-dimensional CAD, free
 parameters and continuum PDE integration remain outstanding.
 New CI is pending.
 
+## Recursive real algebraic decomposition
+
+The [recursive CAD engine](docs/portfolio/RECURSIVE_REAL_CAD.md)
+projects coefficient and symmetric Bezout rank indicators for
+individual polynomials and pair products, including possible degree
+drops. It lifts at nested exact algebraic sample fields, handles
+nullification on positive-dimensional base cells, and evaluates
+closed rational polynomial sentences with arbitrary finite quantifier
+sequences. Flat stack certificates support independent root-cover
+and sign replay. The semialgebraic adapter extends constrained
+nonnegativity decisions to arbitrary finite coordinate dimension.
+
+Seven regression cases and six scoped Mathlib contracts are included.
+There is no fixed application-level dimension, degree or precision
+ceiling. Projection growth, field nesting and finite resources
+remain costs. Classical CAD soundness is documented rather than
+fully kernel refined. Free-parameter output formulas and PDE
+integration remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
