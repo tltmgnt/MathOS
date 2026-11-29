@@ -894,6 +894,16 @@ splitting. General Uhlenbeck compactness, nonlinear regularity
 and the quantum Yang-Mills mass gap remain open.
 No canonical claim is promoted.
 
+## Gauge fixing, flat moduli and one-bubble limits
+
+The [gauge compactness milestone](docs/portfolio/GAUGE_COMPACTNESS.md)
+adds exact U(1) Coulomb representatives including winding gauges and
+uniform Fourier tail estimates, commuting SU(2) holonomy orbit and
+adjoint deformation certificates, and the explicit BPST regular-to-
+singular gauge transition with quantitative one-bubble convergence
+and energy defect bounds. General Uhlenbeck compactness and arbitrary
+bubble-tree reconstruction remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
