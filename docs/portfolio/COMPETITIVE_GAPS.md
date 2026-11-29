@@ -94,6 +94,22 @@ Proof content, complete trial coverage and summary arithmetic are replayed;
 execution timing and isolation remain externally measured. This tooling does
 not close the live-provider or competitive-results gate on its own.
 
+## Opt-in live prover workflow
+
+After merging the workflow into main, configure a protected GitHub environment
+named competitive-prover, with environment variables MATHOS_PROVER_ENDPOINT
+and MATHOS_PROVER_MODEL and secret MATHOS_PROVER_API_KEY. Restrict deployments
+to main and require an operator review where available. Use an approved
+provider, pinned model identifier and a key with a small spending limit.
+
+Manually dispatch "Opt-in live learned prover comparison" on main. The workflow
+freezes the existing authored public starter corpus, runs repeated fixed-tactic
+and learned-proposer comparisons, then replays proof content in a separate
+step without provider credentials. It does not run on PRs or automatically
+spend API credits. Artifacts contain public goals and proof evidence, not keys.
+The starter comparison is not an independent native MiniF2F/ProofNet/PutnamBench
+benchmark and does not automatically close the live-provider gate.
+
 ## Local dashboard
 
 The existing loopback-only REMETHEON dashboard exposes a separate read-only
