@@ -22,15 +22,15 @@ theorem covariance_product (a b c d e f : ℝ)
   have h₁ : |a*(b-d)| ≤ f := by
     rw [abs_mul]
     calc
-      |a|*|b-d| ≤ 1*|b-d| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
+      |a| * |b-d| ≤ 1*|b-d| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
       _ ≤ f := by simpa using hf
   have h₂ : |(a-c)*d| ≤ e := by
     rw [abs_mul]
     calc
-      |a-c|*|d| ≤ |a-c|*1 := mul_le_mul_of_nonneg_left hd (abs_nonneg _)
+      |a-c| * |d| ≤ |a-c| * 1 := mul_le_mul_of_nonneg_left hd (abs_nonneg _)
       _ ≤ e := by simpa using he
   calc
-    |a*b-c*d| = |a*(b-d)+(a-c)*d| := by congr 1; ring
+    |a*b-c*d| = |a*(b-d)+(a-c)*d| := by rw [show a*b-c*d = a*(b-d)+(a-c)*d by ring]
     _ ≤ |a*(b-d)|+|(a-c)*d| := abs_add _ _
     _ ≤ e+f := by linarith
 
