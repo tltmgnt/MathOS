@@ -647,6 +647,116 @@ compactness extraction, PDE epsilon-regularity, energy quantization
 and end-to-end Lean refinement remain outstanding. No canonical proof
 claim is promoted.
 
+## Scale-critical Navier–Stokes and frequency concentration
+
+The [critical-space engine](docs/portfolio/NS_CRITICAL.md) implements
+exact homogeneous Fourier norms, integer dilation identities, a
+scale-invariant strict small-data condition, uniform-in-cutoff dissipation,
+full nonlinear critical majorants and symbolic higher-order Gronwall bounds.
+It integrates velocity and vorticity upper bounds on replayed continuation
+prefixes. The documented continuum argument uses uniform higher-order
+estimates and compactness.
+The [concentration engine](docs/portfolio/NS_CONCENTRATION.md) adds
+exact sparse dyadic shells, minimal instantaneous critical-tail cutoffs,
+conditional high-frequency absorption estimates allowing large low modes,
+and uniform high-tail bounds on certified mild-solution prefixes.
+Eight scoped Mathlib inequality contracts support these two engines.
+
+The high-tail hypothesis must hold over the whole proposed interval;
+an initial spectrum alone is not evidence of singularity exclusion.
+The documented necessary concentration condition for finite-time blowup
+is not an end-to-end Lean proof or a proof of arbitrary-data regularity.
+The critical-space diagnostics do not formally establish Prodi–Serrin or
+vorticity continuation theorems.
+No fixed application-level cutoff or derivative-order ceiling is
+introduced. New CI and full formal refinement remain outstanding.
+
+## Navier–Stokes spectral energy cascade and dynamic critical tails
+
+The [spectral cascade engine](docs/portfolio/NS_CASCADE.md) computes
+exact signed dyadic-shell transfers, checks antisymmetry and full
+residual-aware energy balances, and bounds integrated continuum
+flux using replayed robust continuation uncertainty. Dynamic
+critical-tail comparison tests sufficient finite-time or invariant
+barrier inequalities, with energy-derived default bounds and
+explicitly labeled tighter unverified hypotheses. Five scoped
+Mathlib contracts support the scalar inequalities.
+
+There is no fixed frequency, time-polynomial degree or cutoff
+ceiling. These are sufficient conditions and finite-interval
+diagnostics, not a proof of arbitrary-data cascade suppression.
+The analytic dependencies are documented rather than fully
+kernel refined. New CI confirmation is pending.
+
+## Navier–Stokes multiscale rescaling and periodic recurrence
+
+The [multiscale engine](docs/portfolio/NS_MULTISCALE.md) verifies
+exact integer parabolic rescaling of Fourier-time residuals, integrated
+energy and flux balances, and critical tails at paired cutoffs. It
+transports order-zero robust continuation chains with scaled uncertainty
+and unchanged contraction factors. Replayable fixed-torus recurrence
+tests use quantitative energy and geometric mismatch gaps to exclude
+specified amplified profiles. Five scoped Mathlib contracts cover
+the scalar scaling and comparison inequalities.
+
+No fixed application-level covering factor, frequency, degree or
+cutoff ceiling is imposed. Fixed-torus integer coverings are distinct
+from localized Euclidean blowup zooms; general self-similar profile
+analysis and arbitrary-data singularity exclusion remain outstanding.
+The analytic dependencies are not fully refined in Lean. New CI is pending.
+
+## Euclidean local energy and backward self-similar profiles
+
+The [localized profile engine](docs/portfolio/NS_LOCALIZED.md) checks
+exact pressure-aware localized energy balances for divergence-free
+Euclidean spacetime polynomials, arbitrary rational parabolic zooms
+around rational centers, and backward self-similar profile residuals
+and drift-aware energy identities. It distinguishes exact ancient
+polynomial fields from nonzero-residual candidates and checks
+restricted integrability and compact-support profile obstructions.
+Five scoped Mathlib contracts support the arithmetic.
+
+Unlike integer coverings of the torus, Euclidean local energy and
+integrated dissipation scale by the inverse zoom factor. No fixed
+application-level polynomial degree or zoom precision ceiling is
+imposed. General ancient solutions, weak local energy inequalities,
+epsilon regularity and full formal refinement remain outstanding.
+New CI is pending.
+
+## Navier–Stokes epsilon-regularity quantities and partial regularity
+
+The [partial regularity engine](docs/portfolio/NS_PARTIAL_REGULARITY.md)
+normalizes Euclidean polynomial fields to viscosity-one parabolic
+cylinders, computes exact cube majorants for the classical local
+velocity, pressure and dissipation quantities, and performs outward
+dyadic square and fourth root enclosure. It supports conditional
+epsilon comparisons with explicit suitability and threshold premises,
+optional comparison error hypotheses, and disjoint equal-scale
+dissipation mass counts. Five scoped Mathlib contracts support
+the arithmetic.
+
+No fixed application-level degree, radius, precision or count ceiling
+is imposed. The supplied epsilon is not a proven universal constant,
+and finite-cell counts are not singular-set dimension estimates.
+General weak solution comparison, epsilon regularity and partial
+regularity theorems are not fully formalized. New CI is pending.
+
+## Navier–Stokes pressure decomposition and local energy decay
+
+The [pressure and decay engine](docs/portfolio/NS_PRESSURE_DECAY.md)
+constructs exact polynomial pressure Poisson particular solutions,
+checks harmonic remainders and pressure defects, and certifies
+nested spatial pressure oscillation bounds and residual-aware
+interior energy estimates. It also supports symbolic geometric
+excess iteration under explicit recurrence hypotheses and uniform
+all-center Campanato oscillation bounds for smooth polynomials.
+Five scoped Mathlib contracts include all-level scalar induction.
+
+No fixed application-level degree, precision or iteration ceiling
+is introduced. General rough-pressure estimates, nonlinear excess
+contraction, Campanato embedding and epsilon regularity for suitable
+weak solutions remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

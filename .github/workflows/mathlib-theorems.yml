@@ -38,6 +38,36 @@ on:
       - 'mathos/research/weak_compactness.py'
       - 'mathos/research/navier_stokes_continuum.py'
       - 'mathos/research/navier_stokes_continuation.py'
+      - 'mathos/research/navier_stokes_critical.py'
+      - 'mathos/research/navier_stokes_concentration.py'
+      - 'mathos/research/navier_stokes_cascade.py'
+      - 'mathos/research/navier_stokes_multiscale.py'
+      - 'mathos/research/navier_stokes_localized.py'
+      - 'mathos/research/navier_stokes_partial_regularity.py'
+      - 'mathos/research/navier_stokes_pressure_decay.py'
+      - 'tests/test_navier_stokes_pressure_decay.py'
+      - 'formal/NSPressureDecay.lean'
+      - 'docs/portfolio/NS_PRESSURE_DECAY.md'
+      - 'tests/test_navier_stokes_partial_regularity.py'
+      - 'formal/NSPartialRegularity.lean'
+      - 'docs/portfolio/NS_PARTIAL_REGULARITY.md'
+      - 'mathos/research/navier_stokes_ancient.py'
+      - 'tests/test_navier_stokes_localized.py'
+      - 'formal/NSLocalized.lean'
+      - 'docs/portfolio/NS_LOCALIZED.md'
+      - 'tests/test_navier_stokes_multiscale.py'
+      - 'formal/NSMultiscale.lean'
+      - 'docs/portfolio/NS_MULTISCALE.md'
+      - 'mathos/research/navier_stokes_tail_barrier.py'
+      - 'tests/test_navier_stokes_cascade.py'
+      - 'formal/NSCascade.lean'
+      - 'docs/portfolio/NS_CASCADE.md'
+      - 'tests/test_navier_stokes_critical.py'
+      - 'tests/test_navier_stokes_concentration.py'
+      - 'formal/NSCritical.lean'
+      - 'formal/NSConcentration.lean'
+      - 'docs/portfolio/NS_CRITICAL.md'
+      - 'docs/portfolio/NS_CONCENTRATION.md'
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
       - 'formal/NSContinuation.lean'
@@ -218,6 +248,13 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_global_geometry.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_concentration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_cascade.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_multiscale.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -438,3 +475,34 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/critical-limits-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/critical-limits-axioms.log"; then exit 1; fi
+
+      - name: Replay critical and concentration inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCritical.lean"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSConcentration.lean"
+
+      - name: Replay spectral transfer and dynamic tail inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCascade.lean"
+
+      - name: Replay multiscale and recurrence inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSMultiscale.lean"
+
+      - name: Replay localized scaling and backward-profile inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSLocalized.lean"
+
+      - name: Replay partial regularity arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPartialRegularity.lean"
+
+      - name: Replay pressure decomposition and decay arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPressureDecay.lean"
