@@ -696,6 +696,22 @@ precision ceiling is imposed. The full weak existence argument
 is not kernel refined, and general local energy defect passage
 and suitability remain outstanding. New CI is pending.
 
+## Suitable weak solution research and local energy passage
+
+The [weighted local energy engine](docs/portfolio/NS_SUITABLE_ENERGY.md)
+checks exact periodic pressure-aware energy identities for squared
+real cutoff polynomials, resolves and bounds discarded Galerkin
+residual work, verifies weighted dissipation dual minorants, and
+computes conditional strong-L3 interpolation and pairwise cubic and
+pressure-flux error bounds. Five scoped Mathlib contracts cover
+weighted comparison and limit-passage bookkeeping.
+
+No fixed application-level frequency, degree, precision or test-count
+ceiling is imposed. General suitability still requires independent
+proof of pressure integrability and vanishing local approximation
+defects. The conditional analytic limit argument is not fully
+kernel refined. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
