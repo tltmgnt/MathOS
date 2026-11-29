@@ -1224,6 +1224,16 @@ initial, product and coproduct objects. Its finite search and abstract
 proof frontier are durable; arbitrary infinite-category synthesis
 and general higher-category theory remain open.
 
+The [adjunction and Yoneda laboratory](docs/portfolio/KERNEL_ADJUNCTION_THEORY.md)
+discovers finite adjoint functors with unit, counit and triangle
+obligations, constructs induced monads and comonads, and assembles
+finite functor categories with independently checked component
+dependencies. Four dependent-hom Yoneda propositions establish the
+representable correspondence and presheaf evaluation/reconstruction.
+The durable search is restricted to finite supplied categories and
+reviewed abstract theorem families; it is not general higher-category
+or universe-polymorphic declaration synthesis.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
