@@ -81,11 +81,9 @@ def _maps(source, target):
     return result
 
 
-def bridge(source, target):
-    """Exact pointwise iff between a pulled-back source and target body."""
+def _application(nodes, source, target):
     maps = _maps(source, target)
-    prefix, root = t.telescope(target)
-    nodes = list(target["nodes"])
+    prefix, _ = t.telescope(target)
     fn = tm._append(nodes, t.predicate(source))
     args = []
     for b, mapping in zip(prefix, maps):
@@ -97,8 +95,49 @@ def bridge(source, target):
             arg = len(nodes)-1
         args.append(arg)
     nodes.append({"op": "app", "fn": fn, "args": args})
-    nodes.append({"op": "iff", "left": len(nodes)-1, "right": root})
+    return len(nodes)-1
+
+
+def bridge(source, target):
+    """Exact pointwise iff between a pulled-back source and target body."""
+    prefix, root = t.telescope(target)
+    nodes = list(target["nodes"])
+    applied = _application(nodes, source, target)
+    nodes.append({"op": "iff", "left": applied, "right": root})
     return _wrap(nodes, len(nodes)-1, prefix)
+
+
+def variants(schema):
+    """Propose reviewed semantic variants, never assume their equivalence."""
+    domains, root = _signature(schema)
+    prefix, _ = t.telescope(schema)
+    node = schema["nodes"][root]
+    nodes = list(schema["nodes"])
+    if node["op"] in ("eq","and","or","iff"):
+        nodes.append({**node, "left":node["right"], "right":node["left"]})
+        yield _wrap(nodes, len(nodes)-1, prefix)
+    elif node["op"] == "arrow":
+        guard = nodes[node["left"]]
+        if guard["op"] == "and":
+            nodes.append({**guard, "left":guard["right"], "right":guard["left"]})
+            nodes.append({**node, "left":len(nodes)-1})
+            yield _wrap(nodes, len(nodes)-1, prefix)
+
+    # Restrict all reviewed Int/Real parameters along Nat casts. Preserve
+    # other closed domains. The target is an explicit pullback, not a claim
+    # that an arbitrary theorem survives replacing its carrier or operations.
+    if any(d["nodes"][d["root"]] in ({"op":"const","name":"Int"},{"op":"const","name":"Real"})
+           for d in domains):
+        nodes, binders = [], []
+        for b,d in zip(prefix,domains):
+            if d["nodes"][d["root"]] in ({"op":"const","name":"Int"},{"op":"const","name":"Real"}):
+                d = t.domain("Nat")
+            binders.append({**b, "domain":tm._append(nodes,d)})
+        nodes.append({"op":"const","name":"True"})
+        dummy = _wrap(nodes, len(nodes)-1, binders)
+        nodes = list(dummy["nodes"])
+        applied = _application(nodes, schema, dummy)
+        yield _wrap(nodes, applied, t.telescope(dummy)[0])
 
 
 def transport_proof(target, source, equivalence, source_name, bridge_name):
@@ -138,6 +177,10 @@ class SemanticLab:
           src TEXT NOT NULL, dst TEXT NOT NULL, attempt INTEGER NOT NULL DEFAULT 0,
           turns INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending',
           proof TEXT, UNIQUE(project,src,dst));
+        CREATE TABLE IF NOT EXISTS semantic_transfer(
+          seq INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL,
+          source TEXT NOT NULL, dst TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+          turns INTEGER NOT NULL DEFAULT 0, proof TEXT, UNIQUE(project,source,dst));
         CREATE TABLE IF NOT EXISTS semantic_clock(
           project TEXT PRIMARY KEY, phase INTEGER NOT NULL);
         """)
@@ -162,6 +205,10 @@ class SemanticLab:
                             (self.project, sig, tm._json(schema), witness))
         return sig
 
+    def propose(self, schema):
+        """Register a well-typed predicate candidate, not a theorem."""
+        return self._store(schema)
+
     def definition(self, sig):
         row = self.db.execute("SELECT schema,witness FROM semantic_definition WHERE project=? AND id=?",
                               (self.project, tm._id(sig))).fetchone()
@@ -183,6 +230,8 @@ class SemanticLab:
             full = t.fingerprint(graph)
             for schema in candidates:
                 sig = self._store(schema)
+                for candidate in variants(schema):
+                    self._store(candidate)
                 if sig == full:
                     with self.db:
                         self.db.execute("INSERT OR IGNORE INTO semantic_source VALUES (?,?,?)",
@@ -205,7 +254,11 @@ class SemanticLab:
         try:
             self.add(proof)
         except tm.ReplayFailure as exc:
-            return {"status":exc.report.get("status","rejected"),"source":proof}
+            status = exc.report.get("status","rejected")
+            if status not in ("deferred","unavailable"):
+                with self.db:
+                    self.db.execute("INSERT OR IGNORE INTO semantic_scan VALUES (?,?)",(self.project,proof))
+            return {"status":status,"source":proof}
         except ValueError:
             with self.db:
                 self.db.execute("INSERT OR IGNORE INTO semantic_scan VALUES (?,?)",(self.project,proof))
@@ -277,9 +330,42 @@ class SemanticLab:
         self.lab.add(rid)
         return rid
 
+    def _transfer(self):
+        # Enqueue one missing source/bridge combination and process the
+        # least-served outstanding task, including after a restart.
+        row = self.db.execute("""SELECT s.proof,p.dst FROM semantic_source s
+          JOIN semantic_pair p ON s.project=p.project AND s.id=p.src
+          WHERE s.project=? AND p.status='proved' AND NOT EXISTS(
+          SELECT 1 FROM semantic_transfer x WHERE x.project=s.project
+          AND x.source=s.proof AND x.dst=p.dst)
+          AND NOT EXISTS(SELECT 1 FROM semantic_source k WHERE k.project=s.project AND k.id=p.dst)
+          ORDER BY p.seq,s.proof LIMIT 1""",(self.project,)).fetchone()
+        if row:
+            with self.db:
+                self.db.execute("INSERT OR IGNORE INTO semantic_transfer(project,source,dst) VALUES (?,?,?)",
+                                (self.project,*row))
+        row = self.db.execute("""SELECT seq,source,dst FROM semantic_transfer
+          WHERE project=? AND status='pending' ORDER BY turns,seq LIMIT 1""",(self.project,)).fetchone()
+        if row is None:
+            return None
+        seq,source,dst = row
+        proof = None
+        try:
+            proof = self.transfer(source,dst)
+            state = "transferred"
+        except tm.ReplayFailure as exc:
+            status = exc.report.get("status","rejected")
+            state = "pending" if status in ("deferred","unavailable") else "unresolved"
+        except ValueError:
+            state = "unsupported"
+        with self.db:
+            self.db.execute("UPDATE semantic_transfer SET status=?,turns=turns+1,proof=? WHERE seq=?",
+                            (state,proof,seq))
+        return {"status":state,"source":source,"target":dst,"proof":proof}
+
     def step(self):
         phase = self.db.execute("SELECT phase FROM semantic_clock WHERE project=?",(self.project,)).fetchone()[0]
-        methods = (self.lab.step,self._scan,self._expand,self._work)
+        methods = (self.lab.step,self._scan,self._expand,self._work,self._transfer)
         event = methods[phase]()
         with self.db:
             self.db.execute("UPDATE semantic_clock SET phase=? WHERE project=?",((phase+1)%len(methods),self.project))
