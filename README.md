@@ -10,6 +10,10 @@ The current implementation includes TECT-X proof-gap analysis, evidence audits a
 
 ---
 
+## Competitive research integration (opt-in)
+
+The [competitive research guide](docs/portfolio/COMPETITIVE_RESEARCH.md) describes the structured learned-prover adapter, frozen benchmark inventory audit, automatic stored-rule retrieval, signed worker exchange, and loopback-only local research dashboard. These are scoped implementation additions; no external learned-model benchmark performance, full formal refinement, hosted integration, or peer acceptance is claimed.
+
 <!-- research-workbench:start -->
 ## Research workbench
 
@@ -556,6 +560,96 @@ homotopy and geometric/arithmetic cohomology integration remain future
 work; the existing scoped measure/compactness and functional-analysis
 modules are complementary. Python evidence is not Lean refinement;
 new CI is pending. No new Millennium Prize theorem is claimed.
+
+## Infinite-dimensional topology, homotopy and invariant transport
+
+The [infinite topology and invariant transport engine](docs/portfolio/INFINITE_TOPOLOGY_TRANSPORT.md)
+constructs quantitative nets for the countable bounded real cube,
+weak-star pairing moduli for bounded moving spikes, oriented rational
+simplicial cohomology pullbacks with explicit coboundary primitives,
+contravariant composition, prism identities for contiguous maps, and explicit finite homotopy
+equivalence witnesses with inverse induced maps.
+
+Nine scoped pinned Mathlib contracts cover arbitrary-filter product
+and weak-star convergence, Tychonoff compactness, Banach-Alaoglu, compact subsequences,
+homotopy composition and abstract cochain transport. Full Python-to-Lean
+refinement, general weak/Sobolev compactness, bundles and geometric
+cohomology comparisons remain outstanding. Prior pinned CI passed; no prize
+theorem or canonical claim promotion is asserted.
+
+## Geometric and arithmetic cohomology, bundles and characteristic classes
+
+The [geometric-arithmetic cohomology milestone](docs/portfolio/GEOMETRIC_ARITHMETIC_COHOMOLOGY.md)
+checks finite simplicial principal cyclic covers, their transition and
+gauge cocycles, sign-line first Stiefel-Whitney classes, integral Chern
+classes of known split projective-product bundles, sparse polynomial
+exterior calculus and affine de Rham contraction, abelian curvature,
+rational simplicial cup products, finite cyclic cohomology and
+continuous finite-field Galois H^1 with a scoped Kummer comparison.
+
+Nine scoped Mathlib contracts and adversarial tests are configured for
+pinned verification. The TGA overlay records supporting capabilities
+and remaining gaps across all seven tracks. Smooth nonabelian bundles,
+global Hodge/de Rham comparison, general etale and number-field
+cohomology, and full Lean refinement remain outstanding; prior pinned CI passed. No canonical proof claim is promoted.
+
+## Nonabelian differential geometry, Sobolev compactness and global comparison
+
+The [nonabelian and global comparison milestone](docs/portfolio/NONABELIAN_SOBOLEV_COMPARISON.md)
+checks polynomial matrix connections on trivial affine bundles,
+noncommutative curvature, covariant squares, Bianchi identities, exact
+polynomial gauge covariance, unnormalized Chern-Weil trace forms and
+Chern-Simons transgression. It also provides periodic Sobolev and L2
+time-space finite-rank approximation moduli with exact Fourier-polynomial
+witnesses, and global split-torus algebraic de Rham classes, normalized
+periods, cup products and monomial pullbacks.
+
+Scoped Python evidence and nine separate pinned Lean contracts are
+integrated into the seven-track TGA campaign. General smooth bundles,
+quantized characteristic forms, arbitrary-domain compactness, global
+projective and arithmetic comparisons and full Lean refinement remain
+outstanding. New CI is pending; no canonical proof claim is promoted.
+
+## Global differential geometry and reconstruction
+
+The [global geometry milestone](docs/portfolio/GLOBAL_GEOMETRY.md)
+adds exact Levi-Civita and curvature jets for positive polynomial
+coframes, flat quotient-torus bundles from commuting holonomy, global
+Fourier Hodge decomposition and elliptic estimates, explicit product
+Einstein Ricci flow and a commuting-sector Yang-Mills heat flow.
+
+The seven-track TGA records scoped evidence and open barriers; eight
+separate pinned Lean contracts and adversarial Python tests are wired
+into CI. These explicit models do not reconstruct arbitrary manifolds,
+prove geometric compactness or solve a Millennium problem.
+
+## Geometric compactness, singularity analysis and continuum models
+
+The [geometric compactness milestone](docs/portfolio/GEOMETRIC_COMPACTNESS.md)
+adds exact finite Gromov-Hausdorff correspondence bounds, intrinsic
+flat-torus geodesics, injectivity radii, quantitative GH family nets
+including collapsed axes, Type-I rescaling of explicit product Einstein
+Ricci flows, and exact four-dimensional gauge curvature-energy
+concentration benchmarks.
+
+Seven scoped Lean contracts and adversarial Python tests are wired into
+pinned CI. The TGA overlay records all seven tracks without claim
+promotion. General Cheeger-Gromov compactness, entropy, PDE bubbling,
+singularity classification and formal refinement remain outstanding.
+
+## Concentration compactness and critical nonlinear limits
+
+The [critical limits milestone](docs/portfolio/CRITICAL_LIMITS.md)
+adds explicit tightness, vanishing and dichotomy benchmarks, weak
+atomic and L2 defect measures, scale-critical R4 tensor profiles,
+disjoint bubble energies and cumulative energy witnesses, conditional
+uniform integrability/Vitali moduli and nonlinear power convergence.
+
+Seven scoped Lean contracts and adversarial regressions are integrated
+with pinned CI and the seven-track gap overlay. General concentration
+compactness extraction, PDE epsilon-regularity, energy quantization
+and end-to-end Lean refinement remain outstanding. No canonical proof
+claim is promoted.
 
 ## Scale-critical Navier–Stokes and frequency concentration
 

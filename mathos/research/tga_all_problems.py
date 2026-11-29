@@ -18,6 +18,13 @@ from mathos.research import millennium_followup_round3 as round3
 from mathos.research import millennium_followup_round4 as round4
 from mathos.research.tga_u003 import joint_gap
 from mathos.research import topological_gaps, topology_foundations
+from mathos.research import product_topology, simplicial_transport
+from mathos.research import cyclic_bundles, characteristic_classes, polynomial_forms
+from mathos.research import arithmetic_cohomology, simplicial_cup
+from mathos.research import nonabelian_forms, periodic_sobolev, torus_de_rham
+from mathos.research import riemannian_jets, global_flat_bundles, flat_hodge, geometric_flow
+from mathos.research import gh_correspondence, flat_metric_compactness, singularity_models
+from mathos.research import concentration_profiles, critical_sobolev, nonlinear_limit_bounds
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -150,6 +157,18 @@ def campaign(out, workers=7):
     # not an independent external attestation.
     sources = (Path(__file__), Path(round1.__file__), Path(round2.__file__), Path(round3.__file__), Path(round4.__file__),
                Path(topological_gaps.__file__), Path(topology_foundations.__file__),
+               Path(product_topology.__file__), Path(simplicial_transport.__file__),
+               Path(cyclic_bundles.__file__), Path(characteristic_classes.__file__),
+               Path(polynomial_forms.__file__), Path(arithmetic_cohomology.__file__),
+               Path(simplicial_cup.__file__),
+               Path(nonabelian_forms.__file__), Path(periodic_sobolev.__file__),
+               Path(torus_de_rham.__file__),
+               Path(riemannian_jets.__file__), Path(global_flat_bundles.__file__),
+               Path(flat_hodge.__file__), Path(geometric_flow.__file__),
+               Path(gh_correspondence.__file__), Path(flat_metric_compactness.__file__),
+               Path(singularity_models.__file__),
+               Path(concentration_profiles.__file__), Path(critical_sobolev.__file__),
+               Path(nonlinear_limit_bounds.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
