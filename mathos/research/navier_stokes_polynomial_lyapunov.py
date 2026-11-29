@@ -324,3 +324,67 @@ def counterexamples(basis,reference,viscosity,polynomial,*,order=0,
                            "decay_gap":pack(gap),"status":kind}
                     return
         yield {"height":height,"status":"unresolved"}
+
+
+def gram_search(polynomial,n,monomials):
+    """Solve coefficient matching, then enumerate rational Gram free variables.
+
+    Every rational Gram solution on the supplied monomial list is
+    eventually considered if search continues. Irrational-only PSD
+    solutions and failure of rational PSD feasibility may not terminate.
+    """
+    f=read(polynomial,n)
+    if type(monomials) is not list:
+        raise ValueError("monomial list required")
+    keys=[_key(k,n) for k in monomials]
+    if len(keys)!=len(set(keys)):
+        raise ValueError("distinct monomials required")
+    m=len(keys)
+    entries=[(i,j) for i in range(m) for j in range(i,m)]
+    sums=[tuple(x+y for x,y in zip(keys[i],keys[j])) for i,j in entries]
+    equations=sorted(set(sums)|set(f))
+    A=[[Q((1 if i==j else 2) if k==s else 0)
+        for (i,j),s in zip(entries,sums)]+[f.get(k,Q(0))] for k in equations]
+    p=[]
+    for j in range(len(entries)):
+        i=len(p)
+        pivot=next((h for h in range(i,len(A)) if A[h][j]),None)
+        if pivot is None:
+            continue
+        A[i],A[pivot]=A[pivot],A[i]
+        d=A[i][j]
+        A[i]=[a/d for a in A[i]]
+        for h in range(len(A)):
+            if h!=i and A[h][j]:
+                d=A[h][j]
+                A[h]=[a-d*b for a,b in zip(A[h],A[i])]
+        p.append(j)
+    if any(not any(row[:-1]) and row[-1] for row in A):
+        yield {"status":"coefficient_identity_impossible","scope":"specified_monomial_basis"}
+        return
+    free=[j for j in range(len(entries)) if j not in p]
+    def candidate(values):
+        x=[Q(0)]*len(entries)
+        for j,z in zip(free,values):
+            x[j]=z
+        for i,j in enumerate(p):
+            x[j]=A[i][-1]-sum((A[i][h]*x[h] for h in free),Q(0))
+        G=[[Q(0)]*m for _ in range(m)]
+        for (i,j),z in zip(entries,x):
+            G[i][j]=G[j][i]=z
+        return gram_certificate(polynomial,n,monomials,G)
+    c=candidate([Q(0)]*len(free))
+    done=c["status"]=="sos_verified"
+    yield c
+    if done or not free:
+        return
+    for height in count(1):
+        for denom in range(1,height+1):
+            for nums in product(range(-height,height+1),repeat=len(free)):
+                if not any(nums) or max([denom]+[abs(i) for i in nums])!=height:
+                    continue
+                c=candidate([Q(i,denom) for i in nums])
+                done=c["status"]=="sos_verified"
+                yield c
+                if done:
+                    return
