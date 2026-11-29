@@ -729,6 +729,23 @@ resolution ceiling is imposed. General Sobolev and Lp pressure
 theorems, infinite limit extraction and full formal refinement remain
 outstanding. New CI is pending.
 
+## Relative energy, weak–strong uniqueness and stability
+
+The [relative energy engine](docs/portfolio/NS_RELATIVE_ENERGY.md)
+checks exact Fourier-time relative energy balances and full residual
+comparisons, with symbolic Gronwall envelopes for energy distance and
+accumulated dissipation. It replays successful order-one-or-higher
+continuation prefixes for weak–strong stability and uses the strict
+critical small-data certificate for uniform global comparison.
+Five scoped Mathlib contracts support the scalar inequalities.
+
+Weak comparison requires a Leray–Hopf competitor and the documented
+strong-reference argument. Failed slabs never extend coverage;
+inconclusive small-data criteria do not imply nonuniqueness.
+No fixed application-level degree, frequency, chain length or
+exponent ceiling is imposed. General large-data uniqueness and
+end-to-end formal refinement remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
