@@ -893,6 +893,24 @@ procedure. Coupled barrier and continuum arguments are documented,
 not fully kernel refined. Arbitrary-data regularity remains
 unresolved. New CI is pending.
 
+## Real algebraic root isolation and univariate quantifier elimination
+
+The [real algebraic engine](docs/portfolio/REAL_ALGEBRAIC_QE.md)
+uses rational polynomial GCDs, squarefree root unions, Sturm
+isolation and exact sign-invariant cells to decide parameter-free
+single-real-variable quantified formulas. It supports irrational
+algebraic witnesses, strict inequalities and Boolean combinations,
+and independently replays supplied root covers. A univariate
+semialgebraic adapter decides constrained positivity without
+requiring SOS feasibility or rational counterexamples.
+
+Seven regression cases and six scoped Mathlib contracts are included.
+There is no fixed application-level degree, coefficient size or
+precision ceiling. The classical Sturm and cell arguments are
+documented, not fully kernel refined. Multivariate quantifier
+elimination and arbitrary-data regularity remain outstanding.
+New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
