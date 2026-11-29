@@ -817,6 +817,26 @@ application-level amplitude, frequency, precision or span dimension
 ceiling is imposed. General near-invariant stability and arbitrary-data
 global regularity remain outstanding. New CI is pending.
 
+## Near-invariant stability around large exact heat solutions
+
+The [near-invariant stability engine](docs/portfolio/NS_NEAR_INVARIANT.md)
+replays exact heat-orbit references, computes rational critical-distance
+enclosures and integrates the reference's squared Fourier mass on the
+infinite horizon. A strict perturbation barrier yields global smoothness
+under the documented Galerkin limit argument, including neighborhoods
+of large-amplitude exact periodic flows. Exponential growth is retained
+symbolically, with exact comparisons that avoid allocating enormous powers.
+The reference proposer tests shell and rational helical projections;
+dyadic radii and radical precision refine lazily. An opt-in strategy
+wrapper preserves legacy certificates.
+
+Six scoped Mathlib contracts support the scalar inequalities. The
+analytic global implication is not fully kernel refined. No fixed
+application-level amplitude, frequency, order or refinement ceiling
+is imposed; finite resources remain. Arbitrary-data regularity and
+general time-dependent reference stability remain outstanding.
+New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
