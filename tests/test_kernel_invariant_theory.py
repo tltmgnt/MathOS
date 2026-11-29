@@ -39,6 +39,20 @@ class InvariantTheoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             k.operation("Nat","untrusted.symbol")
 
+    def test_guard_subset_enumeration(self):
+        sets = list(k.guard_sets())
+        self.assertEqual(len(sets),8)
+        self.assertEqual(sets[0],())
+        name = "commuting_translations"
+        recipe = {"kind":"kernel_compose","rule":"algebraic_guards",
+                  "name":name,"laws":["assoc","comm","idem"]}
+        goal = k.abstract_invariant(name,recipe["laws"])
+        self.assertIn("h_assoc h_comm h_idem",c.translate(goal,recipe,[]))
+        with self.assertRaises(ValueError):
+            c.translate(k.abstract_invariant(name),recipe,[])
+        with self.assertRaises(ValueError):
+            k.abstract_invariant(name,["comm","assoc"])
+
     def test_exact_recipe_binding(self):
         name = "commuting_translations"
         goal = k.abstract_invariant(name)
@@ -77,6 +91,7 @@ class InvariantTheoryTests(unittest.TestCase):
                     self.assertIn(source,item["record"]["dependencies"])
                     self.assertIsNotNone(lab.result("Nat","add","structure","commutative_monoid"))
                     self.assertIsNotNone(lab.result("","","abstract","homomorphism_idempotence"))
+                    self.assertEqual(lab.sufficient_guards("commuting_translations")[0][0],())  # simulated replay only
                     m.quarantine(source,"withdrawn")
                     with self.assertRaises((ValueError,tm.ReplayFailure)):
                         lab.result("Nat","add","invariant","commuting_translations")
@@ -116,6 +131,11 @@ class InvariantTheoryTests(unittest.TestCase):
         self.assertEqual(m.replay(structure)["evidence"]["status"],"kernel_checked")
         generic = c.admit(m,k.abstract_invariant("idempotent_translation"),abstract_recipe("idempotent_translation"))
         self.assertEqual(m.replay(generic)["evidence"]["status"],"kernel_checked")
+        recipe = {"kind":"kernel_compose","rule":"algebraic_guards",
+                  "name":"commuting_translations","laws":["assoc","comm","idem"]}
+        goal = k.abstract_invariant(recipe["name"],recipe["laws"])
+        guarded = c.admit(m,goal,recipe)
+        self.assertEqual(m.replay(guarded)["evidence"]["status"],"kernel_checked")
         with self.assertRaises(tm.ReplayFailure):
             c.admit(m,k.concrete_law("Nat","add","idem"),probe_recipe("Nat","add","idem"))
 
