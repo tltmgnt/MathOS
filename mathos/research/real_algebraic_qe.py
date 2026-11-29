@@ -213,12 +213,22 @@ def _cells(fs,u,intervals):
     if not intervals:
         return [{"kind":"interval","sample":pack(Q(0)),"signs":[_sign(_eval(f,Q(0))) for f in fs]}]
     cells=[]
+    # Each isolated union root belongs to a factor iff that factor has a
+    # root in its interval. Cache squarefree Sturm chains per fiber instead
+    # of recomputing gcd(union,factor) for every root and every factor.
+    chains=[_sturm(_squarefree(f)) if f and max(f)>0 else None for f in fs]
+    def sign_at_root(f,chain,left,right):
+        if not f:
+            return 0
+        if chain is not None and _count(chain,left,right):
+            return 0
+        return _sign(_eval(f,left))
     def open_cell(x):
         cells.append({"kind":"interval","sample":pack(x),"signs":[_sign(_eval(f,x)) for f in fs]})
     open_cell(intervals[0][0]-1)
     for i,(a,b) in enumerate(intervals):
         cells.append({"kind":"root","index":i,"interval":[pack(a),pack(b)],
-                      "signs":[_root_sign(f,u,a,b) for f in fs]})
+                      "signs":[sign_at_root(f,chain,a,b) for f,chain in zip(fs,chains)]})
         if i+1<len(intervals):
             open_cell((b+intervals[i+1][0])/2)
         else:
