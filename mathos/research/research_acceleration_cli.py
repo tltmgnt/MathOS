@@ -1,6 +1,7 @@
 """File-based operator interface for typed research tasks and proof exchange."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE, MATHLIB_PROFILE
@@ -44,7 +45,28 @@ def main(argv=None):
     status.add_argument("job")
     step = sub.add_parser("step")
     step.add_argument("--actions", required=True, type=int)
+    for name in ("signed-request", "signed-solve", "signed-accept"):
+        cmd = sub.add_parser(name)
+        cmd.add_argument("--worker", required=True)
+        if name == "signed-request":
+            cmd.add_argument("job")
+            cmd.add_argument("output")
+            cmd.add_argument("--lifetime", type=int, default=600)
+        else:
+            cmd.add_argument("request")
+            if name == "signed-solve":
+                cmd.add_argument("output")
+                cmd.add_argument("--actions", type=int, required=True)
+            else:
+                cmd.add_argument("packet")
     a = parser.parse_args(argv)
+    if a.command.startswith("signed-"):
+        from mathos.research import authenticated_exchange as exchange
+        try:
+            key = bytes.fromhex(os.environ.get("MATHOS_WORKER_KEY", ""))
+            exchange._key(key)
+        except ValueError:
+            parser.error("MATHOS_WORKER_KEY must be at least 32 random bytes in hex")
     m = TheoremMemory(a.db, lean=a.lean, mathlib_root=a.mathlib_root, timeout=a.timeout)
     try:
         agenda = GapAgenda(m)
@@ -63,6 +85,17 @@ def main(argv=None):
                 result = {"status": "proof_packet_written"}
         elif a.command == "accept":
             result = {"status": agenda.accept(a.job, read(a.packet))}
+        elif a.command == "signed-request":
+            write(a.output, exchange.issue(agenda, a.job, a.worker, key, lifetime=a.lifetime))
+            result = {"status": "signed_request_written"}
+        elif a.command == "signed-solve":
+            packet = exchange.respond(m, read(a.request), a.worker, key, actions=a.actions)
+            result = {"status": "unresolved"}
+            if packet is not None:
+                write(a.output, packet)
+                result = {"status": "signed_proof_packet_written"}
+        elif a.command == "signed-accept":
+            result = {"status": exchange.accept(agenda, read(a.request), read(a.packet), a.worker, key)}
         elif a.command == "status":
             result = {"status": agenda.status(a.job)}
         else:
