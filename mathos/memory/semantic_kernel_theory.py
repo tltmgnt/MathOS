@@ -149,7 +149,7 @@ def transport_proof(target, source, equivalence, source_name, bridge_name):
     args = ["semantic_arg_" + str(i) for i in range(len(maps))]
     mapped = [arg if m is None else "(" + render(m, allowed_constants=ml.MATHLIB_CONSTANTS)
               + " " + arg + ")" for arg, m in zip(args, maps)]
-    return ("intro " + " ".join(args) + "\n  exact (" + bridge_name + " "
+    return ("intro " + " ".join(args) + "; exact (" + bridge_name + " "
             + " ".join(args) + ").mp (" + source_name + " " + " ".join(mapped) + ")")
 
 
