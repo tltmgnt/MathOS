@@ -1222,6 +1222,10 @@ The [universal structure laboratory](docs/portfolio/KERNEL_UNIVERSAL_STRUCTURES.
 adds equalizers, pullbacks, dependent diagram limits, quotient colimits,
 currying and covariant Yoneda element obligations with a resumable level frontier.
 
+The [symbolic adjunction laboratory](docs/portfolio/KERNEL_TYPE_ADJUNCTIONS.md)
+adds currying naturality, unit/counit triangles, reader monad and product
+comonad laws, hom equivalence and abstract conditional triangle identities.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
