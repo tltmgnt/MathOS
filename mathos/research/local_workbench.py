@@ -43,7 +43,7 @@ padding:24px;border:1px solid #d9e0e7;border-radius:12px}dd{margin:0;font-weight
 button{padding:10px 16px;font:inherit}small{color:#475467}</style>
 <h1>REMETHEON / MathOS</h1><p>Live local research inventory</p>
 <button id="refresh" type="button">Refresh</button><dl id="counts"></dl>
-<p id="status" role="status"></p><small>Stored evidence counts are not freshly replayed
+<p id="status" role="status"></p><h2>Competitive gap analysis</h2><p id="gap-status"></p><ol id="frontier"></ol><small>Stored evidence counts are not freshly replayed
 proofs or solved mathematical research gaps.</small>
 <script>async function refresh(){let status=document.getElementById('status');
 try{let r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error();
@@ -53,7 +53,15 @@ b=document.createElement('dd');a.textContent=k.replaceAll('_',' ');
 b.textContent=v===null?'Not initialized':String(v);list.append(a,b)}
 status.textContent='Inventory loaded; no fresh kernel replay.'}
 catch{status.textContent='Unable to read local database.'}}
-document.getElementById('refresh').addEventListener('click',refresh);refresh();</script>
+async function gaps(){let status=document.getElementById('gap-status');
+try{let r=await fetch('/api/gaps',{cache:'no-store'});if(!r.ok)throw Error();
+let d=(await r.json()).body, list=document.getElementById('frontier');
+list.replaceChildren();status.textContent=d.open_gates.length+' acceptance gates open in baseline; not a product rating.';
+for(let x of d.frontier){let li=document.createElement('li');
+li.textContent=x.gate.replaceAll('_',' ')+' — '+x.unblocks_downstream+' downstream gates';
+list.append(li)}}
+catch{status.textContent='Unable to compute gap report.'}}
+document.getElementById('refresh').addEventListener('click',()=>{refresh();gaps()});refresh();gaps();</script>
 """
 
 
@@ -75,6 +83,10 @@ def serve(path, port=8765):
                 except (OSError, sqlite3.Error):
                     self.send_error(503, "Local database unavailable")
                     return
+                mime = "application/json"
+            elif self.path == "/api/gaps":
+                from mathos.research.competitive_gaps import analyze
+                raw = json.dumps(analyze()).encode()
                 mime = "application/json"
             else:
                 self.send_error(404)
