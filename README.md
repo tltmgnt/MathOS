@@ -945,6 +945,16 @@ a small-coupling quartic oscillator gap and infinite-time comparison.
 These are scalar quantum mechanics, not four-dimensional Yang-Mills.
 No canonical claim is promoted.
 
+## Distribution-valued Gaussian fields and Wick renormalization
+
+The [distributional Wick milestone](docs/portfolio/DISTRIBUTIONAL_WICK.md)
+adds a massive two-torus Gaussian free field, divergent point variance
+and negative Sobolev estimates, exact integrated Wick chaos moments,
+uniform cutoff convergence and a finite-volume scalar quartic Gibbs
+limit using classical Gaussian hypercontractivity. Reflection positivity
+uses a spatial-only cutoff, not a sharp temporal Fourier cutoff.
+No four-dimensional gauge continuum or canonical claim is certified.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

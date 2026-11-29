@@ -90,6 +90,12 @@ on:
       - 'formal/NonabelianCharacterNetworks.lean'
       - 'formal/WeakCouplingMultiscale.lean'
       - 'formal/ConstructiveSchwinger.lean'
+      - 'formal/DistributionalWick.lean'
+      - 'mathos/research/torus_gaussian_field.py'
+      - 'mathos/research/torus_wick_chaos.py'
+      - 'mathos/research/wick_gibbs_limit.py'
+      - 'tests/test_distributional_wick.py'
+      - 'docs/portfolio/DISTRIBUTIONAL_WICK.md'
       - 'mathos/research/wick_quartic_cutoff.py'
       - 'mathos/research/quartic_schwinger_quadrature.py'
       - 'mathos/research/quartic_hamiltonian.py'
@@ -402,6 +408,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_nonabelian_character_networks.py' -v
       - run: python -m unittest discover -s tests -p 'test_weak_coupling_multiscale.py' -v
       - run: python -m unittest discover -s tests -p 'test_constructive_schwinger.py' -v
+      - run: python -m unittest discover -s tests -p 'test_distributional_wick.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -830,3 +837,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/constructive-schwinger-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/constructive-schwinger-axioms.log"; then exit 1; fi
+
+      - name: Replay distributional Wick contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/DistributionalWick.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/distributional-wick-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/distributional-wick-axioms.log"; then exit 1; fi
