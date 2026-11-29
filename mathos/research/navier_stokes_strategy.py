@@ -12,6 +12,7 @@ from mathos.research import navier_stokes_engine as ns
 from mathos.research import navier_stokes_continuum as local
 from mathos.research import navier_stokes_continuation as cont
 from mathos.research import navier_stokes_critical as critical
+from mathos.research import navier_stokes_criterion_synthesis as synthesis
 from mathos.research import navier_stokes_concentration as concentration
 from mathos.research import navier_stokes_relative_energy as relative
 from mathos.research import navier_stokes_cascade as cascade
@@ -64,6 +65,11 @@ def _assess(cfg,steps,ch):
         routes.append({"method":"initial_critical","certificate":c})
         if c["criterion"]["status"]=="critical_small_data":
             success="global_critical"
+        else:
+            refined=synthesis.synthesize(initial,nu,[0,s])
+            routes.append({"method":"synthesized_critical","certificate":refined})
+            if refined["status"]=="sufficient_criterion_found":
+                success="global_synthesized_critical"
         center=cont._endpoint(steps[-1]["approximation"],rational(steps[-1]["horizon"])) if steps else local._initial(initial)
         M=local._bound(center,1,s)+unpack(ch["endpoint_error"])
         # For M<nu/72, B=nu/72+M satisfies both fixed-point tests.
