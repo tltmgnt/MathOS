@@ -8,7 +8,7 @@ All conclusions are conditional on a positive solution and the
 supplied remainder bound on the represented ultraviolet interval.
 """
 from fractions import Fraction as Q
-from mathos.research.analytic_intervals import rational,pack
+from mathos.research.analytic_intervals import Grid,rational,pack
 from mathos.research.polynomial_forms import _same
 
 
@@ -30,6 +30,7 @@ def trajectory(group_rank,initial,remainder,steps):
     l=h=1/x
     time=Q(0)
     rows=[]
+    grid=Grid(64)
     for dt in ts:
         # y is increasing; upper endpoint follows from y>=l.
         new_h=h+dt*(B+C/l+K/l**2)
@@ -37,8 +38,9 @@ def trajectory(group_rank,initial,remainder,steps):
         new_l=l+dt*max(floor,B+C/new_h-K/l**2)
         if not l<=new_l<=new_h or h>new_h:
             raise ArithmeticError("inverse coupling enclosure failed")
-        l,h=new_l,new_h
         time+=dt
+        low,high=grid.box(new_l,new_h)
+        l,h=max(l,low,1/x+floor*time),high
         rows.append({"log_scale":pack(time),"step":pack(dt),
                      "inverse_coupling_interval":list(map(pack,(l,h))),
                      "coupling_interval":list(map(pack,(1/h,1/l))),
