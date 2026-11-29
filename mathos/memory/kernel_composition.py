@@ -43,6 +43,12 @@ def dependencies(recipe):
         for term in recipe["terms"]:
             ml.contract(term)
         ids=[recipe["function"]]
+    elif rule=="counterexample" and set(recipe)=={"kind","rule","source","terms"}:
+        if type(recipe["terms"]) is not list or not recipe["terms"]:
+            raise ValueError("closed counterexample arguments required")
+        for term in recipe["terms"]:
+            ml.contract(term)
+        ids=[recipe["source"]]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -139,6 +145,19 @@ def _proof(graph,recipe,names,bodies):
     if rule=="specialize":
         return "exact "+names[recipe["function"]]+"".join(
             " ("+render(term,allowed_constants=ml.MATHLIB_CONSTANTS)+")" for term in recipe["terms"])
+    if rule=="counterexample":
+        from mathos.memory.autonomous_kernel_theory import instance, negation
+        node=graph["nodes"][graph["root"]]
+        if node["op"]!="not":
+            raise ValueError("counterexample requires negated universal target")
+        original={"nodes":graph["nodes"],"root":node["arg"]}
+        expected=negation(instance(original,recipe["terms"]))
+        from mathos.memory.theorem_schema import alpha_equal
+        if not alpha_equal(
+                expected,bodies[recipe["source"]]["graph"],profile=tm.MATHLIB_PROFILE):
+            raise ValueError("counterexample source targets a different instance")
+        args="".join(" ("+render(t,allowed_constants=ml.MATHLIB_CONSTANTS)+")" for t in recipe["terms"])
+        return "intro hall\n  exact "+names[recipe["source"]]+" (hall"+args+")"
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
