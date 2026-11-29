@@ -38,6 +38,7 @@ from mathos.research import xi_zero_isolation, prime_zero_explicit, weil_li_form
 from mathos.research import split_two_descent, elliptic_torsion_extensions, congruent_lfunction
 from mathos.research import canonical_heights, rank_one_saturation, refined_bsd
 from mathos.research import elliptic_galois, modular_hecke, padic_iwasawa
+from mathos.research import scheme_localization, projective_cech, chow_lefschetz
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -203,6 +204,7 @@ def campaign(out, workers=7):
                Path(split_two_descent.__file__), Path(elliptic_torsion_extensions.__file__), Path(congruent_lfunction.__file__),
                Path(canonical_heights.__file__), Path(rank_one_saturation.__file__), Path(refined_bsd.__file__),
                Path(elliptic_galois.__file__), Path(modular_hecke.__file__), Path(padic_iwasawa.__file__),
+               Path(scheme_localization.__file__), Path(projective_cech.__file__), Path(chow_lefschetz.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
