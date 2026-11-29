@@ -8,6 +8,7 @@ import sqlite3
 from itertools import product
 
 from mathos.memory import kernel_categorical_theory as cat
+from mathos.memory import kernel_yoneda_theory as yoneda
 from mathos.memory import kernel_algebraic_hierarchy as hierarchy
 from mathos.memory import kernel_composition as c
 from mathos.memory import mathlib_adapter as ml
@@ -233,11 +234,16 @@ class AdjunctionLab:
           UNIQUE(source,target,kind));
         CREATE TABLE IF NOT EXISTS adjunction_result(
           id TEXT PRIMARY KEY,body TEXT NOT NULL,proof TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS yoneda_task(
+          seq INTEGER PRIMARY KEY AUTOINCREMENT,body TEXT NOT NULL UNIQUE,
+          state TEXT NOT NULL DEFAULT 'pending',turns INTEGER NOT NULL DEFAULT 0,proof TEXT);
         CREATE TABLE IF NOT EXISTS adjunction_clock(
           id INTEGER PRIMARY KEY CHECK(id=1),phase INTEGER NOT NULL);
         """)
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO adjunction_clock VALUES (1,0)")
+            for kind in yoneda.KINDS:
+                self.propose_yoneda(kind)
 
     def close(self):
         self.db.close()
@@ -259,9 +265,43 @@ class AdjunctionLab:
         if tm._digest(body)!=sig:
             raise ValueError("adjunction result identity mismatch")
         item = self.memory.replay(row[1])
-        if item["record"]["profile"]!=tm.MATHLIB_PROFILE or item["evidence"]["id"]!=ml.contract(goal(body["kind"],body["subject"]))["id"]:
+        expected = yoneda.goal(*body["subject"]) if body["kind"]=="yoneda" else goal(body["kind"],body["subject"])
+        if item["record"]["profile"]!=tm.MATHLIB_PROFILE or item["evidence"]["id"]!=ml.contract(expected)["id"]:
             raise ValueError("adjunction result proof mismatch")
         return item
+
+    def propose_yoneda(self,kind,object_level=0,hom_level=0,value_level=0):
+        subject = [kind,object_level,hom_level,value_level]
+        yoneda.goal(*subject)
+        with self.db:
+            self.db.execute("INSERT OR IGNORE INTO yoneda_task(body) VALUES (?)",(tm._json(subject),))
+        return tm._digest({"kind":"yoneda","subject":subject})
+
+    def _yoneda(self):
+        row = self.db.execute("""SELECT seq,body FROM yoneda_task WHERE state='pending'
+                                ORDER BY turns,seq LIMIT 1""").fetchone()
+        if row is None:
+            return None
+        seq,raw = row
+        subject = json.loads(raw)
+        sig,rid = None,None
+        try:
+            rid = yoneda.admit(self.memory,*subject)
+            body = {"kind":"yoneda","subject":subject}
+            sig = tm._digest(body)
+            with self.db:
+                self.db.execute("INSERT OR IGNORE INTO adjunction_result VALUES (?,?,?)",
+                                (sig,tm._json(body),rid))
+            state,status = "proved","kernel_checked"
+        except tm.ReplayFailure as exc:
+            status = exc.report.get("status","rejected")
+            state = "pending" if status in ("deferred","unavailable") else "unresolved"
+        except ValueError:
+            state,status = "unresolved","unresolved"
+        with self.db:
+            self.db.execute("UPDATE yoneda_task SET state=?,turns=turns+1,proof=? WHERE seq=?",
+                            (state,rid,seq))
+        return {"status":status,"kind":"yoneda","subject":subject,"result":sig}
 
     def _expand(self):
         for a,b in self.categories.db.execute("""SELECT a.id,b.id FROM categorical_category a
@@ -313,8 +353,8 @@ class AdjunctionLab:
 
     def step(self):
         phase = self.db.execute("SELECT phase FROM adjunction_clock WHERE id=1").fetchone()[0]
-        methods = (self._expand,self._work)
-        event = methods[phase]() or methods[1-phase]()
+        methods = (self._expand,self._work,self._yoneda)
+        event = methods[phase]()
         with self.db:
-            self.db.execute("UPDATE adjunction_clock SET phase=? WHERE id=1",(1-phase,))
+            self.db.execute("UPDATE adjunction_clock SET phase=? WHERE id=1",((phase+1)%len(methods),))
         return event or {"status":"idle"}
