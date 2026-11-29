@@ -40,6 +40,7 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "linear_arithmetic": "intros; linarith",
     "nonlinear_arithmetic": "intros; nlinarith",
     "normalize_numbers": "intros; norm_num",
+    "closed_numeric_refutation": "norm_num",
     "library_search": "intros; exact?",
     "nat_sum_induction": ("intro n\n  induction n with\n"
                           "  | zero => norm_num [Finset.range_zero]\n"
@@ -99,7 +100,7 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
-        if strategy == "normalize_numbers":
+        if strategy in ("normalize_numbers", "closed_numeric_refutation"):
             return _generated_source(goal, proof)
         if strategy == "ring" and _normalize_real_zero(goal) != goal:
             return _generated_source(goal, proof)
