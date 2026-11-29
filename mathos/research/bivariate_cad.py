@@ -71,6 +71,8 @@ class _Field:
     def sign(self,f):
         if not f:
             return 0
+        if max(f)==0:
+            return a._sign(f[0])
         if self.root is None:
             raise ValueError("ordering requires an algebraic base point")
         key=tuple(sorted(f.items()))
@@ -162,6 +164,8 @@ class _Element:
         return self._coerce(b)/self
 
     def __pow__(self,k):
+        if type(k) is not int or k<0:
+            raise ValueError("natural exponent required")
         z=self._coerce(1)
         f=self
         while k:
@@ -325,7 +329,8 @@ def _build(polynomials,formula,quantifiers,bits,provided=None):
                        "fiber_degrees":[max(f,default=-1) for f in fiber],
                        "cells":cells,"truth":_truth(cells,quantifiers[1])})
     return {"version":"bivariate-real-cad/v1","polynomials":[_rows(f) for f in fs],
-            "formula":formula,"quantifiers":quantifiers,"bits":bits,
+            "formula":[[atom[:] for atom in clause] for clause in formula],
+            "quantifiers":quantifiers[:],"bits":bits,
             "projection":[a.rows(f,True) for f in projection],
             "base_polynomial":a.rows(u,True),
             "base_intervals":[[pack(l),pack(r)] for l,r in base_intervals],
