@@ -6,8 +6,8 @@ Boolean success flags. All theorem admission uses the pinned axiom audit.
 """
 import json
 import sqlite3
-from itertools import product
 
+from mathos.memory import kernel_categorical_abstraction as abstract
 from mathos.memory import kernel_algebraic_hierarchy as hierarchy
 from mathos.memory import kernel_composition as c
 from mathos.memory import kernel_invariant_theory as k
@@ -365,6 +365,24 @@ def admit(memory,kind,subject):
     return c.admit(memory,goal(kind,subject),recipe(kind,subject,deps))
 
 
+def discrete_diagram(ambient,objects):
+    """Empty or discrete diagrams give initial/terminal or (co)products."""
+    ambient = fc.checked(ambient)
+    if type(objects) is not list:
+        raise ValueError("diagram objects must be a list")
+    _indices(objects,len(objects),ambient["objects"])
+    d = fc.poset(len(objects),[[i,i] for i in range(len(objects))])
+    return d,fc.functor(d,ambient,objects,[ambient["identities"][x] for x in objects])
+
+
+def discover_discrete(ambient,objects,*,dual=False):
+    """Yield exact universal subjects; binary diagrams are products/coproducts."""
+    d,f = discrete_diagram(ambient,objects)
+    for u in cl.discover_limits(d,ambient,f,dual=dual):
+        cone = u["cone"]
+        yield [d,ambient,f,cone["apex"],cone["legs"],dual]
+
+
 def generated_categories(n):
     """Finite reviewed families, with no fixed object-count ceiling."""
     _nat(n)
@@ -415,11 +433,16 @@ class CategoryLab:
           UNIQUE(source,target,kind));
         CREATE TABLE IF NOT EXISTS categorical_result(
           id TEXT PRIMARY KEY,kind TEXT NOT NULL,body TEXT NOT NULL,proof TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS categorical_abstract_task(
+          seq INTEGER PRIMARY KEY AUTOINCREMENT,body TEXT NOT NULL UNIQUE,
+          state TEXT NOT NULL DEFAULT 'pending',turns INTEGER NOT NULL DEFAULT 0,proof TEXT);
         CREATE TABLE IF NOT EXISTS categorical_clock(
           id INTEGER PRIMARY KEY CHECK(id=1),phase INTEGER NOT NULL,height TEXT NOT NULL,family INTEGER NOT NULL);
         """)
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO categorical_clock VALUES (1,0,'0',0)")
+            for kind in abstract.KINDS:
+                self.propose_abstract(kind)
 
     def close(self):
         self.db.close()
@@ -435,9 +458,10 @@ class CategoryLab:
     def add(self,data):
         data = _category(data)
         sig = tm._digest(data)
-        row = self.db.execute("SELECT 1 FROM categorical_category WHERE id=?",(sig,)).fetchone()
+        row = self.db.execute("SELECT proof FROM categorical_category WHERE id=?",(sig,)).fetchone()
         if row:
             self.category(sig)
+            self._store("category",[data],row[0])
             return sig
         rid = admit(self.memory,"category",[data])
         with self.db:
@@ -458,7 +482,8 @@ class CategoryLab:
 
     def _verify(self,kind,subject,rid):
         item = self.memory.replay(rid)
-        if item["record"]["profile"]!=PROFILE or item["evidence"]["id"]!=ml.contract(goal(kind,subject))["id"]:
+        expected = abstract.goal(*subject) if kind=="abstract" else goal(kind,subject)
+        if item["record"]["profile"]!=PROFILE or item["evidence"]["id"]!=ml.contract(expected)["id"]:
             raise ValueError("categorical proof mismatch")
         return item
 
@@ -470,6 +495,43 @@ class CategoryLab:
         if tm._digest(body)!=sig or body["kind"]!=row[0]:
             raise ValueError("categorical result identity mismatch")
         return self._verify(row[0],body["subject"],row[2])
+
+    def register(self,kind,subject):
+        """Check a caller-supplied finite candidate, then persist its evidence."""
+        if kind=="category":
+            self.add(subject[0])
+        rid = admit(self.memory,kind,subject)
+        return self._store(kind,subject,rid)
+
+    def propose_abstract(self,kind,object_level=0,hom_level=0):
+        subject = [kind,object_level,hom_level]
+        abstract.goal(*subject)
+        with self.db:
+            self.db.execute("INSERT OR IGNORE INTO categorical_abstract_task(body) VALUES (?)",
+                            (tm._json(subject),))
+        return tm._digest({"kind":"abstract","subject":subject})
+
+    def _abstract(self):
+        row = self.db.execute("""SELECT seq,body FROM categorical_abstract_task WHERE state='pending'
+                                ORDER BY turns,seq LIMIT 1""").fetchone()
+        if row is None:
+            return None
+        seq,raw = row
+        subject = json.loads(raw)
+        sig,rid = None,None
+        try:
+            rid = abstract.admit(self.memory,*subject)
+            sig = self._store("abstract",subject,rid)
+            state,status = "proved","kernel_checked"
+        except tm.ReplayFailure as exc:
+            status = exc.report.get("status","rejected")
+            state = "pending" if status in ("deferred","unavailable") else "unresolved"
+        except ValueError:
+            state,status = "unresolved","unresolved"
+        with self.db:
+            self.db.execute("UPDATE categorical_abstract_task SET state=?,turns=turns+1,proof=? WHERE seq=?",
+                            (state,rid,seq))
+        return {"status":status,"kind":"abstract","subject":subject,"result":sig}
 
     def _generate(self):
         height,family = self.db.execute("SELECT height,family FROM categorical_clock WHERE id=1").fetchone()
@@ -511,6 +573,7 @@ class CategoryLab:
             raise ValueError("invalid categorical cursor")
         sig = None
         state = "pending"
+        candidate = None
         try:
             source,target = self.category(a),self.category(b)
             candidate = next((item for i,item in enumerate(_candidates(kind,source,target)) if i==index),None)
@@ -525,7 +588,10 @@ class CategoryLab:
         except tm.ReplayFailure as exc:
             status = exc.report.get("status","rejected")
             if status not in ("deferred","unavailable"):
-                index += 1
+                if candidate is None:
+                    state = "unresolved"
+                else:
+                    index += 1
         except ValueError:
             state,status = "unresolved","unresolved"
         with self.db:
@@ -535,7 +601,7 @@ class CategoryLab:
 
     def step(self):
         phase = self.db.execute("SELECT phase FROM categorical_clock WHERE id=1").fetchone()[0]
-        methods = (self._generate,self._expand,self._work)
+        methods = (self._generate,self._expand,self._work,self._abstract)
         event = methods[phase]()
         with self.db:
             self.db.execute("UPDATE categorical_clock SET phase=? WHERE id=1",((phase+1)%len(methods),))
