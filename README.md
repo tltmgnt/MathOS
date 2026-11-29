@@ -677,6 +677,20 @@ overlay retain explicit mathematical dependencies. Smooth multiplier
 theory, general critical H1/2 existence, large-data control and full
 formal refinement remain outstanding. No canonical claim is promoted.
 
+## Spectral theory, operator states and quantum reconstruction models
+
+The [spectral quantum milestone](docs/portfolio/SPECTRAL_QUANTUM.md)
+adds exact spectral resolution of finite symmetric blocks with growing
+unbounded diagonal tails, compact-resolvent approximation moduli,
+spectral counting and heat trace bounds, finite matrix state/GNS
+quotients, positive transfer Hamiltonian gap and connected correlation
+bounds, and finite reflection Gram certificates.
+
+Scoped Lean contracts and adversarial regressions are integrated into
+pinned CI and all seven TGA tracks. Full Osterwalder-Schrader
+reconstruction, interacting continuum Yang-Mills, zeta-zero spectral
+correspondence and end-to-end refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
