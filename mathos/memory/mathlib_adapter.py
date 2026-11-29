@@ -29,9 +29,10 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
     "TopologicalSpace", "Continuous", "MeasurableSpace", "Measurable",
     "MeasureTheory.Measure", "CategoryTheory.Category",
     "HAdd.hAdd", "HMul.hMul", "HSub.hSub", "Neg.neg", "LE.le", "LT.lt",
-    "Nat.cast", "HDiv.hDiv", "HPow.hPow",
-    "Set.Subset", "Set.inter", "Set.union",
+    "Nat.cast", "Int.cast", "Inv.inv", "ite", "Fin.val", "HDiv.hDiv", "HPow.hPow",
+    "Set.Subset", "Set.inter", "Set.union", "min", "max", "Nat.min", "Nat.max",
     "Finset.range", "Finset.sum",
+    "Prod.fst", "Prod.snd", "Sum.inl", "Sum.inr",
     "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
     "add_left_comm", "mul_left_comm", "le_refl", "le_trans",
 })
@@ -40,6 +41,7 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "linear_arithmetic": "intros; linarith",
     "nonlinear_arithmetic": "intros; nlinarith",
     "normalize_numbers": "intros; norm_num",
+    "closed_numeric_refutation": "norm_num",
     "library_search": "intros; exact?",
     "nat_induction": ("intro n\n  induction n with\n"
                       "  | zero => rfl\n"
@@ -108,7 +110,7 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
-        if strategy == "normalize_numbers":
+        if strategy in ("normalize_numbers", "closed_numeric_refutation"):
             return _generated_source(goal, proof)
         if strategy == "ring" and _normalize_real_zero(goal) != goal:
             return _generated_source(goal, proof)
@@ -154,16 +156,27 @@ def _environment(root, timeout):
                   "manifest_sha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, root_cover=None, univariate_qe=None, polynomial_witness=None, dependent_strategy=None, timeout=None):
+def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, root_cover=None, univariate_qe=None, polynomial_witness=None, dependent_strategy=None, implicit_root_strategy=None, parameter_partition=None, composition=None, timeout=None):
     if timeout is not None and (type(timeout) not in (int, float) or timeout <= 0):
         raise ValueError("invalid timeout")
     claim = contract(graph)
-    if preordering is None and root_cover is None and univariate_qe is None and polynomial_witness is None and dependent_strategy is None:
+    if preordering is None and root_cover is None and univariate_qe is None and polynomial_witness is None and dependent_strategy is None and implicit_root_strategy is None and parameter_partition is None and composition is None:
         source = _source(claim["goal"], proof_term, strategy)
     else:
-        if proof_term is not None or strategy is not None or sum(v is not None for v in (preordering,root_cover,univariate_qe,polynomial_witness,dependent_strategy))!=1:
+        if proof_term is not None or strategy is not None or sum(v is not None for v in (preordering,root_cover,univariate_qe,polynomial_witness,dependent_strategy,implicit_root_strategy,parameter_partition,composition))!=1:
             raise ValueError("generated proof must be the sole recipe")
-        if dependent_strategy is not None:
+        if composition is not None:
+            from mathos.memory.kernel_composition import translate
+            if type(composition) is not dict or set(composition)!={"recipe","records"}:
+                raise ValueError("invalid composition packet")
+            expected, proof = graph, translate(graph,composition["recipe"],composition["records"])
+        elif parameter_partition is not None:
+            from mathos.memory.kernel_parameter_partitions import translate
+            expected, proof = translate(parameter_partition)
+        elif implicit_root_strategy is not None:
+            from mathos.memory.kernel_implicit_root_strategies import translate
+            expected, proof = translate(implicit_root_strategy)
+        elif dependent_strategy is not None:
             from mathos.memory.kernel_dependent_strategies import translate
             expected, proof = translate(dependent_strategy)
         elif polynomial_witness is not None:
