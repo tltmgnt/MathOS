@@ -4,7 +4,7 @@ namespace MathOS.SpatialContinuumScaling
 
 theorem reciprocal_difference (x y : ℚ) (hx : x ≠ 0) (hy : y ≠ 0) :
     1/x-1/y=(y-x)/(x*y) := by
-  field_simp [hx, hy] <;> ring
+  field_simp [hx, hy]
 
 theorem coupling_square_bound (x y : ℝ) (hy : 0 ≤ y) (h : y ≤ x) :
     (x-y)^2 ≤ x^2-y^2 := by
