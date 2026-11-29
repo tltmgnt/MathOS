@@ -49,6 +49,10 @@ on:
       - 'mathos/research/navier_stokes_weak_compactness.py'
       - 'mathos/research/navier_stokes_suitable_energy.py'
       - 'mathos/research/navier_stokes_mollified.py'
+      - 'mathos/research/navier_stokes_relative_energy.py'
+      - 'tests/test_navier_stokes_relative_energy.py'
+      - 'formal/NSRelativeEnergy.lean'
+      - 'docs/portfolio/NS_RELATIVE_ENERGY.md'
       - 'tests/test_navier_stokes_mollified.py'
       - 'formal/NSMollified.lean'
       - 'docs/portfolio/NS_MOLLIFIED.md'
@@ -231,6 +235,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_weak_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_suitable_energy.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_mollified.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_relative_energy.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -454,3 +459,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSMollified.lean"
+
+      - name: Replay relative energy and stability arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSRelativeEnergy.lean"
