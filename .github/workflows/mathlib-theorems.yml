@@ -92,6 +92,12 @@ on:
       - 'formal/ConstructiveSchwinger.lean'
       - 'formal/DistributionalWick.lean'
       - 'formal/InfiniteVolumeCluster.lean'
+      - 'formal/SpatialContinuumScaling.lean'
+      - 'mathos/research/gaussian_spatial_scaling.py'
+      - 'mathos/research/gaussian_volume_scaling.py'
+      - 'mathos/research/gaussian_transfer_scaling.py'
+      - 'tests/test_spatial_continuum_scaling.py'
+      - 'docs/portfolio/SPATIAL_CONTINUUM_SCALING.md'
       - 'mathos/research/infinite_lattice_gaussian.py'
       - 'mathos/research/lattice_scalar_cluster.py'
       - 'mathos/research/scalar_polymer_pressure.py'
@@ -416,6 +422,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_constructive_schwinger.py' -v
       - run: python -m unittest discover -s tests -p 'test_distributional_wick.py' -v
       - run: python -m unittest discover -s tests -p 'test_infinite_volume_cluster.py' -v
+      - run: python -m unittest discover -s tests -p 'test_spatial_continuum_scaling.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -860,3 +867,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/infinite-volume-cluster-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/infinite-volume-cluster-axioms.log"; then exit 1; fi
+
+      - name: Replay spatial continuum scaling contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/SpatialContinuumScaling.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spatial-continuum-scaling-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/spatial-continuum-scaling-axioms.log"; then exit 1; fi
