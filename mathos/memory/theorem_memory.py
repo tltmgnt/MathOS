@@ -53,6 +53,8 @@ def _dependencies(recipe):
     if type(recipe) is not dict:
         raise ValueError("invalid proof recipe")
     kind = recipe.get("kind")
+    if kind == "polynomial_witness" and set(recipe) == {"kind", "certificate"}:
+        return []
     if kind == "univariate_qe" and set(recipe) == {"kind", "certificate"}:
         return []
     if kind == "root_cover" and set(recipe) == {"kind", "certificate", "decision"} and type(recipe["decision"]) is bool:
@@ -278,7 +280,15 @@ class TheoremMemory:
                 _construction(recipe, resolved) if kind == "construct" else
                 _specialization(recipe, resolved) if kind == "specialize" else
                 _equality_composition(recipe, resolved) if kind in ("congruence", "transitivity") else None)
-        if kind == "univariate_qe":
+        if kind == "polynomial_witness":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("polynomial witness requires pinned Mathlib")
+            from mathos.memory.kernel_parameter_witnesses import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("polynomial witness certificate targets a different goal")
+            kwargs = {"polynomial_witness": recipe["certificate"]}
+        elif kind == "univariate_qe":
             if profile != MATHLIB_PROFILE:
                 raise ValueError("univariate QE requires pinned Mathlib")
             from mathos.memory.kernel_univariate_qe import translate
