@@ -1224,6 +1224,10 @@ initial, product and coproduct objects. Its finite search and abstract
 proof frontier are durable; arbitrary infinite-category synthesis
 and general higher-category theory remain open.
 
+The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md)
+adds reviewed function-category laws, product functor and naturality,
+binary products/coproducts and dependent products with exact kernel replay.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

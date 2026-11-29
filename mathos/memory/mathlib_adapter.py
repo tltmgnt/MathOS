@@ -32,6 +32,7 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
     "Nat.cast", "Int.cast", "Inv.inv", "ite", "Fin.val", "HDiv.hDiv", "HPow.hPow",
     "Set.Subset", "Set.inter", "Set.union", "min", "max", "Nat.min", "Nat.max",
     "Finset.range", "Finset.sum",
+    "Prod.fst", "Prod.snd", "Sum.inl", "Sum.inr",
     "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
     "add_left_comm", "mul_left_comm", "le_refl", "le_trans",
 })
