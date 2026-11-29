@@ -27,6 +27,9 @@ def main(argv=None):
     public.add_argument("output")
     freeze=sub.add_parser("digest")
     freeze.add_argument("corpus")
+    coverage=sub.add_parser("coverage")
+    coverage.add_argument("manifest")
+    coverage.add_argument("corpus")
     for name in ("run","verify"):
         a=sub.add_parser(name)
         a.add_argument("corpus")
@@ -46,6 +49,9 @@ def main(argv=None):
         print(digest)
     elif a.command=="digest":
         print(validate_corpus(_read(a.corpus)))
+    elif a.command=="coverage":
+        from mathos.research.benchmark_coverage import audit
+        print(json.dumps(audit(_read(a.manifest),_read(a.corpus)),sort_keys=True))
     elif a.command=="run":
         policies=a.policy or POLICIES
         proposer=None
