@@ -64,6 +64,33 @@ def dependencies(recipe):
         if recipe["name"]!="homomorphism_idempotence":
             abstract_invariant(recipe["name"])
         ids=[]
+    elif rule=="hierarchy_probe" and set(recipe)=={"kind","rule","probe","subject"}:
+        from mathos.memory.kernel_algebraic_hierarchy import probe_goal
+        probe_goal(recipe["probe"],recipe["subject"])
+        ids=[]
+    elif rule=="hierarchy_generic" and set(recipe)=={"kind","rule","mode","levels"}:
+        from mathos.memory.kernel_algebraic_hierarchy import abstract_distributivity
+        levels=recipe["levels"]
+        if type(levels) is not list or len(levels)!=2:
+            raise ValueError("two explicit universe levels required")
+        abstract_distributivity(recipe["mode"],*levels)
+        ids=[]
+    elif rule=="hierarchy_countermodel" and set(recipe)=={"kind","rule","name","laws"}:
+        from mathos.memory.kernel_algebraic_hierarchy import countermodel_goal
+        countermodel_goal(recipe["name"],recipe["laws"])
+        ids=[]
+    elif rule=="hierarchy_bundle" and set(recipe)=={"kind","rule","bundle","subject","arguments"}:
+        from mathos.memory.kernel_algebraic_hierarchy import bundle_parts
+        parts=bundle_parts(recipe["bundle"],recipe["subject"])
+        ids=recipe["arguments"]
+        if type(ids) is not list or len(ids)!=len(parts):
+            raise ValueError("invalid law bundle arguments")
+    elif rule=="hierarchy_forget" and set(recipe)=={"kind","rule","carrier","child","parent","source"}:
+        from mathos.memory.kernel_algebraic_hierarchy import PARENTS, profile_goal
+        profile_goal(recipe["carrier"],recipe["child"])
+        if recipe["parent"] not in PARENTS[recipe["child"]]:
+            raise ValueError("invalid direct hierarchy parent")
+        ids=[recipe["source"]]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -188,6 +215,21 @@ def _proof(graph,recipe,names,bodies):
     if rule=="abstract_algebra":
         from mathos.memory.kernel_invariant_theory import abstract_proof
         return abstract_proof(graph,recipe["name"])
+    if rule=="hierarchy_probe":
+        from mathos.memory.kernel_algebraic_hierarchy import probe_proof
+        return probe_proof(graph,recipe["probe"],recipe["subject"])
+    if rule=="hierarchy_generic":
+        from mathos.memory.kernel_algebraic_hierarchy import generic_proof
+        return generic_proof(graph,recipe["mode"],*recipe["levels"])
+    if rule=="hierarchy_countermodel":
+        from mathos.memory.kernel_algebraic_hierarchy import countermodel_proof
+        return countermodel_proof(graph,recipe["name"],recipe["laws"])
+    if rule=="hierarchy_bundle":
+        from mathos.memory.kernel_algebraic_hierarchy import bundle_proof
+        return bundle_proof(graph,recipe["bundle"],recipe["subject"],recipe["arguments"],names,bodies)
+    if rule=="hierarchy_forget":
+        from mathos.memory.kernel_algebraic_hierarchy import forget_proof
+        return forget_proof(graph,recipe["carrier"],recipe["child"],recipe["parent"],recipe["source"],names,bodies)
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":

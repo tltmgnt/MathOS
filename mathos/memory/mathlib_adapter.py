@@ -29,7 +29,7 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
     "TopologicalSpace", "Continuous", "MeasurableSpace", "Measurable",
     "MeasureTheory.Measure", "CategoryTheory.Category",
     "HAdd.hAdd", "HMul.hMul", "HSub.hSub", "Neg.neg", "LE.le", "LT.lt",
-    "Nat.cast", "HDiv.hDiv", "HPow.hPow",
+    "Nat.cast", "Int.cast", "Inv.inv", "HDiv.hDiv", "HPow.hPow",
     "Set.Subset", "Set.inter", "Set.union", "min", "max", "Nat.min", "Nat.max",
     "Finset.range", "Finset.sum",
     "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
