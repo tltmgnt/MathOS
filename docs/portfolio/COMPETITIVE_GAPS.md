@@ -1,0 +1,71 @@
+# Competitive excellence and Topological Gap Analysis
+
+The objective is to close explicit engineering acceptance gaps rather than
+assign an unsupported perfect competitive rating. This model is separate
+from the seven Millennium infrastructure tracks and canonical Clay claims.
+
+## Ten acceptance gates
+
+| Gate | Required evidence | Scheduling prerequisites |
+|---|---|---|
+| inventory | Exact inventory audit for a frozen external mapping | None |
+| proof_replay | Fresh kernel replay of at least one matched external-policy benchmark proof | None |
+| live_provider | Independently observed execution with a real pinned learned model | None |
+| competitive_results | Held-out comparisons under documented equal resource budgets | inventory, proof_replay, live_provider |
+| semantic_refinement | End-to-end formal verification of translation and certificate semantics | None |
+| consolidation | Selected research branches integrated with fresh release CI | None |
+| distributed | Multi-host authentication, recovery, rotation and isolation | consolidation |
+| hosted | Actual deployed interface, connected research backend and access controls | consolidation, distributed |
+| security | Independent robustness and security assessment | distributed, hosted |
+| independent_review | Independent semantic, novelty and scientific review | competitive_results, semantic_refinement, security |
+
+The existing exact TGA antichain solver computes minimal completion sets,
+common obligations and minimal blocking sets for proof assurance, competitive
+evaluation, deployment and their joint excellence target. Its independent
+finite truth-table oracle checks all ten open leaves (1024 assignments).
+Reports are replayed from scratch. Scheduling frontier order uses the number
+of downstream gates unblocked; this is not mathematical difficulty,
+probability of success or a performance score.
+
+## Reproduce
+
+    python -m mathos.research.competitive_gaps --output gap-report.json
+    python -m mathos.research.competitive_gaps --verify gap-report.json
+
+Supply --evidence bundle.json with exactly manifest, corpus and package keys.
+The manifest and corpus use the existing frozen inventory/benchmark contracts;
+package may be null or an existing theorem-benchmark evidence package.
+Use --mathlib-root and --lean if required by the formal profile.
+
+Two gates currently have scoped artifact verifiers. Inventory closure means
+only that the supplied inventory matches the mapped corpus; independent
+curation, full official coverage and translation fidelity are NOT established.
+Proof replay closure means a resolved proof was checked afresh; it does not
+prove that a live external provider generated it. A deterministic test proposer
+cannot close the live-provider or competitive-results gate. Eight other
+gates deliberately remain open pending independent acceptance mechanisms.
+A default report with no evidence intentionally reports zero verified gates;
+it is not a claim that MathOS has no capabilities. Do not divide gate counts
+by ten to infer a product rating.
+
+Changing a status, digest or nested TGA packet is insufficient for acceptance:
+verify() reconstructs the report with separately supplied inputs. No mathematical
+claim, scientific novelty, benchmark superiority or canonical prize status
+is promoted. CI publishes an evidence-free baseline and runs adversarial tests,
+including actual pinned Lean proof replay.
+
+## Local dashboard
+
+The existing loopback-only REMETHEON dashboard exposes a separate read-only
+/api/gaps endpoint for the baseline engineering acceptance model. It lists the
+open gates and scheduling frontier without treating database record counts as
+verified gates or mathematical evidence. Run the CLI with real evidence for
+an evidence-bound assessment.
+
+## Next implementation focus
+
+Consolidate verified research branches, integrate a real prover with an immutable
+model version, independently curate complete native benchmark mappings, run
+resource-isolated repeated trials, and create independent review/acceptance
+mechanisms for the remaining gates. Engineering acceptance does not substitute
+for external scientific validation.
