@@ -197,7 +197,11 @@ class ReplayFailure(RuntimeError):
     """A replay attempt was not kernel checked; never a refutation."""
     def __init__(self, report):
         self.report = report
-        super().__init__("theorem replay: " + report.get("status", "unknown"))
+        message = "theorem replay: " + report.get("status", "unknown")
+        diagnostic = report.get("diagnostic")
+        if diagnostic:
+            message += "\n" + str(diagnostic)
+        super().__init__(message)
 
 
 class TheoremMemory:
