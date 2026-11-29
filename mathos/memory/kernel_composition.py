@@ -55,6 +55,10 @@ def dependencies(recipe):
         from mathos.memory.kernel_invariant_theory import concrete_law
         concrete_law(recipe["carrier"],recipe["operation"],recipe["law"])
         ids=[]
+    elif rule=="algebraic_guards" and set(recipe)=={"kind","rule","name","laws"}:
+        from mathos.memory.kernel_invariant_theory import abstract_invariant
+        abstract_invariant(recipe["name"],recipe["laws"])
+        ids=[]
     elif rule=="abstract_algebra" and set(recipe)=={"kind","rule","name"}:
         from mathos.memory.kernel_invariant_theory import abstract_invariant
         if recipe["name"]!="homomorphism_idempotence":
@@ -178,6 +182,9 @@ def _proof(graph,recipe,names,bodies):
     if rule=="algebraic_probe":
         from mathos.memory.kernel_invariant_theory import probe_proof
         return probe_proof(graph,recipe["carrier"],recipe["operation"],recipe["law"])
+    if rule=="algebraic_guards":
+        from mathos.memory.kernel_invariant_theory import guard_proof
+        return guard_proof(graph,recipe["name"],recipe["laws"])
     if rule=="abstract_algebra":
         from mathos.memory.kernel_invariant_theory import abstract_proof
         return abstract_proof(graph,recipe["name"])
