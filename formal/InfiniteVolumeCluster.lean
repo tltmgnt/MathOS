@@ -15,8 +15,8 @@ theorem geometric_step (q : ℚ) (n : ℕ) :
 theorem even_cycle_partition (r : ℚ) :
     1+r^4 = (1-r^4)+2*r^4 := by ring
 
-theorem conditional_influence (r x : ℝ) (hr : 0 ≤ r) (hx : 0 ≤ x) :
-    r*(1-x^2) ≤ r*(1-r^2*x^2) + r^3*x^2 := by
+theorem conditional_influence (r x : ℝ) (hr : 0 ≤ r) :
+    r*(1-x^2) ≤ r := by
   nlinarith [mul_nonneg hr (sq_nonneg x)]
 
 theorem positive_bond_form (r x y : ℝ) (hr : 0 ≤ r) :
