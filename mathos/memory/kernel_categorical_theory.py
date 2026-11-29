@@ -17,6 +17,7 @@ from mathos.research import finite_categories as fc
 from mathos.research import category_limits as cl
 
 PROFILE = tm.MATHLIB_PROFILE
+FINITE_TACTIC = "first | decide | (simp [Fin.forall_fin_succ, Fin.exists_fin_succ] <;> decide) | (norm_num [Fin.forall_fin_succ, Fin.exists_fin_succ] <;> decide)"
 
 
 def _nat(value):
@@ -351,7 +352,7 @@ def proof(graph,kind,subject,ids,names,bodies):
         return "exact "+term
     # Finite quantified propositions over explicit lookups have decidable
     # instances. No native_decide, sorry, or caller-provided proof source.
-    return "first | decide | (simp [Fin.forall_fin_succ, Fin.exists_fin_succ] <;> decide) | (norm_num [Fin.forall_fin_succ, Fin.exists_fin_succ] <;> decide)"
+    return FINITE_TACTIC
 
 
 def recipe(kind,subject,ids):
