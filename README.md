@@ -780,6 +780,24 @@ not an end-to-end kernel refinement. Five scoped Mathlib contracts
 support universal algebra; new CI is pending. Arbitrary-data regularity
 and general Euclidean criteria remain outstanding.
 
+## Direction-adapted quadratic Fourier norms
+
+The [anisotropic norm engine](docs/portfolio/NS_ANISOTROPIC.md)
+detects exact invariant frequency planes and collinear support,
+constructs positive definite rational coefficient metrics, and
+couples the Euclidean divergence, Leray and diffusion symbols.
+It selects a positive normal weight to accommodate arbitrarily
+large passive components when the active critical norm is small,
+and provides an exact heat-evolution route for collinear data.
+Radical enclosures refine lazily without a fixed precision ceiling.
+The opt-in directional strategy wrapper preserves legacy replay.
+
+Six scoped Mathlib contracts support the projection and metric
+algebra. The smooth continuum argument is documented rather than
+fully kernel refined. General full-rank anisotropic optimization
+and arbitrary-data global regularity remain outstanding. New CI
+is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
