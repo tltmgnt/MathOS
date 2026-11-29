@@ -1214,6 +1214,10 @@ hypotheses from failed proof search. Profiles are law conjunctions, not
 generated Lean typeclass instances; universe levels are explicit and
 the initial carrier, map and countermodel families remain reviewed.
 
+The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md)
+adds reviewed function-category laws, product functor and naturality,
+binary products/coproducts and dependent products with exact kernel replay.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

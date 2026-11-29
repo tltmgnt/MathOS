@@ -91,6 +91,10 @@ def dependencies(recipe):
         if recipe["parent"] not in PARENTS[recipe["child"]]:
             raise ValueError("invalid direct hierarchy parent")
         ids=[recipe["source"]]
+    elif rule=="categorical_construction" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_category_discovery import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -230,6 +234,9 @@ def _proof(graph,recipe,names,bodies):
     if rule=="hierarchy_forget":
         from mathos.memory.kernel_algebraic_hierarchy import forget_proof
         return forget_proof(graph,recipe["carrier"],recipe["child"],recipe["parent"],recipe["source"],names,bodies)
+    if rule=="categorical_construction":
+        from mathos.memory.kernel_category_discovery import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
@@ -247,7 +254,8 @@ def _proof(graph,recipe,names,bodies):
         raise ValueError("projection targets a different exact graph")
     args=["proj_arg"+str(i) for i in range(n)]
     value="("+names[source]+"".join(" "+x for x in args)+")"
-    return ("intro "+" ".join(args)+"\n  " if args else "")+"exact "+value+"".join("."+x for x in selectors)
+    # Keep the tactic sequence on one line so it replays at either nesting level.
+    return ("intro "+" ".join(args)+"; " if args else "")+"exact "+value+"".join("."+x for x in selectors)
 
 
 def _ordinary(body,resolved):
