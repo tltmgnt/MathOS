@@ -178,3 +178,37 @@ def verify_correlation(n,rows,label,steps,c):
         return _same(c,correlation(n,rows,label,steps))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def scaling_obstruction(n,rows,label,cell_area,physical_area):
+    """For this fixed positive-character density regime, shrinking cells
+    at fixed positive area cannot give a nonzero finite-tension area law.
+    The uniform envelope bounds a nontrivial sector by B/dim^2.
+    The rational string-tension lower bound uses -log(r)>=1-r.
+    """
+    a,B=hc._density(n,rows)
+    k=hc._label(n,label)
+    if k==(0 if n==2 else (0,0)):
+        raise ValueError("nontrivial representation required")
+    h,A=map(rational,(cell_area,physical_area))
+    if h<=0 or A<=0 or (A/h).denominator!=1:
+        raise ValueError("positive physical area containing integer cells required")
+    d=hc._dim(n,k)
+    r=a.get(k,Fraction(0))/d
+    upper=B/(d*d)
+    N=int(A/h)
+    return {"schema":"planar-strong-coupling-scaling-obstruction/v1",
+            "density":hc.density(n,rows),"label":label,
+            "cell_area":pack(h),"physical_area":pack(A),"cells":N,
+            "rate_upper":pack(upper),"wilson_expectation":pack(r**N),
+            "uniform_wilson_upper":pack(upper**N),
+            "tension_lower":pack((1-upper)/h),
+            "scope":"uniform envelope B<1 in this restricted character family",
+            "continuum_mass_gap_certified":False}
+
+
+def verify_scaling(n,rows,label,cell_area,physical_area,c):
+    try:
+        return _same(c,scaling_obstruction(n,rows,label,cell_area,physical_area))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
