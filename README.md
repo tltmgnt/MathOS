@@ -677,6 +677,50 @@ overlay retain explicit mathematical dependencies. Smooth multiplier
 theory, general critical H1/2 existence, large-data control and full
 formal refinement remain outstanding. No canonical claim is promoted.
 
+## Spectral theory, operator states and quantum reconstruction models
+
+The [spectral quantum milestone](docs/portfolio/SPECTRAL_QUANTUM.md)
+adds exact spectral resolution of finite symmetric blocks with growing
+unbounded diagonal tails, compact-resolvent approximation moduli,
+spectral counting and heat trace bounds, finite matrix state/GNS
+quotients, positive transfer Hamiltonian gap and connected correlation
+bounds, and finite reflection Gram certificates.
+
+Scoped Lean contracts and adversarial regressions are integrated into
+pinned CI and all seven TGA tracks. Full Osterwalder-Schrader
+reconstruction, interacting continuum Yang-Mills, zeta-zero spectral
+correspondence and end-to-end refinement remain outstanding.
+
+## Euclidean quantum fields, gauge measures and continuum scaling
+
+The [Euclidean gauge milestone](docs/portfolio/EUCLIDEAN_GAUGE.md)
+adds exact stationary Gaussian Wick moments and reflected polynomial
+Gram matrices, an open planar Z2 gauge probability measure with Wilson
+area identities and exact block decimation, and quantitative scaling
+limits for scalar OU Schwinger moments and planar Wilson expectations.
+The free OU Hermite spectrum provides an explicit physical-gap model.
+
+Scoped Lean contracts, adversarial regressions and seven-track TGA
+integration distinguish these models from interacting four-dimensional
+nonabelian Yang-Mills and full Osterwalder-Schrader reconstruction.
+No canonical claim is promoted.
+
+## Nonabelian compact-group Haar measures and strong-coupling analysis
+
+The [nonabelian Haar milestone](docs/portfolio/NONABELIAN_HAAR.md)
+adds exact SU(2)/SU(3) character arithmetic, positive central Haar
+densities, open planar nonabelian quantum gauge measures, rectangular
+Wilson character laws, block convolution, compact-group Markov
+reflection Gram and spectral benchmarks, and volume-uniform
+strong-coupling polymer and Dobrushin correlation majorants.
+
+The scaling obstruction distinguishes fixed strong-coupling lattice
+decay from finite physical continuum tension. Scoped Lean contracts
+and regressions retain explicit representation-theoretic and
+cluster/comparison theorem dependencies. Weak-coupling continuum
+control, full OS reconstruction and interacting physical mass gap
+remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
