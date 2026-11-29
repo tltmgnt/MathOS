@@ -47,6 +47,23 @@ class MathlibTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(real, mathlib_root=".", strategy="ring\naxiom fake : False")
 
+    def test_generated_zero_bridge_preserves_contract(self):
+        from mathos.memory.mathlib_adapter import _normalize_real_zero, _generated_source
+        g = graph({"op": "const", "name": "Real"},
+                  {"op": "const", "name": "Nat.cast"},
+                  {"op": "nat", "value": 0},
+                  {"op": "app", "fn": 1, "args": [2]},
+                  {"op": "ascribe", "left": 3, "right": 0},
+                  {"op": "eq", "left": 4, "right": 4})
+        goal = contract(g)["goal"]
+        normalized = _normalize_real_zero(goal)
+        self.assertNotEqual(normalized, goal)
+        self.assertEqual(normalized, "((0 : ℝ) = (0 : ℝ))")
+        source = _generated_source(goal, "by rfl")
+        self.assertIn("theorem checked : " + goal, source)
+        self.assertIn("private theorem generated : " + normalized, source)
+        self.assertIn("simpa only [Nat.cast_zero] using generated", source)
+
     def test_unavailable_is_not_refutation(self):
         with tempfile.TemporaryDirectory() as path:
             result = check(commutative_goal("Real"), mathlib_root=path, strategy="ring")
