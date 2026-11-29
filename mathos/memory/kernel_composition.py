@@ -133,6 +133,10 @@ def dependencies(recipe):
             raise ValueError("invalid Heyting subject")
         goal(*subject)
         ids=[recipe["source"]]
+    elif rule=="heyting_countermodel" and set(recipe)=={"kind","rule","subject","element","source"}:
+        from mathos.memory.kernel_heyting_logic import countermodel_goal
+        countermodel_goal(recipe["subject"],recipe["element"])
+        ids=[recipe["source"]]
     elif rule=="heyting_abstract" and set(recipe)=={"kind","rule","name"}:
         from mathos.memory.kernel_heyting_logic import abstract_goal
         abstract_goal(recipe["name"])
@@ -294,6 +298,9 @@ def _proof(graph,recipe,names,bodies):
     if rule=="heyting_finite":
         from mathos.memory.kernel_heyting_logic import proof
         return proof(graph,recipe["subject"],recipe["source"],names,bodies)
+    if rule=="heyting_countermodel":
+        from mathos.memory.kernel_heyting_logic import countermodel_proof
+        return countermodel_proof(graph,recipe["subject"],recipe["element"],recipe["source"],names,bodies)
     if rule=="heyting_abstract":
         from mathos.memory.kernel_heyting_logic import abstract_proof
         return abstract_proof(graph,recipe["name"])
