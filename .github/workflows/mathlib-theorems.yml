@@ -47,6 +47,26 @@ on:
       - 'mathos/research/navier_stokes_pressure_decay.py'
       - 'mathos/research/navier_stokes_nonlocal_pressure.py'
       - 'mathos/research/navier_stokes_weak_compactness.py'
+      - 'mathos/research/navier_stokes_suitable_energy.py'
+      - 'mathos/research/navier_stokes_mollified.py'
+      - 'mathos/research/navier_stokes_relative_energy.py'
+      - 'mathos/research/navier_stokes_strategy.py'
+      - 'mathos/research/navier_stokes_criterion_synthesis.py'
+      - 'tests/test_navier_stokes_criterion_synthesis.py'
+      - 'formal/NSCriterionSynthesis.lean'
+      - 'docs/portfolio/NS_CRITERION_SYNTHESIS.md'
+      - 'tests/test_navier_stokes_strategy.py'
+      - 'formal/NSStrategy.lean'
+      - 'docs/portfolio/NS_STRATEGY.md'
+      - 'tests/test_navier_stokes_relative_energy.py'
+      - 'formal/NSRelativeEnergy.lean'
+      - 'docs/portfolio/NS_RELATIVE_ENERGY.md'
+      - 'tests/test_navier_stokes_mollified.py'
+      - 'formal/NSMollified.lean'
+      - 'docs/portfolio/NS_MOLLIFIED.md'
+      - 'tests/test_navier_stokes_suitable_energy.py'
+      - 'formal/NSSuitableEnergy.lean'
+      - 'docs/portfolio/NS_SUITABLE_ENERGY.md'
       - 'tests/test_navier_stokes_weak_compactness.py'
       - 'formal/NSWeakCompactness.lean'
       - 'docs/portfolio/NS_WEAK_COMPACTNESS.md'
@@ -221,6 +241,11 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_nonlocal_pressure.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_weak_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_suitable_energy.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_mollified.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_relative_energy.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_strategy.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_criterion_synthesis.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -434,3 +459,28 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSWeakCompactness.lean"
+
+      - name: Replay weighted local energy and suitable limit arithmetic
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSSuitableEnergy.lean"
+
+      - name: Replay regularized evolution arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSMollified.lean"
+
+      - name: Replay relative energy and stability arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSRelativeEnergy.lean"
+
+      - name: Replay adaptive continuation arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSStrategy.lean"
+
+      - name: Replay synthesized critical criterion algebra
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCriterionSynthesis.lean"
