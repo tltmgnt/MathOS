@@ -42,6 +42,7 @@ from mathos.research import scheme_localization, projective_cech, chow_lefschetz
 from mathos.research import derived_complexes, filtered_spectral, chow_correspondences
 from mathos.research import mixed_tate_filtrations, projective_k0, elliptic_periods, cm_elliptic_cycles
 from mathos.research import legendre_periods, legendre_monodromy, legendre_hodge_loci
+from mathos.research import kaehler_symbols, dolbeault_hodge, fubini_study
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -212,6 +213,7 @@ def campaign(out, workers=7):
                Path(mixed_tate_filtrations.__file__), Path(projective_k0.__file__),
                Path(elliptic_periods.__file__), Path(cm_elliptic_cycles.__file__),
                Path(legendre_periods.__file__), Path(legendre_monodromy.__file__), Path(legendre_hodge_loci.__file__),
+               Path(kaehler_symbols.__file__), Path(dolbeault_hodge.__file__), Path(fubini_study.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
