@@ -798,6 +798,25 @@ fully kernel refined. General full-rank anisotropic optimization
 and arbitrary-data global regularity remain outstanding. New CI
 is pending.
 
+## Nonlinear interaction geometry and invariant spectral spans
+
+The [interaction geometry engine](docs/portfolio/NS_INTERACTION_GEOMETRY.md)
+checks polarized projected Fourier interactions against the rotational
+identity, encloses helical energies and constructs exact helical
+components when the frequency length is rational. It groups nonlinear
+heat-orbit interactions by exact decay rate, distinguishing instantaneous
+cancellation from an exact global heat solution. It also checks arbitrary
+finite real spectral spans for full linear and polarized quadratic
+closure, with exact sparse rational coordinates and a lazy independent
+residual expansion. An opt-in strategy wrapper adds the exact heat and
+initial shell-span routes without modifying legacy certificates.
+
+The global invariant-ODE implication uses the documented energy
+argument. Six scoped Mathlib contracts support the algebra. No fixed
+application-level amplitude, frequency, precision or span dimension
+ceiling is imposed. General near-invariant stability and arbitrary-data
+global regularity remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
