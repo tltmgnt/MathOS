@@ -667,6 +667,19 @@ is introduced. General rough-pressure estimates, nonlinear excess
 contraction, Campanato embedding and epsilon regularity for suitable
 weak solutions remain outstanding. New CI is pending.
 
+## Periodic singular multipliers and nonlocal pressure
+
+The [nonlocal pressure engine](docs/portfolio/NS_NONLOCAL_PRESSURE.md)
+implements exact double Riesz Fourier multipliers, L2 and Sobolev
+contraction bounds, full zero-mean pressure reconstruction with
+Poisson and momentum-residual checks, high-frequency localization
+commutators and pressure-error estimates on replayed continuation
+prefixes. Five scoped Mathlib contracts support the arithmetic.
+No fixed application-level frequency, degree, order or cutoff
+ceiling is imposed. General Lp Calderón–Zygmund constants, Euclidean
+localization, weak pressure compactness and end-to-end Lean
+refinement remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
