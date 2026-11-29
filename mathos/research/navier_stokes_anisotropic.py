@@ -189,3 +189,26 @@ def refine(initial,viscosity,bits=16,orders=None):
         if c["status"]!="refine_precision":
             return
         bits*=2
+
+
+def assess_strategy(initial,viscosity,order,steps,*,horizon=None,base_step=1,bits=64):
+    """Opt-in stronger route, preserving all legacy strategy certificate versions."""
+    from mathos.research import navier_stokes_strategy as strategy
+    base=strategy.assess(initial,viscosity,order,steps,horizon=horizon,base_step=base_step)
+    result=base["status"]
+    directional=None
+    if result=="prefix_only" and (ns._K0,0) not in local._initial(initial):
+        directional=synthesize(initial,viscosity,bits,[0,order])
+        if directional["status"] in ("global_collinear_heat","sufficient_criterion_found"):
+            result="global_directional"
+    return {"version":"ns-directional-strategy/v1","base":base,
+            "directional":directional,"bits":bits,"status":result,
+            "unresolved":base["unresolved"] if result=="prefix_only" else []}
+
+
+def verify_strategy(initial,viscosity,order,steps,c,*,horizon=None,base_step=1,bits=64):
+    try:
+        return c==assess_strategy(initial,viscosity,order,steps,horizon=horizon,
+                                  base_step=base_step,bits=bits)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
