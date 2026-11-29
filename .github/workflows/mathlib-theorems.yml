@@ -60,6 +60,70 @@ on:
       - 'mathos/research/navier_stokes_localized.py'
       - 'mathos/research/navier_stokes_partial_regularity.py'
       - 'mathos/research/navier_stokes_pressure_decay.py'
+      - 'mathos/research/navier_stokes_nonlocal_pressure.py'
+      - 'mathos/research/navier_stokes_weak_compactness.py'
+      - 'mathos/research/navier_stokes_suitable_energy.py'
+      - 'mathos/research/navier_stokes_mollified.py'
+      - 'mathos/research/navier_stokes_relative_energy.py'
+      - 'mathos/research/navier_stokes_strategy.py'
+      - 'mathos/research/navier_stokes_criterion_synthesis.py'
+      - 'mathos/research/navier_stokes_anisotropic.py'
+      - 'mathos/research/navier_stokes_interactions.py'
+      - 'mathos/research/navier_stokes_near_invariant.py'
+      - 'mathos/research/navier_stokes_lyapunov.py'
+      - 'mathos/research/navier_stokes_polynomial_lyapunov.py'
+      - 'mathos/research/semialgebraic_certificates.py'
+      - 'mathos/research/real_algebraic_qe.py'
+      - 'mathos/research/bivariate_cad.py'
+      - 'mathos/research/recursive_real_cad.py'
+      - 'tests/test_recursive_real_cad.py'
+      - 'formal/RecursiveRealCAD.lean'
+      - 'docs/portfolio/RECURSIVE_REAL_CAD.md'
+      - 'tests/test_bivariate_cad.py'
+      - 'formal/BivariateCAD.lean'
+      - 'docs/portfolio/BIVARIATE_CAD.md'
+      - 'tests/test_real_algebraic_qe.py'
+      - 'formal/RealAlgebraicQE.lean'
+      - 'docs/portfolio/REAL_ALGEBRAIC_QE.md'
+      - 'tests/test_semialgebraic_certificates.py'
+      - 'formal/NSSemialgebraic.lean'
+      - 'docs/portfolio/NS_SEMIALGEBRAIC.md'
+      - 'tests/test_navier_stokes_polynomial_lyapunov.py'
+      - 'formal/NSPolynomialLyapunov.lean'
+      - 'docs/portfolio/NS_POLYNOMIAL_LYAPUNOV.md'
+      - 'tests/test_navier_stokes_lyapunov.py'
+      - 'formal/NSLyapunov.lean'
+      - 'docs/portfolio/NS_LYAPUNOV.md'
+      - 'tests/test_navier_stokes_near_invariant.py'
+      - 'formal/NSNearInvariant.lean'
+      - 'docs/portfolio/NS_NEAR_INVARIANT.md'
+      - 'tests/test_navier_stokes_interactions.py'
+      - 'formal/NSInteractionGeometry.lean'
+      - 'docs/portfolio/NS_INTERACTION_GEOMETRY.md'
+      - 'tests/test_navier_stokes_anisotropic.py'
+      - 'formal/NSAnisotropic.lean'
+      - 'docs/portfolio/NS_ANISOTROPIC.md'
+      - 'tests/test_navier_stokes_criterion_synthesis.py'
+      - 'formal/NSCriterionSynthesis.lean'
+      - 'docs/portfolio/NS_CRITERION_SYNTHESIS.md'
+      - 'tests/test_navier_stokes_strategy.py'
+      - 'formal/NSStrategy.lean'
+      - 'docs/portfolio/NS_STRATEGY.md'
+      - 'tests/test_navier_stokes_relative_energy.py'
+      - 'formal/NSRelativeEnergy.lean'
+      - 'docs/portfolio/NS_RELATIVE_ENERGY.md'
+      - 'tests/test_navier_stokes_mollified.py'
+      - 'formal/NSMollified.lean'
+      - 'docs/portfolio/NS_MOLLIFIED.md'
+      - 'tests/test_navier_stokes_suitable_energy.py'
+      - 'formal/NSSuitableEnergy.lean'
+      - 'docs/portfolio/NS_SUITABLE_ENERGY.md'
+      - 'tests/test_navier_stokes_weak_compactness.py'
+      - 'formal/NSWeakCompactness.lean'
+      - 'docs/portfolio/NS_WEAK_COMPACTNESS.md'
+      - 'tests/test_navier_stokes_nonlocal_pressure.py'
+      - 'formal/NSNonlocalPressure.lean'
+      - 'docs/portfolio/NS_NONLOCAL_PRESSURE.md'
       - 'tests/test_navier_stokes_pressure_decay.py'
       - 'formal/NSPressureDecay.lean'
       - 'docs/portfolio/NS_PRESSURE_DECAY.md'
@@ -371,6 +435,22 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_competitive_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
       - run: python -m unittest discover -s tests -p 'test_natural_invariants.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_nonlocal_pressure.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_weak_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_suitable_energy.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_mollified.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_relative_energy.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_strategy.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_criterion_synthesis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_anisotropic.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_interactions.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_near_invariant.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_lyapunov.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_polynomial_lyapunov.py' -v
+      - run: python -m unittest discover -s tests -p 'test_semialgebraic_certificates.py' -v
+      - run: python -m unittest discover -s tests -p 'test_real_algebraic_qe.py' -v
+      - run: python -m unittest discover -s tests -p 'test_bivariate_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_recursive_real_cad.py' -v
       - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
       - run: python -m unittest discover -s tests -p 'test_scale_critical.py' -v
       - run: python -m unittest discover -s tests -p 'test_spectral_quantum.py' -v
@@ -654,6 +734,86 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSPressureDecay.lean"
+
+      - name: Replay nonlocal pressure multiplier inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSNonlocalPressure.lean"
+
+      - name: Replay weak compactness and nonlinear stability arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSWeakCompactness.lean"
+
+      - name: Replay weighted local energy and suitable limit arithmetic
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSSuitableEnergy.lean"
+
+      - name: Replay regularized evolution arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSMollified.lean"
+
+      - name: Replay relative energy and stability arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSRelativeEnergy.lean"
+
+      - name: Replay adaptive continuation arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSStrategy.lean"
+
+      - name: Replay synthesized critical criterion algebra
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCriterionSynthesis.lean"
+
+      - name: Replay anisotropic norm and adaptive metric algebra
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSAnisotropic.lean"
+
+      - name: Replay nonlinear interaction geometry arithmetic
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSInteractionGeometry.lean"
+
+      - name: Replay near-invariant critical barrier algebra
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSNearInvariant.lean"
+
+      - name: Replay invariant Lyapunov metric inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSLyapunov.lean"
+
+      - name: Replay polynomial Lyapunov and SOS inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPolynomialLyapunov.lean"
+
+      - name: Replay semialgebraic certificate inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSSemialgebraic.lean"
+
+      - name: Replay real algebraic sign and quantified cell contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/RealAlgebraicQE.lean"
+
+      - name: Replay bivariate algebraic decomposition contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/BivariateCAD.lean"
+
+      - name: Replay recursive real algebraic cell contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/RecursiveRealCAD.lean"
 
       - name: Replay PDE energy and regularity contracts
         run: |
