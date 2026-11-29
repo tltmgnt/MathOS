@@ -883,6 +883,17 @@ and rescaled round-limit bounds. The discrete trajectory does not
 certify continuum error, and general flow existence and singularity
 classification are not established. No canonical claim is promoted.
 
+## Gauge flow, instantons and critical energy concentration
+
+The [gauge flow milestone](docs/portfolio/GAUGE_FLOW_INSTANTON.md)
+adds exact homogeneous SU(2) Yang-Mills gradients and covariant
+Laplacians, explicit isotropic gradient evolution, the classical
+BPST instanton curvature and self-duality certificates, and
+quantitative radial energy concentration and self-dual energy
+splitting. General Uhlenbeck compactness, nonlinear regularity
+and the quantum Yang-Mills mass gap remain open.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
