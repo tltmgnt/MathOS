@@ -64,6 +64,11 @@ on:
       - 'mathos/research/parameter_real_qe.py'
       - 'mathos/research/constructive_real_strategies.py'
       - 'mathos/research/persistent_real_cad.py'
+      - 'mathos/research/distributed_cad.py'
+      - 'mathos/memory/cad_research_memory.py'
+      - 'tests/test_distributed_cad.py'
+      - 'formal/DistributedCAD.lean'
+      - 'docs/portfolio/DISTRIBUTED_CAD.md'
       - 'tests/test_persistent_real_cad.py'
       - 'formal/PersistentRealCAD.lean'
       - 'docs/portfolio/PERSISTENT_REAL_CAD.md'
@@ -306,6 +311,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_parameter_real_qe.py' -v
       - run: python -m unittest discover -s tests -p 'test_constructive_real_strategies.py' -v
       - run: python -m unittest discover -s tests -p 'test_persistent_real_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_distributed_cad.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -604,3 +610,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/PersistentRealCAD.lean"
+
+      - name: Replay distributed CAD evidence contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/DistributedCAD.lean"
