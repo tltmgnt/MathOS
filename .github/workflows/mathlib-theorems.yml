@@ -80,16 +80,20 @@ on:
       - 'mathos/memory/kernel_algebraic_hierarchy.py'
       - 'mathos/memory/kernel_categorical_abstraction.py'
       - 'mathos/memory/kernel_categorical_theory.py'
+      - 'mathos/memory/kernel_yoneda_theory.py'
+      - 'mathos/memory/kernel_adjunction_theory.py'
       - 'tests/test_autonomous_kernel_theory.py'
       - 'tests/test_semantic_kernel_theory.py'
       - 'tests/test_kernel_invariant_theory.py'
       - 'tests/test_kernel_algebraic_hierarchy.py'
       - 'tests/test_kernel_categorical_theory.py'
+      - 'tests/test_kernel_adjunction_theory.py'
       - 'docs/portfolio/AUTONOMOUS_KERNEL_THEORY.md'
       - 'docs/portfolio/SEMANTIC_KERNEL_THEORY.md'
       - 'docs/portfolio/KERNEL_INVARIANT_THEORY.md'
       - 'docs/portfolio/KERNEL_ALGEBRAIC_HIERARCHY.md'
       - 'docs/portfolio/KERNEL_CATEGORICAL_THEORY.md'
+      - 'docs/portfolio/KERNEL_ADJUNCTION_THEORY.md'
       - 'mathos/memory/kernel_conjecture_agenda.py'
       - 'tests/test_kernel_composition.py'
       - 'docs/portfolio/KERNEL_COMPOSITION.md'
@@ -962,3 +966,30 @@ jobs:
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
       - name: Replay finite and dependent-hom categorical theorems in pinned Mathlib
         run: python -m unittest discover -s tests -p 'test_kernel_categorical_theory.py' -v
+
+  adjunction-theory-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate adjunction triangles, monad laws and Yoneda graph contracts
+        run: python -m unittest discover -s tests -p 'test_kernel_adjunction_theory.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay adjunction, monad, comonad, functor-category and Yoneda obligations in pinned Mathlib
+        run: python -m unittest discover -s tests -p 'test_kernel_adjunction_theory.py' -v
