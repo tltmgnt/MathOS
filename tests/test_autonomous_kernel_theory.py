@@ -73,7 +73,7 @@ class AutonomousTheoryTests(unittest.TestCase):
         graph=order()
         args=[nat(1),nat(0)]
         neg=t.negation(t.instance(graph,args))
-        source=record(neg,{"kind":"strategy","strategy":"normalize_numbers"})
+        source=record(neg,{"kind":"strategy","strategy":"closed_numeric_refutation"})
         recipe={"kind":"kernel_compose","rule":"counterexample","source":source["id"],"terms":args}
         proof=c.translate(t.negation(graph),recipe,[source])
         self.assertIn("intro hall",proof)
