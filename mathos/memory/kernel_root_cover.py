@@ -171,7 +171,7 @@ def _positive_proof(name,expression,sign,margin,terms,binders,premises):
             "  have hid : "+lhs+" = "+_num(margin)+" + "+total+" := by ring",
             "  have hn : 0 ≤ "+total+" := "+proof,
             "  have hm : 0 < "+_num(margin)+" := by norm_num",
-            "  linarith only [hid, hn, hm]"]
+            "  rw [hid]", "  exact add_pos_of_pos_of_nonneg hm hn"]
 
 
 def _box_proof(name,expression,cert):
