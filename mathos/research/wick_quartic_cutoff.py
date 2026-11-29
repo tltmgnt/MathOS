@@ -89,3 +89,31 @@ def verify_reflection(mass,coupling,half_window,subdivisions,monomials,coefficie
         return _same(c,reflection(mass,coupling,half_window,subdivisions,monomials,coefficients,bits))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def tightness(mass,coupling,half_window,initial_radius,increment_budget,bits=64):
+    m,l,T=_data(mass,coupling,half_window)
+    R,L=map(rational,(initial_radius,increment_budget))
+    if R<=0 or L<=0 or type(bits) is not int or not 24<=bits<=128:
+        raise ValueError("positive radii and valid precision required")
+    g=Grid(bits)
+    z=_decay(g,12*l*T)[0]
+    # At dyadic level n, each increment has fourth moment
+    # <=12*m^2*(2*T)^2*2^(-2n). Union bound over 2^n
+    # increments at threshold L*2^(-n/8) gives 2^(-n/2).
+    # Sum over all n>=0 is <4.
+    tail=min(Q(1),(1/R**2+48*m*m*(2*T)**2/L**4)/z)
+    return {"schema":"wick-quartic-uniform-path-tightness/v1",
+            "initial_radius":pack(R),"dyadic_increment_budget":pack(L),
+            "partition_lower":pack(z),"exception_probability_upper":pack(tail),
+            "dyadic_holder_exponent":pack(Q(1,8)),
+            "modulus_constant":pack(33*L),
+            "uniform_over_all_trapezoid_cutoffs":True,
+            "scope":"compact subsets of C([-T,T]) under both cutoff and continuum tilted OU measures"}
+
+
+def verify_tightness(mass,coupling,half_window,initial_radius,increment_budget,bits,c):
+    try:
+        return _same(c,tightness(mass,coupling,half_window,initial_radius,increment_budget,bits))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
