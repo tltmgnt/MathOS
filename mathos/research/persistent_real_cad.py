@@ -160,9 +160,10 @@ class PersistentCAD:
                 "intervals":[[pack(l),pack(r)] for l,r in intervals],
                 "cells":a._cells(fiber,u,intervals)}
 
-    def _publish(self,task,result,now):
+    def _publish(self,task,result,now=None):
         """Atomically publish a stack and enqueue every child, or do neither."""
         with self._transaction():
+            now=time.time() if now is None else now
             cur=self.db.execute("""UPDATE cad_tasks SET state='done',result=?,token=NULL,deadline=NULL
                 WHERE key=? AND state='leased' AND token=? AND deadline>?""",
                 (_json(result),task["key"],task["token"],now))
@@ -204,7 +205,7 @@ class PersistentCAD:
             return {"status":self.progress()["status"],"task":None}
         try:
             result=self._compute(task)
-            accepted=self._publish(task,result,time.time())
+            accepted=self._publish(task,result)
         except BaseException as e:
             self._release(task,e)
             raise
