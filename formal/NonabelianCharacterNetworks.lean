@@ -12,7 +12,7 @@ theorem cube_covariance_numerator (r : ℚ) :
       = r^4*(1-r^2)^2/16 := by ring
 
 theorem singlet_norm (p r : ℚ) (hp : p=1) (hr : r=1/2) :
-    p-r+1/4=3/4 := by rw [hp,hr]; norm_num
+    p-r+1/4=3/4 := by linarith
 
 theorem tail_lower (z e l : ℝ) (h : l ≤ z-e) (he : 0 ≤ e) :
     l ≤ z+e := by linarith
