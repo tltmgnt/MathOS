@@ -762,6 +762,24 @@ find a sufficient criterion is inconclusive. Global criteria remain
 restricted to their documented hypotheses, and full formal PDE
 refinement remains outstanding. New CI is pending.
 
+## Counterexample-guided critical criterion synthesis
+
+The [criterion synthesis engine](docs/portfolio/NS_CRITERION_SYNTHESIS.md)
+decides rational universal Leray column constants by a sum-of-squares
+identity, constructs exact integer-frequency counterexamples to invalid
+bounds, and lazily refines the optimal constant without a precision cap.
+It combines the sharp diffusion comparison with a synthesized strict
+critical absorption margin, extending the conservative initial small-data
+route from nu/9 to a limiting threshold nu/(3 C_*), where
+C_*=(1+sqrt(3))/2. The adaptive continuation engine replays this new
+route and preserves legacy v1 certificate verification.
+
+Template obstructions do not imply fluid singularities. The global
+smoothness implication uses the documented critical Galerkin argument,
+not an end-to-end kernel refinement. Five scoped Mathlib contracts
+support universal algebra; new CI is pending. Arbitrary-data regularity
+and general Euclidean criteria remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

@@ -12,6 +12,7 @@ from mathos.research import navier_stokes_engine as ns
 from mathos.research import navier_stokes_continuum as local
 from mathos.research import navier_stokes_continuation as cont
 from mathos.research import navier_stokes_critical as critical
+from mathos.research import navier_stokes_criterion_synthesis as synthesis
 from mathos.research import navier_stokes_concentration as concentration
 from mathos.research import navier_stokes_relative_energy as relative
 from mathos.research import navier_stokes_cascade as cascade
@@ -52,7 +53,7 @@ def _checked_chain(cfg,steps):
     return ch
 
 
-def _assess(cfg,steps,ch):
+def _assess(cfg,steps,ch,*,synthesized=True):
     initial,nu,s=cfg["initial"],rational(cfg["viscosity"]),cfg["order"]
     T=None if cfg["horizon"] is None else rational(cfg["horizon"])
     t=unpack(ch["covered_until"])
@@ -64,6 +65,11 @@ def _assess(cfg,steps,ch):
         routes.append({"method":"initial_critical","certificate":c})
         if c["criterion"]["status"]=="critical_small_data":
             success="global_critical"
+        elif synthesized:
+            refined=synthesis.synthesize(initial,nu,[0,s])
+            routes.append({"method":"synthesized_critical","certificate":refined})
+            if refined["status"]=="sufficient_criterion_found":
+                success="global_synthesized_critical"
         center=cont._endpoint(steps[-1]["approximation"],rational(steps[-1]["horizon"])) if steps else local._initial(initial)
         M=local._bound(center,1,s)+unpack(ch["endpoint_error"])
         # For M<nu/72, B=nu/72+M satisfies both fixed-point tests.
@@ -74,7 +80,7 @@ def _assess(cfg,steps,ch):
             success="global_wiener"
     if success is None and T is not None and t==T:
         success="finite_target"
-    return {"version":"ns-adaptive-regularity/v1","configuration":cfg,
+    return {"version":"ns-adaptive-regularity/v2" if synthesized else "ns-adaptive-regularity/v1","configuration":cfg,
             "steps":steps,"chain":ch,"routes":routes,
             "status":success or "prefix_only",
             "unresolved":[] if success else
@@ -88,8 +94,12 @@ def assess(initial,viscosity,order,steps,*,horizon=None,base_step=1):
 
 
 def verify(initial,viscosity,order,steps,c,*,horizon=None,base_step=1):
+    if type(c) is not dict:
+        return False
     try:
-        return c==assess(initial,viscosity,order,steps,horizon=horizon,base_step=base_step)
+        cfg=_config(initial,viscosity,order,horizon,base_step)
+        return c==_assess(cfg,steps,_checked_chain(cfg,steps),
+                          synthesized=c.get("version")!="ns-adaptive-regularity/v1")
     except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
         return False
 
