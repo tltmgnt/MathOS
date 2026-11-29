@@ -1016,6 +1016,24 @@ ceiling. Authenticated transport, projection-internal checkpoints and
 automatic CAD-to-Lean proof translation remain outstanding. New CI
 is pending.
 
+## Kernel-checked algebraic certificate translation
+
+The [algebraic proof translator](docs/portfolio/KERNEL_ALGEBRAIC.md)
+converts replayed rational preordering certificates into exact
+universally quantified real polynomial implications and generated
+Mathlib proofs. It checks weighted-square positivity, constraint
+products and the target polynomial identity through the pinned
+kernel before theorem-memory admission, preserving portable recipe
+replay. Individual Sturm recurrence identities and rational endpoint
+signs translate to separate checked theorem obligations.
+
+Four ordinary regression cases and two actual-kernel integration
+cases are included; new CI is pending. No fixed application-level
+degree, dimension or chain-length ceiling is introduced, but proof
+size and kernel resources remain constraints. Full Sturm root-count
+soundness, CAD truth translation, explicit proof-term composition
+and continuum PDE refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
