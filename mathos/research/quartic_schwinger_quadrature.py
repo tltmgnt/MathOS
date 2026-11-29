@@ -92,7 +92,9 @@ def moment(mass,coupling,half_window,subdivisions,insertions,radius=5,bins=24,bi
         lower=Q(0) if all(insertions.count(i)%2==0 for i in set(insertions)) else -cap
         discrete=(max(lower,disc[0]),min(cap,disc[1]))
         err=unpack(c["schwinger_moment_error_upper"])
-        continuum=(max(lower,discrete[0]-err),min(cap,discrete[1]+err))
+        continuous_cap=_sqrt(g,Q(M))[1]/unpack(c["partition_lower"])
+        continuum=(max(Q(0) if lower==0 else -continuous_cap,discrete[0]-err),
+                   min(continuous_cap,discrete[1]+err))
         if discrete[0]>discrete[1] or continuum[0]>continuum[1]:
             raise ArithmeticError("Schwinger interval inconsistent")
     return {"schema":"ou-quartic-schwinger-quadrature/v1","insertions":insertions[:],
