@@ -1214,6 +1214,16 @@ hypotheses from failed proof search. Profiles are law conjunctions, not
 generated Lean typeclass instances; universe levels are explicit and
 the initial carrier, map and countermodel families remain reviewed.
 
+The [categorical theory laboratory](docs/portfolio/KERNEL_CATEGORICAL_THEORY.md)
+generates finite categories, functors, natural transformations and
+equivalences and discovers universal cones and cocones. It checks
+exact finite lookup-table propositions in pinned Lean, including
+existence and uniqueness of mediating arrows, and generates abstract
+dependent-hom uniqueness-up-to-isomorphism theorems for terminal,
+initial, product and coproduct objects. Its finite search and abstract
+proof frontier are durable; arbitrary infinite-category synthesis
+and general higher-category theory remain open.
+
 The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md)
 adds reviewed function-category laws, product functor and naturality,
 binary products/coproducts and dependent products with exact kernel replay.
