@@ -65,7 +65,12 @@ class ParameterPartitionTests(unittest.TestCase):
         goal=ml.contract(g)["goal"]
         self.assertIn("↔",goal)
         self.assertIn("Real.sq_sqrt",proof)
-        self.assertIn("all_goals tauto",proof)
+        self.assertIn("have positive_sound :",proof)
+        self.assertIn("have negative_sound :",proof)
+        self.assertIn("have classified :",proof)
+        self.assertIn("False.elim (negative_sound hn hg)",proof)
+        self.assertIn("False.elim (hg (positive_sound hp))",proof)
+        self.assertNotIn("all_goals tauto",proof)
         self.assertEqual(c.translate(json.loads(json.dumps(recipe))),(g,proof))
         wrong={"nodes":[{"op":"const","name":"True"}],"root":0}
         with self.assertRaises(ValueError):

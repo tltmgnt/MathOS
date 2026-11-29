@@ -114,10 +114,65 @@ def translate(recipe):
     for i in range(len(jobs)):
         lines+=["have evidence"+str(i)+" := part"+str(i)+"".join(" "+v for v in params)]
     lines+=["have covered := evidence0 (Or.inl True.intro)"]
-    # tauto is only used for propositional composition of checked
-    # local theorems. It cannot assume a region label or a CAD result.
-    lines+=["refine ⟨"+", ".join(["?_"]*len(parts)+["True.intro"])+"⟩",
-            "all_goals tauto"]
+    # Do not send quantified games to tauto: it can destruct their
+    # existential witnesses before applying the checked region theorem.
+    # Assemble the DNF injections and the equivalences explicitly.
+    variables=params+["v"+str(i) for i in range(free,free+len(q))]
+    game=k._text(fs,data["formula"],variables)
+    for i in reversed(range(len(q))):
+        game="("+("∀" if q[i]=="forall" else "∃")+" ("+variables[free+i]+" : ℝ), "+game+")"
+    pos_text,neg_text=k._text(gs,positive,params),k._text(gs,negative,params)
+    first_region=len(jobs)-len(clauses)
+    for name,region,offset,target in [
+            ("positive_sound",positive,0,game),
+            ("negative_sound",negative,len(positive),"(¬ "+game+")")]:
+        lines+=["have "+name+" : "+k._text(gs,region,params)+" → "+target+" := by",
+                "  intro hg"]
+        for i in range(len(region)):
+            lines+=["  rcases hg with hc | hg",
+                    "  · exact evidence"+str(first_region+offset+i)+" (Or.inl hc)"]
+        lines+=["  exact False.elim hg"]
+    lines+=["have classified : "+pos_text+" ∨ "+neg_text+" := by",
+            "  have h := covered"]
+    for i in range(len(clauses)):
+        is_positive=i<len(positive)
+        index=i if is_positive else i-len(positive)
+        injection="Or.inl hc"
+        for _ in range(index):
+            injection="Or.inr ("+injection+")"
+        lines+=["  rcases h with hc | h",
+                "  · exact "+("Or.inl" if is_positive else "Or.inr")+" ("+injection+")"]
+    lines+=["  exact False.elim h"]
+    lines+=["refine ⟨"+", ".join(["?_","?_","classified"]+["?_"]*(len(parts)-3)+["True.intro"])+"⟩",
+            "· constructor",
+            "  · intro hg",
+            "    rcases classified with hp | hn",
+            "    · exact hp",
+            "    · exact False.elim (negative_sound hn hg)",
+            "  · exact positive_sound",
+            "· constructor",
+            "  · intro hg",
+            "    rcases classified with hp | hn",
+            "    · exact False.elim (hg (positive_sound hp))",
+            "    · exact hn",
+            "  · exact negative_sound"]
+    for i,task in enumerate(jobs):
+        if task["role"]!="disjoint":
+            continue
+        left,right=task["pair"]
+        # The checked disjointness lemma takes one concatenated clause.
+        # Rebuild that conjunction from the two singleton DNF proofs.
+        combined="hj"
+        for j in reversed(range(len(clauses[left]))):
+            projection="hi"+".2"*j+".1"
+            combined="And.intro "+projection+" ("+combined+")"
+        lines+=["· intro hp",
+                "  rcases hp with ⟨hi, hj⟩",
+                "  rcases hi with hi | hi",
+                "  · rcases hj with hj | hj",
+                "    · exact evidence"+str(i)+" (Or.inl ("+combined+"))",
+                "    · exact False.elim hj",
+                "  · exact False.elim hi"]
     return graph,"by\n  "+"\n  ".join(lines)
 
 
