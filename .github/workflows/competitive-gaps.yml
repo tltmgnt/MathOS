@@ -1,0 +1,43 @@
+name: Competitive TGA evidence gates
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/competitive_gaps.py'
+      - 'mathos/research/benchmark_coverage.py'
+      - 'mathos/research/theorem_benchmark*.py'
+      - 'mathos/research/external_prover.py'
+      - 'mathos/proof_analysis/**'
+      - 'mathos/research/local_workbench.py'
+      - 'tests/test_competitive_gaps.py'
+      - '.github/workflows/competitive-gaps.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check exact gap reports and rejection controls
+        run: python -m unittest discover -s tests -p 'test_competitive_gaps.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check real kernel proof evidence
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_competitive_gaps.py' -v
+      - name: Publish reproducible baseline without simulated external evidence
+        run: |
+          python -m mathos.research.competitive_gaps --output competitive-gap-report.json
+          python -m mathos.research.competitive_gaps --verify competitive-gap-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: competitive-gap-report
+          path: competitive-gap-report.json
