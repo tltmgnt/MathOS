@@ -50,6 +50,7 @@ from mathos.research import abelian_coulomb, flat_su2_moduli, instanton_gauge_li
 from mathos.research import cubical_z2_gauge, lattice_gauge_transfer, electric_gauge_limit
 from mathos.research import su2_haar_network, su2_cubical_measure, su2_strip_transfer
 from mathos.research import su2_wilson_heat, su2_wilson_box, perturbative_rg_bounds
+from mathos.research import wick_quartic_cutoff, quartic_schwinger_quadrature, quartic_hamiltonian
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -228,6 +229,7 @@ def campaign(out, workers=7):
                Path(cubical_z2_gauge.__file__), Path(lattice_gauge_transfer.__file__), Path(electric_gauge_limit.__file__),
                Path(su2_haar_network.__file__), Path(su2_cubical_measure.__file__), Path(su2_strip_transfer.__file__),
                Path(su2_wilson_heat.__file__), Path(su2_wilson_box.__file__), Path(perturbative_rg_bounds.__file__),
+               Path(wick_quartic_cutoff.__file__), Path(quartic_schwinger_quadrature.__file__), Path(quartic_hamiltonian.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

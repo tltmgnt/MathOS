@@ -89,6 +89,12 @@ on:
       - 'formal/QuantumGaugeRenormalization.lean'
       - 'formal/NonabelianCharacterNetworks.lean'
       - 'formal/WeakCouplingMultiscale.lean'
+      - 'formal/ConstructiveSchwinger.lean'
+      - 'mathos/research/wick_quartic_cutoff.py'
+      - 'mathos/research/quartic_schwinger_quadrature.py'
+      - 'mathos/research/quartic_hamiltonian.py'
+      - 'tests/test_constructive_schwinger.py'
+      - 'docs/portfolio/CONSTRUCTIVE_SCHWINGER.md'
       - 'mathos/research/su2_wilson_heat.py'
       - 'mathos/research/su2_wilson_box.py'
       - 'mathos/research/perturbative_rg_bounds.py'
@@ -395,6 +401,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_quantum_gauge_renormalization.py' -v
       - run: python -m unittest discover -s tests -p 'test_nonabelian_character_networks.py' -v
       - run: python -m unittest discover -s tests -p 'test_weak_coupling_multiscale.py' -v
+      - run: python -m unittest discover -s tests -p 'test_constructive_schwinger.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -815,3 +822,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/weak-coupling-multiscale-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/weak-coupling-multiscale-axioms.log"; then exit 1; fi
+
+      - name: Replay constructive Schwinger contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ConstructiveSchwinger.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/constructive-schwinger-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/constructive-schwinger-axioms.log"; then exit 1; fi
