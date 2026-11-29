@@ -33,6 +33,7 @@ from mathos.research import compact_haar_characters, planar_nonabelian_gauge, ga
 from mathos.research import compact_heat_kernel, planar_heat_gauge, running_coupling
 from mathos.research import projective_probability, distributional_gaussian, os_limit_forms
 from mathos.research import zeta_rectangles, zeta_winding, zeta_prime_side, zeta_li_spectral
+from mathos.research import theta_gamma, completed_xi, xi_li_determinant
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -193,6 +194,7 @@ def campaign(out, workers=7):
                Path(os_limit_forms.__file__),
                Path(zeta_rectangles.__file__), Path(zeta_winding.__file__),
                Path(zeta_prime_side.__file__), Path(zeta_li_spectral.__file__),
+               Path(theta_gamma.__file__), Path(completed_xi.__file__), Path(xi_li_determinant.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
