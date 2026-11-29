@@ -6,7 +6,7 @@ Analytic smooth-limit arguments are documented, not kernel refinements.
 """
 from fractions import Fraction as Q
 from math import gcd,isqrt
-from mathos.research.analytic_intervals import rational,pack,unpack
+from mathos.research.analytic_intervals import rational,pack
 from mathos.research import navier_stokes_engine as ns
 from mathos.research import navier_stokes_continuum as local
 from mathos.research import navier_stokes_critical as critical
@@ -193,6 +193,8 @@ def refine(initial,viscosity,bits=16,orders=None):
 
 def assess_strategy(initial,viscosity,order,steps,*,horizon=None,base_step=1,bits=64):
     """Opt-in stronger route, preserving all legacy strategy certificate versions."""
+    if type(bits) is not int or bits<1:
+        raise ValueError("positive precision required")
     from mathos.research import navier_stokes_strategy as strategy
     base=strategy.assess(initial,viscosity,order,steps,horizon=horizon,base_step=base_step)
     result=base["status"]
