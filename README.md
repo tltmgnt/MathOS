@@ -877,6 +877,22 @@ negativity. The analytic continuum implications are documented,
 not fully kernel refined. Arbitrary-data regularity remains
 unresolved. New CI is pending.
 
+## Semialgebraic proof discovery and coupled invariant regions
+
+The [semialgebraic certificate engine](docs/portfolio/NS_SEMIALGEBRAIC.md)
+checks exact rational preordering and ideal identities, PSD Gram
+blocks, algebraic infeasibility witnesses and certified optimization
+bounds. It dovetails proof degrees and rational free parameters
+and verifies coupled polynomial invariant regions of replayed
+finite spectral ODEs, with constrained Lyapunov dissipation budgets.
+Seven regression cases and six scoped Mathlib contracts are included.
+
+There is no fixed application-level degree or search-height ceiling.
+The rational search is not a complete real-algebraic decision
+procedure. Coupled barrier and continuum arguments are documented,
+not fully kernel refined. Arbitrary-data regularity remains
+unresolved. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
