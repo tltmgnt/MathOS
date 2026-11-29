@@ -146,7 +146,7 @@ class _Value:
             raise TypeError("exact coefficient required")
         else:
             z=Q(z)
-        return _Value(self,{0:z} if z else {},{0:Q(1)})
+        return _Value(self.field,{0:z} if z else {},{0:Q(1)})
 
     def __bool__(self):
         return bool(self.n)
@@ -156,7 +156,7 @@ class _Value:
 
     def __add__(self,z):
         if self._later(z):
-            return NotImplemented
+            return z.__radd__(self)
         z=self._coerce(z)
         return self.field.make(a._add(a._mul(self.n,z.d),a._mul(z.n,self.d)),a._mul(self.d,z.d))
 
@@ -164,7 +164,7 @@ class _Value:
 
     def __sub__(self,z):
         if self._later(z):
-            return NotImplemented
+            return z.__rsub__(self)
         return self+-self._coerce(z)
 
     def __rsub__(self,z):
@@ -172,7 +172,7 @@ class _Value:
 
     def __mul__(self,z):
         if self._later(z):
-            return NotImplemented
+            return z.__rmul__(self)
         z=self._coerce(z)
         return self.field.make(a._mul(self.n,z.n),a._mul(self.d,z.d))
 
@@ -180,7 +180,7 @@ class _Value:
 
     def __truediv__(self,z):
         if self._later(z):
-            return NotImplemented
+            return z.__rtruediv__(self)
         z=self._coerce(z)
         return self.field.make(a._mul(self.n,z.d),a._mul(self.d,z.n))
 
@@ -205,13 +205,15 @@ class _Value:
 
     def __lt__(self,z):
         if self._later(z):
-            return NotImplemented
-        return (self-z)._sign()<0
+            return z.__gt__(self)
+        v=self-z
+        return (v._sign() if isinstance(v,_Value) else a._sign(v))<0
 
     def __gt__(self,z):
         if self._later(z):
-            return NotImplemented
-        return (self-z)._sign()>0
+            return z.__lt__(self)
+        v=self-z
+        return (v._sign() if isinstance(v,_Value) else a._sign(v))>0
 
     def __abs__(self):
         return -self if self._sign()<0 else self
