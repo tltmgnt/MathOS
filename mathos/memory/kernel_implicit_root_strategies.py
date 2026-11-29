@@ -236,10 +236,7 @@ def translate(recipe):
                 hgame=next_h
             variables.append(name)
         call=_call("lemma"+str(i)+"_"+str(j),variables)
-        if truth:
-            branch+=["exact "+call+" (by tauto)"]
-        else:
-            branch+=["exact "+call+" (by tauto)"]
+        branch+=["exact "+call+" (by tauto)"]
         steps+=["rcases hg with hc | hg","· "+branch[0]]+k._indent(branch[1:])
     steps+=["exact hg.elim"]
     return graph,"by\n  "+"\n  ".join(steps)
@@ -304,14 +301,14 @@ def candidates(free,quantifiers,polynomials,formula,guards,guard_formula,truth):
         return
     import json
     seen=set()
-    def tables(choices):
-        for row in product(*choices):
+    def tables(rows):
+        for row in rows:
             table=[list(row[i:i+slots]) for i in range(0,len(row),slots)]
             key=json.dumps(table,sort_keys=True,separators=(",",":"))
             if key not in seen:
                 seen.add(key)
                 yield table
-    yield from tables([_hints(fs,formula,n) for n in dims]*len(guard_formula))
+    yield from tables(product(*([_hints(fs,formula,n) for n in dims]*len(guard_formula))))
     def polys(n,h):
         keys=list(s.monomials(n,h))
         seen=set()
@@ -333,7 +330,101 @@ def candidates(free,quantifiers,polynomials,formula,guards,guard_formula,truth):
                             yield {"kind":"root","polynomial":f,"lower":l,"upper":r}
         # Dovetail by finite height shells. Enumerating a shell can
         # be expensive; no mathematical completeness beyond this fragment.
-        yield from tables([moves(n) for n in dims]*len(guard_formula))
+        # Stream the Cartesian product without materializing its pools.
+        dimensions=dims*len(guard_formula)
+        def rows():
+            stack=[iter(moves(dimensions[0]))]
+            prefix=[]
+            while stack:
+                v=next(stack[-1],None)
+                if v is None:
+                    stack.pop()
+                    if prefix:
+                        prefix.pop()
+                elif len(stack)==len(dimensions):
+                    yield tuple(prefix+[v])
+                else:
+                    prefix.append(v)
+                    stack.append(iter(moves(dimensions[len(prefix)])))
+        yield from tables(rows())
+
+
+def _quotient(f,g,n):
+    """Exact single-divisor polynomial division; None on a nonzero remainder."""
+    if not g:
+        return None
+    lead=max(g)
+    out={}
+    while f:
+        key=max(f)
+        if any(a<b for a,b in zip(key,lead)):
+            return None
+        term={tuple(a-b for a,b in zip(key,lead)):f[key]/g[lead]}
+        out=p.add(out,term)
+        f=_sub(f,p.mul(term,g))
+    return out
+
+
+def quick_refutation(o):
+    """Try cheap exact contradictions before the general fair hierarchy.
+
+    These are hints only; a missed pattern does not refute infeasibility.
+    """
+    n=o["dimension"]
+    g=[p.read(f,n) for f in o["inequalities"]]
+    h=[p.read(f,n) for f in o["equalities"]]
+    one={(0,)*n:Q(1)}
+    def cert(blocks,terms):
+        c=s.certificate(n,o["inequalities"],o["equalities"],o["target"],blocks,
+                        [p.rows(f) for f in terms])
+        if c["status"]!="infeasible":
+            raise ArithmeticError("quick refutation identity failed")
+        return c
+    for j,f in enumerate(h):
+        if set(f)==set(one):
+            terms=[{} for _ in h]
+            terms[j]=p.scale(one,-1/f[(0,)*n])
+            return cert([],terms)
+    for i,f in enumerate(g):
+        if set(f)==set(one) and f[(0,)*n]<0:
+            return cert([{"constraints":[i],"monomials":[[0]*n],"gram":[[-1/f[(0,)*n]]]}],
+                        [{} for _ in h])
+    for j,f in enumerate(h):
+        shifted=p.add(f,one)
+        for i,t in enumerate(h):
+            if i==j:
+                continue
+            q=_quotient(shifted,t,n)
+            if q is not None:
+                terms=[{} for _ in h]
+                terms[j]=one
+                terms[i]=p.scale(q,-1)
+                return cert([],terms)
+        # E.g. g>=0 but -g*t=1 with t>=0.
+        from itertools import combinations
+        for size in (1,2):
+            for indices in combinations(range(len(g)),size):
+                v=one
+                for i in indices:
+                    v=p.mul(v,g[i])
+                if not v:
+                    continue
+                q=_quotient(p.scale(shifted,-1),v,n)
+                if q and set(q)==set(one) and q[(0,)*n]>0:
+                    terms=[{} for _ in h]
+                    terms[j]=one
+                    return cert([{"constraints":list(indices),"monomials":[[0]*n],
+                                  "gram":[[q[(0,)*n]]]}],terms)
+    return None
+
+
+def _search(task):
+    obs=list(k.obligations(**task))
+    quick=[quick_refutation(o) for o in obs]
+    if all(c is not None for c in quick):
+        yield {"status":"certificates_found","certificates":quick}
+        return
+    yield from k.search(**task)
 
 
 def discover(free,quantifiers,polynomials,formula,guards,guard_formula,truth):
@@ -345,7 +436,7 @@ def discover(free,quantifiers,polynomials,formula,guards,guard_formula,truth):
         w=next(source,None)
         if w is not None:
             groups=obligations(**data,moves=w)
-            jobs=[((i,j),k.search(**t)) for i,g in enumerate(groups) for j,t in enumerate(g)]
+            jobs=[((i,j),_search(t)) for i,g in enumerate(groups) for j,t in enumerate(g)]
             active.append((stage,w,groups,jobs,{}))
             yield {"status":"candidate","candidate":stage,"moves":w}
         remaining=[]
