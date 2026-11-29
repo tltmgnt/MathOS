@@ -35,7 +35,8 @@ theorem dyadic_ratio : (5/6 : ℚ) ≤ (11/12)^2 := by norm_num
 
 theorem normalization_difference (a b z w : ℝ) (hz : z ≠ 0) (hw : w ≠ 0) :
     a/z-b/w=(a-b)/z+b*(w-z)/(z*w) := by
-  field_simp [hz, hw] <;> ring
+  field_simp [hz, hw]
+  ring
 
 end MathOS.InteractingUniversality
 
