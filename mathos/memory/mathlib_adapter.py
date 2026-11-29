@@ -134,8 +134,24 @@ def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=No
             expected, proof = translate(preordering)
         if expected != graph:
             raise ValueError("algebraic certificate targets a different goal")
+        # UMIR represents real zero as an explicit Nat.cast. Generated
+        # tactic templates use the real numeral zero; they are equal but
+        # not definitionally equal in Mathlib. Normalize only this fixed
+        # notation in the proof and bridge back to the unchanged exact
+        # graph goal by a kernel-checked simp lemma.
+        def normalize_zero(text):
+            return (text.replace("((Nat.cast (0 : Nat)) : Real)", "(0 : ℝ)")
+                        .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
+        normalized = normalize_zero(claim["goal"])
+        proof = normalize_zero(proof)
+        if normalized != claim["goal"]:
+            proof = ("by\n  simpa only [Nat.cast_zero] using (show " + normalized
+                     + " from " + proof.replace("\n", "\n  ") + ")")
+        # Vacuous binders are valid quantified formulas, not proof errors.
+        # Scope only the unused-variable style linter to this declaration.
         source = ("import Mathlib\nset_option autoImplicit false\n"
                   "set_option warningAsError true\nnamespace MathOSUMIR\n"
+                  "set_option linter.unusedVariables false in\n"
                   "theorem checked : " + claim["goal"] + " := " + proof + "\n"
                   "end MathOSUMIR\n#print axioms " + THEOREM + "\n")
     result = {**claim, "strategy": strategy,
