@@ -174,7 +174,7 @@ def submit(job,package,evidence):
     if not _current(job,package):
         return {"status":"lease_lost"}
     r=_check_result(package,evidence)
-    ok=job._publish(package["body"]["task"],r,time.time())
+    ok=job._publish(package["body"]["task"],r)
     return {"status":"checkpoint_committed" if ok else "lease_lost"}
 
 
