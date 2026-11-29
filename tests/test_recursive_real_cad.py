@@ -42,6 +42,22 @@ class RecursiveCADTests(unittest.TestCase):
         stacks[path[:-1]]["cells"][path[-1]]["signs"][0]=1
         self.assertFalse(c.verify(fs,f,q,3,w))
 
+    def test_minimal_root_sample_preserves_exact_signs(self):
+        fiber=[{1:Q(1),0:Q(-2)}, {2:Q(1),0:Q(-4)},
+               {2:Q(1),0:Q(-2)}, {}, {0:Q(5)}]
+        from mathos.research import real_algebraic_qe as a
+        u=a._union(fiber)
+        intervals=[(Q(-3),Q(-7,4)),(Q(-3,2),Q(-1)),
+                   (Q(1),Q(3,2)),(Q(7,4),Q(3))]
+        cells=a._cells(fiber,u,intervals)
+        for i,(l,r) in enumerate(intervals):
+            signs=cells[2*i+1]["signs"]
+            self.assertEqual(signs,[a._root_sign(f,u,l,r) for f in fiber])
+            sample=c._root_sample(fiber,signs,l,r,1)
+            self.assertEqual(signs,[a._sign(a._eval(f,sample)) for f in fiber])
+        self.assertEqual(c._root_sample(fiber,cells[-2]["signs"],Q(7,4),Q(3),1),Q(2))
+        self.assertIsInstance(c._root_sample(fiber,cells[5]["signs"],Q(1),Q(3,2),1),c._Value)
+
     def test_ordered_field_arithmetic(self):
         u={2:Q(1),0:Q(-2)}
         alpha=c._Tower(u,Q(1),Q(2),1).make({1:Q(1)})
