@@ -1214,6 +1214,16 @@ hypotheses from failed proof search. Profiles are law conjunctions, not
 generated Lean typeclass instances; universe levels are explicit and
 the initial carrier, map and countermodel families remain reviewed.
 
+The [categorical theory laboratory](docs/portfolio/KERNEL_CATEGORICAL_THEORY.md)
+generates finite categories, functors, natural transformations and
+equivalences and discovers universal cones and cocones. It checks
+exact finite lookup-table propositions in pinned Lean, including
+existence and uniqueness of mediating arrows, and generates abstract
+dependent-hom uniqueness-up-to-isomorphism theorems for terminal,
+initial, product and coproduct objects. Its finite search and abstract
+proof frontier are durable; arbitrary infinite-category synthesis
+and general higher-category theory remain open.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
