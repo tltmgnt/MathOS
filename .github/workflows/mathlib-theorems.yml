@@ -5,6 +5,13 @@ on:
       - 'mathos/memory/universal_ir.py'
       - 'mathos/memory/general_theorem.py'
       - 'mathos/memory/mathlib_adapter.py'
+      - 'mathos/research/external_prover.py'
+      - 'mathos/research/authenticated_exchange.py'
+      - 'mathos/research/benchmark_coverage.py'
+      - 'mathos/research/local_workbench.py'
+      - 'mathos/research/theorem_benchmark_cli.py'
+      - 'tests/test_competitive_research.py'
+      - 'docs/portfolio/COMPETITIVE_RESEARCH.md'
       - 'mathos/research/research_acceleration.py'
       - 'mathos/research/natural_invariants.py'
       - 'tests/test_natural_invariants.py'
@@ -361,6 +368,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
+      - run: python -m unittest discover -s tests -p 'test_competitive_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
       - run: python -m unittest discover -s tests -p 'test_natural_invariants.py' -v
       - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
@@ -388,6 +396,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_universal_ir.py' -v
+      - name: Replay external proposal benchmark and rejection controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_competitive_research.py' -v
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"

@@ -125,6 +125,32 @@ def synthesize_bridges(memory, facts, rules, *, profile=INIT_PROFILE, budget):
             return
 
 
+def discover_stored_bridges(memory, facts, *, profile=INIT_PROFILE, scan_budget, budget):
+    """Find reusable explicit implications without a caller-supplied rule list.
+
+    Index lookup is only a hint. Quarantined or failed records are skipped;
+    each proposed application is freshly replayed by synthesize_bridges.
+    """
+    if type(scan_budget) is not int or scan_budget < 0:
+        raise ValueError("nonnegative scan budget required")
+    if type(budget) is not int or budget < 0:
+        raise ValueError("nonnegative work budget required")
+    if profile not in (INIT_PROFILE, MATHLIB_PROFILE):
+        raise ValueError("unknown theorem profile")
+    rules = []
+    rows = list(memory.db.execute(
+        "SELECT id FROM theorem_feature WHERE profile=? AND feature='root:arrow' ORDER BY id LIMIT ?",
+        (profile, scan_budget)))
+    for (rid,) in rows:
+        try:
+            item = memory.replay(rid)
+        except (ReplayFailure, ValueError):
+            continue
+        if item["term"] is not None:
+            rules.append(rid)
+    yield from synthesize_bridges(memory, facts, rules, profile=profile, budget=budget)
+
+
 class GapAgenda:
     """Single-central-writer durable, typed sub-obligation queue.
 

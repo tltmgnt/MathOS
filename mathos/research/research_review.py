@@ -42,7 +42,7 @@ def run_trial(corpus, digest, *, actions, timeout, wall_seconds, policies=None,
         if mathlib_root:
             cmd += ["--mathlib-root", str(mathlib_root)]
         for policy in policies or benchmark.POLICIES:
-            if policy not in benchmark.POLICIES:
+            if policy not in benchmark.SUPPORTED_POLICIES:
                 raise ValueError("unknown benchmark policy")
             cmd += ["--policy", policy]
         with subprocess.Popen(cmd, start_new_session=True, stdout=subprocess.PIPE,

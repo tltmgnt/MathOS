@@ -10,6 +10,10 @@ The current implementation includes TECT-X proof-gap analysis, evidence audits a
 
 ---
 
+## Competitive research integration (opt-in)
+
+The [competitive research guide](docs/portfolio/COMPETITIVE_RESEARCH.md) describes the structured learned-prover adapter, frozen benchmark inventory audit, automatic stored-rule retrieval, signed worker exchange, and loopback-only local research dashboard. These are scoped implementation additions; no external learned-model benchmark performance, full formal refinement, hosted integration, or peer acceptance is claimed.
+
 <!-- research-workbench:start -->
 ## Research workbench
 
