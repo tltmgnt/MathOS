@@ -64,8 +64,12 @@ class MathlibTests(unittest.TestCase):
         self.assertIn("private theorem generated : " + normalized, source)
         self.assertIn("simpa only [Nat.cast_zero] using generated", source)
         self.assertIn("set_option warningAsError true", source)
-        self.assertNotIn("linter.unusedTactic false", source)
+        self.assertIn("set_option linter.unusedTactic false in", source)
         from mathos.memory.mathlib_adapter import _source
+        # Ordinary proof terms still use the strict source path.
+        ordinary = _source(contract(commutative_goal("Real"))["goal"],
+                           commutative_proof("Real"), None)
+        self.assertNotIn("linter.unusedTactic false", ordinary)
         arithmetic = _source(goal, None, "normalize_numbers")
         self.assertIn("set_option linter.unusedTactic false in", arithmetic)
         self.assertIn("#print axioms MathOSUMIR.checked", arithmetic)

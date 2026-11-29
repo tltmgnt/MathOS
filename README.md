@@ -1052,6 +1052,23 @@ remain constraints. General Sturm variation formalization, arbitrary
 Boolean sign-formula translation and recursive CAD kernel refinement
 remain outstanding.
 
+## Proof-producing univariate quantifier elimination
+
+The [univariate proof generator](docs/portfolio/KERNEL_UNIVARIATE_QE.md)
+extends root-cover evidence to closed existential and universal
+rational polynomial sign formulas. It generates exact factor
+identities, strict Bernstein signs at isolated roots, root-free
+sector sign proofs by continuity, and exhaustive or witnessed
+Boolean decisions. The reviewed univariate_qe recipe binds the
+original mathematical proposition and requires pinned kernel
+verification before portable theorem-memory admission.
+
+Four ordinary regression methods and one actual-kernel integration
+method are included, with an independent pinned CI job. New CI is
+pending. No fixed application-level degree, root-count or refinement
+ceiling is imposed; finite computational and proof resources remain.
+Multivariate and parameterized QE kernel translation remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
