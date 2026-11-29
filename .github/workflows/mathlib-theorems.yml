@@ -17,6 +17,9 @@ on:
       - 'tests/test_natural_invariants.py'
       - 'mathos/research/research_review.py'
       - 'mathos/research/research_acceleration_cli.py'
+      - 'mathos/research/continuous_research.py'
+      - 'tests/test_continuous_research.py'
+      - 'docs/portfolio/CONTINUOUS_RESEARCH.md'
       - 'formal/ResearchAcceleration.lean'
       - 'tests/test_research_acceleration.py'
       - 'docs/portfolio/RESEARCH_ACCELERATION.md'
@@ -466,6 +469,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
       - run: python -m unittest discover -s tests -p 'test_competitive_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_continuous_research.py' -v
       - run: python -m unittest discover -s tests -p 'test_natural_invariants.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_nonlocal_pressure.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_weak_compactness.py' -v
@@ -529,6 +533,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
+      - name: Replay persistent research and signed worker controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_continuous_research.py' -v
       - name: Replay synthesized natural weighted invariants
         run: python -m unittest discover -s tests -p 'test_natural_invariants.py' -v
       - name: Replay generic invariant and conditional Cauchy contracts
