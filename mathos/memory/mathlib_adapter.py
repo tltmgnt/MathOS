@@ -43,7 +43,12 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "nat_induction": ("intro n\n  induction n with\n"
                       "  | zero => rfl\n"
                       "  | succ n ih => exact congrArg Nat.succ ih"),
-    "nat_linear": "intros; omega",
+    # UMIR emits explicit Nat.add/Nat.mul; expose the overloaded operators
+    # before omega so nested linear arithmetic is not treated as opaque atoms.
+    "nat_linear": ("intros; first | omega | "
+                   "(simp only [Nat.add_eq, Nat.mul_eq, Nat.mul_add, "
+                   "Nat.zero_add, Nat.add_zero, Nat.zero_mul, Nat.mul_zero, "
+                   "Nat.one_mul, Nat.mul_one] at *; omega)"),
     "nat_sum_induction": ("intro n\n  induction n with\n"
                           "  | zero => norm_num [Finset.range_zero]\n"
                           "  | succ n ih =>\n"
