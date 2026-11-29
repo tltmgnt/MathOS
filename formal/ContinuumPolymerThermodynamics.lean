@@ -8,7 +8,7 @@ theorem marked_budget (a b z : ℝ) (ha : a ≤ b/2) (hz : z ≤ b/8) :
 theorem anchored_ratio (d : ℝ) (hd : 0 ≤ d) :
     d^2 ≤ (d+1)^2 := by nlinarith
 
-theorem weighted_kp_budget (d s : ℝ) (hd : 0 ≤ d) (hs : 0 ≤ s)
+theorem weighted_kp_budget (d s : ℝ) (hs : 0 ≤ s)
     (h : (d+1)*s ≤ 1) : d*s ≤ 1 := by
   nlinarith
 
