@@ -125,3 +125,43 @@ def verify(corpus, digest, packet, *, lean=None, mathlib_root=None, timeout=60):
         return seen == expected and b["summary"] == _summary(corpus, config, b["trials"])
     except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError):
         return False
+
+
+def main(argv=None):
+    import argparse
+    import json
+    from pathlib import Path
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("corpus", type=Path)
+    p.add_argument("packet", type=Path)
+    p.add_argument("--digest", required=True)
+    p.add_argument("--verify", action="store_true")
+    p.add_argument("--policy", action="append", choices=bench.SUPPORTED_POLICIES)
+    p.add_argument("--actions", type=int, default=20)
+    p.add_argument("--timeout", type=float, default=60)
+    p.add_argument("--wall-seconds", type=float, default=600)
+    p.add_argument("--repetitions", type=int, default=3)
+    p.add_argument("--revision")
+    p.add_argument("--lean")
+    p.add_argument("--mathlib-root")
+    a = p.parse_args(argv)
+    corpus = json.loads(a.corpus.read_text(encoding="utf-8"))
+    kwargs = dict(lean=a.lean, mathlib_root=a.mathlib_root, timeout=a.timeout)
+    if a.verify:
+        if not verify(corpus, a.digest, json.loads(a.packet.read_text(encoding="utf-8")), **kwargs):
+            p.exit(1, "trial report did not reproduce\n")
+        print("trial proof content and case coverage reproduced")
+        return
+    if not a.revision:
+        p.error("--revision is required for a new trial")
+    result = run(corpus, a.digest, policies=a.policy or list(bench.POLICIES),
+                 actions=a.actions, wall_seconds=a.wall_seconds,
+                 repetitions=a.repetitions, revision=a.revision, **kwargs)
+    with a.packet.open("x", encoding="utf-8") as f:
+        json.dump(result, f, indent=2, sort_keys=True, allow_nan=False)
+        f.write("\n")
+    print(json.dumps(result["body"]["summary"], sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
