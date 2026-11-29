@@ -102,6 +102,7 @@ def _bounded_term(graph):
     if type(nodes) is not list or len(nodes) > MAX_NODES:
         raise ValueError("provider node budget exceeded")
     costs = []
+    total = 0
     for i, node in enumerate(nodes):
         if type(node) is not dict:
             raise ValueError("invalid node")
@@ -119,7 +120,8 @@ def _bounded_term(graph):
         if any(type(j) is not int or not 0 <= j < i for j in refs):
             raise ValueError("invalid graph edge")
         cost = len(_json(node)) + 64 + sum(costs[j] for j in refs)
-        if cost > MAX_EXPANSION:
+        total += cost
+        if total > MAX_EXPANSION:
             raise ValueError("provider expansion budget exceeded")
         costs.append(cost)
 
