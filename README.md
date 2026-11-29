@@ -976,6 +976,15 @@ scaling with a fixed-ratio obstruction. These are free-field
 benchmarks, not interacting gauge continuum reconstruction.
 No canonical claim is promoted.
 
+## Interacting scalar lattice continuum universality
+
+The [interacting universality milestone](docs/portfolio/INTERACTING_UNIVERSALITY.md)
+adds lattice-dependent Wick counterterms, cyclic momentum alias
+checks, uniform Wick chaos and Nelson tail estimates, and quantitative
+fixed-torus Gibbs and Fourier Schwinger convergence for two positive
+lattice stencils. Growing-volume interacting limits and non-Abelian
+renormalization remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
