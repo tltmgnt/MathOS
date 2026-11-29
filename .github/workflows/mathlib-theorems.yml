@@ -83,6 +83,12 @@ on:
       - 'formal/LegendreVariation.lean'
       - 'formal/KaehlerAnalysis.lean'
       - 'formal/MongeAmpere.lean'
+      - 'formal/GeometricFlowCompactness.lean'
+      - 'mathos/research/torus_ricci_estimates.py'
+      - 'mathos/research/discrete_log_flow.py'
+      - 'mathos/research/rosenau_flow.py'
+      - 'tests/test_geometric_flow_compactness.py'
+      - 'docs/portfolio/GEOMETRIC_FLOW_COMPACTNESS.md'
       - 'mathos/research/complex_monge_ampere.py'
       - 'mathos/research/separable_calabi_yau.py'
       - 'mathos/research/monge_ampere_stability.py'
@@ -353,6 +359,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_legendre_variation.py' -v
       - run: python -m unittest discover -s tests -p 'test_kaehler_analysis.py' -v
       - run: python -m unittest discover -s tests -p 'test_monge_ampere.py' -v
+      - run: python -m unittest discover -s tests -p 'test_geometric_flow_compactness.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -725,3 +732,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/monge-ampere-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/monge-ampere-axioms.log"; then exit 1; fi
+
+      - name: Replay geometric flow compactness contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/GeometricFlowCompactness.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/geometric-flow-compactness-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/geometric-flow-compactness-axioms.log"; then exit 1; fi
