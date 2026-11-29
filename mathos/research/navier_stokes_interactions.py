@@ -7,7 +7,7 @@ are checked for all real coefficient vectors, not sampled trajectories.
 from fractions import Fraction as Q
 from itertools import combinations_with_replacement
 from math import isqrt
-from mathos.research.analytic_intervals import rational,pack
+from mathos.research.analytic_intervals import rational,pack,unpack
 from mathos.research import navier_stokes_engine as ns
 from mathos.research import navier_stokes_continuum as local
 from mathos.research import navier_stokes_vorticity as vort
@@ -275,4 +275,61 @@ def verify_shell_span(initial,viscosity,c):
     try:
         return c==discover_shell_span(initial,viscosity)
     except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
+
+
+def _unpack_field(rows):
+    return [{"k":r["k"],"j":r["j"],"u":[[str(unpack(x)) for x in a] for a in r["u"]]}
+            for r in rows]
+
+
+def closure_search(initial,viscosity):
+    """Lazy closure discovery starting from the initial Laplacian shells.
+
+    Every added vector is a verified independent residual, so the span
+    strictly increases. A finite invariant span is a stopping condition,
+    not a fixed dimension ceiling. Infinite closure may never terminate.
+    """
+    from mathos.research import navier_stokes_continuation as cont
+    f=local._initial(initial)
+    shells={}
+    for key,v in f.items():
+        shells.setdefault(ns._norm(key[0]),{})[key]=v
+    basis=[cont._rows(g) for d,g in sorted(shells.items())]
+    while True:
+        c=invariant_subspace(basis,initial,viscosity)
+        # Return independent copies: a consumer may edit yielded objects.
+        yield c
+        if not c["failed_checks"]:
+            return
+        # Recompute after yielding, so consumer mutation cannot alter search.
+        c=invariant_subspace(basis,initial,viscosity)
+        failure=c["checks"][c["failed_checks"][0]]
+        basis.append(_unpack_field(failure["outside_span"]))
+
+
+def assess_strategy(initial,viscosity,order,steps,*,horizon=None,base_step=1,bits=64):
+    """Opt-in exact heat/finite-span route before directional fallback."""
+    base=anis.assess_strategy(initial,viscosity,order,steps,horizon=horizon,
+                              base_step=base_step,bits=bits)
+    status=base["status"]
+    heat=span=None
+    if status=="prefix_only":
+        heat=heat_orbit(initial,viscosity)
+        if heat["status"]=="global_exact_heat":
+            status="global_exact_heat"
+        else:
+            span=discover_shell_span(initial,viscosity)
+            if span["status"]=="global_invariant_ODE":
+                status="global_invariant_ODE"
+    return {"version":"ns-interaction-strategy/v1","base":base,"heat":heat,
+            "span":span,"status":status,
+            "unresolved":base["unresolved"] if status=="prefix_only" else []}
+
+
+def verify_strategy(initial,viscosity,order,steps,c,*,horizon=None,base_step=1,bits=64):
+    try:
+        return c==assess_strategy(initial,viscosity,order,steps,horizon=horizon,
+                                  base_step=base_step,bits=bits)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
         return False
