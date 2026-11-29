@@ -51,6 +51,15 @@ def dependencies(recipe):
         ids=[recipe["source"]]
     elif rule=="semantic_transport" and set(recipe)=={"kind","rule","source","bridge"}:
         ids=[recipe["source"],recipe["bridge"]]
+    elif rule=="algebraic_probe" and set(recipe)=={"kind","rule","carrier","operation","law"}:
+        from mathos.memory.kernel_invariant_theory import concrete_law
+        concrete_law(recipe["carrier"],recipe["operation"],recipe["law"])
+        ids=[]
+    elif rule=="abstract_algebra" and set(recipe)=={"kind","rule","name"}:
+        from mathos.memory.kernel_invariant_theory import abstract_invariant
+        if recipe["name"]!="homomorphism_idempotence":
+            abstract_invariant(recipe["name"])
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -166,6 +175,12 @@ def _proof(graph,recipe,names,bodies):
         from mathos.memory.semantic_kernel_theory import transport_proof
         source,bridge=recipe["source"],recipe["bridge"]
         return transport_proof(graph,bodies[source]["graph"],bodies[bridge]["graph"],names[source],names[bridge])
+    if rule=="algebraic_probe":
+        from mathos.memory.kernel_invariant_theory import probe_proof
+        return probe_proof(graph,recipe["carrier"],recipe["operation"],recipe["law"])
+    if rule=="abstract_algebra":
+        from mathos.memory.kernel_invariant_theory import abstract_proof
+        return abstract_proof(graph,recipe["name"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
