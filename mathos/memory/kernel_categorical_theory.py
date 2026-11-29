@@ -300,7 +300,7 @@ def equivalence_parts(source,target,data):
     gf = fc.compose(source,target,source,f,h)
     fg = fc.compose(target,source,target,h,f)
     unit,counit = data["unit"],data["counit"]
-    if any(n.get("status")!="natural_isomorphism" for n in (unit,counit)):
+    if any(type(n) is not dict or n.get("status")!="natural_isomorphism" for n in (unit,counit)):
         raise ValueError("equivalence needs componentwise inverses")
     return [("functor",[source,target,f]),("functor",[target,source,h]),
             ("natural",[source,source,fc.identity(source),gf,unit]),
@@ -360,9 +360,15 @@ def recipe(kind,subject,ids):
 
 
 def admit(memory,kind,subject):
-    """Recursively replay exact prerequisites and the final finite claim."""
-    deps = [admit(memory,key,args) for key,args in requirements(kind,subject)]
-    return c.admit(memory,goal(kind,subject),recipe(kind,subject,deps))
+    """Replay exact prerequisites, sharing repeated subproblems in one admission."""
+    memo = {}
+    def visit(key,args):
+        sig = tm._digest({"kind":key,"subject":args})
+        if sig not in memo:
+            deps = [visit(k,a) for k,a in requirements(key,args)]
+            memo[sig] = c.admit(memory,goal(key,args),recipe(key,args,deps))
+        return memo[sig]
+    return visit(kind,subject)
 
 
 def discrete_diagram(ambient,objects):
