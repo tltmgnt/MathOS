@@ -44,6 +44,7 @@ class PolynomialLyapunovTests(unittest.TestCase):
         c=p.gram_certificate(f,1,z,G)
         self.assertEqual(c["status"],"sos_verified")
         self.assertTrue(p.verify_gram(f,1,z,G,json.loads(json.dumps(c))))
+        self.assertEqual(p._sos_value(p._sos_read(p.gram_squares(f,1,z,G),1)),p.read(f,1))
         self.assertEqual(p.gram_certificate(f,1,z,[[1,0,0],[0,-2,0],[0,0,1]])["status"],"inconclusive")
         h=[term((0,)),term((2,),4),term((4,))]
         trace=list(p.gram_search(h,1,z))
@@ -85,6 +86,21 @@ class PolynomialLyapunovTests(unittest.TestCase):
         self.assertTrue(p.verify_synthesis(b,v,1,0,3,1,json.loads(json.dumps(c))))
         w["decay_identity_residual"]=[term((0,0,0))]
         self.assertFalse(p.verify_synthesis(b,v,1,0,3,1,c))
+
+    def test_global_perturbation_from_polynomial_budget(self):
+        b=[shear()]
+        v=shear("1/2")
+        u=v+[{"k":[0,i*2,0],"j":0,"u":[["1/1048576",0],[0,0],[0,0]]} for i in (-1,1)]
+        V=[term((2,),2),term((4,),4)]
+        P=[square((1,),2),square((2,),4)]
+        S=[square((2,),20),square((3,),8)]
+        T=[square((1,),2)]
+        kwargs={"level":1,"multiplier":T}
+        c=p.perturbation(u,b,v,1,V,P,S,**kwargs)
+        self.assertEqual(c["status"],"global_polynomial_perturbation")
+        self.assertEqual(c["envelope"]["dyadic_exponent"],12)
+        self.assertTrue(p.verify_perturbation(u,b,v,1,V,P,S,c,**kwargs))
+        self.assertEqual(p.perturbation(u,b,v,1,V,P,[],**kwargs)["status"],"lyapunov_inconclusive")
 
     def test_counterexamples_are_separate_from_failed_proofs(self):
         b=[shear()]
