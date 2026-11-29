@@ -40,7 +40,7 @@ theorem modal_energy_loss (C r t : ℝ) :
   have h := (hasDerivAt_id t).const_mul (-r)
   have he := h.exp
   have hh := ((hasDerivAt_const t (1:ℝ)).sub he).const_mul C
-  convert hh using 1 <;> ring
+  convert hh using 1 <;> simp only [id_eq] <;> ring
 
 /-- Poincare absorption at a nonzero Fourier mode. -/
 theorem poincare_absorption (a weight gap : ℝ) (hw : 1 ≤ weight)
