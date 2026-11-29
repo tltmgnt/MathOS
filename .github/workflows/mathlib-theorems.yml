@@ -84,6 +84,12 @@ on:
       - 'formal/KaehlerAnalysis.lean'
       - 'formal/MongeAmpere.lean'
       - 'formal/GeometricFlowCompactness.lean'
+      - 'formal/GaugeFlowInstanton.lean'
+      - 'mathos/research/homogeneous_gauge_flow.py'
+      - 'mathos/research/bpst_instanton.py'
+      - 'mathos/research/instanton_energy.py'
+      - 'tests/test_gauge_flow_instanton.py'
+      - 'docs/portfolio/GAUGE_FLOW_INSTANTON.md'
       - 'mathos/research/torus_ricci_estimates.py'
       - 'mathos/research/discrete_log_flow.py'
       - 'mathos/research/rosenau_flow.py'
@@ -360,6 +366,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_kaehler_analysis.py' -v
       - run: python -m unittest discover -s tests -p 'test_monge_ampere.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_flow_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_gauge_flow_instanton.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -740,3 +747,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/geometric-flow-compactness-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/geometric-flow-compactness-axioms.log"; then exit 1; fi
+
+      - name: Replay gauge flow and instanton energy contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/GaugeFlowInstanton.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/gauge-flow-instanton-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/gauge-flow-instanton-axioms.log"; then exit 1; fi
