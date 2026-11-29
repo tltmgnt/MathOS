@@ -123,6 +123,28 @@ def dependencies(recipe):
             raise ValueError("three explicit universe levels required")
         goal(recipe["property"],*levels)
         ids=[]
+    elif rule=="topos_finite" and set(recipe)=={"kind","rule","task","subject","arguments"}:
+        from mathos.memory.kernel_topos_logic import requirements, goal
+        parts=requirements(recipe["task"],recipe["subject"])
+        goal(recipe["task"],recipe["subject"])
+        ids=recipe["arguments"]
+        if type(ids) is not list or len(ids)!=len(parts):
+            raise ValueError("invalid topos dependencies")
+    elif rule=="heyting_finite" and set(recipe)=={"kind","rule","subject","source"}:
+        from mathos.memory.kernel_heyting_logic import goal
+        subject=recipe["subject"]
+        if type(subject) is not list or len(subject)!=2:
+            raise ValueError("invalid Heyting subject")
+        goal(*subject)
+        ids=[recipe["source"]]
+    elif rule=="heyting_countermodel" and set(recipe)=={"kind","rule","subject","element","source"}:
+        from mathos.memory.kernel_heyting_logic import countermodel_goal
+        countermodel_goal(recipe["subject"],recipe["element"])
+        ids=[recipe["source"]]
+    elif rule=="heyting_abstract" and set(recipe)=={"kind","rule","name"}:
+        from mathos.memory.kernel_heyting_logic import abstract_goal
+        abstract_goal(recipe["name"])
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -277,6 +299,18 @@ def _proof(graph,recipe,names,bodies):
     if rule=="yoneda_abstract":
         from mathos.memory.kernel_yoneda_theory import proof
         return proof(graph,recipe["property"],*recipe["levels"])
+    if rule=="topos_finite":
+        from mathos.memory.kernel_topos_logic import proof
+        return proof(graph,recipe["task"],recipe["subject"],recipe["arguments"],names,bodies)
+    if rule=="heyting_finite":
+        from mathos.memory.kernel_heyting_logic import proof
+        return proof(graph,recipe["subject"],recipe["source"],names,bodies)
+    if rule=="heyting_countermodel":
+        from mathos.memory.kernel_heyting_logic import countermodel_proof
+        return countermodel_proof(graph,recipe["subject"],recipe["element"],recipe["source"],names,bodies)
+    if rule=="heyting_abstract":
+        from mathos.memory.kernel_heyting_logic import abstract_proof
+        return abstract_proof(graph,recipe["name"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
