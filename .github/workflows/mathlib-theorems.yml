@@ -63,6 +63,12 @@ on:
       - 'formal/NonabelianSobolev.lean'
       - 'formal/GlobalGeometry.lean'
       - 'formal/GeometricCompactness.lean'
+      - 'formal/CriticalLimits.lean'
+      - 'mathos/research/concentration_profiles.py'
+      - 'mathos/research/critical_sobolev.py'
+      - 'mathos/research/nonlinear_limit_bounds.py'
+      - 'tests/test_critical_limits.py'
+      - 'docs/portfolio/CRITICAL_LIMITS.md'
       - 'mathos/research/gh_correspondence.py'
       - 'mathos/research/flat_metric_compactness.py'
       - 'mathos/research/singularity_models.py'
@@ -211,6 +217,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_nonabelian_sobolev.py' -v
       - run: python -m unittest discover -s tests -p 'test_global_geometry.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -423,3 +430,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/geometric-compactness-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/geometric-compactness-axioms.log"; then exit 1; fi
+
+      - name: Replay critical-limit contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/CriticalLimits.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/critical-limits-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/critical-limits-axioms.log"; then exit 1; fi
