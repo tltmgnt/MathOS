@@ -100,3 +100,25 @@ and remote worker database paths separately. The new formal/ResearchAcceleration
 checks generic natural-step invariance and conditional Cauchy transfer in an
 arbitrary pseudometric space. Neither infers that a PDE family satisfies the
 required invariant or vanishing-error assumptions.
+
+## Automatic weighted invariant synthesis
+
+The natural_invariants engine discovers nonzero nonnegative integer weights
+for a supplied natural affine transition x' = A x + b. It checks the exact
+column inequalities w^T A <= w^T and w^T b = 0, then constructs a closed
+universally quantified UMIR obligation for the actual full transition.
+The pinned Mathlib omega strategy must prove the one-step nonincrease
+before a result is reported as kernel_checked. The generic invariant_all
+contract gives the separate induction principle; the Python engine does
+not automatically build a trajectory theorem or arbitrary nonlinear invariant.
+
+```python
+from mathos.research.natural_invariants import discover
+# Given a TheoremMemory with a pinned Mathlib checkout:
+for event in discover(memory, [[0,2],[0,0]], [0,0], max_weight=2, budget=8):
+    print(event["status"], event["certificate"]["weights"])
+```
+
+The weight (1,2) is sufficient in this example; (1,1) fails. A bounded
+search that finds nothing is inconclusive. No PDE invariant or prize
+claim follows from this finite natural-state model. New CI pending.

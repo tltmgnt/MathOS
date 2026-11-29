@@ -41,8 +41,9 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
     "normalize_numbers": "intros; norm_num",
     "library_search": "intros; exact?",
     "nat_induction": ("intro n\n  induction n with\n"
-                      "  | zero => first | rfl | (simp_all; done) | omega\n"
-                      "  | succ n ih => first | rfl | (simp_all; done) | omega"),
+                      "  | zero => first | rfl | omega\n"
+                      "  | succ n ih => first | exact congrArg Nat.succ ih | rfl | omega"),
+    "nat_linear": "intros; omega",
     "nat_sum_induction": ("intro n\n  induction n with\n"
                           "  | zero => norm_num [Finset.range_zero]\n"
                           "  | succ n ih =>\n"

@@ -121,8 +121,11 @@ class AccelerationTests(unittest.TestCase):
     def test_actual_induction(self):
         m = TheoremMemory(":memory:", mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"])
         try:
-            rid = m.admit(NAT_ID, {"kind": "strategy", "strategy": "nat_induction"},
-                          profile=MATHLIB_PROFILE)
+            try:
+                rid = m.admit(NAT_ID, {"kind": "strategy", "strategy": "nat_induction"},
+                              profile=MATHLIB_PROFILE)
+            except ReplayFailure as exc:
+                self.fail(str(exc.report))
             r.exact_replay(m, rid, NAT_ID, MATHLIB_PROFILE)
         finally:
             m.close()
