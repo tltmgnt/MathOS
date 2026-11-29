@@ -224,7 +224,7 @@ def _branch(n,fs,A,B,o,c,index):
                 nz="(ne_of_gt "+positive+")"
                 gp.extend(["(le_of_lt "+positive+")","(div_nonneg (by norm_num) (le_of_lt "+positive+"))"])
             name="inv"+str(i)
-            lines+=["  have "+name+" : "+F+" * "+inv+" = 1 := by field_simp ["+nz+"]"]
+            lines+=["  have "+name+" : "+F+" * "+inv+" = 1 := by", "    first | rw [mul_one_div, div_self "+nz+"] | simpa only [one_div] using (mul_inv_cancel₀ "+nz+") | field_simp ["+nz+"]"]
             hp.append(name)
         # Each polynomial encoding is proved via a ring normalization.
         # The normalized expressions may differ definitionally from the
