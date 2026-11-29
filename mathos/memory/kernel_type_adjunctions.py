@@ -26,7 +26,7 @@ class Builder(u.Builder):
 
 
 def _currying_naturality(g,u,v,w):
-    A,A1,B,B1,C,C1,f,p,q,r,a,b = [g.var() for _ in range(11)]
+    A,A1,B,B1,C,C1,f,p,q,r,a,b = [g.var() for _ in range(12)]
     # The hom correspondence is natural in both product inputs and output.
     curry = lambda F,D,E:g.lam(a,D,g.lam(b,E,g.app(F,g.pair(a,b))))
     cur = curry(f,A,B)
