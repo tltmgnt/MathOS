@@ -53,7 +53,7 @@ def _model(temporal_rate,spatial_rate):
     C,masks,E,tree,chords=_geometry()
     N=len(C)
     eig=[r**c.bit_count() for c in C]
-    convolution=[sum((-1)**((x*m).bit_count())*v for m,v in enumerate(eig))/N for x in range(N)]
+    convolution=[sum((-1)**((x&m).bit_count())*v for m,v in enumerate(eig))/N for x in range(N)]
     # Independently integrate temporal vertex signs (fix root).
     V,_,_=cg.geometry([1,1,1])
     ix={v:j for j,v in enumerate(V)}
