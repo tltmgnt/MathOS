@@ -3,7 +3,7 @@
 The finite reviewed grammar proposes laws and guarded polymorphic theorems.
 Neither a successful sample nor a law of one carrier establishes a generic law.
 """
-import json
+from itertools import combinations
 from mathos.memory import autonomous_kernel_theory as t
 from mathos.memory import kernel_composition as c
 from mathos.memory import mathlib_adapter as ml
@@ -20,6 +20,7 @@ SYMBOLS = {
 LAWS = ("assoc", "comm", "idem", "left_unit", "right_unit", "left_cancel", "right_cancel")
 INVARIANTS = {"commuting_translations":("assoc","comm"),
               "idempotent_translation":("assoc","idem")}
+GUARD_LAWS = ("assoc","comm","idem")
 STRUCTURES = {"semigroup":("assoc",), "commutative_semigroup":("assoc","comm"),
               "band":("assoc","idem"), "semilattice_operation":("assoc","comm","idem"),
               "monoid":("assoc","left_unit","right_unit"),
@@ -116,10 +117,24 @@ def _op_type(g,a):
     return g.binary("arrow",a,g.binary("arrow",a,a))
 
 
-def abstract_invariant(name):
-    """Quantify a carrier and binary operation; assume only the named laws."""
-    if name not in INVARIANTS:
+def guard_sets():
+    """Enumerate every subset of the reviewed universal-law vocabulary."""
+    for size in range(len(GUARD_LAWS)+1):
+        yield from combinations(GUARD_LAWS,size)
+
+
+def _guards(laws):
+    if (type(laws) not in (tuple,list) or any(type(x) is not str for x in laws)
+            or tuple(laws) not in guard_sets()):
+        raise ValueError("noncanonical or unknown guard vocabulary")
+    return tuple(laws)
+
+
+def abstract_invariant(name, laws=None):
+    """Quantify a carrier and binary operation under candidate hypotheses."""
+    if type(name) is not str or name not in INVARIANTS:
         raise ValueError("unknown invariant grammar")
+    laws = _guards(INVARIANTS[name] if laws is None else laws)
     g = Graph()
     universe = g.node("type",level=0)
     a,op = g.var(),g.var()
@@ -129,7 +144,7 @@ def abstract_invariant(name):
         body = g.all(a,[x,y,z],g.binary("eq",f(x,f(y,z)),f(y,f(x,z))))
     else:
         body = g.all(a,[x,z],g.binary("eq",f(x,f(x,z)),f(x,z)))
-    for law in reversed(INVARIANTS[name]):
+    for law in reversed(laws):
         body = g.binary("arrow",_law(g,a,op,law),body)
     return g.finish(g.bind("forall",a,universe,g.bind("forall",op,_op_type(g,a),body)))
 
@@ -172,6 +187,34 @@ def abstract_proof(graph, name):
     if graph != expected:
         raise ValueError("abstract recipe targets a different goal")
     return proof
+
+
+def guard_proof(graph, name, laws):
+    """Every proposed sufficient hypothesis set has its own checked theorem."""
+    laws = _guards(laws)
+    if graph != abstract_invariant(name,laws):
+        raise ValueError("guard recipe targets a different goal")
+    if set(INVARIANTS[name]).issubset(laws):
+        hypotheses = " ".join("h_"+law for law in laws)
+        params = "a b x" if name=="commuting_translations" else "a x"
+        body = ("Eq.trans (Eq.symm (h_assoc a b x)) "
+                "(Eq.trans (congrArg (fun y => op y x) (h_comm a b)) (h_assoc b a x))"
+                if name=="commuting_translations" else
+                "Eq.trans (Eq.symm (h_assoc a a x)) (congrArg (fun y => op y x) (h_idem a))")
+        return "exact (fun A op "+hypotheses+" "+params+" => "+body+")"
+    return "intros; first | rfl | assumption | (solve_by_elim; done) | (simp_all; done)"
+
+
+def _guard_name(name,laws):
+    return name+":"+(",".join(laws))
+
+
+def _parse_guard(key):
+    name,raw = key.split(":",1)
+    laws = _guards(raw.split(",") if raw else [])
+    if name not in INVARIANTS:
+        raise ValueError("unknown invariant")
+    return name,laws
 
 
 def probe_proof(graph, name, op, law):
@@ -252,6 +295,10 @@ class InvariantLab:
                           if op in ("add","mul") or "left_unit" not in STRUCTURES[law]]
                 self.db.executemany("""INSERT OR IGNORE INTO algebraic_task(carrier,operation,kind,name)
                     VALUES (?,?,?,?)""",((a,op,kind,name) for kind,name in tasks))
+            if discovered:
+                self.db.executemany("""INSERT OR IGNORE INTO algebraic_task(carrier,operation,kind,name)
+                     VALUES ('','','hypothesis',?)""",
+                    ((_guard_name(name,laws),) for name in INVARIANTS for laws in guard_sets()))
             self.db.execute("INSERT OR REPLACE INTO algebraic_scan VALUES (?,'scanned')",(proof,))
         return discovered
 
@@ -280,6 +327,9 @@ class InvariantLab:
             return invariant_target(a,op,name)[1]
         if kind=="abstract" and name=="homomorphism_idempotence":
             return abstract_homomorphism()
+        if kind=="hypothesis":
+            invariant,laws = _parse_guard(name)
+            return abstract_invariant(invariant,laws)
         if kind=="structure":
             g = Graph()
             roots = [g.copy(concrete_law(a,op,law)) for law in STRUCTURES[name]]
@@ -298,6 +348,21 @@ class InvariantLab:
         if item["record"]["profile"]!=PROFILE or item["evidence"]["id"]!=ml.contract(self._expected(a,op,kind,name))["id"]:
             raise ValueError("algebraic task proof mismatch")
         return row[1]
+
+    def sufficient_guards(self,invariant):
+        """Return inclusion-minimal *among the successfully checked* guard sets.
+
+        Unresolved smaller sets do not prove necessity or logical minimality.
+        Every selected proof is freshly replayed.
+        """
+        if invariant not in INVARIANTS:
+            raise ValueError("unknown invariant")
+        checked = []
+        for laws in guard_sets():
+            rid = self.result("","","hypothesis",_guard_name(invariant,laws))
+            if rid is not None and not any(set(previous).issubset(laws) for previous,_ in checked):
+                checked.append((laws,rid))
+        return checked
 
     def _premises(self,a,op,laws):
         result = [self.result(a,op,"law",law) for law in laws]
@@ -321,6 +386,11 @@ class InvariantLab:
         if kind=="abstract":
             return c.admit(self.memory,abstract_homomorphism(),
                            {"kind":"kernel_compose","rule":"abstract_algebra","name":name})
+        if kind=="hypothesis":
+            invariant,laws = _parse_guard(name)
+            return c.admit(self.memory,abstract_invariant(invariant,laws),
+                           {"kind":"kernel_compose","rule":"algebraic_guards",
+                            "name":invariant,"laws":list(laws)})
         laws = INVARIANTS[name] if kind=="invariant" else STRUCTURES[name]
         premises = self._premises(a,op,laws)
         if premises is None:
