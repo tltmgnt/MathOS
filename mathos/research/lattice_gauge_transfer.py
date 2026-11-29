@@ -120,3 +120,36 @@ def verify_decimation(temporal_rate,spatial_rate,block,c):
         return _same(c,decimate(temporal_rate,spatial_rate,block))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def slab(rate,masks):
+    """Two time slices, same spatial/temporal Wilson rate.
+
+    Each mask denotes a character of the five chord signs on one
+    slice. The reflected Gram is the full bilinear form for all
+    linear combinations of the supplied characters.
+    """
+    r,s,C,K,D,T,_,_=_model(rate,rate)
+    N=len(C)
+    if (type(masks) is not list or not 1<=len(masks)<=32
+            or any(type(m) is not int or not 0<=m<N for m in masks)):
+        raise ValueError("1..32 physical character masks required")
+    Z=sum(D[i]*K["entries"][i][j]*D[j] for i in range(N) for j in range(N))/N
+    W=rc.matrix(N,len(masks),[[D[x]*(-1)**((x&m).bit_count()) for m in masks] for x in range(N)])
+    G=rc._mul(rc._transpose(W),rc._mul(K,W))
+    G=rc.matrix(len(masks),len(masks),[[v/(N*Z) for v in row] for row in G["entries"]])
+    direct=cg._model([1,1,1,1],rate)[6]
+    if Z!=direct:
+        raise ArithmeticError("four-dimensional slab partition mismatch")
+    return {"schema":"z2-four-dimensional-slab-reflection/v1","rate":pack(r),
+            "character_masks":masks[:],"normalized_partition":pack(Z),
+            "reflection_gram":rc._packed(G),"psd":_psd(G),
+            "independent_surface_partition_match":True,
+            "scope":"full two-slice reflection form for supplied gauge invariant characters"}
+
+
+def verify_slab(rate,masks,c):
+    try:
+        return _same(c,slab(rate,masks))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
