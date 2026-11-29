@@ -1,6 +1,7 @@
 import copy
 import os
 import unittest
+from unittest.mock import patch
 
 from mathos.memory.theorem_memory import INIT_PROFILE, _digest
 from mathos.research import competitive_gaps as gaps
@@ -82,6 +83,47 @@ class CompetitiveGapTests(unittest.TestCase):
         forged = copy.deepcopy(bundle)
         forged["package"]["results"][0]["root"] = "0"*64
         self.assertFalse(gaps.verify(packet, forged))
+
+
+class RepeatedTrialTests(unittest.TestCase):
+    def test_timeouts_in_denominator_and_tamper(self):
+        from mathos.research import competitive_trials as trials
+        corpus = evidence()["corpus"]
+        digest = bench.validate_corpus(corpus)
+        with patch.object(trials.research_review, "run_trial",
+                          return_value={"status": "trial_timeout", "package": None}):
+            packet = trials.run(corpus, digest, policies=["fixed_tactics", "cold_adaptive"],
+                                actions=1, timeout=1, wall_seconds=2, repetitions=2,
+                                revision="control")
+        self.assertTrue(trials.verify(corpus, digest, packet))
+        for row in packet["body"]["summary"].values():
+            self.assertEqual(row["test_case_trials"], 2)
+            self.assertEqual(row["incomplete_trial_cases"], 2)
+            self.assertEqual(row["matched"], 0)
+        forged = copy.deepcopy(packet)
+        forged["body"]["trials"].pop()
+        forged["digest"] = _digest(forged["body"])
+        self.assertFalse(trials.verify(corpus, digest, forged))
+
+    def test_unresolved_completed_trial(self):
+        from mathos.research import competitive_trials as trials
+        corpus = evidence()["corpus"]
+        digest = bench.validate_corpus(corpus)
+        package = {"version": "theorem-benchmark-evidence/v1", "corpus_sha256": digest,
+                   "configuration": {"actions": 1, "timeout": 1, "policies": ["fixed_tactics"]},
+                   "training": [], "results": [{"case": "truth", "policy": "fixed_tactics",
+                        "direction": "unresolved", "root": None, "records": [],
+                        "attempts": [], "elapsed": 0, "score": "unresolved"}]}
+        with patch.object(trials.research_review, "run_trial",
+                          return_value={"status": "trial_completed", "package": package}):
+            packet = trials.run(corpus, digest, policies=["fixed_tactics"],
+                                actions=1, timeout=1, wall_seconds=2, repetitions=2,
+                                revision="control")
+        self.assertTrue(trials.verify(corpus, digest, packet))
+        row = packet["body"]["summary"]["fixed_tactics"]
+        self.assertEqual(row["unresolved"], 2)
+        self.assertEqual(row["completed_trials"], 2)
+        self.assertEqual(row["incomplete_trial_cases"], 0)
 
 
 if __name__ == "__main__":
