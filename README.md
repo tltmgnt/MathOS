@@ -811,6 +811,16 @@ invariants. It does not identify the Bernoulli measure with an
 elliptic-curve p-adic L-function or establish global Galois/Selmer
 module comparison. No canonical claim is promoted.
 
+## Scheme localization, projective Cech and Chow-Lefschetz models
+
+The [scheme Hodge milestone](docs/portfolio/SCHEME_HODGE.md)
+adds principal-open localization and ideal saturation via verified
+Groebner elimination, standard projective charts, monomial Cech
+complexes and line bundle cohomology on projective space, plus
+intersection, hard Lefschetz and signed primitive pairing certificates
+in known projective-product Chow rings. General Hodge class realization
+remains open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
