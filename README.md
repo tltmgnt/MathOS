@@ -1069,6 +1069,25 @@ pending. No fixed application-level degree, root-count or refinement
 ceiling is imposed; finite computational and proof resources remain.
 Multivariate and parameterized QE kernel translation remain outstanding.
 
+## Proof-producing multivariate implications and polynomial witnesses
+
+The [polynomial witness proof generator](docs/portfolio/KERNEL_PARAMETER_WITNESSES.md)
+translates arbitrary finite-dimensional DNF implication obligations
+into exact rational preordering refutations, including inverse-variable
+encodings of strict inequalities and disequalities. It certifies
+proposed parameterized existential equivalences using a forward
+implication and a polynomial witness tuple for each guard clause.
+The polynomial_witness recipe binds the original proposition to
+generated Lean proofs and requires pinned kernel replay for portable
+theorem-memory admission.
+
+Four ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI remains pending.
+No fixed application-level dimension, degree or branch-count ceiling
+is introduced; certificate search need not terminate. General CAD
+kernel refinement, automatic guard/witness discovery, algebraic
+witness functions and alternating quantified proofs remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
