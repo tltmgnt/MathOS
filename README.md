@@ -800,6 +800,17 @@ leading-term quotient with explicit saturation and torsion gates.
 The quotient is a conditional Sha order prediction, not an actual
 Sha order certificate. No canonical claim is promoted.
 
+## Local Galois representations, modular Hecke and p-adic measures
+
+The [modular Iwasawa milestone](docs/portfolio/MODULAR_IWASAWA.md)
+adds local elliptic Frobenius conjugacy-class certificates with
+explicit repeated-root ambiguity, independent eta-product twists
+and finite Hecke identities, a bounded regularized Bernoulli measure
+with compatible Amice moments, and finite polynomial Iwasawa
+invariants. It does not identify the Bernoulli measure with an
+elliptic-curve p-adic L-function or establish global Galois/Selmer
+module comparison. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
