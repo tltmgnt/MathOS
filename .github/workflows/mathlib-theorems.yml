@@ -74,6 +74,12 @@ on:
       - 'formal/AnalyticZeta.lean'
       - 'formal/CompletedXi.lean'
       - 'formal/ZeroDistribution.lean'
+      - 'formal/DescentLFunctions.lean'
+      - 'mathos/research/split_two_descent.py'
+      - 'mathos/research/elliptic_torsion_extensions.py'
+      - 'mathos/research/congruent_lfunction.py'
+      - 'tests/test_arithmetic_descent.py'
+      - 'docs/portfolio/ARITHMETIC_DESCENT.md'
       - 'mathos/research/xi_zero_isolation.py'
       - 'mathos/research/prime_zero_explicit.py'
       - 'mathos/research/weil_li_forms.py'
@@ -289,6 +295,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_analytic_zeta.py' -v
       - run: python -m unittest discover -s tests -p 'test_completed_xi.py' -v
       - run: python -m unittest discover -s tests -p 'test_zero_distribution.py' -v
+      - run: python -m unittest discover -s tests -p 'test_arithmetic_descent.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -589,3 +596,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/zero-distribution-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/zero-distribution-axioms.log"; then exit 1; fi
+
+      - name: Replay split descent and L-function contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/DescentLFunctions.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/descent-lfunctions-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/descent-lfunctions-axioms.log"; then exit 1; fi
