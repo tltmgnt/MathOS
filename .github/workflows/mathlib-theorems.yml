@@ -71,6 +71,13 @@ on:
       - 'formal/NonabelianHaar.lean'
       - 'formal/HeatKernelScaling.lean'
       - 'formal/ProjectiveOS.lean'
+      - 'formal/AnalyticZeta.lean'
+      - 'mathos/research/zeta_rectangles.py'
+      - 'mathos/research/zeta_winding.py'
+      - 'mathos/research/zeta_prime_side.py'
+      - 'mathos/research/zeta_li_spectral.py'
+      - 'tests/test_analytic_zeta.py'
+      - 'docs/portfolio/ANALYTIC_ZETA.md'
       - 'mathos/research/projective_probability.py'
       - 'mathos/research/distributional_gaussian.py'
       - 'mathos/research/os_limit_forms.py'
@@ -267,6 +274,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_nonabelian_haar.py' -v
       - run: python -m unittest discover -s tests -p 'test_weak_coupling.py' -v
       - run: python -m unittest discover -s tests -p 'test_projective_os.py' -v
+      - run: python -m unittest discover -s tests -p 'test_analytic_zeta.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -543,3 +551,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/projective-os-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/projective-os-axioms.log"; then exit 1; fi
+
+      - name: Replay analytic zeta contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/AnalyticZeta.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/analytic-zeta-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/analytic-zeta-axioms.log"; then exit 1; fi
