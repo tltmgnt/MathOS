@@ -1218,6 +1218,10 @@ The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.
 adds reviewed function-category laws, product functor and naturality,
 binary products/coproducts and dependent products with exact kernel replay.
 
+The [universal structure laboratory](docs/portfolio/KERNEL_UNIVERSAL_STRUCTURES.md)
+adds equalizers, pullbacks, dependent diagram limits, quotient colimits,
+currying and covariant Yoneda element obligations with a resumable level frontier.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
