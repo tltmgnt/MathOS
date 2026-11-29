@@ -746,6 +746,22 @@ No fixed application-level degree, frequency, chain length or
 exponent ceiling is imposed. General large-data uniqueness and
 end-to-end formal refinement remain outstanding. New CI is pending.
 
+## Adaptive global regularity and continuation strategy search
+
+The [adaptive strategy engine](docs/portfolio/NS_STRATEGY.md)
+uses a transactional SQLite FIFO frontier to explore continuation
+prefixes fairly across Taylor degrees, dyadic time shrinkage and
+radius choices. It replays each admitted prefix, checks the initial
+critical and endpoint Wiener global criteria, and composes finite
+prefix pressure, cascade, concentration and relative energy evidence.
+Five scoped Mathlib contracts support the continuation arithmetic.
+
+There is no fixed application-level search-depth, candidate-count
+or degree ceiling. A caller budget pauses the search; failure to
+find a sufficient criterion is inconclusive. Global criteria remain
+restricted to their documented hypotheses, and full formal PDE
+refinement remains outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
