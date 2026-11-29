@@ -3,7 +3,6 @@ import json
 import os
 import tempfile
 import unittest
-from itertools import count
 from pathlib import Path
 from unittest.mock import patch
 
@@ -142,6 +141,19 @@ class ParameterPartitionTests(unittest.TestCase):
                 job.submit(3,fixture()["results"][3])
                 with self.assertRaises(ValueError):
                     job.step()
+            finally:
+                job.close()
+
+    def test_automatic_complete_classification(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job=c.PartitionSearch(Path(directory)/"search.sqlite",problem())
+            try:
+                for _ in range(60):
+                    if job.progress()["status"]=="ready_for_replay":
+                        break
+                    job.step()
+                recipe=job.certificate()
+                self.assertEqual(c.translate(recipe)[0],c.translate(fixture())[0])
             finally:
                 job.close()
 
