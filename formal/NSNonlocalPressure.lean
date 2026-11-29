@@ -40,7 +40,7 @@ theorem pressure_error (a b e U : ℝ)
     linarith
   have hU : 0 ≤ 2*U := by linarith [abs_nonneg a]
   calc
-    |a-b|*|a+b| ≤ |a-b|*(2*U) :=
+    |a-b| * |a+b| ≤ |a-b| * (2*U) :=
       mul_le_mul_of_nonneg_left hsum (abs_nonneg _)
     _ ≤ e*(2*U) := mul_le_mul_of_nonneg_right he hU
     _ = 2*U*e := by ring
