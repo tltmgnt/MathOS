@@ -64,7 +64,7 @@ def _normalize_real_zero(text):
                 .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
 
 
-def _generated_source(goal, proof, *, optional_intros=False):
+def _generated_source(goal, proof):
     # Keep the contract and the checked theorem's statement unchanged.
     # The separate helper avoids elaborating a large tactic proof inside
     # a simpa term. The kernel must verify both declarations and the bridge.
@@ -77,10 +77,9 @@ def _generated_source(goal, proof, *, optional_intros=False):
     options = ("set_option maxHeartbeats 2000000 in\n"
                "set_option linter.unusedVariables false in\n"
                "set_option linter.unnecessarySeqFocus false in\n"
-               "set_option linter.unreachableTactic false in\n")
-    if optional_intros:
-        # A closed arithmetic proposition has no binders to introduce.
-        options += "set_option linter.unusedTactic false in\n"
+               "set_option linter.unreachableTactic false in\n"
+               # An earlier tactic can solve the goal before a fallback runs.
+               "set_option linter.unusedTactic false in\n")
     source = ("import Mathlib\nset_option autoImplicit false\n"
               "set_option warningAsError true\nnamespace MathOSUMIR\n")
     if normalized != goal:
@@ -101,7 +100,7 @@ def _source(goal, proof_term, strategy):
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
         if strategy == "normalize_numbers":
-            return _generated_source(goal, proof, optional_intros=True)
+            return _generated_source(goal, proof)
         if strategy == "ring" and _normalize_real_zero(goal) != goal:
             return _generated_source(goal, proof)
     else:
