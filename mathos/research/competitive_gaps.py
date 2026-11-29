@@ -2,8 +2,8 @@
 
 This graph is an engineering acceptance model, not a mathematical proof or
 a ranking against competitors. No caller-supplied Boolean can close a gate.
-Only two scoped gates currently have implemented artifact verifiers; the
-others intentionally stay open until their own independent checks exist.
+Two scoped gates have artifact verifiers and consolidation has a live
+GitHub evidence check; remaining gates require separate independent evidence.
 """
 import argparse
 import json
@@ -86,8 +86,18 @@ def _graph(checked):
     return graph
 
 
-def analyze(bundle=None, *, lean=None, mathlib_root=None, timeout=60):
+def analyze(bundle=None, *, lean=None, mathlib_root=None, timeout=60, release_sha=None):
     checked = _checked_evidence(bundle, lean=lean, mathlib_root=mathlib_root, timeout=timeout)
+    release_audit = None
+    if release_sha is not None:
+        from mathos.research.release_evidence import audit
+        release_audit = audit(release_sha)
+        if release_audit["accepted"]:
+            checked["consolidation"] = {
+                "evidence": _digest(release_audit),
+                "scope": "Fixed integration PR ancestry and required exact-main-run GitHub CI; not independent runner attestation",
+                "release_sha": release_sha,
+            }
     graph = _graph(checked)
     packets = {k: report(graph, k) for k in TARGETS}
     for packet in packets.values():
@@ -120,13 +130,16 @@ def analyze(bundle=None, *, lean=None, mathlib_root=None, timeout=60):
                         for k in remaining if k not in frontier},
             "reports": packets, "canonical_claim_promotions": 0,
             "competitive_rating": "not_measured"}
+    if release_audit is not None:
+        body["release_audit"] = release_audit
     return {"body": body, "digest": _digest(body)}
 
 
-def verify(packet, bundle=None, *, lean=None, mathlib_root=None, timeout=60):
+def verify(packet, bundle=None, *, lean=None, mathlib_root=None, timeout=60, release_sha=None):
     """Reconstruct from independently supplied inputs; a rehashed verdict is not evidence."""
     try:
-        return packet == analyze(bundle, lean=lean, mathlib_root=mathlib_root, timeout=timeout)
+        return packet == analyze(bundle, lean=lean, mathlib_root=mathlib_root,
+                                 timeout=timeout, release_sha=release_sha)
     except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError):
         return False
 
@@ -135,13 +148,15 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--evidence", type=Path)
     p.add_argument("--mathlib-root")
+    p.add_argument("--release-sha", help="opt in to live GitHub release evidence")
     p.add_argument("--lean")
     p.add_argument("--timeout", type=float, default=60)
     p.add_argument("--output", type=Path)
     p.add_argument("--verify", type=Path)
     args = p.parse_args(argv)
     bundle = json.loads(args.evidence.read_text()) if args.evidence else None
-    kwargs = dict(lean=args.lean, mathlib_root=args.mathlib_root, timeout=args.timeout)
+    kwargs = dict(lean=args.lean, mathlib_root=args.mathlib_root, timeout=args.timeout,
+                  release_sha=args.release_sha)
     if args.verify:
         if args.output:
             p.error("choose output or verify")

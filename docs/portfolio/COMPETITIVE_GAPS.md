@@ -42,8 +42,9 @@ only that the supplied inventory matches the mapped corpus; independent
 curation, full official coverage and translation fidelity are NOT established.
 Proof replay closure means a resolved proof was checked afresh; it does not
 prove that a live external provider generated it. A deterministic test proposer
-cannot close the live-provider or competitive-results gate. Eight other
+cannot close the live-provider or competitive-results gate. Seven other
 gates deliberately remain open pending independent acceptance mechanisms.
+Consolidation has a separate, opt-in live release evidence check.
 A default report with no evidence intentionally reports zero verified gates;
 it is not a claim that MathOS has no capabilities. Do not divide gate counts
 by ten to infer a product rating.
@@ -53,6 +54,30 @@ verify() reconstructs the report with separately supplied inputs. No mathematica
 claim, scientific novelty, benchmark superiority or canonical prize status
 is promoted. CI publishes an evidence-free baseline and runs adversarial tests,
 including actual pinned Lean proof replay.
+
+## Exact release consolidation gate
+
+The fixed acceptance scope is PRs #451, #452, #453 and #458. On an operator-selected
+full release SHA, the live auditor verifies ancestry on main, merged-main PR
+identity and inclusion of every selected merge commit. It then requires successful
+completed push or workflow_dispatch runs on that exact main commit for the
+pinned Mathlib, competitive TGA, proof dependency, TOPO-406 and TECT evidence
+workflows. The latest relevant run for each workflow must pass; PR-only checks,
+forks, older commits, queued checks and incomplete API history cannot close
+the gate.
+
+    python -m mathos.research.release_evidence RELEASE_SHA
+    python -m mathos.research.competitive_gaps --release-sha RELEASE_SHA --output release-gap-report.json
+    python -m mathos.research.competitive_gaps --release-sha RELEASE_SHA --verify release-gap-report.json
+
+The API is fixed to the public MathOS repository on GitHub HTTPS. Optional
+MATHOS_GITHUB_TOKEN is a read-only token from the environment, never part of
+the report. Rechecking may yield a different report when CI or ancestry changes.
+The baseline dashboard remains offline. Live queries are intentionally not
+executed in pull-request tests; those tests inject simulated API responses only
+to validate acceptance and rejection logic. The live gate trusts GitHub and the
+repository maintainers, not independent runner attestation; it is scoped to these
+four PRs and five workflows, not a complete audit of all future branches.
 
 ## Repeated comparative trials
 
@@ -68,6 +93,22 @@ action budget does not mean equal model computation, tokens or CPU cost.
 Proof content, complete trial coverage and summary arithmetic are replayed;
 execution timing and isolation remain externally measured. This tooling does
 not close the live-provider or competitive-results gate on its own.
+
+## Opt-in live prover workflow
+
+After merging the workflow into main, configure a protected GitHub environment
+named competitive-prover, with environment variables MATHOS_PROVER_ENDPOINT
+and MATHOS_PROVER_MODEL and secret MATHOS_PROVER_API_KEY. Restrict deployments
+to main and require an operator review where available. Use an approved
+provider, pinned model identifier and a key with a small spending limit.
+
+Manually dispatch "Opt-in live learned prover comparison" on main. The workflow
+freezes the existing authored public starter corpus, runs repeated fixed-tactic
+and learned-proposer comparisons, then replays proof content in a separate
+step without provider credentials. It does not run on PRs or automatically
+spend API credits. Artifacts contain public goals and proof evidence, not keys.
+The starter comparison is not an independent native MiniF2F/ProofNet/PutnamBench
+benchmark and does not automatically close the live-provider gate.
 
 ## Local dashboard
 
