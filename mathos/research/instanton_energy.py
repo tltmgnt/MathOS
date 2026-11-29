@@ -72,7 +72,7 @@ def concentration(scale_radius,ball_radius,lipschitz=1):
         local=pack(384*inside)
     return {"schema":"bpst-energy-concentration/v1","scale":pack(rho),
             "ball_radius":pack(R),"lipschitz":pack(L),
-            "total_energy_over_8pi_squared":pack(1),"second_chern_charge":1,
+            "total_energy_over_8pi_squared":pack(1),"signed_instanton_charge":1,
             "energy_fraction_inside":pack(inside),"energy_fraction_outside":pack(tail),
             "second_radial_moment":pack(moment),"wasserstein_one_upper":pack(2*rho),
             "bounded_lipschitz_error_upper":pack(error),
