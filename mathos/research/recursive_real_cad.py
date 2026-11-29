@@ -55,7 +55,7 @@ def _rank_indicators(f,n):
     return out
 
 
-def _project(fs,n):
+def _project(fs,n,*,legacy=False):
     """Projection robust to nullification on positive-dimensional cells."""
     unique={}
     def add(f):
@@ -70,7 +70,19 @@ def _project(fs,n):
     # Pair products track collisions between distinct input root sets.
     # Products with y-constant factors cannot add a root or collision.
     moving=[f for f in active if any(k[-1] for k in f)]
-    for f in active+[p.mul(f,g) for f,g in combinations(moving,2)]:
+    # For affine fibers, individual coefficients determine degree drops
+    # and the determinant of each pair determines equality of their roots.
+    # Pair products and their quadratic Bezout indicators are redundant
+    # in this case and can cause a combinatorial blow-up at lower levels.
+    # Keep the old projection available for replay of existing certificates.
+    affine=not legacy and all(max(k[-1] for k in f)==1 for f in moving)
+    if affine:
+        for f,g in combinations(moving,2):
+            F,G=_coefficients(f),_coefficients(g)
+            add(p.add(p.mul(F.get(1,{}),G.get(0,{})),
+                      p.scale(p.mul(F.get(0,{}),G.get(1,{})),-1)))
+    pairs=[] if affine else [p.mul(f,g) for f,g in combinations(moving,2)]
+    for f in active+pairs:
         coeff=_coefficients(f)
         for q in coeff.values():
             add(q)
@@ -280,6 +292,16 @@ def _build(polynomials,formula,quantifiers,bits,provided=None,*,derivative_level
         lower=_project(levels[-1],d)
         if d-1<=derivative_levels:
             lower=_derivative_closure(lower,d-1)
+        if provided is not None:
+            # Recompute either exact projection rule, never trust supplied
+            # projection polynomials. This also supports old checkpoints.
+            expected=provided["projection"][d-2]
+            if [p.rows(f,True) for f in lower]!=expected:
+                lower=_project(levels[-1],d,legacy=True)
+                if d-1<=derivative_levels:
+                    lower=_derivative_closure(lower,d-1)
+                if [p.rows(f,True) for f in lower]!=expected:
+                    raise ValueError("projection level mismatch")
         levels.append(lower)
     levels.reverse()
     # Flat stack table, indexed by paths of cell indices.
