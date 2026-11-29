@@ -18,7 +18,7 @@ def kernel(mu,area,degree,radius):
     if R<1:
         raise ValueError("radius at least one required")
     rho=min(Q(1),u)/2
-    # Difference of full and cross/truncated covariances in L4
+    # Difference of full and cross/truncated covariances in L^degree
     # <= B exp(-rho R); point variance of omitted field <=6/mu exp(-rho R).
     B=4*(4+2/u)
     D=2*S*factorial(degree)*degree*A**(degree-1)*B
@@ -26,7 +26,7 @@ def kernel(mu,area,degree,radius):
     F=max(Q(1),6/u)
     return {"schema":"plane-heat-kernel-localization/v1",
             "radius":pack(R),"decay_rate":pack(rho/2),
-            "covariance_l4_prefactor":pack(B),
+            "covariance_ld_prefactor":pack(B),
             "chaos_l2_prefactor":pack(C),"smeared_field_l2_prefactor":pack(F),
             "norm_error_rule":"prefactor * exp(-decay_rate * radius)",
             "smeared_test_l1_upper":pack(1),
