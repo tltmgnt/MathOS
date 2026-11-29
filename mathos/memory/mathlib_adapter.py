@@ -57,6 +57,33 @@ def contract(graph):
     return {"id": identity, "profile": PROFILE, "goal": goal}
 
 
+def _normalize_real_zero(text):
+    """Normalize the fixed real-zero syntax emitted by both reviewed renderers."""
+    return (text.replace("((_root_.«Nat».«cast» (0 : Nat)) : _root_.«Real»)", "(0 : ℝ)")
+                .replace("((Nat.cast (0 : Nat)) : Real)", "(0 : ℝ)")
+                .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
+
+
+def _generated_source(goal, proof):
+    # Keep the contract and the checked theorem's statement unchanged.
+    # The separate helper avoids elaborating a large tactic proof inside
+    # a simpa term. The kernel must verify both declarations and the bridge.
+    normalized = _normalize_real_zero(goal)
+    proof = _normalize_real_zero(proof)
+    options = ("set_option maxHeartbeats 2000000 in\n"
+               "set_option linter.unusedVariables false in\n")
+    source = ("import Mathlib\nset_option autoImplicit false\n"
+              "set_option warningAsError true\nnamespace MathOSUMIR\n")
+    if normalized != goal:
+        source += (options + "private theorem generated : " + normalized
+                   + " := " + proof + "\n"
+                   + options + "theorem checked : " + goal
+                   + " := by\n  simpa only [Nat.cast_zero] using generated\n")
+    else:
+        source += options + "theorem checked : " + goal + " := " + proof + "\n"
+    return source + "end MathOSUMIR\n#print axioms " + THEOREM + "\n"
+
+
 def _source(goal, proof_term, strategy):
     if (proof_term is None) == (strategy is None):
         raise ValueError("specify exactly one proof term or strategy")
@@ -64,6 +91,8 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
+        if strategy in ("ring", "normalize_numbers") and _normalize_real_zero(goal) != goal:
+            return _generated_source(goal, proof)
     else:
         proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)
     return ("import Mathlib\nset_option autoImplicit false\n"
@@ -131,26 +160,7 @@ def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=No
             expected, proof = translate(preordering)
         if expected != graph:
             raise ValueError("algebraic certificate targets a different goal")
-        # UMIR represents real zero as an explicit Nat.cast. Generated
-        # tactic templates use the real numeral zero; they are equal but
-        # not definitionally equal in Mathlib. Normalize only this fixed
-        # notation in the proof and bridge back to the unchanged exact
-        # graph goal by a kernel-checked simp lemma.
-        def normalize_zero(text):
-            return (text.replace("((Nat.cast (0 : Nat)) : Real)", "(0 : ℝ)")
-                        .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
-        normalized = normalize_zero(claim["goal"])
-        proof = normalize_zero(proof)
-        if normalized != claim["goal"]:
-            proof = ("by\n  simpa only [Nat.cast_zero] using (show " + normalized
-                     + " from " + proof.replace("\n", "\n  ") + ")")
-        # Vacuous binders are valid quantified formulas, not proof errors.
-        # Scope only the unused-variable style linter to this declaration.
-        source = ("import Mathlib\nset_option autoImplicit false\n"
-                  "set_option warningAsError true\nnamespace MathOSUMIR\n"
-                  "set_option linter.unusedVariables false in\n"
-                  "theorem checked : " + claim["goal"] + " := " + proof + "\n"
-                  "end MathOSUMIR\n#print axioms " + THEOREM + "\n")
+        source = _generated_source(claim["goal"], proof)
     result = {**claim, "strategy": strategy,
               "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
               "semantic_review": "not_performed"}
