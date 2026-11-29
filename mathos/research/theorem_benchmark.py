@@ -20,6 +20,7 @@ from mathos.memory.theorem_schema import alpha_equal
 
 
 POLICIES=("fixed_tactics","cold_adaptive","trained_adaptive")
+SUPPORTED_POLICIES=(*POLICIES,"external_proposer")
 
 
 def negation(graph):
@@ -168,15 +169,17 @@ def _replay_case(c,result,lean,mathlib_root,timeout):
     return _score(c["expected"],direction)
 
 
-def run(corpus,expected_digest,*,actions,timeout,policies=POLICIES,lean=None,mathlib_root=None):
+def run(corpus,expected_digest,*,actions,timeout,policies=POLICIES,lean=None,mathlib_root=None,proposer=None):
     """Evaluate fresh per-test memory, with optional frozen train-only snapshot."""
     digest=validate_corpus(corpus)
     if digest!=expected_digest:
         raise ValueError("corpus differs from frozen digest")
     _budget(actions,timeout)
     policies=list(policies)
-    if not policies or len(set(policies))!=len(policies) or any(p not in POLICIES for p in policies):
+    if not policies or len(set(policies))!=len(policies) or any(p not in SUPPORTED_POLICIES for p in policies):
         raise ValueError("invalid policy selection")
+    if "external_proposer" in policies and not callable(proposer):
+        raise ValueError("external policy requires an explicitly configured proposer")
     if any(c["profile"]==mathlib_adapter.PROFILE for c in corpus["cases"]) and not mathlib_root:
         raise ValueError("pinned Mathlib checkout required for this corpus")
     training=_memory(lean,mathlib_root,timeout)
@@ -200,7 +203,11 @@ def run(corpus,expected_digest,*,actions,timeout,policies=POLICIES,lean=None,mat
                         # Every test receives the same train-only snapshot;
                         # no held-out case can teach a later held-out case.
                         training.db.backup(m.db)
-                    raw=_solve(c["graph"],c["profile"],m,policy,actions)
+                    if policy=="external_proposer":
+                        from mathos.research.external_prover import search
+                        raw=search(c["graph"],c["profile"],m,proposer,actions=actions)
+                    else:
+                        raw=_solve(c["graph"],c["profile"],m,policy,actions)
                 finally:
                     m.close()
                 score=_replay_case(c,raw,lean,mathlib_root,timeout)
@@ -225,7 +232,7 @@ def verify_package(corpus,expected_digest,package,*,lean=None,mathlib_root=None,
             return False
         _budget(config["actions"],config["timeout"])
         policies=config["policies"]
-        if type(policies) is not list or not policies or len(set(policies))!=len(policies) or any(p not in POLICIES for p in policies):
+        if type(policies) is not list or not policies or len(set(policies))!=len(policies) or any(p not in SUPPORTED_POLICIES for p in policies):
             return False
         cases={c["id"]:c for c in corpus["cases"]}
         wanted={(c["id"],p) for c in cases.values() if c["split"]=="test" for p in policies}
