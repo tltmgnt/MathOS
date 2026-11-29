@@ -59,6 +59,10 @@ on:
       - 'mathos/research/navier_stokes_polynomial_lyapunov.py'
       - 'mathos/research/semialgebraic_certificates.py'
       - 'mathos/research/real_algebraic_qe.py'
+      - 'mathos/research/bivariate_cad.py'
+      - 'tests/test_bivariate_cad.py'
+      - 'formal/BivariateCAD.lean'
+      - 'docs/portfolio/BIVARIATE_CAD.md'
       - 'tests/test_real_algebraic_qe.py'
       - 'formal/RealAlgebraicQE.lean'
       - 'docs/portfolio/REAL_ALGEBRAIC_QE.md'
@@ -281,6 +285,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_polynomial_lyapunov.py' -v
       - run: python -m unittest discover -s tests -p 'test_semialgebraic_certificates.py' -v
       - run: python -m unittest discover -s tests -p 'test_real_algebraic_qe.py' -v
+      - run: python -m unittest discover -s tests -p 'test_bivariate_cad.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -554,3 +559,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/RealAlgebraicQE.lean"
+
+      - name: Replay bivariate algebraic decomposition contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/BivariateCAD.lean"
