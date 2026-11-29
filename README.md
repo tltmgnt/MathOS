@@ -873,6 +873,16 @@ uniqueness and residual stability estimates. General nonlinear
 Calabi-Yau existence and compactness remain open. No canonical
 claim is promoted.
 
+## Geometric flow, dissipation and singularity benchmarks
+
+The [geometric flow compactness milestone](docs/portfolio/GEOMETRIC_FLOW_COMPACTNESS.md)
+adds conditional smooth torus logarithmic diffusion estimates,
+a conservative rational graph flow with exact energy decay, and
+the explicit ancient Rosenau sphere flow with interval curvature
+and rescaled round-limit bounds. The discrete trajectory does not
+certify continuum error, and general flow existence and singularity
+classification are not established. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
