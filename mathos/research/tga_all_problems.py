@@ -36,6 +36,7 @@ from mathos.research import zeta_rectangles, zeta_winding, zeta_prime_side, zeta
 from mathos.research import theta_gamma, completed_xi, xi_li_determinant
 from mathos.research import xi_zero_isolation, prime_zero_explicit, weil_li_forms
 from mathos.research import split_two_descent, elliptic_torsion_extensions, congruent_lfunction
+from mathos.research import canonical_heights, rank_one_saturation, refined_bsd
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -199,6 +200,7 @@ def campaign(out, workers=7):
                Path(theta_gamma.__file__), Path(completed_xi.__file__), Path(xi_li_determinant.__file__),
                Path(xi_zero_isolation.__file__), Path(prime_zero_explicit.__file__), Path(weil_li_forms.__file__),
                Path(split_two_descent.__file__), Path(elliptic_torsion_extensions.__file__), Path(congruent_lfunction.__file__),
+               Path(canonical_heights.__file__), Path(rank_one_saturation.__file__), Path(refined_bsd.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
