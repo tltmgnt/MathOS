@@ -56,6 +56,10 @@ on:
       - 'mathos/research/navier_stokes_interactions.py'
       - 'mathos/research/navier_stokes_near_invariant.py'
       - 'mathos/research/navier_stokes_lyapunov.py'
+      - 'mathos/research/navier_stokes_polynomial_lyapunov.py'
+      - 'tests/test_navier_stokes_polynomial_lyapunov.py'
+      - 'formal/NSPolynomialLyapunov.lean'
+      - 'docs/portfolio/NS_POLYNOMIAL_LYAPUNOV.md'
       - 'tests/test_navier_stokes_lyapunov.py'
       - 'formal/NSLyapunov.lean'
       - 'docs/portfolio/NS_LYAPUNOV.md'
@@ -266,6 +270,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_interactions.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_near_invariant.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_lyapunov.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_polynomial_lyapunov.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -524,3 +529,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSLyapunov.lean"
+
+      - name: Replay polynomial Lyapunov and SOS inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPolynomialLyapunov.lean"
