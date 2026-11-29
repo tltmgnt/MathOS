@@ -8,6 +8,7 @@ import sqlite3
 from itertools import product
 
 from mathos.memory import kernel_categorical_theory as cat
+from mathos.memory import kernel_heyting_logic as logic
 from mathos.memory import kernel_algebraic_hierarchy as hierarchy
 from mathos.memory import kernel_composition as c
 from mathos.memory import mathlib_adapter as ml
@@ -57,7 +58,7 @@ def exponential_goal(ambient,a,b,e,ev,products):
     g = cat.Graph()
     t = cat.Tables(g,ambient)
     p,l,r = [g.table([row[i] for row in products],t.m if i else t.n) for i in range(3)]
-    apex,left,right = (lambda f:lambda x:g.app(f,x))(p),(lambda x:g.app(l,x)),(lambda x:g.app(r,x))
+    apex,left,right = lambda x:g.app(p,x),lambda x:g.app(l,x),lambda x:g.app(r,x)
     E,B,ev = map(g.number,(e,b,ev))
     def transpose(x,f,h):
         def pairs(k):
@@ -331,6 +332,10 @@ def candidates(kind,ambient):
         for f,h in product(range(len(ambient["arrows"])),repeat=2):
             if ambient["arrows"][f]==ambient["arrows"][h]:
                 yield from discover_equalizers(ambient,f,h)
+    elif kind=="heyting":
+        subject = logic.discover(ambient)
+        if subject is not None:
+            yield subject
     elif kind=="topos":
         subject = discover_topos(ambient)
         if subject is not None:
@@ -341,7 +346,7 @@ def candidates(kind,ambient):
 
 class ToposLab:
     """Persistent finite category frontier; one coordinator and shared memory."""
-    KINDS = ("exponential","classifier","equalizer","topos")
+    KINDS = ("exponential","classifier","equalizer","topos","heyting")
     def __init__(self,path,categories):
         self.categories,self.memory = categories,categories.memory
         self.db = sqlite3.connect(path,timeout=30)
@@ -353,16 +358,26 @@ class ToposLab:
           cursor TEXT NOT NULL DEFAULT '0',turns INTEGER NOT NULL DEFAULT 0,state TEXT NOT NULL DEFAULT 'pending',
           UNIQUE(category,kind));
         CREATE TABLE IF NOT EXISTS topos_result(id TEXT PRIMARY KEY,body TEXT NOT NULL,proof TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS topos_logic_task(name TEXT PRIMARY KEY,state TEXT NOT NULL DEFAULT 'pending',
+          turns INTEGER NOT NULL DEFAULT 0,proof TEXT);
         CREATE TABLE IF NOT EXISTS topos_clock(id INTEGER PRIMARY KEY CHECK(id=1),phase INTEGER NOT NULL);
         """)
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO topos_clock VALUES (1,0)")
+            self.db.executemany("INSERT OR IGNORE INTO topos_logic_task(name) VALUES (?)",((name,) for name in logic.KINDS))
 
     def close(self):
         self.db.close()
 
     def register(self,kind,subject):
-        rid = admit(self.memory,kind,subject)
+        if kind=="heyting":
+            rid = logic.admit(self.memory,subject)
+        elif kind=="logic":
+            if type(subject) is not list or len(subject)!=1:
+                raise ValueError("one constructive logic name required")
+            rid = c.admit(self.memory,logic.abstract_goal(subject[0]),logic.abstract_recipe(subject[0]))
+        else:
+            rid = admit(self.memory,kind,subject)
         body = {"kind":kind,"subject":subject}
         sig = tm._digest(body)
         with self.db:
@@ -377,7 +392,10 @@ class ToposLab:
         if tm._digest(body)!=sig:
             raise ValueError("topos identity mismatch")
         item = self.memory.replay(row[1])
-        if item["record"]["profile"]!=tm.MATHLIB_PROFILE or item["evidence"]["id"]!=ml.contract(goal(body["kind"],body["subject"]))["id"]:
+        kind,subject = body["kind"],body["subject"]
+        expected = logic.goal(*subject) if kind=="heyting" else (
+            logic.abstract_goal(*subject) if kind=="logic" else goal(kind,subject))
+        if item["record"]["profile"]!=tm.MATHLIB_PROFILE or item["evidence"]["id"]!=ml.contract(expected)["id"]:
             raise ValueError("topos proof mismatch")
         return item
 
@@ -423,10 +441,29 @@ class ToposLab:
                             (str(cursor),state,seq))
         return {"status":status,"kind":kind,"category":category,"result":sig}
 
+    def _logic(self):
+        row = self.db.execute("SELECT name FROM topos_logic_task WHERE state='pending' ORDER BY turns,name LIMIT 1").fetchone()
+        if row is None:
+            return None
+        name = row[0]
+        sig,rid = None,None
+        try:
+            sig = self.register("logic",[name])
+            rid = self.result(sig)["id"]
+            state,status = "proved","kernel_checked"
+        except tm.ReplayFailure as exc:
+            status = exc.report.get("status","rejected")
+            state = "pending" if status in ("deferred","unavailable") else "unresolved"
+        except ValueError:
+            state,status = "unresolved","unresolved"
+        with self.db:
+            self.db.execute("UPDATE topos_logic_task SET state=?,turns=turns+1,proof=? WHERE name=?",(state,rid,name))
+        return {"status":status,"kind":"logic","name":name,"result":sig}
+
     def step(self):
         phase = self.db.execute("SELECT phase FROM topos_clock WHERE id=1").fetchone()[0]
-        methods = (self._expand,self._work)
-        event = methods[phase]() or methods[1-phase]()
+        methods = (self._expand,self._work,self._logic)
+        event = methods[phase]()
         with self.db:
-            self.db.execute("UPDATE topos_clock SET phase=? WHERE id=1",(1-phase,))
+            self.db.execute("UPDATE topos_clock SET phase=? WHERE id=1",((phase+1)%len(methods),))
         return event or {"status":"idle"}
