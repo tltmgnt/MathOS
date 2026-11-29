@@ -1147,6 +1147,24 @@ No fixed application-level region or degree ceiling is introduced.
 Search need not terminate; full CAD refinement and fine-grained
 serialized synthesis continuation remain outstanding.
 
+## Composable generated kernel proofs and persistent conjecture exploration
+
+The [kernel composition engine](docs/portfolio/KERNEL_COMPOSITION.md)
+extends explicit-term theorem memory with reviewed generated and tactic
+proof composition. It regenerates the exact dependency DAG as named
+local proofs, supports application, specialization, proof constructors,
+equality reasoning and structural extraction of reusable conjunction
+and equivalence lemmas, and requires pinned kernel verification.
+A durable conjecture agenda enumerates same-profile theorem snapshots
+and reviewed derivation tactics using a persistent combination cursor.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI is pending. No fixed
+application-level dependency depth, record or subset-size ceiling is
+introduced. Finite search snapshots can remain unresolved; proof
+elaboration and replay remain costs. General semantic lemma discovery,
+cross-profile composition and full CAD refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
