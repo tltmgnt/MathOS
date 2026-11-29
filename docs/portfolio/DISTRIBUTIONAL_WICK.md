@@ -81,7 +81,7 @@ For k>=80 the majorant 8 C k^6 (11/12)^k decreases
 (the ratio is <= (81/80)^6*11/12 <1). Search by doubling
 until it is <=1/2. The resulting K can be increased so that
 lambda U_(k+1)<=k^3/2 for every k>=K, since
-U_(k+1)<=12(mu^-1+22)^2 k^2 for k>=1.
+U_(k+1)<=12(mu^-1+30)^2 k^2 for k>=1.
 Then P(V_N<-U_k)<=2^(-2k^3) uniformly over both cutoff families.
 Splitting the negative tail into intervals [U_k,U_(k+1)] yields
     E exp(lambda max(0,-V_N)) <= exp(lambda U_K)+1,
