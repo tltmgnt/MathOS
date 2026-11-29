@@ -2,6 +2,8 @@
 import copy
 import os
 import sqlite3
+import tempfile
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -54,6 +56,32 @@ class ProposalTests(unittest.TestCase):
                 ext.HTTPSProposer(url, "model")
         with self.assertRaises(ValueError):
             ext.HTTPSProposer("https://example.com/v1", "model", timeout=float("nan"))
+
+    def test_inventory_coverage(self):
+        from mathos.research.benchmark_coverage import audit
+        manifest = {"version": "external-benchmark-inventory/v1", "dataset": "control",
+                    "revision": "authored-control", "url": "https://github.com/tltmgnt/MathOS",
+                    "test_symbols": ["True", "Missing"]}
+        report = audit(manifest, self.corpus())
+        self.assertEqual(report["missing"], ["Missing"])
+        self.assertFalse(report["exact_inventory_coverage"])
+        manifest["test_symbols"].pop()
+        report = audit(manifest, self.corpus())
+        self.assertTrue(report["exact_inventory_coverage"])
+        self.assertEqual(report["semantic_fidelity"], "not_reviewed")
+
+    def test_read_only_workbench(self):
+        from mathos.research.local_workbench import snapshot
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "research.sqlite"
+            m = TheoremMemory(path)
+            m.close()
+            report = snapshot(path)
+            self.assertEqual(report["counts"]["stored_theorem_records"], 0)
+            self.assertIsNone(report["counts"]["typed_gap_tasks"])
+            self.assertFalse(report["fresh_kernel_replay"])
+            with self.assertRaises(FileNotFoundError):
+                snapshot(Path(directory) / "missing.sqlite")
 
     def test_policy_requires_explicit_opt_in(self):
         corpus = self.corpus()
