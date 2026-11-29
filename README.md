@@ -1184,6 +1184,16 @@ is introduced. The structural abstraction and refinement grammars are
 restricted; arbitrary semantic theory and named definition discovery,
 general counterexamples and continuum PDE formalization remain open.
 
+The [semantic theory laboratory](docs/portfolio/SEMANTIC_KERNEL_THEORY.md)
+adds persistent content-addressed predicate definitions, checked unfolding
+witnesses, independently proved pointwise equivalences, reviewed semantic
+variants and directed Nat-to-Int/Real pullbacks. Its composition rule
+replays the exact source theorem and equivalence before admitting a
+transported result. The resulting theorem feeds the structural frontier.
+Definition names are MathOS aliases, not global Lean declarations.
+Unrestricted invariant, dependent definition and structure synthesis
+remain research goals. Regression and actual-kernel CI are provided.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
