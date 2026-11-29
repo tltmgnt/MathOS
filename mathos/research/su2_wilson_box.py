@@ -26,10 +26,13 @@ def enclosure(shape,beta,cap_radius,defect_threshold,terms=128,bits=64):
     cap=d**3/16
     # All non-tree links in this cap imply |U_p-1|<=4d.
     max_defect=min(Q(2),8*d*d)
-    lower=cap**rank*g.exp(g.box(-b*n*max_defect))[0]
+    def decay(x):
+        lo,hi=g.exp(g.box(x))
+        return 1/hi,1/lo
+    lower=cap**rank*decay(b*n*max_defect)[0]
     # Jensen gives the separate lower bound exp(-b P) because
     # each elementary plaquette has Haar holonomy.
-    lower=max(lower,g.exp(g.box(-b*n))[0])
+    lower=max(lower,decay(b*n)[0])
     # A greedy edge-disjoint set of plaquettes has independent Haar
     # holonomies. All omitted shifted weights are bounded by one.
     chosen=[]
@@ -39,11 +42,11 @@ def enclosure(shape,beta,cap_radius,defect_threshold,terms=128,bits=64):
             chosen.append(i)
             used|=p[3]
     S=wh._bessel_scaled(b,1,terms)
-    single=g.mul(g.exp(g.box(-b)),g.box(*S))
-    upper=min(Q(1),single[1]**len(chosen))
+    single_upper=S[1]*decay(b)[1]
+    upper=min(Q(1),single_upper**len(chosen))
     if lower>upper:
         raise ArithmeticError("finite Wilson partition bounds disagree")
-    probability=min(Q(1),g.exp(g.box(-b*h))[1]/lower) if lower else Q(1)
+    probability=min(Q(1),decay(b*h)[1]/lower) if lower else Q(1)
     return {"schema":"su2-full-wilson-box/v1","shape":shape[:],"beta":pack(b),
             "plaquette_count":n,"independent_tree_gauge_links":rank,
             "cap_radius":pack(d),"haar_cap_probability_lower":pack(cap),
