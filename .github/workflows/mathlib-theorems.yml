@@ -93,6 +93,12 @@ on:
       - 'formal/DistributionalWick.lean'
       - 'formal/InfiniteVolumeCluster.lean'
       - 'formal/SpatialContinuumScaling.lean'
+      - 'formal/InteractingUniversality.lean'
+      - 'mathos/research/lattice_wick_counterterms.py'
+      - 'mathos/research/lattice_wick_universality.py'
+      - 'mathos/research/lattice_wick_gibbs.py'
+      - 'tests/test_interacting_universality.py'
+      - 'docs/portfolio/INTERACTING_UNIVERSALITY.md'
       - 'mathos/research/gaussian_spatial_scaling.py'
       - 'mathos/research/gaussian_volume_scaling.py'
       - 'mathos/research/gaussian_transfer_scaling.py'
@@ -423,6 +429,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_distributional_wick.py' -v
       - run: python -m unittest discover -s tests -p 'test_infinite_volume_cluster.py' -v
       - run: python -m unittest discover -s tests -p 'test_spatial_continuum_scaling.py' -v
+      - run: python -m unittest discover -s tests -p 'test_interacting_universality.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -875,3 +882,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spatial-continuum-scaling-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/spatial-continuum-scaling-axioms.log"; then exit 1; fi
+
+      - name: Replay interacting universality contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/InteractingUniversality.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/interacting-universality-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/interacting-universality-axioms.log"; then exit 1; fi
