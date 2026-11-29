@@ -7,7 +7,7 @@ from mathos.memory import kernel_categorical_theory as cat
 from mathos.memory import kernel_composition as c
 from mathos.research import finite_categories as fc
 
-KINDS = ("modus_ponens","currying","disjunction_elimination","double_negation_intro")
+KINDS = ("modus_ponens","currying","disjunction_elimination","double_negation_intro","residuation_elimination")
 
 
 def _order(ambient):
@@ -106,6 +106,8 @@ def abstract_goal(name):
     """Constructive logic laws with explicit Prop binders."""
     if name not in KINDS:
         raise ValueError("unknown constructive theorem")
+    if name=="residuation_elimination":
+        return residuation_goal()
     g = cat.Graph()
     prop = g.node("prop")
     p,q,r = [g.var() for _ in range(3)]
@@ -133,8 +135,69 @@ def abstract_proof(graph,name):
         "currying":"exact (fun P Q R => Iff.intro (fun h p q => h ⟨p,q⟩) (fun h pq => h pq.1 pq.2))",
         "disjunction_elimination":"exact (fun P Q R hp hq h => Or.elim h hp hq)",
         "double_negation_intro":"exact (fun P p hn => hn p)",
+        "residuation_elimination":"exact (fun A le meet imp hr hres x y => (hres x y (imp x y)).mpr (hr (imp x y)))",
     }[name]
 
 
 def abstract_recipe(name):
     return {"kind":"kernel_compose","rule":"heyting_abstract","name":name}
+
+def residuation_goal():
+    """Abstract implication elimination follows from a meet/imp adjunction."""
+    g = cat.Graph()
+    U,P = g.node("type",level=0),g.node("prop")
+    A,le,meet,imp,x,y,z = [g.var() for _ in range(7)]
+    arr = g.implies
+    L = lambda a,b:g.app(le,a,b)
+    M = lambda a,b:g.app(meet,a,b)
+    R = lambda a,b:g.app(imp,a,b)
+    refl = g.all(A,[x],L(x,x))
+    adj = g.all(A,[x,y,z],g.binary("iff",L(M(z,x),y),L(z,R(x,y))))
+    conclusion = g.all(A,[x,y],L(M(R(x,y),x),y))
+    body = arr(refl,arr(adj,conclusion))
+    for v,domain in reversed([(A,U),(le,arr(A,arr(A,P))),
+                              (meet,arr(A,arr(A,A))),(imp,arr(A,arr(A,A)))]):
+        body = g.bind("forall",v,domain,body)
+    return g.finish(body)
+
+
+def countermodel_goal(subject,element):
+    if type(subject) is not list or len(subject)!=2:
+        raise ValueError("invalid Heyting subject")
+    ambient,packet = subject
+    goal(ambient,packet)
+    n = ambient["objects"]
+    cat._indices([element],1,n)
+    g = cat.Graph()
+    j,r = g.matrix(packet["join"],n),g.matrix(packet["imp"],n)
+    a,b,t = map(g.number,(element,packet["bottom"],packet["top"]))
+    return g.finish(g.neg(g.eq(g.app(j,a,g.app(r,a,b)),t)))
+
+
+def countermodel_proof(graph,subject,element,source,names,bodies):
+    if graph!=countermodel_goal(subject,element):
+        raise ValueError("excluded-middle countermodel goal mismatch")
+    if bodies[source]["graph"]!=goal(*subject):
+        raise ValueError("countermodel Heyting dependency mismatch")
+    return cat.FINITE_TACTIC
+
+
+def countermodel_recipe(subject,element,source):
+    return {"kind":"kernel_compose","rule":"heyting_countermodel","subject":subject,
+            "element":element,"source":source}
+
+
+def countermodels(ambient):
+    subject = discover(ambient)
+    if subject is None:
+        return
+    p = subject[1]
+    for x in range(ambient["objects"]):
+        if p["join"][x][p["imp"][x][p["bottom"]]]!=p["top"]:
+            yield [subject,x]
+
+
+def admit_countermodel(memory,subject,element):
+    source = admit(memory,subject)
+    return c.admit(memory,countermodel_goal(subject,element),
+                   countermodel_recipe(subject,element,source))
