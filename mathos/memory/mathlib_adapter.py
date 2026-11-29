@@ -64,14 +64,23 @@ def _normalize_real_zero(text):
                 .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
 
 
-def _generated_source(goal, proof):
+def _generated_source(goal, proof, *, optional_intros=False):
     # Keep the contract and the checked theorem's statement unchanged.
     # The separate helper avoids elaborating a large tactic proof inside
     # a simpa term. The kernel must verify both declarations and the bridge.
     normalized = _normalize_real_zero(goal)
     proof = _normalize_real_zero(proof)
+    # These machine-generated tactics deliberately support zero or many
+    # subgoals and alternative proof paths. Style warnings about a path
+    # not taken do not indicate a kernel error. Keep warningAsError and
+    # the axiom audit enabled; scope exceptions to generated declarations.
     options = ("set_option maxHeartbeats 2000000 in\n"
-               "set_option linter.unusedVariables false in\n")
+               "set_option linter.unusedVariables false in\n"
+               "set_option linter.unnecessarySeqFocus false in\n"
+               "set_option linter.unreachableTactic false in\n")
+    if optional_intros:
+        # A closed arithmetic proposition has no binders to introduce.
+        options += "set_option linter.unusedTactic false in\n"
     source = ("import Mathlib\nset_option autoImplicit false\n"
               "set_option warningAsError true\nnamespace MathOSUMIR\n")
     if normalized != goal:
@@ -91,7 +100,9 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
-        if strategy in ("ring", "normalize_numbers") and _normalize_real_zero(goal) != goal:
+        if strategy == "normalize_numbers":
+            return _generated_source(goal, proof, optional_intros=True)
+        if strategy == "ring" and _normalize_real_zero(goal) != goal:
             return _generated_source(goal, proof)
     else:
         proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)
