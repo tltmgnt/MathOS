@@ -966,6 +966,16 @@ pressure bounds. These keep the unit lattice fixed and do not
 construct the infinite-volume continuum Phi4_2 or gauge theory.
 No canonical claim is promoted.
 
+## Spatial continuum scaling and free-field universality
+
+The [spatial scaling milestone](docs/portfolio/SPATIAL_CONTINUUM_SCALING.md)
+adds massive Gaussian lattice dispersion comparisons for two stencils,
+common-coupling negative Sobolev convergence, joint volume and mesh
+covariance bounds for band-limited tests, and temporal transfer
+scaling with a fixed-ratio obstruction. These are free-field
+benchmarks, not interacting gauge continuum reconstruction.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

@@ -53,6 +53,7 @@ from mathos.research import su2_wilson_heat, su2_wilson_box, perturbative_rg_bou
 from mathos.research import wick_quartic_cutoff, quartic_schwinger_quadrature, quartic_hamiltonian
 from mathos.research import torus_gaussian_field, torus_wick_chaos, wick_gibbs_limit
 from mathos.research import infinite_lattice_gaussian, lattice_scalar_cluster, scalar_polymer_pressure
+from mathos.research import gaussian_spatial_scaling, gaussian_volume_scaling, gaussian_transfer_scaling
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -234,6 +235,7 @@ def campaign(out, workers=7):
                Path(wick_quartic_cutoff.__file__), Path(quartic_schwinger_quadrature.__file__), Path(quartic_hamiltonian.__file__),
                Path(torus_gaussian_field.__file__), Path(torus_wick_chaos.__file__), Path(wick_gibbs_limit.__file__),
                Path(infinite_lattice_gaussian.__file__), Path(lattice_scalar_cluster.__file__), Path(scalar_polymer_pressure.__file__),
+               Path(gaussian_spatial_scaling.__file__), Path(gaussian_volume_scaling.__file__), Path(gaussian_transfer_scaling.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
