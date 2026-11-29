@@ -106,19 +106,25 @@ def _environment(root, timeout):
                   "manifest_sha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, timeout=None):
+def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, root_cover=None, timeout=None):
     if timeout is not None and (type(timeout) not in (int, float) or timeout <= 0):
         raise ValueError("invalid timeout")
     claim = contract(graph)
-    if preordering is None:
+    if preordering is None and root_cover is None:
         source = _source(claim["goal"], proof_term, strategy)
     else:
-        if proof_term is not None or strategy is not None:
-            raise ValueError("preordering proof must be the sole recipe")
-        from mathos.memory.kernel_algebraic import translate
-        expected, proof = translate(preordering)
+        if proof_term is not None or strategy is not None or (preordering is not None and root_cover is not None):
+            raise ValueError("generated proof must be the sole recipe")
+        if root_cover is not None:
+            from mathos.memory.kernel_root_cover import translate
+            if type(root_cover) is not dict or set(root_cover)!={"certificate","decision"}:
+                raise ValueError("invalid root cover recipe")
+            expected, proof = translate(root_cover["certificate"],root_cover["decision"])
+        else:
+            from mathos.memory.kernel_algebraic import translate
+            expected, proof = translate(preordering)
         if expected != graph:
-            raise ValueError("preordering certificate targets a different goal")
+            raise ValueError("algebraic certificate targets a different goal")
         source = ("import Mathlib\nset_option autoImplicit false\n"
                   "set_option warningAsError true\nnamespace MathOSUMIR\n"
                   "theorem checked : " + claim["goal"] + " := " + proof + "\n"
