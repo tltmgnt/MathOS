@@ -999,6 +999,23 @@ Interrupted individual tasks may need recomputation. Cross-host
 execution, fine-grained isolation checkpoints and automatic theorem
 memory admission remain outstanding. New CI is pending.
 
+## Portable distributed CAD evidence and research memory
+
+The [distributed CAD engine](docs/portfolio/DISTRIBUTED_CAD.md)
+exports content-addressed mathematical task packages for independent
+workers, replays contributions against coordinator-owned dependencies,
+and supports lease renewal and portable interval-level Sturm isolation
+checkpoints. Replayed closed and parameter CAD evidence can be stored
+and exchanged alongside existing theorem memory, with optional
+independently replayed kernel-theorem context bundles. CAD evidence
+remains explicitly domain-replayed, not kernel-checked.
+
+Six regression cases and six scoped Mathlib contracts are included.
+There is no fixed application-level task, isolation-step or record
+ceiling. Authenticated transport, projection-internal checkpoints and
+automatic CAD-to-Lean proof translation remain outstanding. New CI
+is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
