@@ -778,6 +778,18 @@ and actual third Li coefficient enclosures. Local counts and
 conditional formula comparisons do not establish a global census
 or universal positivity. No canonical claim is promoted.
 
+## Split elliptic descent and actual central L-function certificates
+
+The [arithmetic descent milestone](docs/portfolio/ARITHMETIC_DESCENT.md)
+adds split rational 2-descent squareclass bounds and finite necessary
+local sieves, closed torsion subgroup saturation, Frobenius extension
+counts, and rigorous central L-values or first derivatives for odd
+squarefree congruent-number curves using classical modularity and
+conductor/root-number formulas. Independent algebraic and analytic
+rank computations can agree in explicit cases. Full Selmer and Sha
+computation, the refined leading coefficient formula and general BSD
+remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
