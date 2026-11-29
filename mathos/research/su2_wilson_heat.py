@@ -150,3 +150,50 @@ def verify_blocking(beta,copies,labels,terms,bits,c):
         return _same(c,blocking(beta,copies,labels,terms,bits))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def multiscale(blocks,labels=32,terms=128,bits=64):
+    """Compose independent central block laws at different couplings.
+
+    Compare to the heat semigroup with additive time. TV contractivity
+    gives a sum of block errors; a direct character estimate gives
+    an independent bound. Neither is an interacting spatial RG map.
+    """
+    if type(blocks) is not list or not 1<=len(blocks)<=16:
+        raise ValueError("1..16 [beta,copies] blocks required")
+    g=Grid(bits)
+    if any(type(row) is not list or len(row)!=2 for row in blocks):
+        raise ValueError("expected [beta,copies]")
+    from mathos.research.analytic_intervals import unpack
+    records=[blocking(b,n,labels,terms,bits) for b,n in blocks]
+    t=sum(unpack(r["heat_time"]) for r in records)
+    rows=[_multipliers(rational(b),labels,terms,g)[0] for b,n in blocks]
+    err=Q(0)
+    for j in range(1,labels):
+        W=g.box(1)
+        for A,(_,n) in zip(rows,blocks):
+            l,h=A[j]
+            W=g.mul(W,g.box(l**n,h**n))
+        H=g.exp(g.box(-t*Q(j*(j+2),4)))
+        err+=(j+1)**2*min(1,max(abs(W[0]-H[1]),abs(W[1]-H[0])))
+    tails=[unpack(r["wilson_character_tail_upper"]) for r in records
+           if r["wilson_character_tail_upper"] is not None]
+    ht=_heat_tail(g,t,labels)
+    # Each other multiplier is <=1, so any single block tail majorizes
+    # the full convolution tail.
+    direct=None if not tails or ht is None else (err+min(tails)+ht)/2
+    telescope=sum(unpack(r["total_variation_upper"]) for r in records)
+    tv=min(Q(1),telescope) if direct is None else min(Q(1),telescope,direct)
+    return {"schema":"su2-independent-multiscale-heat-comparison/v1",
+            "blocks":records,"total_heat_time":pack(t),
+            "telescoping_tv_upper":pack(min(1,telescope)),
+            "direct_tv_upper":None if direct is None else pack(min(1,direct)),
+            "total_variation_upper":pack(tv),
+            "interacting_rg_certified":False}
+
+
+def verify_multiscale(blocks,labels,terms,bits,c):
+    try:
+        return _same(c,multiscale(blocks,labels,terms,bits))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
