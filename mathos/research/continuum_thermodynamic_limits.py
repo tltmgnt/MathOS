@@ -5,9 +5,9 @@ couplings away from the observation, not arbitrary conditioned
 exterior field values. Distances are in the dependency graph.
 """
 from fractions import Fraction as Q
-from math import ceil
 from mathos.research.analytic_intervals import rational,pack,unpack
 from mathos.research import continuum_polymer_bounds as pb
+from mathos.research import plane_wick_local as wl
 from mathos.research.polynomial_forms import _same
 
 
@@ -22,13 +22,11 @@ def local(mu,radius,coupling,distance,degree=0,test_l2_budget=1):
     c,S,z=_data(mu,radius,coupling)
     if type(distance) is not int or not 1<=distance<=100000:
         raise ValueError("positive graph distance <=100000 required")
-    H=Q(1)
+    if type(degree) is not int or not 0<=degree<=8:
+        raise ValueError("degree 0..8 required")
     if degree:
         src=pb.polynomial_source(mu,radius,coupling,degree,test_l2_budget)
         z=unpack(src["source_radius"])
-        H=unpack(src["polynomial_l2p_upper"])
-    elif type(degree) is not int:
-        raise ValueError("integer degree required")
     # Cauchy derivative of log partition, clusters containing source.
     # e^-d <= 2^-d. Two exhaustions cost a factor two.
     tail=Q(1,2**distance)
@@ -43,7 +41,7 @@ def local(mu,radius,coupling,distance,degree=0,test_l2_budget=1):
             "boundary_expectation_difference_upper":pack(err),
             "connected_correlation_upper":pack(corr),
             "single_cell_marginal_tv_upper":None if degree else pack(min(Q(1),err/2)),
-            "physical_spatial_decay_rate_lower":pack(Q(1,c["dependency_jump"])),
+            "max_norm_cell_index_decay_rate_lower":pack(Q(1,c["dependency_jump"])),
             "fixed_radius_exhaustion_limit":True,
             "arbitrary_exterior_conditioning_certified":False,
             "reflection_positive_hamiltonian_certified":False,
@@ -90,7 +88,7 @@ def cutoff_stability(mu,radius,coupling,volume,level):
     u=rational(mu)
     l=rational(coupling)
     p=c["color_count"]
-    _,_,C=pb.wl.constants(u,1,4)
+    _,_,C=wl.constants(u,1,4)
     # Uniform single-site Lp activity error from hypercontractivity
     # and Holder; both cutoff weights have L2p norm <=4.
     delta=8*l*(2*p-1)**2*C*Q(1,2**level)
