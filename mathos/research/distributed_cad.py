@@ -185,3 +185,83 @@ def verify_result(package,evidence):
         return True
     except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError):
         return False
+
+
+def _isolation_context(package):
+    body=_body(package)
+    task=body["task"]
+    if task["kind"]!="stack":
+        raise ValueError("fiber task required")
+    worker=_Worker(body)
+    path=task["payload"]
+    fiber,u,B=worker._fiber(len(path),worker._prefix(path))
+    return body,task,fiber,u,B,a._sturm(u)
+
+
+def _checkpoint(package,pending,finished):
+    body={"version":"portable-cad-isolation/v1","task_id":package["id"],
+          "pending":[[pack(l),pack(r)] for l,r in sorted(pending)],
+          "finished":[[pack(l),pack(r)] for l,r in sorted(finished)]}
+    return {"id":digest(body),"body":body}
+
+
+def isolation_start(package):
+    """Create a portable root-isolation frontier for a leased fiber."""
+    _,_,_,_,B,chain=_isolation_context(package)
+    pending=[(-B,B)] if a._count(chain,-B,B) else []
+    return _checkpoint(package,pending,[])
+
+
+def isolation_step(package,checkpoint):
+    """Replay a complete partial root cover and perform one interval operation.
+
+    No missing positive-count interval can be hidden by a checkpoint.
+    Caller may persist the returned JSON between calls on any worker.
+    """
+    from fractions import Fraction as Q
+    body,task,fiber,u,B,chain=_isolation_context(package)
+    if (type(checkpoint) is not dict or set(checkpoint)!={"id","body"} or
+            digest(checkpoint["body"])!=checkpoint["id"]):
+        raise ValueError("isolation checkpoint identity mismatch")
+    c=checkpoint["body"]
+    if (type(c) is not dict or set(c)!={"version","task_id","pending","finished"} or
+            c["version"]!="portable-cad-isolation/v1" or c["task_id"]!=package["id"]):
+        raise ValueError("isolation checkpoint task mismatch")
+    pending=b._decode_intervals(c["pending"])
+    finished=b._decode_intervals(c["finished"])
+    if checkpoint!=_checkpoint(package,pending,finished):
+        raise ValueError("noncanonical isolation checkpoint")
+    eps=Q(1,1<<body["config"]["bits"])
+    previous=-B
+    total=0
+    for (l,r),done in sorted([(x,False) for x in pending]+[(x,True) for x in finished]):
+        if not previous<=l<r<=B:
+            raise ValueError("overlapping or out-of-range intervals")
+        count=a._count(chain,l,r)
+        if count<1 or (done and (count!=1 or r-l>eps)):
+            raise ValueError("invalid partial isolation interval")
+        total+=count
+        previous=r
+    if total!=a._count(chain,-B,B):
+        raise ValueError("partial cover lost roots")
+    if pending:
+        l,r=pending.pop(0)
+        count=a._count(chain,l,r)
+        if count==1 and r-l<=eps:
+            finished.append((l,r))
+        else:
+            m=b._split(u,l,r)
+            left=a._count(chain,l,m)
+            right=a._count(chain,m,r)
+            if left+right!=count:
+                raise ArithmeticError("split count mismatch")
+            if left:
+                pending.append((l,m))
+            if right:
+                pending.append((m,r))
+        return {"status":"checkpoint","checkpoint":_checkpoint(package,pending,finished)}
+    intervals=b._fiber_intervals(u,body["config"]["bits"],B,finished)
+    result={"path":task["payload"],"fiber_degrees":[max(f,default=-1) for f in fiber],
+            "intervals":[[pack(l),pack(r)] for l,r in intervals],"cells":a._cells(fiber,u,intervals)}
+    evidence={"version":"portable-cad-result/v1","task_id":package["id"],"result":result}
+    return {"status":"complete","evidence":{"id":digest(evidence),"body":evidence}}
