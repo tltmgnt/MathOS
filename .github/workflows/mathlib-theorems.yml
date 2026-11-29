@@ -53,6 +53,10 @@ on:
       - 'mathos/research/navier_stokes_strategy.py'
       - 'mathos/research/navier_stokes_criterion_synthesis.py'
       - 'mathos/research/navier_stokes_anisotropic.py'
+      - 'mathos/research/navier_stokes_interactions.py'
+      - 'tests/test_navier_stokes_interactions.py'
+      - 'formal/NSInteractionGeometry.lean'
+      - 'docs/portfolio/NS_INTERACTION_GEOMETRY.md'
       - 'tests/test_navier_stokes_anisotropic.py'
       - 'formal/NSAnisotropic.lean'
       - 'docs/portfolio/NS_ANISOTROPIC.md'
@@ -251,6 +255,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_strategy.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_criterion_synthesis.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_anisotropic.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_interactions.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -494,3 +499,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSAnisotropic.lean"
+
+      - name: Replay nonlinear interaction geometry arithmetic
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSInteractionGeometry.lean"
