@@ -244,6 +244,27 @@ def _derivative_closure(fs,d):
     return out
 
 
+def _root_sample(fiber, signs, l, r, depth):
+    """Use the smallest nonzero fiber factor vanishing at the isolated root.
+
+    The union is squarefree and the interval contains exactly one union root,
+    so any nonzero factor with sign zero selects the same root. A linear
+    factor gives the root exactly in the existing coefficient field; no
+    artificial algebraic extension is needed.
+    """
+    candidates=[f for f,sign in zip(fiber,signs) if f and sign==0]
+    if not candidates:
+        raise ArithmeticError("union root has no vanishing fiber factor")
+    f=min(candidates,key=lambda g:max(g))
+    if max(f)==1:
+        value=-f.get(0,Q(0))/f[1]
+        if not l<value<r:
+            raise ArithmeticError("linear root outside isolated interval")
+        return value
+    field=_Tower(a._squarefree(f),l,r,depth)
+    return field.make({1:Q(1)})
+
+
 def _build(polynomials,formula,quantifiers,bits,provided=None,*,derivative_levels=0):
     if (type(quantifiers) is not list or not quantifiers or
             any(q not in ("exists","forall") for q in quantifiers) or type(polynomials) is not list):
@@ -294,8 +315,7 @@ def _build(polynomials,formula,quantifiers,bits,provided=None,*,derivative_level
             else:
                 if c["kind"]=="root":
                     l,r=intervals[c["index"]]
-                    field=_Tower(u,l,r,d+1)
-                    value=field.make({1:Q(1)})
+                    value=_root_sample(fiber,c["signs"],l,r,d+1)
                 else:
                     value=unpack(c["sample"])
                 children.append((path+(i,),x+(value,)))
