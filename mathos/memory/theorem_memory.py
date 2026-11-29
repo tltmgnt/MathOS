@@ -53,6 +53,8 @@ def _dependencies(recipe):
     if type(recipe) is not dict:
         raise ValueError("invalid proof recipe")
     kind = recipe.get("kind")
+    if kind == "parameter_partition" and set(recipe) == {"kind", "certificate"}:
+        return []
     if kind == "implicit_root_strategy" and set(recipe) == {"kind", "certificate"}:
         return []
     if kind == "dependent_strategy" and set(recipe) == {"kind", "certificate"}:
@@ -288,7 +290,15 @@ class TheoremMemory:
                 _construction(recipe, resolved) if kind == "construct" else
                 _specialization(recipe, resolved) if kind == "specialize" else
                 _equality_composition(recipe, resolved) if kind in ("congruence", "transitivity") else None)
-        if kind == "implicit_root_strategy":
+        if kind == "parameter_partition":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("parameter partition requires pinned Mathlib")
+            from mathos.memory.kernel_parameter_partitions import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("parameter partition certificate targets a different goal")
+            kwargs = {"parameter_partition": recipe["certificate"]}
+        elif kind == "implicit_root_strategy":
             if profile != MATHLIB_PROFILE:
                 raise ValueError("implicit root strategy requires pinned Mathlib")
             from mathos.memory.kernel_implicit_root_strategies import translate
