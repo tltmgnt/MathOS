@@ -663,6 +663,20 @@ large-data regularity, suitable weak solution partial regularity,
 general gauge flow and full formal refinement remain outstanding.
 No canonical claim is promoted.
 
+## Scale-critical PDE analysis and harmonic analysis
+
+The [scale-critical milestone](docs/portfolio/SCALE_CRITICAL.md)
+adds sharp dyadic Fourier block energies, exact rational enclosures
+for the homogeneous half-order Sobolev norm, shell interactions and
+commutators, an independent periodic critical X^-1 small-data
+contraction, and conditional vorticity-Wiener continuation with
+frequency-localized residual energy balances.
+
+Scoped Lean contracts, adversarial tests and the seven-track TGA
+overlay retain explicit mathematical dependencies. Smooth multiplier
+theory, general critical H1/2 existence, large-data control and full
+formal refinement remain outstanding. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
