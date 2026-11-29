@@ -68,7 +68,9 @@ def _project(fs,n):
         if f:
             active.append(f)
     # Pair products track collisions between distinct input root sets.
-    for f in active+[p.mul(f,g) for f,g in combinations(active,2)]:
+    # Products with y-constant factors cannot add a root or collision.
+    moving=[f for f in active if any(k[-1] for k in f)]
+    for f in active+[p.mul(f,g) for f,g in combinations(moving,2)]:
         coeff=_coefficients(f)
         for q in coeff.values():
             add(q)
@@ -116,7 +118,11 @@ class _Tower:
         if not self.sign(d):
             raise ZeroDivisionError("denominator vanishes at selected root")
         if not self.sign(n):
-            return _Value(self,{}, {0:Q(1)})
+            return Q(0)
+        if max(d)==0:
+            if max(n)==0:
+                return n[0]/d[0]
+            return _Value(self,a._scale(n,1/d[0]),{0:Q(1)})
         g=a._gcd(n,d)
         n,d=a._exact_div(n,g),a._exact_div(d,g)
         s=1/d[max(d)]
@@ -138,6 +144,8 @@ class _Value:
                 raise ValueError("incompatible algebraic extensions")
         elif type(z) not in (int,Q):
             raise TypeError("exact coefficient required")
+        else:
+            z=Q(z)
         return _Value(self,{0:z} if z else {},{0:Q(1)})
 
     def __bool__(self):
