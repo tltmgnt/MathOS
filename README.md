@@ -904,6 +904,16 @@ singular gauge transition with quantitative one-bubble convergence
 and energy defect bounds. General Uhlenbeck compactness and arbitrary
 bubble-tree reconstruction remain open. No canonical claim is promoted.
 
+## Four-dimensional finite gauge measures, transfer and time reconstruction
+
+The [quantum gauge milestone](docs/portfolio/QUANTUM_GAUGE_RENORMALIZATION.md)
+adds exact open cubical Z2 character expansions with closed surface
+constraints, correlated coarse Wilson marginals, a Gauss-law projected
+reflection-positive transfer on the spatial cube, exact temporal
+decimation and an electric-only continuous-time limit with quantitative
+coupling bounds. No interacting spatial continuum theory or quantum
+Yang-Mills mass gap is certified. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
