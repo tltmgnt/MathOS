@@ -52,10 +52,10 @@ class PersistentCAD:
         a._bits(bits)
         fs=[p.read(f,n) for f in polynomials]
         a._formula(formula,len(fs))
-        self.config={"version":"persistent-real-cad/v1","polynomials":_packed(fs),
+        self._config={"version":"persistent-real-cad/v1","polynomials":_packed(fs),
                      "formula":formula,"quantifiers":quantifiers,"bits":bits,"free":free}
         # Detach all caller-owned mutable input.
-        self.config=json.loads(_json(self.config))
+        self._config=json.loads(_json(self._config))
         self.db=sqlite3.connect(path,timeout=30,isolation_level=None)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=FULL")
@@ -68,7 +68,7 @@ class PersistentCAD:
                     attempts INTEGER NOT NULL DEFAULT 0, error TEXT)""")
                 old=self.db.execute("SELECT config FROM problem WHERE id=1").fetchone()
                 if old is None:
-                    self.db.execute("INSERT INTO problem VALUES(1,?)",(_json(self.config),))
+                    self.db.execute("INSERT INTO problem VALUES(1,?)",(_json(self._config),))
                     self._insert("p:"+str(n),"projection",n)
                     self.db.execute("UPDATE cad_tasks SET state='done',result=? WHERE key=?",
                                     (_json(_packed(fs)),"p:"+str(n)))
@@ -76,7 +76,7 @@ class PersistentCAD:
                         self._insert("p:"+str(n-1),"projection",n-1)
                     else:
                         self._insert(_stack_key(()),"stack",[])
-                elif old[0]!=_json(self.config):
+                elif old[0]!=_json(self._config):
                     raise ValueError("checkpoint belongs to a different problem")
         except BaseException:
             self.db.close()
@@ -129,7 +129,7 @@ class PersistentCAD:
         for d,i in enumerate(path):
             stored=self._done(_stack_key(path[:d]))
             fiber,u,B=self._fiber(d,prefix)
-            intervals=b._fiber_intervals(u,self.config["bits"],B,
+            intervals=b._fiber_intervals(u,self._config["bits"],B,
                                           b._decode_intervals(stored["intervals"]))
             cells=a._cells(fiber,u,intervals)
             if (stored["path"]!=list(path[:d]) or stored["cells"]!=cells or
@@ -149,13 +149,13 @@ class PersistentCAD:
             d=task["payload"]
             fs=_level(self._done("p:"+str(d+1)))
             lower=cad._project(fs,d+1)
-            if d<=self.config["free"]:
+            if d<=self._config["free"]:
                 lower=cad._derivative_closure(lower,d)
             return _packed(lower)
         path=task["payload"]
         prefix=self._prefix(path)
         fiber,u,B=self._fiber(len(path),prefix)
-        intervals=b._fiber_intervals(u,self.config["bits"],B)
+        intervals=b._fiber_intervals(u,self._config["bits"],B)
         return {"path":path,"fiber_degrees":[max(f,default=-1) for f in fiber],
                 "intervals":[[pack(l),pack(r)] for l,r in intervals],
                 "cells":a._cells(fiber,u,intervals)}
@@ -176,7 +176,7 @@ class PersistentCAD:
                     self._insert(_stack_key(()),"stack",[])
             else:
                 path=task["payload"]
-                if len(path)+1<len(self.config["quantifiers"]):
+                if len(path)+1<len(self._config["quantifiers"]):
                     for i in range(len(result["cells"])):
                         child=path+[i]
                         self._insert(_stack_key(child),"stack",child)
@@ -219,7 +219,7 @@ class PersistentCAD:
         with self._transaction():
             if self.progress()["status"]!="ready_for_replay":
                 raise ValueError("incomplete frontier")
-            config=json.loads(_json(self.config))
+            config=json.loads(_json(self._config))
             n=len(config["quantifiers"])
             levels=[self._done("p:"+str(i)) for i in range(1,n+1)]
             stacks=[json.loads(r[0]) for r in self.db.execute(
@@ -248,3 +248,36 @@ class PersistentCAD:
         if replay!=tree:
             raise ValueError("checkpoint certificate failed independent replay")
         return qe._extract(tree,free,config["quantifiers"][free:]) if free else tree
+
+
+def main():
+    """Local worker CLI; each invocation can recover the same durable frontier."""
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("database")
+    parser.add_argument("problem",help="JSON with polynomials, formula, quantifiers, optional bits/free")
+    parser.add_argument("action",choices=("step","work","status","certificate"))
+    parser.add_argument("--lease-seconds",type=float,default=3600)
+    args=parser.parse_args()
+    with open(args.problem,encoding="utf-8") as f:
+        config=json.load(f)
+    job=PersistentCAD(args.database,**config)
+    try:
+        if args.action=="step":
+            out=job.step(args.lease_seconds)
+        elif args.action=="work":
+            while True:
+                out=job.step(args.lease_seconds)
+                if out["status"]!="checkpoint_committed":
+                    break
+        elif args.action=="status":
+            out=job.progress()
+        else:
+            out=job.certificate()
+        print(_json(out))
+    finally:
+        job.close()
+
+
+if __name__=="__main__":
+    main()
