@@ -924,6 +924,17 @@ transfer forms. This is a strong-coupling restricted action, not
 the full weak-coupling Wilson theory or a continuum mass gap.
 No canonical claim is promoted.
 
+## Exponential Wilson action and weak-coupling multiscale benchmarks
+
+The [weak-coupling milestone](docs/portfolio/WEAK_COUPLING_MULTISCALE.md)
+adds full SU(2) single-plaquette exponential Wilson character
+enclosures, fixed-representation heat asymptotics, independent
+central convolution error bounds, coupled finite-box partition
+and concentration estimates, and conditional two-loop SU(N)
+running-coupling intervals. The interacting spatial RG and
+nonperturbative continuum mass gap remain open.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

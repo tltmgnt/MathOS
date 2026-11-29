@@ -88,6 +88,12 @@ on:
       - 'formal/GaugeCompactness.lean'
       - 'formal/QuantumGaugeRenormalization.lean'
       - 'formal/NonabelianCharacterNetworks.lean'
+      - 'formal/WeakCouplingMultiscale.lean'
+      - 'mathos/research/su2_wilson_heat.py'
+      - 'mathos/research/su2_wilson_box.py'
+      - 'mathos/research/perturbative_rg_bounds.py'
+      - 'tests/test_weak_coupling_multiscale.py'
+      - 'docs/portfolio/WEAK_COUPLING_MULTISCALE.md'
       - 'mathos/research/su2_haar_network.py'
       - 'mathos/research/su2_cubical_measure.py'
       - 'mathos/research/su2_strip_transfer.py'
@@ -388,6 +394,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_gauge_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_quantum_gauge_renormalization.py' -v
       - run: python -m unittest discover -s tests -p 'test_nonabelian_character_networks.py' -v
+      - run: python -m unittest discover -s tests -p 'test_weak_coupling_multiscale.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -800,3 +807,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-character-networks-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-character-networks-axioms.log"; then exit 1; fi
+
+      - name: Replay weak coupling multiscale contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/WeakCouplingMultiscale.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/weak-coupling-multiscale-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/weak-coupling-multiscale-axioms.log"; then exit 1; fi
