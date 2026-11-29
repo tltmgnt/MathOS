@@ -105,6 +105,20 @@ def dependencies(recipe):
             raise ValueError("two explicit universe levels required")
         goal(recipe["property"],*levels)
         ids=[]
+    elif rule=="adjunction_finite" and set(recipe)=={"kind","rule","task","subject","arguments"}:
+        from mathos.memory.kernel_adjunction_theory import requirements, goal
+        parts=requirements(recipe["task"],recipe["subject"])
+        goal(recipe["task"],recipe["subject"])
+        ids=recipe["arguments"]
+        if type(ids) is not list or len(ids)!=len(parts):
+            raise ValueError("invalid adjunction dependencies")
+    elif rule=="yoneda_abstract" and set(recipe)=={"kind","rule","property","levels"}:
+        from mathos.memory.kernel_yoneda_theory import goal
+        levels=recipe["levels"]
+        if type(levels) is not list or len(levels)!=3:
+            raise ValueError("three explicit universe levels required")
+        goal(recipe["property"],*levels)
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -249,6 +263,12 @@ def _proof(graph,recipe,names,bodies):
         return proof(graph,recipe["task"],recipe["subject"],recipe["arguments"],names,bodies)
     if rule=="categorical_abstract":
         from mathos.memory.kernel_categorical_abstraction import proof
+        return proof(graph,recipe["property"],*recipe["levels"])
+    if rule=="adjunction_finite":
+        from mathos.memory.kernel_adjunction_theory import proof
+        return proof(graph,recipe["task"],recipe["subject"],recipe["arguments"],names,bodies)
+    if rule=="yoneda_abstract":
+        from mathos.memory.kernel_yoneda_theory import proof
         return proof(graph,recipe["property"],*recipe["levels"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
