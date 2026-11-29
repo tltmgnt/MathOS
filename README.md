@@ -995,6 +995,15 @@ spectral visibility diagnostics. This does not establish a homogeneous
 interacting infinite-volume measure or a physical mass gap.
 No canonical claim is promoted.
 
+## Many-body continuum polymer thermodynamics
+
+The [continuum polymer milestone](docs/portfolio/CONTINUUM_POLYMER_THERMODYNAMICS.md)
+uses the spatially truncated heat-kernel Gaussian field with local
+Wick interactions on unit cells. It adds a weighted weak-coupling
+polymer criterion, local thermodynamic and cutoff comparisons,
+pressure and exact finite dependency-graph replay. Localization
+radius remains fixed; no physical gap or canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
