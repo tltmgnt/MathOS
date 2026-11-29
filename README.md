@@ -857,6 +857,26 @@ frequency or precision ceiling. General polynomial Lyapunov synthesis,
 arbitrary invariant-span discovery and arbitrary-data regularity remain
 unresolved. New CI is pending.
 
+## Polynomial Lyapunov functionals and rational SOS discovery
+
+The [polynomial Lyapunov engine](docs/portfolio/NS_POLYNOMIAL_LYAPUNOV.md)
+reconstructs the polynomial ODE on a certified invariant spectral
+span, verifies exact Lie derivatives and weighted sum-of-squares
+identities, and checks global or invariant-sublevel dissipation
+bounds. Rational Gram search solves coefficient matching exactly
+and lazily enumerates free parameters; verified PSD matrices convert
+to weighted squares. Constructive higher-degree functional discovery,
+rational point counterexamples and a polynomial-budget critical
+perturbation route extend the quadratic metric engine.
+
+Seven regression cases and six scoped Mathlib contracts support
+the implementation. No fixed application-level polynomial degree,
+Gram search height or dimension ceiling is imposed. General SOS
+feasibility may not terminate; failed certificates do not establish
+negativity. The analytic continuum implications are documented,
+not fully kernel refined. Arbitrary-data regularity remains
+unresolved. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
