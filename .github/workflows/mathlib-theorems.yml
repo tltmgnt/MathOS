@@ -46,6 +46,10 @@ on:
       - 'mathos/research/navier_stokes_partial_regularity.py'
       - 'mathos/research/navier_stokes_pressure_decay.py'
       - 'mathos/research/navier_stokes_nonlocal_pressure.py'
+      - 'mathos/research/navier_stokes_weak_compactness.py'
+      - 'tests/test_navier_stokes_weak_compactness.py'
+      - 'formal/NSWeakCompactness.lean'
+      - 'docs/portfolio/NS_WEAK_COMPACTNESS.md'
       - 'tests/test_navier_stokes_nonlocal_pressure.py'
       - 'formal/NSNonlocalPressure.lean'
       - 'docs/portfolio/NS_NONLOCAL_PRESSURE.md'
@@ -216,6 +220,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_nonlocal_pressure.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_weak_compactness.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -424,3 +429,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSNonlocalPressure.lean"
+
+      - name: Replay weak compactness and nonlinear stability arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSWeakCompactness.lean"
