@@ -160,7 +160,7 @@ def _formula_proof(fs,phi,signs,x):
         if r=="!=":
             out+=["  exact ha "+h]
         else:
-            out+=["  linarith only [ha, "+h+"]"]
+            out+=["  norm_num at ha "+h+" ⊢ <;> nlinarith only [ha, "+h+"]"]
     out+=["exact hphi"]
     return out
 
@@ -274,7 +274,7 @@ def translate(c):
                     continue
                 steps+=["    have hs := rs"+str(i)+"_"+str(j)+" "+x+" (le_of_lt hr"+str(rindex)+".1) (le_of_lt hr"+str(rindex)+".2)"]
                 if record["kind"]=="strict":
-                    steps+=["    linarith only [hs]"]
+                    steps+=["    norm_num at hs ⊢ <;> nlinarith only [hs]"]
                 else:
                     g=_expr(a.read(record["common"]),x)
                     v=_expr(a.read(record["union_quotient"]),x)
@@ -306,7 +306,7 @@ def translate(c):
             sample=_num(unpack(cell["sample"]))
             for j,condition in enumerate(_bounds(jsector,n,sample)):
                 bound=("hr"+str(jsector-1)+".2" if jsector and j==0 else "hr"+str(jsector)+".1")
-                steps+=["have sm"+str(i)+"_"+str(j)+" : "+condition+" := by linarith only ["+bound+"]"]
+                steps+=["have sm"+str(i)+"_"+str(j)+" : "+condition+" := by have hb := "+bound+"; norm_num at hb ⊢ <;> linarith only [hb]"]
             target=_formula(fs,phi)
             steps+=["have cell"+str(i)+" : ∀ (v0 : ℝ), "+premises+(target if truth else "¬ "+target)+" := by",intro]
             for j,f in enumerate(fs):
@@ -331,7 +331,7 @@ def translate(c):
                     steps+=["      · exact union_zero"+str(j)+" z hf)"]
                 else:
                     steps[-1]="      exact nz"+str(i)+" z (union_zero"+str(j)+" z hf))"
-                steps+=["    linarith only [hp]"]
+                steps+=["    change 0 < "+_num(s)+" * "+F+" at hp","    norm_num at hp ⊢ <;> nlinarith only [hp]"]
             steps+=_intro(None,_formula_proof(fs,phi,signs,"v0"))
     # The final quantified proposition follows by a finite ordered split,
     # or one exact witness/counterwitness.
