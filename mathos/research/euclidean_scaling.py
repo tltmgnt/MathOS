@@ -38,6 +38,8 @@ def gaussian_limit(mass,step,times,bits=48):
     and telescoping products of covariances bounded by one.
     """
     m,h,r=_params(mass,step)
+    if type(bits) is not int or not 1<=bits<=256:
+        raise ValueError("precision 1..256 required")
     if type(times) is not list or len(times)>20:
         raise ValueError("at most twenty rational times required")
     ts=list(map(rational,times))
