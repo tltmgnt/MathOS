@@ -87,6 +87,12 @@ on:
       - 'formal/GaugeFlowInstanton.lean'
       - 'formal/GaugeCompactness.lean'
       - 'formal/QuantumGaugeRenormalization.lean'
+      - 'formal/NonabelianCharacterNetworks.lean'
+      - 'mathos/research/su2_haar_network.py'
+      - 'mathos/research/su2_cubical_measure.py'
+      - 'mathos/research/su2_strip_transfer.py'
+      - 'tests/test_nonabelian_character_networks.py'
+      - 'docs/portfolio/NONABELIAN_CHARACTER_NETWORKS.md'
       - 'mathos/research/cubical_z2_gauge.py'
       - 'mathos/research/lattice_gauge_transfer.py'
       - 'mathos/research/electric_gauge_limit.py'
@@ -381,6 +387,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_gauge_flow_instanton.py' -v
       - run: python -m unittest discover -s tests -p 'test_gauge_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_quantum_gauge_renormalization.py' -v
+      - run: python -m unittest discover -s tests -p 'test_nonabelian_character_networks.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -785,3 +792,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/quantum-gauge-renormalization-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/quantum-gauge-renormalization-axioms.log"; then exit 1; fi
+
+      - name: Replay nonabelian character network contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/NonabelianCharacterNetworks.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-character-networks-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-character-networks-axioms.log"; then exit 1; fi
