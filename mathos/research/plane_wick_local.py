@@ -35,7 +35,7 @@ def cutoff(mu,area,degree,level):
     return {"schema":"plane-local-wick-heat-cutoff/v1","mass_squared":pack(u),
             "area_budget":pack(S),"degree":degree,"dyadic_level":level,
             "heat_cutoff":pack(Q(1,2**(8*level))),
-            "covariance_l4_upper":pack(A),
+            "covariance_ld_upper":pack(A),
             "point_variance_upper":pack(8*level+1/u),
             "local_chaos_difference_l2_squared_upper":pack(D*Q(1,4)**level),
             "local_chaos_difference_l2_upper":pack(C*Q(1,2)**level),
