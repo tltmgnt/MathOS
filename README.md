@@ -831,6 +831,17 @@ realization and composition, and Tate idempotent projectors on
 projective products. General derived sheaves, motives and Hodge
 class realization remain open. No canonical claim is promoted.
 
+## Hodge filtrations, algebraic K0 and elliptic period comparison
+
+The [Hodge periods milestone](docs/portfolio/HODGE_PERIODS.md)
+adds rational mixed Tate flags and strict morphism checks,
+projective-product integral K0 and independent Riemann-Roch
+arithmetic, square-lattice elliptic period matrices and explicit
+divisor-product realization of rational Hodge classes on powers
+of the same CM elliptic curve (up to three factors). These are
+known mathematical families, not a general comparison theorem or
+a new case of the Hodge conjecture. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
