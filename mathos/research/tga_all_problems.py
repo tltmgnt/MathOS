@@ -32,6 +32,7 @@ from mathos.research import euclidean_gaussian, z2_gauge_measure, euclidean_scal
 from mathos.research import compact_haar_characters, planar_nonabelian_gauge, gauge_strong_coupling
 from mathos.research import compact_heat_kernel, planar_heat_gauge, running_coupling
 from mathos.research import projective_probability, distributional_gaussian, os_limit_forms
+from mathos.research import zeta_rectangles, zeta_winding, zeta_prime_side, zeta_li_spectral
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -190,6 +191,8 @@ def campaign(out, workers=7):
                Path(running_coupling.__file__),
                Path(projective_probability.__file__), Path(distributional_gaussian.__file__),
                Path(os_limit_forms.__file__),
+               Path(zeta_rectangles.__file__), Path(zeta_winding.__file__),
+               Path(zeta_prime_side.__file__), Path(zeta_li_spectral.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

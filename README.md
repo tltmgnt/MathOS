@@ -742,6 +742,20 @@ passage to limits, with an explicit infinite diagonal spectral model.
 These are scoped constructive benchmarks, not full relativistic
 Osterwalder-Schrader reconstruction. No canonical claim is promoted.
 
+## Analytic zeta and spectral correspondence benchmarks
+
+The [analytic zeta milestone](docs/portfolio/ANALYTIC_ZETA.md)
+adds uniform regularized-zeta rectangle enclosures beyond point
+evaluation, adaptive rational contour winding and argument-principle
+counts, finite Euler products and prime-power logarithmic derivative
+tails, a rigorous enclosure of the actual first Li coefficient,
+and synthetic even spectral determinant certificates.
+
+The analytic remainder and argument-principle theorems are documented
+dependencies. Bounded counts and first-coefficient positivity do not
+prove RH; the synthetic determinant is not xi. No canonical claim
+is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
