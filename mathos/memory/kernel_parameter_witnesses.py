@@ -277,7 +277,8 @@ def _implication(n,fs,A,B,certificates):
     return lines
 
 
-def implication(n,polynomials,antecedent,consequent,certificates):
+def implication(dimension,polynomials,antecedent,consequent,certificates):
+    n=dimension
     fs=_input(n,polynomials,antecedent,consequent)
     G=ka._Graph(n)
     graph=G.finish(G.node("arrow",left=_formula(G,fs,antecedent),
