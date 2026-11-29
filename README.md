@@ -10,6 +10,10 @@ The current implementation includes TECT-X proof-gap analysis, evidence audits a
 
 ---
 
+## Continuous adaptive research
+
+A separate operator-run persistent prove/refute coordinator supports checkpoint recovery, fair local and opt-in live proposal scheduling, authenticated worker exchange, and replayed structural generalization. There is no fixed total search-action ceiling; bounded CI remains reproducible. See [continuous research](docs/portfolio/CONTINUOUS_RESEARCH.md) for setup, cost controls and assurance boundaries.
+
 ## Competitive excellence and Topological Gap Analysis
 
 The [competitive gap analysis](docs/portfolio/COMPETITIVE_GAPS.md) models ten evidence-gated engineering acceptance requirements, computes exact completion and blocking sets, prioritizes prerequisite work and replays evidence-bound reports. It is not a numerical competitive rating or mathematical theorem certification.
