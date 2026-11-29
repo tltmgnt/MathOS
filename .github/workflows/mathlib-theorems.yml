@@ -5,6 +5,14 @@ on:
       - 'mathos/memory/universal_ir.py'
       - 'mathos/memory/general_theorem.py'
       - 'mathos/memory/mathlib_adapter.py'
+      - 'mathos/research/research_acceleration.py'
+      - 'mathos/research/natural_invariants.py'
+      - 'tests/test_natural_invariants.py'
+      - 'mathos/research/research_review.py'
+      - 'mathos/research/research_acceleration_cli.py'
+      - 'formal/ResearchAcceleration.lean'
+      - 'tests/test_research_acceleration.py'
+      - 'docs/portfolio/RESEARCH_ACCELERATION.md'
       - 'mathos/research/analytic_intervals.py'
       - 'mathos/research/riemann_engine.py'
       - 'mathos/research/navier_stokes_engine.py'
@@ -38,6 +46,36 @@ on:
       - 'mathos/research/weak_compactness.py'
       - 'mathos/research/navier_stokes_continuum.py'
       - 'mathos/research/navier_stokes_continuation.py'
+      - 'mathos/research/navier_stokes_critical.py'
+      - 'mathos/research/navier_stokes_concentration.py'
+      - 'mathos/research/navier_stokes_cascade.py'
+      - 'mathos/research/navier_stokes_multiscale.py'
+      - 'mathos/research/navier_stokes_localized.py'
+      - 'mathos/research/navier_stokes_partial_regularity.py'
+      - 'mathos/research/navier_stokes_pressure_decay.py'
+      - 'tests/test_navier_stokes_pressure_decay.py'
+      - 'formal/NSPressureDecay.lean'
+      - 'docs/portfolio/NS_PRESSURE_DECAY.md'
+      - 'tests/test_navier_stokes_partial_regularity.py'
+      - 'formal/NSPartialRegularity.lean'
+      - 'docs/portfolio/NS_PARTIAL_REGULARITY.md'
+      - 'mathos/research/navier_stokes_ancient.py'
+      - 'tests/test_navier_stokes_localized.py'
+      - 'formal/NSLocalized.lean'
+      - 'docs/portfolio/NS_LOCALIZED.md'
+      - 'tests/test_navier_stokes_multiscale.py'
+      - 'formal/NSMultiscale.lean'
+      - 'docs/portfolio/NS_MULTISCALE.md'
+      - 'mathos/research/navier_stokes_tail_barrier.py'
+      - 'tests/test_navier_stokes_cascade.py'
+      - 'formal/NSCascade.lean'
+      - 'docs/portfolio/NS_CASCADE.md'
+      - 'tests/test_navier_stokes_critical.py'
+      - 'tests/test_navier_stokes_concentration.py'
+      - 'formal/NSCritical.lean'
+      - 'formal/NSConcentration.lean'
+      - 'docs/portfolio/NS_CRITICAL.md'
+      - 'docs/portfolio/NS_CONCENTRATION.md'
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
       - 'formal/NSContinuation.lean'
@@ -64,104 +102,6 @@ on:
       - 'formal/GlobalGeometry.lean'
       - 'formal/GeometricCompactness.lean'
       - 'formal/CriticalLimits.lean'
-      - 'formal/PDEEnergy.lean'
-      - 'formal/ScaleCritical.lean'
-      - 'formal/SpectralQuantum.lean'
-      - 'formal/EuclideanGauge.lean'
-      - 'formal/NonabelianHaar.lean'
-      - 'formal/HeatKernelScaling.lean'
-      - 'formal/ProjectiveOS.lean'
-      - 'formal/AnalyticZeta.lean'
-      - 'formal/CompletedXi.lean'
-      - 'formal/ZeroDistribution.lean'
-      - 'formal/DescentLFunctions.lean'
-      - 'formal/RefinedBSD.lean'
-      - 'formal/ModularIwasawa.lean'
-      - 'formal/SchemeHodge.lean'
-      - 'formal/DerivedMotives.lean'
-      - 'formal/HodgePeriods.lean'
-      - 'mathos/research/mixed_tate_filtrations.py'
-      - 'mathos/research/projective_k0.py'
-      - 'mathos/research/elliptic_periods.py'
-      - 'mathos/research/cm_elliptic_cycles.py'
-      - 'tests/test_hodge_periods.py'
-      - 'docs/portfolio/HODGE_PERIODS.md'
-      - 'mathos/research/derived_complexes.py'
-      - 'mathos/research/filtered_spectral.py'
-      - 'mathos/research/chow_correspondences.py'
-      - 'tests/test_derived_motives.py'
-      - 'docs/portfolio/DERIVED_MOTIVES.md'
-      - 'mathos/research/scheme_localization.py'
-      - 'mathos/research/projective_cech.py'
-      - 'mathos/research/chow_lefschetz.py'
-      - 'tests/test_scheme_hodge.py'
-      - 'docs/portfolio/SCHEME_HODGE.md'
-      - 'mathos/research/elliptic_galois.py'
-      - 'mathos/research/modular_hecke.py'
-      - 'mathos/research/padic_iwasawa.py'
-      - 'tests/test_modular_iwasawa.py'
-      - 'docs/portfolio/MODULAR_IWASAWA.md'
-      - 'mathos/research/canonical_heights.py'
-      - 'mathos/research/rank_one_saturation.py'
-      - 'mathos/research/refined_bsd.py'
-      - 'tests/test_refined_bsd.py'
-      - 'docs/portfolio/REFINED_BSD.md'
-      - 'mathos/research/split_two_descent.py'
-      - 'mathos/research/elliptic_torsion_extensions.py'
-      - 'mathos/research/congruent_lfunction.py'
-      - 'tests/test_arithmetic_descent.py'
-      - 'docs/portfolio/ARITHMETIC_DESCENT.md'
-      - 'mathos/research/xi_zero_isolation.py'
-      - 'mathos/research/prime_zero_explicit.py'
-      - 'mathos/research/weil_li_forms.py'
-      - 'tests/test_zero_distribution.py'
-      - 'docs/portfolio/ZERO_DISTRIBUTION.md'
-      - 'mathos/research/theta_gamma.py'
-      - 'mathos/research/completed_xi.py'
-      - 'mathos/research/xi_li_determinant.py'
-      - 'tests/test_completed_xi.py'
-      - 'docs/portfolio/COMPLETED_XI.md'
-      - 'mathos/research/zeta_rectangles.py'
-      - 'mathos/research/zeta_winding.py'
-      - 'mathos/research/zeta_prime_side.py'
-      - 'mathos/research/zeta_li_spectral.py'
-      - 'tests/test_analytic_zeta.py'
-      - 'docs/portfolio/ANALYTIC_ZETA.md'
-      - 'mathos/research/projective_probability.py'
-      - 'mathos/research/distributional_gaussian.py'
-      - 'mathos/research/os_limit_forms.py'
-      - 'tests/test_projective_os.py'
-      - 'docs/portfolio/PROJECTIVE_OS.md'
-      - 'mathos/research/compact_heat_kernel.py'
-      - 'mathos/research/planar_heat_gauge.py'
-      - 'mathos/research/running_coupling.py'
-      - 'tests/test_weak_coupling.py'
-      - 'docs/portfolio/WEAK_COUPLING.md'
-      - 'mathos/research/compact_haar_characters.py'
-      - 'mathos/research/planar_nonabelian_gauge.py'
-      - 'mathos/research/gauge_strong_coupling.py'
-      - 'tests/test_nonabelian_haar.py'
-      - 'docs/portfolio/NONABELIAN_HAAR.md'
-      - 'mathos/research/euclidean_gaussian.py'
-      - 'mathos/research/z2_gauge_measure.py'
-      - 'mathos/research/euclidean_scaling.py'
-      - 'tests/test_euclidean_gauge.py'
-      - 'docs/portfolio/EUCLIDEAN_GAUGE.md'
-      - 'mathos/research/unbounded_spectral.py'
-      - 'mathos/research/operator_states.py'
-      - 'mathos/research/quantum_transfer.py'
-      - 'tests/test_spectral_quantum.py'
-      - 'docs/portfolio/SPECTRAL_QUANTUM.md'
-      - 'mathos/research/critical_fourier.py'
-      - 'mathos/research/ns_critical_space.py'
-      - 'mathos/research/ns_frequency_regularity.py'
-      - 'tests/test_scale_critical.py'
-      - 'docs/portfolio/SCALE_CRITICAL.md'
-      - 'mathos/research/ns_local_energy.py'
-      - 'mathos/research/ns_h1_regularity.py'
-      - 'mathos/research/pde_energy_stability.py'
-      - 'tests/test_pde_energy_regularity.py'
-      - 'docs/portfolio/PDE_ENERGY_REGULARITY.md'
       - 'mathos/research/concentration_profiles.py'
       - 'mathos/research/critical_sobolev.py'
       - 'mathos/research/nonlinear_limit_bounds.py'
@@ -267,6 +207,104 @@ on:
       - 'tests/test_mathlib_adapter.py'
       - 'docs/portfolio/MATHLIB_THEOREM_LIBRARY.md'
       - '.github/workflows/mathlib-theorems.yml'
+      - 'formal/PDEEnergy.lean'
+      - 'formal/ScaleCritical.lean'
+      - 'formal/SpectralQuantum.lean'
+      - 'formal/EuclideanGauge.lean'
+      - 'formal/NonabelianHaar.lean'
+      - 'formal/HeatKernelScaling.lean'
+      - 'formal/ProjectiveOS.lean'
+      - 'formal/AnalyticZeta.lean'
+      - 'formal/CompletedXi.lean'
+      - 'formal/ZeroDistribution.lean'
+      - 'formal/DescentLFunctions.lean'
+      - 'formal/RefinedBSD.lean'
+      - 'formal/ModularIwasawa.lean'
+      - 'formal/SchemeHodge.lean'
+      - 'formal/DerivedMotives.lean'
+      - 'formal/HodgePeriods.lean'
+      - 'mathos/research/mixed_tate_filtrations.py'
+      - 'mathos/research/projective_k0.py'
+      - 'mathos/research/elliptic_periods.py'
+      - 'mathos/research/cm_elliptic_cycles.py'
+      - 'tests/test_hodge_periods.py'
+      - 'docs/portfolio/HODGE_PERIODS.md'
+      - 'mathos/research/derived_complexes.py'
+      - 'mathos/research/filtered_spectral.py'
+      - 'mathos/research/chow_correspondences.py'
+      - 'tests/test_derived_motives.py'
+      - 'docs/portfolio/DERIVED_MOTIVES.md'
+      - 'mathos/research/scheme_localization.py'
+      - 'mathos/research/projective_cech.py'
+      - 'mathos/research/chow_lefschetz.py'
+      - 'tests/test_scheme_hodge.py'
+      - 'docs/portfolio/SCHEME_HODGE.md'
+      - 'mathos/research/elliptic_galois.py'
+      - 'mathos/research/modular_hecke.py'
+      - 'mathos/research/padic_iwasawa.py'
+      - 'tests/test_modular_iwasawa.py'
+      - 'docs/portfolio/MODULAR_IWASAWA.md'
+      - 'mathos/research/canonical_heights.py'
+      - 'mathos/research/rank_one_saturation.py'
+      - 'mathos/research/refined_bsd.py'
+      - 'tests/test_refined_bsd.py'
+      - 'docs/portfolio/REFINED_BSD.md'
+      - 'mathos/research/split_two_descent.py'
+      - 'mathos/research/elliptic_torsion_extensions.py'
+      - 'mathos/research/congruent_lfunction.py'
+      - 'tests/test_arithmetic_descent.py'
+      - 'docs/portfolio/ARITHMETIC_DESCENT.md'
+      - 'mathos/research/xi_zero_isolation.py'
+      - 'mathos/research/prime_zero_explicit.py'
+      - 'mathos/research/weil_li_forms.py'
+      - 'tests/test_zero_distribution.py'
+      - 'docs/portfolio/ZERO_DISTRIBUTION.md'
+      - 'mathos/research/theta_gamma.py'
+      - 'mathos/research/completed_xi.py'
+      - 'mathos/research/xi_li_determinant.py'
+      - 'tests/test_completed_xi.py'
+      - 'docs/portfolio/COMPLETED_XI.md'
+      - 'mathos/research/zeta_rectangles.py'
+      - 'mathos/research/zeta_winding.py'
+      - 'mathos/research/zeta_prime_side.py'
+      - 'mathos/research/zeta_li_spectral.py'
+      - 'tests/test_analytic_zeta.py'
+      - 'docs/portfolio/ANALYTIC_ZETA.md'
+      - 'mathos/research/projective_probability.py'
+      - 'mathos/research/distributional_gaussian.py'
+      - 'mathos/research/os_limit_forms.py'
+      - 'tests/test_projective_os.py'
+      - 'docs/portfolio/PROJECTIVE_OS.md'
+      - 'mathos/research/compact_heat_kernel.py'
+      - 'mathos/research/planar_heat_gauge.py'
+      - 'mathos/research/running_coupling.py'
+      - 'tests/test_weak_coupling.py'
+      - 'docs/portfolio/WEAK_COUPLING.md'
+      - 'mathos/research/compact_haar_characters.py'
+      - 'mathos/research/planar_nonabelian_gauge.py'
+      - 'mathos/research/gauge_strong_coupling.py'
+      - 'tests/test_nonabelian_haar.py'
+      - 'docs/portfolio/NONABELIAN_HAAR.md'
+      - 'mathos/research/euclidean_gaussian.py'
+      - 'mathos/research/z2_gauge_measure.py'
+      - 'mathos/research/euclidean_scaling.py'
+      - 'tests/test_euclidean_gauge.py'
+      - 'docs/portfolio/EUCLIDEAN_GAUGE.md'
+      - 'mathos/research/unbounded_spectral.py'
+      - 'mathos/research/operator_states.py'
+      - 'mathos/research/quantum_transfer.py'
+      - 'tests/test_spectral_quantum.py'
+      - 'docs/portfolio/SPECTRAL_QUANTUM.md'
+      - 'mathos/research/critical_fourier.py'
+      - 'mathos/research/ns_critical_space.py'
+      - 'mathos/research/ns_frequency_regularity.py'
+      - 'tests/test_scale_critical.py'
+      - 'docs/portfolio/SCALE_CRITICAL.md'
+      - 'mathos/research/ns_local_energy.py'
+      - 'mathos/research/ns_h1_regularity.py'
+      - 'mathos/research/pde_energy_stability.py'
+      - 'tests/test_pde_energy_regularity.py'
+      - 'docs/portfolio/PDE_ENERGY_REGULARITY.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -316,6 +354,15 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_global_geometry.py' -v
       - run: python -m unittest discover -s tests -p 'test_geometric_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_concentration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_cascade.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_multiscale.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
+      - run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_natural_invariants.py' -v
       - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
       - run: python -m unittest discover -s tests -p 'test_scale_critical.py' -v
       - run: python -m unittest discover -s tests -p 'test_spectral_quantum.py' -v
@@ -348,6 +395,18 @@ jobs:
           cd "$RUNNER_TEMP/mathlib4"
           lake exe cache get
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay integrated research acceleration contracts
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
+      - name: Replay synthesized natural weighted invariants
+        run: python -m unittest discover -s tests -p 'test_natural_invariants.py' -v
+      - name: Replay generic invariant and conditional Cauchy contracts
+        run: |
+          set -o pipefail
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/formal/ResearchAcceleration.lean" | tee "$RUNNER_TEMP/acceleration-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/acceleration-axioms.log"; then exit 1; fi
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
@@ -552,6 +611,37 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/critical-limits-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/critical-limits-axioms.log"; then exit 1; fi
+
+      - name: Replay critical and concentration inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCritical.lean"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSConcentration.lean"
+
+      - name: Replay spectral transfer and dynamic tail inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSCascade.lean"
+
+      - name: Replay multiscale and recurrence inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSMultiscale.lean"
+
+      - name: Replay localized scaling and backward-profile inequalities
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSLocalized.lean"
+
+      - name: Replay partial regularity arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPartialRegularity.lean"
+
+      - name: Replay pressure decomposition and decay arithmetic contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSPressureDecay.lean"
 
       - name: Replay PDE energy and regularity contracts
         run: |
