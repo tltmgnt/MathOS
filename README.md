@@ -712,6 +712,23 @@ proof of pressure integrability and vanishing local approximation
 defects. The conditional analytic limit argument is not fully
 kernel refined. New CI is pending.
 
+## Divergence-preserving mollified evolution and suitable approximation
+
+The [mollified evolution engine](docs/portfolio/NS_MOLLIFIED.md)
+implements exact rational resolvent smoothing, projected ODE Taylor
+proposals, mixed-advection pressure reconstruction and local energy
+balances. It derives a quantitative inverse-cutoff local defect bound
+for exact regularized Galerkin trajectories at fixed regularization,
+and a vanishing smoothing error under uniform energy budgets. The
+documented ordered limits connect these estimates to the classical
+periodic suitable weak existence argument, with explicit analytic
+dependencies. Five scoped Mathlib contracts cover scalar estimates.
+
+No fixed application-level degree, frequency, cutoff or regularization
+resolution ceiling is imposed. General Sobolev and Lp pressure
+theorems, infinite limit extraction and full formal refinement remain
+outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
