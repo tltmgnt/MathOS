@@ -23,7 +23,8 @@ theorem low_mode_no_alias (k n s : ℤ) (hk : 0 ≤ k)
     have hp : 0 < |m| := abs_pos.mpr hm0
     omega
   have hn0 : 0 ≤ n := by omega
-  have hb : n ≤ n*|m| := by nlinarith
+  have hb : n ≤ n*|m| := by
+    simpa using mul_le_mul_of_nonneg_left hm1 hn0
   rw [hm, abs_mul, abs_of_nonneg hn0] at hs
   omega
 
