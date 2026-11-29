@@ -911,6 +911,24 @@ documented, not fully kernel refined. Multivariate quantifier
 elimination and arbitrary-data regularity remain outstanding.
 New CI is pending.
 
+## Bivariate cylindrical algebraic decomposition
+
+The [bivariate CAD engine](docs/portfolio/BIVARIATE_CAD.md)
+projects exact rational-function Euclidean operations and resultants
+onto the outer real variable, then lifts over rational and algebraic
+base samples using ordered exact field arithmetic and Sturm counts.
+It handles degree drops and nullification at exceptional base roots,
+all four two-variable quantifier combinations, and constrained
+nonnegativity with algebraic counterexamples. The verifier replays
+supplied base and fiber root covers.
+
+Seven regression cases and six scoped Mathlib contracts are included.
+No fixed application-level degree, coefficient size or precision cap
+is imposed. The classical projection and lifting argument is documented,
+not fully kernel refined. General higher-dimensional CAD, free
+parameters and continuum PDE integration remain outstanding.
+New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
