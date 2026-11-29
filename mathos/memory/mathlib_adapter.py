@@ -29,6 +29,7 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
     "TopologicalSpace", "Continuous", "MeasurableSpace", "Measurable",
     "MeasureTheory.Measure", "CategoryTheory.Category",
     "HAdd.hAdd", "HMul.hMul", "HSub.hSub", "Neg.neg", "LE.le", "LT.lt",
+    "Nat.cast", "HDiv.hDiv", "HPow.hPow",
     "Set.Subset", "Set.inter", "Set.union",
     "Finset.range", "Finset.sum",
     "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
@@ -65,6 +66,41 @@ def contract(graph):
     return {"id": identity, "profile": PROFILE, "goal": goal}
 
 
+def _normalize_real_zero(text):
+    """Normalize the fixed real-zero syntax emitted by both reviewed renderers."""
+    return (text.replace("((_root_.«Nat».«cast» (0 : Nat)) : _root_.«Real»)", "(0 : ℝ)")
+                .replace("((Nat.cast (0 : Nat)) : Real)", "(0 : ℝ)")
+                .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
+
+
+def _generated_source(goal, proof):
+    # Keep the contract and the checked theorem's statement unchanged.
+    # The separate helper avoids elaborating a large tactic proof inside
+    # a simpa term. The kernel must verify both declarations and the bridge.
+    normalized = _normalize_real_zero(goal)
+    proof = _normalize_real_zero(proof)
+    # These machine-generated tactics deliberately support zero or many
+    # subgoals and alternative proof paths. Style warnings about a path
+    # not taken do not indicate a kernel error. Keep warningAsError and
+    # the axiom audit enabled; scope exceptions to generated declarations.
+    options = ("set_option maxHeartbeats 2000000 in\n"
+               "set_option linter.unusedVariables false in\n"
+               "set_option linter.unnecessarySeqFocus false in\n"
+               "set_option linter.unreachableTactic false in\n"
+               # An earlier tactic can solve the goal before a fallback runs.
+               "set_option linter.unusedTactic false in\n")
+    source = ("import Mathlib\nset_option autoImplicit false\n"
+              "set_option warningAsError true\nnamespace MathOSUMIR\n")
+    if normalized != goal:
+        source += (options + "private theorem generated : " + normalized
+                   + " := " + proof + "\n"
+                   + options + "theorem checked : " + goal
+                   + " := by\n  simpa only [Nat.cast_zero] using generated\n")
+    else:
+        source += options + "theorem checked : " + goal + " := " + proof + "\n"
+    return source + "end MathOSUMIR\n#print axioms " + THEOREM + "\n"
+
+
 def _source(goal, proof_term, strategy):
     if (proof_term is None) == (strategy is None):
         raise ValueError("specify exactly one proof term or strategy")
@@ -72,6 +108,10 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
+        if strategy == "normalize_numbers":
+            return _generated_source(goal, proof)
+        if strategy == "ring" and _normalize_real_zero(goal) != goal:
+            return _generated_source(goal, proof)
     else:
         proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)
     return ("import Mathlib\nset_option autoImplicit false\n"
@@ -114,11 +154,35 @@ def _environment(root, timeout):
                   "manifest_sha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check(graph, *, mathlib_root, proof_term=None, strategy=None, timeout=None):
+def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, root_cover=None, univariate_qe=None, polynomial_witness=None, dependent_strategy=None, timeout=None):
     if timeout is not None and (type(timeout) not in (int, float) or timeout <= 0):
         raise ValueError("invalid timeout")
     claim = contract(graph)
-    source = _source(claim["goal"], proof_term, strategy)
+    if preordering is None and root_cover is None and univariate_qe is None and polynomial_witness is None and dependent_strategy is None:
+        source = _source(claim["goal"], proof_term, strategy)
+    else:
+        if proof_term is not None or strategy is not None or sum(v is not None for v in (preordering,root_cover,univariate_qe,polynomial_witness,dependent_strategy))!=1:
+            raise ValueError("generated proof must be the sole recipe")
+        if dependent_strategy is not None:
+            from mathos.memory.kernel_dependent_strategies import translate
+            expected, proof = translate(dependent_strategy)
+        elif polynomial_witness is not None:
+            from mathos.memory.kernel_parameter_witnesses import translate
+            expected, proof = translate(polynomial_witness)
+        elif univariate_qe is not None:
+            from mathos.memory.kernel_univariate_qe import translate
+            expected, proof = translate(univariate_qe)
+        elif root_cover is not None:
+            from mathos.memory.kernel_root_cover import translate
+            if type(root_cover) is not dict or set(root_cover)!={"certificate","decision"}:
+                raise ValueError("invalid root cover recipe")
+            expected, proof = translate(root_cover["certificate"],root_cover["decision"])
+        else:
+            from mathos.memory.kernel_algebraic import translate
+            expected, proof = translate(preordering)
+        if expected != graph:
+            raise ValueError("algebraic certificate targets a different goal")
+        source = _generated_source(claim["goal"], proof)
     result = {**claim, "strategy": strategy,
               "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
               "semantic_review": "not_performed"}

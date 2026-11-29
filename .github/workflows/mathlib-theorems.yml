@@ -76,6 +76,38 @@ on:
       - 'mathos/research/real_algebraic_qe.py'
       - 'mathos/research/bivariate_cad.py'
       - 'mathos/research/recursive_real_cad.py'
+      - 'mathos/research/parameter_real_qe.py'
+      - 'mathos/research/constructive_real_strategies.py'
+      - 'mathos/research/persistent_real_cad.py'
+      - 'mathos/research/distributed_cad.py'
+      - 'mathos/memory/cad_research_memory.py'
+      - 'mathos/memory/kernel_algebraic.py'
+      - 'mathos/memory/kernel_root_cover.py'
+      - 'mathos/memory/kernel_univariate_qe.py'
+      - 'mathos/memory/kernel_parameter_witnesses.py'
+      - 'mathos/memory/kernel_dependent_strategies.py'
+      - 'tests/test_kernel_dependent_strategies.py'
+      - 'docs/portfolio/KERNEL_DEPENDENT_STRATEGIES.md'
+      - 'tests/test_kernel_parameter_witnesses.py'
+      - 'docs/portfolio/KERNEL_PARAMETER_WITNESSES.md'
+      - 'tests/test_kernel_univariate_qe.py'
+      - 'docs/portfolio/KERNEL_UNIVARIATE_QE.md'
+      - 'tests/test_kernel_root_cover.py'
+      - 'docs/portfolio/KERNEL_ROOT_COVER.md'
+      - 'tests/test_kernel_algebraic.py'
+      - 'docs/portfolio/KERNEL_ALGEBRAIC.md'
+      - 'tests/test_distributed_cad.py'
+      - 'formal/DistributedCAD.lean'
+      - 'docs/portfolio/DISTRIBUTED_CAD.md'
+      - 'tests/test_persistent_real_cad.py'
+      - 'formal/PersistentRealCAD.lean'
+      - 'docs/portfolio/PERSISTENT_REAL_CAD.md'
+      - 'tests/test_constructive_real_strategies.py'
+      - 'formal/ConstructiveRealStrategies.lean'
+      - 'docs/portfolio/CONSTRUCTIVE_REAL_STRATEGIES.md'
+      - 'tests/test_parameter_real_qe.py'
+      - 'formal/ParameterRealQE.lean'
+      - 'docs/portfolio/PARAMETER_REAL_QE.md'
       - 'tests/test_recursive_real_cad.py'
       - 'formal/RecursiveRealCAD.lean'
       - 'docs/portfolio/RECURSIVE_REAL_CAD.md'
@@ -467,6 +499,12 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_scheme_hodge.py' -v
       - run: python -m unittest discover -s tests -p 'test_derived_motives.py' -v
       - run: python -m unittest discover -s tests -p 'test_hodge_periods.py' -v
+      - run: python -m unittest discover -s tests -p 'test_parameter_real_qe.py' -v
+      - run: python -m unittest discover -s tests -p 'test_constructive_real_strategies.py' -v
+      - run: python -m unittest discover -s tests -p 'test_persistent_real_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_distributed_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_kernel_algebraic.py' -v
+      - run: python -m unittest discover -s tests -p 'test_kernel_root_cover.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -499,6 +537,12 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/formal/ResearchAcceleration.lean" | tee "$RUNNER_TEMP/acceleration-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/acceleration-axioms.log"; then exit 1; fi
+      - name: Replay generated real-root cover and existence proofs in the pinned kernel
+        run: python -m unittest discover -s tests -p 'test_kernel_root_cover.py' -v
+
+      - name: Replay generated algebraic certificates in the pinned kernel
+        run: python -m unittest discover -s tests -p 'test_kernel_algebraic.py' -v
+
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
@@ -942,3 +986,105 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/hodge-periods-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/hodge-periods-axioms.log"; then exit 1; fi
+
+      - name: Replay parameter region and strategy extraction contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/ParameterRealQE.lean"
+
+      - name: Replay constructive real strategy contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/ConstructiveRealStrategies.lean"
+
+      - name: Replay persistent CAD evidence assembly contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/PersistentRealCAD.lean"
+
+      - name: Replay distributed CAD evidence contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/DistributedCAD.lean"
+
+  algebraic-proof-replay:
+    # Independent of the expensive recursive CAD regression job.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate and validate univariate proof recipes
+        run: python -m unittest discover -s tests -p 'test_kernel_univariate_qe.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay quantified sign-cell proofs in the pinned kernel
+        run: python -m unittest discover -s tests -p 'test_kernel_univariate_qe.py' -v
+
+  parameter-witness-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate multivariate witness recipes
+        run: python -m unittest discover -s tests -p 'test_kernel_parameter_witnesses.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay generated multivariate witness proofs in pinned Mathlib
+        run: python -m unittest discover -s tests -p 'test_kernel_parameter_witnesses.py' -v
+
+  dependent-strategy-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate dependent strategy synthesis
+        run: python -m unittest discover -s tests -p 'test_kernel_dependent_strategies.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay generated alternating strategy proofs in pinned Mathlib
+        run: python -m unittest discover -s tests -p 'test_kernel_dependent_strategies.py' -v

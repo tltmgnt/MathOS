@@ -1241,6 +1241,165 @@ of the same CM elliptic curve (up to three factors). These are
 known mathematical families, not a general comparison theorem or
 a new case of the Hodge conjecture. No canonical claim is promoted.
 
+## Symbolic parameter elimination and quantified strategies
+
+The [parameter QE engine](docs/portfolio/PARAMETER_REAL_QE.md)
+extends recursive CAD with derivative-closed projection at free
+coordinate levels, extracts exact rational polynomial DNF descriptions
+of true and false parameter regions, and records cell-index witness
+and counterstrategy selectors. Exact rational parameter specialization
+produces fresh algebraic sample choices and replayable closed CAD.
+The earlier closed-sentence certificate version remains unchanged.
+
+Six regression cases and six scoped Mathlib contracts are included.
+No fixed application-level dimension, quantifier length, degree or
+precision ceiling is imposed; additional projection and finite
+resources remain costs. Full CAD and derivative-sign correctness
+are documented rather than kernel refined. Persistent checkpoints,
+general symbolic witness expressions and theorem/PDE integration
+remain outstanding. New CI is pending.
+
+## Constructive real algebraic witness strategies
+
+The [constructive strategy engine](docs/portfolio/CONSTRUCTIVE_REAL_STRATEGIES.md)
+replays parameter-QE certificates and executes dependent root and
+sector selectors at actual rational or algebraic coordinates.
+It accepts exact algebraic parameters and opponent moves, uses
+Sturm variations to locate their cells, reconstructs specialized
+witnesses and counterwitnesses, and checks terminal signs against
+the original formula. Portable partial plays can be replayed and
+resumed with additional opponent moves.
+
+Six regression cases and six scoped Mathlib contracts are included.
+No fixed application-level dimension, quantifier length, degree or
+precision ceiling is introduced. Full CAD and Sturm soundness are
+documented rather than kernel refined; new CI is pending. Persistent
+partial CAD construction and theorem/PDE integration remain outstanding.
+
+## Persistent real algebraic decomposition
+
+The [persistent CAD engine](docs/portfolio/PERSISTENT_REAL_CAD.md)
+stores projection levels and fiber stacks in a recoverable SQLite
+frontier. Local workers use expiring leases and fenced publication,
+with atomic child-task insertion. Reopening preserves completed work;
+closed and parameterized certificates are assembled and independently
+replayed before admission. A CLI exposes step, work, status and
+certificate operations.
+
+Six regression cases and six scoped Mathlib contracts are included.
+No fixed application-level task or search-step ceiling is introduced.
+Interrupted individual tasks may need recomputation. Cross-host
+execution, fine-grained isolation checkpoints and automatic theorem
+memory admission remain outstanding. New CI is pending.
+
+## Portable distributed CAD evidence and research memory
+
+The [distributed CAD engine](docs/portfolio/DISTRIBUTED_CAD.md)
+exports content-addressed mathematical task packages for independent
+workers, replays contributions against coordinator-owned dependencies,
+and supports lease renewal and portable interval-level Sturm isolation
+checkpoints. Replayed closed and parameter CAD evidence can be stored
+and exchanged alongside existing theorem memory, with optional
+independently replayed kernel-theorem context bundles. CAD evidence
+remains explicitly domain-replayed, not kernel-checked.
+
+Six regression cases and six scoped Mathlib contracts are included.
+There is no fixed application-level task, isolation-step or record
+ceiling. Authenticated transport, projection-internal checkpoints and
+automatic CAD-to-Lean proof translation remain outstanding. New CI
+is pending.
+
+## Kernel-checked algebraic certificate translation
+
+The [algebraic proof translator](docs/portfolio/KERNEL_ALGEBRAIC.md)
+converts replayed rational preordering certificates into exact
+universally quantified real polynomial implications and generated
+Mathlib proofs. It checks weighted-square positivity, constraint
+products and the target polynomial identity through the pinned
+kernel before theorem-memory admission, preserving portable recipe
+replay. Individual Sturm recurrence identities and rational endpoint
+signs translate to separate checked theorem obligations.
+
+Four ordinary regression cases and two actual-kernel integration
+cases are included; new CI is pending. No fixed application-level
+degree, dimension or chain-length ceiling is introduced, but proof
+size and kernel resources remain constraints. Full Sturm root-count
+soundness, CAD truth translation, explicit proof-term composition
+and continuum PDE refinement remain outstanding.
+
+## Proof-producing real-root isolation
+
+The [root-cover proof generator](docs/portfolio/KERNEL_ROOT_COVER.md)
+uses Sturm isolation to propose intervals and generates independent
+Lean proofs of repeated-root set equivalence, strict Bernstein signs
+on gaps and rays, root existence by continuity and the intermediate
+value theorem, and uniqueness by polynomial divided differences.
+The root_cover recipe targets exact real root-cover propositions
+or root-existence decisions and admits them only after pinned
+kernel verification. Portable theorem replay is preserved.
+
+Five ordinary regressions and one actual-kernel integration test
+are included; new CI is pending. No fixed application-level degree,
+root-count or refinement ceiling is introduced, but finite resources
+remain constraints. General Sturm variation formalization, arbitrary
+Boolean sign-formula translation and recursive CAD kernel refinement
+remain outstanding.
+
+## Proof-producing univariate quantifier elimination
+
+The [univariate proof generator](docs/portfolio/KERNEL_UNIVARIATE_QE.md)
+extends root-cover evidence to closed existential and universal
+rational polynomial sign formulas. It generates exact factor
+identities, strict Bernstein signs at isolated roots, root-free
+sector sign proofs by continuity, and exhaustive or witnessed
+Boolean decisions. The reviewed univariate_qe recipe binds the
+original mathematical proposition and requires pinned kernel
+verification before portable theorem-memory admission.
+
+Four ordinary regression methods and one actual-kernel integration
+method are included, with an independent pinned CI job. New CI is
+pending. No fixed application-level degree, root-count or refinement
+ceiling is imposed; finite computational and proof resources remain.
+Multivariate and parameterized QE kernel translation remain outstanding.
+
+## Proof-producing multivariate implications and polynomial witnesses
+
+The [polynomial witness proof generator](docs/portfolio/KERNEL_PARAMETER_WITNESSES.md)
+translates arbitrary finite-dimensional DNF implication obligations
+into exact rational preordering refutations, including inverse-variable
+encodings of strict inequalities and disequalities. It certifies
+proposed parameterized existential equivalences using a forward
+implication and a polynomial witness tuple for each guard clause.
+The polynomial_witness recipe binds the original proposition to
+generated Lean proofs and requires pinned kernel replay for portable
+theorem-memory admission.
+
+Four ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI remains pending.
+No fixed application-level dimension, degree or branch-count ceiling
+is introduced; certificate search need not terminate. General CAD
+kernel refinement, automatic guard/witness discovery, algebraic
+witness functions and alternating quantified proofs remain outstanding.
+
+## Autonomous dependent polynomial strategy synthesis
+
+The [dependent strategy engine](docs/portfolio/KERNEL_DEPENDENT_STRATEGIES.md)
+constructs guarded positive and negative strategies for arbitrary
+finite alternating real quantifier sequences, with polynomial moves
+depending only on free parameters and earlier opponent coordinates.
+It extracts equality-derived witness proposals, dovetails rational
+polynomial tables and terminal refutation searches, and generates
+exact Lean proof recipes for the original quantified proposition
+or negated suffix. The dependent_strategy recipe requires pinned
+kernel replay before portable theorem-memory admission.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI remains pending.
+No fixed application-level quantifier length, degree or coefficient
+height ceiling is imposed. Search need not terminate. General algebraic
+root witnesses, automatic guard discovery, persistent strategy search
+and full CAD kernel refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

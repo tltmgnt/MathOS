@@ -55,7 +55,7 @@ def _rank_indicators(f,n):
     return out
 
 
-def _project(fs,n):
+def _project(fs,n,*,legacy=False):
     """Projection robust to nullification on positive-dimensional cells."""
     unique={}
     def add(f):
@@ -70,7 +70,19 @@ def _project(fs,n):
     # Pair products track collisions between distinct input root sets.
     # Products with y-constant factors cannot add a root or collision.
     moving=[f for f in active if any(k[-1] for k in f)]
-    for f in active+[p.mul(f,g) for f,g in combinations(moving,2)]:
+    # For affine fibers, individual coefficients determine degree drops
+    # and the determinant of each pair determines equality of their roots.
+    # Pair products and their quadratic Bezout indicators are redundant
+    # in this case and can cause a combinatorial blow-up at lower levels.
+    # Keep the old projection available for replay of existing certificates.
+    affine=not legacy and all(max(k[-1] for k in f)==1 for f in moving)
+    if affine:
+        for f,g in combinations(moving,2):
+            F,G=_coefficients(f),_coefficients(g)
+            add(p.add(p.mul(F.get(1,{}),G.get(0,{})),
+                      p.scale(p.mul(F.get(0,{}),G.get(1,{})),-1)))
+    pairs=[] if affine else [p.mul(f,g) for f,g in combinations(moving,2)]
+    for f in active+pairs:
         coeff=_coefficients(f)
         for q in coeff.values():
             add(q)
@@ -230,17 +242,67 @@ def _specialize(f,coordinates):
     return {j:z for j,z in out.items() if z}
 
 
-def _build(polynomials,formula,quantifiers,bits,provided=None):
+def _derivative_closure(fs,d):
+    """Preserve input order and append all nonzero last-variable derivatives."""
+    out=list(fs)
+    seen={tuple(sorted(f.items())) for f in fs}
+    for f in fs:
+        while f:
+            f=p.derivative(f,d-1)
+            key=tuple(sorted(f.items()))
+            if f and key not in seen:
+                seen.add(key)
+                out.append(f)
+    return out
+
+
+def _root_sample(fiber, signs, l, r, depth):
+    """Use the smallest nonzero fiber factor vanishing at the isolated root.
+
+    The union is squarefree and the interval contains exactly one union root,
+    so any nonzero factor with sign zero selects the same root. A linear
+    factor gives the root exactly in the existing coefficient field; no
+    artificial algebraic extension is needed.
+    """
+    candidates=[f for f,sign in zip(fiber,signs) if f and sign==0]
+    if not candidates:
+        raise ArithmeticError("union root has no vanishing fiber factor")
+    f=min(candidates,key=lambda g:max(g))
+    if max(f)==1:
+        value=-f.get(0,Q(0))/f[1]
+        if not l<value<r:
+            raise ArithmeticError("linear root outside isolated interval")
+        return value
+    field=_Tower(a._squarefree(f),l,r,depth)
+    return field.make({1:Q(1)})
+
+
+def _build(polynomials,formula,quantifiers,bits,provided=None,*,derivative_levels=0):
     if (type(quantifiers) is not list or not quantifiers or
             any(q not in ("exists","forall") for q in quantifiers) or type(polynomials) is not list):
         raise ValueError("nonempty ordered real quantifier list required")
     a._bits(bits)
     n=len(quantifiers)
+    if type(derivative_levels) is not int or not 0<=derivative_levels<n:
+        raise ValueError("derivative levels must be a proper initial segment")
     fs=[p.read(f,n) for f in polynomials]
     a._formula(formula,len(fs))
     levels=[fs]
     for d in range(n,1,-1):
-        levels.append(_project(levels[-1],d))
+        lower=_project(levels[-1],d)
+        if d-1<=derivative_levels:
+            lower=_derivative_closure(lower,d-1)
+        if provided is not None:
+            # Recompute either exact projection rule, never trust supplied
+            # projection polynomials. This also supports old checkpoints.
+            expected=provided["projection"][d-2]
+            if [p.rows(f,True) for f in lower]!=expected:
+                lower=_project(levels[-1],d,legacy=True)
+                if d-1<=derivative_levels:
+                    lower=_derivative_closure(lower,d-1)
+                if [p.rows(f,True) for f in lower]!=expected:
+                    raise ValueError("projection level mismatch")
+        levels.append(lower)
     levels.reverse()
     # Flat stack table, indexed by paths of cell indices.
     # Iterative traversal avoids a recursion ceiling in CAD construction.
@@ -275,8 +337,7 @@ def _build(polynomials,formula,quantifiers,bits,provided=None):
             else:
                 if c["kind"]=="root":
                     l,r=intervals[c["index"]]
-                    field=_Tower(u,l,r,d+1)
-                    value=field.make({1:Q(1)})
+                    value=_root_sample(fiber,c["signs"],l,r,d+1)
                 else:
                     value=unpack(c["sample"])
                 children.append((path+(i,),x+(value,)))
@@ -289,13 +350,17 @@ def _build(polynomials,formula,quantifiers,bits,provided=None):
             for i,c in enumerate(s["cells"]):
                 c["truth"]=by_path[path+(i,)]["truth"]
         s["truth"]=b._truth(s["cells"],quantifiers[len(path)])
-    return {"version":"recursive-real-cad/v1","dimension":n,
+    result={"version":"recursive-real-cad/v1","dimension":n,
             "polynomials":[p.rows(f,True) for f in fs],
             "projection":[[p.rows(f,True) for f in level] for level in levels[:-1]],
             "formula":[[atom[:] for atom in clause] for clause in formula],
             "quantifiers":quantifiers[:],"bits":bits,"stacks":stacks,
             "truth":by_path[()]["truth"],
             "scope":"closed_rational_real_polynomial_sentences"}
+    if derivative_levels:
+        result["version"]="recursive-real-cad/derivative-v1"
+        result["derivative_levels"]=derivative_levels
+    return result
 
 
 def decide(polynomials,formula,quantifiers,bits=8):
