@@ -66,6 +66,12 @@ on:
       - 'formal/CriticalLimits.lean'
       - 'formal/PDEEnergy.lean'
       - 'formal/ScaleCritical.lean'
+      - 'formal/SpectralQuantum.lean'
+      - 'mathos/research/unbounded_spectral.py'
+      - 'mathos/research/operator_states.py'
+      - 'mathos/research/quantum_transfer.py'
+      - 'tests/test_spectral_quantum.py'
+      - 'docs/portfolio/SPECTRAL_QUANTUM.md'
       - 'mathos/research/critical_fourier.py'
       - 'mathos/research/ns_critical_space.py'
       - 'mathos/research/ns_frequency_regularity.py'
@@ -232,6 +238,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
       - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
       - run: python -m unittest discover -s tests -p 'test_scale_critical.py' -v
+      - run: python -m unittest discover -s tests -p 'test_spectral_quantum.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -468,3 +475,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/scale-critical-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/scale-critical-axioms.log"; then exit 1; fi
+
+      - name: Replay spectral quantum contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/SpectralQuantum.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spectral-quantum-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/spectral-quantum-axioms.log"; then exit 1; fi
