@@ -278,6 +278,104 @@ on:
       - 'tests/test_mathlib_adapter.py'
       - 'docs/portfolio/MATHLIB_THEOREM_LIBRARY.md'
       - '.github/workflows/mathlib-theorems.yml'
+      - 'formal/PDEEnergy.lean'
+      - 'formal/ScaleCritical.lean'
+      - 'formal/SpectralQuantum.lean'
+      - 'formal/EuclideanGauge.lean'
+      - 'formal/NonabelianHaar.lean'
+      - 'formal/HeatKernelScaling.lean'
+      - 'formal/ProjectiveOS.lean'
+      - 'formal/AnalyticZeta.lean'
+      - 'formal/CompletedXi.lean'
+      - 'formal/ZeroDistribution.lean'
+      - 'formal/DescentLFunctions.lean'
+      - 'formal/RefinedBSD.lean'
+      - 'formal/ModularIwasawa.lean'
+      - 'formal/SchemeHodge.lean'
+      - 'formal/DerivedMotives.lean'
+      - 'formal/HodgePeriods.lean'
+      - 'mathos/research/mixed_tate_filtrations.py'
+      - 'mathos/research/projective_k0.py'
+      - 'mathos/research/elliptic_periods.py'
+      - 'mathos/research/cm_elliptic_cycles.py'
+      - 'tests/test_hodge_periods.py'
+      - 'docs/portfolio/HODGE_PERIODS.md'
+      - 'mathos/research/derived_complexes.py'
+      - 'mathos/research/filtered_spectral.py'
+      - 'mathos/research/chow_correspondences.py'
+      - 'tests/test_derived_motives.py'
+      - 'docs/portfolio/DERIVED_MOTIVES.md'
+      - 'mathos/research/scheme_localization.py'
+      - 'mathos/research/projective_cech.py'
+      - 'mathos/research/chow_lefschetz.py'
+      - 'tests/test_scheme_hodge.py'
+      - 'docs/portfolio/SCHEME_HODGE.md'
+      - 'mathos/research/elliptic_galois.py'
+      - 'mathos/research/modular_hecke.py'
+      - 'mathos/research/padic_iwasawa.py'
+      - 'tests/test_modular_iwasawa.py'
+      - 'docs/portfolio/MODULAR_IWASAWA.md'
+      - 'mathos/research/canonical_heights.py'
+      - 'mathos/research/rank_one_saturation.py'
+      - 'mathos/research/refined_bsd.py'
+      - 'tests/test_refined_bsd.py'
+      - 'docs/portfolio/REFINED_BSD.md'
+      - 'mathos/research/split_two_descent.py'
+      - 'mathos/research/elliptic_torsion_extensions.py'
+      - 'mathos/research/congruent_lfunction.py'
+      - 'tests/test_arithmetic_descent.py'
+      - 'docs/portfolio/ARITHMETIC_DESCENT.md'
+      - 'mathos/research/xi_zero_isolation.py'
+      - 'mathos/research/prime_zero_explicit.py'
+      - 'mathos/research/weil_li_forms.py'
+      - 'tests/test_zero_distribution.py'
+      - 'docs/portfolio/ZERO_DISTRIBUTION.md'
+      - 'mathos/research/theta_gamma.py'
+      - 'mathos/research/completed_xi.py'
+      - 'mathos/research/xi_li_determinant.py'
+      - 'tests/test_completed_xi.py'
+      - 'docs/portfolio/COMPLETED_XI.md'
+      - 'mathos/research/zeta_rectangles.py'
+      - 'mathos/research/zeta_winding.py'
+      - 'mathos/research/zeta_prime_side.py'
+      - 'mathos/research/zeta_li_spectral.py'
+      - 'tests/test_analytic_zeta.py'
+      - 'docs/portfolio/ANALYTIC_ZETA.md'
+      - 'mathos/research/projective_probability.py'
+      - 'mathos/research/distributional_gaussian.py'
+      - 'mathos/research/os_limit_forms.py'
+      - 'tests/test_projective_os.py'
+      - 'docs/portfolio/PROJECTIVE_OS.md'
+      - 'mathos/research/compact_heat_kernel.py'
+      - 'mathos/research/planar_heat_gauge.py'
+      - 'mathos/research/running_coupling.py'
+      - 'tests/test_weak_coupling.py'
+      - 'docs/portfolio/WEAK_COUPLING.md'
+      - 'mathos/research/compact_haar_characters.py'
+      - 'mathos/research/planar_nonabelian_gauge.py'
+      - 'mathos/research/gauge_strong_coupling.py'
+      - 'tests/test_nonabelian_haar.py'
+      - 'docs/portfolio/NONABELIAN_HAAR.md'
+      - 'mathos/research/euclidean_gaussian.py'
+      - 'mathos/research/z2_gauge_measure.py'
+      - 'mathos/research/euclidean_scaling.py'
+      - 'tests/test_euclidean_gauge.py'
+      - 'docs/portfolio/EUCLIDEAN_GAUGE.md'
+      - 'mathos/research/unbounded_spectral.py'
+      - 'mathos/research/operator_states.py'
+      - 'mathos/research/quantum_transfer.py'
+      - 'tests/test_spectral_quantum.py'
+      - 'docs/portfolio/SPECTRAL_QUANTUM.md'
+      - 'mathos/research/critical_fourier.py'
+      - 'mathos/research/ns_critical_space.py'
+      - 'mathos/research/ns_frequency_regularity.py'
+      - 'tests/test_scale_critical.py'
+      - 'docs/portfolio/SCALE_CRITICAL.md'
+      - 'mathos/research/ns_local_energy.py'
+      - 'mathos/research/ns_h1_regularity.py'
+      - 'mathos/research/pde_energy_stability.py'
+      - 'tests/test_pde_energy_regularity.py'
+      - 'docs/portfolio/PDE_ENERGY_REGULARITY.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -353,6 +451,22 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_real_algebraic_qe.py' -v
       - run: python -m unittest discover -s tests -p 'test_bivariate_cad.py' -v
       - run: python -m unittest discover -s tests -p 'test_recursive_real_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
+      - run: python -m unittest discover -s tests -p 'test_scale_critical.py' -v
+      - run: python -m unittest discover -s tests -p 'test_spectral_quantum.py' -v
+      - run: python -m unittest discover -s tests -p 'test_euclidean_gauge.py' -v
+      - run: python -m unittest discover -s tests -p 'test_nonabelian_haar.py' -v
+      - run: python -m unittest discover -s tests -p 'test_weak_coupling.py' -v
+      - run: python -m unittest discover -s tests -p 'test_projective_os.py' -v
+      - run: python -m unittest discover -s tests -p 'test_analytic_zeta.py' -v
+      - run: python -m unittest discover -s tests -p 'test_completed_xi.py' -v
+      - run: python -m unittest discover -s tests -p 'test_zero_distribution.py' -v
+      - run: python -m unittest discover -s tests -p 'test_arithmetic_descent.py' -v
+      - run: python -m unittest discover -s tests -p 'test_refined_bsd.py' -v
+      - run: python -m unittest discover -s tests -p 'test_modular_iwasawa.py' -v
+      - run: python -m unittest discover -s tests -p 'test_scheme_hodge.py' -v
+      - run: python -m unittest discover -s tests -p 'test_derived_motives.py' -v
+      - run: python -m unittest discover -s tests -p 'test_hodge_periods.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -700,3 +814,131 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/RecursiveRealCAD.lean"
+
+      - name: Replay PDE energy and regularity contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/PDEEnergy.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/pde-energy-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/pde-energy-axioms.log"; then exit 1; fi
+
+      - name: Replay scale-critical harmonic analysis contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ScaleCritical.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/scale-critical-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/scale-critical-axioms.log"; then exit 1; fi
+
+      - name: Replay spectral quantum contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/SpectralQuantum.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spectral-quantum-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/spectral-quantum-axioms.log"; then exit 1; fi
+
+      - name: Replay Euclidean gauge and continuum scaling contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/EuclideanGauge.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/euclidean-gauge-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/euclidean-gauge-axioms.log"; then exit 1; fi
+
+      - name: Replay nonabelian Haar and cluster contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/NonabelianHaar.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-haar-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-haar-axioms.log"; then exit 1; fi
+
+      - name: Replay compact heat kernel scaling contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/HeatKernelScaling.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/heat-kernel-scaling-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/heat-kernel-scaling-axioms.log"; then exit 1; fi
+
+      - name: Replay projective probability and reflection-limit contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ProjectiveOS.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/projective-os-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/projective-os-axioms.log"; then exit 1; fi
+
+      - name: Replay analytic zeta contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/AnalyticZeta.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/analytic-zeta-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/analytic-zeta-axioms.log"; then exit 1; fi
+
+      - name: Replay completed xi and functional symmetry contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/CompletedXi.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/completed-xi-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/completed-xi-axioms.log"; then exit 1; fi
+
+      - name: Replay zero distribution and positivity contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ZeroDistribution.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/zero-distribution-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/zero-distribution-axioms.log"; then exit 1; fi
+
+      - name: Replay split descent and L-function contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/DescentLFunctions.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/descent-lfunctions-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/descent-lfunctions-axioms.log"; then exit 1; fi
+
+      - name: Replay refined BSD invariant contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/RefinedBSD.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/refined-bsd-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/refined-bsd-axioms.log"; then exit 1; fi
+
+      - name: Replay modular Galois and Iwasawa contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ModularIwasawa.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/modular-iwasawa-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/modular-iwasawa-axioms.log"; then exit 1; fi
+
+      - name: Replay scheme and Hodge ring contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/SchemeHodge.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/scheme-hodge-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/scheme-hodge-axioms.log"; then exit 1; fi
+
+      - name: Replay derived and motivic contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/DerivedMotives.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/derived-motives-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/derived-motives-axioms.log"; then exit 1; fi
+
+      - name: Replay Hodge filtration and period contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/HodgePeriods.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/hodge-periods-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/hodge-periods-axioms.log"; then exit 1; fi
