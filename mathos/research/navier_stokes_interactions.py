@@ -298,18 +298,19 @@ def closure_search(initial,viscosity):
     basis=[cont._rows(g) for d,g in sorted(shells.items())]
     while True:
         c=invariant_subspace(basis,initial,viscosity)
-        # Return independent copies: a consumer may edit yielded objects.
+        # Extract the next independent vector before yielding mutable evidence.
+        next_vector=None
+        if c["failed_checks"]:
+            failure=c["checks"][c["failed_checks"][0]]
+            next_vector=_unpack_field(failure["outside_span"])
         yield c
-        if not c["failed_checks"]:
+        if next_vector is None:
             return
-        # Recompute after yielding, so consumer mutation cannot alter search.
-        c=invariant_subspace(basis,initial,viscosity)
-        failure=c["checks"][c["failed_checks"][0]]
-        basis.append(_unpack_field(failure["outside_span"]))
+        basis.append(next_vector)
 
 
 def assess_strategy(initial,viscosity,order,steps,*,horizon=None,base_step=1,bits=64):
-    """Opt-in exact heat/finite-span route before directional fallback."""
+    """Opt-in exact heat/finite-span route after directional assessment."""
     base=anis.assess_strategy(initial,viscosity,order,steps,horizon=horizon,
                               base_step=base_step,bits=bits)
     status=base["status"]
