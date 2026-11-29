@@ -1107,6 +1107,26 @@ height ceiling is imposed. Search need not terminate. General algebraic
 root witnesses, automatic guard discovery, persistent strategy search
 and full CAD kernel refinement remain outstanding.
 
+## Autonomous implicit algebraic root strategy synthesis
+
+The [implicit root strategy engine](docs/portfolio/KERNEL_IMPLICIT_ROOT_STRATEGIES.md)
+extends dependent polynomial moves with square roots and bracketed
+roots of arbitrary rational polynomials. It proves move totality
+from the actual earlier graph constraints and terminal correctness
+for every permitted root choice, generating Lean proofs via
+ordered-field arithmetic, square-root identities, continuity and
+the intermediate value theorem. Automatic candidate synthesis
+interleaves rational move descriptors and certificate search;
+replayed parameter CAD supplies guard suggestions. The
+implicit_root_strategy recipe requires pinned kernel replay.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI remains pending.
+No fixed application-level degree, quantifier count, coefficient
+height or bracket magnitude ceiling is introduced. Search may not
+terminate. General canonical algebraic choice, kernel-certified
+parameter partitions and full CAD refinement remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
