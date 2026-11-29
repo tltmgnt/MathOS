@@ -4,7 +4,6 @@ Track labels and dependency completion are scheduling metadata, not implications
 of a Millennium claim. Only the existing trusted kernel admits proof recipes.
 """
 import json
-from fractions import Fraction
 from math import lcm
 
 from mathos.memory.adaptive_research import AdaptiveResearch
@@ -43,14 +42,16 @@ def compactness_goal(energy, order, epsilon, certificate):
     a, b, c = (int(x*denominator) for x in (tail, rounding, eps*eps))
     nodes = [
         {"op": "const", "name": "Nat.add"},
-        {"op": "const", "name": "Nat.lt"},
+        {"op": "const", "name": "LE.le"},
+        {"op": "const", "name": "Nat.succ"},
         {"op": "nat", "value": a},
         {"op": "nat", "value": b},
         {"op": "nat", "value": c},
-        {"op": "app", "fn": 0, "args": [2, 3]},
-        {"op": "app", "fn": 1, "args": [5, 4]},
+        {"op": "app", "fn": 0, "args": [3, 4]},
+        {"op": "app", "fn": 2, "args": [6]},
+        {"op": "app", "fn": 1, "args": [7, 5]},
     ]
-    return {"nodes": nodes, "root": 6}
+    return {"nodes": nodes, "root": 8}
 
 
 def refine_compactness(memory, energy, order, epsilon, certificate):
@@ -85,7 +86,8 @@ def synthesize_bridges(memory, facts, rules, *, profile=INIT_PROFILE, budget):
         body = item["record"]
         if body["profile"] != profile:
             raise ValueError("cross-profile proof reuse is unsupported")
-        known[_contract(profile, body["graph"])["goal"]] = rid
+        if item["term"] is not None:
+            known[_contract(profile, body["graph"])["goal"]] = rid
     reviewed = []
     for rid in rules:
         item = memory.replay(rid)

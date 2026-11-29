@@ -41,7 +41,7 @@ class AccelerationTests(unittest.TestCase):
         bad["dimension"] += 1
         with self.assertRaises(ValueError):
             r.compactness_goal("3/7", 2, "1/3", bad)
-        self.assertEqual(r.compactness_goal(0, 3, 1, compactness(0, 3, 1))["root"], 6)
+        self.assertEqual(r.compactness_goal(0, 3, 1, compactness(0, 3, 1))["root"], 8)
 
     def test_gap_restart_and_request_binding(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -107,8 +107,12 @@ class AccelerationTests(unittest.TestCase):
             self.assertEqual(agenda.status(j), "open")
             self.assertEqual(agenda.accept(j, packet), "subgoal_checked")
             self.assertEqual(agenda.status(j), "subgoal_checked")
+            next_job = agenda.submit("Yang-Mills", "weak_compactness", events[0]["goal"], dependencies=[j])
+            self.assertEqual(agenda.step(actions=1)["status"], "subgoal_checked")
+            self.assertEqual(agenda.status(next_job), "subgoal_checked")
             central.quarantine(fact, "test dependency revocation")
             self.assertEqual(agenda.status(j), "stale")
+            self.assertEqual(agenda.status(next_job), "blocked")
         finally:
             central.close()
             worker.close()

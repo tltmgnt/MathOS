@@ -11,10 +11,10 @@ eight research problems are finished.
 | Python-to-Lean refinement | Exact compactness certificate radius inequality translated to a closed Nat goal, fresh admission/replay | Translation and full infinite-space theorem not kernel refined |
 | Cross-domain lemma synthesis | Forward chaining of caller-supplied, checked, explicit same-profile implications, with dependency-preserving composition | Automatic discovery of new domain bridges and higher-order inference |
 | Advanced independent benchmarks | Frozen external corpus runner with a whole-trial POSIX wall limit, proof replay and review packet | Independent advanced corpus, repeated resource-isolated measurements, actual external data |
-| Induction/invariants | Reviewed natural-number induction tactic in pinned Mathlib | General induction hypothesis/invariant discovery |
+| Induction/invariants | Reviewed natural-number induction tactic in pinned Mathlib | Generic invariant induction contract; automatic induction hypothesis/invariant discovery still open |
 | Automated gap resolution | Durable typed subgoal agenda linked to known TGA track/gap names, dependency gating and adaptive search | Semantic translation of prose gaps and actual sufficiency for canonical theorems |
 | Distributed memory | JSON requests and replay-gated portable proof exchange between independent stores | Network authentication, multi-host deployment, leases/replication consensus |
-| Continuum/compactness | Exact weighted Hilbert net-radius scalar link with input recomputation and tamper rejection | Arbitrary weak compactness, continuum PDE and nonlinear limit formalization |
+| Continuum/compactness | Exact weighted Hilbert net-radius scalar link with input recomputation and tamper rejection | A conditional Cauchy transfer contract for general pseudometric spaces; arbitrary weak compactness, PDE and nonlinear limit formalization remain open |
 | Independent review | Digest-bound handoff with exact corpus, results, replay and explicit unreviewed statuses | Actual independent reviewers, literature novelty, acceptance |
 
 ## Example: weighted net-radius refinement
@@ -91,3 +91,12 @@ MATHOS_TEST_LEAN=1 MATHOS_MATHLIB_ROOT=/path/to/mathlib4 python -m unittest disc
 CI runs both offline controls and actual kernel replay. No new theorem
 claim, independent benchmark performance, full refinement or Millennium
 solution is asserted. New CI must complete before verification is confirmed.
+
+## Operator CLI and general conditional contracts
+
+Use `python -m mathos.research.research_acceleration_cli --help` for file-based
+submit, request, solve, accept, status and step operations. Supply the central
+and remote worker database paths separately. The new formal/ResearchAcceleration.lean
+checks generic natural-step invariance and conditional Cauchy transfer in an
+arbitrary pseudometric space. Neither infers that a PDE family satisfies the
+required invariant or vanishing-error assumptions.

@@ -7,6 +7,8 @@ on:
       - 'mathos/memory/mathlib_adapter.py'
       - 'mathos/research/research_acceleration.py'
       - 'mathos/research/research_review.py'
+      - 'mathos/research/research_acceleration_cli.py'
+      - 'formal/ResearchAcceleration.lean'
       - 'tests/test_research_acceleration.py'
       - 'docs/portfolio/RESEARCH_ACCELERATION.md'
       - 'mathos/research/analytic_intervals.py'
@@ -280,6 +282,12 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
+      - name: Replay generic invariant and conditional Cauchy contracts
+        run: |
+          set -o pipefail
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/formal/ResearchAcceleration.lean" | tee "$RUNNER_TEMP/acceleration-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/acceleration-axioms.log"; then exit 1; fi
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
