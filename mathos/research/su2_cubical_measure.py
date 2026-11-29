@@ -23,7 +23,7 @@ def _data(shape,coefficient,cutoff):
     return P,c,piv,cg._span(K),hn.plaquette_words(shape)
 
 
-def _series(P,c,piv,span,words,insertions,cutoff,extra_words=()):
+def _series(shape,P,c,piv,span,words,insertions,cutoff,extra_words=()):
     b=0
     for j in insertions:
         b^=P[j][3]
@@ -47,7 +47,7 @@ def _series(P,c,piv,span,words,insertions,cutoff,extra_words=()):
             tail+=(2*c)**n*2**degree
         else:
             rows=[words[i] for i in range(len(P)) if s>>i&1]+[words[i] for i in insertions]+list(extra_words)
-            v,_=hn._integral(rows)
+            v,_=hn._integral(rows,shape)
             if abs(v)>2**len(rows):
                 raise ArithmeticError("Haar network exceeds character bound")
             sums[n]+=v
@@ -65,12 +65,12 @@ def measure(shape,coefficient,insertions=None,cutoff=6):
     if (type(insertions) is not list or len(insertions)>2
             or any(type(i) is not int or not 0<=i<len(P) for i in insertions)):
         raise ValueError("at most two valid plaquette trace insertions required")
-    Z,z,e=_series(P,c,piv,span,words,[],cutoff)
+    Z,z,e=_series(shape,P,c,piv,span,words,[],cutoff)
     lo=max((1-2*c)**len(P),z-e)
     hi=z+e
     if not 0<lo<=hi:
         raise ArithmeticError("partition enclosure invalid")
-    N,v,d=_series(P,c,piv,span,words,insertions,cutoff)
+    N,v,d=(Z,z,e) if not insertions else _series(shape,P,c,piv,span,words,insertions,cutoff)
     ratios=[a/b for a in (v-d,v+d) for b in (lo,hi)]
     lower=max(-2**len(insertions),min(ratios))
     upper=min(2**len(insertions),max(ratios))
@@ -143,13 +143,13 @@ def rectangle(shape,coefficient,direction,cutoff=2):
     wa=shift(w,0)
     word=[ix[v,0],ix[a,0],ix[b,direction],-ix[wa,0],-ix[w,0],-ix[v,direction]]
     hn._validate(shape,[word])
-    Z,z,e=_series(P,c,piv,span,words,[],cutoff)
+    Z,z,e=_series(shape,P,c,piv,span,words,[],cutoff)
     lo,hi=max((1-2*c)**len(P),z-e),z+e
     if not 0<lo<=hi:
         raise ArithmeticError("partition enclosure invalid")
     moments=[]
     for k in (1,2):
-        N,v,d=_series(P,c,piv,span,words,[],cutoff,[word]*k)
+        N,v,d=_series(shape,P,c,piv,span,words,[],cutoff,[word]*k)
         vals=[a/b for a in (v-d,v+d) for b in (lo,hi)]
         interval=(max(-2 if k==1 else 0,min(vals)),min(2**k,max(vals)))
         if interval[0]>interval[1]:
