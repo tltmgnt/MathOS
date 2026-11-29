@@ -351,7 +351,7 @@ def proof(graph,kind,subject,ids,names,bodies):
         return "exact "+term
     # Finite quantified propositions over explicit lookups have decidable
     # instances. No native_decide, sorry, or caller-provided proof source.
-    return "first | decide | (simp only [Fin.forall_fin_succ, Fin.exists_fin_succ]; decide)"
+    return "first | decide | (simp [Fin.forall_fin_succ, Fin.exists_fin_succ] <;> decide) | (norm_num [Fin.forall_fin_succ, Fin.exists_fin_succ] <;> decide)"
 
 
 def recipe(kind,subject,ids):
