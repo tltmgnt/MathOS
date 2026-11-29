@@ -53,6 +53,16 @@ def _dependencies(recipe):
     if type(recipe) is not dict:
         raise ValueError("invalid proof recipe")
     kind = recipe.get("kind")
+    if kind == "dependent_strategy" and set(recipe) == {"kind", "certificate"}:
+        return []
+    if kind == "polynomial_witness" and set(recipe) == {"kind", "certificate"}:
+        return []
+    if kind == "univariate_qe" and set(recipe) == {"kind", "certificate"}:
+        return []
+    if kind == "root_cover" and set(recipe) == {"kind", "certificate", "decision"} and type(recipe["decision"]) is bool:
+        return []
+    if kind == "preordering" and set(recipe) == {"kind", "certificate"}:
+        return []
     if kind == "term" and set(recipe) == {"kind", "term"}:
         return []
     if kind == "strategy" and set(recipe) == {"kind", "strategy"}:
@@ -195,7 +205,11 @@ class ReplayFailure(RuntimeError):
     """A replay attempt was not kernel checked; never a refutation."""
     def __init__(self, report):
         self.report = report
-        super().__init__("theorem replay: " + report.get("status", "unknown"))
+        message = "theorem replay: " + report.get("status", "unknown")
+        diagnostic = report.get("diagnostic")
+        if diagnostic:
+            message += "\n" + str(diagnostic)
+        super().__init__(message)
 
 
 class TheoremMemory:
@@ -272,8 +286,49 @@ class TheoremMemory:
                 _construction(recipe, resolved) if kind == "construct" else
                 _specialization(recipe, resolved) if kind == "specialize" else
                 _equality_composition(recipe, resolved) if kind in ("congruence", "transitivity") else None)
-        kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
-                  else {"proof_term": term})
+        if kind == "dependent_strategy":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("dependent strategy requires pinned Mathlib")
+            from mathos.memory.kernel_dependent_strategies import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("dependent strategy certificate targets a different goal")
+            kwargs = {"dependent_strategy": recipe["certificate"]}
+        elif kind == "polynomial_witness":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("polynomial witness requires pinned Mathlib")
+            from mathos.memory.kernel_parameter_witnesses import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("polynomial witness certificate targets a different goal")
+            kwargs = {"polynomial_witness": recipe["certificate"]}
+        elif kind == "univariate_qe":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("univariate QE requires pinned Mathlib")
+            from mathos.memory.kernel_univariate_qe import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("univariate QE certificate targets a different goal")
+            kwargs = {"univariate_qe": recipe["certificate"]}
+        elif kind == "root_cover":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("root cover requires pinned Mathlib")
+            from mathos.memory.kernel_root_cover import translate
+            expected, _ = translate(recipe["certificate"],recipe["decision"])
+            if expected != graph:
+                raise ValueError("root cover certificate targets a different goal")
+            kwargs = {"root_cover": {"certificate":recipe["certificate"],"decision":recipe["decision"]}}
+        elif kind == "preordering":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("preordering requires pinned Mathlib")
+            from mathos.memory.kernel_algebraic import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("preordering certificate targets a different goal")
+            kwargs = {"preordering": recipe["certificate"]}
+        else:
+            kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
+                      else {"proof_term": term})
         if profile == INIT_PROFILE:
             report = general_theorem.check(graph, lean=self.lean, timeout=self.timeout, **kwargs)
         elif self.mathlib_root is not None:
