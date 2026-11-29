@@ -5,6 +5,10 @@ on:
       - 'mathos/memory/universal_ir.py'
       - 'mathos/memory/general_theorem.py'
       - 'mathos/memory/mathlib_adapter.py'
+      - 'mathos/research/research_acceleration.py'
+      - 'mathos/research/research_review.py'
+      - 'tests/test_research_acceleration.py'
+      - 'docs/portfolio/RESEARCH_ACCELERATION.md'
       - 'mathos/research/analytic_intervals.py'
       - 'mathos/research/riemann_engine.py'
       - 'mathos/research/navier_stokes_engine.py'
@@ -255,6 +259,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_localized.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_partial_regularity.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_pressure_decay.py' -v
+      - run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -271,6 +276,10 @@ jobs:
           cd "$RUNNER_TEMP/mathlib4"
           lake exe cache get
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay integrated research acceleration contracts
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_research_acceleration.py' -v
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
