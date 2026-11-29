@@ -691,6 +691,20 @@ pinned CI and all seven TGA tracks. Full Osterwalder-Schrader
 reconstruction, interacting continuum Yang-Mills, zeta-zero spectral
 correspondence and end-to-end refinement remain outstanding.
 
+## Euclidean quantum fields, gauge measures and continuum scaling
+
+The [Euclidean gauge milestone](docs/portfolio/EUCLIDEAN_GAUGE.md)
+adds exact stationary Gaussian Wick moments and reflected polynomial
+Gram matrices, an open planar Z2 gauge probability measure with Wilson
+area identities and exact block decimation, and quantitative scaling
+limits for scalar OU Schwinger moments and planar Wilson expectations.
+The free OU Hermite spectrum provides an explicit physical-gap model.
+
+Scoped Lean contracts, adversarial regressions and seven-track TGA
+integration distinguish these models from interacting four-dimensional
+nonabelian Yang-Mills and full Osterwalder-Schrader reconstruction.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
