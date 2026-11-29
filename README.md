@@ -790,6 +790,16 @@ rank computations can agree in explicit cases. Full Selmer and Sha
 computation, the refined leading coefficient formula and general BSD
 remain open. No canonical claim is promoted.
 
+## Canonical heights and refined BSD invariant comparison
+
+The [refined BSD milestone](docs/portfolio/REFINED_BSD.md) adds
+canonical x-height intervals and height-pairing determinants,
+finite rank-one generator saturation, AGM real periods, restricted
+Tate local invariants, conditional Sha[2] upper bounds and a
+leading-term quotient with explicit saturation and torsion gates.
+The quotient is a conditional Sha order prediction, not an actual
+Sha order certificate. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
