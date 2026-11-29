@@ -59,7 +59,8 @@ def _encode(n,fs,atoms):
     return d,g,h,slots
 
 
-def obligations(n,polynomials,antecedent,consequent):
+def obligations(dimension,polynomials,antecedent,consequent):
+    n=dimension
     fs=_input(n,polynomials,antecedent,consequent)
     for i,clause in enumerate(antecedent):
         for selected in product(*(range(len(c)) for c in consequent)):
@@ -80,12 +81,12 @@ def _obligation_certificate(o,c):
     return ka.translate(c)
 
 
-def search(n,polynomials,antecedent,consequent):
+def search(dimension,polynomials,antecedent,consequent):
     """Fairly interleave rational SOS search for every missing branch.
 
     A finite unresolved prefix has no logical implication. May not terminate.
     """
-    tasks=list(obligations(n,polynomials,antecedent,consequent))
+    tasks=list(obligations(dimension,polynomials,antecedent,consequent))
     active=[(i,s.hierarchy(o["dimension"],o["inequalities"],o["equalities"],o["target"]))
             for i,o in enumerate(tasks)]
     found={}
