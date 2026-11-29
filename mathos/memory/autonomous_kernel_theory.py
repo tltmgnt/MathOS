@@ -175,7 +175,7 @@ def _sample(names,height,index):
 
 
 def refinements(graph,values):
-    """Exclude a checked counterexample with simple order/equality guards.
+    """Exclude a checked counterexample with simple order guards.
 
     These are conjectures, not repairs known to be true or useful.
     """
@@ -212,7 +212,7 @@ def refute(memory,graph,terms):
     target=negation(instance(graph,terms))
     known=memory.reuse_exact(target,profile=PROFILE)
     source=known["id"] if known else memory.admit(
-        target,{"kind":"strategy","strategy":"normalize_numbers"},profile=PROFILE)
+        target,{"kind":"strategy","strategy":"closed_numeric_refutation"},profile=PROFILE)
     recipe={"kind":"kernel_compose","rule":"counterexample","source":source,"terms":terms}
     return c.admit(memory,negation(graph),recipe)
 
