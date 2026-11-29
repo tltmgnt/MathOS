@@ -18,7 +18,7 @@ theorem page_budget (n outgoing incoming : ℕ)
 /-- An idempotent has complementary idempotent. -/
 theorem complementary_projector {R : Type*} [Ring R] (e : R)
     (h : e*e=e) : (1-e)*(1-e)=1-e := by
-  rw [sub_mul, mul_sub, mul_one, h, sub_self, sub_zero, one_mul]
+  rw [sub_mul, one_mul, mul_sub, mul_one, h, sub_self, sub_zero]
 
 /-- The two summands associated with an idempotent are orthogonal. -/
 theorem projector_orthogonality {R : Type*} [Ring R] (e : R)
