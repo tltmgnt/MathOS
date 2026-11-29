@@ -75,6 +75,12 @@ on:
       - 'formal/CompletedXi.lean'
       - 'formal/ZeroDistribution.lean'
       - 'formal/DescentLFunctions.lean'
+      - 'formal/RefinedBSD.lean'
+      - 'mathos/research/canonical_heights.py'
+      - 'mathos/research/rank_one_saturation.py'
+      - 'mathos/research/refined_bsd.py'
+      - 'tests/test_refined_bsd.py'
+      - 'docs/portfolio/REFINED_BSD.md'
       - 'mathos/research/split_two_descent.py'
       - 'mathos/research/elliptic_torsion_extensions.py'
       - 'mathos/research/congruent_lfunction.py'
@@ -296,6 +302,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_completed_xi.py' -v
       - run: python -m unittest discover -s tests -p 'test_zero_distribution.py' -v
       - run: python -m unittest discover -s tests -p 'test_arithmetic_descent.py' -v
+      - run: python -m unittest discover -s tests -p 'test_refined_bsd.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -604,3 +611,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/descent-lfunctions-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/descent-lfunctions-axioms.log"; then exit 1; fi
+
+      - name: Replay refined BSD invariant contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/RefinedBSD.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/refined-bsd-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/refined-bsd-axioms.log"; then exit 1; fi
