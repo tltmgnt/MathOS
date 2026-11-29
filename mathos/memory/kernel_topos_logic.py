@@ -332,6 +332,8 @@ def candidates(kind,ambient):
         for f,h in product(range(len(ambient["arrows"])),repeat=2):
             if ambient["arrows"][f]==ambient["arrows"][h]:
                 yield from discover_equalizers(ambient,f,h)
+    elif kind=="countermodel":
+        yield from logic.countermodels(ambient)
     elif kind=="heyting":
         subject = logic.discover(ambient)
         if subject is not None:
@@ -346,7 +348,7 @@ def candidates(kind,ambient):
 
 class ToposLab:
     """Persistent finite category frontier; one coordinator and shared memory."""
-    KINDS = ("exponential","classifier","equalizer","topos","heyting")
+    KINDS = ("exponential","classifier","equalizer","topos","heyting","countermodel")
     def __init__(self,path,categories):
         self.categories,self.memory = categories,categories.memory
         self.db = sqlite3.connect(path,timeout=30)
@@ -372,6 +374,8 @@ class ToposLab:
     def register(self,kind,subject):
         if kind=="heyting":
             rid = logic.admit(self.memory,subject)
+        elif kind=="countermodel":
+            rid = logic.admit_countermodel(self.memory,*subject)
         elif kind=="logic":
             if type(subject) is not list or len(subject)!=1:
                 raise ValueError("one constructive logic name required")
@@ -394,7 +398,8 @@ class ToposLab:
         item = self.memory.replay(row[1])
         kind,subject = body["kind"],body["subject"]
         expected = logic.goal(*subject) if kind=="heyting" else (
-            logic.abstract_goal(*subject) if kind=="logic" else goal(kind,subject))
+            logic.countermodel_goal(*subject) if kind=="countermodel" else (
+            logic.abstract_goal(*subject) if kind=="logic" else goal(kind,subject)))
         if item["record"]["profile"]!=tm.MATHLIB_PROFILE or item["evidence"]["id"]!=ml.contract(expected)["id"]:
             raise ValueError("topos proof mismatch")
         return item
