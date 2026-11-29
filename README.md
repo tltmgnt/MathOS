@@ -615,6 +615,58 @@ from localized Euclidean blowup zooms; general self-similar profile
 analysis and arbitrary-data singularity exclusion remain outstanding.
 The analytic dependencies are not fully refined in Lean. New CI is pending.
 
+## Euclidean local energy and backward self-similar profiles
+
+The [localized profile engine](docs/portfolio/NS_LOCALIZED.md) checks
+exact pressure-aware localized energy balances for divergence-free
+Euclidean spacetime polynomials, arbitrary rational parabolic zooms
+around rational centers, and backward self-similar profile residuals
+and drift-aware energy identities. It distinguishes exact ancient
+polynomial fields from nonzero-residual candidates and checks
+restricted integrability and compact-support profile obstructions.
+Five scoped Mathlib contracts support the arithmetic.
+
+Unlike integer coverings of the torus, Euclidean local energy and
+integrated dissipation scale by the inverse zoom factor. No fixed
+application-level polynomial degree or zoom precision ceiling is
+imposed. General ancient solutions, weak local energy inequalities,
+epsilon regularity and full formal refinement remain outstanding.
+New CI is pending.
+
+## Navier–Stokes epsilon-regularity quantities and partial regularity
+
+The [partial regularity engine](docs/portfolio/NS_PARTIAL_REGULARITY.md)
+normalizes Euclidean polynomial fields to viscosity-one parabolic
+cylinders, computes exact cube majorants for the classical local
+velocity, pressure and dissipation quantities, and performs outward
+dyadic square and fourth root enclosure. It supports conditional
+epsilon comparisons with explicit suitability and threshold premises,
+optional comparison error hypotheses, and disjoint equal-scale
+dissipation mass counts. Five scoped Mathlib contracts support
+the arithmetic.
+
+No fixed application-level degree, radius, precision or count ceiling
+is imposed. The supplied epsilon is not a proven universal constant,
+and finite-cell counts are not singular-set dimension estimates.
+General weak solution comparison, epsilon regularity and partial
+regularity theorems are not fully formalized. New CI is pending.
+
+## Navier–Stokes pressure decomposition and local energy decay
+
+The [pressure and decay engine](docs/portfolio/NS_PRESSURE_DECAY.md)
+constructs exact polynomial pressure Poisson particular solutions,
+checks harmonic remainders and pressure defects, and certifies
+nested spatial pressure oscillation bounds and residual-aware
+interior energy estimates. It also supports symbolic geometric
+excess iteration under explicit recurrence hypotheses and uniform
+all-center Campanato oscillation bounds for smooth polynomials.
+Five scoped Mathlib contracts include all-level scalar induction.
+
+No fixed application-level degree, precision or iteration ceiling
+is introduced. General rough-pressure estimates, nonlinear excess
+contraction, Campanato embedding and epsilon regularity for suitable
+weak solutions remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
