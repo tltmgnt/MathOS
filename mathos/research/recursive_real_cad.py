@@ -230,17 +230,36 @@ def _specialize(f,coordinates):
     return {j:z for j,z in out.items() if z}
 
 
-def _build(polynomials,formula,quantifiers,bits,provided=None):
+def _derivative_closure(fs,d):
+    """Preserve input order and append all nonzero last-variable derivatives."""
+    out=list(fs)
+    seen={tuple(sorted(f.items())) for f in fs}
+    for f in fs:
+        while f:
+            f=p.derivative(f,d-1)
+            key=tuple(sorted(f.items()))
+            if f and key not in seen:
+                seen.add(key)
+                out.append(f)
+    return out
+
+
+def _build(polynomials,formula,quantifiers,bits,provided=None,*,derivative_levels=0):
     if (type(quantifiers) is not list or not quantifiers or
             any(q not in ("exists","forall") for q in quantifiers) or type(polynomials) is not list):
         raise ValueError("nonempty ordered real quantifier list required")
     a._bits(bits)
     n=len(quantifiers)
+    if type(derivative_levels) is not int or not 0<=derivative_levels<n:
+        raise ValueError("derivative levels must be a proper initial segment")
     fs=[p.read(f,n) for f in polynomials]
     a._formula(formula,len(fs))
     levels=[fs]
     for d in range(n,1,-1):
-        levels.append(_project(levels[-1],d))
+        lower=_project(levels[-1],d)
+        if d-1<=derivative_levels:
+            lower=_derivative_closure(lower,d-1)
+        levels.append(lower)
     levels.reverse()
     # Flat stack table, indexed by paths of cell indices.
     # Iterative traversal avoids a recursion ceiling in CAD construction.
@@ -289,13 +308,17 @@ def _build(polynomials,formula,quantifiers,bits,provided=None):
             for i,c in enumerate(s["cells"]):
                 c["truth"]=by_path[path+(i,)]["truth"]
         s["truth"]=b._truth(s["cells"],quantifiers[len(path)])
-    return {"version":"recursive-real-cad/v1","dimension":n,
+    result={"version":"recursive-real-cad/v1","dimension":n,
             "polynomials":[p.rows(f,True) for f in fs],
             "projection":[[p.rows(f,True) for f in level] for level in levels[:-1]],
             "formula":[[atom[:] for atom in clause] for clause in formula],
             "quantifiers":quantifiers[:],"bits":bits,"stacks":stacks,
             "truth":by_path[()]["truth"],
             "scope":"closed_rational_real_polynomial_sentences"}
+    if derivative_levels:
+        result["version"]="recursive-real-cad/derivative-v1"
+        result["derivative_levels"]=derivative_levels
+    return result
 
 
 def decide(polynomials,formula,quantifiers,bits=8):
