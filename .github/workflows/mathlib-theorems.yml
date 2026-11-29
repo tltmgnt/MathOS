@@ -60,6 +60,10 @@ on:
       - 'mathos/research/semialgebraic_certificates.py'
       - 'mathos/research/real_algebraic_qe.py'
       - 'mathos/research/bivariate_cad.py'
+      - 'mathos/research/recursive_real_cad.py'
+      - 'tests/test_recursive_real_cad.py'
+      - 'formal/RecursiveRealCAD.lean'
+      - 'docs/portfolio/RECURSIVE_REAL_CAD.md'
       - 'tests/test_bivariate_cad.py'
       - 'formal/BivariateCAD.lean'
       - 'docs/portfolio/BIVARIATE_CAD.md'
@@ -286,6 +290,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_semialgebraic_certificates.py' -v
       - run: python -m unittest discover -s tests -p 'test_real_algebraic_qe.py' -v
       - run: python -m unittest discover -s tests -p 'test_bivariate_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_recursive_real_cad.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -564,3 +569,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/BivariateCAD.lean"
+
+      - name: Replay recursive real algebraic cell contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/RecursiveRealCAD.lean"
