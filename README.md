@@ -1234,6 +1234,15 @@ The durable search is restricted to finite supplied categories and
 reviewed abstract theorem families; it is not general higher-category
 or universe-polymorphic declaration synthesis.
 
+The [topos and constructive logic laboratory](docs/portfolio/KERNEL_TOPOS_LOGIC.md)
+discovers finite exponential objects, subobject classifiers and equalizers,
+and combines complete witness coverage into elementary topos profiles.
+It independently discovers finite Heyting models and excluded-middle
+countermodels, with constructive propositional and residuation proof
+recipes. Exact finite goals and component dependencies are replayed in
+the pinned kernel; the profiles are not generated Mathlib topos instances
+or an implementation of general dependent type theory.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
