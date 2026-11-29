@@ -25,6 +25,22 @@ from mathos.research import nonabelian_forms, periodic_sobolev, torus_de_rham
 from mathos.research import riemannian_jets, global_flat_bundles, flat_hodge, geometric_flow
 from mathos.research import gh_correspondence, flat_metric_compactness, singularity_models
 from mathos.research import concentration_profiles, critical_sobolev, nonlinear_limit_bounds
+from mathos.research import ns_local_energy, ns_h1_regularity, pde_energy_stability
+from mathos.research import critical_fourier, ns_critical_space, ns_frequency_regularity
+from mathos.research import unbounded_spectral, operator_states, quantum_transfer
+from mathos.research import euclidean_gaussian, z2_gauge_measure, euclidean_scaling
+from mathos.research import compact_haar_characters, planar_nonabelian_gauge, gauge_strong_coupling
+from mathos.research import compact_heat_kernel, planar_heat_gauge, running_coupling
+from mathos.research import projective_probability, distributional_gaussian, os_limit_forms
+from mathos.research import zeta_rectangles, zeta_winding, zeta_prime_side, zeta_li_spectral
+from mathos.research import theta_gamma, completed_xi, xi_li_determinant
+from mathos.research import xi_zero_isolation, prime_zero_explicit, weil_li_forms
+from mathos.research import split_two_descent, elliptic_torsion_extensions, congruent_lfunction
+from mathos.research import canonical_heights, rank_one_saturation, refined_bsd
+from mathos.research import elliptic_galois, modular_hecke, padic_iwasawa
+from mathos.research import scheme_localization, projective_cech, chow_lefschetz
+from mathos.research import derived_complexes, filtered_spectral, chow_correspondences
+from mathos.research import mixed_tate_filtrations, projective_k0, elliptic_periods, cm_elliptic_cycles
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -169,6 +185,31 @@ def campaign(out, workers=7):
                Path(singularity_models.__file__),
                Path(concentration_profiles.__file__), Path(critical_sobolev.__file__),
                Path(nonlinear_limit_bounds.__file__),
+               Path(ns_local_energy.__file__), Path(ns_h1_regularity.__file__),
+               Path(pde_energy_stability.__file__),
+               Path(critical_fourier.__file__), Path(ns_critical_space.__file__),
+               Path(ns_frequency_regularity.__file__),
+               Path(unbounded_spectral.__file__), Path(operator_states.__file__),
+               Path(quantum_transfer.__file__),
+               Path(euclidean_gaussian.__file__), Path(z2_gauge_measure.__file__),
+               Path(euclidean_scaling.__file__),
+               Path(compact_haar_characters.__file__), Path(planar_nonabelian_gauge.__file__),
+               Path(gauge_strong_coupling.__file__),
+               Path(compact_heat_kernel.__file__), Path(planar_heat_gauge.__file__),
+               Path(running_coupling.__file__),
+               Path(projective_probability.__file__), Path(distributional_gaussian.__file__),
+               Path(os_limit_forms.__file__),
+               Path(zeta_rectangles.__file__), Path(zeta_winding.__file__),
+               Path(zeta_prime_side.__file__), Path(zeta_li_spectral.__file__),
+               Path(theta_gamma.__file__), Path(completed_xi.__file__), Path(xi_li_determinant.__file__),
+               Path(xi_zero_isolation.__file__), Path(prime_zero_explicit.__file__), Path(weil_li_forms.__file__),
+               Path(split_two_descent.__file__), Path(elliptic_torsion_extensions.__file__), Path(congruent_lfunction.__file__),
+               Path(canonical_heights.__file__), Path(rank_one_saturation.__file__), Path(refined_bsd.__file__),
+               Path(elliptic_galois.__file__), Path(modular_hecke.__file__), Path(padic_iwasawa.__file__),
+               Path(scheme_localization.__file__), Path(projective_cech.__file__), Path(chow_lefschetz.__file__),
+               Path(derived_complexes.__file__), Path(filtered_spectral.__file__), Path(chow_correspondences.__file__),
+               Path(mixed_tate_filtrations.__file__), Path(projective_k0.__file__),
+               Path(elliptic_periods.__file__), Path(cm_elliptic_cycles.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

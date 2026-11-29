@@ -1046,6 +1046,201 @@ remain costs. Classical CAD soundness is documented rather than
 fully kernel refined. Free-parameter output formulas and PDE
 integration remain outstanding. New CI is pending.
 
+## Nonlinear PDE energy methods and regularity
+
+The [PDE energy milestone](docs/portfolio/PDE_ENERGY_REGULARITY.md)
+adds full Fourier-time local energy identities with pressure and
+residual work, an independent periodic H1 small-data continuation
+criterion, conditional endpoint Serrin and relative-energy estimates,
+exact Fourier Sobolev interpolation, and commuting-sector Yang-Mills
+energy dissipation.
+
+Three engines, ten regression methods and seven scoped Lean contracts
+are wired into pinned CI and the seven-track gap overlay. Classical
+local existence and continuation remain stated dependencies; arbitrary
+large-data regularity, suitable weak solution partial regularity,
+general gauge flow and full formal refinement remain outstanding.
+No canonical claim is promoted.
+
+## Scale-critical PDE analysis and harmonic analysis
+
+The [scale-critical milestone](docs/portfolio/SCALE_CRITICAL.md)
+adds sharp dyadic Fourier block energies, exact rational enclosures
+for the homogeneous half-order Sobolev norm, shell interactions and
+commutators, an independent periodic critical X^-1 small-data
+contraction, and conditional vorticity-Wiener continuation with
+frequency-localized residual energy balances.
+
+Scoped Lean contracts, adversarial tests and the seven-track TGA
+overlay retain explicit mathematical dependencies. Smooth multiplier
+theory, general critical H1/2 existence, large-data control and full
+formal refinement remain outstanding. No canonical claim is promoted.
+
+## Spectral theory, operator states and quantum reconstruction models
+
+The [spectral quantum milestone](docs/portfolio/SPECTRAL_QUANTUM.md)
+adds exact spectral resolution of finite symmetric blocks with growing
+unbounded diagonal tails, compact-resolvent approximation moduli,
+spectral counting and heat trace bounds, finite matrix state/GNS
+quotients, positive transfer Hamiltonian gap and connected correlation
+bounds, and finite reflection Gram certificates.
+
+Scoped Lean contracts and adversarial regressions are integrated into
+pinned CI and all seven TGA tracks. Full Osterwalder-Schrader
+reconstruction, interacting continuum Yang-Mills, zeta-zero spectral
+correspondence and end-to-end refinement remain outstanding.
+
+## Euclidean quantum fields, gauge measures and continuum scaling
+
+The [Euclidean gauge milestone](docs/portfolio/EUCLIDEAN_GAUGE.md)
+adds exact stationary Gaussian Wick moments and reflected polynomial
+Gram matrices, an open planar Z2 gauge probability measure with Wilson
+area identities and exact block decimation, and quantitative scaling
+limits for scalar OU Schwinger moments and planar Wilson expectations.
+The free OU Hermite spectrum provides an explicit physical-gap model.
+
+Scoped Lean contracts, adversarial regressions and seven-track TGA
+integration distinguish these models from interacting four-dimensional
+nonabelian Yang-Mills and full Osterwalder-Schrader reconstruction.
+No canonical claim is promoted.
+
+## Nonabelian compact-group Haar measures and strong-coupling analysis
+
+The [nonabelian Haar milestone](docs/portfolio/NONABELIAN_HAAR.md)
+adds exact SU(2)/SU(3) character arithmetic, positive central Haar
+densities, open planar nonabelian quantum gauge measures, rectangular
+Wilson character laws, block convolution, compact-group Markov
+reflection Gram and spectral benchmarks, and volume-uniform
+strong-coupling polymer and Dobrushin correlation majorants.
+
+The scaling obstruction distinguishes fixed strong-coupling lattice
+decay from finite physical continuum tension. Scoped Lean contracts
+and regressions retain explicit representation-theoretic and
+cluster/comparison theorem dependencies. Weak-coupling continuum
+control, full OS reconstruction and interacting physical mass gap
+remain open. No canonical claim is promoted.
+
+## Compact heat-kernel weak-coupling and multiscale benchmarks
+
+The [weak-coupling milestone](docs/portfolio/WEAK_COUPLING.md)
+adds SU(2)/SU(3) Casimir multipliers and certified heat-trace tails,
+near-identity concentration, exact planar heat-kernel area refinement,
+conditional representation-sector universality, compact Markov gap
+and a rational one-loop running-coupling benchmark. These explicit
+models overcome the earlier planar character-envelope obstruction,
+not the four-dimensional interacting Yang-Mills continuum gap.
+No canonical claim is promoted.
+
+## Projective probability and continuum reflection-limit models
+
+The [projective reconstruction milestone](docs/portfolio/PROJECTIVE_OS.md)
+adds finite cylinder consistency, all-level finite-alphabet Markov
+families, white-noise compact containment and mean-square distribution
+limits, exact reflection Gram quotients and conditional gap-form
+passage to limits, with an explicit infinite diagonal spectral model.
+These are scoped constructive benchmarks, not full relativistic
+Osterwalder-Schrader reconstruction. No canonical claim is promoted.
+
+## Analytic zeta and spectral correspondence benchmarks
+
+The [analytic zeta milestone](docs/portfolio/ANALYTIC_ZETA.md)
+adds uniform regularized-zeta rectangle enclosures beyond point
+evaluation, adaptive rational contour winding and argument-principle
+counts, finite Euler products and prime-power logarithmic derivative
+tails, a rigorous enclosure of the actual first Li coefficient,
+and synthetic even spectral determinant certificates.
+
+The analytic remainder and argument-principle theorems are documented
+dependencies. Bounded counts and first-coefficient positivity do not
+prove RH; the synthetic determinant is not xi. No canonical claim
+is promoted.
+
+## Completed zeta, theta Mellin reconstruction and spectral positivity
+
+The [completed xi milestone](docs/portfolio/COMPLETED_XI.md) adds
+Jacobi theta and positive-real Gamma intervals, rational Taylor
+quadrature for the entire theta Mellin representation of xi,
+functional symmetry, actual critical-line sign-change tests, a
+second Li coefficient enclosure and a synthetic trace-class
+determinant with explicit tail bounds. Classical analytic theorems
+remain dependencies. A sign change does not certify uniqueness
+or a complete zero census, and finite Li positivity is not RH.
+No canonical claim is promoted.
+
+## Zero distribution and smoothed prime-zero formulas
+
+The [zero distribution milestone](docs/portfolio/ZERO_DISTRIBUTION.md)
+adds local Rouche isolation of actual xi zeros, disjoint disk versus
+contour census comparison, smoothed Chebyshev explicit-formula
+conditional error budgets, exact finite Weil-type spectral tests
+and actual third Li coefficient enclosures. Local counts and
+conditional formula comparisons do not establish a global census
+or universal positivity. No canonical claim is promoted.
+
+## Split elliptic descent and actual central L-function certificates
+
+The [arithmetic descent milestone](docs/portfolio/ARITHMETIC_DESCENT.md)
+adds split rational 2-descent squareclass bounds and finite necessary
+local sieves, closed torsion subgroup saturation, Frobenius extension
+counts, and rigorous central L-values or first derivatives for odd
+squarefree congruent-number curves using classical modularity and
+conductor/root-number formulas. Independent algebraic and analytic
+rank computations can agree in explicit cases. Full Selmer and Sha
+computation, the refined leading coefficient formula and general BSD
+remain open. No canonical claim is promoted.
+
+## Canonical heights and refined BSD invariant comparison
+
+The [refined BSD milestone](docs/portfolio/REFINED_BSD.md) adds
+canonical x-height intervals and height-pairing determinants,
+finite rank-one generator saturation, AGM real periods, restricted
+Tate local invariants, conditional Sha[2] upper bounds and a
+leading-term quotient with explicit saturation and torsion gates.
+The quotient is a conditional Sha order prediction, not an actual
+Sha order certificate. No canonical claim is promoted.
+
+## Local Galois representations, modular Hecke and p-adic measures
+
+The [modular Iwasawa milestone](docs/portfolio/MODULAR_IWASAWA.md)
+adds local elliptic Frobenius conjugacy-class certificates with
+explicit repeated-root ambiguity, independent eta-product twists
+and finite Hecke identities, a bounded regularized Bernoulli measure
+with compatible Amice moments, and finite polynomial Iwasawa
+invariants. It does not identify the Bernoulli measure with an
+elliptic-curve p-adic L-function or establish global Galois/Selmer
+module comparison. No canonical claim is promoted.
+
+## Scheme localization, projective Cech and Chow-Lefschetz models
+
+The [scheme Hodge milestone](docs/portfolio/SCHEME_HODGE.md)
+adds principal-open localization and ideal saturation via verified
+Groebner elimination, standard projective charts, monomial Cech
+complexes and line bundle cohomology on projective space, plus
+intersection, hard Lefschetz and signed primitive pairing certificates
+in known projective-product Chow rings. General Hodge class realization
+remains open. No canonical claim is promoted.
+
+## Derived complexes, spectral sequences and Chow correspondences
+
+The [derived motives milestone](docs/portfolio/DERIVED_MOTIVES.md)
+adds exact mapping cones and induced cohomology ranks, signed
+tensor total complexes, finite filtered spectral sequence pages
+and differentials by quotient arithmetic, explicit Chow cycle
+realization and composition, and Tate idempotent projectors on
+projective products. General derived sheaves, motives and Hodge
+class realization remain open. No canonical claim is promoted.
+
+## Hodge filtrations, algebraic K0 and elliptic period comparison
+
+The [Hodge periods milestone](docs/portfolio/HODGE_PERIODS.md)
+adds rational mixed Tate flags and strict morphism checks,
+projective-product integral K0 and independent Riemann-Roch
+arithmetic, square-lattice elliptic period matrices and explicit
+divisor-product realization of rational Hodge classes on powers
+of the same CM elliptic curve (up to three factors). These are
+known mathematical families, not a general comparison theorem or
+a new case of the Hodge conjecture. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
