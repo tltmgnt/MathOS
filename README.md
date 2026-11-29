@@ -863,6 +863,16 @@ on diagonal flat complex tori, and nonflat Fubini-Study metric
 and Ricci certificates. General compact Kaehler analysis and
 nonlinear Calabi-Yau metrics remain open. No canonical claim is promoted.
 
+## Nonlinear Kaehler and Monge-Ampere certificates
+
+The [Monge-Ampere milestone](docs/portfolio/MONGE_AMPERE.md)
+adds exact coupled Fourier determinants, uniform metric positivity
+and cofactor linearization, explicit separable compact-torus
+continuity solutions with Ricci variation, and cofactor energy
+uniqueness and residual stability estimates. General nonlinear
+Calabi-Yau existence and compactness remain open. No canonical
+claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
