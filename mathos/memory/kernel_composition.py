@@ -254,7 +254,8 @@ def _proof(graph,recipe,names,bodies):
         raise ValueError("projection targets a different exact graph")
     args=["proj_arg"+str(i) for i in range(n)]
     value="("+names[source]+"".join(" "+x for x in args)+")"
-    return ("intro "+" ".join(args)+"\n  " if args else "")+"exact "+value+"".join("."+x for x in selectors)
+    # Keep the tactic sequence on one line so it replays at either nesting level.
+    return ("intro "+" ".join(args)+"; " if args else "")+"exact "+value+"".join("."+x for x in selectors)
 
 
 def _ordinary(body,resolved):
