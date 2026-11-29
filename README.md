@@ -1165,6 +1165,25 @@ introduced. Finite search snapshots can remain unresolved; proof
 elaboration and replay remain costs. General semantic lemma discovery,
 cross-profile composition and full CAD refinement remain outstanding.
 
+## Autonomous structural mathematical theory formation
+
+The [autonomous theory laboratory](docs/portfolio/AUTONOMOUS_KERNEL_THEORY.md)
+generates conjectures by scoped anti-unification of replayed theorem
+pairs, deduplicates them by alpha-aware syntax, and proposes reusable
+lambda predicates. It persists pair generation and conjecture exploration,
+alternates proof attempts with exact natural/rational counterexample
+probes, and proposes order-guard refinements after independently checked
+refutations. Proved conjectures feed back into the theorem-pair frontier.
+A reviewed counterexample composition rule requires pinned kernel replay
+of both the negated instance and the original universal negation.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI is pending. No fixed
+application-level member, pair, sample-height or refinement-count ceiling
+is introduced. The structural abstraction and refinement grammars are
+restricted; arbitrary semantic theory and named definition discovery,
+general counterexamples and continuum PDE formalization remain open.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
