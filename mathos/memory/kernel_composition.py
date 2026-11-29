@@ -91,6 +91,20 @@ def dependencies(recipe):
         if recipe["parent"] not in PARENTS[recipe["child"]]:
             raise ValueError("invalid direct hierarchy parent")
         ids=[recipe["source"]]
+    elif rule=="categorical_finite" and set(recipe)=={"kind","rule","task","subject","arguments"}:
+        from mathos.memory.kernel_categorical_theory import requirements, goal
+        parts=requirements(recipe["task"],recipe["subject"])
+        goal(recipe["task"],recipe["subject"])
+        ids=recipe["arguments"]
+        if type(ids) is not list or len(ids)!=len(parts):
+            raise ValueError("invalid categorical dependencies")
+    elif rule=="categorical_abstract" and set(recipe)=={"kind","rule","property","levels"}:
+        from mathos.memory.kernel_categorical_abstraction import goal
+        levels=recipe["levels"]
+        if type(levels) is not list or len(levels)!=2:
+            raise ValueError("two explicit universe levels required")
+        goal(recipe["property"],*levels)
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -230,6 +244,12 @@ def _proof(graph,recipe,names,bodies):
     if rule=="hierarchy_forget":
         from mathos.memory.kernel_algebraic_hierarchy import forget_proof
         return forget_proof(graph,recipe["carrier"],recipe["child"],recipe["parent"],recipe["source"],names,bodies)
+    if rule=="categorical_finite":
+        from mathos.memory.kernel_categorical_theory import proof
+        return proof(graph,recipe["task"],recipe["subject"],recipe["arguments"],names,bodies)
+    if rule=="categorical_abstract":
+        from mathos.memory.kernel_categorical_abstraction import proof
+        return proof(graph,recipe["property"],*recipe["levels"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
