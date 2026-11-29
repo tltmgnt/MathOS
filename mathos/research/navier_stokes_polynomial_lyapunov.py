@@ -388,3 +388,72 @@ def gram_search(polynomial,n,monomials):
                 yield c
                 if done:
                     return
+
+
+def gram_squares(polynomial,n,monomials,gram):
+    """Convert a verified Gram identity to the square-list proof format."""
+    c=gram_certificate(polynomial,n,monomials,gram)
+    if c["status"]!="sos_verified":
+        raise ValueError("verified Gram required")
+    L=[[unpack(a) for a in row] for row in c["ldl"]["L"]["entries"]]
+    keys=[tuple(k) for k in monomials]
+    squares=[(d,{k:L[i][j] for i,k in enumerate(keys) if L[i][j]})
+             for j,d in enumerate(map(unpack,c["ldl"]["D"])) if d]
+    if _sos_value(squares)!=read(polynomial,n):
+        raise ArithmeticError("Gram square reconstruction failed")
+    return _sos_rows(squares)
+
+
+def perturbation(initial,basis,reference,viscosity,polynomial,positivity,decay,
+                 *,radius=None,bits=64,orders=None,**kwargs):
+    """Reuse a polynomial Lyapunov mass budget in the critical barrier."""
+    from mathos.research import navier_stokes_anisotropic as anis
+    from mathos.research import navier_stokes_near_invariant as near
+    from mathos.research import navier_stokes_weak_compactness as weak
+    u,v=local._initial(initial),local._initial(reference)
+    nu=rational(viscosity)
+    if nu<=0 or type(bits) is not int or bits<1:
+        raise ValueError("positive viscosity and precision required")
+    R=nu/2 if radius is None else rational(radius)
+    if not 0<R<nu or ly._mean(u)!=ly._mean(v):
+        raise ValueError("strict interior radius and equal means required")
+    orders=[0,1,2] if orders is None else orders
+    if type(orders) is not list or any(type(s) is not int or s<0 for s in orders):
+        raise ValueError("nonnegative integer orders required")
+    c=certify(basis,reference,nu,polynomial,positivity,decay,**kwargs)
+    I=anis._interval(weak._difference(u,v),None,Q(1),-1,bits)
+    M=I[1]
+    out={"version":"ns-polynomial-perturbation/v1","initial":local._pack(u),
+         "reference_lyapunov":c,"radius":pack(R),"bits":bits,"orders":orders[:],
+         "initial_critical_distance":anis._bounds(I),"envelope":None,
+         "status":"lyapunov_inconclusive"}
+    if c["status"]!="lyapunov_verified":
+        return out
+    J=unpack(c["reference_integrated_Y0_squared_upper"])
+    delta=nu-R
+    A=2*J/delta
+    n=(2*A).__ceil__()
+    success=near._strict_dyadic(M,n,R)
+    B=(Q(0) if not M else 2*(M+R*A)/delta) if success else None
+    Z=R*B if success else None
+    total=2*(J+Z) if success else None
+    higher=[]
+    if success:
+        for s in orders:
+            G=Q(2**(2*s+2))*total/(2*nu)
+            higher.append({"order":s,"initial_norm":anis._bounds(anis._interval(ly._fluctuation(u),None,Q(1),s,bits)),
+                           "gronwall_exponent":pack(G),"dyadic_growth_exponent":(2*G).__ceil__()})
+    out["envelope"]={"reference_integral_upper":pack(J),"margin":pack(delta),
+                     "gronwall_exponent":pack(A),"dyadic_exponent":n,
+                     "perturbation_integrated_Y1_bound":pack(B) if success else None,
+                     "total_fluctuation_integrated_Y0_squared_bound":pack(total) if success else None,
+                     "higher_order_bounds":higher}
+    out["status"]="global_polynomial_perturbation" if success else "inconclusive"
+    return out
+
+
+def verify_perturbation(initial,basis,reference,viscosity,polynomial,positivity,decay,c,**kwargs):
+    try:
+        return c==perturbation(initial,basis,reference,viscosity,polynomial,positivity,decay,**kwargs)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
