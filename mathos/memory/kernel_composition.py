@@ -105,6 +105,10 @@ def dependencies(recipe):
             raise ValueError("two explicit universe levels required")
         goal(recipe["property"],*levels)
         ids=[]
+    elif rule=="categorical_construction" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_category_discovery import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
     elif rule=="adjunction_finite" and set(recipe)=={"kind","rule","task","subject","arguments"}:
         from mathos.memory.kernel_adjunction_theory import requirements, goal
         parts=requirements(recipe["task"],recipe["subject"])
@@ -264,6 +268,9 @@ def _proof(graph,recipe,names,bodies):
     if rule=="categorical_abstract":
         from mathos.memory.kernel_categorical_abstraction import proof
         return proof(graph,recipe["property"],*recipe["levels"])
+    if rule=="categorical_construction":
+        from mathos.memory.kernel_category_discovery import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
     if rule=="adjunction_finite":
         from mathos.memory.kernel_adjunction_theory import proof
         return proof(graph,recipe["task"],recipe["subject"],recipe["arguments"],names,bodies)
@@ -287,7 +294,8 @@ def _proof(graph,recipe,names,bodies):
         raise ValueError("projection targets a different exact graph")
     args=["proj_arg"+str(i) for i in range(n)]
     value="("+names[source]+"".join(" "+x for x in args)+")"
-    return ("intro "+" ".join(args)+"\n  " if args else "")+"exact "+value+"".join("."+x for x in selectors)
+    # Keep the tactic sequence on one line so it replays at either nesting level.
+    return ("intro "+" ".join(args)+"; " if args else "")+"exact "+value+"".join("."+x for x in selectors)
 
 
 def _ordinary(body,resolved):

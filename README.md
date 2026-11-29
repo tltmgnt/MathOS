@@ -1224,6 +1224,10 @@ initial, product and coproduct objects. Its finite search and abstract
 proof frontier are durable; arbitrary infinite-category synthesis
 and general higher-category theory remain open.
 
+The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md)
+adds reviewed function-category laws, product functor and naturality,
+binary products/coproducts and dependent products with exact kernel replay.
+
 The [adjunction and Yoneda laboratory](docs/portfolio/KERNEL_ADJUNCTION_THEORY.md)
 discovers finite adjoint functors with unit, counit and triangle
 obligations, constructs induced monads and comonads, and assembles
