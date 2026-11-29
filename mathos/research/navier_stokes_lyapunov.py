@@ -207,6 +207,80 @@ def refine(initial,basis,reference,viscosity,bits=16,orders=None):
                 precision=bits*2**(stage-s-level)
                 for j in range(1,2**level,2):
                     c=perturbation(initial,basis,reference,nu,s,nu*Q(j,2**level),precision,orders)
+                    done=c["status"]=="global_invariant_perturbation"
                     yield c
-                    if c["status"]=="global_invariant_perturbation":
+                    if done:
                         return
+
+
+def _inner(f,g):
+    return sum((ns._inner(a,g.get(key,ns._V)) for key,a in f.items()),Q(0))
+
+
+def _solve(A,b):
+    """Exact elimination for the positive definite full energy Gram matrix."""
+    n=len(b)
+    rows=[row[:]+[z] for row,z in zip(A,b)]
+    for j in range(n):
+        p=next((i for i in range(j,n) if rows[i][j]),None)
+        if p is None:
+            raise ArithmeticError("singular independent basis Gram matrix")
+        rows[j],rows[p]=rows[p],rows[j]
+        d=rows[j][j]
+        rows[j]=[x/d for x in rows[j]]
+        for i in range(n):
+            if i!=j and rows[i][j]:
+                d=rows[i][j]
+                rows[i]=[a-d*c for a,c in zip(rows[i],rows[j])]
+    return [row[-1] for row in rows]
+
+
+def project_reference(initial,basis,viscosity):
+    """Discover a reference by exact L2 projection into a closed span.
+
+    The nearest L2 point is not necessarily optimal in the critical norm.
+    If its mean differs, report incompatibility; do not change the data.
+    """
+    closure=geo.invariant_subspace(basis,[],viscosity)
+    u=local._initial(initial)
+    result={"version":"ns-invariant-reference-projection/v1",
+            "initial":local._pack(u),"closure":closure,"reference":None,
+            "coordinates":None,"distance_squared":None,"status":"span_obstructed"}
+    if closure["status"]!="global_invariant_ODE":
+        return result
+    fields=[local._initial(f) for f in basis]
+    G=[[unpack(x) for x in row] for row in closure["energy_gram"]]
+    x=_solve(G,[_inner(u,f) for f in fields])
+    v=geo._sum_fields(*(geo._scale_field(f,a) for f,a in zip(fields,x)))
+    d=weak._difference(u,v)
+    if any(_inner(d,f) for f in fields) or _inner(u,u)!=_inner(v,v)+_inner(d,d):
+        raise ArithmeticError("orthogonal reference projection failed")
+    result.update(reference=local._pack(v),coordinates=[pack(a) for a in x],
+                  distance_squared=pack(_inner(d,d)),
+                  status="projected_reference" if _mean(u)==_mean(v) else "mean_incompatible")
+    return result
+
+
+def verify_projection(initial,basis,viscosity,c):
+    try:
+        return c==project_reference(initial,basis,viscosity)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
+
+
+def discover_projected(initial,basis,viscosity,metric_orders,radius=None,bits=64,orders=None):
+    p=project_reference(initial,basis,viscosity)
+    c=None
+    if p["status"]=="projected_reference":
+        c=discover(initial,basis,geo._unpack_field(p["reference"]),viscosity,
+                   metric_orders,radius,bits,orders)
+    return {"version":"ns-projected-reference-discovery/v1","projection":p,
+            "metrics":c,"status":"sufficient_criterion_found"
+            if c is not None and c["status"]=="sufficient_criterion_found" else "unresolved"}
+
+
+def verify_projected(initial,basis,viscosity,metric_orders,radius,bits,orders,c):
+    try:
+        return c==discover_projected(initial,basis,viscosity,metric_orders,radius,bits,orders)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
