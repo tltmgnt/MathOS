@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from mathos.research.theorem_benchmark import (
-    POLICIES,validate_corpus,run,verify_package,summarize,
+    POLICIES,SUPPORTED_POLICIES,validate_corpus,run,verify_package,summarize,
 )
 from mathos.research.public_theorem_corpus import public_corpus
 
@@ -37,7 +37,7 @@ def main(argv=None):
         a.add_argument("--timeout",type=float,required=True)
         if name=="run":
             a.add_argument("--actions",type=int,required=True)
-            a.add_argument("--policy",action="append",choices=POLICIES)
+            a.add_argument("--policy",action="append",choices=SUPPORTED_POLICIES)
     a=p.parse_args(argv)
     if a.command=="public-corpus":
         corpus=public_corpus()
@@ -47,8 +47,14 @@ def main(argv=None):
     elif a.command=="digest":
         print(validate_corpus(_read(a.corpus)))
     elif a.command=="run":
+        policies=a.policy or POLICIES
+        proposer=None
+        if "external_proposer" in policies:
+            from mathos.research.external_prover import from_environment
+            proposer=from_environment()
         package=run(_read(a.corpus),a.digest,actions=a.actions,timeout=a.timeout,
-                    policies=a.policy or POLICIES,lean=a.lean,mathlib_root=a.mathlib_root)
+                    policies=policies,lean=a.lean,mathlib_root=a.mathlib_root,
+                    proposer=proposer)
         _write(a.package,package)
         print(json.dumps(summarize(package),sort_keys=True))
     else:
