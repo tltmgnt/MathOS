@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/competitive_gaps.py'
+      - 'mathos/research/competitive_trials.py'
       - 'mathos/research/benchmark_coverage.py'
       - 'mathos/research/theorem_benchmark*.py'
       - 'mathos/research/external_prover.py'
