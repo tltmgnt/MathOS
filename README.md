@@ -1127,6 +1127,26 @@ height or bracket magnitude ceiling is introduced. Search may not
 terminate. General canonical algebraic choice, kernel-certified
 parameter partitions and full CAD refinement remain outstanding.
 
+## Complete proof-producing parameter partitions
+
+The [parameter partition engine](docs/portfolio/KERNEL_PARAMETER_PARTITIONS.md)
+combines independently generated positive and negative implicit root
+strategies, coverage refutations and pairwise region disjointness
+proofs into an exact quantified equivalence for each truth class.
+Replayed CAD can propose regions, but every region and partition
+condition needs separate proof evidence. A durable SQLite synthesis
+frontier preserves completed regional proofs and reconstructs
+unfinished search iterators by deterministic event replay.
+The parameter_partition recipe requires pinned kernel replay.
+
+Six ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. A constant-target
+preordering rewrite error found in #465's kernel run has been
+corrected in that branch and this branch; replay is still pending.
+No fixed application-level region or degree ceiling is introduced.
+Search need not terminate; full CAD refinement and fine-grained
+serialized synthesis continuation remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
