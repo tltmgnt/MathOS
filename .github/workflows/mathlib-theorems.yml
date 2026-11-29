@@ -88,6 +88,44 @@ on:
       - 'tests/test_certified_analysis.py'
       - 'formal/CertifiedAnalysis.lean'
       - 'formal/CertifiedTopology.lean'
+      - 'formal/InfiniteTopologyTransport.lean'
+      - 'formal/GeometricArithmeticCohomology.lean'
+      - 'formal/NonabelianSobolev.lean'
+      - 'formal/GlobalGeometry.lean'
+      - 'formal/GeometricCompactness.lean'
+      - 'formal/CriticalLimits.lean'
+      - 'mathos/research/concentration_profiles.py'
+      - 'mathos/research/critical_sobolev.py'
+      - 'mathos/research/nonlinear_limit_bounds.py'
+      - 'tests/test_critical_limits.py'
+      - 'docs/portfolio/CRITICAL_LIMITS.md'
+      - 'mathos/research/gh_correspondence.py'
+      - 'mathos/research/flat_metric_compactness.py'
+      - 'mathos/research/singularity_models.py'
+      - 'tests/test_geometric_compactness.py'
+      - 'docs/portfolio/GEOMETRIC_COMPACTNESS.md'
+      - 'mathos/research/riemannian_jets.py'
+      - 'mathos/research/global_flat_bundles.py'
+      - 'mathos/research/flat_hodge.py'
+      - 'mathos/research/geometric_flow.py'
+      - 'tests/test_global_geometry.py'
+      - 'docs/portfolio/GLOBAL_GEOMETRY.md'
+      - 'mathos/research/nonabelian_forms.py'
+      - 'mathos/research/periodic_sobolev.py'
+      - 'mathos/research/torus_de_rham.py'
+      - 'tests/test_nonabelian_sobolev.py'
+      - 'docs/portfolio/NONABELIAN_SOBOLEV_COMPARISON.md'
+      - 'mathos/research/cyclic_bundles.py'
+      - 'mathos/research/characteristic_classes.py'
+      - 'mathos/research/polynomial_forms.py'
+      - 'mathos/research/arithmetic_cohomology.py'
+      - 'mathos/research/simplicial_cup.py'
+      - 'tests/test_geometric_arithmetic_cohomology.py'
+      - 'docs/portfolio/GEOMETRIC_ARITHMETIC_COHOMOLOGY.md'
+      - 'mathos/research/product_topology.py'
+      - 'mathos/research/simplicial_transport.py'
+      - 'tests/test_infinite_topology_transport.py'
+      - 'docs/portfolio/INFINITE_TOPOLOGY_TRANSPORT.md'
       - 'mathos/research/topology_foundations.py'
       - 'mathos/research/topological_gaps.py'
       - 'mathos/research/tga_all_problems.py'
@@ -204,6 +242,12 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuum.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_continuation.py' -v
       - run: python -m unittest discover -s tests -p 'test_topology_foundations.py' -v
+      - run: python -m unittest discover -s tests -p 'test_infinite_topology_transport.py' -v
+      - run: python -m unittest discover -s tests -p 'test_geometric_arithmetic_cohomology.py' -v
+      - run: python -m unittest discover -s tests -p 'test_nonabelian_sobolev.py' -v
+      - run: python -m unittest discover -s tests -p 'test_global_geometry.py' -v
+      - run: python -m unittest discover -s tests -p 'test_geometric_compactness.py' -v
+      - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_critical.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_concentration.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_cascade.py' -v
@@ -383,6 +427,54 @@ jobs:
           CONTRACT="$GITHUB_WORKSPACE/formal/NSContinuation.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
+
+      - name: Replay infinite topology and invariant transport contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/InfiniteTopologyTransport.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/topology-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/topology-axioms.log"; then exit 1; fi
+
+      - name: Replay geometric arithmetic cohomology contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/GeometricArithmeticCohomology.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/geometric-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/geometric-axioms.log"; then exit 1; fi
+
+      - name: Replay nonabelian geometry and Sobolev comparison contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/NonabelianSobolev.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-axioms.log"; then exit 1; fi
+
+      - name: Replay global geometry contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/GlobalGeometry.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/global-geometry-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/global-geometry-axioms.log"; then exit 1; fi
+
+      - name: Replay geometric compactness and singularity contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/GeometricCompactness.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/geometric-compactness-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/geometric-compactness-axioms.log"; then exit 1; fi
+
+      - name: Replay critical-limit contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/CriticalLimits.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/critical-limits-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/critical-limits-axioms.log"; then exit 1; fi
 
       - name: Replay critical and concentration inequalities
         run: |
