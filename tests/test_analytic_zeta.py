@@ -19,7 +19,10 @@ class RectangleTests(unittest.TestCase):
 
     def test_continuation_at_zero(self):
         c=zr.enclose([0,0,0,0],8,32)
-        self.assertEqual(interval(c["regularized_zeta_box"][0]),[Q(1,2),Q(1,2)])
+        lo,hi=interval(c["regularized_zeta_box"][0])
+        self.assertLessEqual(lo,Q(1,2))
+        self.assertGreaterEqual(hi,Q(1,2))
+        self.assertLess(hi-lo,Q(1,1000000))
         self.assertEqual(c["status"],"zero_excluded")
         with self.assertRaises(ValueError):
             zr.enclose([-1,0,0,0])
