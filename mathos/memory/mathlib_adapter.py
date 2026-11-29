@@ -145,16 +145,19 @@ def _environment(root, timeout):
                   "manifest_sha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, root_cover=None, univariate_qe=None, timeout=None):
+def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, root_cover=None, univariate_qe=None, polynomial_witness=None, timeout=None):
     if timeout is not None and (type(timeout) not in (int, float) or timeout <= 0):
         raise ValueError("invalid timeout")
     claim = contract(graph)
-    if preordering is None and root_cover is None and univariate_qe is None:
+    if preordering is None and root_cover is None and univariate_qe is None and polynomial_witness is None:
         source = _source(claim["goal"], proof_term, strategy)
     else:
-        if proof_term is not None or strategy is not None or sum(v is not None for v in (preordering,root_cover,univariate_qe))!=1:
+        if proof_term is not None or strategy is not None or sum(v is not None for v in (preordering,root_cover,univariate_qe,polynomial_witness))!=1:
             raise ValueError("generated proof must be the sole recipe")
-        if univariate_qe is not None:
+        if polynomial_witness is not None:
+            from mathos.memory.kernel_parameter_witnesses import translate
+            expected, proof = translate(polynomial_witness)
+        elif univariate_qe is not None:
             from mathos.memory.kernel_univariate_qe import translate
             expected, proof = translate(univariate_qe)
         elif root_cover is not None:
