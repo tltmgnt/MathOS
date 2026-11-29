@@ -65,6 +65,12 @@ on:
       - 'formal/GeometricCompactness.lean'
       - 'formal/CriticalLimits.lean'
       - 'formal/PDEEnergy.lean'
+      - 'formal/ScaleCritical.lean'
+      - 'mathos/research/critical_fourier.py'
+      - 'mathos/research/ns_critical_space.py'
+      - 'mathos/research/ns_frequency_regularity.py'
+      - 'tests/test_scale_critical.py'
+      - 'docs/portfolio/SCALE_CRITICAL.md'
       - 'mathos/research/ns_local_energy.py'
       - 'mathos/research/ns_h1_regularity.py'
       - 'mathos/research/pde_energy_stability.py'
@@ -225,6 +231,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_geometric_compactness.py' -v
       - run: python -m unittest discover -s tests -p 'test_critical_limits.py' -v
       - run: python -m unittest discover -s tests -p 'test_pde_energy_regularity.py' -v
+      - run: python -m unittest discover -s tests -p 'test_scale_critical.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -453,3 +460,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/pde-energy-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/pde-energy-axioms.log"; then exit 1; fi
+
+      - name: Replay scale-critical harmonic analysis contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ScaleCritical.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/scale-critical-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/scale-critical-axioms.log"; then exit 1; fi
