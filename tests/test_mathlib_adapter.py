@@ -63,6 +63,12 @@ class MathlibTests(unittest.TestCase):
         self.assertIn("theorem checked : " + goal, source)
         self.assertIn("private theorem generated : " + normalized, source)
         self.assertIn("simpa only [Nat.cast_zero] using generated", source)
+        self.assertIn("set_option warningAsError true", source)
+        self.assertNotIn("linter.unusedTactic false", source)
+        from mathos.memory.mathlib_adapter import _source
+        arithmetic = _source(goal, None, "normalize_numbers")
+        self.assertIn("set_option linter.unusedTactic false in", arithmetic)
+        self.assertIn("#print axioms MathOSUMIR.checked", arithmetic)
 
     def test_unavailable_is_not_refutation(self):
         with tempfile.TemporaryDirectory() as path:
@@ -81,6 +87,8 @@ class MathlibTests(unittest.TestCase):
                 self.assertEqual(result["id"], contract(goal)["id"])
         false = graph({"op": "const", "name": "False"})
         rejected = check(false, mathlib_root=root, proof_term=commutative_proof("Real"))
+        self.assertEqual(rejected["status"], "rejected", rejected)
+        rejected = check(false, mathlib_root=root, strategy="normalize_numbers")
         self.assertEqual(rejected["status"], "rejected", rejected)
 
 
