@@ -1204,6 +1204,16 @@ theorem. Its SQLite frontier is recoverable. Structure profiles are law
 bundles, not generated Lean typeclass instances; necessary hypotheses and
 general group, ring, field and vector-space synthesis remain open.
 
+The [algebraic hierarchy laboratory](docs/portfolio/KERNEL_ALGEBRAIC_HIERARCHY.md)
+constructs inherited additive-group, commutative semiring/ring, field and
+regular-module law profiles. It checks reviewed morphisms, generates
+abstract distributivity transport in both directions under explicit
+inverse hypotheses, and schedules concrete image transfer. Independently
+checked finite countermodels distinguish missing translation-invariant
+hypotheses from failed proof search. Profiles are law conjunctions, not
+generated Lean typeclass instances; universe levels are explicit and
+the initial carrier, map and countermodel families remain reviewed.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
