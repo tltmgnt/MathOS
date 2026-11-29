@@ -281,7 +281,10 @@ def translate(c,decision=False):
     a._bits(bits)
     if not f or not u or type(m) is not int or m<1 or a._mul(u,factor)!=f:
         raise ValueError("invalid squarefree factor identity")
-    # The reverse power identity is checked by Lean's ring tactic.
+    # Reject invalid reverse identities before invoking Lean. The kernel
+    # independently checks this identity in the generated proof.
+    if p.power(_lift(u),m,1)!=_lift(a._mul(f,reverse)):
+        raise ValueError("invalid reverse power identity")
     B=unpack(c["bound"])
     if B<=0 or c["rays"]!=[_ray(u,B,-1),_ray(u,B,1)] or any(t is None for t in c["rays"]):
         raise ValueError("invalid ray certificate")
@@ -389,7 +392,7 @@ def translate(c,decision=False):
                 "    have hf : F "+rnum+" = 0 := by simpa only [he] using hz",
                 "    linarith only [hf, hR]",
                 "  have hu : "+U+" = 0 := hz",
-                "  refine ⟨⟨v0, ?_⟩⟩" if False else "  refine ⟨v0, ⟨hlo,hhi⟩, (root_equiv v0).mpr hu, ?_⟩",
+                "  refine ⟨v0, ⟨hlo,hhi⟩, (root_equiv v0).mpr hu, ?_⟩",
                 "  intro v1 hv1 hf1",
                 "  have hu1 := (root_equiv v1).mp hf1",
                 "  have hd := "+name+" v0 v1 (le_of_lt hlo) (le_of_lt hhi) (le_of_lt hv1.1) (le_of_lt hv1.2)",
