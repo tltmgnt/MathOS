@@ -983,6 +983,22 @@ precision ceiling is introduced. Full CAD and Sturm soundness are
 documented rather than kernel refined; new CI is pending. Persistent
 partial CAD construction and theorem/PDE integration remain outstanding.
 
+## Persistent real algebraic decomposition
+
+The [persistent CAD engine](docs/portfolio/PERSISTENT_REAL_CAD.md)
+stores projection levels and fiber stacks in a recoverable SQLite
+frontier. Local workers use expiring leases and fenced publication,
+with atomic child-task insertion. Reopening preserves completed work;
+closed and parameterized certificates are assembled and independently
+replayed before admission. A CLI exposes step, work, status and
+certificate operations.
+
+Six regression cases and six scoped Mathlib contracts are included.
+No fixed application-level task or search-step ceiling is introduced.
+Interrupted individual tasks may need recomputation. Cross-host
+execution, fine-grained isolation checkpoints and automatic theorem
+memory admission remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
