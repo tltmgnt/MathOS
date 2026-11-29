@@ -10,7 +10,7 @@ from mathos.research import navier_stokes_engine as ns
 
 def pair(k,v):
     return [{"k":[sign*x for x in k],"j":0,
-             "u":[[x,sign*y] for x,y in v]} for sign in (-1,1)]
+             "u":[[str(Q(x)),str(sign*Q(y))] for x,y in v]} for sign in (-1,1)]
 
 
 def planar(A="1/10",B=1000):
