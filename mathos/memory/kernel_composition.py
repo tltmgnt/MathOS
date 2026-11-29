@@ -49,6 +49,8 @@ def dependencies(recipe):
         for term in recipe["terms"]:
             ml.contract(term)
         ids=[recipe["source"]]
+    elif rule=="semantic_transport" and set(recipe)=={"kind","rule","source","bridge"}:
+        ids=[recipe["source"],recipe["bridge"]]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -158,6 +160,10 @@ def _proof(graph,recipe,names,bodies):
             raise ValueError("counterexample source targets a different instance")
         args="".join(" ("+render(t,allowed_constants=ml.MATHLIB_CONSTANTS)+")" for t in recipe["terms"])
         return "intro hall\n  exact "+names[recipe["source"]]+" (hall"+args+")"
+    if rule=="semantic_transport":
+        from mathos.memory.semantic_kernel_theory import transport_proof
+        source,bridge=recipe["source"],recipe["bridge"]
+        return transport_proof(graph,bodies[source]["graph"],bodies[bridge]["graph"],names[source],names[bridge])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
