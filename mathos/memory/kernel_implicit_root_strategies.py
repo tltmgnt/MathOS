@@ -415,6 +415,29 @@ def quick_refutation(o):
                     terms[j]=one
                     return cert([{"constraints":list(indices),"monomials":[[0]*n],
                                   "gram":[[q[(0,)*n]]]}],terms)
+    # Equality + inverse equation + a nonnegative multiplier times
+    # an exact monomial square. This cheaply refutes, for example,
+    # y²=x with x<0, without a high-dimensional Gram enumeration.
+    for j,f in enumerate(h):
+        shifted=p.add(f,one)
+        for i,t in enumerate(h):
+            if i==j:
+                continue
+            for gi,v in enumerate(g):
+                if not v:
+                    continue
+                for sign in (1,-1):
+                    q=_quotient(_sub(p.scale(p.mul(v,t),sign),shifted),v,n)
+                    if not q or len(q)!=1:
+                        continue
+                    key,w=next(iter(q.items()))
+                    if w<=0 or any(e%2 for e in key):
+                        continue
+                    terms=[{} for _ in h]
+                    terms[j]=one
+                    terms[i]=p.scale(v,-sign)
+                    return cert([{"constraints":[gi],"monomials":[[e//2 for e in key]],
+                                  "gram":[[w]]}],terms)
     return None
 
 
