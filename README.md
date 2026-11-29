@@ -955,6 +955,17 @@ limit using classical Gaussian hypercontractivity. Reflection positivity
 uses a spatial-only cutoff, not a sharp temporal Fourier cutoff.
 No four-dimensional gauge continuum or canonical claim is certified.
 
+## Infinite-volume lattice fields, clusters and transfer gap benchmarks
+
+The [infinite-volume milestone](docs/portfolio/INFINITE_VOLUME_CLUSTER.md)
+adds massive lattice Gaussian Green functions with explicit boundary
+errors, a high-temperature interacting real scalar sign-amplitude
+model with exact finite moments and thermodynamic-limit estimates,
+reflection-positive lattice transfer, and even-bond polymer and
+pressure bounds. These keep the unit lattice fixed and do not
+construct the infinite-volume continuum Phi4_2 or gauge theory.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
