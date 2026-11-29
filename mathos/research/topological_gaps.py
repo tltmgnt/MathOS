@@ -939,6 +939,23 @@ def infrastructure_report():
             },
             "scope": "Bounded-support scalar Wick perturbations on an infinite-plane free reference, two-block decoupling and conditional spectral theorem arithmetic; no homogeneous interacting thermodynamic limit or canonical node is closed",
         },
+        "scoped_continuum_polymer_thermodynamics": {
+            "criterion": "mathos.research.continuum_polymer_bounds",
+            "thermodynamics": "mathos.research.continuum_thermodynamic_limits",
+            "finite_replay": "mathos.research.dependency_polymer_replay",
+            "formal_contracts": "formal/ContinuumPolymerThermodynamics.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Fixed-range continuum scalar Wick many-body polymer estimates, weighted cluster summability, thermodynamic local limits and pressure",
+                               "gap": "Removal of finite-range localization at fixed interaction, arbitrary exterior conditioning, relativistic reconstruction and non-Abelian physical mass gap"},
+                "Hodge": {"support": "Optional local elliptic covariance and graph expansion estimates", "gap": "General rational Hodge class realization"},
+                "Navier-Stokes": {"support": "Optional uniform local nonlinear cutoff convergence", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Poincare": {"support": "Optional exhaustion and boundary comparison", "gap": "General three-manifold Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional convergent connected graph expansions", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact subset and generating function arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional finite dependency-graph certificate replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Weak scalar Wick interaction on a fixed spatially truncated plane Gaussian reference; classical weighted KP theorem dependency; no canonical or general integration node is closed",
+        },
         "mathematical_certification": "NOT_CERTIFIED",
         "canonical_claim_promotions": 0,
     }
