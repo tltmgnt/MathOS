@@ -80,6 +80,12 @@ on:
       - 'formal/SchemeHodge.lean'
       - 'formal/DerivedMotives.lean'
       - 'formal/HodgePeriods.lean'
+      - 'formal/LegendreVariation.lean'
+      - 'mathos/research/legendre_periods.py'
+      - 'mathos/research/legendre_monodromy.py'
+      - 'mathos/research/legendre_hodge_loci.py'
+      - 'tests/test_legendre_variation.py'
+      - 'docs/portfolio/LEGENDRE_VARIATION.md'
       - 'mathos/research/mixed_tate_filtrations.py'
       - 'mathos/research/projective_k0.py'
       - 'mathos/research/elliptic_periods.py'
@@ -332,6 +338,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_scheme_hodge.py' -v
       - run: python -m unittest discover -s tests -p 'test_derived_motives.py' -v
       - run: python -m unittest discover -s tests -p 'test_hodge_periods.py' -v
+      - run: python -m unittest discover -s tests -p 'test_legendre_variation.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -680,3 +687,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/hodge-periods-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/hodge-periods-axioms.log"; then exit 1; fi
+
+      - name: Replay Legendre variation and Hodge locus contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/LegendreVariation.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/legendre-variation-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/legendre-variation-axioms.log"; then exit 1; fi
