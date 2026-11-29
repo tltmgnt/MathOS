@@ -28,7 +28,7 @@ def integrability(mu,coupling):
         if K>16384:
             raise ArithmeticError("tail search cap exceeded")
     # lambda U_(k+1) <= k^3/2 for all k>=K.
-    K=max(K,ceil(24*l*(1/u+22)**2),1)
+    K=max(K,ceil(24*l*(1/u+30)**2),1)
     U=_threshold(u,K)
     return {"schema":"wick-quartic-nelson-tail/v1","mass_squared":pack(u),
             "exponent_parameter":pack(l),"initial_tail_level":K,
