@@ -95,6 +95,10 @@ def dependencies(recipe):
         from mathos.memory.kernel_category_discovery import goal
         goal(recipe["construction"],recipe["levels"])
         ids=[]
+    elif rule=="universal_structure" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_universal_structures import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -236,6 +240,9 @@ def _proof(graph,recipe,names,bodies):
         return forget_proof(graph,recipe["carrier"],recipe["child"],recipe["parent"],recipe["source"],names,bodies)
     if rule=="categorical_construction":
         from mathos.memory.kernel_category_discovery import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
+    if rule=="universal_structure":
+        from mathos.memory.kernel_universal_structures import proof
         return proof(graph,recipe["construction"],recipe["levels"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
