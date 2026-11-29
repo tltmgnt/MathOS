@@ -28,6 +28,8 @@ from mathos.research import concentration_profiles, critical_sobolev, nonlinear_
 from mathos.research import ns_local_energy, ns_h1_regularity, pde_energy_stability
 from mathos.research import critical_fourier, ns_critical_space, ns_frequency_regularity
 from mathos.research import unbounded_spectral, operator_states, quantum_transfer
+from mathos.research import euclidean_gaussian, z2_gauge_measure, euclidean_scaling
+from mathos.research import compact_haar_characters, planar_nonabelian_gauge, gauge_strong_coupling
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -178,6 +180,10 @@ def campaign(out, workers=7):
                Path(ns_frequency_regularity.__file__),
                Path(unbounded_spectral.__file__), Path(operator_states.__file__),
                Path(quantum_transfer.__file__),
+               Path(euclidean_gaussian.__file__), Path(z2_gauge_measure.__file__),
+               Path(euclidean_scaling.__file__),
+               Path(compact_haar_characters.__file__), Path(planar_nonabelian_gauge.__file__),
+               Path(gauge_strong_coupling.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
