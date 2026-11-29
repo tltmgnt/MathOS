@@ -134,8 +134,9 @@ def translate(c):
     steps.append("have nonnegative : 0 ≤ "+total+" := "+proof)
     if h:
         steps.append("have reduced : "+_poly(f)+" = "+total+" := by")
-        steps.append("  rw [identity]")
-        steps.append("  all_goals simp only ["+", ".join("hh"+str(i) for i in range(len(h)))+", mul_zero, add_zero]")
+        steps.append("  calc")
+        steps.append("    "+_poly(f)+" = "+rhs+" := identity")
+        steps.append("    _ = "+total+" := by simp only ["+", ".join("hh"+str(i) for i in range(len(h)))+", mul_zero, add_zero]")
         steps.append("exact le_trans nonnegative (le_of_eq reduced.symm)")
     else:
         steps.append("exact le_trans nonnegative (le_of_eq identity.symm)")
