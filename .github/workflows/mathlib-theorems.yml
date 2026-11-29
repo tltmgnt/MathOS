@@ -72,6 +72,18 @@ on:
       - 'formal/HeatKernelScaling.lean'
       - 'formal/ProjectiveOS.lean'
       - 'formal/AnalyticZeta.lean'
+      - 'formal/CompletedXi.lean'
+      - 'formal/ZeroDistribution.lean'
+      - 'mathos/research/xi_zero_isolation.py'
+      - 'mathos/research/prime_zero_explicit.py'
+      - 'mathos/research/weil_li_forms.py'
+      - 'tests/test_zero_distribution.py'
+      - 'docs/portfolio/ZERO_DISTRIBUTION.md'
+      - 'mathos/research/theta_gamma.py'
+      - 'mathos/research/completed_xi.py'
+      - 'mathos/research/xi_li_determinant.py'
+      - 'tests/test_completed_xi.py'
+      - 'docs/portfolio/COMPLETED_XI.md'
       - 'mathos/research/zeta_rectangles.py'
       - 'mathos/research/zeta_winding.py'
       - 'mathos/research/zeta_prime_side.py'
@@ -275,6 +287,8 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_weak_coupling.py' -v
       - run: python -m unittest discover -s tests -p 'test_projective_os.py' -v
       - run: python -m unittest discover -s tests -p 'test_analytic_zeta.py' -v
+      - run: python -m unittest discover -s tests -p 'test_completed_xi.py' -v
+      - run: python -m unittest discover -s tests -p 'test_zero_distribution.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -559,3 +573,19 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/analytic-zeta-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/analytic-zeta-axioms.log"; then exit 1; fi
+
+      - name: Replay completed xi and functional symmetry contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/CompletedXi.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/completed-xi-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/completed-xi-axioms.log"; then exit 1; fi
+
+      - name: Replay zero distribution and positivity contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ZeroDistribution.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/zero-distribution-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/zero-distribution-axioms.log"; then exit 1; fi

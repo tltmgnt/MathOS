@@ -756,6 +756,28 @@ dependencies. Bounded counts and first-coefficient positivity do not
 prove RH; the synthetic determinant is not xi. No canonical claim
 is promoted.
 
+## Completed zeta, theta Mellin reconstruction and spectral positivity
+
+The [completed xi milestone](docs/portfolio/COMPLETED_XI.md) adds
+Jacobi theta and positive-real Gamma intervals, rational Taylor
+quadrature for the entire theta Mellin representation of xi,
+functional symmetry, actual critical-line sign-change tests, a
+second Li coefficient enclosure and a synthetic trace-class
+determinant with explicit tail bounds. Classical analytic theorems
+remain dependencies. A sign change does not certify uniqueness
+or a complete zero census, and finite Li positivity is not RH.
+No canonical claim is promoted.
+
+## Zero distribution and smoothed prime-zero formulas
+
+The [zero distribution milestone](docs/portfolio/ZERO_DISTRIBUTION.md)
+adds local Rouche isolation of actual xi zeros, disjoint disk versus
+contour census comparison, smoothed Chebyshev explicit-formula
+conditional error budgets, exact finite Weil-type spectral tests
+and actual third Li coefficient enclosures. Local counts and
+conditional formula comparisons do not establish a global census
+or universal positivity. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
