@@ -948,6 +948,24 @@ remain costs. Classical CAD soundness is documented rather than
 fully kernel refined. Free-parameter output formulas and PDE
 integration remain outstanding. New CI is pending.
 
+## Symbolic parameter elimination and quantified strategies
+
+The [parameter QE engine](docs/portfolio/PARAMETER_REAL_QE.md)
+extends recursive CAD with derivative-closed projection at free
+coordinate levels, extracts exact rational polynomial DNF descriptions
+of true and false parameter regions, and records cell-index witness
+and counterstrategy selectors. Exact rational parameter specialization
+produces fresh algebraic sample choices and replayable closed CAD.
+The earlier closed-sentence certificate version remains unchanged.
+
+Six regression cases and six scoped Mathlib contracts are included.
+No fixed application-level dimension, quantifier length, degree or
+precision ceiling is imposed; additional projection and finite
+resources remain costs. Full CAD and derivative-sign correctness
+are documented rather than kernel refined. Persistent checkpoints,
+general symbolic witness expressions and theorem/PDE integration
+remain outstanding. New CI is pending.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

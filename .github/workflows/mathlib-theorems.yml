@@ -61,6 +61,10 @@ on:
       - 'mathos/research/real_algebraic_qe.py'
       - 'mathos/research/bivariate_cad.py'
       - 'mathos/research/recursive_real_cad.py'
+      - 'mathos/research/parameter_real_qe.py'
+      - 'tests/test_parameter_real_qe.py'
+      - 'formal/ParameterRealQE.lean'
+      - 'docs/portfolio/PARAMETER_REAL_QE.md'
       - 'tests/test_recursive_real_cad.py'
       - 'formal/RecursiveRealCAD.lean'
       - 'docs/portfolio/RECURSIVE_REAL_CAD.md'
@@ -291,6 +295,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_real_algebraic_qe.py' -v
       - run: python -m unittest discover -s tests -p 'test_bivariate_cad.py' -v
       - run: python -m unittest discover -s tests -p 'test_recursive_real_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_parameter_real_qe.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -574,3 +579,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/RecursiveRealCAD.lean"
+
+      - name: Replay parameter region and strategy extraction contracts
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/ParameterRealQE.lean"
