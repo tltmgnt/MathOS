@@ -1034,6 +1034,24 @@ size and kernel resources remain constraints. Full Sturm root-count
 soundness, CAD truth translation, explicit proof-term composition
 and continuum PDE refinement remain outstanding.
 
+## Proof-producing real-root isolation
+
+The [root-cover proof generator](docs/portfolio/KERNEL_ROOT_COVER.md)
+uses Sturm isolation to propose intervals and generates independent
+Lean proofs of repeated-root set equivalence, strict Bernstein signs
+on gaps and rays, root existence by continuity and the intermediate
+value theorem, and uniqueness by polynomial divided differences.
+The root_cover recipe targets exact real root-cover propositions
+or root-existence decisions and admits them only after pinned
+kernel verification. Portable theorem replay is preserved.
+
+Five ordinary regressions and one actual-kernel integration test
+are included; new CI is pending. No fixed application-level degree,
+root-count or refinement ceiling is introduced, but finite resources
+remain constraints. General Sturm variation formalization, arbitrary
+Boolean sign-formula translation and recursive CAD kernel refinement
+remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
