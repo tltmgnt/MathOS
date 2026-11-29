@@ -10,9 +10,9 @@ theorem wick_positive (x : ℝ) : 0 ≤ (x^2-3)^2 := sq_nonneg _
 theorem covariance_difference (r : ℝ) :
     24+24-2*(24*r^4)=48*(1-r^4) := by ring
 
-theorem covariance_bound (r : ℝ) (h : 0 ≤ r) (hr : r ≤ 1) :
+theorem covariance_bound (r : ℝ)  :
     1-r^4 ≤ 4*(1-r) := by
-  have h₂ : 0 ≤ r^2+2*r+3 := by nlinarith [sq_nonneg r]
+  have h₂ : 0 ≤ r^2+2*r+3 := by nlinarith [sq_nonneg (r+1)]
   nlinarith [mul_nonneg (sq_nonneg (1-r)) h₂]
 
 theorem gap_lower (m l e f : ℝ) (he : e ≤ 6*l) (hf : m ≤ f) :
