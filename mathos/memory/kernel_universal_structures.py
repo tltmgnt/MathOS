@@ -203,9 +203,9 @@ PROOFS = {
                        "(by rintro _ _ ⟨i,j,a,x,rfl,rfl⟩; exact hc i j a x), "
                        "(fun _ _ => rfl), ?_⟩; intro n hn; funext q; "
                        "refine Quot.inductionOn q ?_; rintro ⟨i,x⟩; exact hn i x"),
-    "currying": ("intro A B C; refine ⟨(fun f a b => f (a,b)), "
-                 "(fun h p => h p.1 p.2), ?_, ?_⟩; "
-                 "all_goals intro f; funext x; first | rfl | (cases x; rfl)"),
+    "currying": ("intro A B C; exact ⟨(fun f a b => f (a,b)), "
+                 "(fun h p => h p.1 p.2), "
+                 "(fun f => funext (fun p => by cases p; rfl)), (fun h => rfl)⟩"),
     "yoneda_element": ("intro I H identity comp A F hid fid fc a y; "
                        "refine ⟨fun b p => F a b p y, (fun b d p q => (fc a b d p q y).symm), "
                        "fid a y, ?_⟩; intro n hn he; funext b p; "
@@ -241,7 +241,7 @@ def next_levels(levels):
 
 
 class UniversalLab:
-    """One candidate expansion and one least-served proof attempt per cycle."""
+    """One expansion and one age/attempt-prioritized proof attempt per cycle."""
     def __init__(self,path,memory):
         self.memory = memory
         self.db = sqlite3.connect(path,timeout=30)
@@ -299,7 +299,7 @@ class UniversalLab:
         return row[1]
 
     def _work(self):
-        row = self.db.execute("SELECT seq,kind,levels FROM universal_task WHERE state='pending' ORDER BY turns,seq LIMIT 1").fetchone()
+        row = self.db.execute("SELECT seq,kind,levels FROM universal_task WHERE state='pending' ORDER BY turns+seq,seq LIMIT 1").fetchone()
         if row is None:
             return None
         seq,kind,raw = row
