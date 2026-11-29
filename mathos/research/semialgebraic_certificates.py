@@ -292,3 +292,31 @@ def verify_region(basis,reference,viscosity,inequalities,equalities,barriers,
                                 polynomial,positivity,decay,**kwargs)
     except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
         return False
+
+
+def optimization_bound(n,inequalities,equalities,objective,lower,blocks,multipliers,coordinates=None):
+    """Certified lower bound and optional feasible upper bound on an infimum."""
+    _,_,f=_problem(n,inequalities,equalities,objective)
+    L=rational(lower)
+    target=p.add(f,{(0,)*n:-L})
+    c=certificate(n,inequalities,equalities,p.rows(target),blocks,multipliers)
+    w=None if coordinates is None else point(n,inequalities,equalities,objective,coordinates)
+    U=None
+    if w is not None and w["status"]!="outside_set":
+        U=p.evaluate(f,list(map(rational,coordinates)))
+    valid=c["status"]=="nonnegative_on_set"
+    if valid and U is not None and U<L:
+        raise ArithmeticError("inconsistent optimization bounds")
+    return {"version":"semialgebraic-infimum-bound/v1","objective":p.rows(f,True),
+            "proposed_lower":pack(L),"certificate":c,"point":w,
+            "lower":pack(L) if valid else None,"upper":pack(U) if U is not None else None,
+            "gap":pack(U-L) if valid and U is not None else None,
+            "status":"optimal_value_attained" if valid and U==L else
+                     "lower_bound_verified" if valid else "inconclusive"}
+
+
+def verify_optimization(n,inequalities,equalities,objective,lower,blocks,multipliers,coordinates,c):
+    try:
+        return c==optimization_bound(n,inequalities,equalities,objective,lower,blocks,multipliers,coordinates)
+    except (ValueError,TypeError,KeyError,IndexError,ArithmeticError):
+        return False
