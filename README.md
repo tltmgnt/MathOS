@@ -821,6 +821,16 @@ intersection, hard Lefschetz and signed primitive pairing certificates
 in known projective-product Chow rings. General Hodge class realization
 remains open. No canonical claim is promoted.
 
+## Derived complexes, spectral sequences and Chow correspondences
+
+The [derived motives milestone](docs/portfolio/DERIVED_MOTIVES.md)
+adds exact mapping cones and induced cohomology ranks, signed
+tensor total complexes, finite filtered spectral sequence pages
+and differentials by quotient arithmetic, explicit Chow cycle
+realization and composition, and Tate idempotent projectors on
+projective products. General derived sheaves, motives and Hodge
+class realization remain open. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
