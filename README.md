@@ -966,6 +966,23 @@ are documented rather than kernel refined. Persistent checkpoints,
 general symbolic witness expressions and theorem/PDE integration
 remain outstanding. New CI is pending.
 
+## Constructive real algebraic witness strategies
+
+The [constructive strategy engine](docs/portfolio/CONSTRUCTIVE_REAL_STRATEGIES.md)
+replays parameter-QE certificates and executes dependent root and
+sector selectors at actual rational or algebraic coordinates.
+It accepts exact algebraic parameters and opponent moves, uses
+Sturm variations to locate their cells, reconstructs specialized
+witnesses and counterwitnesses, and checks terminal signs against
+the original formula. Portable partial plays can be replayed and
+resumed with additional opponent moves.
+
+Six regression cases and six scoped Mathlib contracts are included.
+No fixed application-level dimension, quantifier length, degree or
+precision ceiling is introduced. Full CAD and Sturm soundness are
+documented rather than kernel refined; new CI is pending. Persistent
+partial CAD construction and theorem/PDE integration remain outstanding.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
