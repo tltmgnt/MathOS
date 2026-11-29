@@ -52,6 +52,10 @@ on:
       - 'mathos/research/navier_stokes_relative_energy.py'
       - 'mathos/research/navier_stokes_strategy.py'
       - 'mathos/research/navier_stokes_criterion_synthesis.py'
+      - 'mathos/research/navier_stokes_anisotropic.py'
+      - 'tests/test_navier_stokes_anisotropic.py'
+      - 'formal/NSAnisotropic.lean'
+      - 'docs/portfolio/NS_ANISOTROPIC.md'
       - 'tests/test_navier_stokes_criterion_synthesis.py'
       - 'formal/NSCriterionSynthesis.lean'
       - 'docs/portfolio/NS_CRITERION_SYNTHESIS.md'
@@ -246,6 +250,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_relative_energy.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_strategy.py' -v
       - run: python -m unittest discover -s tests -p 'test_navier_stokes_criterion_synthesis.py' -v
+      - run: python -m unittest discover -s tests -p 'test_navier_stokes_anisotropic.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -484,3 +489,8 @@ jobs:
         run: |
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$GITHUB_WORKSPACE/formal/NSCriterionSynthesis.lean"
+
+      - name: Replay anisotropic norm and adaptive metric algebra
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/NSAnisotropic.lean"
