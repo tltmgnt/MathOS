@@ -4,7 +4,7 @@ A dependency is a local Lean theorem with its exact original type and proof,
 never an axiom or a serialized assertion of kernel success. The whole
 dependency DAG is regenerated once in the final checked declaration.
 """
-from itertools import combinations, count
+from itertools import combinations
 
 from mathos.memory import mathlib_adapter as ml
 from mathos.memory import theorem_memory as tm
@@ -147,9 +147,8 @@ def _proof(graph,recipe,names,bodies):
         context=render(recipe["context"],allowed_constants=ml.MATHLIB_CONSTANTS)
         return "exact congrArg ("+context+") "+names[recipe["equality"]]
     if rule=="derive":
-        # Only explicitly selected dependencies are presented to tactics.
-        # Other transitive dependencies remain in the local context, but
-        # the declared dependency closure already includes them.
+        # Tactics may use the selected dependencies and their full
+        # declared transitive closure, all regenerated in this proof.
         return TACTICS[recipe["strategy"]]
     source=recipe["source"]
     expected,n,selectors=projection(bodies[source]["graph"],recipe["path"])
@@ -231,7 +230,7 @@ def translate(graph,recipe,records):
         raise ValueError("extra dependency record")
     names={}
     resolved={}
-    lines=[]
+    lines=["classical"]
     for i,(rid,body) in enumerate(bodies.items()):
         name="stored_proof_"+str(i)
         goal=ml.contract(body["graph"])["goal"]
