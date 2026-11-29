@@ -79,6 +79,13 @@ on:
       - 'formal/ModularIwasawa.lean'
       - 'formal/SchemeHodge.lean'
       - 'formal/DerivedMotives.lean'
+      - 'formal/HodgePeriods.lean'
+      - 'mathos/research/mixed_tate_filtrations.py'
+      - 'mathos/research/projective_k0.py'
+      - 'mathos/research/elliptic_periods.py'
+      - 'mathos/research/cm_elliptic_cycles.py'
+      - 'tests/test_hodge_periods.py'
+      - 'docs/portfolio/HODGE_PERIODS.md'
       - 'mathos/research/derived_complexes.py'
       - 'mathos/research/filtered_spectral.py'
       - 'mathos/research/chow_correspondences.py'
@@ -324,6 +331,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_modular_iwasawa.py' -v
       - run: python -m unittest discover -s tests -p 'test_scheme_hodge.py' -v
       - run: python -m unittest discover -s tests -p 'test_derived_motives.py' -v
+      - run: python -m unittest discover -s tests -p 'test_hodge_periods.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -664,3 +672,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/derived-motives-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/derived-motives-axioms.log"; then exit 1; fi
+
+      - name: Replay Hodge filtration and period contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/HodgePeriods.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/hodge-periods-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/hodge-periods-axioms.log"; then exit 1; fi
