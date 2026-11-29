@@ -10,6 +10,10 @@ The current implementation includes TECT-X proof-gap analysis, evidence audits a
 
 ---
 
+## Competitive excellence and Topological Gap Analysis
+
+The [competitive gap analysis](docs/portfolio/COMPETITIVE_GAPS.md) models ten evidence-gated engineering acceptance requirements, computes exact completion and blocking sets, prioritizes prerequisite work and replays evidence-bound reports. It is not a numerical competitive rating or mathematical theorem certification.
+
 ## Competitive research integration (opt-in)
 
 The [competitive research guide](docs/portfolio/COMPETITIVE_RESEARCH.md) describes the structured learned-prover adapter, frozen benchmark inventory audit, automatic stored-rule retrieval, signed worker exchange, and loopback-only local research dashboard. These are scoped implementation additions; no external learned-model benchmark performance, full formal refinement, hosted integration, or peer acceptance is claimed.
