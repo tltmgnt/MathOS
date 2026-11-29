@@ -69,6 +69,12 @@ on:
       - 'formal/SpectralQuantum.lean'
       - 'formal/EuclideanGauge.lean'
       - 'formal/NonabelianHaar.lean'
+      - 'formal/HeatKernelScaling.lean'
+      - 'mathos/research/compact_heat_kernel.py'
+      - 'mathos/research/planar_heat_gauge.py'
+      - 'mathos/research/running_coupling.py'
+      - 'tests/test_weak_coupling.py'
+      - 'docs/portfolio/WEAK_COUPLING.md'
       - 'mathos/research/compact_haar_characters.py'
       - 'mathos/research/planar_nonabelian_gauge.py'
       - 'mathos/research/gauge_strong_coupling.py'
@@ -253,6 +259,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_spectral_quantum.py' -v
       - run: python -m unittest discover -s tests -p 'test_euclidean_gauge.py' -v
       - run: python -m unittest discover -s tests -p 'test_nonabelian_haar.py' -v
+      - run: python -m unittest discover -s tests -p 'test_weak_coupling.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -513,3 +520,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/nonabelian-haar-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/nonabelian-haar-axioms.log"; then exit 1; fi
+
+      - name: Replay compact heat kernel scaling contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/HeatKernelScaling.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/heat-kernel-scaling-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/heat-kernel-scaling-axioms.log"; then exit 1; fi
