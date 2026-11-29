@@ -76,8 +76,8 @@ class AutonomousTheoryTests(unittest.TestCase):
         source=record(neg,{"kind":"strategy","strategy":"closed_numeric_refutation"})
         recipe={"kind":"kernel_compose","rule":"counterexample","source":source["id"],"terms":args}
         proof=c.translate(t.negation(graph),recipe,[source])
-        self.assertIn("intro hall",proof)
-        self.assertIn("exact stored_proof_0 (hall",proof)
+        self.assertIn("exact (fun hall => stored_proof_0 (hall",proof)
+        self.assertNotIn("intro hall",proof)
         with self.assertRaises(ValueError):
             c.translate(t.negation(graph),{**recipe,"terms":[nat(0),nat(1)]},[source])
         with self.assertRaises(ValueError):

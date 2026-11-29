@@ -157,7 +157,9 @@ def _proof(graph,recipe,names,bodies):
                 expected,bodies[recipe["source"]]["graph"],profile=tm.MATHLIB_PROFILE):
             raise ValueError("counterexample source targets a different instance")
         args="".join(" ("+render(t,allowed_constants=ml.MATHLIB_CONSTANTS)+")" for t in recipe["terms"])
-        return "intro hall\n  exact "+names[recipe["source"]]+" (hall"+args+")"
+        # A single proof term works both at the top level and inside a
+        # replayed dependency, without indentation-sensitive tactic sequencing.
+        return "exact (fun hall => "+names[recipe["source"]]+" (hall"+args+"))"
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":
