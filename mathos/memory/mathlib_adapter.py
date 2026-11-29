@@ -29,6 +29,7 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
     "TopologicalSpace", "Continuous", "MeasurableSpace", "Measurable",
     "MeasureTheory.Measure", "CategoryTheory.Category",
     "HAdd.hAdd", "HMul.hMul", "HSub.hSub", "Neg.neg", "LE.le", "LT.lt",
+    "Nat.cast", "HDiv.hDiv", "HPow.hPow",
     "Set.Subset", "Set.inter", "Set.union",
     "Finset.range", "Finset.sum",
     "add_comm", "add_assoc", "mul_comm", "mul_assoc", "mul_add", "add_mul",
@@ -56,6 +57,42 @@ def contract(graph):
     return {"id": identity, "profile": PROFILE, "goal": goal}
 
 
+def _normalize_real_zero(text):
+    """Normalize the fixed real-zero syntax emitted by both reviewed renderers."""
+    return (text.replace("((_root_.«Nat».«cast» (0 : Nat)) : _root_.«Real»)", "(0 : ℝ)")
+                .replace("((Nat.cast (0 : Nat)) : Real)", "(0 : ℝ)")
+                .replace("(Nat.cast (0 : Nat) : ℝ)", "(0 : ℝ)"))
+
+
+def _generated_source(goal, proof, *, optional_intros=False):
+    # Keep the contract and the checked theorem's statement unchanged.
+    # The separate helper avoids elaborating a large tactic proof inside
+    # a simpa term. The kernel must verify both declarations and the bridge.
+    normalized = _normalize_real_zero(goal)
+    proof = _normalize_real_zero(proof)
+    # These machine-generated tactics deliberately support zero or many
+    # subgoals and alternative proof paths. Style warnings about a path
+    # not taken do not indicate a kernel error. Keep warningAsError and
+    # the axiom audit enabled; scope exceptions to generated declarations.
+    options = ("set_option maxHeartbeats 2000000 in\n"
+               "set_option linter.unusedVariables false in\n"
+               "set_option linter.unnecessarySeqFocus false in\n"
+               "set_option linter.unreachableTactic false in\n")
+    if optional_intros:
+        # A closed arithmetic proposition has no binders to introduce.
+        options += "set_option linter.unusedTactic false in\n"
+    source = ("import Mathlib\nset_option autoImplicit false\n"
+              "set_option warningAsError true\nnamespace MathOSUMIR\n")
+    if normalized != goal:
+        source += (options + "private theorem generated : " + normalized
+                   + " := " + proof + "\n"
+                   + options + "theorem checked : " + goal
+                   + " := by\n  simpa only [Nat.cast_zero] using generated\n")
+    else:
+        source += options + "theorem checked : " + goal + " := " + proof + "\n"
+    return source + "end MathOSUMIR\n#print axioms " + THEOREM + "\n"
+
+
 def _source(goal, proof_term, strategy):
     if (proof_term is None) == (strategy is None):
         raise ValueError("specify exactly one proof term or strategy")
@@ -63,6 +100,10 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
+        if strategy == "normalize_numbers":
+            return _generated_source(goal, proof, optional_intros=True)
+        if strategy == "ring" and _normalize_real_zero(goal) != goal:
+            return _generated_source(goal, proof)
     else:
         proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)
     return ("import Mathlib\nset_option autoImplicit false\n"
@@ -105,11 +146,20 @@ def _environment(root, timeout):
                   "manifest_sha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check(graph, *, mathlib_root, proof_term=None, strategy=None, timeout=None):
+def check(graph, *, mathlib_root, proof_term=None, strategy=None, preordering=None, timeout=None):
     if timeout is not None and (type(timeout) not in (int, float) or timeout <= 0):
         raise ValueError("invalid timeout")
     claim = contract(graph)
-    source = _source(claim["goal"], proof_term, strategy)
+    if preordering is None:
+        source = _source(claim["goal"], proof_term, strategy)
+    else:
+        if proof_term is not None or strategy is not None:
+            raise ValueError("preordering proof must be the sole recipe")
+        from mathos.memory.kernel_algebraic import translate
+        expected, proof = translate(preordering)
+        if expected != graph:
+            raise ValueError("preordering certificate targets a different goal")
+        source = _generated_source(claim["goal"], proof)
     result = {**claim, "strategy": strategy,
               "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
               "semantic_review": "not_performed"}

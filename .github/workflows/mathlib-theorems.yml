@@ -66,6 +66,9 @@ on:
       - 'mathos/research/persistent_real_cad.py'
       - 'mathos/research/distributed_cad.py'
       - 'mathos/memory/cad_research_memory.py'
+      - 'mathos/memory/kernel_algebraic.py'
+      - 'tests/test_kernel_algebraic.py'
+      - 'docs/portfolio/KERNEL_ALGEBRAIC.md'
       - 'tests/test_distributed_cad.py'
       - 'formal/DistributedCAD.lean'
       - 'docs/portfolio/DISTRIBUTED_CAD.md'
@@ -312,6 +315,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_constructive_real_strategies.py' -v
       - run: python -m unittest discover -s tests -p 'test_persistent_real_cad.py' -v
       - run: python -m unittest discover -s tests -p 'test_distributed_cad.py' -v
+      - run: python -m unittest discover -s tests -p 'test_kernel_algebraic.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -328,6 +332,9 @@ jobs:
           cd "$RUNNER_TEMP/mathlib4"
           lake exe cache get
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay generated algebraic certificates in the pinned kernel
+        run: python -m unittest discover -s tests -p 'test_kernel_algebraic.py' -v
+
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 

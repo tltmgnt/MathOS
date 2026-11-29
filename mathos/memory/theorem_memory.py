@@ -53,6 +53,8 @@ def _dependencies(recipe):
     if type(recipe) is not dict:
         raise ValueError("invalid proof recipe")
     kind = recipe.get("kind")
+    if kind == "preordering" and set(recipe) == {"kind", "certificate"}:
+        return []
     if kind == "term" and set(recipe) == {"kind", "term"}:
         return []
     if kind == "strategy" and set(recipe) == {"kind", "strategy"}:
@@ -195,7 +197,11 @@ class ReplayFailure(RuntimeError):
     """A replay attempt was not kernel checked; never a refutation."""
     def __init__(self, report):
         self.report = report
-        super().__init__("theorem replay: " + report.get("status", "unknown"))
+        message = "theorem replay: " + report.get("status", "unknown")
+        diagnostic = report.get("diagnostic")
+        if diagnostic:
+            message += "\n" + str(diagnostic)
+        super().__init__(message)
 
 
 class TheoremMemory:
@@ -272,8 +278,17 @@ class TheoremMemory:
                 _construction(recipe, resolved) if kind == "construct" else
                 _specialization(recipe, resolved) if kind == "specialize" else
                 _equality_composition(recipe, resolved) if kind in ("congruence", "transitivity") else None)
-        kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
-                  else {"proof_term": term})
+        if kind == "preordering":
+            if profile != MATHLIB_PROFILE:
+                raise ValueError("preordering requires pinned Mathlib")
+            from mathos.memory.kernel_algebraic import translate
+            expected, _ = translate(recipe["certificate"])
+            if expected != graph:
+                raise ValueError("preordering certificate targets a different goal")
+            kwargs = {"preordering": recipe["certificate"]}
+        else:
+            kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
+                      else {"proof_term": term})
         if profile == INIT_PROFILE:
             report = general_theorem.check(graph, lean=self.lean, timeout=self.timeout, **kwargs)
         elif self.mathlib_root is not None:
