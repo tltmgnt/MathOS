@@ -49,6 +49,8 @@ class InstantonTests(unittest.TestCase):
         self.assertEqual(unpack(c["curvature_norm_squared"]),6)
         self.assertTrue(c["self_dual"])
         self.assertTrue(c["yang_mills_equation"])
+        self.assertTrue(bi.verify_symbol_identity(c["global_symbol_certificate"]))
+        self.assertFalse(bi.verify_symbol_identity(dict(c["global_symbol_certificate"],pairs_checked=5)))
         self.assertTrue(bi.verify_instanton(2,[0,0,0,0],c))
         self.assertFalse(bi.verify_instanton(2,[0,0,0,0],dict(c,bianchi=False)))
 
