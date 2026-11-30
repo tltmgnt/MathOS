@@ -434,7 +434,6 @@ def test_scholar_approval_private_progress_and_revision(setup_app):
         assert reopened.get(uri).json()['available_lessons']==0
         assert post(reopened,completion,admin,payload).status_code==409
 
-
 def test_combined_product_routes_preserve_boundaries(setup_app, monkeypatch):
     import sqlite3
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))

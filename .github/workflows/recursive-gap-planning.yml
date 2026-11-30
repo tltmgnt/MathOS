@@ -4,6 +4,16 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_discovery_gaps.py'
+      - 'tests/test_omega_scheduling.py'
+      - 'mathos/memory/omega_scheduling.py'
+      - 'mathos/memory/adaptive_research.py'
+      - 'mathos/memory/discovery_gaps.py'
+      - 'mathos/memory/proof_discovery.py'
+      - 'mathos/memory/theorem_memory.py'
+      - 'mathos/memory/universal_ir.py'
+      - 'mathos/memory/general_theorem.py'
+      - 'mathos/memory/mathlib_adapter.py'
       - 'formal/RecursiveGapPlanning.lean'
       - 'MATHOS_RESEARCH_FRONTIER.md'
       - '.github/workflows/recursive-gap-planning.yml'
@@ -12,6 +22,16 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_discovery_gaps.py'
+      - 'tests/test_omega_scheduling.py'
+      - 'mathos/memory/omega_scheduling.py'
+      - 'mathos/memory/adaptive_research.py'
+      - 'mathos/memory/discovery_gaps.py'
+      - 'mathos/memory/proof_discovery.py'
+      - 'mathos/memory/theorem_memory.py'
+      - 'mathos/memory/universal_ir.py'
+      - 'mathos/memory/general_theorem.py'
+      - 'mathos/memory/mathlib_adapter.py'
       - 'formal/RecursiveGapPlanning.lean'
       - 'MATHOS_RESEARCH_FRONTIER.md'
       - '.github/workflows/recursive-gap-planning.yml'
@@ -37,3 +57,15 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: lean formal/RecursiveGapPlanning.lean
+
+      - name: Check agenda snapshot semantics and kernel replay
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_discovery_gaps.py' -v
+
+      - name: Check topological scheduler and existing adaptive policy
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: |
+          python -m unittest discover -s tests -p 'test_omega_scheduling.py' -v
+          python -m unittest discover -s tests -p 'test_adaptive_research.py' -v

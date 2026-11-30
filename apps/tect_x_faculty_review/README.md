@@ -121,7 +121,6 @@ The CLI refuses a non-loopback bind when a research DB is configured. Do not
 proxy or deploy these previews externally. No browser storage, provider call,
 write or replay is performed by these views.
 
-
 ## REMETHEON local integrated review candidate
 
 After local sign-in, the sidebar provides Research and Chronicle for admins,

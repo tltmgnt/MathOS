@@ -13,6 +13,7 @@ from mathos.memory.theorem_memory import (
 )
 
 RECURSIVE = "recursive"
+RECURSIVE_OMEGA = "recursive_omega"
 _POLICY = "adaptive-proof/v1"
 
 
@@ -48,7 +49,9 @@ class AdaptiveResearch:
     method is skipped for the rest of this round, then retryable. Histories
     are scheduling observations, not trusted theorem or falsity evidence.
     """
-    def __init__(self, memory, graph, *, profile=INIT_PROFILE):
+    def __init__(self, memory, graph, *, profile=INIT_PROFILE, recursive_policy="fifo"):
+        if recursive_policy not in ("fifo", "omega"):
+            raise ValueError("unknown recursive policy")
         self.memory, self.db, self.profile = memory, memory.db, profile
         self.claim = _contract(profile, graph)
         # Copy the caller's goal so later mutation cannot alter the contract.
@@ -56,7 +59,10 @@ class AdaptiveResearch:
         self.graph = json.loads(_json(graph))
         self.context = context(self.graph, profile)
         self.catalog = methods(profile)
-        self.project = _digest({"policy": _POLICY, "profile": profile,
+        if recursive_policy == "omega":
+            self.catalog = (RECURSIVE_OMEGA, *self.catalog[1:])
+        self.project = _digest({"policy": _POLICY if recursive_policy == "fifo" else
+                                "adaptive-proof/omega-v1", "profile": profile,
                                 "goal": self.claim["id"]})
         self.plan = ProofDiscovery(memory, self.graph, profile=profile)
         self.db.executescript("""
@@ -133,8 +139,9 @@ class AdaptiveResearch:
                 "goal": self.claim["id"], "round": round_id}
 
     def _attempt(self, method):
-        if method == RECURSIVE:
-            result = self.plan.step()
+        if method in (RECURSIVE, RECURSIVE_OMEGA):
+            result = (self.plan.step_omega() if method == RECURSIVE_OMEGA else
+                      self.plan.step())
             status = result["status"]
             if status == "proved":
                 return "proved", result["proof"]

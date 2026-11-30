@@ -63,7 +63,7 @@ Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and ev
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
 
 
-## Integration cycle II — refreshed baseline and proposed local product slice
+## 6. Integration cycle II — refreshed baseline and proposed local product slice
 
 Observed main [db506fd501f1](https://github.com/tltmgnt/MathOS/commit/db506fd501f1d670b9dbf0710b3e46b24fd9c699).
 #521 is reported merged; all 13 reported exact-head runs passed, including
@@ -96,7 +96,82 @@ build Scholar from reviewed curriculum without equating editorial approval
 with proof. Hosted, distributed and security gates remain open.
 
 
-## Integration cycle III — independent evidence inspection slice
+## Integration cycle VII — local recovery and release governance
+
+Main e2b3eedfb7591202ade2c807f4493c010c54ce9b remained unprotected,
+rulesets empty. Combined #533 head 38d16987476a29a91e44688df18f089e7ffecf56
+had 18/19 reported passing CI runs; Mathlib queued and no submitted
+independent review. Keep #533 and source PRs unmerged pending acceptance.
+Required exact-main Mathlib/competitive-gaps evidence remains absent.
+No gate promoted.
+
+Independent main-based operations slice: local SQLite backup API snapshots,
+private exclusive bundle, schema/integrity/foreign-key verification,
+hash-bound manifest, restore only to new destination, review session and
+unused invitation revocation, research quarantine preservation. Existing
+faculty CI extended with synthetic-account and actual SQLite recovery
+tests (simulated kernel for storage setup only). No backup of real user data
+executed. No encrypted storage, external transfer, scheduled execution or
+production recovery objective claimed. Branch-protection proposal remains
+operator-reviewed and unapplied. See docs/portfolio/OPERATIONAL_RECOVERY.md.
+Reconcile workflow, security and roadmap edits with #533 after approval.
+Independent recovery/security review and representative integrated drill
+remain required before any hosted or multi-host operation.
+
+Conflict-resolution checkpoint: #525 subsequently merged into main at
+3b42ca1d9dd052b19dcc5d7ed8a0a9554382017f. Preserve its Research/Chronicle changes and the recovery scope;
+prior CI is not evidence for the reconciled head. Fresh CI and independent
+acceptance remain required. No gate promoted.
+
+
+## Integration cycle VIII — managed distributed exchange
+
+Main e2b3eedfb7591202ade2c807f4493c010c54ce9b remains unprotected.
+#533 18/19 reported CI passed, Mathlib running; #535 14/17 passed,
+faculty recovery CI passed. No independent review for either. Exact-main
+Mathlib and competitive-gaps remain missing; no gate promoted.
+
+Independent main-based candidate: managed worker registry with unique
+historical key fingerprints, generations, rotation/revocation, one active
+lease, signed 1–16 action budget, maximum 600-second lease, 1 MiB envelope
+and 32-record response. Existing v1 authenticated exchange and central
+kernel replay retained. Fail-closed consumed lease and restart tests;
+operator-controlled file CLI, separate stores, no automatic remote service.
+See docs/portfolio/MANAGED_WORKERS.md. No two-host run, transport setup,
+resource sandbox, global budget or provider execution claimed. Require
+actual two-host encrypted exchange, restart/key rotation, isolation,
+resource budgets and independent replay after consolidation acceptance.
+Reconcile CI/roadmap with pending product/recovery drafts. No billable work.
+
+
+## Integration cycle IX — local worker execution assurance
+
+Main remains e2b3eedfb7591202ade2c807f4493c010c54ce9b, unprotected.
+#533 18/19 reported successes (Mathlib running); #535 17/17;
+#538 14/17, competitive evidence workflow passed. No independent review
+recorded for these candidates. Exact-main Mathlib/competitive-gaps evidence
+remains absent; no gate promoted.
+
+Independent main-based Linux worker-supervisor candidate for existing signed
+exchange, optional managed adapter requires #538 reconciliation. Operator
+approval, fixed process-group deadline and per-process CPU/address-space/
+file/open-file/core limits, private temporary request, authenticated response
+binding and exclusive output. Sanitized per-run telemetry, no HTTP execution,
+central proof admission or automatic provider calls. CI adds real process and
+pinned Lean controls; no actual two-host, transport, cgroup, production
+monitoring or independent acceptance claimed. See docs/portfolio/WORKER_SUPERVISION.md.
+Reconcile existing CI/roadmap changes after independent acceptance.
+
+During cycle IX, #525 merged into main by repository activity at
+3b42ca1d9dd052b19dcc5d7ed8a0a9554382017f. No submitted independent review returned for #525.
+Rebased this review candidate by constructing a new tree from the updated
+main and retaining the original supervisor branch as historical evidence.
+Only roadmap overlap was present. Fresh exact-main runs are incomplete;
+mathlib, competitive-gaps and proof-analysis exact-main results not yet
+reported at this checkpoint. Recheck all release gates; none promoted.
+
+
+## 6. Integration cycle III — independent evidence inspection slice
 
 Main observed at e2b3eedfb7591202ade2c807f4493c010c54ce9b (#522 recursive
 proof-gap planning merged). Its twelve reported exact-main runs passed;
@@ -127,7 +202,7 @@ add scoped replay requests only after authorization/resource policy and
 independent review. No external charges or deployment.
 
 
-## Integration cycle IV — controlled local replay
+## 6. Integration cycle IV — controlled local replay
 
 Main remains e2b3eedfb7591202ade2c807f4493c010c54ce9b. At inspection #525
 had 18/19 successful runs (Mathlib running) and #528 had 8/16 successful
@@ -172,7 +247,6 @@ review controls unchanged. See apps/tect_x_faculty_review/SCHOLAR.md.
 Fresh CI, browser/privacy review and independent acceptance required.
 Next prioritize product-branch reconciliation and operator-reviewed
 approval before adding hosted or distributed service scope.
-
 
 ## Integration cycle VI — combined product review candidate
 

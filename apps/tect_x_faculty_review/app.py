@@ -847,13 +847,15 @@ def cli(argv: list[str] | None = None) -> None:
     else:
         if args.host not in ("127.0.0.1", "localhost", "::1"):
             if args.research_db is not None:
-                parser.error("Research workbench is local-only; do not expose it externally")
+                parser.error("Research inventory and history are local-only; do not expose them externally")
             if os.environ.get("TECTX_HTTPS_ONLY") != "1":
                 parser.error("Non-local binds require TECTX_HTTPS_ONLY=1 and a correctly configured TLS proxy")
             if not os.environ.get("TECTX_PUBLIC_URL", "").startswith("https://"):
                 parser.error("Non-local binds require TECTX_PUBLIC_URL=https://your.trusted.domain")
             if not os.environ.get("TECTX_ALLOWED_HOSTS"):
                 parser.error("Non-local binds require TECTX_ALLOWED_HOSTS=your.trusted.domain")
+        if args.research_db is not None and args.host not in ("127.0.0.1", "localhost", "::1"):
+            parser.error("Research replay planning is local-only; no external bind")
         import uvicorn
         uvicorn.run(create_app(args.db, research_db=args.research_db), host=args.host,
                     port=args.port, log_level="info", proxy_headers=False)
