@@ -84,6 +84,9 @@ on:
       - 'mathos/memory/kernel_higher_coherence.py'
       - 'mathos/memory/kernel_homological_structures.py'
       - 'mathos/memory/exact_simplicial_homology.py'
+      - 'mathos/memory/exact_integral_homology.py'
+      - 'tests/test_exact_integral_homology.py'
+      - 'docs/portfolio/EXACT_INTEGRAL_HOMOLOGY.md'
       - 'tests/test_exact_simplicial_homology.py'
       - 'docs/portfolio/EXACT_SIMPLICIAL_HOMOLOGY.md'
       - 'tests/test_kernel_homological_structures.py'
@@ -1097,3 +1100,16 @@ jobs:
           python-version: '3.11'
       - name: Replay exact simplicial and persistence certificates
         run: python -m unittest discover -s tests -p 'test_exact_simplicial_homology.py' -v
+
+  exact-integral-homology-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay integer Smith and integral homology certificates
+        run: python -m unittest discover -s tests -p 'test_exact_integral_homology.py' -v
