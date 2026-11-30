@@ -1,0 +1,64 @@
+import itertools
+import unittest
+
+from mathos.proof_analysis.gap_analysis import Claim
+from mathos.proof_analysis.recursive_gaps import analyze_recursive
+from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError, analyze_exact
+
+
+def oracle(graph, target):
+    leaves = sorted(k for k, c in graph.items() if c.state == "open")
+    minimal = []
+    for n in range(len(leaves) + 1):
+        for values in itertools.combinations(leaves, n):
+            chosen = set(values)
+            known = chosen | {k for k, c in graph.items() if c.state == "established_external"}
+            while True:
+                updated = known | {k for k, c in graph.items() if c.state == "derived"
+                                   and any(set(r) <= known for r in c.routes)}
+                if updated == known:
+                    break
+                known = updated
+            if target in known and not any(old <= chosen for old in minimal):
+                minimal.append(chosen)
+    return [sorted(s) for s in minimal]
+
+
+def derived(*routes):
+    return Claim("derived", "derived", routes)
+
+
+class RecursiveGapTests(unittest.TestCase):
+    def test_exhaustive_small_recursive_models(self):
+        keys = ("a", "b", "x", "y")
+        routes = [(k,) for k in keys] + list(itertools.combinations(keys, 2))
+        options = [(r,) for r in routes] + list(itertools.combinations(routes, 2))
+        for left, right in itertools.product(options, repeat=2):
+            graph = {"a": Claim("a", "open"), "b": Claim("b", "open"),
+                     "x": derived(*left), "y": derived(*right)}
+            self.assertEqual(analyze_recursive(graph, "x")["minimal_completion_sets"], oracle(graph, "x"))
+
+    def test_cycles_and_external_grounding(self):
+        graph = {"x": derived(("y",)), "y": derived(("x",))}
+        self.assertEqual(analyze_recursive(graph, "x")["status"], "NO_GROUNDED_ROUTE")
+        graph["e"] = Claim("external", "established_external")
+        graph["y"] = derived(("x",), ("e",))
+        self.assertEqual(analyze_recursive(graph, "x")["minimal_completion_sets"], [[]])
+        graph["a"] = Claim("a", "open")
+        graph["y"] = derived(("x",), ("a",))
+        self.assertEqual(analyze_recursive(graph, "x")["minimal_completion_sets"], [["a"]])
+
+    def test_dag_compatibility_and_budget(self):
+        graph = {"a": Claim("a", "open"), "b": Claim("b", "open"),
+                 "x": derived(("a", "b"), ("a",))}
+        self.assertEqual(analyze_recursive(graph, "x")["minimal_completion_sets"],
+                         analyze_exact(graph, "x")["minimal_completion_sets"])
+        with self.assertRaises(ResourceLimitError):
+            analyze_recursive(graph, "x", limits=Limits(max_work=1))
+        graph["bad"] = derived(("missing",))
+        with self.assertRaises(ValueError):
+            analyze_recursive(graph, "x")
+
+
+if __name__ == "__main__":
+    unittest.main()
