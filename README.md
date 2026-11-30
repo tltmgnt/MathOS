@@ -1024,6 +1024,15 @@ diagrams and a divergent perturbation-series diagnostic. Smearing
 and spacing remain fixed; no local unsmeared Phi4_2 or canonical
 claim is certified.
 
+## Multiscale effective actions and running mass
+
+The [multiscale effective RG milestone](docs/portfolio/MULTISCALE_EFFECTIVE_RG.md)
+adds iterated coordinate Schur bounds, scalar Gaussian shell composition,
+certified running quadratic and quartic coefficient enclosures, a local
+Taylor remainder bound, large-field regulation and conditional continuum
+diagnostics. It does not construct a spatial interacting RG trajectory
+or non-Abelian continuum limit. No canonical claim is promoted.
+
 ## Quartic Borel resummation and dense fixed-lattice stability
 
 The [quartic Borel milestone](docs/portfolio/QUARTIC_BOREL_DENSE.md)
