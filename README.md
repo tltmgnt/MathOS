@@ -1404,6 +1404,146 @@ height ceiling is imposed. Search need not terminate. General algebraic
 root witnesses, automatic guard discovery, persistent strategy search
 and full CAD kernel refinement remain outstanding.
 
+## Autonomous implicit algebraic root strategy synthesis
+
+The [implicit root strategy engine](docs/portfolio/KERNEL_IMPLICIT_ROOT_STRATEGIES.md)
+extends dependent polynomial moves with square roots and bracketed
+roots of arbitrary rational polynomials. It proves move totality
+from the actual earlier graph constraints and terminal correctness
+for every permitted root choice, generating Lean proofs via
+ordered-field arithmetic, square-root identities, continuity and
+the intermediate value theorem. Automatic candidate synthesis
+interleaves rational move descriptors and certificate search;
+replayed parameter CAD supplies guard suggestions. The
+implicit_root_strategy recipe requires pinned kernel replay.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI remains pending.
+No fixed application-level degree, quantifier count, coefficient
+height or bracket magnitude ceiling is introduced. Search may not
+terminate. General canonical algebraic choice, kernel-certified
+parameter partitions and full CAD refinement remain outstanding.
+
+## Complete proof-producing parameter partitions
+
+The [parameter partition engine](docs/portfolio/KERNEL_PARAMETER_PARTITIONS.md)
+combines independently generated positive and negative implicit root
+strategies, coverage refutations and pairwise region disjointness
+proofs into an exact quantified equivalence for each truth class.
+Replayed CAD can propose regions, but every region and partition
+condition needs separate proof evidence. A durable SQLite synthesis
+frontier preserves completed regional proofs and reconstructs
+unfinished search iterators by deterministic event replay.
+The parameter_partition recipe requires pinned kernel replay.
+
+Six ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. A constant-target
+preordering rewrite error found in #465's kernel run has been
+corrected in that branch and this branch; replay is still pending.
+No fixed application-level region or degree ceiling is introduced.
+Search need not terminate; full CAD refinement and fine-grained
+serialized synthesis continuation remain outstanding.
+
+## Composable generated kernel proofs and persistent conjecture exploration
+
+The [kernel composition engine](docs/portfolio/KERNEL_COMPOSITION.md)
+extends explicit-term theorem memory with reviewed generated and tactic
+proof composition. It regenerates the exact dependency DAG as named
+local proofs, supports application, specialization, proof constructors,
+equality reasoning and structural extraction of reusable conjunction
+and equivalence lemmas, and requires pinned kernel verification.
+A durable conjecture agenda enumerates same-profile theorem snapshots
+and reviewed derivation tactics using a persistent combination cursor.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI is pending. No fixed
+application-level dependency depth, record or subset-size ceiling is
+introduced. Finite search snapshots can remain unresolved; proof
+elaboration and replay remain costs. General semantic lemma discovery,
+cross-profile composition and full CAD refinement remain outstanding.
+
+## Autonomous structural mathematical theory formation
+
+The [autonomous theory laboratory](docs/portfolio/AUTONOMOUS_KERNEL_THEORY.md)
+generates conjectures by scoped anti-unification of replayed theorem
+pairs, deduplicates them by alpha-aware syntax, and proposes reusable
+lambda predicates. It persists pair generation and conjecture exploration,
+alternates proof attempts with exact natural/rational counterexample
+probes, and proposes order-guard refinements after independently checked
+refutations. Proved conjectures feed back into the theorem-pair frontier.
+A reviewed counterexample composition rule requires pinned kernel replay
+of both the negated instance and the original universal negation.
+
+Five ordinary regression methods and one actual-kernel integration
+method are included, with independent CI. New CI is pending. No fixed
+application-level member, pair, sample-height or refinement-count ceiling
+is introduced. The structural abstraction and refinement grammars are
+restricted; arbitrary semantic theory and named definition discovery,
+general counterexamples and continuum PDE formalization remain open.
+
+The [semantic theory laboratory](docs/portfolio/SEMANTIC_KERNEL_THEORY.md)
+adds persistent content-addressed predicate definitions, checked unfolding
+witnesses, independently proved pointwise equivalences, reviewed semantic
+variants and directed Nat-to-Int/Real pullbacks. Its composition rule
+replays the exact source theorem and equivalence before admitting a
+transported result. The resulting theorem feeds the structural frontier.
+Definition names are MathOS aliases, not global Lean declarations.
+Unrestricted invariant, dependent definition and structure synthesis
+remain research goals. Regression and actual-kernel CI are provided.
+
+The [algebraic invariant laboratory](docs/portfolio/KERNEL_INVARIANT_THEORY.md)
+mines operation/carrier candidates from replayed theorems, checks concrete
+laws, assembles evidence-bearing algebraic structure profiles, discovers
+guarded polymorphic translation invariants, and transfers them through
+checked specialization and application. It enumerates all subsets of the
+reviewed guard vocabulary and separately proves a homomorphism preservation
+theorem. Its SQLite frontier is recoverable. Structure profiles are law
+bundles, not generated Lean typeclass instances; necessary hypotheses and
+general group, ring, field and vector-space synthesis remain open.
+
+The [algebraic hierarchy laboratory](docs/portfolio/KERNEL_ALGEBRAIC_HIERARCHY.md)
+constructs inherited additive-group, commutative semiring/ring, field and
+regular-module law profiles. It checks reviewed morphisms, generates
+abstract distributivity transport in both directions under explicit
+inverse hypotheses, and schedules concrete image transfer. Independently
+checked finite countermodels distinguish missing translation-invariant
+hypotheses from failed proof search. Profiles are law conjunctions, not
+generated Lean typeclass instances; universe levels are explicit and
+the initial carrier, map and countermodel families remain reviewed.
+
+The [categorical theory laboratory](docs/portfolio/KERNEL_CATEGORICAL_THEORY.md)
+generates finite categories, functors, natural transformations and
+equivalences and discovers universal cones and cocones. It checks
+exact finite lookup-table propositions in pinned Lean, including
+existence and uniqueness of mediating arrows, and generates abstract
+dependent-hom uniqueness-up-to-isomorphism theorems for terminal,
+initial, product and coproduct objects. Its finite search and abstract
+proof frontier are durable; arbitrary infinite-category synthesis
+and general higher-category theory remain open.
+
+The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md)
+adds reviewed function-category laws, product functor and naturality,
+binary products/coproducts and dependent products with exact kernel replay.
+
+The [adjunction and Yoneda laboratory](docs/portfolio/KERNEL_ADJUNCTION_THEORY.md)
+discovers finite adjoint functors with unit, counit and triangle
+obligations, constructs induced monads and comonads, and assembles
+finite functor categories with independently checked component
+dependencies. Four dependent-hom Yoneda propositions establish the
+representable correspondence and presheaf evaluation/reconstruction.
+The durable search is restricted to finite supplied categories and
+reviewed abstract theorem families; it is not general higher-category
+or universe-polymorphic declaration synthesis.
+
+The [topos and constructive logic laboratory](docs/portfolio/KERNEL_TOPOS_LOGIC.md)
+discovers finite exponential objects, subobject classifiers and equalizers,
+and combines complete witness coverage into elementary topos profiles.
+It independently discovers finite Heyting models and excluded-middle
+countermodels, with constructive propositional and residuation proof
+recipes. Exact finite goals and component dependencies are replayed in
+the pinned kernel; the profiles are not generated Mathlib topos instances
+or an implementation of general dependent type theory.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
