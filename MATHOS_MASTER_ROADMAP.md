@@ -297,6 +297,23 @@ monitoring, current-main release evidence and independent assurance remain
 required. No paid execution or repository settings mutation authorized.
 
 
+## Integration cycle XI — encrypted envelope transport
+
+Main observed 43464bc995cfdf33ca88582bd1802c70b86895fe, unprotected, rulesets empty.
+#542 local staging draft 6/13 reported successful CI, including faculty
+review [46399501482](https://github.com/tltmgnt/MathOS/actions/runs/46399501482);
+remaining runs pending, no independent review. #541/#543 are separate
+research stack drafts, not included. No release gate promoted.
+
+Main-based private one-shot TLS 1.3 file transfer, explicit CA and mutual
+leaf pins, server hostname verification, exact expected raw digest, 1 MiB
+cap, 30-second socket deadline, explicit private IPv4 and approval, exclusive
+publication. Existing managed HMAC leases, supervisor and central replay
+unchanged; no transport proof admission, provisioning or remote execution.
+Actual loopback TLS tests in existing competitive CI; no two-host acceptance,
+production PKI, OIDC/MFA, project ACL, service isolation, external hosting or
+paid work claimed. See docs/portfolio/ENVELOPE_TRANSPORT.md.
+
 ## Integration cycle XII — local project authorization
 
 Main 43464bc995cfdf33ca88582bd1802c70b86895fe remains unprotected, rulesets empty.
@@ -334,6 +351,10 @@ main-based combined review of #546 plus the workspace; both source heads
 remain ancestral and all newer main research files are preserved. No independent
 acceptance inferred from merges. Fresh combined CI is required; #544 remains
 separate. No gate promoted.
+
+The workspace branch was reconciled with main at ba1fb7615531, which
+includes both #544 and #546. The combined faculty workflow retains staging,
+project access, workspace, and JavaScript request-lane checks.
 
 
 ## Integration cycle XIV — controlled project replay queue
@@ -397,3 +418,6 @@ eb0f0cbd272d5e67da1da52132b79fd58ea54227 (tree identical to #553 head), not main
 ba1fb7615531e4f1523c707c59aef9e6ab2ae99f. Retarget this candidate to #552
 and preserve the agenda merge ancestry. #549/#552 remain open; reconcile
 with current main before promotion. No independent acceptance inferred.
+
+After #549 merged, #552 was reconciled with main. The branch retains the
+agenda and project worker changes brought in by #553 and #556.
