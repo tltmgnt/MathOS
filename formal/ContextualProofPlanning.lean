@@ -84,6 +84,37 @@ theorem contextual_sound {α : Type} (seed : α → Prop)
   · exact base b hb
   · exact hs b hb
 
+/- Composition with an explicit local context; admitted record
+   propositions are arguments, not axioms introduced into the context. -/
+theorem discharge_append {α : Type} (P : α → Prop) (xs ys : List α) (q : Prop) :
+    Discharge P (xs ++ ys) q ↔ Discharge P xs (Discharge P ys q) := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    change (P a → Discharge P (xs ++ ys) q) ↔ (P a → Discharge P xs (Discharge P ys q))
+    exact ⟨fun h ha => ih.mp (h ha), fun h ha => ih.mpr (h ha)⟩
+
+theorem discharge_mp {α : Type} (P : α → Prop) (xs : List α) (p q : Prop) :
+    Discharge P xs (p → q) → Discharge P xs p → Discharge P xs q := by
+  intro hf hp
+  apply (discharge_iff P xs q).mpr
+  intro all
+  exact (discharge_iff P xs (p → q)).mp hf all ((discharge_iff P xs p).mp hp all)
+
+theorem discharge_records {α : Type} (P : α → Prop) (rs xs : List α) (q : Prop)
+    (h : Discharge P (rs ++ xs) q) (records : ∀ r ∈ rs, P r) :
+    Discharge P xs q :=
+  discharge_apply P rs (Discharge P xs q) ((discharge_append P rs xs q).mp h) records
+
+theorem discharge_cut {α : Type} (P : α → Prop) (xs ys : List α) (q : Prop)
+    (h : Discharge P ys q) (premises : ∀ y ∈ ys, Discharge P xs (P y)) :
+    Discharge P xs q := by
+  apply (discharge_iff P xs q).mpr
+  intro all
+  apply (discharge_iff P ys q).mp h
+  intro y hy
+  exact (discharge_iff P xs (P y)).mp (premises y hy) all
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -92,3 +123,8 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.discharge_apply
 #print axioms ContextualProofPlanning.context_grounded_mono
 #print axioms ContextualProofPlanning.contextual_sound
+
+#print axioms ContextualProofPlanning.discharge_append
+#print axioms ContextualProofPlanning.discharge_mp
+#print axioms ContextualProofPlanning.discharge_records
+#print axioms ContextualProofPlanning.discharge_cut
