@@ -46,8 +46,16 @@ def member(d,n,p,x):
 def direct_mod_betti(dims,ds,q):
     ranksizes = [len({mv_mod(a,x,q) for x in it.product(range(q),repeat=n)})
                  for n,a in zip(dims,ds)]
-    return [round(math.log(q**n//ranksizes[i]//(ranksizes[i+1] if i+1<len(dims) else 1),q))
-            for i,n in enumerate(dims)]
+    result = []
+    for i,n in enumerate(dims):
+        size = q**n // ranksizes[i] // (ranksizes[i+1] if i+1<len(dims) else 1)
+        exponent = 0
+        while size > 1:
+            assert size % q == 0
+            size //= q
+            exponent += 1
+        result.append(exponent)
+    return result
 
 
 def mv_mod(a,x,q):
