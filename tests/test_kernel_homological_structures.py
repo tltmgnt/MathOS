@@ -41,7 +41,7 @@ class HomologicalTests(unittest.TestCase):
         for levels in ([0,0,0],[0,1,2],[2,1,0]):
             graph = h.goal("homotopy_invariance",levels)
             contract = ml.contract(graph)
-            self.assertIn("«Quot.mk»",contract["goal"])
+            self.assertIn("«Quot».«mk»",contract["goal"])
             self.assertIn("apply Quot.sound",h.proof(graph,"homotopy_invariance",levels))
 
     def test_exactness_and_quotient_contracts(self):
