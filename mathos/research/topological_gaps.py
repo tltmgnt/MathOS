@@ -973,6 +973,23 @@ def infrastructure_report():
             },
             "scope": "Bounded smeared cosine scalar model, classical Gaussian forest formula and analytic tree estimates; previous quartic criterion diagnostic only; no canonical or general integration node is closed",
         },
+        "scoped_unbounded_quartic": {
+            "stability": "mathos.research.sparse_quartic_stability",
+            "limits": "mathos.research.sparse_quartic_limits",
+            "wick_diagrams": "mathos.research.wick_connected_diagrams",
+            "formal_contracts": "formal/UnboundedQuartic.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Unbounded sparse smeared Wick-quartic interactions, uniform convexity and nonperturbative localization removal",
+                               "gap": "Dense local unsmeared Wick interaction, non-Abelian renormalization, relativistic reconstruction and physical gap"},
+                "Navier-Stokes": {"support": "Optional nonlinear stability and uniform moment estimates", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional weighted elliptic covariance and inverse estimates", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional exhaustion and convexity comparisons", "gap": "General three-manifold Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional divergent-series and connected-moment diagnostics", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact factorial and connected diagram arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional finite pairing enumeration and certificate replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
+        },
         "mathematical_certification": "NOT_CERTIFIED",
         "canonical_claim_promotions": 0,
     }
