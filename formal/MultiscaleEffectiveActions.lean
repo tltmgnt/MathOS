@@ -13,7 +13,7 @@ theorem shell_composition (m s t : ℝ) (hm : 0 < m)
   have h2 : 0 < 1+m*(s+t) := by nlinarith [mul_nonneg hm.le (add_nonneg hs ht)]
   have h3 : 0 < 1+(m/(1+m*s))*t := by
     nlinarith [mul_nonneg (div_nonneg hm.le h1.le) ht]
-  field_simp [ne_of_gt h1, ne_of_gt h2, ne_of_gt h3] <;> ring
+  field_simp [ne_of_gt h1, ne_of_gt h2, ne_of_gt h3, ne_of_gt hm] <;> ring <;> simp
 
 theorem schur_floor (a b d m : ℝ) (hd : 0 < d)
     (h : b^2 ≤ (a-m)*d) : m ≤ a-b^2/d := by
