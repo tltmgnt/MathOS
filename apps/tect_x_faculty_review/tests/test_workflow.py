@@ -266,6 +266,74 @@ def test_research_inventory_missing_database_fails_closed(setup_app, monkeypatch
     assert not missing.exists()
 
 
+def test_chronicle_history_pagination_and_authorization(setup_app, monkeypatch):
+    import sqlite3
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    _, review_db, _ = setup_app
+    history_db = review_db.with_name('history.sqlite3')
+    with sqlite3.connect(history_db) as con:
+        con.execute("""CREATE TABLE continuous_event (
+            seq INTEGER PRIMARY KEY AUTOINCREMENT, claim TEXT NOT NULL,
+            direction TEXT NOT NULL, method TEXT NOT NULL, status TEXT NOT NULL,
+            root TEXT, elapsed REAL NOT NULL)""")
+        con.executemany("""INSERT INTO continuous_event
+            (claim,direction,method,status,root,elapsed) VALUES (?,?,?,?,?,?)""", [
+            ('claim-a','prove','local','unresolved',None,0.25),
+            ('claim-a','refute','external','rejected',None,0.5),
+            ('claim-b','prove','local','proved','root-b',1.0),
+            ('','theory','mathlib','deferred',None,0.1),
+        ])
+    before = history_db.read_bytes()
+    uri = '/api/research/v1/history'
+    with TestClient(create_app(review_db, DEFAULT_SEED, SOURCE_DOCX, research_db=history_db)) as client:
+        assert client.get(uri).status_code == 401
+        admin = sign_in(client, 'admin@example.org')
+        res = client.get(uri, params={'limit': 2})
+        assert res.status_code == 200 and res.headers['cache-control'] == 'private, no-store'
+        first = res.json()
+        assert first['source'] == 'continuous_event'
+        assert first['history_initialized'] is True
+        assert first['fresh_kernel_replay'] is False
+        assert [e['sequence'] for e in first['events']] == ['1','2']
+        assert [e['stored_outcome'] for e in first['events']] == ['unresolved','rejected']
+        assert first['next_after'] == '2'
+        second = client.get(uri, params={'after': first['next_after'], 'limit': 2}).json()
+        assert [e['sequence'] for e in second['events']] == ['3','4']
+        assert second['events'][0]['stored_outcome'] == 'proved'
+        assert second['events'][0]['root_reference'] == 'root-b'
+        assert second['events'][1]['claim'] is None
+        assert second['next_after'] is None
+        assert client.get(uri, params={'after': '4'}).json()['events'] == []
+        for params in ({'limit': 101}, {'limit': 0}, {'after': -1}, {'after': 2**63}):
+            assert client.get(uri, params=params).status_code == 422
+        assert client.get(uri, params={'path': str(review_db)}).json()['events'][0]['claim'] == 'claim-a'
+        peer, _ = new_reviewer(client, admin, 'chronicle@example.org', 'Reviewer')
+        assert client.get(uri).status_code == 403
+        assert post(client, '/api/logout', peer, {}).status_code == 200
+        assert client.get(uri).status_code == 401
+    assert history_db.read_bytes() == before
+
+
+def test_chronicle_uninitialized_and_corrupt_history(setup_app, monkeypatch):
+    import sqlite3
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    client, review_db, _ = setup_app
+    sign_in(client, 'admin@example.org')
+    uri = '/api/research/v1/history'
+    assert client.get(uri).status_code == 503
+    history_db = review_db.with_name('empty.sqlite3')
+    sqlite3.connect(history_db).close()
+    with TestClient(create_app(review_db, DEFAULT_SEED, SOURCE_DOCX, research_db=history_db)) as other:
+        sign_in(other, 'admin@example.org')
+        data = other.get(uri).json()
+        assert data['history_initialized'] is False and data['events'] == []
+        with sqlite3.connect(history_db) as con:
+            con.execute('CREATE TABLE continuous_event (seq INTEGER PRIMARY KEY)')
+        res = other.get(uri)
+        assert res.status_code == 503 and str(history_db) not in res.text
+        assert res.headers['cache-control'] == 'private, no-store'
+
+
 def test_replay_plan_auth_csrf_and_no_execution(setup_app, monkeypatch):
     import sqlite3
     from unittest.mock import patch

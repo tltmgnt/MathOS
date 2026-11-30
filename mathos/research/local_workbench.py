@@ -5,6 +5,7 @@ freshly verified theorems, scientific validity, or solved research gaps.
 """
 import argparse
 import json
+import math
 import sqlite3
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -29,6 +30,59 @@ def snapshot(path):
                             if table in tables else None)
         return {"version": "research-status/v1", "counts": counts,
                 "fresh_kernel_replay": False, "scope": "local database inventory only"}
+    finally:
+        db.close()
+
+
+def history_snapshot(path, *, after=0, limit=50):
+    """Page the existing coordinator journal, without writing or replaying it.
+
+    Sequences are database-local insertion order, not timestamps or global
+    identities. Stored outcomes, including proof-looking labels, are historical
+    scheduler reports and are not current mathematical verdicts.
+    """
+    if type(after) is not int or not 0 <= after <= 2**63 - 1:
+        raise ValueError("invalid history cursor")
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("invalid history page size")
+    uri = Path(path).resolve(strict=True).as_uri() + "?mode=ro"
+    db = sqlite3.connect(uri, uri=True, timeout=2)
+    try:
+        db.execute("BEGIN")
+        initialized = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='continuous_event'"
+        ).fetchone() is not None
+        rows = db.execute(
+            "SELECT seq,claim,direction,method,status,root,elapsed "
+            "FROM continuous_event WHERE seq>? ORDER BY seq LIMIT ?",
+            (after, limit + 1),
+        ).fetchall() if initialized else []
+        events = []
+        for seq, claim, direction, method, status, root, elapsed in rows[:limit]:
+            # Do not turn malformed storage into apparently valid history.
+            if (type(seq) is not int or seq <= after
+                    or any(type(x) is not str or len(x) > 1024
+                           for x in (claim, direction, method, status))
+                    or (root is not None and (type(root) is not str or len(root) > 1024))
+                    or type(elapsed) not in (int, float)
+                    or not math.isfinite(elapsed) or elapsed < 0):
+                raise ValueError("invalid stored history record")
+            events.append({
+                "sequence": str(seq), "claim": claim or None,
+                "direction": direction, "method": method,
+                "stored_outcome": status, "root_reference": root,
+                "elapsed_seconds": elapsed,
+            })
+        return {
+            "version": "research-history/v1",
+            "source": "continuous_event",
+            "ordering": "database-local insertion sequence; no event timestamp recorded",
+            "history_initialized": initialized,
+            "events": events,
+            "next_after": events[-1]["sequence"] if len(rows) > limit else None,
+            "fresh_kernel_replay": False,
+            "scope": "historical scheduler outcomes only; not current proof status",
+        }
     finally:
         db.close()
 
