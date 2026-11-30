@@ -1238,6 +1238,11 @@ The [exact simplicial homology laboratory](docs/portfolio/EXACT_SIMPLICIAL_HOMOL
 checks signed boundaries, binary rank certificates, cycle representatives,
 Betti and cohomology dimensions, and persistent intervals with exact Python replay.
 
+The [exact integral homology laboratory](docs/portfolio/EXACT_INTEGRAL_HOMOLOGY.md)
+replays unimodular Smith certificates, transports incoming boundaries into
+integral kernel bases, discovers free and torsion invariant factors, and
+cross-checks rational and prime-field dimensions.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
