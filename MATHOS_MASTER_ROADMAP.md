@@ -61,3 +61,34 @@ First draft integration slice: authenticated admin-only local research inventory
 Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and evidence. Tab 2 independently verifies corresponding acceptance requirements on that exact commit; record reviewer identity, findings, artifact digests, CI links and unresolved items. A draft PR is not Tab 2 approval. No cross-tab verification evidence obtained in this audit; no experimental branch merge approved.
 
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
+
+
+## 6. Integration cycle III — independent evidence inspection slice
+
+Main observed at e2b3eedfb7591202ade2c807f4493c010c54ce9b (#522 recursive
+proof-gap planning merged). Its twelve reported exact-main runs passed;
+required Mathlib and competitive-gaps runs remain absent. #521 and #520 are
+merged (local research API and offline funding operations respectively);
+independent review receipts were not returned. Main still reported unprotected.
+#525 is a separate draft with 16/19 reported runs passed, two running and one
+queued at this audit, no independent review receipt. Do not integrate it
+implicitly. #526 replay-safe proof-agenda snapshot is a separate draft, with
+formal and independent assurance pending. No acceptance gate promoted.
+
+Proposed next independent slice: local authenticated evidence inspector built
+against main, listing existing theorem record and goal identities, direct
+dependency references, direct quarantine markers and content-digest/index
+consistency. It opens SQLite read-only, does not instantiate a writable
+TheoremMemory, and makes no fresh kernel verdict or transitive clearance claim.
+The UI is a separate page until #525 is approved; no engine or proof identity
+changes. Bounded metadata pages (50), record body (256 KiB) and direct edges
+(100) are presentation limits only. Acceptance: authenticated 401/403,
+consistent pagination, exact content digest, dependency-index mismatch visible,
+quarantine preserved, corrupt/missing store fails closed, read-only bytes,
+no-store, browser text rendering and existing review regressions. Tests use
+real memory storage with simulated kernel checks, not proof verification.
+Independent Tab 2 and fresh integration CI pending. See
+[local evidence inspector](apps/tect_x_faculty_review/EVIDENCE_INSPECTOR.md).
+Next: reconcile #525 roadmap/navigation without overwriting either history;
+add scoped replay requests only after authorization/resource policy and
+independent review. No external charges or deployment.

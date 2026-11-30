@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Remetheon Chronicle · Evidence inspector</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/evidence.js"></script>
+</head>
+<body>
+<main style="max-width:1000px;margin:32px auto;padding:16px">
+  <p><a href="/">Return to review workspace</a></p>
+  <h1>Remetheon Chronicle — Evidence inspector</h1>
+  <p>Local administrator preview · MathOS theorem memory</p>
+  <div class="notice">Stored evidence and direct dependencies only. No fresh
+    kernel replay, current proof verdict, transitive quarantine clearance,
+    or certification of open conjectures. Record identities are not timestamps.</div>
+  <section class="card" style="margin-top:16px">
+    <h2>Stored theorem records</h2>
+    <button class="btn outline" id="reload" type="button">First page</button>
+    <button class="btn outline" id="next" type="button" disabled>Next page</button>
+    <p id="list-status" role="status"></p>
+    <div id="records"></div>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <h2>Direct evidence references</h2>
+    <p id="detail-status" role="status">Choose a stored record.</p>
+    <div id="detail"></div>
+  </section>
+</main>
+</body>
+</html>
