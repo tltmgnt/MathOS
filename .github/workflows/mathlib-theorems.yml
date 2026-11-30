@@ -105,6 +105,10 @@ on:
       - 'mathos/memory/rank_factorization.py'
       - 'tests/test_rank_factorization.py'
       - 'formal/RankFactorization.lean'
+      - 'formal/ChainSplit.lean'
+      - 'mathos/memory/split_chain_certificates.py'
+      - 'tests/test_split_chain_certificates.py'
+      - 'docs/portfolio/SPLIT_CHAIN_CERTIFICATES.md'
       - 'docs/portfolio/RANK_FACTORIZATION.md'
       - 'tests/test_kernel_higher_coherence.py'
       - 'docs/portfolio/KERNEL_HIGHER_COHERENCE.md'
@@ -1551,3 +1555,6 @@ jobs:
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
       - name: Replay formal split identities and generated finite certificates
         run: python -m unittest discover -s tests -p 'test_rank_factorization.py' -v
+
+      - name: Replay split chain decomposition and boundary invariance
+        run: python -m unittest discover -s tests -p 'test_split_chain_certificates.py' -v
