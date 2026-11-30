@@ -35,6 +35,9 @@ class LimitTests(unittest.TestCase):
         self.assertLess(unpack(b["one_site_wasserstein_error_upper"]),unpack(a["one_site_wasserstein_error_upper"])/100)
         self.assertTrue(lm.verify_boundary(1,"1/96",128,None,64,b))
         self.assertFalse(b["arbitrary_conditioned_boundary_certified"])
+        c=lm.linear_response(1,"1/96",128)
+        self.assertLess(unpack(c["coordinate_covariance_absolute_upper"]),Q(1,1000))
+        self.assertTrue(lm.verify_linear_response(1,"1/96",128,None,64,c))
 
     def test_radius(self):
         a=lm.removal(1,"1/96",32)
