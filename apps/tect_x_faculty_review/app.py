@@ -276,7 +276,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path == "/api/research/v1/status":
+        if request.url.path in ("/api/research/v1/status", "/api/research/v1/history"):
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -347,6 +347,19 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         except (OSError, sqlite3.Error, ImportError):
             # Do not disclose paths, SQL, credentials, or backend exception details.
             raise HTTPException(503, "Research inventory unavailable") from None
+
+    @app.get("/api/research/v1/history")
+    def research_history(request: Request, after: int = 0, limit: int = 50):
+        require_actor(request, roles=("admin",))
+        if not 0 <= after <= 2**63 - 1 or not 1 <= limit <= 100:
+            raise HTTPException(422, "Invalid history cursor or page size")
+        if research_path is None:
+            raise HTTPException(503, "Research history is not configured")
+        try:
+            from mathos.research.local_workbench import history_snapshot
+            return history_snapshot(research_path, after=after, limit=limit)
+        except (OSError, sqlite3.Error, ImportError, ValueError):
+            raise HTTPException(503, "Research history unavailable") from None
 
     @app.get("/api/me")
     def me(request: Request):
@@ -740,6 +753,8 @@ def cli(argv: list[str] | None = None) -> None:
         print("Local administrator created. Run: python app.py serve")
     else:
         if args.host not in ("127.0.0.1", "localhost", "::1"):
+            if args.research_db is not None:
+                parser.error("Research inventory and history are local-only; do not expose them externally")
             if os.environ.get("TECTX_HTTPS_ONLY") != "1":
                 parser.error("Non-local binds require TECTX_HTTPS_ONLY=1 and a correctly configured TLS proxy")
             if not os.environ.get("TECTX_PUBLIC_URL", "").startswith("https://"):

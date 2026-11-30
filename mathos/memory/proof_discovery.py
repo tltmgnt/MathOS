@@ -221,29 +221,45 @@ class ProofDiscovery:
             """, (self.project,))
         for route_id, gid, raw in routes:
             recipe = json.loads(raw)
-            if _digest({"goal": gid, "recipe": recipe}) != route_id:
-                raise ValueError("corrupt discovery route")
-            args = [self._read(g)[1] for g in recipe["goals"]]
-            if any(a is None for a in args):
-                continue
-            graph = self._read(gid)[0]
-            try:
-                if recipe["kind"] == "apply":
-                    rid = self.memory.compose(graph, recipe["function"], args, profile=self.profile)
-                else:
-                    rid = self.memory.admit(graph, {"kind": "construct", "rule": recipe["kind"],
-                                                     "arguments": args}, profile=self.profile)
-                return self._proof(gid, rid)
-            except ReplayFailure as exc:
-                if exc.report.get("status") in ("deferred", "unavailable"):
-                    return {"status": "deferred", "goal": gid}
-            except ValueError:
-                pass
-            with self.db:
-                self.db.execute("UPDATE discovery_route SET state='rejected' WHERE project=? AND id=?",
-                                (self.project, route_id))
-            return {"status": "route_rejected", "goal": gid}
+            result = self._attempt_route(route_id, gid, recipe)
+            if result is not None:
+                return result
         return {"status": "unresolved", "goal": self.root}
+
+    def _attempt_route(self, route_id, gid, recipe):
+        """Shared proof execution boundary for legacy and Ω schedulers."""
+        if _digest({"goal": gid, "recipe": recipe}) != route_id:
+            raise ValueError("corrupt discovery route")
+        args = [self._read(g)[1] for g in recipe["goals"]]
+        if any(a is None for a in args):
+            return None
+        graph = self._read(gid)[0]
+        try:
+            if recipe["kind"] == "apply":
+                rid = self.memory.compose(graph, recipe["function"], args, profile=self.profile)
+            else:
+                rid = self.memory.admit(graph, {"kind": "construct", "rule": recipe["kind"],
+                                                 "arguments": args}, profile=self.profile)
+            return self._proof(gid, rid)
+        except ReplayFailure as exc:
+            if exc.report.get("status") in ("deferred", "unavailable"):
+                return {"status": "deferred", "goal": gid}
+        except ValueError:
+            pass
+        with self.db:
+            self.db.execute("UPDATE discovery_route SET state='rejected' WHERE project=? AND id=?",
+                            (self.project, route_id))
+        return {"status": "route_rejected", "goal": gid}
+
+    def step_omega(self, *, limits=None, max_replays=1000):
+        """Opt-in grounded, fair scheduling; proof admission is unchanged."""
+        from mathos.memory.omega_scheduling import step
+        return step(self, limits=limits, max_replays=max_replays)
+
+    def gap_snapshot(self, *, limits=None, max_replays=1000):
+        """Read-only diagnostics; modeled closure is not proof admission."""
+        from mathos.memory.discovery_gaps import snapshot
+        return snapshot(self, limits=limits, max_replays=max_replays)
 
     def refresh(self):
         """Retry with new knowledge or after quarantine; no proof is trusted."""
