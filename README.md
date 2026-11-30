@@ -1024,6 +1024,16 @@ diagrams and a divergent perturbation-series diagnostic. Smearing
 and spacing remain fixed; no local unsmeared Phi4_2 or canonical
 claim is certified.
 
+## Quartic Borel resummation and dense fixed-lattice stability
+
+The [quartic Borel milestone](docs/portfolio/QUARTIC_BOREL_DENSE.md)
+adds single-variable Gevrey and Borel-Laplace certificates with
+independent direct quadrature, dense unit-lattice Wick-quartic
+convexity and thermodynamic comparison, and two-site effective
+action bounds. It identifies a conditional continuum convexity
+obstruction rather than proving uniform continuum renormalization.
+No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

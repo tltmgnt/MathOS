@@ -990,6 +990,23 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_quartic_borel_dense": {
+            "borel": "mathos.research.quartic_borel",
+            "dense_lattice": "mathos.research.dense_lattice_quartic",
+            "block_flow": "mathos.research.quartic_block_flow",
+            "formal_contracts": "formal/QuarticBorelDense.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Scalar Borel-Laplace resummation, dense fixed-lattice quartic stability and exact block-elimination bounds",
+                               "gap": "Uniform local continuum renormalization, non-Abelian construction and physical mass gap"},
+                "Navier-Stokes": {"support": "Optional nonlinear stability and effective energy estimates", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional positive precision and Schur complement estimates", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional exhaustion and local boundary estimates", "gap": "General three-manifold Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional analytic continuation and asymptotic remainder benchmarks", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact factorial and interval integration arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional replayable asymptotic and quadrature certificates", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Single-variable Borel summability, dense fixed unit lattice quartic, two-site elimination and conditional scaling obstruction; no canonical or general integration node is closed",
+        },
         "mathematical_certification": "NOT_CERTIFIED",
         "canonical_claim_promotions": 0,
     }
