@@ -361,6 +361,28 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         except (OSError, sqlite3.Error, ImportError, ValueError):
             raise HTTPException(503, "Research history unavailable") from None
 
+    @app.post("/api/research/v1/replay-requests/{record_id}")
+    def replay_request(request: Request, record_id: str):
+        # This endpoint creates a plan only. No subprocess or task queue.
+        headers = {"Cache-Control": "private, no-store"}
+        try:
+            require_actor(request, roles=("admin",), mutating=True)
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail, headers=headers) from None
+        if not re.fullmatch(r"[0-9a-f]{64}", record_id):
+            raise HTTPException(422, "Invalid record identity", headers=headers)
+        if research_path is None:
+            raise HTTPException(503, "Research replay planning not configured", headers=headers)
+        try:
+            from mathos.research.local_replay import make_request
+            plan = make_request(research_path, record_id)
+        except (OSError, sqlite3.Error, ImportError, ValueError):
+            raise HTTPException(503, "Research replay planning unavailable", headers=headers) from None
+        if plan is None:
+            raise HTTPException(404, "Stored theorem not found", headers=headers)
+        return JSONResponse({"request": plan, "execution_started": False,
+                             "operator_approval_required": True}, headers=headers)
+
     @app.get("/api/me")
     def me(request: Request):
         user = find_actor(request, required=False)
@@ -761,6 +783,8 @@ def cli(argv: list[str] | None = None) -> None:
                 parser.error("Non-local binds require TECTX_PUBLIC_URL=https://your.trusted.domain")
             if not os.environ.get("TECTX_ALLOWED_HOSTS"):
                 parser.error("Non-local binds require TECTX_ALLOWED_HOSTS=your.trusted.domain")
+        if args.research_db is not None and args.host not in ("127.0.0.1", "localhost", "::1"):
+            parser.error("Research replay planning is local-only; no external bind")
         import uvicorn
         uvicorn.run(create_app(args.db, research_db=args.research_db), host=args.host,
                     port=args.port, log_level="info", proxy_headers=False)

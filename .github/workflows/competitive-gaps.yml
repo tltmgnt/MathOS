@@ -11,6 +11,8 @@ on:
       - 'mathos/research/external_prover.py'
       - 'mathos/proof_analysis/**'
       - 'mathos/research/local_workbench.py'
+      - 'mathos/research/local_replay.py'
+      - 'tests/test_local_replay.py'
       - 'mathos/research/worker_supervisor.py'
       - 'tests/test_worker_supervisor.py'
       - 'mathos/research/managed_workers.py'
@@ -51,6 +53,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_worker_supervisor.py' -v
+      - name: Check bounded local replay requests and real kernel receipt
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_local_replay.py' -v
       - name: Publish reproducible baseline without simulated external evidence
         run: |
           python -m mathos.research.competitive_gaps --output competitive-gap-report.json

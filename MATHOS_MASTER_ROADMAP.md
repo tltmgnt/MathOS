@@ -200,3 +200,25 @@ Independent Tab 2 and fresh integration CI pending. See
 Next: reconcile #525 roadmap/navigation without overwriting either history;
 add scoped replay requests only after authorization/resource policy and
 independent review. No external charges or deployment.
+
+
+## 6. Integration cycle IV — controlled local replay
+
+Main remains e2b3eedfb7591202ade2c807f4493c010c54ce9b. At inspection #525
+had 18/19 successful runs (Mathlib running) and #528 had 8/16 successful
+runs, one running and seven queued; no independent review receipt for
+#528. Both remain draft. #526 and stacked #527 are separate research
+candidates. Required exact-main Mathlib and competitive-gaps checks remain
+absent. Main unprotected; no gate promoted.
+
+Proposed independent slice: authenticated admin/CSRF replay-plan POST, bound
+to one stored record, goal, profile and fixed operational budget; no web
+execution. Local operator explicitly approves a one-request POSIX runner,
+which uses the existing read-only theorem-memory replay path, limits record
+and edge work, and supervises overall worker elapsed time. Success receipts
+bind exact request and checked IDs with available backend digests; failures
+never certify or refute. Not a signed independent receipt or sandbox.
+See [local replay](docs/portfolio/LOCAL_REPLAY.md). Separate UI navigation,
+receipt review/persistence, project ACL, external resource isolation and
+concurrency control remain future work. Tests and current-main compatibility
+require independent Tab 2 acceptance. No provider activation or deployment.
