@@ -67,3 +67,11 @@ The bounded CI workflow remains unchanged. New finite regression controls run
 in pinned theorem CI, including signed worker replay. Nothing here certifies a
 Millennium Prize result or general proof-search completeness. A checked
 subgoal is not automatic closure of a canonical problem.
+
+
+## Optional managed worker candidate
+
+See [managed worker exchange](MANAGED_WORKERS.md) for the registry, signed
+bounded leases, rotation/revocation and operator-controlled portable exchange.
+The legacy v1 interface remains unchanged. This is not a deployed service or
+actual two-host acceptance; never use legacy commands to bypass managed policy.

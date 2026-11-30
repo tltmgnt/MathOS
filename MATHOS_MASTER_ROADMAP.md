@@ -122,3 +122,23 @@ Conflict-resolution checkpoint: #525 subsequently merged into main at
 3b42ca1d9dd052b19dcc5d7ed8a0a9554382017f. Preserve its Research/Chronicle changes and the recovery scope;
 prior CI is not evidence for the reconciled head. Fresh CI and independent
 acceptance remain required. No gate promoted.
+
+
+## Integration cycle VIII — managed distributed exchange
+
+Main e2b3eedfb7591202ade2c807f4493c010c54ce9b remains unprotected.
+#533 18/19 reported CI passed, Mathlib running; #535 14/17 passed,
+faculty recovery CI passed. No independent review for either. Exact-main
+Mathlib and competitive-gaps remain missing; no gate promoted.
+
+Independent main-based candidate: managed worker registry with unique
+historical key fingerprints, generations, rotation/revocation, one active
+lease, signed 1–16 action budget, maximum 600-second lease, 1 MiB envelope
+and 32-record response. Existing v1 authenticated exchange and central
+kernel replay retained. Fail-closed consumed lease and restart tests;
+operator-controlled file CLI, separate stores, no automatic remote service.
+See docs/portfolio/MANAGED_WORKERS.md. No two-host run, transport setup,
+resource sandbox, global budget or provider execution claimed. Require
+actual two-host encrypted exchange, restart/key rotation, isolation,
+resource budgets and independent replay after consolidation acceptance.
+Reconcile CI/roadmap with pending product/recovery drafts. No billable work.
