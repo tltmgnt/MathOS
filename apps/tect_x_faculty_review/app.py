@@ -256,12 +256,14 @@ class DecisionBody(BaseModel):
 
 
 def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
-               source_docx: Path = SOURCE_DOCX) -> FastAPI:
+               source_docx: Path = SOURCE_DOCX, *, research_db: Path | None = None) -> FastAPI:
     init_db(db_path, seed_path)
     app = FastAPI(title="ResearchOS TECT-X | Professor Review Portal", version="1.0.0",
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db_path = db_path
     app.state.source_docx = source_docx
+    # Operator-selected, separate research store; never accept a request-supplied path.
+    research_path = Path(research_db).resolve() if research_db is not None else None
     secure_cookie = os.environ.get("TECTX_HTTPS_ONLY") == "1"
     app.state.secure_cookie = secure_cookie
     app.state.failed_logins = {}
@@ -274,6 +276,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
+        if request.url.path == "/api/research/v1/status":
+            response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -330,6 +334,19 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.get("/")
     def index():
         return FileResponse(ROOT / "static" / "index.html")
+
+    @app.get("/api/research/v1/status")
+    def research_status(request: Request):
+        """Read actual inventory using the existing local workbench contract."""
+        require_actor(request, roles=("admin",))
+        if research_path is None:
+            raise HTTPException(503, "Research inventory is not configured")
+        try:
+            from mathos.research.local_workbench import snapshot
+            return snapshot(research_path)
+        except (OSError, sqlite3.Error, ImportError):
+            # Do not disclose paths, SQL, credentials, or backend exception details.
+            raise HTTPException(503, "Research inventory unavailable") from None
 
     @app.get("/api/me")
     def me(request: Request):
@@ -654,6 +671,8 @@ def cli(argv: list[str] | None = None) -> None:
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", type=int, default=8765)
     p_serve.add_argument("--db", type=Path, default=DEFAULT_DB)
+    p_serve.add_argument("--research-db", type=Path,
+                         help="Optional operator-selected research SQLite database (read-only)")
     args = parser.parse_args(argv)
     if args.command == "init":
         import getpass
@@ -676,7 +695,8 @@ def cli(argv: list[str] | None = None) -> None:
             if not os.environ.get("TECTX_ALLOWED_HOSTS"):
                 parser.error("Non-local binds require TECTX_ALLOWED_HOSTS=your.trusted.domain")
         import uvicorn
-        uvicorn.run(create_app(args.db), host=args.host, port=args.port, log_level="info", proxy_headers=False)
+        uvicorn.run(create_app(args.db, research_db=args.research_db), host=args.host,
+                    port=args.port, log_level="info", proxy_headers=False)
 
 
 if __name__ == "__main__":
