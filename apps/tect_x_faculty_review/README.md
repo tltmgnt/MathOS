@@ -139,3 +139,14 @@ See [project access runbook](../../docs/portfolio/PROJECT_ACCESS.md) and
 memberships control read access to separate research SQLite stores. The
 project catalog is opt-in and mutually exclusive with legacy --research-db.
 The global research UI remains unchanged; project selection is API-only.
+
+
+## Optional local REMETHEON staging rehearsal
+
+Use the versioned [example configuration](staging.example.json) and the
+[staging runbook](../../docs/portfolio/STAGING.md) for private isolated
+synthetic stores, read-only preflight and explicit loopback-only serve.
+The staging launcher uses the same application and adds minimal health
+checks. It is not public hosting or a proof execution service.
+
+Project mode: [workspace and staging integration](../../docs/portfolio/PROJECT_WORKSPACE.md).

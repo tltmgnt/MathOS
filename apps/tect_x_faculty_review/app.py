@@ -289,6 +289,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db_path = db_path
     app.state.source_docx = source_docx
+    app.state.project_catalog_bindings = ({k:v.binding for k,v in catalog.items()}
+                                          if catalog is not None else None)
     # Operator-selected, separate research store; never accept a request-supplied path.
     research_path = Path(research_db).resolve() if research_db is not None else None
     secure_cookie = os.environ.get("TECTX_HTTPS_ONLY") == "1"
@@ -304,7 +306,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
         if (request.url.path.startswith(("/api/research/v1/", "/api/research/v2/", "/api/scholar/v1/"))
-                or request.url.path in ("/research/evidence", "/scholar")):
+                or request.url.path in ("/research/evidence", "/research/projects", "/scholar", "/api/me")):
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -381,6 +383,41 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
             return project.checked_path()
         except (OSError, sqlite3.Error, ValueError):
             raise HTTPException(503, "Project research unavailable") from None
+
+    @app.get("/research/projects")
+    def project_workspace(request: Request):
+        require_actor(request)
+        project_catalog()
+        return FileResponse(ROOT / "projects.html", headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/research/v2/admin/projects")
+    def project_admin_catalog(request: Request):
+        require_actor(request, roles=("admin",))
+        return {"projects": sorted(project_catalog()), "scope": "membership administration only"}
+
+    @app.get("/api/research/v2/admin/projects/{project_id}/members")
+    def project_admin_members(request: Request, project_id: str, after: int = 0, limit: int = 50):
+        require_actor(request, roles=("admin",))
+        project = project_catalog().get(project_id)
+        if project is None:
+            raise HTTPException(404, "Project not found")
+        if not 0 <= after <= 2**63-1 or not 1 <= limit <= 50:
+            raise HTTPException(422, "Invalid account cursor or page size")
+        try:
+            with read_db(db_path) as con:
+                rows = con.execute("""SELECT u.id,u.display_name,u.role,
+                    CASE WHEN m.user_id IS NULL THEN 'none'
+                         WHEN m.binding=? THEN 'granted' ELSE 'stale' END AS membership
+                    FROM users u LEFT JOIN research_project_member m
+                    ON m.user_id=u.id AND m.project_id=?
+                    WHERE u.id>? ORDER BY u.id LIMIT ?""",
+                    (project.binding,project.id,after,limit+1)).fetchall()
+        except sqlite3.Error:
+            raise HTTPException(503, "Project membership unavailable") from None
+        return {"project_id":project.id,
+                "accounts":[{"user_id":str(r["id"]),"name":r["display_name"],
+                             "role":r["role"],"membership":r["membership"]} for r in rows[:limit]],
+                "next_after":str(rows[limit-1]["id"]) if len(rows)>limit else None}
 
     @app.get("/api/research/v2/projects")
     def list_projects(request: Request):
@@ -520,7 +557,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
             return {"signed_in": False, "disclaimer": SCIENTIFIC_DISCLAIMER}
         return {"signed_in": True, "user": {
             "id": user["id"], "name": user["display_name"], "email": user["email"], "role": user["role"]},
-            "csrf": user["csrf_token"], "disclaimer": SCIENTIFIC_DISCLAIMER}
+            "csrf": user["csrf_token"], "disclaimer": SCIENTIFIC_DISCLAIMER,
+            "research_mode": "projects" if catalog is not None else "legacy"}
 
     @app.post("/api/login")
     def login(body: LoginBody, request: Request):
