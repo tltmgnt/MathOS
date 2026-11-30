@@ -330,5 +330,89 @@ class ResearchOptimizationTests(unittest.TestCase):
         self.assertNotIn("research-lineage", r["selected_ids"])
 
 
+class ExpenditureGovernanceTests(unittest.TestCase):
+    def setUp(self):
+        from commercialization.expenditure_governance import assess, template, compare
+        self.assess, self.template, self.compare = assess, template, compare
+        root = Path(__file__).parent
+        self.s = json.loads((root / "sponsorship.synthetic.json").read_text())
+        self.p = json.loads((root / "research-optimization.synthetic.json").read_text())
+        self.r = template(self.s, self.p)
+
+    def fill(self):
+        self.r.update(cash_and_commitments_reviewed=True, finance_review_ref="synthetic",
+                      finance_reviewer="finance role")
+        for row in self.r["milestones"]:
+            row.update(objective="bounded replay", acceptance_criteria="retained evidence",
+                       required_checks=["replay", "negative-control"], required_checks_reviewed=True,
+                       alternatives_reviewed=True, review_ref="synthetic",
+                       technical_reviewer="technical role", decision="reviewed")
+
+    def comparison(self):
+        before = dict(workload_digest="workload", environment_digest="environment",
+                      evidence_ref="synthetic before", required_checks=["replay"],
+                      passed_checks=["replay"], gross_cents=500, billed_cents=100,
+                      cash_paid_cents=100, runner_minutes=800)
+        after = dict(before, evidence_ref="synthetic after", gross_cents=400,
+                     billed_cents=100, cash_paid_cents=100, runner_minutes=650)
+        return dict(mode="synthetic", comparison_id="one", repository="MathOS",
+                    review_ref="synthetic", cash_attribution_reviewed=True,
+                    before=before, after=after)
+
+    def test_template_blocks(self):
+        r = self.assess(self.s, self.p, self.r)
+        self.assertFalse(r["review_complete"])
+        self.assertIn("finance_review_missing", r["blockers"])
+
+    def test_complete_synthetic_review_never_authorizes(self):
+        self.fill()
+        r = self.assess(self.s, self.p, self.r)
+        self.assertTrue(r["review_complete"])
+        self.assertEqual(r["status"], "SYNTHETIC_REVIEW_COMPLETE")
+        self.assertFalse(r["spending_authorized"])
+        self.assertFalse(r["workflow_changes_authorized"])
+
+    def test_changed_input_invalidates_review(self):
+        self.fill()
+        self.p["priority_review_ref"] = "changed"
+        self.assertIn("proposal_changed_review_required",
+                      self.assess(self.s, self.p, self.r)["blockers"])
+
+    def test_missing_milestone_and_same_reviewer(self):
+        self.fill()
+        removed = self.r["milestones"].pop()["task_id"]
+        self.r["milestones"][0]["technical_reviewer"] = " Finance Role "
+        r = self.assess(self.s, self.p, self.r)
+        self.assertIn(removed + ":milestone_missing", r["blockers"])
+        self.assertIn(self.r["milestones"][0]["task_id"] + ":separate_reviewers_required", r["blockers"])
+
+    def test_comparable_usage_not_cash_savings(self):
+        row = self.comparison()
+        self.r["comparisons"] = [row]
+        r = self.assess(self.s, self.p, self.r)["comparisons"][0]
+        self.assertEqual(r["before_minus_after"]["runner_minutes"], 150)
+        self.assertEqual(r["before_minus_after"]["cash_paid_cents"], 0)
+        self.assertFalse(r["verified_savings"])
+
+    def test_comparison_invalid_if_checks_or_workload_change(self):
+        row = self.comparison()
+        row["after"]["required_checks"] = ["different"]
+        row["after"]["workload_digest"] = "different"
+        r = self.compare(row, "synthetic")
+        self.assertEqual(r["status"], "INCOMPARABLE")
+        self.assertIsNone(r["before_minus_after"])
+        self.assertIn("required_check_set_changed", r["blockers"])
+
+    def test_actual_review_still_not_authorized(self):
+        self.s["mode"] = self.p["mode"] = "operator_reported_actual"
+        for row in self.s["entries"] + self.s["repository_usage"]:
+            row["mode"] = self.s["mode"]
+        self.r = self.template(self.s, self.p)
+        self.fill()
+        r = self.assess(self.s, self.p, self.r)
+        self.assertEqual(r["status"], "OPERATOR_REPORTED_REVIEW_COMPLETE_NOT_AUTHORIZED")
+        self.assertFalse(r["spending_authorized"])
+
+
 if __name__ == "__main__":
     unittest.main()
