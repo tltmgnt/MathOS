@@ -49,7 +49,9 @@ existing authoritative central replay command.
 
 These are ceilings; already stricter soft/hard rlimits are retained. The
 supervisor kills the original process group on success, failure, timeout
-or interactive interruption, then reaps the child. It does not prevent
+or interactive interruption, then reaps the child. CLI SIGTERM requests
+also interrupt supervised waiting; an interruption before child launch may
+exit without telemetry. It does not prevent
 descendants escaping the group or cumulative resource use across processes.
 A supervisor crash/SIGKILL may leave workers alive. Disk/network quotas,
 cgroups, job isolation, UID separation, trusted filesystem, process supervisor

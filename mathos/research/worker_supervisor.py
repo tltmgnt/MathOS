@@ -28,7 +28,8 @@ STATUSES={"response_written","unresolved","deadline_exceeded","interrupted",
 
 
 def _linux():
-    return sys.platform.startswith("linux") and hasattr(os,"killpg")
+    return (sys.platform.startswith("linux") and hasattr(os,"killpg")
+            and hasattr(os,"waitid") and hasattr(os,"WNOWAIT"))
 
 
 def _read(path):
@@ -250,6 +251,10 @@ def run(args):
         return receipt("response_written")
 
 
+def _interrupt(*_):
+    raise KeyboardInterrupt
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command",choices=("run","_child"))
@@ -272,7 +277,16 @@ def main(argv=None):
         else:
             if args.marker:
                 parser.error("marker is internal")
-            result=run(args)
+            # CLI shutdown requests interrupt the supervised wait; the child
+            # process group is killed in its cleanup path. Hard crashes remain
+            # an external service-manager responsibility.
+            previous=signal.signal(signal.SIGTERM,_interrupt)
+            try:
+                result=run(args)
+            except KeyboardInterrupt:
+                return 130
+            finally:
+                signal.signal(signal.SIGTERM,previous)
             print(json.dumps(result,sort_keys=True,allow_nan=False))
             return 0 if result["status"] in ("response_written","unresolved") else 1
     except (OSError,ValueError,TypeError,KeyError,ImportError,RecursionError):

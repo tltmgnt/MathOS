@@ -34,6 +34,13 @@ class SupervisorTests(unittest.TestCase):
             self.assertLess(time.monotonic()-start,3)
             time.sleep(1.7)
             self.assertFalse(marker.exists())
+        with tempfile.TemporaryDirectory() as directory:
+            marker=Path(directory)/"after-exit"
+            child="import time,pathlib;time.sleep(1.5);pathlib.Path("+repr(str(marker))+").write_text('bad')"
+            parent="import subprocess,sys;subprocess.Popen([sys.executable,'-c',"+repr(child)+"])"
+            self.assertEqual(s._supervise([sys.executable,"-c",parent],s._worker_env(KEY),seconds=2),"exited")
+            time.sleep(1.7)
+            self.assertFalse(marker.exists())
         self.assertEqual(s._supervise([sys.executable,"-c","raise SystemExit(7)"],s._worker_env(KEY),seconds=2),
                          "worker_failed")
 
