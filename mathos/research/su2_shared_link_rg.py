@@ -124,3 +124,74 @@ def verify_cube(links,certificate):
         return _same(certificate,cube_identity(links))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def cubical_batch(shape, retained_links, targets, rate):
+    """Exactly integrate a set of links with no common incident plaquette.
+
+    Link records (vertex coordinates, axis, quaternion) include all and
+    only retained positive links. Targets are (vertex coordinates, axis).
+    The returned factor multiplies all untouched microscopic plaquettes.
+    """
+    from itertools import product
+    from mathos.research.analytic_intervals import unpack
+    if not 2<=len(shape)<=4 or any(type(n) is not int or not 1<=n<=4 for n in shape):
+        raise ValueError("open box sides 1..4, dimension 2..4 required")
+    t = rational(rate)
+    if not 0<=t<1:
+        raise ValueError("rate in [0,1) required")
+    d = len(shape)
+    vertices = list(product(*(range(n+1) for n in shape)))
+    edges = {(v,i) for v in vertices for i in range(d) if v[i]<shape[i]}
+    removed = [(tuple(v),i) for v,i in targets]
+    if (not removed or any(type(i) is not int or any(type(x) is not int for x in v)
+                           or (v,i) not in edges for v,i in removed)
+            or len(set(removed))!=len(removed)):
+        raise ValueError("distinct valid target links required")
+    removed_set = set(removed)
+    U = {}
+    for v,i,q in retained_links:
+        v=tuple(v)
+        if (type(i) is not int or any(type(x) is not int for x in v)
+                or (v,i) not in edges-removed_set or (v,i) in U):
+            raise ValueError("distinct retained positive links required")
+        U[v,i]=_unit(q)
+    if set(U)!=edges-removed_set:
+        raise ValueError("all retained links required")
+    def shift(v,i,k=1):
+        return v[:i]+(v[i]+k,)+v[i+1:]
+    def get(v,i,sign):
+        key=(v,i) if sign==1 else (shift(v,i,-1),i)
+        if key in removed_set:
+            raise ValueError("target links share a plaquette; batch invalid")
+        return U[key] if sign==1 else _inv(U[key])
+    rows=[]
+    for v,i in removed:
+        u=shift(v,i)
+        staples=[]
+        for j in range(d):
+            if j==i:
+                continue
+            for sign in (-1,1):
+                if not 0<=v[j]+sign<=shape[j]:
+                    continue
+                a=shift(v,j,sign)
+                z=shift(u,j,sign)
+                s=_mul(_mul(get(v,j,sign),get(a,i,1)),get(z,j,-sign))
+                staples.append(s)
+        c=eliminate(staples,[t]*len(staples))
+        rows.append({"target":[list(v),i],"certificate":c})
+    factor=prod(unpack(row["certificate"]["effective_weight"]) for row in rows)
+    errors=[row["certificate"]["pair_action_approximation_error_upper"] for row in rows]
+    error=None if any(e is None for e in errors) else pack(sum(map(unpack,errors)))
+    return {"schema":"su2-disjoint-link-cubical-batch/v1","shape":list(shape),
+            "stars":rows,"effective_factor":pack(factor),
+            "total_pair_action_error_upper":error,
+            "scope":"exact simultaneous elimination with no shared target plaquette; untouched factors remain"}
+
+
+def verify_batch(shape,retained_links,targets,rate,certificate):
+    try:
+        return _same(certificate,cubical_batch(shape,retained_links,targets,rate))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
