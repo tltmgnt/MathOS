@@ -10,7 +10,8 @@ theorem shifted_quartic_majorant (x v : ℝ) :
   nlinarith [sq_nonneg (x^2+3*v)]
 
 theorem marked_activity_budget (e d : ℝ) (he : 0 ≤ e)
-    (hd : d ≤ 1) : e*d ≤ e := by nlinarith
+    (hd : d ≤ 1) : e*d ≤ e := by
+  nlinarith [mul_nonneg he (sub_nonneg.mpr hd)]
 
 theorem haar_cross_term (a b c : ℝ) :
     ((a^2+b^2+2*a*b*c)-(a^2+b^2))/8=a*b*c/4 := by ring
