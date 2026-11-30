@@ -1024,6 +1024,16 @@ diagrams and a divergent perturbation-series diagnostic. Smearing
 and spacing remain fixed; no local unsmeared Phi4_2 or canonical
 claim is certified.
 
+## Cubical surface clusters and higher-dimensional shared-link RG
+
+The [cubical surface RG milestone](docs/portfolio/CUBICAL_SURFACE_RG.md)
+derives a local surface-polymer convergence criterion and Wilson rectangle
+area-perimeter bound for positive truncated SU(2) character weights.
+It adds exact shared-link Haar marginalization through six incident faces,
+disjoint cubical batch elimination, generated multi-loop error bounds and
+an ordered non-Abelian cube identity. Weak-coupling continuum RG and the
+physical mass gap remain unproved. No canonical claim is promoted.
+
 ## Extensive connected polymers and gauge-covariant planar blocking
 
 The [extensive polymer RG milestone](docs/portfolio/EXTENSIVE_POLYMER_RG.md)
