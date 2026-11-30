@@ -94,3 +94,48 @@ def verify_quadrature(variance,parameter,radius,bins,order,bits,kind,c):
         return _same(c,quadrature(variance,parameter,radius,bins,order,bits,kind))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def laplace(variance,coupling,time_cutoff,time_bins,radius,bins,order=64,bits=64):
+    v,l,T=map(rational,(variance,coupling,time_cutoff))
+    if not 1<=T<=16 or l<0 or l*T>16 or type(time_bins) is not int or not 1<=time_bins<=32:
+        raise ValueError("bounded time grid and positive-axis parameter required")
+    if type(bins) is not int or not 1<=bins<=128:
+        raise ValueError("Laplace quadrature spatial bins 1..128 required")
+    from mathos.research.analytic_intervals import unpack
+    if not Q(1,16)<=v<=16 or type(bits) is not int or not 32<=bits<=128:
+        raise ValueError("invalid variance or precision")
+    g=Grid(bits)
+    h=T/time_bins
+    total=g.box(0)
+    # Angular cosine derivative bound |d J0(2 sqrt(z))/dz|<=1.
+    # Therefore B(s) is globally Lipschitz with constant E V=6v^2.
+    for i in range(time_bins):
+        a,b=i*h,(i+1)*h
+        c=quadrature(v,l*(a+b)/2,radius,bins,order,bits,"borel")
+        lo,hi=map(unpack,c["interval"])
+        e=3*v*v*l*h
+        interval=g.box(max(Q(-1),lo-e),min(Q(1),hi+e))
+        weight=g.sub(g.exp(g.box(-a)),g.exp(g.box(-b)))
+        weight=max(Q(0),weight[0]),weight[1]
+        total=g.add(total,g.mul(interval,weight))
+    tail=g.exp(g.box(-T))[1]
+    # Independently integrate the original positive partition.
+    direct=quadrature(v,l,radius,bins,order,bits,"partition")
+    dlo,dhi=map(unpack,direct["interval"])
+    blo,bhi=max(Q(0),total[0]-tail),min(Q(1),total[1]+tail)
+    lo,hi=max(blo,dlo),min(bhi,dhi)
+    if lo>hi:
+        raise ArithmeticError("Borel-Laplace and direct partition intervals disagree")
+    return {"schema":"scalar-quartic-borel-laplace/v1",
+            "variance":pack(v),"coupling":pack(l),"time_cutoff":pack(T),"time_bins":time_bins,
+            "laplace_interval":list(map(pack,(blo,bhi))),
+            "direct_interval":direct["interval"],"intersection":list(map(pack,(lo,hi))),
+            "laplace_tail_upper":pack(tail),"scope":"scalar positive-axis Borel sum and independent direct quadrature"}
+
+
+def verify_laplace(variance,coupling,time_cutoff,time_bins,radius,bins,order,bits,c):
+    try:
+        return _same(c,laplace(variance,coupling,time_cutoff,time_bins,radius,bins,order,bits))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
