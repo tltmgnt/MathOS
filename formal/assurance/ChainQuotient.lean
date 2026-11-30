@@ -87,7 +87,8 @@ def quotientEquiv {m n p : Nat}
   · intro q
     refine Quot.inductionOn q ?_
     intro x
-    change Quot.mk (BoundaryRel A D) (⟨F * x.val, _⟩ : Cycles A) = Quot.mk _ x
+    change Quot.mk (BoundaryRel A D) (⟨(representative x).val,
+      (representative x).property.1⟩ : Cycles A) = Quot.mk _ x
     apply Quot.sound
     exact (cycle_fiber A D E F G U S hs he hg hfd (F * x.val) x.val
       (representative x).property.1 x.property).1 (representative x).property.2
