@@ -1,6 +1,5 @@
 """Project queue policy with actual sessions/stores; replay adapter mocked here."""
-import json
-import time
+from pathlib import Path
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 import pytest
@@ -126,7 +125,9 @@ def test_revocation_during_execution_and_abandoned_running(stores):
             assert peer.get(url(pending)).json()["state"]=="abandoned"
 
 
-def test_actual_local_subprocess_unavailable_receipt(stores):
+def test_actual_local_subprocess_unavailable_receipt(stores,monkeypatch):
+    # CI runs from the app folder; the approved CLI runs from repository root.
+    monkeypatch.chdir(Path(__file__).resolve().parents[3])
     review,config,_,paths,ids,users=stores
     with TestClient(create_app(review,project_config=config)) as c:
         grant(c,users)
