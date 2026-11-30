@@ -607,3 +607,108 @@ impossible membership in the empty list. No theorem statement,
 executable definition, or axiom gate changed. Exact-head CI pending.
 The independent graph-translation sibling #537 is based on verified
 #534, not this failed head. Reconcile only after fresh verification.
+
+## Cycle 009 — Ω-REC-006d: graph translation semantics (parallel branch)
+
+Main at audit e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+PR #536 executable rounds is queued (46356440223); do not assume it
+passed. This independent formal development is based on verified #534
+head e8112241bf198ca50c06f89ba3f154d18dcd901a. Its CI run
+46355945752 passed. Reconcile the sibling branches after both pass;
+do not duplicate changes or merge without review.
+
+Propositions:
+1. Restrict to a predicate keep that is backward closed under every
+   inference route for each kept head. Restrict seeds and rule heads
+   to keep. For every kept claim and stage, groundedness is equivalent
+   before/after restriction. Taking existential union of stages gives
+   closure equivalence. No claim about a concrete DFS implementation.
+2. For injective f, image seeds and rules are exactly those obtained
+   by mapping original claim IDs and premise lists. Groundedness at
+   f(a) is equivalent at each stage, hence closure is preserved. No
+   surjectivity is required; extra numeric IDs receive no image rules.
+3. dedupNat preserves membership of premise lists. Replacing each
+   rule's premises by dedupNat preserves groundedness and closure.
+   Conjunctive premise semantics ignores repeated obligations and
+   order; dedupNat need not preserve first occurrence.
+4. If every rule head belongs to a finite list heads, all vertices
+   outside it are stable, hence least closure equals stage heads.length.
+   Applying this to a backward-closed restriction gives a bound using
+   only reachable rule heads. The list may contain duplicates.
+
+Proof candidates use induction on derivation stages and existing
+finite_stabilization. Nine declarations in a separate module importing
+the verified base library. CI compiles the dependency in a temporary
+directory, replays the new module and rejects sorryAx. No production
+code changes. No local Lean/checkout pass claimed; new CI pending.
+
+Counterexamples: non-injective IDs can identify unrelated goals;
+dropping a necessary dependency invalidates backward closure;
+silently discarding malformed disconnected vertices bypasses input
+validation; comparing list order mistakes equivalent conjunctions.
+Preserve the full graph validator before target restriction.
+Tests use 64 small recursive graph configurations and both targets
+(128 comparisons) with injective renaming, repeated premises and
+disconnected components. They check completion sets, status and
+round bounds; invalid disconnected dependency must still fail.
+Finite tests do not prove the Python graph translator.
+
+Tab 2: REC-F4c2 abstract reachability restriction, injective renaming,
+duplicate membership and reachable-head bounds submitted. Concrete
+DFS closure, numeric table encoding, full model linkage to #536 and
+Python resource semantics remain open. Direct Tab 2 receipt
+unconfirmed. No mathematical novelty or Millennium claim.
+
+## Cycle 010 — Ω-REC-006e: unified executable semantic assurance
+
+Main at audit e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Both siblings passed exact-head dedicated CI: #536 corrected
+1309594fc7fde3d66062f726ebaa3bc6293c0fe5 run 46356865372
+(15 Lean declarations and 131 cross-language fixtures); #537
+54d6edbb2517473a6348090afebcb55dba6c8f3d run 46356783289
+(9 Lean declarations and 128 metamorphic comparisons).
+Reconcile both histories in a two-parent integration commit on an
+isolated branch. Preserve both ledger suffixes, both test suites,
+both libraries and both audit stages. No merge to main.
+
+Proposition: let keep be backward closed, encode injective, heads a
+finite list containing each kept rule head, and a in keep. Assume
+numeric seed coverage equals image restricted seeds and numeric route
+membership equals deduplicated image restricted rules, for a fixed
+assignment. Then coverage of executable round heads.length at
+encode(a) is equivalent to original least grounded closure at a.
+For finite assignment lists, coveredB = true has the same meaning.
+Proof composition: executable round correspondence, pointwise
+seed/rule congruence, duplicate-premise equivalence, injective
+renaming, backward restriction and reachable-head stabilization.
+In addition the decoded executable rounds are antichains whenever
+all initial decoded families are antichains. This uses the verified
+pruneInto invariant, including the empty conjunction boundary.
+Seven new theorem candidates in RecursiveGapUnified.lean, with
+axiom printing and existing sorryAx rejection. The exact seed and
+route table correspondence hypotheses are explicit, not inferred
+from arbitrary Python data or proved for the Python encoder.
+
+Evidence submitted: preserve the original 131 kernel fixture checks
+and add 128 target fixtures using an independent reachable projection,
+reversed numeric encoding, repeated premises deduplicated before
+translation and a disconnected self-loop. Compare actual full-graph
+Python result against executable Lean coverage over all retained open
+assignments; verify the reachable bound. Original 128 graph
+metamorphic checks remain. No local or new combined CI pass claimed.
+Reference execution is not production-optimized and has no formal
+resource accounting. Production Python solver unchanged.
+
+Rejected shortcuts: a theorem that assumes table correspondence
+cannot certify the encoder; comparing a single minimum size cannot
+certify upward semantics; dropping disconnected malformed inputs
+before validating the whole graph is unsafe. The Python validation
+still happens first. A zero-requirement route is not a proof record.
+
+Tab 2: REC-F4c3 combined translation and executable semantics
+submitted. REC-F4b Python operational refinement and REC-F4c2
+concrete DFS/encoder correctness remain open. Prior abstract
+REC-F4c1 and REC-F4c2 theorem replays passed. Direct Tab 2 receipt
+unconfirmed. Next: reusable context-sensitive obligations and
+a scoped certificate for concrete graph encoding; no novelty or
+Millennium theorem claim.
