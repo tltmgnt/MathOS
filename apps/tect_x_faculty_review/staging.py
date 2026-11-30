@@ -15,8 +15,10 @@ from starlette.responses import JSONResponse
 
 if __package__:
     from .app import create_app, ROOT, DEFAULT_SEED, SOURCE_DOCX
+    from . import project_access
 else:
     from app import create_app, ROOT, DEFAULT_SEED, SOURCE_DOCX
+    import project_access
 
 VERSION = "remetheon-staging/v1"
 HOST = "127.0.0.1"
@@ -47,6 +49,7 @@ class Config:
     review_db: Path
     research_db: Path | None
     port: int
+    project_config: Path | None = None
 
 
 def _path(value):
@@ -71,14 +74,17 @@ def read_config(path):
             result[k] = v
         return result
     obj = json.loads(raw, object_pairs_hook=distinct)
-    if (type(obj) is not dict or set(obj) !=
-            {"version","profile","review_db","research_db","port"}
+    fields={"version","profile","review_db","research_db","port"}
+    if (type(obj) is not dict or set(obj) not in (fields,fields|{"project_config"})
             or obj["version"] != VERSION or obj["profile"] != "local-staging"
             or type(obj["port"]) is not int or not 1024 <= obj["port"] <= 65535):
         raise ValueError("invalid local staging configuration")
+    project=None if obj.get("project_config") is None else _path(obj["project_config"])
+    if project is not None and obj["research_db"] is not None:
+        raise ValueError("project and legacy research modes are mutually exclusive")
     return Config(_path(obj["review_db"]),
                   None if obj["research_db"] is None else _path(obj["research_db"]),
-                  obj["port"])
+                  obj["port"],project)
 
 
 def _private_file(path):
@@ -124,7 +130,7 @@ def _probe(path, statements, *, review=False):
                 raise ValueError("initialized curriculum required")
 
 
-def preflight(config):
+def preflight(config, *, expected_bindings=None):
     """Read-only basic dependency check, not integrity or proof certification."""
     _environment()
     if type(config.port) is not int or not 1024 <= config.port <= 65535:
@@ -138,9 +144,16 @@ def preflight(config):
             raise ValueError("review and research databases must be distinct")
     else:
         research = None
+    if config.project_config is not None and research is not None:
+        raise ValueError("project and legacy research modes are mutually exclusive")
+    if config.project_config is not None:
+        catalog=project_access.read_catalog(config.project_config,review)
+        if expected_bindings is not None and {k:v.binding for k,v in catalog.items()} != expected_bindings:
+            raise ValueError("project configuration changed; restart and reconcile grants")
     for asset in (DEFAULT_SEED,SOURCE_DOCX,ROOT/"static/index.html",
                   ROOT/"static/app.js",ROOT/"scholar.html",ROOT/"evidence.html",
-                  ROOT/"static/scholar.js",ROOT/"static/evidence.js"):
+                  ROOT/"static/scholar.js",ROOT/"static/evidence.js",
+                  ROOT/"projects.html",ROOT/"static/projects.js"):
         if not asset.is_file():
             raise ValueError("required staging asset unavailable")
     _probe(review, REVIEW_PROBES, review=True)
@@ -148,6 +161,7 @@ def preflight(config):
         _probe(research, RESEARCH_PROBES)
     return {"version":VERSION,"status":"ready","profile":"local-staging",
             "research_configured":research is not None,
+            "project_configured":config.project_config is not None,
             "scope":"basic local dependency probe; no proof replay or hosted assurance"}
 
 
@@ -194,7 +208,9 @@ def create_staging_app(config):
     preflight(config)
     # Reuse the authoritative faculty app. Its existing initialization may
     # run idempotent schema statements; preflight disallows empty/new stores.
-    app=create_app(config.review_db,research_db=config.research_db)
+    app=create_app(config.review_db,research_db=config.research_db,
+                   project_config=config.project_config)
+    expected_bindings=app.state.project_catalog_bindings
 
     @app.get("/healthz/live")
     def live():
@@ -203,8 +219,8 @@ def create_staging_app(config):
     @app.get("/healthz/ready")
     def ready():
         try:
-            preflight(config)
-        except (OSError,ValueError,sqlite3.Error,TypeError):
+            preflight(config,expected_bindings=expected_bindings)
+        except (OSError,ValueError,sqlite3.Error,TypeError,RecursionError):
             return _health("not_ready",503)
         return _health("ready")
 

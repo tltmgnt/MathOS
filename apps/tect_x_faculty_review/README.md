@@ -141,10 +141,11 @@ The staging launcher uses the same application and adds minimal health
 checks. It is not public hosting or a proof execution service.
 
 
-## Optional local project read API
+## Optional local project workspace and read API
 
 See [project access runbook](../../docs/portfolio/PROJECT_ACCESS.md) and
 [configuration template](project.example.json). Existing accounts and explicit
 memberships control read access to separate research SQLite stores. The
 project catalog is opt-in and mutually exclusive with legacy --research-db.
-The global research UI remains unchanged; project selection is API-only.
+In project mode, signed-in users can select a project in the local workspace.
+See [workspace and staging integration](../../docs/portfolio/PROJECT_WORKSPACE.md).

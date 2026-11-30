@@ -331,3 +331,27 @@ tenant isolation. Existing shared faculty/Scholar workflow unchanged. API-only;
 reconcile staging and UI after approval. Existing faculty CI adds real
 session/store authorization tests with simulated kernel fixtures only.
 See docs/portfolio/PROJECT_ACCESS.md. No external deployment or paid work.
+
+
+## Integration cycle XIII — project workspace and staged reconciliation
+
+Main 43464bc995cfdf33ca88582bd1802c70b86895fe unchanged, unprotected; #542 13/13,
+#544 16/16, #546 13/13 reported CI successes; all remain drafts, no independent
+approval for project authorization. This stacked candidate retains #546 and
+#542 source ancestry and reconciles staging with project config. Seven original
+v2 routes retained; add authenticated workspace, admin-only bounded roster,
+project-mode navigation and text-only read panels, membership UI and startup
+binding readiness checks. API/ASGI and JS syntax tests; no browser runtime
+or hosted acceptance claimed. See docs/portfolio/PROJECT_WORKSPACE.md.
+No gate closure, research merge, paid provider or main merge.
+
+During cycle XIII repository activity merged #541 formal research synchronization
+and #542 staging; current main dde92b65228bb22f3f68c80b9f7c8b763ab7c9de. The workspace candidate is now a
+main-based combined review of #546 plus the workspace; both source heads
+remain ancestral and all newer main research files are preserved. No independent
+acceptance inferred from merges. Fresh combined CI is required; #544 remains
+separate. No gate promoted.
+
+The workspace branch was reconciled with main at ba1fb7615531, which
+includes both #544 and #546. The combined faculty workflow retains staging,
+project access, workspace, and JavaScript request-lane checks.

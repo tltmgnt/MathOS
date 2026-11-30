@@ -13,3 +13,9 @@
 
 /* Shared product navigation links retain the existing sidebar layout. */
 a.sidebtn{text-decoration:none;box-sizing:border-box;display:flex;align-items:center;cursor:pointer}
+
+/* Private workspace panels remain hidden until current authorization is loaded. */
+#research-panel[hidden],#admin-panel[hidden]{display:none!important}
+#research-panel,#admin-panel{margin-top:18px;overflow-wrap:anywhere}
+#research-panel select,#admin-panel select{max-width:100%;padding:8px}
+#data>div,#accounts>div{border-top:1px solid #d9e0e7;padding:12px 0}

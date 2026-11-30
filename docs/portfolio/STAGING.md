@@ -99,3 +99,8 @@ Host/peer/proxy rejection, liveness vs readiness, no-store and outage recovery.
 Record exact commit, runtime, test commands and findings. Verify actual
 browser navigation separately. Fresh exact-main release evidence and
 independent acceptance remain required. No gate closed by staging checks.
+
+
+Combined project workspace: optional project_config mutually exclusive with
+research_db. See [project workspace](PROJECT_WORKSPACE.md). The running catalog
+is fixed; restart after reviewed configuration changes. No external access.
