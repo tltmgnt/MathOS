@@ -405,6 +405,146 @@ theorem bounded_family_semantics {α β : Type}
   exact (covers_family_round init rule s xs.length a).trans
     (finite_stabilization _ rule xs (outside s) a).symm
 
+/- Exact branch specification of incremental antichain insertion.
+   Predicate-valued sets avoid imposing an enumeration on the universe. -/
+noncomputable def InsertFamily {β : Type} (F : (β → Prop) → Prop)
+    (c : β → Prop) : (β → Prop) → Prop := by
+  classical
+  exact if ∃ p, F p ∧ Included p c then F
+    else fun p => p = c ∨ (F p ∧ ¬ Included c p)
+
+theorem covers_insert {β : Type} (F : (β → Prop) → Prop)
+    (c s : β → Prop) :
+    Covers (InsertFamily F c) s ↔ Covers F s ∨ Included c s := by
+  classical
+  by_cases h : ∃ p, F p ∧ Included p c
+  · simp only [InsertFamily, if_pos h]
+    constructor
+    · intro hp
+      exact Or.inl hp
+    · intro hp
+      rcases hp with hp | hc
+      · exact hp
+      · obtain ⟨p, hp, hpc⟩ := h
+        exact ⟨p, hp, fun a ha => hc a (hpc a ha)⟩
+  · simp only [InsertFamily, if_neg h]
+    constructor
+    · rintro ⟨p, hp, hps⟩
+      rcases hp with hp | ⟨hp, _⟩
+      · subst p
+        exact Or.inr hps
+      · exact Or.inl ⟨p, hp, hps⟩
+    · intro hc
+      rcases hc with ⟨p, hp, hps⟩ | hc
+      · by_cases hcp : Included c p
+        · exact ⟨c, Or.inl rfl, fun a ha => hps a (hcp a ha)⟩
+        · exact ⟨p, Or.inr ⟨hp, hcp⟩, hps⟩
+      · exact ⟨c, Or.inl rfl, hc⟩
+
+theorem insert_antichain {β : Type} (F : (β → Prop) → Prop)
+    (c : β → Prop) (hf : IsAntichain F) :
+    IsAntichain (InsertFamily F c) := by
+  classical
+  by_cases h : ∃ p, F p ∧ Included p c
+  · simpa only [InsertFamily, if_pos h] using hf
+  · simp only [InsertFamily, if_neg h]
+    intro p q hp hq hpq
+    rcases hp with hp | ⟨hp, hcp⟩
+    · subst p
+      rcases hq with hq | ⟨hq, hcq⟩
+      · subst q
+        exact fun _ ha => ha
+      · exact False.elim (hcq hpq)
+    · rcases hq with hq | ⟨hq, hcq⟩
+      · subst q
+        exact False.elim (h ⟨p, hp, hpq⟩)
+      · exact hf p q hp hq hpq
+
+theorem insert_provenance {β : Type} (F : (β → Prop) → Prop)
+    (c p : β → Prop) :
+    InsertFamily F c p → F p ∨ p = c := by
+  classical
+  by_cases h : ∃ q, F q ∧ Included q c
+  · simp only [InsertFamily, if_pos h]
+    exact Or.inl
+  · simp only [InsertFamily, if_neg h]
+    intro hp
+    rcases hp with hp | ⟨hp, _⟩
+    · exact Or.inr hp
+    · exact Or.inl hp
+
+/- The finite list model corresponds to the predicate specification.
+   It models the successful result, not Python's operational tick count. -/
+def ListFamily {β : Type} (xs : List (β → Prop)) : (β → Prop) → Prop :=
+  fun p => p ∈ xs
+
+noncomputable def ListInsert {β : Type} (xs : List (β → Prop))
+    (c : β → Prop) : List (β → Prop) := by
+  classical
+  exact if ∃ p, p ∈ xs ∧ Included p c then xs
+    else c :: xs.filter (fun p => decide (¬ Included c p))
+
+theorem list_insert_refines {β : Type} (xs : List (β → Prop))
+    (c p : β → Prop) :
+    ListFamily (ListInsert xs c) p ↔ InsertFamily (ListFamily xs) c p := by
+  classical
+  by_cases h : ∃ q, q ∈ xs ∧ Included q c
+  · simp [ListInsert, InsertFamily, ListFamily, h]
+  · simp [ListInsert, InsertFamily, ListFamily, h]
+
+theorem list_insert_covers {β : Type} (xs : List (β → Prop))
+    (c s : β → Prop) :
+    Covers (ListFamily (ListInsert xs c)) s ↔
+      Covers (ListFamily xs) s ∨ Included c s := by
+  have eq : ListFamily (ListInsert xs c) = InsertFamily (ListFamily xs) c :=
+    funext (fun p => propext (list_insert_refines xs c p))
+  rw [eq]
+  exact covers_insert (ListFamily xs) c s
+
+theorem list_insert_antichain {β : Type} (xs : List (β → Prop))
+    (c : β → Prop) (hf : IsAntichain (ListFamily xs)) :
+    IsAntichain (ListFamily (ListInsert xs c)) := by
+  have eq : ListFamily (ListInsert xs c) = InsertFamily (ListFamily xs) c :=
+    funext (fun p => propext (list_insert_refines xs c p))
+  rw [eq]
+  exact insert_antichain (ListFamily xs) c hf
+
+noncomputable def InsertAll {β : Type} (F : (β → Prop) → Prop) :
+    List (β → Prop) → (β → Prop) → Prop
+  | [] => F
+  | c :: cs => InsertAll (InsertFamily F c) cs
+
+theorem insert_all_antichain {β : Type} (F : (β → Prop) → Prop)
+    (cs : List (β → Prop)) (hf : IsAntichain F) :
+    IsAntichain (InsertAll F cs) := by
+  induction cs generalizing F with
+  | nil => exact hf
+  | cons c cs ih =>
+    exact ih (InsertFamily F c) (insert_antichain F c hf)
+
+theorem covers_insert_all {β : Type} (F : (β → Prop) → Prop)
+    (cs : List (β → Prop)) (s : β → Prop) :
+    Covers (InsertAll F cs) s ↔
+      Covers F s ∨ ∃ p, p ∈ cs ∧ Included p s := by
+  induction cs generalizing F with
+  | nil => simp [InsertAll]
+  | cons c cs ih =>
+    change Covers (InsertAll (InsertFamily F c) cs) s ↔ _
+    rw [ih, covers_insert]
+    constructor
+    · intro h
+      rcases h with (h | h) | ⟨p, hp, hps⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨c, by simp, h⟩
+      · exact Or.inr ⟨p, by simp [hp], hps⟩
+    · intro h
+      rcases h with h | ⟨p, hp, hps⟩
+      · exact Or.inl (Or.inl h)
+      · rcases List.mem_cons.mp hp with hp | hp
+        · subst p
+          exact Or.inl (Or.inr hps)
+        · exact Or.inr ⟨p, hp, hps⟩
+
 end RecursiveGapPlanning
 
 #print axioms RecursiveGapPlanning.closure_closed
@@ -425,3 +565,12 @@ end RecursiveGapPlanning
 #print axioms RecursiveGapPlanning.covers_family_round
 #print axioms RecursiveGapPlanning.antichain_unique
 #print axioms RecursiveGapPlanning.bounded_family_semantics
+
+#print axioms RecursiveGapPlanning.covers_insert
+#print axioms RecursiveGapPlanning.insert_antichain
+#print axioms RecursiveGapPlanning.insert_provenance
+#print axioms RecursiveGapPlanning.list_insert_refines
+#print axioms RecursiveGapPlanning.list_insert_covers
+#print axioms RecursiveGapPlanning.list_insert_antichain
+#print axioms RecursiveGapPlanning.insert_all_antichain
+#print axioms RecursiveGapPlanning.covers_insert_all
