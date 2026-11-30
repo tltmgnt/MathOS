@@ -1048,3 +1048,69 @@ support optimization, automatic schema retrieval, dependent
 abstraction, concrete refinement and held-out strategy comparison
 remain open. Direct Tab 2 receipt unconfirmed. No novelty or
 Millennium theorem claim.
+
+## Cycle 016 — Ω-REC-008a: contextual quantified schema specialization
+
+Main audited at dde92b65228bb22f3f68c80b9f7c8b763ab7c9de.
+#550 remains draft with main-based dedicated CI passed (46409384658).
+#551 exact head 2f71e1378458068d6eee1ffd1b431591b01b1110
+passed run 46409764683, including Lean axiom audit, actual contextual
+dependency reduction and prior regressions. Stack on #551.
+No main mutation. Existing theorem_schema.py already implements
+alpha-aware first-order exact-target matching, anti-unification
+and replay-gated specialization; extend it, do not replace it.
+
+Proposition: from a checked schema forall x, H(x) -> C(x) and a
+contextual derivation of H(t) for a well-typed closed term t,
+derive Discharge(Gamma,C(t)) by schema specialization and modus
+ponens under Gamma. A dependent variant has y : D(x).
+Three Lean theorem candidates (specialize_discharge,
+specialize_conditional_mp, specialize_dependent_conditional).
+Proof uses discharge_iff and ordinary universal elimination.
+The dependent theorem is an abstract result, not a claim of a
+general dependent matcher or supported open terms.
+
+Implementation: contextual_schema.py uses the existing indexed
+schema_candidates, _match and TheoremMemory.specialize APIs.
+Freeze the same-profile schema inventory and closed syntactic
+anchors from context hypotheses/conclusion and AND/OR/arrow/iff/not
+subformulas. For a distinct leading forall telescope with a
+binder-free matrix, match the whole matrix or a successive arrow
+consequent against an anchor. Infer all parameters in a single
+match; no guessing missing parameters, no merging partial bindings.
+Construct the FULL matrix instance with closed arguments using
+topological graph substitution, keeping all conditional premises.
+No substitution beneath binders; reject binder-containing matrices
+and repeated telescope binder IDs. Lean checks typing, source
+proof, full target and all dependencies; replayed schema instance
+keeps the source ID. Use prove_with_records to combine whole
+instances with local context; never admit the consequent alone.
+Candidate and attempt caps configurable; Limits bounds measured
+inventory, anchor and graph-construction work. Work charges inputs
+to existing matcher, not every internal operation, rendering,
+wall time, memory or transitive kernel replay. No automatic iteration
+over newly generated anchors, open arguments, general dependent
+elaboration or completeness claim. Selected successful instances
+are conservative dependencies; prior minimization may reduce them.
+On defer, return partial successful instance records as history
+but do not compose a target proof in that call. Independent valid
+instance records may persist. No new admission mechanism.
+Explicit opt-in API; persistent schema scheduling remains open.
+
+Counterexamples: matching C(t) alone cannot establish C(t) from
+H(t)->C(t); parameters missing from anchors cannot be guessed;
+repeated occurrences must match consistently; syntactically matching
+a Prop as a Nat must fail kernel typing. Quarantine of the schema
+must invalidate all dependent instances and composed proofs.
+Tests: five new methods for simulated/actual lifecycle, repeated
+parameter mismatch, type rejection, unresolved unproved premise,
+budget/deferred outcome, unused parameter, nested binder refusal
+and transitive quarantine. Existing theorem schema suite added
+to dedicated CI. No local or new exact-head CI pass claimed.
+
+Tab 2: REC-F8a contextual specialization candidates submitted.
+REC-F8b joint anchor inference, dependent substitutions, persistent
+schema agenda and proof-guided instance selection remain open.
+REC-F7c4 direct reduction passed prior CI; exact minimality and
+transitive optimization remain open. Direct Tab 2 receipt unconfirmed.
+No novelty or Millennium theorem claim.

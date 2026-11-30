@@ -167,6 +167,32 @@ theorem single_deletion_minimal {α : Type} (feasible : (α → Prop) → Prop)
   subst x
   exact hnot hx
 
+/- Quantified schema specialization keeps conditional hypotheses
+   explicit. These are abstract logical results, not a verified matcher. -/
+theorem specialize_discharge {α β : Type} (P : α → Prop)
+    (hs : List α) (Q : β → Prop)
+    (h : ∀ x, Discharge P hs (Q x)) (x : β) :
+    Discharge P hs (Q x) :=
+  h x
+
+theorem specialize_conditional_mp {α β : Type} (P : α → Prop)
+    (hs : List α) (H C : β → Prop)
+    (schema : ∀ x, H x → C x) (x : β)
+    (premise : Discharge P hs (H x)) :
+    Discharge P hs (C x) := by
+  apply (discharge_iff P hs (C x)).mpr
+  intro all
+  exact schema x ((discharge_iff P hs (H x)).mp premise all)
+
+theorem specialize_dependent_conditional {α β : Type} (P : α → Prop)
+    (hs : List α) (D : β → Type) (H C : ∀ x, D x → Prop)
+    (schema : ∀ x y, H x y → C x y) (x : β) (y : D x)
+    (premise : Discharge P hs (H x y)) :
+    Discharge P hs (C x y) := by
+  apply (discharge_iff P hs (C x y)).mpr
+  intro all
+  exact schema x y ((discharge_iff P hs (H x y)).mp premise all)
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -186,3 +212,7 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.deletion_failure_persists
 #print axioms ContextualProofPlanning.single_deletion_minimal
+
+#print axioms ContextualProofPlanning.specialize_discharge
+#print axioms ContextualProofPlanning.specialize_conditional_mp
+#print axioms ContextualProofPlanning.specialize_dependent_conditional
