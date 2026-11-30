@@ -79,3 +79,14 @@ session-bound, revision-aware self-study and not part of the faculty audit
 export. The optional research database requires loopback CLI binding.
 No public exposure, reverse proxy or alternate ASGI launcher is authorized;
 browser, privacy, OS isolation and independent security review remain open.
+
+
+## Dedicated local staging profile
+
+See [staging runbook](../../docs/portfolio/STAGING.md). The separate approved
+launcher is fixed to loopback, refuses external environment configuration,
+requires private existing databases, rejects unexpected peer/Host/proxy
+headers, disables access logs and supplies minimal live/ready probes.
+It does not authorize or implement an external hosted deployment. Existing
+application and CLI compatibility is preserved. Independent security review,
+production identity, isolation, TLS and recovery remain required.
