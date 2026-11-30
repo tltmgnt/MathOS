@@ -990,6 +990,22 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_spin_foam_transfer_rg": {
+            "intertwiner": "mathos.research.su2_intertwiner_projector",
+            "surface": "mathos.research.su2_representation_surface",
+            "transfer": "mathos.research.su2_representation_transfer",
+            "formal_contracts": "formal/SpinFoamTransferRG.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Exact SU(2) invariant projectors, representation-marked surface bounds and finite gauge transfer spectra", "gap": "Uniform interacting weak-coupling continuum construction and physical mass gap"},
+                "Navier-Stokes": {"support": "Optional finite spectral and projection bounds", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional rational invariant-space computation", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional group representation and graph identities", "gap": "General Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional finite operator spectral certificates", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact representation arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional finite rational certificate replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Bounded SU(2) tensor projectors and character networks, marked finite-box clusters and finite-graph transfer bounds; no canonical node is closed",
+        },
         "scoped_cubical_surface_rg": {
             "surface": "mathos.research.su2_surface_cluster_rg",
             "shared_link": "mathos.research.su2_shared_link_rg",

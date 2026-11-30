@@ -103,6 +103,12 @@ on:
       - 'formal/SpatialWilsonianRG.lean'
       - 'formal/ExtensivePolymerRG.lean'
       - 'formal/CubicalSurfaceRG.lean'
+      - 'formal/SpinFoamTransferRG.lean'
+      - 'mathos/research/su2_intertwiner_projector.py'
+      - 'mathos/research/su2_representation_surface.py'
+      - 'mathos/research/su2_representation_transfer.py'
+      - 'tests/test_spin_foam_transfer_rg.py'
+      - 'docs/portfolio/SPIN_FOAM_TRANSFER_RG.md'
       - 'mathos/research/su2_surface_cluster_rg.py'
       - 'mathos/research/su2_shared_link_rg.py'
       - 'tests/test_cubical_surface_rg.py'
@@ -490,6 +496,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_spatial_wilsonian_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_extensive_polymer_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_cubical_surface_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_spin_foam_transfer_rg.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -1022,3 +1029,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/cubical-surface-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/cubical-surface-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay spin foam transfer RG contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/SpinFoamTransferRG.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spin-foam-transfer-rg-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/spin-foam-transfer-rg-axioms.log"; then exit 1; fi
