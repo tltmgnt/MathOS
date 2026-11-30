@@ -1105,6 +1105,9 @@ jobs:
       - name: Replay exact simplicial and persistence certificates
         run: python -m unittest discover -s tests -p 'test_exact_simplicial_homology.py' -v
 
+      - name: Replay induced homology maps and persistent ranks
+        run: python -m unittest discover -s tests -p 'test_exact_induced_homology.py' -v
+
   exact-integral-homology-replay:
     runs-on: ubuntu-latest
     timeout-minutes: 20
