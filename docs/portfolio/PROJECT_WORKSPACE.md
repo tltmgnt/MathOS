@@ -11,9 +11,9 @@ the browser calls the existing project API. It displays permitted project
 IDs, real inventory counts, bounded history, evidence records and direct
 dependency navigation. There is no replay request or execution action.
 All dynamic values use text nodes. Selection and authorization state are
-memory-only; no local/session storage. Request generations and abort signals
+memory-only; no local/session storage. Independent research/roster request generations and abort signals
 prevent old requests from rendering after switching; session identity and
-CSRF are rechecked before rendering. Focus/visibility refresh clears cached
+CSRF are rechecked before rendering. Visibility refresh clears cached
 panels; previously disclosed information cannot be recalled. This is not
 a continuous revocation channel. The server rechecks membership per request.
 
@@ -35,7 +35,7 @@ before changing catalogs, reconcile grants and restart. No hot reload.
 The loopback peer/Host boundary and no-store policy are retained.
 
 CI adds actual session/API and staging ASGI integration checks plus Node
-syntax checks. No real browser automation, actual socket rehearsal, production
+syntax and isolated request-lane regression checks. No real browser automation, actual socket rehearsal, production
 OIDC/MFA, account lifecycle, service tokens, project-scoped execution or
 tenant isolation is asserted. Independent review must test browser project
 switching, session replacement, revoke/refresh, stale async responses,

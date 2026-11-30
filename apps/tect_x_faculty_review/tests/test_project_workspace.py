@@ -37,6 +37,14 @@ def test_workspace_and_bounded_admin_roster(stores):
         assert c.get(ADMIN+"/alpha/members?limit=51").status_code==422
         assert c.get(ADMIN+"/unknown/members").status_code==404
         assert c.get(ADMIN+"/alpha/members").headers["cache-control"]=="private, no-store"
+    # Existing grants become stale when the catalog generation changes.
+    body=json.loads(config.read_text())
+    body["projects"][0]["generation"]="5"*32
+    config.write_text(json.dumps(body))
+    with TestClient(create_app(review,project_config=config)) as c:
+        login(c,"admin@example.org")
+        rows=c.get(ADMIN+"/alpha/members").json()["accounts"]
+        assert next(r for r in rows if r["user_id"]==str(alice))["membership"]=="stale"
     with TestClient(create_app(review,research_db=paths[0])) as c:
         login(c,"admin@example.org")
         assert c.get("/research/projects").status_code==503

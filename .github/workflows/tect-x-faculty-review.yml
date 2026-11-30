@@ -51,4 +51,4 @@ jobs:
       - name: Compile app backend
         run: python -m py_compile app.py project_access.py staging.py
       - name: Check project browser JavaScript syntax
-        run: node --check static/projects.js && node --check static/app.js
+        run: node --check static/projects.js && node --check static/app.js && node tests/test_project_request_lanes.cjs

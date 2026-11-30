@@ -6,15 +6,17 @@ const api="/api/research/v2";
 const slug=/^[a-z][a-z0-9-]{0,47}$/;
 const record=/^[0-9a-f]{64}$/;
 const account=/^[1-9][0-9]{0,18}$/;
-let generation=0, controller=null, session=null, nextPage=null, nextAccounts=null;
+let epoch=0, session=null, nextPage=null, nextAccounts=null, busy=false;
+const lanes=new Map();
 function node(tag,text){const n=document.createElement(tag);n.textContent=String(text??"");return n;}
 function button(text,action){const b=node("button",text);b.type="button";b.className="btn outline small";b.addEventListener("click",action);return b;}
 function message(text){el("workspace-status").textContent=text;}
 function clearData(){el("data").replaceChildren();el("detail").replaceChildren();nextPage=null;el("next-page").disabled=true;}
 function clearAccounts(){el("accounts").replaceChildren();nextAccounts=null;el("next-accounts").disabled=true;}
-function invalidate(){generation++;if(controller)controller.abort();controller=null;clearData();clearAccounts();session=null;el("research-panel").hidden=true;el("admin-panel").hidden=true;el("project").replaceChildren();el("admin-project").replaceChildren();}
-function begin(){if(controller)controller.abort();controller=new AbortController();return {id:++generation,signal:controller.signal};}
-function active(t){return t.id===generation&&!t.signal.aborted;}
+function cancel(lane){lanes.get(lane)?.abort();lanes.delete(lane);}
+function invalidate(){epoch++;for(const lane of [...lanes.keys()])cancel(lane);clearData();clearAccounts();session=null;busy=false;el("research-panel").hidden=true;el("admin-panel").hidden=true;el("project").replaceChildren();el("admin-project").replaceChildren();}
+function begin(lane){cancel(lane);const c=new AbortController();lanes.set(lane,c);return {epoch,lane,signal:c.signal};}
+function active(t){return t.epoch===epoch&&lanes.get(t.lane)?.signal===t.signal&&!t.signal.aborted;}
 async function read(url,t,options={}){const r=await fetch(url,{...options,cache:"no-store",credentials:"same-origin",signal:t.signal});if(!r.ok)throw Error("request unavailable");return r.json();}
 async function me(t){const m=await read("/api/me",t);if(!m.signed_in||m.research_mode!=="projects"||!m.user||typeof m.csrf!=="string")throw Error("session unavailable");return m;}
 function same(a,b){return a&&b&&a.user.id===b.user.id&&a.user.role===b.user.role&&a.csrf===b.csrf;}
@@ -23,7 +25,7 @@ function options(select,ids,prior){select.replaceChildren(...ids.map(id=>{const 
 function fail(t){if(active(t)){invalidate();message("Access changed or unavailable. Refresh access or sign in again.");}}
 async function refresh(){
  const old=el("project").value,oldAdmin=el("admin-project").value;
- invalidate();const t=begin();message("Checking current access…");
+ invalidate();const t=begin("refresh");message("Checking current access…");
  try{
   const m=await me(t), list=await read(api+"/projects",t);
   const ids=list.projects.map(x=>x.id);if(!ids.every(x=>typeof x==="string"&&slug.test(x)))throw Error();
@@ -33,16 +35,15 @@ async function refresh(){
   session=m;options(el("project"),ids,old);options(el("admin-project"),adminIds,oldAdmin);
   el("research-panel").hidden=!ids.length;el("admin-panel").hidden=m.user.role!=="admin";
   message(ids.length?"Project access loaded.":"No project read memberships. Ask an administrator for access.");
-  // Serialize these reads to keep one generation per visible workspace.
-  if(ids.length)await loadView();
-  if(session&&same(m,session)&&adminIds.length)await loadAccounts();
+  // Independent lanes avoid cross-panel races; invalidation cancels both.
+  await Promise.all([ids.length?loadView():null,adminIds.length?loadAccounts():null]);
  }catch(e){fail(t);}
 }
 function row(parent,label,value){const p=node("p",label+": "+String(value??"Not available"));parent.append(p);}
 async function loadView(cursor=null,detailId=null){
  const project=el("project").value,view=el("view").value;
- if(!session||!slug.test(project)||!["status","history","evidence"].includes(view))return;
- const t=begin();clearData();clearAccounts();
+ if(busy||!session||!slug.test(project)||!["status","history","evidence"].includes(view))return;
+ const t=begin("research");clearData();
  try{
   let url=api+"/projects/"+encodeURIComponent(project)+"/"+view;
   if(detailId!==null){if(view!=="evidence"||!record.test(detailId))throw Error();url+="/"+detailId;}
@@ -75,8 +76,8 @@ async function loadView(cursor=null,detailId=null){
 }
 async function loadAccounts(cursor=null){
  const project=el("admin-project").value;
- if(!session||session.user.role!=="admin"||!slug.test(project))return;
- const t=begin();clearAccounts();
+ if(busy||!session||session.user.role!=="admin"||!slug.test(project))return;
+ const t=begin("accounts");clearAccounts();
  try{
   const d=await read(api+"/admin/projects/"+encodeURIComponent(project)+"/members"+(cursor===null?"":"?after="+encodeURIComponent(cursor)),t);
   await guard(t);if(!active(t)||el("admin-project").value!==project||d.project_id!==project)return;
@@ -92,19 +93,20 @@ async function loadAccounts(cursor=null){
  }catch(e){fail(t);}
 }
 async function change(project,user,grant){
- if(!session||session.user.role!=="admin"||el("admin-project").value!==project||!slug.test(project)||!account.test(user))return;
+ if(busy||!session||session.user.role!=="admin"||el("admin-project").value!==project||!slug.test(project)||!account.test(user))return;
  if(!window.confirm((grant?"Grant":"Revoke")+" read access for account "+user+" in "+project+"?"))return;
- const t=begin();clearData();clearAccounts();
+ busy=true;cancel("research");cancel("accounts");cancel("refresh");
+ const t=begin("mutation");clearData();clearAccounts();
  try{
   await guard(t);
   await read(api+"/projects/"+encodeURIComponent(project)+"/members/"+user+"/"+(grant?"grant":"revoke"),t,{method:"POST",headers:{"X-CSRF-Token":session.csrf}});
   if(active(t))await refresh();
  }catch(e){fail(t);}
 }
-el("refresh-projects").addEventListener("click",refresh);
-el("project").addEventListener("change",async()=>{await loadView();if(session?.user.role==="admin")await loadAccounts();});
-el("view").addEventListener("change",async()=>{await loadView();if(session?.user.role==="admin")await loadAccounts();});
-el("next-page").addEventListener("click",async()=>{if(nextPage!==null){await loadView(nextPage);if(session?.user.role==="admin")await loadAccounts();}});
+el("refresh-projects").addEventListener("click",()=>{if(!busy)refresh();});
+el("project").addEventListener("change",()=>loadView());
+el("view").addEventListener("change",()=>loadView());
+el("next-page").addEventListener("click",()=>{if(nextPage!==null)loadView(nextPage);});
 el("admin-project").addEventListener("change",loadAccounts.bind(null,null));
 el("next-accounts").addEventListener("click",()=>{if(nextAccounts!==null)loadAccounts(nextAccounts);});
 window.addEventListener("pagehide",invalidate);
