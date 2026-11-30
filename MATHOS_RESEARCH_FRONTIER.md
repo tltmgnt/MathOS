@@ -459,3 +459,72 @@ REC-F2b and REC-F3b stay pending until corrected replay. REC-F4 concrete
 incremental insertion/refinement is deferred rather than stacked on
 a failed prerequisite. Tab 2 handoff remains via this ledger; direct
 receipt unconfirmed. No novelty or Millennium theorem claim.
+
+## Cycle 007 — Ω-REC-006b: incremental antichain insertion refinement
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #531 corrected head 41fd3921e6aedbc7d441b11276a4229f80231916
+passed workflow 46355373267. Actual job log 141638108744 reports
+finite_stabilization and bounded_family_semantics depend on
+propext, Classical.choice, Quot.sound; no sorryAx. All dedicated
+regressions passed. The prior elaboration failure remains recorded.
+PRs #526/#527/#529/#531 remain open. This change stacks on #531.
+
+Proposition: let F be an inclusion antichain and c a candidate set.
+If some p in F satisfies p ⊆ c, retain F. Otherwise retain c and all
+p in F for which c is not a subset of p. The output I(F,c) is an
+antichain, every member is either c or an original member, and
+Covers(I(F,c),S) iff Covers(F,S) or c ⊆ S. No finiteness of the
+ambient leaf type is needed for this predicate-level result.
+Proof: in the first case c's upward condition is already covered.
+In the second case any discarded member contains c, so its coverage
+is preserved. An original retained member cannot be above c by
+definition, nor below c by the branch assumption. The original
+antichain condition handles all other pairs. For a finite sequence,
+induction proves coverage and minimality after successive insertions.
+Equal upward semantics plus antichain uniqueness identifies the
+canonical minimal family.
+
+Finite list representation: ListInsert branches on existence of an
+old subset, otherwise filters supersets and prepends c. A membership
+equivalence refines this extensional list result to InsertFamily.
+The list model permits duplicate representations but models their
+set membership, not order or multiplicity. Strict superset in Python
+equals subset in the deletion condition after the no-old-subset
+branch excludes equality. The Python operation's runtime scan,
+frozenset implementation and exceptions are not mechanically linked
+to Lean. Formal theorem candidates: covers_insert, insert_antichain,
+insert_provenance, list_insert_refines, list_insert_covers,
+list_insert_antichain, insert_all_antichain, covers_insert_all.
+
+Concrete operation: Budget.insert algorithm unchanged; document
+successful semantics and ResourceLimitError atomicity. All work and
+frontier-limit checks precede mutation. Work is consumed on failure
+and not rolled back; arbitrary exceptions, memory failures and
+concurrent mutation are outside this contract. Inputs are a set of
+frozensets forming an antichain. No new limits or acceptance paths.
+
+Counterexamples: deleting only equal sets retains redundant supersets;
+dropping a candidate solely because it is larger by cardinality can
+lose incomparable paths. Returning early after mutating a dominated
+frontier would violate atomicity. Empty-set insertion must collapse
+all alternatives; duplicate insertion must be a no-op.
+
+Evidence submitted: enumerate every antichain on a four-element
+universe (168) and each possible candidate (16), 2,688 comparisons
+against an independent all-pairs minimum oracle, coverage checks
+over all 16 assignments (43,008), and simulated work-exhaustion
+boundaries for each insertion. Explicit frontier-limit failure,
+empty family, duplicate, empty candidate, and fold permutation
+tests. CI adds dedicated unittest execution and existing Lean axiom
+audit. No local execution or new CI success claimed at submission.
+Reproduce:
+    python -m unittest discover -s tests -p 'test_antichain_insertion.py' -v
+    lean formal/RecursiveGapPlanning.lean
+
+Tab 2: REC-F4a abstract and finite-list insertion refinement submitted;
+REC-F4b Python control-flow and resource semantics, REC-F4c whole-graph
+translation and round correspondence remain open. REC-F2b/F3b
+abstract theorem replay passed at parent; concrete end-to-end
+refinement, REC-F5/F6 and held-out evaluation remain open. Direct
+Tab 2 receipt unconfirmed. No mathematical novelty or Millennium claim.
