@@ -75,3 +75,10 @@ See [managed worker exchange](MANAGED_WORKERS.md) for the registry, signed
 bounded leases, rotation/revocation and operator-controlled portable exchange.
 The legacy v1 interface remains unchanged. This is not a deployed service or
 actual two-host acceptance; never use legacy commands to bypass managed policy.
+
+
+## Optional local worker supervisor candidate
+
+See [worker execution supervision](WORKER_SUPERVISION.md) for bounded Linux
+operator runs and sanitized per-run outcomes. Managed-mode support requires
+separate reconciliation with #538. This is not a remote service or OS sandbox.

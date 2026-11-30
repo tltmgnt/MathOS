@@ -142,3 +142,30 @@ resource sandbox, global budget or provider execution claimed. Require
 actual two-host encrypted exchange, restart/key rotation, isolation,
 resource budgets and independent replay after consolidation acceptance.
 Reconcile CI/roadmap with pending product/recovery drafts. No billable work.
+
+
+## Integration cycle IX — local worker execution assurance
+
+Main remains e2b3eedfb7591202ade2c807f4493c010c54ce9b, unprotected.
+#533 18/19 reported successes (Mathlib running); #535 17/17;
+#538 14/17, competitive evidence workflow passed. No independent review
+recorded for these candidates. Exact-main Mathlib/competitive-gaps evidence
+remains absent; no gate promoted.
+
+Independent main-based Linux worker-supervisor candidate for existing signed
+exchange, optional managed adapter requires #538 reconciliation. Operator
+approval, fixed process-group deadline and per-process CPU/address-space/
+file/open-file/core limits, private temporary request, authenticated response
+binding and exclusive output. Sanitized per-run telemetry, no HTTP execution,
+central proof admission or automatic provider calls. CI adds real process and
+pinned Lean controls; no actual two-host, transport, cgroup, production
+monitoring or independent acceptance claimed. See docs/portfolio/WORKER_SUPERVISION.md.
+Reconcile existing CI/roadmap changes after independent acceptance.
+
+During cycle IX, #525 merged into main by repository activity at
+3b42ca1d9dd052b19dcc5d7ed8a0a9554382017f. No submitted independent review returned for #525.
+Rebased this review candidate by constructing a new tree from the updated
+main and retaining the original supervisor branch as historical evidence.
+Only roadmap overlap was present. Fresh exact-main runs are incomplete;
+mathlib, competitive-gaps and proof-analysis exact-main results not yet
+reported at this checkpoint. Recheck all release gates; none promoted.
