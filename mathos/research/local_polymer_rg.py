@@ -143,3 +143,26 @@ def verify_rooted(points,shells,fields,coupling,root,order,weight,bits,certifica
         return _same(certificate,rooted_increment(points,shells,fields,coupling,root,order,weight,bits))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def strip_tail(degree,coupling,order,derivative,weight=2):
+    """Uniform single-direction derivative tail on a real background.
+
+    For a direction with max_i |h_i| <= 1, complex |z| <= 1/2 gives
+    |cos(phi_i+z*h_i+Z_i)| <= exp(1/2) < 2.
+    Cauchy's estimate applied to the weighted cluster tail bounds its
+    derivative of the specified order at z=0.
+    """
+    from math import factorial
+    e,w=map(rational,(coupling,weight))
+    if (type(order) is not int or order<1 or type(derivative) is not int
+            or derivative<0 or w<=1 or e<0 or 2*e>=1):
+        raise ValueError("invalid strip budget parameters")
+    c=budget(degree,2*e,w)
+    if not c["kp_holds"]:
+        raise ValueError("complex strip KP sufficient condition not met")
+    tail=Q(1,2)/w**(order+1)
+    return {"kp":c,"strip_radius":pack(Q(1,2)),
+            "direction_sup_norm_upper":pack(1),
+            "derivative_order":derivative,
+            "derivative_tail_upper":pack(factorial(derivative)*2**derivative*tail)}
