@@ -4,6 +4,7 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_completion_algebra.py'
       - 'tests/test_discovery_gaps.py'
       - 'tests/test_omega_scheduling.py'
       - 'mathos/memory/omega_scheduling.py'
@@ -22,6 +23,7 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_completion_algebra.py'
       - 'tests/test_discovery_gaps.py'
       - 'tests/test_omega_scheduling.py'
       - 'mathos/memory/omega_scheduling.py'
@@ -56,7 +58,14 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - run: lean formal/RecursiveGapPlanning.lean
+      - name: Kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          lean formal/RecursiveGapPlanning.lean | tee recursive-gap-axioms.log
+          if grep -q 'sorryAx' recursive-gap-axioms.log; then exit 1; fi
+      - name: Check residual completion algebra
+        run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
 
       - name: Check agenda snapshot semantics and kernel replay
         env:
