@@ -153,5 +153,70 @@ class AllocationTests(unittest.TestCase):
             self.propose(self.data, self.policy)
 
 
+class SponsorshipTests(unittest.TestCase):
+    def setUp(self):
+        from commercialization.sponsorship import assess
+        self.assess = assess
+        self.data = json.loads(Path(__file__).with_name("sponsorship.synthetic.json").read_text())
+
+    def test_synthetic_close_and_discount_separation(self):
+        r = self.assess(self.data)
+        self.assertTrue(r["policy_pass"])
+        self.assertEqual(r["status"], "SYNTHETIC_ONLY")
+        self.assertEqual(r["net_processor_receipts_cents"], 95000)
+        self.assertEqual(r["resource_totals"]["gross_cents"], 18000)
+        self.assertEqual(r["resource_totals"]["discount_cents"], 17000)
+        self.assertEqual(r["resource_totals"]["cash_paid_cents"], 1000)
+        self.assertEqual(r["cash_after_reported_research_expenses_cents"], 62000)
+        self.assertFalse(r["publication_authorized"])
+        self.assertFalse(r["distribution_authorized"])
+
+    def test_payout_transit_and_processor_mismatch(self):
+        self.data["closing_processor_cents"] = 0
+        self.data["closing_in_transit_cents"] = 0
+        r = self.assess(self.data)
+        self.assertIn("processor_balance_mismatch", r["blockers"])
+        self.assertIn("payout_transit_mismatch", r["blockers"])
+
+    def test_budget_overrun_and_missing_coverage(self):
+        self.data["repository_budgets"]["MathOS"]["gross_cents"] = 7999
+        self.data["repository_usage"].pop()
+        self.data["coverage_complete"] = False
+        r = self.assess(self.data)
+        self.assertIn("budget_exceeded:MathOS:gross_cents", r["blockers"])
+        self.assertIn("missing_usage:TruthAI-Benchmark-Lab", r["blockers"])
+        self.assertIn("scope_not_confirmed_complete", r["blockers"])
+        self.assertFalse(r["policy_pass"])
+
+    def test_billing_arithmetic(self):
+        self.data["repository_usage"][0]["discount_cents"] += 1
+        with self.assertRaises(ValueError):
+            self.assess(self.data)
+
+    def test_mixed_channel_and_duplicate(self):
+        self.data["entries"][0]["channel"] = "commercial"
+        with self.assertRaises(ValueError):
+            self.assess(self.data)
+        self.data["entries"][0]["channel"] = "github_sponsors"
+        self.data["entries"].append(self.data["entries"][0])
+        with self.assertRaises(ValueError):
+            self.assess(self.data)
+
+    def test_cash_payment_timing_separate_from_billed_usage(self):
+        self.data["repository_usage"][0]["cash_paid_cents"] = 700
+        r = self.assess(self.data)
+        self.assertEqual(r["resource_totals"]["billed_cents"], 1000)
+        self.assertEqual(r["resource_totals"]["cash_paid_cents"], 1200)
+
+    def test_operator_reported_never_audited(self):
+        self.data["mode"] = "operator_reported_actual"
+        for row in self.data["entries"] + self.data["repository_usage"]:
+            row["mode"] = self.data["mode"]
+        r = self.assess(self.data)
+        self.assertEqual(r["status"], "OPERATOR_REPORTED_NOT_AUDITED")
+        self.assertEqual(r["self_funding"], "NOT_DEMONSTRATED")
+        self.assertFalse(r["publication_authorized"])
+
+
 if __name__ == "__main__":
     unittest.main()
