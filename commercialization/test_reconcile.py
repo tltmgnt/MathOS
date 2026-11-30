@@ -268,5 +268,67 @@ class FundingDashboardTests(unittest.TestCase):
             self.build(self.s, self.c, self.r)
 
 
+class ResearchOptimizationTests(unittest.TestCase):
+    def setUp(self):
+        from commercialization.research_optimization import optimize
+        self.optimize = optimize
+        root = Path(__file__).parent
+        self.s = json.loads((root / "sponsorship.synthetic.json").read_text())
+        self.p = json.loads((root / "research-optimization.synthetic.json").read_text())
+
+    def test_exact_synthetic_selection(self):
+        r = self.optimize(self.s, self.p)
+        self.assertEqual(r["selected_ids"], ["math-replay", "quantum-check", "research-lineage"])
+        self.assertEqual(r["value_points"], 24)
+        self.assertEqual(r["proposed_cash_cents"], 950)
+        self.assertEqual(r["proposed_runner_minutes"], 2200)
+        self.assertEqual(r["subsets_evaluated"], 64)
+        self.assertFalse(r["spending_authorized"])
+        self.assertFalse(r["jobs_scheduled"])
+
+    def test_budget_and_reserve_block(self):
+        self.p["current_unrestricted_cash_cents"] = 59000
+        r = self.optimize(self.s, self.p)
+        self.assertIn("protected_cash_shortfall", r["blockers"])
+        self.assertEqual(r["selected_ids"], [])
+        self.p["current_unrestricted_cash_cents"] = 62000
+        self.s["closing_processor_cents"] = 0
+        self.assertEqual(self.optimize(self.s, self.p)["status"], "BLOCKED")
+
+    def test_dependencies_and_review(self):
+        self.p["tasks"][0]["reviewed"] = False
+        r = self.optimize(self.s, self.p)
+        self.assertNotIn("math-replay", r["selected_ids"])
+        self.assertNotIn("research-lineage", r["selected_ids"])
+
+    def test_no_future_discount_assumed(self):
+        self.p["tasks"][0]["cost"]["billed_cents"] = 0
+        with self.assertRaises(ValueError):
+            self.optimize(self.s, self.p)
+
+    def test_cycle_and_mode(self):
+        self.p["tasks"][0]["requires"] = ["research-lineage"]
+        with self.assertRaises(ValueError):
+            self.optimize(self.s, self.p)
+        self.p["tasks"][0]["requires"] = []
+        self.p["mode"] = "operator_reported_actual"
+        with self.assertRaises(ValueError):
+            self.optimize(self.s, self.p)
+
+    def test_bounded_and_deterministic(self):
+        r = self.optimize(self.s, self.p)
+        self.p["tasks"].reverse()
+        self.assertEqual(self.optimize(self.s, self.p)["selected_ids"], r["selected_ids"])
+        self.p["tasks"] *= 3
+        with self.assertRaises(ValueError):
+            self.optimize(self.s, self.p)
+
+    def test_repository_headroom(self):
+        self.s["repository_budgets"]["MathOS"]["billed_cents"] = 500
+        r = self.optimize(self.s, self.p)
+        self.assertNotIn("math-replay", r["selected_ids"])
+        self.assertNotIn("research-lineage", r["selected_ids"])
+
+
 if __name__ == "__main__":
     unittest.main()
