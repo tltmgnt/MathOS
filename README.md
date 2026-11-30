@@ -1024,6 +1024,16 @@ diagrams and a divergent perturbation-series diagnostic. Smearing
 and spacing remain fixed; no local unsmeared Phi4_2 or canonical
 claim is certified.
 
+## Representation-resolved spin networks and finite transfer gaps
+
+The [spin foam transfer milestone](docs/portfolio/SPIN_FOAM_TRANSFER_RG.md)
+adds exact SU(2) tensor invariant projectors, higher-character network
+integrals, volume-independent representation-marked cluster tails and
+finite-graph gauge-invariant transfer ratio bounds with spacing diagnostics.
+It does not prove general spin foam RG closure, a uniform interacting
+four-dimensional transfer gap or the continuum Yang-Mills mass gap.
+No canonical claim is promoted.
+
 ## Cubical surface clusters and higher-dimensional shared-link RG
 
 The [cubical surface RG milestone](docs/portfolio/CUBICAL_SURFACE_RG.md)
