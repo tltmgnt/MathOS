@@ -1005,6 +1005,21 @@ def infrastructure_report():
             },
             "scope": "Finite coordinate elimination and scalar shell composition only; no canonical node is closed",
         },
+        "scoped_multiscale_effective_actions": {
+            "blocks": "mathos.research.quartic_multiscale_blocks",
+            "shells": "mathos.research.quartic_shell_flow",
+            "formal_contracts": "formal/MultiscaleEffectiveActions.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Finite scalar decimation and scalar shell coefficient bounds", "gap": "Spatial gauge-covariant RG and physical mass gap"},
+                "Navier-Stokes": {"support": "Optional effective curvature and stability benchmarks", "gap": "Large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional finite positive matrix elimination", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional stability under marginalization", "gap": "No Ricci-flow proof transfer"},
+                "Riemann": {"support": "Optional certified analytic remainder arithmetic", "gap": "No xi spectral correspondence"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional rational interval replay", "gap": "No general arithmetic rank identity"},
+                "P-versus-NP": {"support": "Optional exact finite arithmetic certificate", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Finite scalar blocks and scalar Gaussian shells; no canonical node closed",
+        },
         "scoped_quartic_borel_dense": {
             "borel": "mathos.research.quartic_borel",
             "dense_lattice": "mathos.research.dense_lattice_quartic",

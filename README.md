@@ -1453,3 +1453,11 @@ separately tracked blockers. No open conjecture is certified.
 ## TECT-X: preliminary Selmer-infinitude manuscript (submission blocked)
 
 The [preliminary LaTeX note](docs/research/papers/TECT_X_NONISOTRIVIAL_SELMER_PRELIMINARY.tex) audits exact rank-lower-bound certificates in a nonisotrivial elliptic family and an **elementary conditional** average-size implication. It does **not** prove infinitely many 2-Selmer-dimension-three fibers. The three underlying points and Pell-type family are already in Patel--Chakraborty--Chattopadhyay (2026, [published DOI](https://doi.org/10.21136/CMJ.2026.0080-26)); they are not claimed as new. See the [explicit missing proof obligations](docs/research/papers/TECT_X_SELMER_INFINITUDE_PROOF_OBLIGATIONS.md), [publication readiness audit](docs/research/papers/TECT_X_PUBLICATION_READINESS.md), and [machine-readable blocked gate](docs/research/papers/TECT_X_SUBMISSION_STATUS.v1.json). Neither software tests nor a successful LaTeX build constitute independent mathematical proof review.
+
+## Multiscale effective actions and running mass
+
+The [multiscale effective action milestone](docs/portfolio/MULTISCALE_EFFECTIVE_ACTIONS.md)
+adds iterated finite quartic Schur bounds, exact scalar Gaussian shell
+composition, rational running mass and quartic coefficient intervals,
+weighted Taylor remainders and cutoff convexity diagnostics. No spatial
+continuum RG trajectory or canonical Millennium claim is certified.

@@ -99,6 +99,11 @@ on:
       - 'formal/MultiscaleCovariance.lean'
       - 'formal/UnboundedQuartic.lean'
       - 'formal/QuarticBorelDense.lean'
+      - 'formal/MultiscaleEffectiveActions.lean'
+      - 'mathos/research/quartic_multiscale_blocks.py'
+      - 'mathos/research/quartic_shell_flow.py'
+      - 'tests/test_multiscale_effective_actions.py'
+      - 'docs/portfolio/MULTISCALE_EFFECTIVE_ACTIONS.md'
       - 'formal/MultiscaleEffectiveRG.lean'
       - 'mathos/research/multiscale_block_rg.py'
       - 'mathos/research/gaussian_shell_rg.py'
@@ -470,6 +475,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_multiscale_covariance.py' -v
       - run: python -m unittest discover -s tests -p 'test_unbounded_quartic.py' -v
       - run: python -m unittest discover -s tests -p 'test_quartic_borel_dense.py' -v
+      - run: python -m unittest discover -s tests -p 'test_multiscale_effective_actions.py' -v
       - run: python -m unittest discover -s tests -p 'test_multiscale_effective_rg.py' -v
       - name: Install pinned Lean
         run: |
@@ -979,3 +985,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/multiscale-effective-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/multiscale-effective-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay multiscale effective action contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/MultiscaleEffectiveActions.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/multiscale-effective-actions-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/multiscale-effective-actions-axioms.log"; then exit 1; fi
