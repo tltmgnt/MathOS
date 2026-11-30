@@ -139,3 +139,12 @@ Use the versioned [example configuration](staging.example.json) and the
 synthetic stores, read-only preflight and explicit loopback-only serve.
 The staging launcher uses the same application and adds minimal health
 checks. It is not public hosting or a proof execution service.
+
+
+## Optional local project read API
+
+See [project access runbook](../../docs/portfolio/PROJECT_ACCESS.md) and
+[configuration template](project.example.json). Existing accounts and explicit
+memberships control read access to separate research SQLite stores. The
+project catalog is opt-in and mutually exclusive with legacy --research-db.
+The global research UI remains unchanged; project selection is API-only.

@@ -90,3 +90,13 @@ headers, disables access logs and supplies minimal live/ready probes.
 It does not authorize or implement an external hosted deployment. Existing
 application and CLI compatibility is preserved. Independent security review,
 production identity, isolation, TLS and recovery remain required.
+
+
+## Optional project-scoped research reads
+
+See [project authorization](../../docs/portfolio/PROJECT_ACCESS.md). Separate
+operator-configured stores and explicit membership grants, current-session
+checks, admin+CSRF grant/revoke, no implicit administrator read access,
+local-only CLI, and separate membership-event metadata. The legacy single-store
+mode is mutually exclusive. No project replay or external hosting is enabled;
+shared process/identity DB and trusted operators are not tenant isolation.
