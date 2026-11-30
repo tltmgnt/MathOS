@@ -990,6 +990,21 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_unbounded_polymer_haar": {
+            "quartic_activities": "mathos.research.unbounded_local_polymer",
+            "shared_link_haar": "mathos.research.su2_shared_link_haar",
+            "formal_contracts": "formal/UnboundedPolymerHaar.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Unbounded quartic local activity bounds and actual single-link SU(2) Haar integration", "gap": "Uniform gauge RG and physical mass gap"},
+                "Navier-Stokes": {"support": "Optional local moment and tail bounds", "gap": "Large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional rational polynomial moment replay", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional compact group integration", "gap": "No Ricci-flow proof transfer"},
+                "Riemann": {"support": "Optional finite asymptotic remainder bounds", "gap": "No xi spectral correspondence"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact rational moment arithmetic", "gap": "No general arithmetic rank identity"},
+                "P-versus-NP": {"support": "Optional finite certificate enumeration", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Fixed-degree shifted quartic Gaussian polymers and one shared SU(2) link; no canonical node closed",
+        },
         "scoped_local_polymer_rg": {
             "polymer": "mathos.research.local_polymer_rg",
             "gauge_blocking": "mathos.research.su2_path_blocking",

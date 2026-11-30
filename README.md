@@ -1472,3 +1472,11 @@ Kotecky-Preiss condition for bounded cosine weights, rooted interval
 cluster increments and directional derivative tails, and exact rational
 SU(2) path blocking. No unbounded continuum RG or canonical claim is
 certified.
+
+## Unbounded local quartic polymers and shared-link Haar integration
+
+The [unbounded polymer and Haar milestone](docs/portfolio/UNBOUNDED_POLYMER_HAAR.md)
+adds local Gaussian color-Hölder quartic activity bounds, marked fluctuation
+regulators, rational finite Wick activity intervals, and actual SU(2)
+shared-link Haar integration with connected effective interaction bounds.
+No continuum RG or canonical Millennium claim is certified.
