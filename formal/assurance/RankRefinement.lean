@@ -22,7 +22,7 @@ theorem rank_image_equivalence {m n r k : Nat}
     rw [← Matrix.mul_assoc, ← ha, hx]
   · rintro ⟨z, hz⟩
     refine ⟨R * z, ?_⟩
-    rw [ha, ← Matrix.mul_assoc C R z, hr, Matrix.one_mul, hz]
+    rw [ha, Matrix.mul_assoc B C (R * z), ← Matrix.mul_assoc C R z, hr, Matrix.one_mul, hz]
 
 theorem rank_coordinate_unique {m r k : Nat}
     (B : Matrix (Fin m) (Fin r) (ZMod 2))
