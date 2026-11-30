@@ -105,3 +105,18 @@ This app runs **locally by default**. GitHub PR source code and a downloadable Z
 The SQLite event log is append-only **at the application level**, not cryptographically immutable or equivalent to a formally certified academic peer-review record. Reviewer identity is invitation-linked, not institutionally verified. The app does not email, schedule, or contact external parties.
 
 **Status:** Usable locally as a collaboration MVP; **not production-hosted and not proof-certified**.
+
+### Remetheon Research and Chronicle (local admin preview)
+
+With the same optional research database configured, sign in as administrator
+and open **Remetheon Research** or **Remetheon Chronicle** in the existing
+sidebar. Research reads the real inventory endpoint. Chronicle pages the
+coordinator's existing `continuous_event` journal via
+`GET /api/research/v1/history?after=0&limit=50`. Pages use database-local
+sequence cursors, with a maximum of 100 entries. Historical outcomes,
+including unresolved/rejected attempts and stored root references, are
+not current theorem verdicts. No timestamps are fabricated; the source
+journal does not store them. A missing journal is distinct from an empty page.
+The CLI refuses a non-loopback bind when a research DB is configured. Do not
+proxy or deploy these previews externally. No browser storage, provider call,
+write or replay is performed by these views.

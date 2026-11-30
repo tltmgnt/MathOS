@@ -63,6 +63,39 @@ Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and ev
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
 
 
+## 6. Integration cycle II — refreshed baseline and proposed local product slice
+
+Observed main [db506fd501f1](https://github.com/tltmgnt/MathOS/commit/db506fd501f1d670b9dbf0710b3e46b24fd9c699).
+#521 is reported merged; all 13 reported exact-head runs passed, including
+faculty-review [46351472627](https://github.com/tltmgnt/MathOS/actions/runs/46351472627).
+#520 is reported merged and its merge commit 919dbfa3ce55 is ancestral to this
+main. No independent review receipt was returned for either; funding activation
+and hosted maturity are not established. Six reported exact-main push runs
+passed; Mathlib, competitive-gaps and proof-analysis required exact-main runs
+remain absent. Main still reported unprotected. No gate promoted.
+
+#511 is now reported merged into its feature base, but neither #507 nor #511
+merge is ancestral to this main. Reconcile prerequisite before proposing a
+separate main integration; don't repeat feature merge. #522 is a draft recursive
+proof-gap planning candidate; REC-F1–F5 require independent assurance, no
+theorem-memory admission or proof promotion by this product slice.
+
+Proposed next slice: local Research UI consumes the merged inventory API;
+Chronicle previews existing continuous_event rows via a versioned, opt-in
+admin-only history endpoint. Scope is one database's insertion-order history,
+not current proof status, full provenance, a tamper-evident audit, timestamps
+or hosted service. Preserve rejected/unresolved outcomes and root references;
+distinguish uninitialized journal from empty pages. Acceptance: 401/403,
+bounded cursor pagination without dropped rows, historical outcome and root
+fidelity, no database writes, 503 on malformed/unavailable storage, no-store,
+text-only browser rendering, non-loopback CLI rejection, existing regressions.
+Fresh CI and independent Tab 2 assessment required before approval.
+Next after this slice: inspect theorem dependencies, quarantine and revision
+provenance; connect project-scoped authorization and explicit replay workflow;
+build Scholar from reviewed curriculum without equating editorial approval
+with proof. Hosted, distributed and security gates remain open.
+
+
 ## Integration cycle VII — local recovery and release governance
 
 Main e2b3eedfb7591202ade2c807f4493c010c54ce9b remained unprotected,
@@ -84,3 +117,8 @@ operator-reviewed and unapplied. See docs/portfolio/OPERATIONAL_RECOVERY.md.
 Reconcile workflow, security and roadmap edits with #533 after approval.
 Independent recovery/security review and representative integrated drill
 remain required before any hosted or multi-host operation.
+
+Conflict-resolution checkpoint: #525 subsequently merged into main at
+3b42ca1d9dd052b19dcc5d7ed8a0a9554382017f. Preserve its Research/Chronicle changes and the recovery scope;
+prior CI is not evidence for the reconciled head. Fresh CI and independent
+acceptance remain required. No gate promoted.
