@@ -101,6 +101,12 @@ on:
       - 'formal/QuarticBorelDense.lean'
       - 'formal/MultiscaleEffectiveRG.lean'
       - 'formal/SpatialWilsonianRG.lean'
+      - 'formal/ExtensivePolymerRG.lean'
+      - 'mathos/research/extensive_polymer_rg.py'
+      - 'mathos/research/exact_chain_rg.py'
+      - 'mathos/research/su2_planar_blocking.py'
+      - 'tests/test_extensive_polymer_rg.py'
+      - 'docs/portfolio/EXTENSIVE_POLYMER_RG.md'
       - 'mathos/research/spatial_fourier_rg.py'
       - 'mathos/research/rg_counterterm_trajectory.py'
       - 'tests/test_spatial_wilsonian_rg.py'
@@ -477,6 +483,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_quartic_borel_dense.py' -v
       - run: python -m unittest discover -s tests -p 'test_multiscale_effective_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_spatial_wilsonian_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_extensive_polymer_rg.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -993,3 +1000,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay extensive polymer RG contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/ExtensivePolymerRG.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/extensive-polymer-rg-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/extensive-polymer-rg-axioms.log"; then exit 1; fi
