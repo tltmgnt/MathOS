@@ -9,6 +9,7 @@ on:
       - 'tests/test_contextual_research.py'
       - 'tests/test_contextual_minimization.py'
       - 'tests/test_contextual_schema.py'
+      - 'tests/test_multi_anchor_schema.py'
       - 'tests/test_theorem_schema.py'
       - 'mathos/memory/contextual_schema.py'
       - 'mathos/memory/theorem_schema.py'
@@ -49,6 +50,7 @@ on:
       - 'tests/test_contextual_research.py'
       - 'tests/test_contextual_minimization.py'
       - 'tests/test_contextual_schema.py'
+      - 'tests/test_multi_anchor_schema.py'
       - 'tests/test_theorem_schema.py'
       - 'mathos/memory/contextual_schema.py'
       - 'mathos/memory/theorem_schema.py'
@@ -140,6 +142,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_contextual_minimization.py' -v
           python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
           python -m unittest discover -s tests -p 'test_contextual_schema.py' -v
+          python -m unittest discover -s tests -p 'test_multi_anchor_schema.py' -v
       - name: Check residual completion algebra
         run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
 

@@ -1114,3 +1114,69 @@ schema agenda and proof-guided instance selection remain open.
 REC-F7c4 direct reduction passed prior CI; exact minimality and
 transitive optimization remain open. Direct Tab 2 receipt unconfirmed.
 No novelty or Millennium theorem claim.
+
+## Cycle 017 — Ω-REC-008b1: multi-anchor contextual parameter inference
+
+Main audited at ac0c760b1cf92be44572b281a54be7403d024530.
+#550/#551/#554 remain draft, with #554 exact head
+a2ecca0a187d3c641433e9847d07861f29361b07 passing dedicated
+workflow 46411561453 (three Lean declarations, five contextual
+schema tests, existing schema and previous regressions).
+Stack on verified #554. No main mutation.
+
+Proposition: partial assignments p,q : A -> Option B agree
+iff they possess a common extension. Under agreement, the
+left-biased union extends both and is least under extension.
+If any shared parameter has unequal assigned values, no common
+extension exists. Five abstract Lean theorem candidates:
+merge_binding_left/right, agreement_of_extension,
+merge_binding_least, binding_compatible_iff. These use equality
+of values, not a proof of Python alpha matching. Proof strategy:
+case analysis on Option and equality transitivity.
+
+Implementation: opt-in multi_anchor=True in existing
+specialize_contextual/prove_with_schemas. Default single-anchor
+behavior unchanged. Freeze original closed contextual anchors and
+schema inventory, retain original whole/consequent patterns, add
+propositional antecedent and logical subpatterns. Exclude additional
+bare metavariable patterns; do not match arithmetic subterms as
+propositions. Collect partial closed matches via existing _match;
+enumerate compatible finite unions using a deduplicated frontier
+with rendered-syntax keys, alpha-equivalence on shared parameters
+and deterministic left representative. A complete mapping requires
+all telescope IDs, and is emitted once per retained rendered key;
+complete states need no further extension. No guesses for absent
+parameters. The frontier contains empty, partial and full states.
+Limits.max_frontier/max_retained_sets and measured work cap the
+potentially exponential search; resource exhaustion defers and
+previous independently valid instances may remain. Work counts
+inputs, not full matcher/render/kernel cost. Each full mapping
+instantiates the whole binder-free matrix and goes through existing
+specialize and replay, followed by contextual composition. No new
+admission path. No implication premise is made true by matching.
+General open/dependent substitution, arbitrary higher-order
+unification, semantic equality, automatic persistent schema
+scheduling and dynamic anchors remain open.
+
+Counterexamples: overwriting conflicting bindings can make a
+spurious match; greedy selection can miss compatible alternatives;
+a complete substitution does not prove the antecedent; a
+parameter absent from every anchor cannot be inferred. Compatible
+but ill-typed assignments are only proposals and must fail kernel
+typing. A left-biased representative does not establish an
+equivalence theorem about syntactic alpha matching.
+
+Evidence submitted: five test methods including an independent
+subset enumeration oracle on 64 finite input pools (all subsets
+of six partial maps, 729 subpool checks in total), conflict,
+alpha-renamed closed values, bounded frontier, and simulated/actual
+Lean lifecycle. Schema forall n m : Nat, n=0 -> m=m under local
+n=2 equality-to-zero and target 7=7 requires distinct anchors;
+single-anchor search finds no instance, joint matching proposes
+n=2,m=7 and keeps the entire implication. No assumption or bare
+conclusion admitted; withdrawing source invalidates dependent
+proof. Existing tests retained. New CI pending, no local test claim.
+REC-F8b1 partial binding compatibility and multi-anchor search
+submitted. REC-F8b2 dependent/open substitution and typed
+constraint solving, REC-F8c durable schema scheduling remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

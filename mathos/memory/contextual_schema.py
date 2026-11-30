@@ -8,7 +8,7 @@ from mathos.memory.contextual_composition import prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _id
-from mathos.memory.theorem_schema import _BIND, _REFS, _match
+from mathos.memory.theorem_schema import _BIND, _REFS, _match, alpha_equal
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
@@ -99,18 +99,121 @@ def _patterns(body):
         yield root
 
 
+def _joint_patterns(body):
+    """Additional propositional subpatterns, including conditional premises.
+
+    Do not match arithmetic subterms as propositions. A naked metavariable
+    is not a useful additional anchor: retain the old full-match path for it.
+    """
+    pending, seen = [body["root"]], set()
+    while pending:
+        root = pending.pop()
+        if root in seen:
+            continue
+        seen.add(root)
+        node = body["nodes"][root]
+        if node["op"] != "var":
+            yield root
+        if node["op"] in ("and", "or", "arrow", "iff"):
+            pending.extend(node[k] for k in ("left", "right"))
+        elif node["op"] == "not":
+            pending.append(node["arg"])
+
+
+def _joint_bindings(partials, params, profile, budget):
+    """Enumerate compatible unions of a finite stream of partial bindings.
+
+    Keys use rendered closed syntax, ignoring irrelevant DAG layout. Shared
+    parameter values must be alpha-equivalent; no definitional unification.
+    Keep one representative per rendered key, and never infer absent values.
+    The retained frontier includes the empty binding and complete bindings.
+    A complete binding needs no further extension.
+    """
+    params = tuple(params)
+    states = {(): {}}
+
+    def key(binding):
+        result = []
+        for p in params:
+            if p in binding:
+                budget.tick(len(binding[p]["nodes"]))
+                result.append((p, _contract(profile, binding[p])["goal"]))
+        return tuple(result)
+
+    for piece in partials:
+        budget.tick(1 + len(piece))
+        if not piece or any(p not in params for p in piece):
+            continue
+        # Snapshot before this piece so each subset is considered once.
+        for left in list(states.values()):
+            budget.tick(1 + len(left) + len(piece))
+            if len(left) == len(params):
+                continue
+            compatible = True
+            for p in left.keys() & piece.keys():
+                budget.tick(len(left[p]["nodes"]) + len(piece[p]["nodes"]))
+                if not alpha_equal(left[p], piece[p], profile=profile):
+                    compatible = False
+                    break
+            if not compatible:
+                continue
+            joined = dict(piece)
+            joined.update(left)
+            signature = key(joined)
+            if signature in states:
+                continue
+            if len(states) >= min(budget.limits.max_frontier,
+                                  budget.limits.max_retained_sets):
+                raise ResourceLimitError("schema binding frontier limit exceeded")
+            states[signature] = joined
+            if len(joined) == len(params):
+                yield [joined[p] for p in params]
+
+
+def _argument_candidates(body, params, anchors, profile, budget, multi_anchor):
+    if not multi_anchor:
+        for anchor in anchors:
+            for start in _patterns(body):
+                budget.tick(len(body["nodes"]) + len(anchor["nodes"]))
+                matched = _match(body, start, anchor, metas=params, profile=profile)
+                if matched is not None and all(p in matched for p in params):
+                    yield [matched[p] for p in params]
+        return
+
+    original = set(_patterns(body))
+    patterns = sorted(original | set(_joint_patterns(body)))
+
+    def partials():
+        for anchor in anchors:
+            for start in patterns:
+                budget.tick(len(body["nodes"]) + len(anchor["nodes"]))
+                matched = _match(body, start, anchor, metas=params, profile=profile)
+                if not matched:
+                    continue
+                if body["nodes"][start]["op"] == "var" and not (
+                        start in original and all(p in matched for p in params)):
+                    continue
+                yield matched
+
+    yield from _joint_bindings(partials(), params, profile, budget)
+
+
 def specialize_contextual(context, *, limits=None, max_candidates=1000,
-                          max_attempts=1000):
+                          max_attempts=1000, multi_anchor=False):
     """Retrieve indexed schemas and construct exact checked instances.
 
     Candidate and attempt limits are configurable. The work counter charges
     inputs to matching, not every internal matcher operation or kernel step.
     The frozen inventory and anchors exclude instances generated in this call.
-    Any parameter absent from an individual anchor match is not guessed.
+    By default every parameter must be inferred by one anchor. Opt-in
+    multi_anchor combines compatible partial substitutions across anchors.
+    No parameter absent from the combined matches is guessed.
     A rejected instance is not a negative mathematical result.
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected ContextualDiscovery")
+    if type(multi_anchor) is not bool:
+        raise ValueError("multi_anchor must be boolean")
     _positive_int(max_candidates, "max_candidates")
     _positive_int(max_attempts, "max_attempts")
     mem, profile = context.memory, context.profile
@@ -152,44 +255,38 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
                 observations.append({"schema": rid, "status": "unsupported_telescope"})
                 continue
             params, body = matrix
-            for anchor in anchors:
-                for start in _patterns(body):
-                    budget.tick(len(body["nodes"]) + len(anchor["nodes"]))
-                    matched = _match(body, start, anchor, metas=params, profile=profile)
-                    if matched is None or any(p not in matched for p in params):
-                        continue
-                    args = [matched[p] for p in params]
-                    graph = _instantiate(body, params, args, profile, budget)
-                    goal_id = _contract(profile, graph)["id"]
-                    key = (rid, goal_id, tuple(_contract(profile, a)["id"] for a in args))
-                    if key in tried:
-                        continue
-                    if len(tried) >= max_attempts:
-                        raise ResourceLimitError("schema specialization attempt limit exceeded")
-                    tried.add(key)
-                    try:
-                        proof = mem.specialize(graph, rid, args, profile=profile)
-                        item = mem.replay(proof)
-                        if (item["id"] != proof or item["term"] is None
-                                or item["record"]["profile"] != profile
-                                or item["record"]["dependencies"] != [rid]
-                                or item["evidence"].get("status") != "kernel_checked"
-                                or any(item["evidence"].get(k) != v
-                                       for k, v in _contract(profile, graph).items())):
-                            raise ValueError("specialization replay mismatch")
-                    except ReplayFailure as exc:
-                        if exc.report.get("status") in ("deferred", "unavailable"):
-                            return {"status": "deferred", "reason": "specialization_unavailable",
-                                    "instances": instances, "observations": observations}
-                        observations.append({"schema": rid, "goal": goal_id,
-                                             "status": "candidate_rejected"})
-                        continue
-                    except ValueError:
-                        observations.append({"schema": rid, "goal": goal_id,
-                                             "status": "candidate_unusable"})
-                        continue
-                    instances.append({"schema": rid, "proof": proof, "goal": goal_id,
-                                      "graph": graph, "arguments": args})
+            for args in _argument_candidates(body, params, anchors, profile, budget, multi_anchor):
+                graph = _instantiate(body, params, args, profile, budget)
+                goal_id = _contract(profile, graph)["id"]
+                key = (rid, goal_id, tuple(_contract(profile, a)["id"] for a in args))
+                if key in tried:
+                    continue
+                if len(tried) >= max_attempts:
+                    raise ResourceLimitError("schema specialization attempt limit exceeded")
+                tried.add(key)
+                try:
+                    proof = mem.specialize(graph, rid, args, profile=profile)
+                    item = mem.replay(proof)
+                    if (item["id"] != proof or item["term"] is None
+                            or item["record"]["profile"] != profile
+                            or item["record"]["dependencies"] != [rid]
+                            or item["evidence"].get("status") != "kernel_checked"
+                            or any(item["evidence"].get(k) != v
+                                   for k, v in _contract(profile, graph).items())):
+                        raise ValueError("specialization replay mismatch")
+                except ReplayFailure as exc:
+                    if exc.report.get("status") in ("deferred", "unavailable"):
+                        return {"status": "deferred", "reason": "specialization_unavailable",
+                                "instances": instances, "observations": observations}
+                    observations.append({"schema": rid, "goal": goal_id,
+                                         "status": "candidate_rejected"})
+                    continue
+                except ValueError:
+                    observations.append({"schema": rid, "goal": goal_id,
+                                         "status": "candidate_unusable"})
+                    continue
+                instances.append({"schema": rid, "proof": proof, "goal": goal_id,
+                                  "graph": graph, "arguments": args})
     except ResourceLimitError:
         return {"status": "deferred", "reason": "resource_limit",
                 "instances": instances, "observations": observations}
@@ -198,7 +295,7 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
 
 
 def prove_with_schemas(context, *, records=None, limits=None, max_candidates=1000,
-                       max_attempts=1000, max_replays=1000):
+                       max_attempts=1000, max_replays=1000, multi_anchor=False):
     """Specialize schemas, then use checked whole instances in contextual search."""
     if records is None:
         records = []
@@ -208,7 +305,7 @@ def prove_with_schemas(context, *, records=None, limits=None, max_candidates=100
     for rid in records:
         _id(rid)
     report = specialize_contextual(context, limits=limits, max_candidates=max_candidates,
-                                   max_attempts=max_attempts)
+                                   max_attempts=max_attempts, multi_anchor=multi_anchor)
     if report["status"] == "deferred":
         return {"status": "deferred", "reason": report["reason"], "specialization": report}
     result = prove_with_records(context, records + [i["proof"] for i in report["instances"]],
