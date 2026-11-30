@@ -1,7 +1,8 @@
 # Project workspace and combined local staging
 
-Stacked review candidate on #546, with #542 staging code reconciled. Neither
-source draft is independently accepted by this integration. All reported
+Combined main-based review candidate retaining #546 and #542 ancestry.
+#542 merged during development; main also includes #541 research synchronization.
+No independent acceptance is established by this integration. All reported
 source CI passed at the audit: #542 13/13, #544 16/16, #546 13/13. No gate
 promotion or external deployment. #544 remains separate.
 
