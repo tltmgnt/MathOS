@@ -528,3 +528,67 @@ translation and round correspondence remain open. REC-F2b/F3b
 abstract theorem replay passed at parent; concrete end-to-end
 refinement, REC-F5/F6 and held-out evaluation remain open. Direct
 Tab 2 receipt unconfirmed. No mathematical novelty or Millennium claim.
+
+## Cycle 008 — Ω-REC-006c: executable completion representation and rounds
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #534 exact head e8112241bf198ca50c06f89ba3f154d18dcd901a
+passed workflow 46355945752, including insertion Lean axioms and
+exhaustive Python tests. Dependent PRs remain open. Stack on #534.
+
+Proposition: encode a finite leaf set by a list of Nat IDs and a
+completion family by a list of such lists. Decode forgets order
+and multiplicity via membership predicates. Executable subsetB
+matches Included, coveredB matches Covers, insertExec matches
+InsertFamily extensionally, and pruneInto preserves coverage
+and extensional antichain minimality. Pairwise concatenation is
+set union under Decode; rawJoin followed by pruning models AND.
+Folding joins over premises and pruning the union of alternative
+routes implements OR of conjunctions. For numeric vertex IDs,
+finite route lists and seed families, execRound's coverage is
+equivalent to Grounded at every round, for arbitrary assignment
+predicates. Under the previously verified outside-list hypothesis
+it agrees with least closure at the finite bound. Proof strategy:
+list induction and prior insertion/grounding lemmas. The executable
+definitions use Boolean decisions on finite lists, not classical
+noncomputable predicate comparison. Proofs may use standard
+classical/extensional axioms. Fifteen theorem candidates submitted.
+
+Reused existing Lean library rather than introducing a second
+semantics. Production Python algorithm unchanged. The reference
+Lean model recomputes subrounds, may have duplicate leaf IDs,
+and is not optimized for time/space. Its extensional antichain
+condition concerns decoded sets, not raw list multiplicity. No
+runtime resource count or string-ID/graph translation theorem
+is established. No claim of a verified Python compiler or
+end-to-end refinement. Finite fixture translation is tested only.
+
+Rejected strategies: comparing raw list order would falsely reject
+extensionally equal families; checking only shortest size misses
+different completion paths; replacing AND with union of alternatives
+changes semantics; relying on Python results as theorem truth violates
+the replay boundary. Test families include self loops, mutual cycles,
+duplicate premises, alternative routes, conjunctive dependencies,
+and external seeds. Empty completion family differs from [[]].
+
+Evidence submitted: a cross-language test builds Lean source from
+the checked-in formal file and 128 small target fixtures (64 choices
+of pair of recursive route lists times two targets) plus three
+external/duplicate boundary fixtures. For each fixture, enumerate
+all open-leaf assignments, derive expected coverage from actual Python
+analyze_recursive output, and ask Lean's kernel decide tactic to
+check equality with coverage of the executable Lean round at D.
+Generated source uses fixed numeric IDs only; no arbitrary Lean
+input accepted. The bounded model check is not a proof of Python
+correctness. Existing workflow runs the full axiom audit plus these
+fixtures. Local checkout/Lean unavailable; no new test pass claimed.
+
+Tab 2: REC-F4c1 computable representation, join and round semantics
+submitted; REC-F4c2 graph encoding/reachability/duplicate-premise
+refinement and Python operational resource semantics remain open.
+REC-F4a formal insertion and finite-list refinement passed parent.
+REC-F5/F6 formal agenda/scheduler refinement and independent
+evaluation remain open. Direct Tab 2 receipt unconfirmed.
+Next: formal graph translation and executable reference differential
+assurance before contextual hypothesis work. No novelty or Millennium
+claim.
