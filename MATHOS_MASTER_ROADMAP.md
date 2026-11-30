@@ -377,3 +377,23 @@ running at checkpoint). #544 merged by repository activity, advancing main to
 ac0c760b1cf92be44572b281a54be7403d024530. Keep the agenda stack explicitly
 based on #552; reconcile parent candidates with main before promotion. No
 transport or mathematical acceptance inferred from merge.
+
+
+## Integration cycle XVI — project-bound worker authorization
+
+Main ac0c760b1cf92be44572b281a54be7403d024530 at audit, unprotected.
+#553 12/12 exact-head CI passed including faculty 46411539603; no submitted
+independent review. #549 advanced by repository activity to
+bb6b5cdaadb76615021f946e0beffee0fe50a62a. Keep this slice stacked on exact
+#553; reconcile parent stack before promotion. Project-bound operator adapter
+uses existing managed leases and exact GapAgenda acceptance, scoped keys,
+four active leases per store, one per job, max eight actions/300 seconds.
+No HTTP execution or scheduling loop. Private credential export; simulated
+kernel fixtures, no actual multi-host run. See docs/portfolio/PROJECT_WORKERS.md.
+No gate promoted, infrastructure provisioned or spending authorized.
+
+Cycle XVI update: repository activity merged #553 into #552's branch at
+eb0f0cbd272d5e67da1da52132b79fd58ea54227 (tree identical to #553 head), not main. #546 merged into main
+ba1fb7615531e4f1523c707c59aef9e6ab2ae99f. Retarget this candidate to #552
+and preserve the agenda merge ancestry. #549/#552 remain open; reconcile
+with current main before promotion. No independent acceptance inferred.

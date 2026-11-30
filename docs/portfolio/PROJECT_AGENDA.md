@@ -32,3 +32,6 @@ CI extends real membership and SQLite tests with missing table, cross-project
 denial, metadata-blocked dependencies, pointer and direct quarantine state,
 corruption/budget rejection and no replay/request invocation. Fixture pointer
 is not a proof acceptance. No independent review or new release gate closure.
+
+
+Separate [project worker adapter](PROJECT_WORKERS.md) candidate; advisory metadata never grants execution authority.

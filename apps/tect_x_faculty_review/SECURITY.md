@@ -111,3 +111,6 @@ See [local project replay](../../docs/portfolio/PROJECT_REPLAY.md). A pending
 request is not execution authority. Local operator approval, current grant
 sequence, project binding, one running request and existing bounded replay
 are required. No HTTP execution, remote worker assignment or proof admission.
+
+
+See [project worker operations](../../docs/portfolio/PROJECT_WORKERS.md) for the operator-only scoped worker candidate; no HTTP execution or production service identity.
