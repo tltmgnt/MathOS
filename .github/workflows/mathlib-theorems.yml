@@ -99,6 +99,19 @@ on:
       - 'mathos/memory/kernel_categorical_abstraction.py'
       - 'mathos/memory/kernel_categorical_theory.py'
       - 'mathos/memory/kernel_category_discovery.py'
+      - 'mathos/memory/kernel_universal_structures.py'
+      - 'mathos/memory/kernel_type_adjunctions.py'
+      - 'mathos/memory/kernel_higher_coherence.py'
+      - 'mathos/memory/rank_factorization.py'
+      - 'tests/test_rank_factorization.py'
+      - 'formal/RankFactorization.lean'
+      - 'docs/portfolio/RANK_FACTORIZATION.md'
+      - 'tests/test_kernel_higher_coherence.py'
+      - 'docs/portfolio/KERNEL_HIGHER_COHERENCE.md'
+      - 'tests/test_kernel_type_adjunctions.py'
+      - 'docs/portfolio/KERNEL_TYPE_ADJUNCTIONS.md'
+      - 'tests/test_kernel_universal_structures.py'
+      - 'docs/portfolio/KERNEL_UNIVERSAL_STRUCTURES.md'
       - 'tests/test_kernel_category_discovery.py'
       - 'docs/portfolio/KERNEL_CATEGORY_DISCOVERY.md'
       - 'mathos/memory/kernel_yoneda_theory.py'
@@ -1430,3 +1443,111 @@ jobs:
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
       - name: Replay topos witnesses and constructive logic obligations in pinned Mathlib
         run: python -m unittest discover -s tests -p 'test_kernel_topos_logic.py' -v
+
+  universal-structure-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate universal structure recipes and resumable frontier
+        run: python -m unittest discover -s tests -p 'test_kernel_universal_structures.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay limits, quotient colimits and Yoneda element correspondence
+        run: python -m unittest discover -s tests -p 'test_kernel_universal_structures.py' -v
+
+  type-adjunction-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate symbolic adjunction recipes and frontier
+        run: python -m unittest discover -s tests -p 'test_kernel_type_adjunctions.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay abstract triangle identities and symbolic monad laws
+        run: python -m unittest discover -s tests -p 'test_kernel_type_adjunctions.py' -v
+
+  higher-coherence-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate higher coherence recipes and frontier
+        run: python -m unittest discover -s tests -p 'test_kernel_higher_coherence.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay Kleisli, algebra, monad and coherence laws
+        run: python -m unittest discover -s tests -p 'test_kernel_higher_coherence.py' -v
+
+  rank-factorization-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify split factorization regressions
+        run: python -m unittest discover -s tests -p 'test_rank_factorization.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact Mathlib checkout and cached build dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Replay formal split identities and generated finite certificates
+        run: python -m unittest discover -s tests -p 'test_rank_factorization.py' -v
