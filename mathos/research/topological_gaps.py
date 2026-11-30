@@ -990,6 +990,21 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_cubical_surface_rg": {
+            "surface": "mathos.research.su2_surface_cluster_rg",
+            "shared_link": "mathos.research.su2_shared_link_rg",
+            "formal_contracts": "formal/CubicalSurfaceRG.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Strong-coupling cubical surface KP, Wilson rectangle bounds and exact shared-link Haar marginals", "gap": "Weak-coupling multiscale continuum construction and physical mass gap"},
+                "Navier-Stokes": {"support": "Optional connected expansion and local remainder bounds", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional finite cubical boundary and group identities", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional discrete holonomy identities", "gap": "General Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional convergent cluster and analytic bounds", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact rational Haar moment arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional finite pairing and combinatorial certificate replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Finite open cubical truncated-character strong coupling, disjoint shared-link batches and ordered cube identity; no canonical node is closed",
+        },
         "scoped_extensive_polymer_rg": {
             "polymer": "mathos.research.extensive_polymer_rg",
             "chain": "mathos.research.exact_chain_rg",
