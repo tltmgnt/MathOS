@@ -353,3 +353,9 @@ revocation invalidates publication, no automatic retry or proof admission.
 See docs/portfolio/PROJECT_REPLAY.md. Queue tests use real sessions/stores
 and a mocked execution adapter; independent exact replay integration pending.
 No remote workers, new providers, hosting or spending.
+
+Cycle XIV CI correction: faculty run 46410273252 reported 32 passed, two
+failed (obsolete endpoint-absence assertion after adding project replay, and
+missing json import in replacement-generation test). Retain denial checks,
+assert accepted requests do not execute, cancel test request, restore import.
+Fresh head CI required; no failure waived.

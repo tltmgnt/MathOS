@@ -94,7 +94,11 @@ def test_membership_no_implicit_admin_access_and_store_isolation(stores):
         assert c.get(API+"/alpha/evidence/"+ids[0]).json()["fresh_kernel_replay"] is False
         assert c.get(API+"/alpha/evidence/"+ids[1]).status_code==404
         assert c.post(membership("beta",alice,"grant"),headers=h).status_code==403
-        assert c.post(API+"/alpha/replay-requests/"+ids[0],headers=h).status_code==404
+        # Project replay submission is now enabled, but cannot cross project boundaries.
+        assert c.post(API+"/beta/replay-requests/"+ids[1],headers=h).status_code==404
+        r=c.post(API+"/alpha/replay-requests/"+ids[0],headers=h)
+        assert r.status_code==202 and r.json()["execution_started"] is False
+        assert c.post(API+"/alpha/replay-requests/"+r.json()["id"]+"/cancel",headers=h).status_code==200
         login(c,"bob@example.org")
         assert c.get(API+"/alpha/status").status_code==404
         assert c.get(API+"/beta/evidence/"+ids[1]).status_code==200
