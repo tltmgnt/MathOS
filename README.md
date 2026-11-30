@@ -1004,6 +1004,16 @@ polymer criterion, local thermodynamic and cutoff comparisons,
 pressure and exact finite dependency-graph replay. Localization
 radius remains fixed; no physical gap or canonical claim is promoted.
 
+## Multiscale covariance and long-range localization removal
+
+The [multiscale covariance milestone](docs/portfolio/MULTISCALE_COVARIANCE.md)
+adds positive heat-time layers, weighted covariance localization
+bounds, long-range Gaussian tree expansions for a bounded smeared
+cosine interaction, and a diagnostic of the preceding quartic
+coupling cap. Fixed positive coupling localization removal is
+established only for the bounded smeared benchmark, not Wick quartic
+or Yang-Mills. No canonical claim is promoted.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.

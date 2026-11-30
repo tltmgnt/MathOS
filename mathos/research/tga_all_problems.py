@@ -57,6 +57,7 @@ from mathos.research import gaussian_spatial_scaling, gaussian_volume_scaling, g
 from mathos.research import lattice_wick_counterterms, lattice_wick_universality, lattice_wick_gibbs
 from mathos.research import plane_wick_local, plane_wick_decoupling, continuum_gap_diagnostics
 from mathos.research import continuum_polymer_bounds, continuum_thermodynamic_limits, dependency_polymer_replay
+from mathos.research import multiscale_heat_covariance, cosine_tree_clusters, quartic_range_diagnostics
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -242,6 +243,7 @@ def campaign(out, workers=7):
                Path(lattice_wick_counterterms.__file__), Path(lattice_wick_universality.__file__), Path(lattice_wick_gibbs.__file__),
                Path(plane_wick_local.__file__), Path(plane_wick_decoupling.__file__), Path(continuum_gap_diagnostics.__file__),
                Path(continuum_polymer_bounds.__file__), Path(continuum_thermodynamic_limits.__file__), Path(dependency_polymer_replay.__file__),
+               Path(multiscale_heat_covariance.__file__), Path(cosine_tree_clusters.__file__), Path(quartic_range_diagnostics.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

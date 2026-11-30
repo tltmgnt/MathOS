@@ -956,6 +956,23 @@ def infrastructure_report():
             },
             "scope": "Weak scalar Wick interaction on a fixed spatially truncated plane Gaussian reference; classical weighted KP theorem dependency; no canonical or general integration node is closed",
         },
+        "scoped_multiscale_covariance": {
+            "heat_layers": "mathos.research.multiscale_heat_covariance",
+            "tree_clusters": "mathos.research.cosine_tree_clusters",
+            "quartic_diagnostic": "mathos.research.quartic_range_diagnostics",
+            "formal_contracts": "formal/MultiscaleCovariance.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Positive heat-time covariance layers, weighted long-range Gaussian tree expansions and uniform localization removal for bounded smeared cosine interactions",
+                               "gap": "Fixed positive coupling localization removal for Wick quartic, local non-Abelian renormalization, full reflection positivity and physical mass gap"},
+                "Hodge": {"support": "Optional positive elliptic covariance and heat layers", "gap": "General rational Hodge class realization"},
+                "Navier-Stokes": {"support": "Optional multiscale heat and nonlinear stability estimates", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Poincare": {"support": "Optional heat localization and exhaustion comparisons", "gap": "General three-manifold Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional positive covariance interpolation and connected expansions", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional rational tail and generating-series arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional tree-majorant and sufficient-criterion replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Bounded smeared cosine scalar model, classical Gaussian forest formula and analytic tree estimates; previous quartic criterion diagnostic only; no canonical or general integration node is closed",
+        },
         "mathematical_certification": "NOT_CERTIFIED",
         "canonical_claim_promotions": 0,
     }
