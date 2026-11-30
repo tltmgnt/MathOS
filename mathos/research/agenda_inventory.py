@@ -43,9 +43,9 @@ def snapshot(path):
                     or type(body["dependencies"]) is not list
                     or type(seq) is not int or seq<1 or type(attempts) is not int or attempts<0):
                 raise ValueError("invalid stored agenda metadata")
-            deps=[_id(x) for x in body["dependencies"]]
-            # _id is a validator; retain the original values.
             deps=body["dependencies"]
+            for dep in deps:
+                _id(dep)
             edges+=len(deps)
             if edges>MAX_EDGES or len(set(deps))!=len(deps):
                 raise ValueError("invalid agenda edge budget")

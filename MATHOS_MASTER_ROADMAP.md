@@ -370,3 +370,10 @@ GapAgenda projection, authenticated project route, dependency metadata and
 advisory attempts/sequence order, workspace agenda view. No fresh replay,
 worker assignment, scheduling execution or mathematical admission. See
 docs/portfolio/PROJECT_AGENDA.md. No gate promotion or spending.
+
+Cycle XV follow-up: corrected #552 head 8c27caac206c247ffc98fc8eacee133987a15203
+faculty workflow 46411131180 passed (6/8 reported successes, two TOPO-406
+running at checkpoint). #544 merged by repository activity, advancing main to
+ac0c760b1cf92be44572b281a54be7403d024530. Keep the agenda stack explicitly
+based on #552; reconcile parent candidates with main before promotion. No
+transport or mathematical acceptance inferred from merge.
