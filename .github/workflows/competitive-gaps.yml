@@ -11,6 +11,9 @@ on:
       - 'mathos/research/external_prover.py'
       - 'mathos/proof_analysis/**'
       - 'mathos/research/local_workbench.py'
+      - 'mathos/research/managed_workers.py'
+      - 'mathos/research/managed_worker_cli.py'
+      - 'tests/test_managed_workers.py'
       - 'tests/test_competitive_gaps.py'
       - '.github/workflows/competitive-gaps.yml'
   workflow_dispatch:
@@ -38,6 +41,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_competitive_gaps.py' -v
+      - name: Managed worker lease and pinned central replay controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_managed_workers.py' -v
       - name: Publish reproducible baseline without simulated external evidence
         run: |
           python -m mathos.research.competitive_gaps --output competitive-gap-report.json
