@@ -273,6 +273,30 @@ unprotected and required exact-main Mathlib/competitive-gaps checks absent.
 No gate closure, provider activation, external deployment or research merge.
 
 
+## Integration cycle X — refreshed main and local staging readiness
+
+Main observed 43464bc995cfdf33ca88582bd1802c70b86895fe, unprotected, rulesets empty.
+Repository activity merged #525, #528, #530, #532, #533, #535, #538 and #540;
+compare confirms all merge commits ancestral to current main (including
+#533 as current main). No open PRs returned at audit. #533/#535/#538/#540
+review lists empty; merging is not independent acceptance. Do not repeat
+their integrations. Main contains combined product, recovery, managed worker
+and supervisor code. Exact-main six push runs reported at initial audit:
+PEA passed, five queued; required Mathlib, competitive-gaps and proof-analysis
+exact-main runs absent, TOPO-406 and TECT evidence pending. No gate promoted.
+
+New main-based local staging launcher: strict versioned config, private
+existing databases, read-only preflight, fixed loopback binding, single
+process, reject unexpected Host/peer/proxy headers, no access logs/no-store,
+minimal live/ready probes and operator approval. Reuse existing authenticated
+application; no duplicate proof or worker engine. Existing faculty CI adds
+staging boundary tests. See docs/portfolio/STAGING.md. No external TLS,
+host provisioning, deployment or provider activation. Actual two-host,
+production identity/ACL, cgroup/network isolation, encrypted backups,
+monitoring, current-main release evidence and independent assurance remain
+required. No paid execution or repository settings mutation authorized.
+
+
 ## Integration cycle XI — encrypted envelope transport
 
 Main observed 43464bc995cfdf33ca88582bd1802c70b86895fe, unprotected, rulesets empty.
