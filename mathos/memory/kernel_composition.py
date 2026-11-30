@@ -103,6 +103,10 @@ def dependencies(recipe):
         from mathos.memory.kernel_type_adjunctions import goal
         goal(recipe["construction"],recipe["levels"])
         ids=[]
+    elif rule=="higher_coherence" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_higher_coherence import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -250,6 +254,9 @@ def _proof(graph,recipe,names,bodies):
         return proof(graph,recipe["construction"],recipe["levels"])
     if rule=="type_adjunction":
         from mathos.memory.kernel_type_adjunctions import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
+    if rule=="higher_coherence":
+        from mathos.memory.kernel_higher_coherence import proof
         return proof(graph,recipe["construction"],recipe["levels"])
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
