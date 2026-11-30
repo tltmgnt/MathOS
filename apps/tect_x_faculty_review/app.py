@@ -289,6 +289,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
+        if request.url.path == "/scholar" or request.url.path.startswith("/api/scholar/v1/"):
+            response.headers["Cache-Control"] = "private, no-store"
         if request.url.path == "/api/research/v1/status":
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -697,11 +699,12 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     def scholar_completion(lesson_id: str, request: Request, body: ScholarCompletionBody):
         actor = scholar_actor(request, mutating=True)
         if __package__:
-            from .scholar import course
+            from .scholar import course, companion_exercises
         else:
-            from scholar import course
+            from scholar import course, companion_exercises
+        exercises = companion_exercises()
         with write_db(db_path) as con:
-            lesson = next((x for x in course(con, actor["id"])["lessons"]
+            lesson = next((x for x in course(con, actor["id"], exercises=exercises)["lessons"]
                            if x["id"] == lesson_id), None)
             if lesson is None:
                 return scholar_json({"detail": "Unknown course lesson"}, 404)
@@ -715,7 +718,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
             else:
                 con.execute("""DELETE FROM scholar_completion WHERE user_id=?
                     AND lesson_id=? AND lesson_round=? AND content_digest=?""", key)
-            result = course(con, actor["id"])
+            result = course(con, actor["id"], exercises=exercises)
         return scholar_json(result)
 
     @app.get("/api/curriculum.docx")

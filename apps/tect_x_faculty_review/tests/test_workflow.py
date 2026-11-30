@@ -306,6 +306,11 @@ def test_scholar_approval_private_progress_and_revision(setup_app):
     assert client.post(completion,json=payload).status_code == 403
     assert post(client,completion,admin,payload).json()['completed_available_lessons']==1
     assert post(client,completion,admin,payload).json()['completed_available_lessons']==1
+    bad=post(client,completion,admin,{'content_digest':digest,'completed':'true'})
+    assert bad.status_code==422 and bad.headers['cache-control']=='private, no-store'
+    with TestClient(create_app(path, DEFAULT_SEED, SOURCE_DOCX)) as reopened:
+        sign_in(reopened,'admin@example.org')
+        assert reopened.get(uri).json()['completed_available_lessons']==1
     with read_db(path) as con:
         assert con.execute('SELECT COUNT(*) FROM scholar_completion').fetchone()[0]==1
     peer=sign_in(client,'scholar1@example.org')

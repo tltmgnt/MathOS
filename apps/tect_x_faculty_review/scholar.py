@@ -35,9 +35,10 @@ def companion_exercises():
     return result
 
 
-def course(con, user_id):
+def course(con, user_id, *, exercises=None):
     """Caller owns a consistent read or write transaction."""
-    exercises = companion_exercises()
+    if exercises is None:
+        exercises = companion_exercises()
     rows = {row["id"]: row for row in con.execute("""
         SELECT c.id,c.title,c.week,c.goal,c.body,c.source_section,c.proof_scope,
                c.evidence_url,c.status,c.round,
@@ -46,8 +47,8 @@ def course(con, user_id):
                    AND r.verdict='approve_teaching') AS approvals,
                EXISTS(SELECT 1 FROM decisions d WHERE d.claim_id=c.id
                   AND d.round=c.round AND d.decision='approve_teaching') AS approved
-        FROM claims c WHERE c.category='lesson'
-    """) if row["id"] in LESSON_IDS}
+        FROM claims c WHERE c.category='lesson' AND c.id IN (""" +
+        ",".join("?" for _ in LESSON_IDS) + ")", LESSON_IDS)}
     lessons = []
     for i, lid in enumerate(LESSON_IDS):
         row = rows.get(lid)
@@ -79,7 +80,7 @@ def course(con, user_id):
     available = sum(item["available"] for item in lessons)
     completed = sum(item.get("completed", False) for item in lessons)
     return {"version": "scholar-course/v1", "title": "AI, Zeta Functions, and Topological Data Analysis",
-            "scope": SCOPE, "source_note": "Lesson excerpts may omit native Word equations; consult the original DOCX. Companion workbook is distinct and not covered by lesson approval.",
+            "scope": SCOPE, "viewer_id": user_id, "source_note": "Lesson excerpts may omit native Word equations; consult the original DOCX. Companion workbook is distinct and not covered by lesson approval.",
             "mathematical_proof_certified": False, "lessons": lessons,
             "total_lessons": len(LESSON_IDS), "available_lessons": available,
             "completed_available_lessons": completed}

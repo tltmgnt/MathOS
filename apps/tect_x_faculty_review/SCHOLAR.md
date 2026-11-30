@@ -34,3 +34,8 @@ Existing review roles are reused; there is no separate student role or
 production privacy/retention policy. Use only trusted local accounts until
 independent privacy, accessibility, browser and security reviews are complete.
 No external deployment is authorized.
+
+The browser checks the currently signed-in account against the displayed
+course before sending a completion request; the server derives identity
+from the session and checks CSRF. Companion text is read once per progress
+transaction to avoid a mixed version within a single response.

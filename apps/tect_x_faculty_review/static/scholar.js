@@ -3,7 +3,7 @@ const uri='/api/scholar/v1/course';
 const statusNode=document.getElementById('status');
 const lessons=document.getElementById('lessons');
 const reload=document.getElementById('reload');
-let busy=false;
+let busy=false, viewerId=null;
 function node(tag,text,parent){
   const el=document.createElement(tag);
   el.textContent=String(text??'');
@@ -17,6 +17,7 @@ async function request(url,options={}){
 }
 function render(data){
   if(data.version!=='scholar-course/v1'||!Array.isArray(data.lessons))throw Error('Unexpected course format');
+  viewerId=data.viewer_id;
   lessons.replaceChildren();
   statusNode.textContent=data.completed_available_lessons+' of '+data.available_lessons+
     ' available lessons marked complete · '+data.total_lessons+' planned.';
@@ -57,7 +58,7 @@ async function complete(lesson,button){
   busy=true;button.disabled=true;reload.disabled=true;
   try{
     const me=await request('/api/me');
-    if(!me.signed_in||!me.csrf)throw Error('Sign in again');
+    if(!me.signed_in||!me.csrf||me.user?.id!==viewerId)throw Error('Account changed; reload course');
     const data=await request('/api/scholar/v1/lessons/'+encodeURIComponent(lesson.id)+'/completion',
       {method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':me.csrf},
        body:JSON.stringify({content_digest:lesson.content_digest,completed:!lesson.completed})});
