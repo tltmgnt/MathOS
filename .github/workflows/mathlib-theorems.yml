@@ -83,6 +83,9 @@ on:
       - 'mathos/memory/kernel_type_adjunctions.py'
       - 'mathos/memory/kernel_higher_coherence.py'
       - 'mathos/memory/kernel_homological_structures.py'
+      - 'mathos/memory/exact_simplicial_homology.py'
+      - 'tests/test_exact_simplicial_homology.py'
+      - 'docs/portfolio/EXACT_SIMPLICIAL_HOMOLOGY.md'
       - 'tests/test_kernel_homological_structures.py'
       - 'docs/portfolio/KERNEL_HOMOLOGICAL_STRUCTURES.md'
       - 'tests/test_kernel_higher_coherence.py'
@@ -1081,3 +1084,16 @@ jobs:
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
       - name: Replay chain complex and homology quotient laws
         run: python -m unittest discover -s tests -p 'test_kernel_homological_structures.py' -v
+
+  exact-simplicial-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay exact simplicial and persistence certificates
+        run: python -m unittest discover -s tests -p 'test_exact_simplicial_homology.py' -v
