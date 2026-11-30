@@ -662,6 +662,58 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         return JSONResponse(export, headers={"Content-Disposition": "attachment; filename=tectx-review-audit.json",
                                              "Cache-Control": "no-store"})
 
+    # Separate read-only evidence slice; do not instantiate the writable memory.
+    def evidence_actor(request: Request):
+        try:
+            return require_actor(request, roles=("admin",))
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail,
+                                headers={"Cache-Control": "private, no-store"}) from None
+
+    def evidence_response(payload, status=200):
+        return JSONResponse(payload, status_code=status,
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/research/evidence")
+    def evidence_page(request: Request):
+        evidence_actor(request)
+        return FileResponse(ROOT / "evidence.html",
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/research/v1/evidence")
+    def evidence_list(request: Request):
+        evidence_actor(request)
+        after = request.query_params.get("after", "")
+        try:
+            limit = int(request.query_params.get("limit", "25"))
+            if not 1 <= limit <= 50 or (after and not re.fullmatch(r"[0-9a-f]{64}", after)):
+                raise ValueError()
+        except ValueError:
+            return evidence_response({"detail": "Invalid evidence cursor or page size"}, 422)
+        if research_path is None:
+            return evidence_response({"detail": "Research evidence is not configured"}, 503)
+        try:
+            from mathos.research.evidence_inventory import list_evidence
+            return evidence_response(list_evidence(research_path, after=after, limit=limit))
+        except (OSError, sqlite3.Error, ImportError, ValueError, RecursionError):
+            return evidence_response({"detail": "Research evidence unavailable"}, 503)
+
+    @app.get("/api/research/v1/evidence/{record_id}")
+    def evidence_detail(request: Request, record_id: str):
+        evidence_actor(request)
+        if not re.fullmatch(r"[0-9a-f]{64}", record_id):
+            return evidence_response({"detail": "Invalid evidence identity"}, 422)
+        if research_path is None:
+            return evidence_response({"detail": "Research evidence is not configured"}, 503)
+        try:
+            from mathos.research.evidence_inventory import inspect_evidence
+            record = inspect_evidence(research_path, record_id)
+            if record is None:
+                return evidence_response({"detail": "Stored evidence not found"}, 404)
+            return evidence_response(record)
+        except (OSError, sqlite3.Error, ImportError, ValueError, RecursionError):
+            return evidence_response({"detail": "Research evidence unavailable"}, 503)
+
     @app.get("/api/curriculum.docx")
     def source_file(request: Request):
         require_actor(request)
