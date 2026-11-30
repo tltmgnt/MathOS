@@ -37,6 +37,13 @@ class HomologicalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.translate(h.goal("contracting_homotopy",levels),h.recipe("boundary_cycles",levels),[])
 
+    def test_homotopy_invariance_universe_bindings(self):
+        for levels in ([0,0,0],[0,1,2],[2,1,0]):
+            graph = h.goal("homotopy_invariance",levels)
+            contract = ml.contract(graph)
+            self.assertIn("«Quot.mk»",contract["goal"])
+            self.assertIn("apply Quot.sound",h.proof(graph,"homotopy_invariance",levels))
+
     def test_exactness_and_quotient_contracts(self):
         for kind,quantifiers,guards in (("contracting_homotopy",10,4),
                                        ("homology_map",10,2),
