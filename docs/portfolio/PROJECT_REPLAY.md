@@ -25,7 +25,8 @@ Pending requests expire after 900 seconds. A single running request per
 review DB is enforced by SQLite. Operator selects a specific queue ID;
 there is no automatic execution loop. Queue history is retained, with no
 automated retention policy; a trusted operator must manage disk space.
-Revocation/regrant invalidates older grant sequence, even for the same user
+Grant changes invalidate pending requests immediately. Revocation/regrant
+invalidates older grant sequence, even for the same user
 and store. Store generation/binding is checked when starting and finishing;
 readers cannot inspect another user's requests, even as an admin without
 that original grant. API responses retain private/no-store behavior.
@@ -75,8 +76,9 @@ outside this local trusted-operator model. Do not expose through a proxy.
 Existing faculty CI adds actual session and DB tests of project scope,
 CSRF, owner-only receipts, cancellation, explicit approval, one active
 request, expiry, store/generation changes, revoke/regrant and revocation
-during execution. The queue adapter is mocked in these tests; existing
-local replay tests separately cover pinned Lean. Independently run a real
+during execution. Most queue tests mock the execution adapter; an actual local subprocess
+negative control runs without a configured Lean backend and must report
+unavailable. Existing local replay tests separately cover pinned Lean. Independently run a real
 project request from HTTP through operator execution to receipt, check
 all provenance and failures, and rehearse crash/recovery. No new scientific
 or distributed/hosted gate is closed. Project agenda/worker assignment,

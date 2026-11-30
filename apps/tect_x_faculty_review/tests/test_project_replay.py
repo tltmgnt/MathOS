@@ -83,6 +83,9 @@ def test_revoked_regranted_expired_and_replaced_requests(stores):
         h=login(c,"alice@example.org")
         assert c.get(url(rid)).status_code==404
         with patch.object(local_replay,"run_bounded") as run:
+            # Revocation invalidates pending work immediately, not at operator pickup.
+            with read_db(review) as db:
+                assert db.execute("SELECT state FROM research_project_replay WHERE id=?",(rid,)).fetchone()[0]=="invalidated"
             assert not q.execute(review,config,rid,approved=True)["execution_started"]
             expired=submit(c,h,ids[0]).json()["id"]
             with write_db(review) as db:
@@ -121,3 +124,17 @@ def test_revocation_during_execution_and_abandoned_running(stores):
                 q.abandon(review,config,pending)
             assert q.abandon(review,config,pending,approved=True)["state"]=="abandoned"
             assert peer.get(url(pending)).json()["state"]=="abandoned"
+
+
+def test_actual_local_subprocess_unavailable_receipt(stores):
+    review,config,_,paths,ids,users=stores
+    with TestClient(create_app(review,project_config=config)) as c:
+        grant(c,users)
+        h=login(c,"alice@example.org")
+        rid=submit(c,h,ids[0]).json()["id"]
+        # Real existing bounded runner, no Lean backend authorized or installed
+        # by this test. This is an unavailable outcome, not a kernel proof.
+        result=q.execute(review,config,rid,approved=True)
+        assert result["state"]=="finished"
+        assert result["receipt"]["body"]["local_receipt"]["body"]["status"]=="unavailable"
+        assert c.get(url(rid)).json()["receipt"]==result["receipt"]

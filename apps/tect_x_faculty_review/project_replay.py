@@ -94,6 +94,7 @@ def owned(con,project,user,now,request_id=None,after=""):
     grant=_grant(con,project,user)
     if grant is None:
         raise PermissionError("project membership unavailable")
+    project.checked_path()
     args=(project.id,project.binding,user,grant)
     scope="project_id=? AND binding=? AND user_id=? AND grant_seq=?"
     if request_id is not None:
@@ -116,6 +117,11 @@ def cancel(con,project,user,request_id,now):
         WHERE id=? AND project_id=? AND binding=? AND user_id=? AND grant_seq=? AND state='pending'""",
         (now,request_id,project.id,project.binding,user,grant))
     return cur.rowcount==1
+
+
+def invalidate_pending(con,project,user,now):
+    con.execute("""UPDATE research_project_replay SET state='invalidated',finished_at=?
+        WHERE project_id=? AND user_id=? AND state='pending'""",(now,project.id,user))
 
 
 def _claim(con,catalog,request_id,now):

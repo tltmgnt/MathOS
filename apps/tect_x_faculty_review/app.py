@@ -444,6 +444,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
                 project.checked_path()
             with write_db(db_path) as con:
                 changed = projects.change(con,project,user_id,actor["id"],grant,now())
+                if changed:
+                    replays.invalidate_pending(con,project,user_id,now())
         except (OSError, sqlite3.Error, ValueError):
             raise HTTPException(503, "Project membership unavailable") from None
         if changed is None:
@@ -539,7 +541,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
                 return replays.owned(con,project,actor["id"],now(),after=after)
         except PermissionError:
             raise HTTPException(404,"Project not found") from None
-        except (sqlite3.Error,ValueError,TypeError):
+        except (OSError,sqlite3.Error,ValueError,TypeError):
             raise HTTPException(503,"Project replay unavailable") from None
 
     @app.get("/api/research/v2/projects/{project_id}/replay-requests/{request_id}")
@@ -552,7 +554,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
                 result=replays.owned(con,project,actor["id"],now(),request_id)
         except PermissionError:
             raise HTTPException(404,"Request not found") from None
-        except (sqlite3.Error,ValueError,TypeError):
+        except (OSError,sqlite3.Error,ValueError,TypeError):
             raise HTTPException(503,"Project replay unavailable") from None
         if result is None:
             raise HTTPException(404,"Request not found")
