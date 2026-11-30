@@ -16,11 +16,11 @@ class BorelTests(unittest.TestCase):
         self.assertFalse(qb.verify_gevrey(1,"1/100",2,dict(c,borel_laplace_identity_positive_axis=False)))
 
     def test_borel_continuation(self):
-        c=qb.quadrature(1,"1/4",6,128,64,64,"borel")
+        c=qb.quadrature(1,"1/4",6,256,64,64,"borel")
         lo,hi=map(unpack,c["interval"])
         self.assertTrue(-1<=lo<=hi<=1)
         self.assertLess(hi-lo,1)
-        self.assertTrue(qb.verify_quadrature(1,"1/4",6,128,64,64,"borel",c))
+        self.assertTrue(qb.verify_quadrature(1,"1/4",6,256,64,64,"borel",c))
         # Known Bessel bound at zero and alternating remainder for z=1.
         self.assertEqual(qb._bessel(Q(0),4),(1,1))
         lo,hi=qb._bessel(Q(1),8)
@@ -33,6 +33,9 @@ class BorelTests(unittest.TestCase):
         self.assertTrue(a<=hi and lo<=b)
         self.assertLess(b-a,Q(1,5))
         self.assertTrue(qb.verify_quadrature(1,"1/100",6,128,16,64,"partition",c))
+        d=qb.laplace(1,"1/100",6,4,5,32,16,48)
+        self.assertTrue(qb.verify_laplace(1,"1/100",6,4,5,32,16,48,d))
+        self.assertLessEqual(unpack(d["intersection"][0]),unpack(d["intersection"][1]))
         with self.assertRaises(ValueError):
             qb.gevrey(1,-1,2)
 
