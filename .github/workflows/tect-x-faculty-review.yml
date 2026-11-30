@@ -47,6 +47,6 @@ jobs:
           print('Original DOCX and source-grounded 12-lesson review seed verified')
           PY
       - name: Adversarial human-in-loop workflow tests
-        run: python -m pytest -q tests/test_workflow.py tests/test_operational_recovery.py tests/test_evidence_inventory.py tests/test_project_access.py
+        run: python -m pytest -q tests/test_workflow.py tests/test_operational_recovery.py tests/test_evidence_inventory.py tests/test_staging.py tests/test_project_access.py
       - name: Compile app backend
-        run: python -m py_compile app.py project_access.py
+        run: python -m py_compile app.py staging.py project_access.py

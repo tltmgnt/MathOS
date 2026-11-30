@@ -280,3 +280,435 @@ and all deferrals retained. REC-F2–F5 formal refinement remains open.
 No direct Tab 2 receipt, benchmark superiority, novelty or Millennium
 claim. Next: formal residual antichain semantics and contextual proof
 planning; do not scale heuristics ahead of semantic assurance.
+
+## Cycle 004 — Ω-REC-004: formal grounded closure and residual semantics
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b. Parent #527
+exact head cc60e2ce39e555cbdf6e41e576f17c471e336ca4 passed workflow
+46353137725, including Python scheduler, adaptive and Lean lifecycle
+tests. #526 and #527 remain open. New work is stacked on #527.
+
+Propositions and assumptions:
+1. For any type of claims, seed predicate, and inference rules with finite
+   premise lists, the union of finite grounded rounds is seed-containing,
+   closed under every rule, and contained in every such closed predicate.
+   No finiteness of the ambient type is required for this leastness result.
+   Proof: finite premise list induction gives a common round by weakening
+   to the sum of stage indices. Induct on derivation rounds for leastness.
+2. If a particular round is stable under its next round, it already
+   represents the least closure. This does not itself show when a finite
+   implementation stabilizes.
+3. For a family F of sets, its upward semantics is Covers(F,S) iff
+   some p in F is contained in S. A retained subfamily that dominates
+   every discarded member preserves Covers. Pairwise union of families
+   represents conjunction of their upward conditions.
+4. For any established set R, the residual family consists of p minus R.
+   It covers S iff F covers S union R. Prune by inclusion after deletion;
+   the empty family and a family containing the empty set differ.
+5. Abstract residual cost is original natural-number cost minus one
+   if a Boolean incidence flag is true, otherwise unchanged. For m>0
+   a lower bound on all original costs, all residual costs are >=m-1,
+   and a residual cost m-1 exists iff a cost-m route contains the leaf.
+   The finite-set cardinality bridge and concrete Python refinement remain open.
+
+Candidate Lean proofs extend formal/RecursiveGapPlanning.lean, preserving
+the original Grounded and sound definitions. New theorem names:
+common_round, closure_seed, closure_closed, closure_least,
+stable_round_complete, covers_pruning, covers_join, covers_residual,
+residual_cost_lower, shortest_drop (and grounded_add).
+Axiom footprint printing and rejection of sorryAx are included in CI.
+Local Lean unavailable; new theorem replay is pending, not asserted.
+All statements are scoped abstract specifications, not proofs of the
+semantic fidelity of authored mathematical dependency routes.
+
+Reusable Python addition: completion_algebra.residual_completions(F,R)
+uses existing Budget/Limits and exact inclusion pruning. It is a
+hypothetical projection only, not admission to mathematical memory.
+No new fixed input ceiling; limits still bound counted work/frontier.
+Recompute/replay when routes change or actual proof acceptance is needed.
+
+Rejected alternatives and counterexamples: greatest fixed point accepts
+ungrounded mutual dependence; unpruned residuals can retain redundant
+routes ({{a,b},{b,c}} after resolving a,c becomes {{b}}); treating []
+and [[]] alike confuses absent grounded paths with zero obligations.
+Changing routes can invalidate residual prediction; it is not an
+unrestricted update algorithm. Cardinality incidence is not proof cost.
+
+Evidence: 3 local residual tests passed using the previously reconstructed
+pinned dependency interfaces; 3,025 recursive graphs times 4 choices
+of newly established leaves (12,100 fresh graph comparisons), one-leaf
+minimum-size checks, malformed input and budget cases. The earlier
+3 recursive gap tests also passed locally. Direct Git clone and local
+Lean unavailable; exact checkout CI remains pending.
+Reproduce:
+    python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
+    lean formal/RecursiveGapPlanning.lean
+
+Tab 2 formal handoff:
+- REC-F2a: abstract finite-premise least closure and conditional stable
+  round completeness submitted; F2b finite stabilization bound remains.
+- REC-F3a: abstract upward-closure pruning and join correspondence
+  submitted; F3b concrete antichain iteration refinement remains.
+- REC-F6a: abstract residual semantics and cardinality-cost arithmetic
+  submitted; finite-set cardinality correspondence remains.
+- REC-F4/F5/F6b–d: Python refinement, agenda semantic refinement,
+  scheduler fairness and independent comparative evaluation remain open.
+Direct Tab 2 receipt unconfirmed. Next: finite stabilization and
+concrete representation refinement, then contextual proof planning.
+No mathematical novelty or Millennium claim.
+
+## Cycle 005 — Ω-REC-005: finite stabilization and representation semantics
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #529 exact head 8dd7d9470d5cb42e06d23871e5fff974e0a5c71f
+passed workflow 46353907033 (Lean closure/residual theorem replay, sorryAx
+audit, Python residual and earlier agenda/scheduler regressions).
+#526, #527 and #529 remain open. This change is stacked on #529.
+
+Proposition A: Let xs be a finite list containing every claim that can
+change between successive Boolean grounded stages (outside xs, next
+implies current). The least closure equals stage xs.length. Proof:
+stage tally on xs is monotone, rises strictly on a productive stage,
+and is bounded by xs.length. A stable stage exists at or before this
+bound; earlier stability implies completeness. The list need not be
+duplicate-free. The ambient type need not be finite.
+For a finite graph and fixed choice of open leaves, list only reachable
+derived vertices; open and established leaves cannot change. Thus D
+reachable derived vertices bound productive rounds, uniformly in the
+leaf assignment, with one additional equality check.
+
+Proposition B: Boolean cumulative grounding agrees with noncumulative
+replacement rounds starting with seed families and using seed OR rule
+premises. Folding pairwise family unions along a finite premise list
+represents conjunction of upward conditions, including the empty
+conjunction. Induction over rounds establishes FamilyRound coverage
+iff Grounded for each fixed assignment. Combining with A proves
+bounded_family_semantics under the stated outside-list hypothesis.
+
+Proposition C: Two antichains with the same upward semantics are
+extensionally equal. For p in F choose q in G below p, then r in F
+below q; antichain minimality forces p and r to be mutually included,
+hence q=p by predicate extensionality. Symmetry gives equality.
+This and the earlier pruning theorem motivate the concrete D+1 guard.
+The remaining refinement must prove incremental Budget.insert
+preserves the antichain invariant, and that graph translation, duplicate
+premise handling and each actual round implement these specifications.
+
+Nine theorem candidates (plus helper definitions) added to the existing
+Lean library; axiom printing extends the prior audit. New local Lean
+execution unavailable; exact-head replay is pending. No sorry placeholders.
+The Python engine reports productive_round_bound and
+stabilization_round_bound and raises an internal invariant error if the
+bound is exceeded without equality. It never returns a truncated
+frontier. The guard is a model-derived bound, not an application-level
+proof-search depth ceiling. Existing resource controls remain.
+
+Counterexample/strategy review: do not use number of subsets of leaves
+as a necessary stage bound; D suffices uniformly even if antichains
+are exponentially large. A fixed arbitrary cap fails on long chains.
+Counting seed vertices is unnecessarily loose. Graph cycles without
+grounding remain unproved; an equality check is required before
+success. A round bound does not bound frontier size, total wall time
+or open-ended discovery of new rules.
+
+Evidence submitted: existing exhaustive 3,025 graph oracle comparisons
+now also check the uniform stage bound; a 128-derived-vertex chain
+attains 129 evaluation rounds including equality; a two-way cycle
+with alternative open leaves attains three rounds; disconnected
+derived vertices do not inflate the bound. New exact-head CI pending.
+Reproduce:
+    python -m unittest discover -s tests -p 'test_recursive_gaps.py' -v
+    lean formal/RecursiveGapPlanning.lean
+
+Tab 2: REC-F2b finite stage bound, REC-F3b abstract round correspondence
+and antichain uniqueness submitted for kernel replay. REC-F4 remains
+open: concrete Python graph/route translation, insertion and budget
+refinement. REC-F5/F6b-d remain open at formal/independent-evaluation
+level. Direct Tab 2 receipt unconfirmed. Next: concrete insertion
+refinement and context-sensitive theorem obligations. No mathematical
+novelty or Millennium claim.
+
+## Cycle 006 — Ω-REC-006a: repair pinned Lean compatibility before refinement
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+PR #531 initial head ecccc4a47841411546c261d503de47bd19909919 failed
+workflow 46355114983. The Python recursive regressions passed. The
+kernel log at job 141637305581 shows unknown tactic at line 245
+(by_contra), then unsolved goals. finite_stabilization and dependent
+bounded_family_semantics printed sorryAx; the audit correctly failed.
+The seven other newly added theorem declarations printed no sorryAx.
+This is an elaboration failure, not a demonstrated counterexample to
+the mathematical proposition. Later residual, agenda and scheduler
+checks were skipped, not failed or passed on that head.
+
+Repair strategy: retain the exact theorem statements and replace the
+unavailable by_contra tactic with explicit applications of
+Classical.byContradiction. Construct the strict-growth witness directly
+using the negation of stability instead of relying on a quantified
+negation rewrite. No weakened assumptions, new axioms, sorry placeholders,
+or removal of the existing axiom audit. No runtime behavior changes.
+The new head requires full exact-head verification; local Lean unavailable.
+
+Mathematical proof obligation unchanged: if all potentially changing
+claims occur in xs, the tally cannot strictly increase for xs.length+1
+successive steps. Thus some stable round exists by xs.length, and the
+previous least-closure result implies the bound. The repair only changes
+proof elaboration. Explicitly preserve the failed run and diagnostic.
+
+REC-F2b and REC-F3b stay pending until corrected replay. REC-F4 concrete
+incremental insertion/refinement is deferred rather than stacked on
+a failed prerequisite. Tab 2 handoff remains via this ledger; direct
+receipt unconfirmed. No novelty or Millennium theorem claim.
+
+## Cycle 007 — Ω-REC-006b: incremental antichain insertion refinement
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #531 corrected head 41fd3921e6aedbc7d441b11276a4229f80231916
+passed workflow 46355373267. Actual job log 141638108744 reports
+finite_stabilization and bounded_family_semantics depend on
+propext, Classical.choice, Quot.sound; no sorryAx. All dedicated
+regressions passed. The prior elaboration failure remains recorded.
+PRs #526/#527/#529/#531 remain open. This change stacks on #531.
+
+Proposition: let F be an inclusion antichain and c a candidate set.
+If some p in F satisfies p ⊆ c, retain F. Otherwise retain c and all
+p in F for which c is not a subset of p. The output I(F,c) is an
+antichain, every member is either c or an original member, and
+Covers(I(F,c),S) iff Covers(F,S) or c ⊆ S. No finiteness of the
+ambient leaf type is needed for this predicate-level result.
+Proof: in the first case c's upward condition is already covered.
+In the second case any discarded member contains c, so its coverage
+is preserved. An original retained member cannot be above c by
+definition, nor below c by the branch assumption. The original
+antichain condition handles all other pairs. For a finite sequence,
+induction proves coverage and minimality after successive insertions.
+Equal upward semantics plus antichain uniqueness identifies the
+canonical minimal family.
+
+Finite list representation: ListInsert branches on existence of an
+old subset, otherwise filters supersets and prepends c. A membership
+equivalence refines this extensional list result to InsertFamily.
+The list model permits duplicate representations but models their
+set membership, not order or multiplicity. Strict superset in Python
+equals subset in the deletion condition after the no-old-subset
+branch excludes equality. The Python operation's runtime scan,
+frozenset implementation and exceptions are not mechanically linked
+to Lean. Formal theorem candidates: covers_insert, insert_antichain,
+insert_provenance, list_insert_refines, list_insert_covers,
+list_insert_antichain, insert_all_antichain, covers_insert_all.
+
+Concrete operation: Budget.insert algorithm unchanged; document
+successful semantics and ResourceLimitError atomicity. All work and
+frontier-limit checks precede mutation. Work is consumed on failure
+and not rolled back; arbitrary exceptions, memory failures and
+concurrent mutation are outside this contract. Inputs are a set of
+frozensets forming an antichain. No new limits or acceptance paths.
+
+Counterexamples: deleting only equal sets retains redundant supersets;
+dropping a candidate solely because it is larger by cardinality can
+lose incomparable paths. Returning early after mutating a dominated
+frontier would violate atomicity. Empty-set insertion must collapse
+all alternatives; duplicate insertion must be a no-op.
+
+Evidence submitted: enumerate every antichain on a four-element
+universe (168) and each possible candidate (16), 2,688 comparisons
+against an independent all-pairs minimum oracle, coverage checks
+over all 16 assignments (43,008), and simulated work-exhaustion
+boundaries for each insertion. Explicit frontier-limit failure,
+empty family, duplicate, empty candidate, and fold permutation
+tests. CI adds dedicated unittest execution and existing Lean axiom
+audit. No local execution or new CI success claimed at submission.
+Reproduce:
+    python -m unittest discover -s tests -p 'test_antichain_insertion.py' -v
+    lean formal/RecursiveGapPlanning.lean
+
+Tab 2: REC-F4a abstract and finite-list insertion refinement submitted;
+REC-F4b Python control-flow and resource semantics, REC-F4c whole-graph
+translation and round correspondence remain open. REC-F2b/F3b
+abstract theorem replay passed at parent; concrete end-to-end
+refinement, REC-F5/F6 and held-out evaluation remain open. Direct
+Tab 2 receipt unconfirmed. No mathematical novelty or Millennium claim.
+
+## Cycle 008 — Ω-REC-006c: executable completion representation and rounds
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #534 exact head e8112241bf198ca50c06f89ba3f154d18dcd901a
+passed workflow 46355945752, including insertion Lean axioms and
+exhaustive Python tests. Dependent PRs remain open. Stack on #534.
+
+Proposition: encode a finite leaf set by a list of Nat IDs and a
+completion family by a list of such lists. Decode forgets order
+and multiplicity via membership predicates. Executable subsetB
+matches Included, coveredB matches Covers, insertExec matches
+InsertFamily extensionally, and pruneInto preserves coverage
+and extensional antichain minimality. Pairwise concatenation is
+set union under Decode; rawJoin followed by pruning models AND.
+Folding joins over premises and pruning the union of alternative
+routes implements OR of conjunctions. For numeric vertex IDs,
+finite route lists and seed families, execRound's coverage is
+equivalent to Grounded at every round, for arbitrary assignment
+predicates. Under the previously verified outside-list hypothesis
+it agrees with least closure at the finite bound. Proof strategy:
+list induction and prior insertion/grounding lemmas. The executable
+definitions use Boolean decisions on finite lists, not classical
+noncomputable predicate comparison. Proofs may use standard
+classical/extensional axioms. Fifteen theorem candidates submitted.
+
+Reused existing Lean library rather than introducing a second
+semantics. Production Python algorithm unchanged. The reference
+Lean model recomputes subrounds, may have duplicate leaf IDs,
+and is not optimized for time/space. Its extensional antichain
+condition concerns decoded sets, not raw list multiplicity. No
+runtime resource count or string-ID/graph translation theorem
+is established. No claim of a verified Python compiler or
+end-to-end refinement. Finite fixture translation is tested only.
+
+Rejected strategies: comparing raw list order would falsely reject
+extensionally equal families; checking only shortest size misses
+different completion paths; replacing AND with union of alternatives
+changes semantics; relying on Python results as theorem truth violates
+the replay boundary. Test families include self loops, mutual cycles,
+duplicate premises, alternative routes, conjunctive dependencies,
+and external seeds. Empty completion family differs from [[]].
+
+Evidence submitted: a cross-language test builds Lean source from
+the checked-in formal file and 128 small target fixtures (64 choices
+of pair of recursive route lists times two targets) plus three
+external/duplicate boundary fixtures. For each fixture, enumerate
+all open-leaf assignments, derive expected coverage from actual Python
+analyze_recursive output, and ask Lean's kernel decide tactic to
+check equality with coverage of the executable Lean round at D.
+Generated source uses fixed numeric IDs only; no arbitrary Lean
+input accepted. The bounded model check is not a proof of Python
+correctness. Existing workflow runs the full axiom audit plus these
+fixtures. Local checkout/Lean unavailable; no new test pass claimed.
+
+Tab 2: REC-F4c1 computable representation, join and round semantics
+submitted; REC-F4c2 graph encoding/reachability/duplicate-premise
+refinement and Python operational resource semantics remain open.
+REC-F4a formal insertion and finite-list refinement passed parent.
+REC-F5/F6 formal agenda/scheduler refinement and independent
+evaluation remain open. Direct Tab 2 receipt unconfirmed.
+Next: formal graph translation and executable reference differential
+assurance before contextual hypothesis work. No novelty or Millennium
+claim.
+
+### Cycle 009 correction on executable-round sibling #536
+
+Initial workflow 46356440223 completed with failure at
+d809209f05e0a89e571d5afe4ace87d4fb9dcd99. Job 141641516028
+reported "simp made no progress" at line 758 of premiseExec_covers.
+The empty-conjunction witness was implicit. Eleven new declarations
+printed no sorryAx; premiseExec_covers and its three dependents
+reported sorryAx. The cross-language fixture stage was not reached.
+Repair: explicitly change the goal to coverage of the singleton
+empty requirement, provide its membership witness and eliminate
+impossible membership in the empty list. No theorem statement,
+executable definition, or axiom gate changed. Exact-head CI pending.
+The independent graph-translation sibling #537 is based on verified
+#534, not this failed head. Reconcile only after fresh verification.
+
+## Cycle 009 — Ω-REC-006d: graph translation semantics (parallel branch)
+
+Main at audit e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+PR #536 executable rounds is queued (46356440223); do not assume it
+passed. This independent formal development is based on verified #534
+head e8112241bf198ca50c06f89ba3f154d18dcd901a. Its CI run
+46355945752 passed. Reconcile the sibling branches after both pass;
+do not duplicate changes or merge without review.
+
+Propositions:
+1. Restrict to a predicate keep that is backward closed under every
+   inference route for each kept head. Restrict seeds and rule heads
+   to keep. For every kept claim and stage, groundedness is equivalent
+   before/after restriction. Taking existential union of stages gives
+   closure equivalence. No claim about a concrete DFS implementation.
+2. For injective f, image seeds and rules are exactly those obtained
+   by mapping original claim IDs and premise lists. Groundedness at
+   f(a) is equivalent at each stage, hence closure is preserved. No
+   surjectivity is required; extra numeric IDs receive no image rules.
+3. dedupNat preserves membership of premise lists. Replacing each
+   rule's premises by dedupNat preserves groundedness and closure.
+   Conjunctive premise semantics ignores repeated obligations and
+   order; dedupNat need not preserve first occurrence.
+4. If every rule head belongs to a finite list heads, all vertices
+   outside it are stable, hence least closure equals stage heads.length.
+   Applying this to a backward-closed restriction gives a bound using
+   only reachable rule heads. The list may contain duplicates.
+
+Proof candidates use induction on derivation stages and existing
+finite_stabilization. Nine declarations in a separate module importing
+the verified base library. CI compiles the dependency in a temporary
+directory, replays the new module and rejects sorryAx. No production
+code changes. No local Lean/checkout pass claimed; new CI pending.
+
+Counterexamples: non-injective IDs can identify unrelated goals;
+dropping a necessary dependency invalidates backward closure;
+silently discarding malformed disconnected vertices bypasses input
+validation; comparing list order mistakes equivalent conjunctions.
+Preserve the full graph validator before target restriction.
+Tests use 64 small recursive graph configurations and both targets
+(128 comparisons) with injective renaming, repeated premises and
+disconnected components. They check completion sets, status and
+round bounds; invalid disconnected dependency must still fail.
+Finite tests do not prove the Python graph translator.
+
+Tab 2: REC-F4c2 abstract reachability restriction, injective renaming,
+duplicate membership and reachable-head bounds submitted. Concrete
+DFS closure, numeric table encoding, full model linkage to #536 and
+Python resource semantics remain open. Direct Tab 2 receipt
+unconfirmed. No mathematical novelty or Millennium claim.
+
+## Cycle 010 — Ω-REC-006e: unified executable semantic assurance
+
+Main at audit e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Both siblings passed exact-head dedicated CI: #536 corrected
+1309594fc7fde3d66062f726ebaa3bc6293c0fe5 run 46356865372
+(15 Lean declarations and 131 cross-language fixtures); #537
+54d6edbb2517473a6348090afebcb55dba6c8f3d run 46356783289
+(9 Lean declarations and 128 metamorphic comparisons).
+Reconcile both histories in a two-parent integration commit on an
+isolated branch. Preserve both ledger suffixes, both test suites,
+both libraries and both audit stages. No merge to main.
+
+Proposition: let keep be backward closed, encode injective, heads a
+finite list containing each kept rule head, and a in keep. Assume
+numeric seed coverage equals image restricted seeds and numeric route
+membership equals deduplicated image restricted rules, for a fixed
+assignment. Then coverage of executable round heads.length at
+encode(a) is equivalent to original least grounded closure at a.
+For finite assignment lists, coveredB = true has the same meaning.
+Proof composition: executable round correspondence, pointwise
+seed/rule congruence, duplicate-premise equivalence, injective
+renaming, backward restriction and reachable-head stabilization.
+In addition the decoded executable rounds are antichains whenever
+all initial decoded families are antichains. This uses the verified
+pruneInto invariant, including the empty conjunction boundary.
+Seven new theorem candidates in RecursiveGapUnified.lean, with
+axiom printing and existing sorryAx rejection. The exact seed and
+route table correspondence hypotheses are explicit, not inferred
+from arbitrary Python data or proved for the Python encoder.
+
+Evidence submitted: preserve the original 131 kernel fixture checks
+and add 128 target fixtures using an independent reachable projection,
+reversed numeric encoding, repeated premises deduplicated before
+translation and a disconnected self-loop. Compare actual full-graph
+Python result against executable Lean coverage over all retained open
+assignments; verify the reachable bound. Original 128 graph
+metamorphic checks remain. No local or new combined CI pass claimed.
+Reference execution is not production-optimized and has no formal
+resource accounting. Production Python solver unchanged.
+
+Rejected shortcuts: a theorem that assumes table correspondence
+cannot certify the encoder; comparing a single minimum size cannot
+certify upward semantics; dropping disconnected malformed inputs
+before validating the whole graph is unsafe. The Python validation
+still happens first. A zero-requirement route is not a proof record.
+
+Tab 2: REC-F4c3 combined translation and executable semantics
+submitted. REC-F4b Python operational refinement and REC-F4c2
+concrete DFS/encoder correctness remain open. Prior abstract
+REC-F4c1 and REC-F4c2 theorem replays passed. Direct Tab 2 receipt
+unconfirmed. Next: reusable context-sensitive obligations and
+a scoped certificate for concrete graph encoding; no novelty or
+Millennium theorem claim.

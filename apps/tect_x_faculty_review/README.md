@@ -132,6 +132,15 @@ Scholar remains governed by current faculty approvals. See [Scholar](SCHOLAR.md)
 These are local previews pending independent approval, not a hosted release.
 
 
+## Optional local REMETHEON staging rehearsal
+
+Use the versioned [example configuration](staging.example.json) and the
+[staging runbook](../../docs/portfolio/STAGING.md) for private isolated
+synthetic stores, read-only preflight and explicit loopback-only serve.
+The staging launcher uses the same application and adds minimal health
+checks. It is not public hosting or a proof execution service.
+
+
 ## Optional local project read API
 
 See [project access runbook](../../docs/portfolio/PROJECT_ACCESS.md) and
