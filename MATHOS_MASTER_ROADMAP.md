@@ -94,3 +94,31 @@ Next after this slice: inspect theorem dependencies, quarantine and revision
 provenance; connect project-scoped authorization and explicit replay workflow;
 build Scholar from reviewed curriculum without equating editorial approval
 with proof. Hosted, distributed and security gates remain open.
+
+
+## Integration cycle VII — local recovery and release governance
+
+Main e2b3eedfb7591202ade2c807f4493c010c54ce9b remained unprotected,
+rulesets empty. Combined #533 head 38d16987476a29a91e44688df18f089e7ffecf56
+had 18/19 reported passing CI runs; Mathlib queued and no submitted
+independent review. Keep #533 and source PRs unmerged pending acceptance.
+Required exact-main Mathlib/competitive-gaps evidence remains absent.
+No gate promoted.
+
+Independent main-based operations slice: local SQLite backup API snapshots,
+private exclusive bundle, schema/integrity/foreign-key verification,
+hash-bound manifest, restore only to new destination, review session and
+unused invitation revocation, research quarantine preservation. Existing
+faculty CI extended with synthetic-account and actual SQLite recovery
+tests (simulated kernel for storage setup only). No backup of real user data
+executed. No encrypted storage, external transfer, scheduled execution or
+production recovery objective claimed. Branch-protection proposal remains
+operator-reviewed and unapplied. See docs/portfolio/OPERATIONAL_RECOVERY.md.
+Reconcile workflow, security and roadmap edits with #533 after approval.
+Independent recovery/security review and representative integrated drill
+remain required before any hosted or multi-host operation.
+
+Conflict-resolution checkpoint: #525 subsequently merged into main at
+3b42ca1d9dd052b19dcc5d7ed8a0a9554382017f. Preserve its Research/Chronicle changes and the recovery scope;
+prior CI is not evidence for the reconciled head. Fresh CI and independent
+acceptance remain required. No gate promoted.

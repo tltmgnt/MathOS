@@ -61,3 +61,13 @@ stored fields as text. The CLI refuses non-loopback binding with a configured
 research DB; this is not a substitute for network isolation and no reverse
 proxy or external deployment is authorized. Browser-level security and
 resource-exhaustion review remain required.
+
+
+## Local recovery candidate
+
+See [local recovery runbook](../../docs/portfolio/OPERATIONAL_RECOVERY.md).
+The operator-only utility creates private SQLite snapshots, checks integrity
+and restores to a new path, revoking old sessions and unused invitations
+for review databases. It is not encrypted backup automation, a production
+recovery drill, or authorization to expose the service. Independent testing
+and operator-managed encrypted storage/retention remain required.
