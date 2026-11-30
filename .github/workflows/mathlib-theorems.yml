@@ -102,6 +102,11 @@ on:
       - 'formal/MultiscaleEffectiveRG.lean'
       - 'formal/SpatialWilsonianRG.lean'
       - 'formal/ExtensivePolymerRG.lean'
+      - 'formal/CubicalSurfaceRG.lean'
+      - 'mathos/research/su2_surface_cluster_rg.py'
+      - 'mathos/research/su2_shared_link_rg.py'
+      - 'tests/test_cubical_surface_rg.py'
+      - 'docs/portfolio/CUBICAL_SURFACE_RG.md'
       - 'mathos/research/extensive_polymer_rg.py'
       - 'mathos/research/exact_chain_rg.py'
       - 'mathos/research/su2_planar_blocking.py'
@@ -484,6 +489,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_multiscale_effective_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_spatial_wilsonian_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_extensive_polymer_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_cubical_surface_rg.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -1008,3 +1014,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/extensive-polymer-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/extensive-polymer-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay cubical surface RG contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/CubicalSurfaceRG.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/cubical-surface-rg-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/cubical-surface-rg-axioms.log"; then exit 1; fi
