@@ -1103,3 +1103,6 @@ jobs:
 
       - name: Replay cohomology ring products and pullbacks
         run: python -m unittest discover -s tests -p 'test_exact_cohomology_rings.py' -v
+
+      - name: Replay higher cup products and cohomology operations
+        run: python -m unittest discover -s tests -p 'test_exact_cohomology_operations.py' -v
