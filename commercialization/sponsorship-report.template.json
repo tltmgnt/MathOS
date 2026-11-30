@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "period": null,
+  "currency": "USD",
+  "status": "UNMEASURED_TEMPLATE",
+  "gross_sponsorship_receipts_cents": null,
+  "refunds_cents": null,
+  "processor_fees_cents": null,
+  "net_processor_receipts_cents": null,
+  "payouts_cents": null,
+  "bank_deposits_cents": null,
+  "eligible_research_expenses_cents": null,
+  "review_status": "NOT_REVIEWED",
+  "publication_authorized": false,
+  "note": "Aggregate template only; null is unknown, not zero. Excludes commercial sales and future charitable donations. No real revenue or payout evidence."
+}
