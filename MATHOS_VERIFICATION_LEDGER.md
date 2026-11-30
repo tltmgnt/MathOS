@@ -127,3 +127,44 @@ Reproduce from full repository checkout:
     python -m assurance.memory_boundary_probe
     MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p test_assurance_memory.py -v
 The third command requires the actual trusted Lean 4.14.0 toolchain. Do not use the diagnostic simulator as evidence. Existing competitive gate statuses unchanged; no independent review or semantic_refinement closure.
+
+## Phase III — split-chain quotient and relative exact-sequence assurance
+
+Observed main e2b3eedfb7591202ade2c807f4493c010c54ce9b; assurance baseline 2cbcc94ce342c7cae6512f5b83dfb775e199d5c8. PR #507 head 8b716253022b241caf6085f2c60ae5b93ce4f8ce; merge c4a0ac44a65e2ea047dc681f71b40bd4f2b79bd3. PR #511 head c962df88f043ffc03765d812f74ca74cb36dc6ac now merged to feat/split-chain-certificates at b2a54d35d52e10bbf46df11c903727fba5cdf7bf. Both merge commits diverge from observed main (main ahead 11, behind 2 and 3 respectively; common base 03c4b5824cc6fa5893adf3da6d91cbab116195da). Feature merge is not main integration. Earlier exact-head pinned CI evidence remains recorded above; not fresh integrated main evidence.
+
+### Executed independent finite oracle
+
+Exact source recovered from connector content, independently hash-verified via git hash-object:
+- rank_factorization.py ae532280cd1ff85170436ccb7317a03970ae4689 (#507).
+- split_chain_certificates.py f5d54309335a53eebc5ee776dc359d34961bba67 (#507).
+- relative_exact_sequences.py 7725eac4af86602059bcceacadc695d2f1634514 (#511).
+- original formal/ChainSplit.lean blob d4116bfd3f1da67eee49d32c8779400bcbdc3b87 (connector identity; not locally executed).
+- Independent assurance/test_assurance_homology.py commit fe2c7a7d4e9b3feefcefab735fcd2c82e94097a6, blob a9cefe27cf408852ffea26198f15920f2e689f5f matches executed local copy.
+
+4/4 methods passed (7.266s isolated Python execution, not benchmark). Local matrix dimensions m,n,p each 0..2: 207 valid chains, 292 invalid rejected; 1,467 ordered cycle-pair comparisons, including coordinate equality iff same boundary coset, additive coordinates, exhaustive coverage, boundary lifts and rejection of noncycles. Three-degree dimension (2,2,2): 58 valid chain complexes, all 64 coordinate-subset triples each; 1,972 valid pairs, 1,740 invalid rejected; 43,444 map representative comparisons (inclusion, quotient, connecting; representative independence checked over all enumerated source representatives); 17,748 exact terms checked by direct image/kernel enumeration. Independent oracle works in ambient vector space: relative cycles are x with dx in subspace, relative boundary equivalence is mod subspace plus ambient boundaries. No MathOS rank/pivot/projection routines used by oracle. Tests include same-rank/different-input packet rejection, singular/malformed basis, incorrect connecting coordinates/lifts, missing exactness term, zero and empty complexes, accepted alternative legitimate basis. Finite-instance evidence only. No false acceptance found against the independent oracle in this bounded domain. Resource exhaustion, wider shapes, arbitrary subspaces and integral torsion are outside this run.
+
+### FV-17 — strict weakness of original formal core (confirmed counterexample; Tab 1)
+
+For A=[0,1], D=[1;0], E=[1,1;0,0], F=[0,1;0,0], G=[0,0;0,1], U=[1,1], S=[0;1] over GF(2), all eight ChainSplit.check equations hold: AD=0, E+F+G=I, E=DU, G=SA, ED=D, FD=0, AE=0, AF=0. Independently executed dense arithmetic confirms F²=0 != F and dim im F=1 although ker A=im D and homology dimension=0. Thus full ambient projection/idempotence and unrestricted image identification with homology do not follow from the core. This is not a counterexample to existing cycle_split/boundary_invariance theorems or to the stronger Python verifier (which requires all nine pairwise orthogonality/idempotence identities). Do not promote the core to full packet verification. Either formally refine the stronger predicate or restrict the conclusion to cycles/fixed cycles.
+
+### FV-18 — quotient semantics (candidate refinement; Tab 1)
+
+Mathematical argument: on cycles x,y, x=D U x+Fx, y=D U y+Fy. Then Fx=Fy iff x-y in im D; forward use z=Ux-Uy, reverse FD=0. Also AF=0 and applying F to the cycle decomposition gives F²x=Fx for cycles. Hence F restricted to cycles has fibers precisely boundary cosets, and its fixed cycles provide unique representatives. For the full Python orthogonal splitting, the chosen H basis identifies the quotient with GF(2)^h; proving the bundled linear equivalence, finite dimension and complete Python decoder/acceptance semantics remains open.
+
+New candidate formal/assurance/ChainQuotient.lean initial commit 5b3047b8dc977b68969738aa4f5f913466d7b30d; corrected explicit subtype proof witness fe50791c06459de0ca5375b6005ea1c68c083b89 (blob 563304244b877f0431317ac8776f242d9443928c). Includes cycle_fiber, fixed_on_cycles, quotientEquiv (type equivalence, not bundled linear isomorphism), explicit finite countermodel, named axiom print commands. Not compiled: no local Lean/Lake/Elan, clone still DNS-blocked. Candidate assurance/test_assurance_chain_kernel.py commit 585edaa396ad7fac7f1bfe9c4e3cb8034f1fff4f: exact original core blob, named checker-to-quotient references, countermodel evaluated with actual checker, transitive allowlist audit and substituted-proposition rejection. Not executed; don't claim kernel status.
+
+### FV-19 — basis-bound evidence and relative map fidelity (Tab 1/3)
+
+Independent control: for zero differential on GF(2)^2, identity basis and swapped basis both valid, but vector e1 has different coordinate masks. This is expected, not a mathematical defect. Exported coordinate vectors/arrows must be bound to exact input and source/target basis certificates; stale coordinate reuse without those bindings is unsound. Existing relative verifier binds witnesses to specific bases; no false acceptance observed. Require canonical evidence envelope and independent semantic translation to Mathlib homology objects, connecting-map descent, linearity and full exactness. Existing local Lean exactness theorem is not the full LES or Python refinement.
+
+### New PR awareness (metadata review only)
+
+#526 head de2185e7eccfd20cfdcc54e5095e259934949720 (replay-safe agenda), #527 cc60e2ce39e555cbdf6e41e576f17c471e336ca4 (scheduling), #529 8dd7d9470d5cb42e06d23871e5fff974e0a5c71f (closure and residual algebra), #531 41fd3921e6aedbc7d441b11276a4229f80231916 (finite stabilization), #530 4dd6b34dac2165b9d0366752db379041b1a90a68 (bounded local replay plans) all open as observed. #526/#530 address portions of FV-14/FV-16 by proposed snapshots; #529/#531 extend REC-F2–F4. No acceptance or independent verification of these new branches in Phase III; exact-head source/CI review outstanding. Existing release gates unchanged.
+
+### Reproduction and isolation
+
+Use a separate checkout of #511 exact head (c962df88f043ffc03765d812f74ca74cb36dc6ac) and the assurance branch; no topology files copied into main or assurance production modules. From the topology checkout:
+    python -m unittest discover -s "$ASSURANCE_ROOT/assurance" -p test_assurance_homology.py -v
+For kernel bridge from assurance checkout with trusted pinned Mathlib and exact chain source:
+    MATHOS_CHAIN_ROOT="$CHAIN_ROOT" MATHOS_MATHLIB_ROOT="$MATHLIB_ROOT" python -m unittest discover -s assurance -p test_assurance_chain_kernel.py -v
+Require actual non-skipped kernel tests; candidate references are not proof evidence until replay. No independent human review, external benchmark or new competitive gate closure.
