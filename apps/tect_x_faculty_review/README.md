@@ -130,3 +130,12 @@ run a queue, or import a receipt. Follow [the operator replay protocol](../../do
 Scholar remains governed by current faculty approvals. See [Scholar](SCHOLAR.md),
 [evidence inspector](EVIDENCE_INSPECTOR.md), and [integration handoff](INTEGRATION_REVIEW.md).
 These are local previews pending independent approval, not a hosted release.
+
+
+## Optional local project read API
+
+See [project access runbook](../../docs/portfolio/PROJECT_ACCESS.md) and
+[configuration template](project.example.json). Existing accounts and explicit
+memberships control read access to separate research SQLite stores. The
+project catalog is opt-in and mutually exclusive with legacy --research-db.
+The global research UI remains unchanged; project selection is API-only.

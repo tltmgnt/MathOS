@@ -1,0 +1,10 @@
+{
+  "version": "remetheon-projects/v1",
+  "projects": [
+    {
+      "id": "project-a",
+      "generation": "REPLACE_WITH_32_RANDOM_HEX_DIGITS",
+      "database": "/absolute/private/project-a/research.sqlite"
+    }
+  ]
+}

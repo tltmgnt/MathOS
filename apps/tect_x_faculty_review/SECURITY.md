@@ -79,3 +79,13 @@ session-bound, revision-aware self-study and not part of the faculty audit
 export. The optional research database requires loopback CLI binding.
 No public exposure, reverse proxy or alternate ASGI launcher is authorized;
 browser, privacy, OS isolation and independent security review remain open.
+
+
+## Optional project-scoped research reads
+
+See [project authorization](../../docs/portfolio/PROJECT_ACCESS.md). Separate
+operator-configured stores and explicit membership grants, current-session
+checks, admin+CSRF grant/revoke, no implicit administrator read access,
+local-only CLI, and separate membership-event metadata. The legacy single-store
+mode is mutually exclusive. No project replay or external hosting is enabled;
+shared process/identity DB and trusted operators are not tenant isolation.

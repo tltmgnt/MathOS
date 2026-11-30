@@ -271,3 +271,22 @@ operator approval, then current-main checks. Never close source drafts until
 the accepted combined scope is actually merged and verified. Main remains
 unprotected and required exact-main Mathlib/competitive-gaps checks absent.
 No gate closure, provider activation, external deployment or research merge.
+
+
+## Integration cycle XII — local project authorization
+
+Main 43464bc995cfdf33ca88582bd1802c70b86895fe remains unprotected, rulesets empty.
+#542 12/13 reported runs passed, faculty workflow passed; #544 7/16 passed,
+competitive evidence workflow passed. Both draft, no submitted independent
+reviews. #541/#543 research drafts separate. No release gate promoted.
+
+New opt-in local project catalog, max 16 separate private SQLite stores,
+existing session identities, explicit per-project read grants (including
+admins), admin+CSRF grant/revoke, store/generation-bound persisted membership,
+separate audit metadata, v2 status/history/evidence read endpoints. Legacy
+v1 single-store mode mutually exclusive. No client-selected paths, scoped
+replay/worker writes, OIDC/MFA, new service credentials, hosted or complete
+tenant isolation. Existing shared faculty/Scholar workflow unchanged. API-only;
+reconcile staging and UI after approval. Existing faculty CI adds real
+session/store authorization tests with simulated kernel fixtures only.
+See docs/portfolio/PROJECT_ACCESS.md. No external deployment or paid work.

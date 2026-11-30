@@ -269,8 +269,19 @@ class DecisionBody(BaseModel):
 
 
 def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
-               source_docx: Path = SOURCE_DOCX, *, research_db: Path | None = None) -> FastAPI:
+               source_docx: Path = SOURCE_DOCX, *, research_db: Path | None = None,
+               project_config: Path | None = None) -> FastAPI:
+    if __package__:
+        from . import project_access as projects
+    else:
+        import project_access as projects
+    if project_config is not None and research_db is not None:
+        raise ValueError("project and legacy research modes are mutually exclusive")
+    catalog = projects.read_catalog(project_config, db_path) if project_config is not None else None
     init_db(db_path, seed_path)
+    if catalog is not None:
+        with write_db(db_path) as con:
+            projects.initialize(con)
     app = FastAPI(title="ResearchOS TECT-X | Professor Review Portal", version="1.0.0",
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db_path = db_path
@@ -289,7 +300,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
-        if (request.url.path.startswith(("/api/research/v1/", "/api/scholar/v1/"))
+        if (request.url.path.startswith(("/api/research/v1/", "/api/research/v2/", "/api/scholar/v1/"))
                 or request.url.path in ("/research/evidence", "/scholar")):
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -348,6 +359,108 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.get("/")
     def index():
         return FileResponse(ROOT / "static" / "index.html")
+
+    # Opt-in project-scoped read API. Global v1 research_db is mutually
+    # exclusive; even a platform admin needs membership to read a project.
+    def project_catalog():
+        if catalog is None:
+            raise HTTPException(503, "Project research is not configured")
+        return catalog
+
+    def project_access(request: Request, project_id: str):
+        actor = require_actor(request)
+        project = project_catalog().get(project_id)
+        try:
+            with read_db(db_path) as con:
+                allowed = project is not None and projects.member(con, project, actor["id"])
+            if not allowed:
+                raise HTTPException(404, "Project not found")
+            return project.checked_path()
+        except (OSError, sqlite3.Error, ValueError):
+            raise HTTPException(503, "Project research unavailable") from None
+
+    @app.get("/api/research/v2/projects")
+    def list_projects(request: Request):
+        actor = require_actor(request)
+        configured = project_catalog()
+        try:
+            with read_db(db_path) as con:
+                visible = [{"id": p.id, "access": "read"}
+                           for p in configured.values() if projects.member(con,p,actor["id"])]
+        except sqlite3.Error:
+            raise HTTPException(503, "Project research unavailable") from None
+        return {"version":projects.VERSION, "projects":sorted(visible,key=lambda x:x["id"]),
+                "scope":"explicit project read membership only"}
+
+    def update_project_member(request, project_id, user_id, grant):
+        actor = require_actor(request, roles=("admin",), mutating=True)
+        project = project_catalog().get(project_id)
+        if project is None or not 1 <= user_id <= 2**63-1:
+            raise HTTPException(404, "Project or account not found")
+        try:
+            if grant:
+                project.checked_path()
+            with write_db(db_path) as con:
+                changed = projects.change(con,project,user_id,actor["id"],grant,now())
+        except (OSError, sqlite3.Error, ValueError):
+            raise HTTPException(503, "Project membership unavailable") from None
+        if changed is None:
+            raise HTTPException(404, "Project or account not found")
+        return {"project_id":project_id, "user_id":user_id, "granted":grant,
+                "changed":changed}
+
+    @app.post("/api/research/v2/projects/{project_id}/members/{user_id}/grant")
+    def project_grant(request: Request, project_id: str, user_id: int):
+        return update_project_member(request,project_id,user_id,True)
+
+    @app.post("/api/research/v2/projects/{project_id}/members/{user_id}/revoke")
+    def project_revoke(request: Request, project_id: str, user_id: int):
+        return update_project_member(request,project_id,user_id,False)
+
+    @app.get("/api/research/v2/projects/{project_id}/status")
+    def project_status(request: Request, project_id: str):
+        path = project_access(request,project_id)
+        try:
+            from mathos.research.local_workbench import snapshot
+            return {"project_id":project_id, **snapshot(path)}
+        except (OSError,sqlite3.Error,ImportError,ValueError):
+            raise HTTPException(503, "Project research unavailable") from None
+
+    @app.get("/api/research/v2/projects/{project_id}/history")
+    def project_history(request: Request, project_id: str, after: int = 0, limit: int = 50):
+        path = project_access(request,project_id)
+        if not 0 <= after <= 2**63-1 or not 1 <= limit <= 100:
+            raise HTTPException(422, "Invalid history cursor or page size")
+        try:
+            from mathos.research.local_workbench import history_snapshot
+            return {"project_id":project_id, **history_snapshot(path,after=after,limit=limit)}
+        except (OSError,sqlite3.Error,ImportError,ValueError):
+            raise HTTPException(503, "Project research unavailable") from None
+
+    @app.get("/api/research/v2/projects/{project_id}/evidence")
+    def project_evidence(request: Request, project_id: str, after: str = "", limit: int = 25):
+        path = project_access(request,project_id)
+        if not 1 <= limit <= 50 or (after and not projects.RECORD.fullmatch(after)):
+            raise HTTPException(422, "Invalid evidence cursor or page size")
+        try:
+            from mathos.research.evidence_inventory import list_evidence
+            return {"project_id":project_id, **list_evidence(path,after=after,limit=limit)}
+        except (OSError,sqlite3.Error,ImportError,ValueError,RecursionError):
+            raise HTTPException(503, "Project research unavailable") from None
+
+    @app.get("/api/research/v2/projects/{project_id}/evidence/{record_id}")
+    def project_record(request: Request, project_id: str, record_id: str):
+        path = project_access(request,project_id)
+        if not projects.RECORD.fullmatch(record_id):
+            raise HTTPException(422, "Invalid evidence identity")
+        try:
+            from mathos.research.evidence_inventory import inspect_evidence
+            record = inspect_evidence(path,record_id)
+        except (OSError,sqlite3.Error,ImportError,ValueError,RecursionError):
+            raise HTTPException(503, "Project research unavailable") from None
+        if record is None:
+            raise HTTPException(404, "Stored evidence not found")
+        return {"project_id":project_id, **record}
 
     @app.get("/api/research/v1/status")
     def research_status(request: Request):
@@ -831,6 +944,8 @@ def cli(argv: list[str] | None = None) -> None:
     p_serve.add_argument("--db", type=Path, default=DEFAULT_DB)
     p_serve.add_argument("--research-db", type=Path,
                          help="Optional operator-selected research SQLite database (read-only)")
+    p_serve.add_argument("--project-config", type=Path,
+                         help="Opt-in local project catalog (mutually exclusive with --research-db)")
     args = parser.parse_args(argv)
     if args.command == "init":
         import getpass
@@ -845,6 +960,13 @@ def cli(argv: list[str] | None = None) -> None:
             parser.error(str(exc))
         print("Local administrator created. Run: python app.py serve")
     else:
+        if args.project_config is not None and args.research_db is not None:
+            parser.error("Choose either project config or legacy research database")
+        if args.project_config is not None:
+            if args.host != "127.0.0.1" or any(os.environ.get(k) for k in
+                    ("TECTX_PUBLIC_URL","TECTX_ALLOWED_HOSTS","TECTX_HTTPS_ONLY")):
+                parser.error("Project research is local-only; use 127.0.0.1 without external settings")
+            os.umask(0o077)
         if args.host not in ("127.0.0.1", "localhost", "::1"):
             if args.research_db is not None:
                 parser.error("Research inventory and history are local-only; do not expose them externally")
@@ -857,8 +979,14 @@ def cli(argv: list[str] | None = None) -> None:
         if args.research_db is not None and args.host not in ("127.0.0.1", "localhost", "::1"):
             parser.error("Research replay planning is local-only; no external bind")
         import uvicorn
-        uvicorn.run(create_app(args.db, research_db=args.research_db), host=args.host,
-                    port=args.port, log_level="info", proxy_headers=False)
+        try:
+            configured_app = create_app(args.db, research_db=args.research_db, project_config=args.project_config)
+        except (OSError,ValueError,TypeError,sqlite3.Error,RecursionError):
+            if args.project_config is not None:
+                parser.error("Project configuration or private store unavailable")
+            raise
+        uvicorn.run(configured_app, host=args.host, port=args.port, log_level="info",
+                    proxy_headers=False, access_log=args.project_config is None)
 
 
 if __name__ == "__main__":
