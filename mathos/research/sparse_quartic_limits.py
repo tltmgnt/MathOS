@@ -90,3 +90,24 @@ def verify_ultraviolet(mu,coupling,level,spacing,c):
         return _same(c,ultraviolet(mu,coupling,level,spacing))
     except (ValueError,TypeError,KeyError,ArithmeticError):
         return False
+
+
+def linear_response(mu,coupling,distance,spacing=None,bits=64):
+    u,l,c=_data(mu,coupling,spacing)
+    d=rational(distance)
+    if d<0 or type(bits) is not int or not 24<=bits<=128:
+        raise ValueError("nonnegative distance and valid precision required")
+    g=Grid(bits)
+    a=unpack(c["weighted_exponent"])
+    bound=4/u*g.exp(g.box(-a*d))[1]
+    return {"schema":"sparse-quartic-linear-response/v1","criterion":c,
+            "distance_l1":pack(d),"coordinate_covariance_absolute_upper":pack(bound),
+            "lipschitz_observable_linear_response_upper":pack(bound),
+            "scope":"one 1-Lipschitz coordinate observable and one linear coordinate insertion; no Hamiltonian reconstruction"}
+
+
+def verify_linear_response(mu,coupling,distance,spacing,bits,c):
+    try:
+        return _same(c,linear_response(mu,coupling,distance,spacing,bits))
+    except (ValueError,TypeError,KeyError,ArithmeticError):
+        return False
