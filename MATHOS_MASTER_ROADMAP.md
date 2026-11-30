@@ -1,0 +1,63 @@
+# MATHOS_MASTER_ROADMAP
+
+Baseline: 2026-11-29 (America/Los_Angeles). Source commit [c1bac82b311f](https://github.com/tltmgnt/MathOS/commit/c1bac82b311f9e082771335f0ef4ebaa11fe44d3). This is a release coordination ledger, not a mathematical certification or product rating. Update on each integration PR with exact source and target SHA, independent evidence and CI links. No open conjecture is promoted.
+
+## 1. Integration and release status
+
+- GitHub tree: 2,096 entries; at least 500 branch records sampled across five pages. Full historical branch reconciliation is incomplete. Five open draft PRs in the inspected snapshot.
+- Compare results establish merge ancestry for #451 (competitive research), #452 (recursive CAD), #453 (arithmetic/Hodge), #458 (ten gates), #492 (kernel stack), #505 (categorical refinement). Do not re-merge them.
+- #507 merged into a feature target, not this main; its merge c4a0ac44a65e diverges. #511 (finite GF(2) relative homology, connecting maps) has 12 reported successful runs at c962df88f043, including pinned Mathlib, but is stacked on #507 and has no independently accepted main integration. First reconcile #507 with #505, then #511. Verify typed semantics, replay and existing interfaces. No general long exact sequence theorem claim.
+- #510, #512, #514 remain draft research branches with stacked bases. Preserve bounded finite-model/conditional scope and histories; review prerequisite ancestry, exact-head jobs and independent assurance before selecting a main integration. Do not infer continuum results from finite gauge certificates.
+- Monetization Ω #515 and #516 included in inspected main. #517–519 merged into stacked feature targets, not ancestral to this main; #520 is the draft integrated candidate (801c811c3d25), 12 reported successful runs, no submitted reviews returned. Its 13-file additive diff is a review candidate, not authorization to activate funding or merge. Check current main drift, synthetic replay, financial privacy, recipient eligibility and operator approval.
+- #515 required sponsor onboarding verification before merge; no proof of that prerequisite was obtained in this audit. Verify actual profile/payee eligibility separately. No revenue or measured savings established.
+- Existing product architecture and legacy imports remain authoritative: MathOS, MathOSX, TECT-X; REMETHEON public-facing. No mass renames or deletion of experimental history.
+
+## 2. Existing ten acceptance gates (source of truth)
+
+Definitions and prerequisites: [competitive gaps](docs/portfolio/COMPETITIVE_GAPS.md), [implementation](mathos/research/competitive_gaps.py). Status here means acceptance not established for this baseline, not absence of implemented capability. Only the existing evidence verifiers or separately documented independent acceptance may close gates.
+
+| Gate | Prerequisites | Measurable acceptance / remaining evidence |
+| --- | --- | --- |
+| inventory | none | Freeze official revision and every test symbol; zero missing, duplicate, unexpected or foreign cases; independently review mapping and unsupported cases. |
+| proof_replay | none | At least one matched external-policy proof or refutation replayed on pinned Lean/Mathlib, goal-bound package and exact digests; independent replay record. |
+| live_provider | none | Independently observed real pinned model execution with sanitized provenance, request binding and approved capped spend; deterministic test proposers excluded. |
+| competitive_results | inventory, proof_replay, live_provider | Full frozen held-out trials with documented comparable wall/action/token/compute budgets; all failures/timeouts in denominator; independent reproduction. |
+| semantic_refinement | none | End-to-end formally verified translation and certificate semantics for each advertised supported domain; reject malformed and scope-mismatched inputs. Scoped certificates alone do not close this. |
+| consolidation | none | #451/452/453/458 ancestry plus all five required latest exact-main workflow successes; additional selected branches need compatibility and integration review. |
+| distributed | consolidation | At least two distinct hosts with unique identities, authenticated encrypted transport, restart/recovery, expiry/replay rejection, key rotation/revocation, isolation and bounded budgets tested. |
+| hosted | consolidation, distributed | Actual deployed researcher interface reads verified backend with authenticated access, authorization and evidence provenance; end-to-end tests; explicit operator approval for hosting. |
+| security | distributed, hosted | Independent threat-model review, auth/isolation, abuse/resource exhaustion tests, secrets, dependency and recovery evaluation; critical/high findings resolved or explicitly accepted with compensating controls. |
+| independent_review | competitive_results, semantic_refinement, security | Independent signed or otherwise attributable review of exact release evidence, semantic claims, novelty and limitations; unresolved findings recorded. |
+
+## 3. Release blockers and security
+
+At the baseline, exact-main push runs succeeded for TOPO-406 [46342836669](https://github.com/tltmgnt/MathOS/actions/runs/46342836669) and TECT evidence [46342836601](https://github.com/tltmgnt/MathOS/actions/runs/46342836601). Five other reported successful runs cover PEA, R3B, synthetic commercialization, EFO integration and First Proof. The exact-SHA run inventory did not include required mathlib-theorems.yml, competitive-gaps.yml or proof-analysis-tests.yml. The latter three must be obtained via appropriate main workflows before gate closure; never substitute an older or PR run. Existing release auditor covers only four fixed PRs, five workflows, and trusts GitHub; no independent runner attestation.
+
+Observed main branch protected=false and ruleset list empty; confirm effective repository policy with operator, then propose required reviews/checks, protected branches and least-privilege CI. No settings mutation here. Competitive-gaps workflow is PR/path-triggered or manual, not automatically on every main SHA. Avoid recurring/full CI expansion without compute review; never remove required checks to reduce cost.
+
+Private hosted workbench is browser-local without live model/repository backend per README. Local workbench reads actual SQLite counts on loopback, not fresh replay. Existing faculty hub has local session authentication, role checks, CSRF and invitation/review controls, but lacks production OIDC/MFA, tamper-evident audit, distributed rate limiting, security review and backup automation. Its secure-cookie mode is not TLS. Do not expose either local service externally.
+
+Existing worker HMAC envelopes have nonce/task/expiry binding and replayed proof import; operator-managed transport, one central writer and no automatic key rotation, distributed service or transport confidentiality. Do not share SQLite over a network. Live provider opt-in may incur uncapped expense if continuous search is used without action limits; require a hard budget, per-run authorization, kill switch and reconciliation before enabling billable operations.
+
+## 4. Product architecture and delivery order
+
+Reuse UMIR, existing theorem memory, proof/discovery adapters, research agenda/history, TECT-X evidence and result contracts. Do not implement alternate proof engines or treat browser records as authoritative proof evidence.
+
+| Workstream | Current maturity | Next deliverable and acceptance |
+| --- | --- | --- |
+| Research engine | Implemented scoped research modules | Inventory public APIs and result schemas; version adapters; preserve v1/v2 imports and CLI; positive and adversarial contract tests, exact proof identity preservation. |
+| Chronicle | Planned product, persistent backend primitives exist | Read-only event projection from authoritative memory and agenda/history; stable IDs, source commit/artifact hash, dependencies, revision links, scope, failed attempts and unresolved states; cross-view consistency and restart tests. |
+| Research | Local inventory implemented, hosted UI disconnected | First local authenticated inventory API reusing snapshot; admin-only, opt-in, aggregate counts; 401/403/503 controls, no-store, no writes. Next project-scoped records, replay requests, exports and access control, then actual hosted connection under approval. |
+| Scholar | Planned; existing curriculum/review hub | Reuse existing curricular content and claim scope; distinct learner data, provenance and revision history; reviewed teaching content and assessment tests; no claim of adaptive tutor until demonstrated. |
+| Multi-host | Signed file exchange implemented | Two-host recovery/rotation/isolation and resource-bound replay harness, then operator-reviewed service design. |
+| Deployment | No verified production service | Local staging, threat model, OIDC/MFA, TLS, least privilege, secrets, quotas, logs, alerts, backup/restore and rollback drills; approve cost and privacy before external deployment. |
+| Funding/stewardship | Offline synthetic tools; external activation unverified | Review #520, reconcile synthetic evidence and separate sponsorship/commercial/charitable ledgers; independently validate actual eligibility; no financial actions or spending without authorization. |
+| Onboarding | Fragmented docs | Reproducible clean Python environment, app install path, pinned formal setup, sample commands and first proof replay; document offline vs provider-backed execution. |
+
+First draft integration slice: authenticated admin-only local research inventory route on existing faculty-review app, using existing snapshot function; optional separate SQLite path from operator, no requester-controlled path or proof writes. Existing review UI, legacy APIs and standalone workbench remain unchanged. This does not connect the hosted Site or close hosted/security gates. Backend tests added; independent review and fresh CI still required.
+
+## 5. Tab 1 / Tab 2 release protocol
+
+Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and evidence. Tab 2 independently verifies corresponding acceptance requirements on that exact commit; record reviewer identity, findings, artifact digests, CI links and unresolved items. A draft PR is not Tab 2 approval. No cross-tab verification evidence obtained in this audit; no experimental branch merge approved.
+
+Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "channel": "github_sponsors",
+  "mode": "synthetic",
+  "period": "2026-10",
+  "cash_review_ref": "synthetic unrestricted cash review",
+  "reserve_review_ref": "synthetic reserve review",
+  "restrictions_review_ref": "synthetic restrictions review",
+  "priority_review_ref": "synthetic priorities",
+  "current_unrestricted_cash_cents": 62000,
+  "protected_reserve_cents": 50000,
+  "additional_commitments_cents": 10000,
+  "max_incremental_cash_cents": 1000,
+  "max_incremental_runner_minutes": 2500,
+  "tasks": [
+    {
+      "id": "math-replay",
+      "repository": "MathOS",
+      "value_points": 9,
+      "reviewed": true,
+      "review_ref": "synthetic priority review math-replay",
+      "requires": [],
+      "exclusive_group": "math-evidence",
+      "cost": {
+        "gross_cents": 400,
+        "billed_cents": 400,
+        "cash_paid_cents": 400,
+        "runner_minutes": 700
+      }
+    },
+    {
+      "id": "math-redundant-replay",
+      "repository": "MathOS",
+      "value_points": 9,
+      "reviewed": true,
+      "review_ref": "synthetic priority review math-redundant-replay",
+      "requires": [],
+      "exclusive_group": "math-evidence",
+      "cost": {
+        "gross_cents": 450,
+        "billed_cents": 450,
+        "cash_paid_cents": 450,
+        "runner_minutes": 850
+      }
+    },
+    {
+      "id": "research-lineage",
+      "repository": "ResearchOs",
+      "value_points": 7,
+      "reviewed": true,
+      "review_ref": "synthetic priority review research-lineage",
+      "requires": [
+        "math-replay"
+      ],
+      "exclusive_group": null,
+      "cost": {
+        "gross_cents": 250,
+        "billed_cents": 250,
+        "cash_paid_cents": 250,
+        "runner_minutes": 500
+      }
+    },
+    {
+      "id": "quantum-check",
+      "repository": "QuantumOS",
+      "value_points": 8,
+      "reviewed": true,
+      "review_ref": "synthetic priority review quantum-check",
+      "requires": [],
+      "exclusive_group": null,
+      "cost": {
+        "gross_cents": 300,
+        "billed_cents": 300,
+        "cash_paid_cents": 300,
+        "runner_minutes": 1000
+      }
+    },
+    {
+      "id": "manufacturing-fixtures",
+      "repository": "ManufacturingOS",
+      "value_points": 6,
+      "reviewed": true,
+      "review_ref": "synthetic priority review manufacturing-fixtures",
+      "requires": [],
+      "exclusive_group": null,
+      "cost": {
+        "gross_cents": 350,
+        "billed_cents": 350,
+        "cash_paid_cents": 350,
+        "runner_minutes": 600
+      }
+    },
+    {
+      "id": "truthai-benchmark",
+      "repository": "TruthAI-Benchmark-Lab",
+      "value_points": 5,
+      "reviewed": true,
+      "review_ref": "synthetic priority review truthai-benchmark",
+      "requires": [],
+      "exclusive_group": null,
+      "cost": {
+        "gross_cents": 200,
+        "billed_cents": 200,
+        "cash_paid_cents": 200,
+        "runner_minutes": 450
+      }
+    }
+  ]
+}

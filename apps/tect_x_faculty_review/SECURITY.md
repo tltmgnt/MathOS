@@ -40,3 +40,14 @@ The local CLI refuses `--host 0.0.0.0` unless `TECTX_HTTPS_ONLY=1` is set; this 
 - The Riemann hypothesis, Birch–Swinnerton-Dyer, and infinite 2-Selmer theorem remain outside the platform's certification authority.
 - Exported review notes are not guaranteed anonymous. A reviewer may include their own name, institutions, details of unpublished mathematics, or identifiers in free-text fields.
 - The user-supplied source DOCX is bundled for invited reviewer access; do not grant access to anyone without permission.
+
+## Optional research inventory integration
+
+`--research-db` is an operator-selected path, disabled by default. The versioned
+status endpoint requires an active administrator session; reviewer accounts are
+not authorized. It uses the existing read-only SQLite snapshot, never a
+request-selected database, and returns private/no-store responses including
+errors. It exposes aggregate counts only; missing tables are not initialized and
+no fresh proof replay is implied. Keep both databases private and run from the
+repository root. This does not provide tenant isolation or hosted authentication;
+no public exposure is authorized by this addition.
