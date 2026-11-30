@@ -1024,6 +1024,16 @@ diagrams and a divergent perturbation-series diagnostic. Smearing
 and spacing remain fixed; no local unsmeared Phi4_2 or canonical
 claim is certified.
 
+## Extensive connected polymers and gauge-covariant planar blocking
+
+The [extensive polymer RG milestone](docs/portfolio/EXTENSIVE_POLYMER_RG.md)
+adds local Kotecky-Preiss criteria, exact finite polymer logarithm replay,
+volume-independent pressure tails, exact open-chain Ising decimation,
+a bounded-pair unbounded-field regulator, gauge-covariant path products
+and full coarse SU(2) plaquette densities on an open planar strip.
+General interacting spatial RG and continuum limits remain unproved.
+No canonical claim is promoted.
+
 ## Spatial Gaussian shells and conditional Wilsonian RG budgets
 
 The [spatial RG milestone](docs/portfolio/SPATIAL_WILSONIAN_RG.md)

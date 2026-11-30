@@ -1020,6 +1020,22 @@ def infrastructure_report():
             },
             "scope": "Bounded cosine polymers and rational SU(2) path products; no canonical node closed",
         },
+        "scoped_extensive_polymer_rg": {
+            "polymer": "mathos.research.extensive_polymer_rg",
+            "chain": "mathos.research.exact_chain_rg",
+            "gauge": "mathos.research.su2_planar_blocking",
+            "formal_contracts": "formal/ExtensivePolymerRG.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Local KP cluster criterion, exact planar SU(2) character blocking and group path covariance", "gap": "Four-dimensional interacting gauge renormalization and physical mass gap"},
+                "Navier-Stokes": {"support": "Optional local nonlinear contraction and coordinate tails", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional finite graph and group algebra", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional path transport identities", "gap": "General Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional absolute series convergence and log coefficient arithmetic", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact rational coefficient arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional finite combinatorial replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Abstract connected polymer convergence, open Ising chains, bounded pair regulator and planar SU(2) strip; no canonical node is closed",
+        },
         "scoped_spatial_wilsonian_rg": {
             "spatial_shells": "mathos.research.spatial_fourier_rg",
             "conditional_trajectory": "mathos.research.rg_counterterm_trajectory",
