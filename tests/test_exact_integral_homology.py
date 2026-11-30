@@ -25,7 +25,7 @@ class IntegralHomologyTests(unittest.TestCase):
     def test_rectangular_smith_and_transport(self):
         rows = [[2,4,6],[-1,3,5]]
         packet = h.smith(rows,2,3)
-        diag,transported = h.verify_smith(rows,2,3,packet,[[1],[-4],[3]],1)
+        diag,transported = h.verify_smith(rows,2,3,packet,[[1],[-8],[5]],1)
         self.assertEqual(diag,[1,2])
         self.assertEqual(transported[:2],[[0],[0]])
         self.assertEqual(abs(transported[2][0]),1)
