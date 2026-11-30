@@ -61,6 +61,7 @@ from mathos.research import multiscale_heat_covariance, cosine_tree_clusters, qu
 from mathos.research import sparse_quartic_stability, sparse_quartic_limits, wick_connected_diagrams
 from mathos.research import quartic_borel, dense_lattice_quartic, quartic_block_flow
 from mathos.research import quartic_multiscale_blocks, quartic_shell_flow
+from mathos.research import multiscale_block_rg, gaussian_shell_rg
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -250,6 +251,7 @@ def campaign(out, workers=7):
                Path(sparse_quartic_stability.__file__), Path(sparse_quartic_limits.__file__), Path(wick_connected_diagrams.__file__),
                Path(quartic_borel.__file__), Path(dense_lattice_quartic.__file__), Path(quartic_block_flow.__file__),
                Path(quartic_multiscale_blocks.__file__), Path(quartic_shell_flow.__file__),
+               Path(multiscale_block_rg.__file__), Path(gaussian_shell_rg.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

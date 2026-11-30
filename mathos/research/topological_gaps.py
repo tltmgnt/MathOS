@@ -990,6 +990,21 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_multiscale_effective_rg": {
+            "block": "mathos.research.multiscale_block_rg",
+            "shell": "mathos.research.gaussian_shell_rg",
+            "formal_contracts": "formal/MultiscaleEffectiveRG.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Finite scalar RG curvature and coefficient enclosures", "gap": "Spatial interacting continuum and gauge RG, physical mass gap"},
+                "Navier-Stokes": {"support": "Optional coercivity propagation", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional Schur matrix arithmetic", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional finite marginal consistency", "gap": "General Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional analytic moment and remainder bounds", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact rational interval arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional certificate replay", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Finite coordinate elimination and scalar shell composition only; no canonical node is closed",
+        },
         "scoped_multiscale_effective_actions": {
             "blocks": "mathos.research.quartic_multiscale_blocks",
             "shells": "mathos.research.quartic_shell_flow",
