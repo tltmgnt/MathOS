@@ -96,6 +96,12 @@ on:
       - 'formal/InteractingUniversality.lean'
       - 'formal/LocalizedContinuumClusters.lean'
       - 'formal/ContinuumPolymerThermodynamics.lean'
+      - 'formal/MultiscaleCovariance.lean'
+      - 'mathos/research/multiscale_heat_covariance.py'
+      - 'mathos/research/cosine_tree_clusters.py'
+      - 'mathos/research/quartic_range_diagnostics.py'
+      - 'tests/test_multiscale_covariance.py'
+      - 'docs/portfolio/MULTISCALE_COVARIANCE.md'
       - 'mathos/research/continuum_polymer_bounds.py'
       - 'mathos/research/continuum_thermodynamic_limits.py'
       - 'mathos/research/dependency_polymer_replay.py'
@@ -444,6 +450,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_interacting_universality.py' -v
       - run: python -m unittest discover -s tests -p 'test_localized_continuum_clusters.py' -v
       - run: python -m unittest discover -s tests -p 'test_continuum_polymer_thermodynamics.py' -v
+      - run: python -m unittest discover -s tests -p 'test_multiscale_covariance.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -920,3 +927,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/continuum-polymer-thermodynamics-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/continuum-polymer-thermodynamics-axioms.log"; then exit 1; fi
+
+      - name: Replay multiscale covariance contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/MultiscaleCovariance.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/multiscale-covariance-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/multiscale-covariance-axioms.log"; then exit 1; fi
