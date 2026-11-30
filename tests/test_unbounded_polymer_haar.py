@@ -11,7 +11,7 @@ class QuarticPolymerTests(unittest.TestCase):
             points=[(i,) for i in range(n)]
             shells=[(1,[(1,[int(i in (j,j+1)) for i in range(n)])
                          for j in range(n-1)])]
-            return p.criterion(points,shells,"1/1000000",1,1,2,100)
+            return p.criterion(points,shells,"1/10000000",1,1,2,100)
         a,b=cert(4),cert(12)
         self.assertEqual(a,b)
         self.assertEqual(a["color_count_upper"],3)
