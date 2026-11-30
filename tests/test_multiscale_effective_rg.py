@@ -88,6 +88,13 @@ class ShellRGTests(unittest.TestCase):
         self.assertTrue(c["global_strict_convexity_excluded"])
         self.assertFalse(c["nonexistence_inferred"])
 
+    def test_overlay(self):
+        from mathos.research import topological_gaps as tg
+        c = tg.infrastructure_report()
+        self.assertEqual(c["canonical_claim_promotions"], 0)
+        self.assertEqual(c["joint"]["status"], "BLOCKED")
+        self.assertEqual(set(c["scoped_multiscale_effective_rg"]["track_relevance"]), set(tg.TRACKS))
+
     def test_invalid(self):
         for args in [(0, 1, []), (1, -1, []), (1, 1, [(-1, 1)]), (1, 1, [(0, 0)])]:
             with self.assertRaises(ValueError):
