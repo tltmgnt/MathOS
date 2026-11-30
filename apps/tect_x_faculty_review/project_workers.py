@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import stat
 
 if __package__:
     from . import project_access as projects
@@ -55,6 +56,21 @@ def registry(review,config,project_id,*,lean=None,mathlib_root=None):
         memory.close()
 
 
+def _check_registry(reg,project):
+    path=project.checked_path()
+    row=next((r for r in reg.db.execute("PRAGMA database_list") if r[1]=="main"),None)
+    if row is None or not row[2] or Path(row[2]).resolve(strict=True)!=path:
+        raise ValueError("registry does not match project store")
+
+
+def _private_output(path):
+    parent=Path(path).absolute().parent
+    info=parent.stat()
+    if (parent.resolve(strict=True)!=parent or not stat.S_ISDIR(info.st_mode)
+            or info.st_uid!=os.geteuid() or info.st_mode & 0o077):
+        raise ValueError("private owner-controlled output directory required")
+
+
 def issue(reg,project,label,seed,job,*,actions,lifetime=MAX_LIFETIME,now=None):
     _id(job)
     now=managed._clock(now)
@@ -62,7 +78,7 @@ def issue(reg,project,label,seed,job,*,actions,lifetime=MAX_LIFETIME,now=None):
         raise ValueError("project action ceiling")
     if type(lifetime) is not int or not 1<=lifetime<=MAX_LIFETIME:
         raise ValueError("project lease lifetime ceiling")
-    project.checked_path()
+    _check_registry(reg,project)
     worker,key=credential(project,label,seed)
     # Serialized only under the existing single central writer contract.
     if reg.db.execute("""SELECT count(*) FROM managed_worker_lease
@@ -75,7 +91,7 @@ def issue(reg,project,label,seed,job,*,actions,lifetime=MAX_LIFETIME,now=None):
 
 
 def accept(reg,project,label,seed,request,response,*,now=None):
-    project.checked_path()
+    _check_registry(reg,project)
     worker,key=credential(project,label,seed)
     now=managed._clock(now)
     body,inner,_=managed._request(request,worker,key,now)
@@ -114,8 +130,10 @@ def main(argv=None):
         p.error("exact job and action budget required")
     if a.command=="accept" and (not a.request or not a.response):
         p.error("request and response required")
-    os.umask(0o077)
+    previous_umask=os.umask(0o077)
     try:
+        if a.command in ('credential','issue'):
+            _private_output(a.output)
         seed=None
         if a.command!="revoke":
             seed=managed._secret(bytes.fromhex(os.environ.pop("MATHOS_PROJECT_WORKER_SEED","")))
@@ -146,6 +164,8 @@ def main(argv=None):
         print(json.dumps({"version":VERSION,"status":"operation_unavailable_or_rejected",
                           "independent_review":False},sort_keys=True))
         return 1
+    finally:
+        os.umask(previous_umask)
 
 
 if __name__=="__main__":

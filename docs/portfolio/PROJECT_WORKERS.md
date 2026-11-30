@@ -32,7 +32,8 @@ command arguments or logs. Each command needs --approve-local-operation.
 
     python -m apps.tect_x_faculty_review.project_workers issue --review-db /private/review.sqlite --project-config /private/projects.json --project alpha --worker worker-a --job JOB_ID --actions 4 --output /private/request.json --approve-local-operation
 
-Credential output is an exclusive 0600 secret file; use a private directory,
+Credential output is an exclusive 0600 secret file; the CLI requires an
+owner-only canonical parent directory. Use a private directory,
 secure storage and an approved secret channel, not the research envelope
 transport. Set worker supervisor MATHOS_WORKER_KEY to the derived key
 and --worker to the wire identity, --mode managed, separate worker DB.

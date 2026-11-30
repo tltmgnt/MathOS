@@ -38,6 +38,8 @@ def test_identical_job_different_project_and_revocation(stores):
         wa,ka=pw.credential(alpha,"worker-a",SEED)
         wb,kb=pw.credential(beta,"worker-a",SEED)
         assert wa!=wb and ka!=kb and ka!=SEED
+        with pytest.raises(ValueError):
+            pw.issue(rb,alpha,'worker-a',SEED,jobs[0],actions=1,now=100)
         ra.register(wa,ka)
         rb.register(wb,kb)
         request=pw.issue(ra,alpha,"worker-a",SEED,jobs[0],actions=2,now=100)
@@ -113,6 +115,12 @@ def test_cli_approval_and_private_credentials(stores,monkeypatch,capsys):
         pw.main(["register",*args])
     monkeypatch.setenv("MATHOS_PROJECT_WORKER_SEED",SEED.hex())
     assert pw.main(["register",*args,"--approve-local-operation"])==0
+    public=paths[0].parent/'public'
+    public.mkdir(mode=0o755)
+    public.chmod(0o755)
+    monkeypatch.setenv('MATHOS_PROJECT_WORKER_SEED',SEED.hex())
+    assert pw.main(['credential',*args,'--output',str(public/'bad.json'),'--approve-local-operation'])==1
+    assert not (public/'bad.json').exists()
     out=paths[0].parent/"credential.json"
     monkeypatch.setenv("MATHOS_PROJECT_WORKER_SEED",SEED.hex())
     assert pw.main(["credential",*args,"--output",str(out),"--approve-local-operation"])==0
