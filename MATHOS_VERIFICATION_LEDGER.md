@@ -96,3 +96,34 @@ Scope limit: targeted categorical/rank/topology PRs and selected source paths in
 - Tab 3 integration and evidence obligations: https://github.com/tltmgnt/MathOS/issues/524
 
 Issues are repository handoffs; no direct access to other chat tabs and no assertion of their receipt or resolution.
+
+## Phase II — theorem memory and recursive proof-gap assurance
+
+Observed main db506fd501f1d670b9dbf0710b3e46b24fd9c699; previous assurance head 5034d98b09b26f1df568c50feb5548380bec3e5e. Seven relevant source blobs match main and assurance: theorem_memory ead8e759fc03d9082e138eeec1278bb96e3a77b8; general_theorem 8de4aefde1256e371ef77ddab792d75579efe7b4; mathlib_adapter ff1e60f4b0215dd8c9e0ed3e951fe4fab0007c49; universal_ir bce644d24412ddac6f048678151b5f9b8a089b83; lean_first 31154791110c5cddb7bc5602aae3881274fb2e25; kernel_composition 0b5857a066165e9a5d08161775aa9b9af6b05f1c; kernel_higher_coherence 93277c4b103eacccf8d394d9e6952af8e22598d1. First five reconstructed locally from connector content and verified independently with git hash-object. Full repo clone still blocked by DNS; no Lean installed. No production DB used.
+
+### Executed controls
+
+New tests/test_assurance_memory.py commit 7dd5a5fd16129086fe3ee648c60d075e4ac0297f, blob 0dde00be16d0d2bdded2eb08b60d1258ace7e723 matches executed local copy. Six methods: five passed, one real-Lean test skipped (0.012s; not a performance benchmark). Actual Python storage/validation execution with mocked kernel verdicts; no formal proofs claimed. Stale dependency unavailable/deferred/rejected blocks transitive replay, exact reuse and new admission; atomic rollback leaves record/feature/edge counts unchanged. Deleted reverse index does not bypass quarantine. Missing and mutated dependency records rejected. Wrong claim ID, goal and profile rejected; cross-profile composition rejected. Axiom-output parser rejected missing report, wrong name, sorryAx, custom, duplicate and last disallowed report; allowed list sorted. Cyclic traversal injection and actual kernel hidden assumptions remain unexecuted. FV-05 partially addressed, not closed.
+
+Diagnostic assurance/memory_boundary_probe.py commit 03f343744c0074962756c7227b1e939f4e69f79d, blob b88d00dfbacc9f8f5818d2476def01b354a3b67c matches executed local copy. Observed:
+    UNTRUSTED_EXECUTABLE kernel_checked kernel_checked
+    IN_FLIGHT_QUARANTINE kernel_checked
+    SUBSEQUENT_REPLAY quarantined theorem record
+
+FV-13 (Tab 3, extends FV-06): deliberately replacing the trusted Init executable with a local simulator that prints matching version and axiom output allowed False to be admitted and replayed. This is a demonstrated trust-boundary limitation, not an attack on Lean or a bypass under the documented trusted executable assumption; no deployed service exposure established. Require attested executable/build/import provenance, controlled paths, sandboxed trusted runner, independent replay and evidence identity. No claim that hashes of attacker-controlled artifacts alone establish trust.
+
+FV-14 (Tab 3 / Tab 1 agenda interface): deterministic one-writer/one-reader diagnostic with a simulated kernel revoked a dependency during replay; in-flight reader returned successful evidence, next read rejected. This shows an in-flight freshness boundary, not a logically false theorem or demonstrated failure of atomic admission. Define snapshot/linearization semantics and revalidation for exported evidence; avoid treating status as perpetual. Test concurrency against real kernel before deployment. A transactional recheck can establish a snapshot, not guarantee absence of revocation after return.
+
+### PR #522 — recursive finite AND/OR planning
+
+Head a25d481173f79d2546a777b790790a26c8d23d6e, merged into main e2b3eedfb7591202ade2c807f4493c010c54ce9b per PR metadata. Observed 15/15 successful PR workflows; recursive TGA run 46351627526, job 141626264066, Python tests and Lean 4.14.0 execution steps successful. No independent kernel replay or explicit axiom transcript (workflow runs lean file, no named axiom audit). Source reviewed, not independently executed this pass.
+
+FV-15 (Tab 1): REC-F1 soundness by induction is semantically reviewed: if P contains seed and is closed under authored rules, every finite-round Grounded derivation lies in P. This is an abstract closure lemma, not certification of authored implications, antichain correspondence, finite stabilization, or Python. The abstract antichain argument is mathematically plausible: upward closure converts OR to union and AND to intersection; bottom initialization excludes unsupported cyclic derivations. Need explicit round-by-round refinement, finite fixed point/leastness and minimality proofs (REC-F2–F4), plus exact named axiom audit (REC-F1). No counterexample to abstract theorem identified.
+
+FV-16 (Tab 1/3): REC-F5 agenda integration must not equate caller-declared established_external with a trusted theorem. Current recursive planner explicitly labels output NOT_CERTIFIED, and accepts externally established states as model inputs. Model-level ROUTE_CLOSED is not theorem admission. The typed Claim route schema is annotation-only; recursive validation iterates routes/dependencies without explicit tuple/type validation; a malformed string route could be interpreted as single-character dependencies if they exist. Static finding, not independently executed, and current API is an authored model rather than an untrusted ingress. Require strict data normalization, exact proposition/profile binding, fresh replay and quarantine-aware snapshot before constructing established leaves, and negative controls for stale evidence and malformed routes. No changes to #522 or main.
+
+Reproduce from full repository checkout:
+    python -m unittest discover -s tests -p test_assurance_memory.py -v
+    python -m assurance.memory_boundary_probe
+    MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p test_assurance_memory.py -v
+The third command requires the actual trusted Lean 4.14.0 toolchain. Do not use the diagnostic simulator as evidence. Existing competitive gate statuses unchanged; no independent review or semantic_refinement closure.
