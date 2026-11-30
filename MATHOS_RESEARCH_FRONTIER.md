@@ -280,3 +280,79 @@ and all deferrals retained. REC-F2–F5 formal refinement remains open.
 No direct Tab 2 receipt, benchmark superiority, novelty or Millennium
 claim. Next: formal residual antichain semantics and contextual proof
 planning; do not scale heuristics ahead of semantic assurance.
+
+## Cycle 004 — Ω-REC-004: formal grounded closure and residual semantics
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b. Parent #527
+exact head cc60e2ce39e555cbdf6e41e576f17c471e336ca4 passed workflow
+46353137725, including Python scheduler, adaptive and Lean lifecycle
+tests. #526 and #527 remain open. New work is stacked on #527.
+
+Propositions and assumptions:
+1. For any type of claims, seed predicate, and inference rules with finite
+   premise lists, the union of finite grounded rounds is seed-containing,
+   closed under every rule, and contained in every such closed predicate.
+   No finiteness of the ambient type is required for this leastness result.
+   Proof: finite premise list induction gives a common round by weakening
+   to the sum of stage indices. Induct on derivation rounds for leastness.
+2. If a particular round is stable under its next round, it already
+   represents the least closure. This does not itself show when a finite
+   implementation stabilizes.
+3. For a family F of sets, its upward semantics is Covers(F,S) iff
+   some p in F is contained in S. A retained subfamily that dominates
+   every discarded member preserves Covers. Pairwise union of families
+   represents conjunction of their upward conditions.
+4. For any established set R, the residual family consists of p minus R.
+   It covers S iff F covers S union R. Prune by inclusion after deletion;
+   the empty family and a family containing the empty set differ.
+5. Abstract residual cost is original natural-number cost minus one
+   if a Boolean incidence flag is true, otherwise unchanged. For m>0
+   a lower bound on all original costs, all residual costs are >=m-1,
+   and a residual cost m-1 exists iff a cost-m route contains the leaf.
+   The finite-set cardinality bridge and concrete Python refinement remain open.
+
+Candidate Lean proofs extend formal/RecursiveGapPlanning.lean, preserving
+the original Grounded and sound definitions. New theorem names:
+common_round, closure_seed, closure_closed, closure_least,
+stable_round_complete, covers_pruning, covers_join, covers_residual,
+residual_cost_lower, shortest_drop (and grounded_add).
+Axiom footprint printing and rejection of sorryAx are included in CI.
+Local Lean unavailable; new theorem replay is pending, not asserted.
+All statements are scoped abstract specifications, not proofs of the
+semantic fidelity of authored mathematical dependency routes.
+
+Reusable Python addition: completion_algebra.residual_completions(F,R)
+uses existing Budget/Limits and exact inclusion pruning. It is a
+hypothetical projection only, not admission to mathematical memory.
+No new fixed input ceiling; limits still bound counted work/frontier.
+Recompute/replay when routes change or actual proof acceptance is needed.
+
+Rejected alternatives and counterexamples: greatest fixed point accepts
+ungrounded mutual dependence; unpruned residuals can retain redundant
+routes ({{a,b},{b,c}} after resolving a,c becomes {{b}}); treating []
+and [[]] alike confuses absent grounded paths with zero obligations.
+Changing routes can invalidate residual prediction; it is not an
+unrestricted update algorithm. Cardinality incidence is not proof cost.
+
+Evidence: 3 local residual tests passed using the previously reconstructed
+pinned dependency interfaces; 3,025 recursive graphs times 4 choices
+of newly established leaves (12,100 fresh graph comparisons), one-leaf
+minimum-size checks, malformed input and budget cases. The earlier
+3 recursive gap tests also passed locally. Direct Git clone and local
+Lean unavailable; exact checkout CI remains pending.
+Reproduce:
+    python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
+    lean formal/RecursiveGapPlanning.lean
+
+Tab 2 formal handoff:
+- REC-F2a: abstract finite-premise least closure and conditional stable
+  round completeness submitted; F2b finite stabilization bound remains.
+- REC-F3a: abstract upward-closure pruning and join correspondence
+  submitted; F3b concrete antichain iteration refinement remains.
+- REC-F6a: abstract residual semantics and cardinality-cost arithmetic
+  submitted; finite-set cardinality correspondence remains.
+- REC-F4/F5/F6b–d: Python refinement, agenda semantic refinement,
+  scheduler fairness and independent comparative evaluation remain open.
+Direct Tab 2 receipt unconfirmed. Next: finite stabilization and
+concrete representation refinement, then contextual proof planning.
+No mathematical novelty or Millennium claim.
