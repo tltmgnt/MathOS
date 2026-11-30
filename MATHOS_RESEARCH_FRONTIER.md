@@ -974,3 +974,77 @@ dependency minimization, dynamic premise expansion, context-aware
 schema retrieval, formal checkpoint refinement, held-out evaluation
 and dependent contexts remain open. REC-F4b/c2 and REC-F5/F6 remain
 open. Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 015 — Ω-REC-007c2: proof-guided contextual dependency reduction
+
+Main audited at dde92b65228bb22f3f68c80b9f7c8b763ab7c9de (#541/#542
+merged). #548 exact head fc5530f4630aa21dc12efbe6bca532226cec9acc
+passed run 46408689044 (Lean axioms, contextual retrieval lifecycle
+and previous regressions). #543/#547 were merged into parent research
+branches; their contextual files were still absent on main.
+Three-way comparison against #541 found exactly 12 contextual
+changed paths, none overlapping main edits. Main-based sync PR #550
+head 6252f9997872b86dceb8117e3b5d329331be9a4f copies exact verified
+blobs, preserves both parents and other main files. Fresh main-based
+CI pending. Stack this change on #550; no main mutation.
+
+Proposition: for a monotone feasibility predicate over sets of
+record IDs, if each one-element deletion of a feasible S is
+infeasible, no strict subset of S is feasible. For a strict subset
+T choose a in S minus T; T is included in S minus {a}, so feasibility
+would contradict the exact negative test. A failed exact deletion
+test persists under shrinking S by monotonicity. Two Lean candidate
+theorems (deletion_failure_persists, single_deletion_minimal).
+The actual contextual search is incomplete and can reject/defer
+candidates; its failures are NOT exact infeasibility oracles.
+No mathematical minimality certificate is inferred from the pass.
+Different deletion orders can produce different supports, and
+inclusion-minimal need not mean minimum cardinality.
+
+Implementation: opt-in minimize_records(context,proof) accepts a
+freshly replayed exact conditional proof with a direct term recipe
+or an existing apply recipe whose function is a checked independent
+closed contextual combinator for the ordered source propositions
+and local hypotheses. Recover the actual selected IDs from the
+recipe, not a caller-supplied success report. Try removing each
+original selected record once, retaining the reduction only after
+fresh construction through prove_with_records and exact replay
+of the new record and its source list. Original record immutable;
+failed trials preserve the incumbent. Return the last freshly
+replayed incumbent on budget/deferred search with separate
+optimization status, or no proof if final replay fails.
+max_trials optional (default finite original list length);
+Limits counts selection work and bounds each synthesis separately,
+max_replays per trial pool; no total transitive kernel bound.
+Direct selected-record reduction does not guarantee removal from
+the transitive dependency DAG. Other records may depend on a removed
+ID. The combinator and other valid intermediate records may persist.
+No global cardinality optimum or completeness claim.
+
+ContextualResearch.minimize explicitly optimizes the current pointer,
+appends a durable optimization observation, and updates the pointer
+only on a freshly checked result; failures leave pointer unchanged
+but step still requires replay. Existing step/ranking behavior
+unchanged. No new proof-admission path or hosted authorization API.
+The original search generation and inventory are preserved.
+
+Counterexamples: deleting database dependency edges without reproof
+breaks provenance; an unused direct record may remain a transitive
+dependency of a retained record; a failed search is not proof of
+necessity; a quarantined incumbent is not a usable fallback.
+Test fixture: two-step implication chain under local False and an
+unrelated verified rule. Remove the unrelated record, retain both
+chain records under this search strategy, check exact conditional
+goal and absence of assumption leakage, restart, quarantine removed
+source (reduced proof survives in this fixture), then quarantine
+retained source (reduced proof fails). Test simulated/actual kernel,
+deferred/trial limit, invalid incumbent and durable optimization
+history. Four new test methods and two Lean theorem candidates;
+no local or new combined CI pass claimed.
+
+Tab 2: REC-F7c4 direct dependency reduction and abstract local
+minimality criterion submitted. Exact feasibility oracle, transitive
+support optimization, automatic schema retrieval, dependent
+abstraction, concrete refinement and held-out strategy comparison
+remain open. Direct Tab 2 receipt unconfirmed. No novelty or
+Millennium theorem claim.
