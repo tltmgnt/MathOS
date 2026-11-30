@@ -359,3 +359,14 @@ failed (obsolete endpoint-absence assertion after adding project replay, and
 missing json import in replacement-generation test). Retain denial checks,
 assert accepted requests do not execute, cancel test request, restore import.
 Fresh head CI required; no failure waived.
+
+
+## Integration cycle XV — project agenda advisory view
+
+Main dde92b65228bb22f3f68c80b9f7c8b763ab7c9de at audit; #549 14/14 passed,
+#552 7/8 passed with faculty failure (32 passed, two failed). Repaired #552
+before stacking this slice. Fresh CI required. Read-only bounded existing
+GapAgenda projection, authenticated project route, dependency metadata and
+advisory attempts/sequence order, workspace agenda view. No fresh replay,
+worker assignment, scheduling execution or mathematical admission. See
+docs/portfolio/PROJECT_AGENDA.md. No gate promotion or spending.

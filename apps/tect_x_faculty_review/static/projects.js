@@ -42,7 +42,7 @@ async function refresh(){
 function row(parent,label,value){const p=node("p",label+": "+String(value??"Not available"));parent.append(p);}
 async function loadView(cursor=null,detailId=null){
  const project=el("project").value,view=el("view").value;
- if(busy||!session||!slug.test(project)||!["status","history","evidence"].includes(view))return;
+ if(busy||!session||!slug.test(project)||!["status","history","evidence","agenda"].includes(view))return;
  const t=begin("research");clearData();
  try{
   let url=api+"/projects/"+encodeURIComponent(project)+"/"+view;
@@ -62,6 +62,13 @@ async function loadView(cursor=null,detailId=null){
    target.append(button("Back to evidence list",()=>loadView()));
   }else if(view==="status"){
    for(const [key,value] of Object.entries(d.counts))row(target,key.replaceAll("_"," "),value);
+  }else if(view==="agenda"){
+   row(target,"Scope","Scheduling metadata only; exact prerequisite replay and operator approval required.");
+   if(!d.initialized)row(target,"Agenda","Not initialized");
+   if(d.initialized&&!d.jobs.length)row(target,"Agenda","No stored jobs");
+   row(target,"Advisory candidates",d.candidate_order.length);
+   for(const item of d.jobs){const card=node("div","");row(card,"Job",item.job_id);row(card,"Track / gap",item.track+" / "+item.gap);row(card,"Attempts",item.attempts);row(card,"Pointer",item.pointer_state);row(card,"Advisory state",item.advisory_state);row(card,"Prerequisite jobs",item.dependencies.join(", ")||"None");row(card,"Metadata blockers",item.blocking_dependencies.join(", ")||"None");target.append(card);}
+   row(target,"Proposed order",d.candidate_order.join(", ")||"None");
   }else if(view==="history"){
    if(!d.history_initialized)row(target,"Journal","Not initialized");
    if(!d.events.length&&d.history_initialized)row(target,"Journal","No events on this page");
