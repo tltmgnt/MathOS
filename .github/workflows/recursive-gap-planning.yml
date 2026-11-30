@@ -4,6 +4,9 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_context_gap_analysis.py'
+      - 'mathos/memory/context_gap_analysis.py'
+      - 'formal/RecursiveGapContextGaps.lean'
       - 'tests/test_executable_gap_refinement.py'
       - 'tests/test_graph_translation.py'
       - 'formal/RecursiveGapGraphTranslation.lean'
@@ -28,6 +31,9 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_context_gap_analysis.py'
+      - 'mathos/memory/context_gap_analysis.py'
+      - 'formal/RecursiveGapContextGaps.lean'
       - 'tests/test_executable_gap_refinement.py'
       - 'tests/test_graph_translation.py'
       - 'formal/RecursiveGapGraphTranslation.lean'
@@ -89,9 +95,14 @@ jobs:
           lean -o "$tmp/RecursiveGapPlanning.olean" formal/RecursiveGapPlanning.lean
           LEAN_PATH="$tmp" lean -o "$tmp/RecursiveGapGraphTranslation.olean" formal/RecursiveGapGraphTranslation.lean | tee graph-translation-axioms.log
           LEAN_PATH="$tmp" lean formal/RecursiveGapUnified.lean | tee unified-axioms.log
-          if grep -q 'sorryAx' graph-translation-axioms.log unified-axioms.log; then exit 1; fi
+          LEAN_PATH="$tmp" lean formal/RecursiveGapContextGaps.lean | tee context-gaps-axioms.log
+          if grep -q 'sorryAx' graph-translation-axioms.log unified-axioms.log context-gaps-axioms.log; then exit 1; fi
       - name: Concrete graph translation checks
         run: python -m unittest discover -s tests -p 'test_graph_translation.py' -v
+      - name: Check contextual gap and replay isolation
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_context_gap_analysis.py' -v
       - name: Check residual completion algebra
         run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
 

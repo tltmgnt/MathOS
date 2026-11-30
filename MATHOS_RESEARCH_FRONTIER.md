@@ -712,3 +712,70 @@ REC-F4c1 and REC-F4c2 theorem replays passed. Direct Tab 2 receipt
 unconfirmed. Next: reusable context-sensitive obligations and
 a scoped certificate for concrete graph encoding; no novelty or
 Millennium theorem claim.
+
+## Cycle 012 — Ω-REC-007b1: contextual support and conditional gap projection
+
+Main at audit 43464bc995cfdf33ca88582bd1802c70b86895fe.
+Synchronization #541 exact head 997671b76337646ac9cc6371369e04df9c12eef5
+passed dedicated run 46399367689. Still a draft on main. #543
+contextual proof synthesis exact head 6fca76ecbd5b1e9d49da957d769680af1d6c4d0e
+has queued run 46399823390 at audit; no acceptance claim. Independent
+sibling on verified #541 avoids depending on unverified synthesis.
+
+Proposition: let F encode completion alternatives over disjoint local
+support leaves and independent-proof leaves. For available context H,
+the residual family consists of A minus H for A in F, pruned by
+inclusion. For any independently supplied S, residual coverage is
+equivalent to original coverage under S union H; context alone suffices
+in the model exactly when the residual covers the empty assignment.
+Context extension cannot invalidate modeled coverage. Combining
+verified residual and executable round semantics with the finite
+rule-head bound yields context_exec_residual, with the fixed graph
+and rule-head coverage hypothesis. Four Lean candidate theorems.
+These are abstract planning statements, not a proof of Python or a
+statement that context hypotheses are globally true.
+
+Implementation: read-only context_gaps(memory,hypotheses,conclusion,
+records=...,profile=...,limits=...,max_replays=...) builds a finite
+syntactic closure of closed formulas from target, local hypotheses
+and explicitly selected freshly replayed exportable theorem records.
+Conjunction introduction/projection, disjunction introduction and
+implication application are the only rules; True is a logical model
+seed. Each unverified formula receives an independent-proof
+alternative (including the target); local hypotheses have distinct
+open support leaves, grouped by exact rendered syntax and with all
+original indices retained. A conditional proof record is a seed for
+its full conditional formula, not its consequent. Analyze mixed
+completion sets and report minimal context-only supports and residual
+independent sets under all supplied hypotheses. No proof admitted and
+no context globally established. Empty residual means model closure
+only; every report is NOT_CERTIFIED. No automatic database-wide
+candidate retrieval, dependent binders, implication introduction,
+disjunction elimination or complete logic decision procedure.
+Records must replay in exact profile with an explicit term, and
+unusable records are excluded. Read transaction rolled back even
+on resource failure. Limits apply separately to construction,
+recursive solver and residual projection; replay limit counts
+unique top-level IDs, not transitive kernel effort. Graph syntax
+checked, proposition typing remains a kernel obligation.
+
+Counterexamples: False→False cannot bootstrap False; a proof of
+False→(0=0) does not justify its consequent in this model without
+a premise; local False is never admitted; quarantine must remove
+the corresponding global seed. Grouped duplicate local assumptions
+are syntactic support, not distinct logical facts. A direct target
+proof alternative is intentional; residual minima are relative to
+this model, not globally necessary mathematical hypotheses.
+No new theorem admission path or scheduler mutation.
+
+Evidence submitted: four test methods (three deterministic/model
+and one actual pinned kernel lifecycle) for local support,
+independent alternatives, duplicates, ungrounded cycle, limits,
+no writes, replay deduplication and quarantine. Axiom audit and
+existing regressions retained. No local execution or new CI pass
+claimed. REC-F7c1 contextual projection and residual semantics
+submitted; REC-F7c2 contextual proof-carrying reuse, durable
+contextual agenda and independent optimization evaluation remain.
+REC-F7a/b #543 pending, REC-F4b/c2 and REC-F5/F6 remain open.
+Reconcile siblings only after replay and review; direct Tab 2
+receipt unconfirmed. No novelty or Millennium theorem claim.
