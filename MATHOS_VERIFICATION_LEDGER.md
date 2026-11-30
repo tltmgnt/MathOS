@@ -168,3 +168,54 @@ Use a separate checkout of #511 exact head (c962df88f043ffc03765d812f74ca74cb36d
 For kernel bridge from assurance checkout with trusted pinned Mathlib and exact chain source:
     MATHOS_CHAIN_ROOT="$CHAIN_ROOT" MATHOS_MATHLIB_ROOT="$MATHLIB_ROOT" python -m unittest discover -s assurance -p test_assurance_chain_kernel.py -v
 Require actual non-skipped kernel tests; candidate references are not proof evidence until replay. No independent human review, external benchmark or new competitive gate closure.
+
+## Phase IV — recursive fixed-point, antichain and agenda assurance
+
+Observed main e2b3eedfb7591202ade2c807f4493c010c54ce9b; assurance base 969f07cd1e699ae38db08712fc9ba5611aad1aba. All of #526/#527/#529/#531 remain open in prerequisite order, and #530 is an independent main-based replay infrastructure PR. Head identities:
+- #526 de2185e7eccfd20cfdcc54e5095e259934949720; recursive workflow 46352636972 success; 6 of 7 observed workflows succeeded. Verified lemma memory and reference RUP run 46352636975 failed in pinned Lean installation (job 141629415607), subsequent kernel replay steps skipped; no root-cause logs or mathematical failure inferred.
+- #527 cc60e2ce39e555cbdf6e41e576f17c471e336ca4; recursive run 46353137725 success; 6 of 7 passed, pinned Mathlib workflow 46353137737 in progress at observation.
+- #529 8dd7d9470d5cb42e06d23871e5fff974e0a5c71f; recursive run 46353907033 success, 10 of 10 observed passed.
+- #531 41fd3921e6aedbc7d441b11276a4229f80231916; recursive run 46355373267 job 141638108744 success, 10 of 10 observed passed. Python, pinned Lean 4.14.0, axiom audit, residual algebra, agenda snapshot and scheduler/adaptive steps all successful. Actual named axiom output not independently obtained.
+- #530 4dd6b34dac2165b9d0366752db379041b1a90a68; 15 of 15 observed workflows passed, faculty run 46353933346 and competitive-gates run 46353933386. Metadata/CI only, not independent source/security acceptance.
+
+### Independent finite oracle executed
+
+Recovered exact #531 Python source files from connector and independently verified Git blobs:
+- recursive_gaps.py b66bdfa6f995cba2569b6461ebc1ebfdd83fb308
+- completion_algebra.py 6a7ac28bf55863977f013408338a42bed75ab1a5
+- tga_engine.py 80acc462fc36de0cf2b8beeb98fffd7b34e5bf50
+
+assurance/test_assurance_recursive.py commit 1ac156c49c3d65abf7d6ea22242933698402d1d7, local and remote blob 45d8ff182800d86463719d47a626b025b74bafaa. Three test methods passed, 1.337 s in isolated local Python (not comparative performance evidence). Independent structural Claim fixture; not a full repo checkout. Fixed random seed 531, 1,200 graphs with three open leaves, one established leaf, 1–5 derived vertices and repeated/cyclic premise routes. All targets and eight assignments: 8,313 target families, 66,504 assignment/residual comparisons. Exact round count compared against cumulative Boolean closure on reachable vertices; minimal blockers checked by independent hitting-set enumeration. All 256 raw families over three leaves; 2,048 residual comparisons, blocker involution and conditional shortest-cost drop. Sharp chain of 80 derived vertices requires 81 iterations. Work, node, edge, frontier and retained budget negative controls on recursive planner, malformed residual input and missing disconnected dependency rejected. No disagreement on valid tested models. Finite-instance evidence, not proof of all graph inputs.
+
+### FV-20 — malformed route iterator false modeled closure (confirmed; Tab 1)
+
+assurance/recursive_boundary_probe.py commit e636194fe4d28da833652ab3a07c861aa3339ecd, local/remote blob d927a8e54c74c5d93cef55550b836449ac97abb8. Exact local diagnostic output:
+    VALID BLOCKED [['a']]
+    CONSUMED_ITERATOR ROUTE_CLOSED [[]] NOT_CERTIFIED
+    STRING_ROUTE BLOCKED [['a', 'b']]
+    BLOCKER_RETAINED_LIMIT [['a'], ['b']]
+
+Runtime validation consumes a one-shot inner route iterator before evaluation, then treats it as the empty conjunction. A string route is also interpreted character by character. These are malformed inputs outside the annotated tuple-of-tuples contract; structural fixture is intentionally not the actual Claim class. The planner does not enforce that contract. Confirmed false modeled closure, not theorem admission bypass. Agenda adapter constructs tuples from validated lists, so no demonstrated exploit via that path. Require canonical immutable normalization/strict exact input validation before graph traversal, including nonempty stable routes, nonempty string IDs and whole-graph validation. Preserve distinction [] vs [[]], reject malformed inputs rather than silently close routes. Add regression controls after remediation. Do not count diagnostic assertions reproducing defects as passes of the desired security property.
+
+### FV-21 — blocker limit semantics (confirmed; Tab 1/3)
+
+minimal_blockers([['a','b']], limits=Limits(max_retained_sets=1)) returned two sets. Its max_frontier and work controls still apply; max_retained_sets is not enforced there, unlike recursive/residual operations. Mathematical result is correct; define whether retained-set budget applies to blocker routine and enforce/document accordingly. No hard-memory or wall-time guarantee claimed. Snapshot uses separate budget instances for completion and blockers; no shared end-to-end budget claimed.
+
+### FV-22 — exact finite stabilization and replacement recurrence (Tab 1)
+
+Semantically reviewed: each assignment starts at seed, cumulative finite closure grows by at least one new derived vertex in any productive round; a nonproductive round is fixed. If D reachable derived vertices cover every potentially changing vertex, all assignments stabilize by D. Antichain upward-closure uniqueness makes semantic equality imply exact family equality; synchronous solver may need final D+1 equality check. The #531 Lean source (blob 51cc2b995a49dcbbe849d2ff7ddf6c6686faa36f) proves abstract finite_stabilization with explicit outside-list stability hypothesis, grounded_unroll, covers_premises, covers_family_round, antichain_unique, bounded_family_semantics. #529 proves closure/leastness, pruning, join and residual coverage; shortest_drop is an abstract cost result with positive lower bound, not a finite-cardinality refinement or scheduler optimality theorem. Reviewed mathematical argument appears sound under explicit hypotheses. Python replacement keeps leaves fixed and derived init false, unlike general cumulative family recursion; bridge needs partition invariants. Concrete decoder, actual antichain insertion refinement, finite cardinality and resource semantics remain open (REC-F2–F4 not closed).
+
+New formal/assurance/RecursiveReplacement.lean commit fa93e435dc8bbd653d4cb20aa498885679905b1b, blob b2b53410c50ef7ab6383bfd301b517710e98035a. Candidate replacement_grounded and replacement_complete explicitly assume seed only on leaves, no rule headed by a leaf, list covers nonleaves. Not compiled. assurance/test_assurance_recursive_kernel.py commit 9bac23f5dacc7ee4cba9783d8a97a1096231fae1, blob 8f7ea6f757b0056b7bedb0a77b5221fc36a46491. Exact original source identity, separately written reference type, substituted negated conclusion negative control, named transitive axiom parser/allowlist for 21 original and 3 new/reference declarations. Not executed (local Lean unavailable, direct GitHub clone DNS blocked). #531 workflow prints 17 named theorem reports and rejects sorryAx via grep; does not enforce complete named reports and existing approved-axiom allowlist. Exact transitive axiom sets UNKNOWN in this pass. Passing workflow not independent kernel replay.
+
+### FV-23 — agenda snapshot and scheduler acceptance boundary (source review; Tab 1/3)
+
+Reviewed discovery_gaps.py blob 3a27ba7d921965adbb392bf60aa9f2b212c67e75, omega_scheduling.py b26f14ebf4a85326964cc729e9f2c2756a791f89, proof_discovery.py 2690281fe5e96127c088a6d8b9a09e59c217a330. Positive: ProofDiscovery shares memory.db; snapshot BEGIN/rollback read transaction covers stored agenda and theorem records, validates graph/route identities, rejects unusable/mismatched proof pointers, verifies exact exportable proof terms, and keeps root proof status distinct from modeled route closure. Logical constructors and retained implication shapes checked. Scheduler uses internally generated snapshot and existing admit/compose path, no modeled status promotion. These are source findings and repository CI evidence, not independent lifecycle execution. Snapshot consistency is point-in-time, not current post-return freshness; actual execution must replay again, and trust model remains single-writer and trusted backend. max_replays counts distinct top-level replay calls, not transitive proof work; root-pointer replay bypasses that snapshot cap by design. Conditional fairness depends on advancing progress and stable eligibility; repeated deferred oldest action can leave progress unchanged, so no unconditional liveness. Stale non-null pointers can require explicit refresh; not automatically proof search recovery. Audit with concurrent revocation, corrupted pointers and actual pinned Lean before deployment; do not claim FV-13/14 closed. #530 independent receipt runner source audit outstanding.
+
+### Reproduction / handoff scope
+
+Separate exact #531 checkout and assurance checkout. From #531 checkout:
+    python -m unittest discover -s "$ASSURANCE_ROOT/assurance" -p test_assurance_recursive.py -v
+    PYTHONPATH=. python "$ASSURANCE_ROOT/assurance/recursive_boundary_probe.py"
+From assurance checkout with trusted pinned Lean 4.14.0:
+    RECURSIVE_GAP_ROOT="$RESEARCH_ROOT" MATHOS_TEST_LEAN=1 python -m unittest discover -s assurance -p test_assurance_recursive_kernel.py -v
+Do not use skips as positive evidence. No production modules overwritten, no main merge, no gate closure or external human review. Local DNS and Lean blockers persist. Scope decision: focus on #526–#531 recursive stack, with #530 metadata only; broader new research, independent lifecycle replay and external benchmarking remain outstanding.
