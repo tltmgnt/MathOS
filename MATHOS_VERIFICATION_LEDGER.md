@@ -1,0 +1,89 @@
+# MATHOS verification ledger — 2026-11-29
+
+Status: first assurance pass; NOT a release approval, external peer review, or full formal refinement.
+
+## Immutable baseline and reproducibility
+
+- Observed main: c1bac82b311f9e082771335f0ef4ebaa11fe44d3.
+- PR #505 merge d00b17f2b224788a9c0825652a4cd4756a0da591 is an ancestor of main (2 commits ahead, 0 behind).
+- Assurance branch: assurance/formal-verification-20261129, created at observed main. No production implementation changes.
+- Rank source blob: ae532280cd1ff85170436ccb7317a03970ae4689. Lean rank source blob: 1d51942dc025a9820aa6d9443302a7bf763abb5f.
+- Lean toolchain required: leanprover/lean4:v4.14.0. Mathlib revision: 4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84. Repository CI Python 3.11; local isolated Python 3.13.5 (not the full CI environment).
+- Local git clone failed DNS; Lean/lake/elan unavailable. GitHub connector provided exact files and PR/job metadata. No independent pinned kernel run, full repository test run, or externally attested runner.
+- Initial branch create transport error; verified branch absent, retry succeeded.
+- Local source snapshot matched Git blob via git hash-object. New four-test suite independently checked 689 binary matrices (all 0..3 x 0..3), dense multiplication and image enumeration; single-bit mutations of all 2x2 generated certificates; malformed types/shapes and substituted inputs; weakened witness counterexamples. Four tests passed, no false acceptances found within tested cases. Runtime ~0.032s, not a comparative benchmark.
+- Tests committed a83f6bb1603754034c3de36c1a8e84459f7e5149. Candidate Lean image/coordinate lemmas committed 462bd2aa498a546ebd2cd379ba15a8d4cdd79a8d; not compiled.
+
+## Claim status vocabulary
+
+Conjectured = no proof; computationally supported = computational observations without sufficient exhaustive or formal coverage; finite-instance verified = exact replay for the stated finite input; formally verified = kernel checked exact proposition under specified axiom/profile; semantically reviewed = explicit examination of mathematical meaning, not a kernel or external-review substitute; independently validated = separately reproduced evidence within the specified scope, or genuinely external review where required. These dimensions need not be mutually exclusive. No independent human referee endorsement asserted.
+
+## Proof obligations and failure register
+
+| ID | Scope | Finding / status | Required closure | Route |
+|---|---|---|---|---|
+| FV-01 | Rank | Mathematical implication A=BC, LB=I, CR=I => rank(A)=r semantically reviewed; Lean sound/recover establish equations and LA=C, AR=B only | General Lean image, injectivity, finrank equality for all dimensions incl zero; exact reference type; replay | Tab 1 |
+| FV-02 | Translation | Python uses bounded nonnegative integer column masks and renderer enumerates set bits; no general refinement proof of decode/multiply/identity/shape/acceptance | Formal denotation, prove entry correspondence, parser rejection and verifier refinement; immutable snapshot/digest binding of input, packet and proposition | Tab 1 |
+| FV-03 | Axioms | Rank bridge checks return code, not explicit transitive axiom policy. Chain/Smith/exactness sources also lack named axiom reports. Exact per-theorem dependencies UNKNOWN, not zero. | Append exact named type witnesses and #print axioms; enforce declared policy, negative controls with sorry/unauthorized axiom, fail closed; archive outputs | Tabs 1/3 |
+| FV-04 | Categorical fidelity | Fixed reviewed UMIR schemas: Type/dependent-hom constructions, conditional abstract triangles/interchange, explicit universe numerals. Exact graph comparison in higher_coherence.proof; no automatic semantic equivalence to bundled Mathlib structures. | Separately authored reference propositions incl guards; graph/quantifier/binder substitution controls; prove bridges to category/functor/adjunction/monad structures at appropriate universes | Tab 1 |
+| FV-05 | Memory admission | Source review: hash of body/graph/recipe/dependencies, quarantine, profile matching, dependency-first fresh replay, exact claim match and atomic insertion. Composition rejects missing/extra/out-of-order records. Trusted adapter and its executable/cache remain trust boundaries. | Exercise stale evidence, modified record/digest, missing/cyclic/cross-profile/quarantined dependency, substituted claim, false status, malformed axiom output; actual pinned kernel controls; verify no admission on error | Tabs 1/3 |
+| FV-06 | Toolchain | Adapter checks Git HEAD, tracked clean state, toolchain, Lean version and manifest hash before/after, strips LEAN_PATH/LEAN_SRC_PATH; explicitly trusts checkout and built dependencies. Untracked/cache/binary provenance not independently attested | Fresh hermetic pinned replay, lock dependencies and executable/build hashes; no caller-controlled trusted PATH/cache; evidence bound to exact source and profile | Tab 3 |
+| FV-07 | Chain | #507 checks invertible basis and projection identities in Python; Lean check proves cycle split and boundary invariance only | Formal quotient equivalence and dimension formula; independent chain oracle, degenerate/invalid chain tests; bridge complete packet and coordinate lifts | Tab 1 |
+| FV-08 | Smith | #509 Lean check only tests UAV=S and two-sided inverses, transport/kernel equivalence. Does not assert diagonal or divisibility. Counterexample to broader interpretation: A=S=[[1,1],[0,1]], U=Ui=V=Vi=I satisfies equations, S is not Smith diagonal. | Formal diagonal/divisibility/positive invariants, primitive kernel coordinates, quotient/free/torsion classification, parser refinement | Tab 1 |
+| FV-09 | Relative | #511 local check AD=0 and DU+SA=I proves ker A = im D; Python verifies maps, connecting descent and exactness for finite coordinate pairs. Not general LES theorem | Prove map meaning, descent, exactness at all terms, general subcomplex/quotient bridge; independent finite oracle | Tab 1 |
+| FV-10 | Simplicial/topology | #496/#498/#499/#500/#502 computational certificates; no blanket Lean homology/cohomology/Steenrod theorem | Orientation/chain, basis, induced map, cup descent, naturality, Steenrod and persistence correctness; external oracle and adversarial finite cases | Tab 1 |
+| FV-11 | Integration | All checked topology merge commits outside main ancestry; #511 open. PR CI green does not establish main release CI or content reconciliation | Integrate additive changes in dependency order; compare source and all required checks, run fresh pinned CI on actual merge candidate/main SHA; no overwriting Tab 1 | Tab 3 |
+| FV-12 | Benchmarks/novelty | No externally observed real pinned prover, native benchmark mapping review, held-out resource-controlled comparisons or independent scientific review in this pass | Existing competitive gates, frozen external mapping, pinned proof replay, equal budget and complete denominator, independent evaluation | Tabs 1/3 |
+
+No mathematical counterexample to the complete rank certificate was found in the finite suite. The weakened theorem (factorization alone, or with either split missing) is false already for 1x1 A=0 with a nominal rank of 1; both negative controls rejected. Smith counterexample above is a logical scope control, not an allegation that Python verify_basis accepts it. No stale-evidence, dependency-chain, categorical substitution, or imported axiom injection execution performed this pass; those checks are OPEN, not marked passed.
+
+## Categorical source review
+
+#486 equalizer, pullback, dependent section limits, quotient colimits, currying and conditional Yoneda: standard Type constructions, not installed arbitrary category instances. #489 natural currying, product/exponential unit/counit, reader/product comonad laws, conditional triangles: hypotheses explicit. #493 local Kleisli/free algebra, conditional algebra morphism laws, state monad, local interchange, product coherence: no general 2-category coherence or general adjunction-induced monad theorem. Explicit universe numerals are not genuine universe polymorphism. Fixed reviewed schemas may quantify over arbitrary/infinite types; not merely finite examples, but do not imply unrestricted theorem discovery. Exact graph binding is positive source evidence, not an independent review of every elaborated theorem.
+
+Mathlib adapter allowlist: propext, Classical.choice, Quot.sound (lean_first.py); actual transitive lists per categorical theorem not extracted in this pass. TECT-X typed-argument gate uses separate formal reference and zero axioms for its Init scope; do not silently impose or transfer that policy to Mathlib. TGA GAP.LANGUAGE_TO_FORMAL_REFERENCE, GAP.AUTHORED_PROOF_ROUTE_SUFFICIENCY, GAP.EXTERNAL_REPRODUCTION remain unresolved for these claims.
+
+## Topology prerequisite / CI ledger
+
+All listed workflow runs returned completed success for the specified PR heads, and first page of pinned jobs returned success. These are repository CI observations, not independent proof replay. Merge status refers to PR target, not main.
+
+| PR | Head SHA | Pinned workflow run | All observed PR runs | Pinned jobs |
+|---|---|---|---|---|
+| #505 | 03c4b5824cc6fa5893adf3da6d91cbab116195da | 46333430448 | 14/14 | 19/19 |
+| #495 | e87474b8342eb807da1247bfec0c912a14ab51a9 | 46332941664 | 7/7 | 16/16 |
+| #496 | ffb83d5d454fd3f6cd61cb87df3c4130b24b2f86 | 46333651921 | 7/7 | 17/17 |
+| #498 | df38fe4bf3a5d9c176cbe3d6f63101125acdd696 | 46333865265 | 7/7 | 17/17 |
+| #499 | 3f990756e6dfed89a6b5dfccf3b179ff757f5eba | 46342351919 | 9/9 | 19/19 |
+| #500 | e2251d44bd6efa3934ed22d08163c004c1bab77d | 46333902388 | 7/7 | 17/17 |
+| #502 | 5174401316b6af415cf3aecca1caa5976056475c | 46333912335 | 7/7 | 17/17 |
+| #507 | 8b716253022b241caf6085f2c60ae5b93ce4f8ce | 46334499745 | 9/9 | 19/19 |
+| #509 | 71d98a62f25a30fd8ebcf639a59cd12861a47397 | 46334966826 | 9/9 | 19/19 |
+| #511 | c962df88f043ffc03765d812f74ca74cb36dc6ac | 46335355812 | 9/9 | 19/19 |
+
+Job steps explicitly observed: #505 141568237682 rank replay; #507 141571607401 rank + split chain replay; #511 141574339295 rank + split chain + relative replay; #509 141573073948 integer matrix transport replay. All successful; no logs/axiom transcripts retrieved. PR run API is PR-only, first page; release evidence requires exact main push/dispatch runs.
+
+Declared topology stacks: #493 -> #495 -> #496 -> #498 -> #500 -> #502; #496 -> #499 -> #509 (latest #499 includes Smith refinement source); separate #505 -> #507 -> #511. Use actual current ancestry, not just original PR descriptions: #499 base SHA now 6a71d05e2b59dd393e788aa793e85f6a1c86201c (the #498 merge), #509 base 8bcdb883e6c81d64c772efec3c1957892a48d00f. All #495/#496/#498/#499/#500/#502/#507/#509 merge comparisons with main diverged. #511 remains open. #507 files absent at pinned main. Suggested integration: split chain first; relative stack after its parent; then local homological foundation/simplicial/map stack and Smith/cohomology branches with collision checks; don't bypass prerequisites.
+
+## Existing competitive gate status
+
+Use docs/portfolio/COMPETITIVE_GAPS.md, not invented scores. No new gate closure established here. inventory/proof_replay require actual evidence bundle; live_provider/competitive_results require real observed model and controlled held-out trials. semantic_refinement remains open for audited paths. consolidation requires fixed selected PRs and exact main push/dispatch CI via release_evidence, which was not run. distributed/hosted/security/independent_review not evaluated; do not infer pass/fail. The formal gate is scoped; a green PR alone cannot close consolidation.
+
+Reproduction (on trusted disposable runner, at exact assurance commit):
+
+    python -m unittest discover -s tests -p test_assurance_rank.py -v
+    python -m unittest discover -s tests -p test_rank_factorization.py -v
+    # Set MATHOS_MATHLIB_ROOT to verified Mathlib checkout, then rerun rank tests.
+    # From that checkout:
+    lake env lean -DwarningAsError=true /absolute/path/to/MathOS/formal/assurance/RankRefinement.lean
+    # Enforce audited axiom allowlist and exact reference propositions before admitting candidate lemmas.
+    python -m mathos.research.competitive_gaps --output gap-report.json
+    python -m mathos.research.competitive_gaps --verify gap-report.json
+    python -m mathos.research.release_evidence c1bac82b311f9e082771335f0ef4ebaa11fe44d3
+
+Also run existing TECT-X typed-argument gate and adversarial dependency/evidence suites, with their pinned profiles. No gate report generated here because full checkout/toolchain unavailable.
+
+## Novelty and publication
+
+The mathematical constructions are classical; compare Emily Riehl, Category Theory in Context (2016), and Allen Hatcher, Algebraic Topology (2002), including homology, cup products, Bockstein and Steenrod operations. No mathematical-literature novelty established; potential software/assurance methodology contribution requires systematic related-work search, native benchmark comparisons, reproducibility and independent human review. No publication claim of general formal verification, breakthrough, or external validation.
+
+Scope limit: targeted categorical/rank/topology PRs and selected source paths inspected, not exhaustive audit of all MathOS mathematical/physics PRs or TECT-X infrastructure. Further audit is required. No product-wide assurance or mathematical defect closure claimed.
