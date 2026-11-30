@@ -98,6 +98,12 @@ on:
       - 'formal/ContinuumPolymerThermodynamics.lean'
       - 'formal/MultiscaleCovariance.lean'
       - 'formal/UnboundedQuartic.lean'
+      - 'formal/QuarticBorelDense.lean'
+      - 'mathos/research/quartic_borel.py'
+      - 'mathos/research/dense_lattice_quartic.py'
+      - 'mathos/research/quartic_block_flow.py'
+      - 'tests/test_quartic_borel_dense.py'
+      - 'docs/portfolio/QUARTIC_BOREL_DENSE.md'
       - 'mathos/research/sparse_quartic_stability.py'
       - 'mathos/research/sparse_quartic_limits.py'
       - 'mathos/research/wick_connected_diagrams.py'
@@ -458,6 +464,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_continuum_polymer_thermodynamics.py' -v
       - run: python -m unittest discover -s tests -p 'test_multiscale_covariance.py' -v
       - run: python -m unittest discover -s tests -p 'test_unbounded_quartic.py' -v
+      - run: python -m unittest discover -s tests -p 'test_quartic_borel_dense.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -950,3 +957,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/unbounded-quartic-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/unbounded-quartic-axioms.log"; then exit 1; fi
+
+      - name: Replay quartic Borel dense contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/QuarticBorelDense.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/quartic-borel-dense-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/quartic-borel-dense-axioms.log"; then exit 1; fi
