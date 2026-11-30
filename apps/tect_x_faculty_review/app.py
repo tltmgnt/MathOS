@@ -277,6 +277,9 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         import project_access as projects
     if project_config is not None and research_db is not None:
         raise ValueError("project and legacy research modes are mutually exclusive")
+    if project_config is not None and any(os.environ.get(k) for k in
+            ("TECTX_PUBLIC_URL","TECTX_ALLOWED_HOSTS","TECTX_HTTPS_ONLY")):
+        raise ValueError("external deployment environment is not valid for project research")
     catalog = projects.read_catalog(project_config, db_path) if project_config is not None else None
     init_db(db_path, seed_path)
     if catalog is not None:

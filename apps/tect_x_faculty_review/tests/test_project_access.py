@@ -19,6 +19,8 @@ API="/api/research/v2/projects"
 @pytest.fixture
 def stores(tmp_path,monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    for key in ("TECTX_PUBLIC_URL","TECTX_ALLOWED_HOSTS","TECTX_HTTPS_ONLY"):
+        monkeypatch.delenv(key,raising=False)
     from mathos.memory.theorem_memory import TheoremMemory
     from mathos.memory.universal_ir import obligation
     root=tmp_path/"private"
@@ -48,6 +50,7 @@ def stores(tmp_path,monkeypatch):
         {"id":"alpha","generation":"1"*32,"database":str(paths[0])},
         {"id":"beta","generation":"2"*32,"database":str(paths[1])}]}
     config.write_text(json.dumps(body))
+    config.chmod(0o600)
     return review,config,body,paths,ids,(admin,alice,bob)
 
 
@@ -136,7 +139,7 @@ def test_generation_restart_and_replacement(stores):
         assert c.get(API+"/alpha/status").status_code==404
 
 
-def test_catalog_validation_and_legacy_compatibility(stores):
+def test_catalog_validation_and_legacy_compatibility(stores,monkeypatch):
     review,config,body,paths,ids,users=stores
     with pytest.raises(ValueError):
         create_app(review,research_db=paths[0],project_config=config)
@@ -144,6 +147,14 @@ def test_catalog_validation_and_legacy_compatibility(stores):
         login(c,"admin@example.org")
         assert c.get(API).status_code==503
         assert c.get("/api/research/v1/status").status_code==200
+    config.chmod(0o644)
+    with pytest.raises(ValueError):
+        projects.read_catalog(config,review)
+    config.chmod(0o600)
+    monkeypatch.setenv("TECTX_PUBLIC_URL","https://example.invalid")
+    with pytest.raises(ValueError):
+        create_app(review,project_config=config)
+    monkeypatch.delenv("TECTX_PUBLIC_URL")
     original=json.dumps(body)
     for bad in (
         {**body,"unknown":True},

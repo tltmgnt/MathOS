@@ -17,12 +17,14 @@ for the review DB, research DBs and any SQLite sidecars. No hard-linked or
 symlinked store; use canonical absolute paths. The review database must
 already contain an admin. Use a trusted filesystem; do not run this alongside
 an untrusted local process. The configuration is private operator-managed
-JSON with at most 16 entries. Each ID is a lowercase slug; generate a fresh
+JSON with at most 16 entries, also required to be owner-only in a private
+directory with a canonical absolute path. Each ID is a lowercase slug; generate a fresh
 32-character lowercase hexadecimal generation value per project, e.g.
 `python -c 'import secrets; print(secrets.token_hex(16))'`. It is a binding
 identifier, not a credential. Never recycle a generation for a replacement
 store or roll back an old config. Copy project.example.json and substitute
-actual paths and generations. Keep private paths out of source control.
+actual paths and generations; use chmod 600 on the configuration. Keep
+private paths out of source control.
 
 From repository root, in the installed application environment:
 

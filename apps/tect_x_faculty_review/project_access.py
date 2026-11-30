@@ -70,7 +70,8 @@ def _distinct(pairs):
 
 def read_catalog(config,review_db):
     # Configuration is operator-controlled and may contain private paths.
-    with Path(config).open("rb") as stream:
+    config_path,_=private_store(config)
+    with config_path.open("rb") as stream:
         raw=stream.read(MAX_CONFIG_BYTES+1)
     if len(raw)>MAX_CONFIG_BYTES:
         raise ValueError("configuration exceeds limit")
@@ -142,6 +143,8 @@ def change(con,project,user_id,actor_id,grant,now):
     """Caller owns a write transaction; admin authorization is at API boundary."""
     if con.execute("SELECT 1 FROM users WHERE id=?",(user_id,)).fetchone() is None:
         return None
+    previous=con.execute("SELECT binding FROM research_project_member WHERE project_id=? AND user_id=?",
+                         (project.id,user_id)).fetchone()
     if grant:
         changed=con.execute("""INSERT INTO research_project_member(project_id,user_id,binding)
             VALUES(?,?,?) ON CONFLICT(project_id,user_id) DO UPDATE SET binding=excluded.binding
@@ -153,5 +156,6 @@ def change(con,project,user_id,actor_id,grant,now):
     if changed:
         con.execute("""INSERT INTO research_project_access_event
             (project_id,subject_id,actor_id,binding,action,created_at) VALUES(?,?,?,?,?,?)""",
-            (project.id,user_id,actor_id,project.binding,"grant" if grant else "revoke",now))
+            (project.id,user_id,actor_id,project.binding if grant else previous[0],
+             "grant" if grant else "revoke",now))
     return bool(changed)
