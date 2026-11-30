@@ -990,6 +990,21 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_local_polymer_rg": {
+            "polymer": "mathos.research.local_polymer_rg",
+            "gauge_blocking": "mathos.research.su2_path_blocking",
+            "formal_contracts": "formal/LocalPolymerRG.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Extensive bounded periodic cluster bounds and algebraic SU(2) path covariance", "gap": "Unbounded continuum RG and gauge-measure multiscale estimates"},
+                "Navier-Stokes": {"support": "Optional local analytic tail estimates", "gap": "Large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional positive covariance construction", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional local graph and group composition", "gap": "No Ricci-flow proof transfer"},
+                "Riemann": {"support": "Optional complex analytic truncation estimates", "gap": "No xi spectral correspondence"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact rational interval arithmetic", "gap": "No general arithmetic rank identity"},
+                "P-versus-NP": {"support": "Optional finite local enumeration certificates", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Bounded cosine polymers and rational SU(2) path products; no canonical node closed",
+        },
         "scoped_spatial_wilsonian_rg": {
             "spatial_shells": "mathos.research.spatial_fourier_rg",
             "conditional_trajectory": "mathos.research.rg_counterterm_trajectory",
