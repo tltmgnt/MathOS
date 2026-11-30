@@ -461,6 +461,15 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     def project_revoke(request: Request, project_id: str, user_id: int):
         return update_project_member(request,project_id,user_id,False)
 
+    @app.get("/api/research/v2/projects/{project_id}/agenda")
+    def project_agenda(request: Request, project_id: str):
+        path=project_access(request,project_id)
+        try:
+            from mathos.research.agenda_inventory import snapshot
+            return {"project_id":project_id, **snapshot(path)}
+        except (OSError,sqlite3.Error,ImportError,ValueError,TypeError,KeyError,RecursionError):
+            raise HTTPException(503,"Project agenda unavailable") from None
+
     @app.get("/api/research/v2/projects/{project_id}/status")
     def project_status(request: Request, project_id: str):
         path = project_access(request,project_id)
