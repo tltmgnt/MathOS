@@ -990,6 +990,21 @@ def infrastructure_report():
             },
             "scope": "Sparse fixed smearing array of massive continuum Gaussian pairings, quartic tilts, classical strong convexity comparison; no canonical or general integration node is closed",
         },
+        "scoped_spatial_wilsonian_rg": {
+            "spatial_shells": "mathos.research.spatial_fourier_rg",
+            "conditional_trajectory": "mathos.research.rg_counterterm_trajectory",
+            "formal_contracts": "formal/SpatialWilsonianRG.lean",
+            "track_relevance": {
+                "Yang-Mills": {"support": "Correlated finite spatial shell bounds and single-loop SU(2) heat evolution", "gap": "Physical spatial gauge blocking and continuum mass gap"},
+                "Navier-Stokes": {"support": "Optional conditional nonlinear budget propagation", "gap": "Arbitrary large-data three-dimensional regularity"},
+                "Hodge": {"support": "Optional finite positive covariance certificates", "gap": "General rational Hodge class realization"},
+                "Poincare": {"support": "Optional finite heat-semigroup identities", "gap": "General Ricci flow proof reconstruction"},
+                "Riemann": {"support": "Optional Fourier and analytic remainder arithmetic", "gap": "Actual xi spectral correspondence and global zero exclusion"},
+                "Birch-Swinnerton-Dyer": {"support": "Optional exact rational interval arithmetic", "gap": "General arithmetic rank and refined BSD identity"},
+                "P-versus-NP": {"support": "Optional replayable finite support certificates", "gap": "No computational lower-bound transfer"},
+            },
+            "scope": "Bounded periodic finite spatial weights, conditional RG budgets and single-loop heat; no canonical node is closed",
+        },
         "scoped_multiscale_effective_rg": {
             "block": "mathos.research.multiscale_block_rg",
             "shell": "mathos.research.gaussian_shell_rg",
