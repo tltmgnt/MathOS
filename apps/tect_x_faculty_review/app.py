@@ -168,6 +168,14 @@ def init_db(path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED) -> None:
             decision TEXT NOT NULL CHECK(decision IN ('approve_teaching','return_for_revision')),
             rationale TEXT NOT NULL, decided_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS scholar_completion (
+            user_id INTEGER NOT NULL REFERENCES users(id),
+            lesson_id TEXT NOT NULL REFERENCES claims(id),
+            lesson_round INTEGER NOT NULL,
+            content_digest TEXT NOT NULL,
+            completed_at INTEGER NOT NULL,
+            PRIMARY KEY(user_id,lesson_id,lesson_round,content_digest)
+        );
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY, actor_id INTEGER REFERENCES users(id),
             action TEXT NOT NULL, claim_id TEXT, details_json TEXT NOT NULL,
@@ -247,6 +255,11 @@ class RevisionBody(BaseModel):
     body: str = Field(min_length=35, max_length=6000)
     evidence_url: str = Field(default="", max_length=1000)
     rationale: str = Field(min_length=15, max_length=2000)
+
+
+class ScholarCompletionBody(BaseModel):
+    content_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
+    completed: bool = Field(strict=True)
 
 
 class DecisionBody(BaseModel):
@@ -648,6 +661,62 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         data = json.dumps(export, ensure_ascii=False, indent=2)
         return JSONResponse(export, headers={"Content-Disposition": "attachment; filename=tectx-review-audit.json",
                                              "Cache-Control": "no-store"})
+
+    # Scholar is a separate authenticated, self-study projection. Do not log
+    # private learner progress into the shared faculty activity or audit feed.
+    def scholar_actor(request: Request, mutating=False):
+        try:
+            return require_actor(request, mutating=mutating)
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail,
+                                headers={"Cache-Control": "private, no-store"}) from None
+
+    def scholar_json(body, status=200):
+        return JSONResponse(body, status_code=status,
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/scholar")
+    def scholar_page(request: Request):
+        scholar_actor(request)
+        return FileResponse(ROOT / "scholar.html",
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/scholar/v1/course")
+    def scholar_course(request: Request):
+        actor = scholar_actor(request)
+        if __package__:
+            from .scholar import course
+        else:
+            from scholar import course
+        with read_db(db_path) as con:
+            con.execute("BEGIN")
+            result = course(con, actor["id"])
+        return scholar_json(result)
+
+    @app.post("/api/scholar/v1/lessons/{lesson_id}/completion")
+    def scholar_completion(lesson_id: str, request: Request, body: ScholarCompletionBody):
+        actor = scholar_actor(request, mutating=True)
+        if __package__:
+            from .scholar import course
+        else:
+            from scholar import course
+        with write_db(db_path) as con:
+            lesson = next((x for x in course(con, actor["id"])["lessons"]
+                           if x["id"] == lesson_id), None)
+            if lesson is None:
+                return scholar_json({"detail": "Unknown course lesson"}, 404)
+            if not lesson["available"] or body.content_digest != lesson["content_digest"]:
+                return scholar_json({"detail": "Lesson unavailable or changed; reload the course"}, 409)
+            key = (actor["id"],lesson_id,lesson["round"],lesson["content_digest"])
+            if body.completed:
+                con.execute("""INSERT OR IGNORE INTO scholar_completion
+                    (user_id,lesson_id,lesson_round,content_digest,completed_at)
+                    VALUES(?,?,?,?,?)""", (*key,now()))
+            else:
+                con.execute("""DELETE FROM scholar_completion WHERE user_id=?
+                    AND lesson_id=? AND lesson_round=? AND content_digest=?""", key)
+            result = course(con, actor["id"])
+        return scholar_json(result)
 
     @app.get("/api/curriculum.docx")
     def source_file(request: Request):

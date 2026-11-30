@@ -61,3 +61,28 @@ First draft integration slice: authenticated admin-only local research inventory
 Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and evidence. Tab 2 independently verifies corresponding acceptance requirements on that exact commit; record reviewer identity, findings, artifact digests, CI links and unresolved items. A draft PR is not Tab 2 approval. No cross-tab verification evidence obtained in this audit; no experimental branch merge approved.
 
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
+
+
+## Integration cycle V — Scholar local study preview
+
+Main observed e2b3eedfb7591202ade2c807f4493c010c54ce9b, unchanged.
+#525 18/19 reported CI successes, one running; #528 16/16 and #530
+18/18 passed; no recorded independent Tab 2 acceptance established for
+these drafts. No implicit integration. #526/#527/#529 research stack is
+separate. Exact-main required Mathlib and competitive-gaps runs remain
+absent. No acceptance gate promoted.
+
+Proposed independent Scholar slice: reuse the existing six-week/12-lesson
+faculty curriculum and original companion workbook; expose instructional
+content only for current teaching-approved rounds with recorded editorial
+decision and two distinct positive reviews. Separate workbook status from
+lesson approval; preserve original DOCX source and math-scope warnings.
+Authenticated self-study completion in a separate learner table bound to
+user/lesson/round/content digest, private no-store responses and CSRF on
+writes. No grades, credentials, theorem admission, separate student role,
+public enrollment or adaptive tutor. Initially no approved lessons in a
+fresh seed, correctly shown as unavailable. Existing faculty roles and
+review controls unchanged. See apps/tect_x_faculty_review/SCHOLAR.md.
+Fresh CI, browser/privacy review and independent acceptance required.
+Next prioritize product-branch reconciliation and operator-reviewed
+approval before adding hosted or distributed service scope.

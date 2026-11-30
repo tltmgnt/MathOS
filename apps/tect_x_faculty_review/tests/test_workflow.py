@@ -264,3 +264,67 @@ def test_research_inventory_missing_database_fails_closed(setup_app, monkeypatch
         assert str(missing) not in res.text
         assert res.headers['cache-control'] == 'private, no-store'
     assert not missing.exists()
+
+
+def test_scholar_approval_private_progress_and_revision(setup_app):
+    client, path, _ = setup_app
+    uri = '/api/scholar/v1/course'
+    lesson_id = 'lesson-meeting-1a'
+    completion = '/api/scholar/v1/lessons/'+lesson_id+'/completion'
+    assert client.get(uri).status_code == 401
+    assert client.get('/scholar').status_code == 401
+    assert client.get('/static/scholar.html').status_code == 404
+    admin = sign_in(client,'admin@example.org')
+    assert client.get('/scholar').status_code == 200
+    response = client.get(uri)
+    assert response.headers['cache-control'] == 'private, no-store'
+    data = response.json()
+    assert data['total_lessons'] == 12 and data['available_lessons'] == 0
+    assert all('content' not in item for item in data['lessons'])
+    assert post(client,completion,admin,{'content_digest':'0'*64,'completed':True}).status_code == 409
+    peer1,_ = new_reviewer(client,admin,'scholar1@example.org','Scholar reviewer one')
+    admin = sign_in(client,'admin@example.org')
+    peer2,_ = new_reviewer(client,admin,'scholar2@example.org','Scholar reviewer two')
+    admin = sign_in(client,'admin@example.org')
+    for peer in (peer1,peer2):
+        assert post(client,'/api/assign',admin,{'claim_id':lesson_id,'reviewer_id':peer['user']['id']}).status_code == 200
+    for email in ('scholar1@example.org','scholar2@example.org'):
+        peer=sign_in(client,email)
+        assert post(client,'/api/review',peer,review_payload(lesson_id)).status_code == 200
+    admin=sign_in(client,'admin@example.org')
+    assert client.get(uri).json()['available_lessons'] == 0
+    assert post(client,'/api/adjudicate',admin,{'claim_id':lesson_id,'decision':'approve_teaching',
+        'rationale':'Two positive teaching reviews, no mathematical proof certification.'}).status_code == 200
+    course=client.get(uri).json()
+    assert course['available_lessons'] == 1
+    first=course['lessons'][0]
+    assert first['available'] and first['content']['companion_exercise']['id']=='1.1'
+    assert 'not approved' in first['content']['companion_exercise']['editorial_status']
+    assert not course['mathematical_proof_certified']
+    digest=first['content_digest']
+    payload={'content_digest':digest,'completed':True}
+    assert client.post(completion,json=payload).status_code == 403
+    assert post(client,completion,admin,payload).json()['completed_available_lessons']==1
+    assert post(client,completion,admin,payload).json()['completed_available_lessons']==1
+    with read_db(path) as con:
+        assert con.execute('SELECT COUNT(*) FROM scholar_completion').fetchone()[0]==1
+    peer=sign_in(client,'scholar1@example.org')
+    assert client.get(uri).json()['completed_available_lessons']==0
+    assert post(client,completion,peer,{**payload,'user_id':admin['user']['id']}).json()['completed_available_lessons']==1
+    assert post(client,completion,peer,{**payload,'completed':False}).json()['completed_available_lessons']==0
+    admin=sign_in(client,'admin@example.org')
+    assert client.get(uri).json()['completed_available_lessons']==1
+    assert 'scholar_completion' not in client.get('/api/audit-export').json()
+    assert post(client,'/api/revise',admin,{'claim_id':lesson_id,'goal':'Updated learning objective for editorial review',
+        'body':'This revised instructional explanation remains subject to independent review.',
+        'evidence_url':'','rationale':'Revise the teaching explanation for clarity.'}).status_code==200
+    updated=client.get(uri).json()
+    assert updated['available_lessons']==0 and updated['completed_available_lessons']==0
+    assert 'content' not in updated['lessons'][0]
+    assert post(client,completion,admin,payload).status_code==409
+    with read_db(path) as con:
+        assert con.execute('SELECT COUNT(*) FROM scholar_completion').fetchone()[0]==1
+    with TestClient(create_app(path, DEFAULT_SEED, SOURCE_DOCX)) as reopened:
+        admin=sign_in(reopened,'admin@example.org')
+        assert reopened.get(uri).json()['available_lessons']==0
+        assert post(reopened,completion,admin,payload).status_code==409
