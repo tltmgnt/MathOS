@@ -61,3 +61,25 @@ First draft integration slice: authenticated admin-only local research inventory
 Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and evidence. Tab 2 independently verifies corresponding acceptance requirements on that exact commit; record reviewer identity, findings, artifact digests, CI links and unresolved items. A draft PR is not Tab 2 approval. No cross-tab verification evidence obtained in this audit; no experimental branch merge approved.
 
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
+
+
+## 6. Integration cycle IV — controlled local replay
+
+Main remains e2b3eedfb7591202ade2c807f4493c010c54ce9b. At inspection #525
+had 18/19 successful runs (Mathlib running) and #528 had 8/16 successful
+runs, one running and seven queued; no independent review receipt for
+#528. Both remain draft. #526 and stacked #527 are separate research
+candidates. Required exact-main Mathlib and competitive-gaps checks remain
+absent. Main unprotected; no gate promoted.
+
+Proposed independent slice: authenticated admin/CSRF replay-plan POST, bound
+to one stored record, goal, profile and fixed operational budget; no web
+execution. Local operator explicitly approves a one-request POSIX runner,
+which uses the existing read-only theorem-memory replay path, limits record
+and edge work, and supervises overall worker elapsed time. Success receipts
+bind exact request and checked IDs with available backend digests; failures
+never certify or refute. Not a signed independent receipt or sandbox.
+See [local replay](docs/portfolio/LOCAL_REPLAY.md). Separate UI navigation,
+receipt review/persistence, project ACL, external resource isolation and
+concurrency control remain future work. Tests and current-main compatibility
+require independent Tab 2 acceptance. No provider activation or deployment.

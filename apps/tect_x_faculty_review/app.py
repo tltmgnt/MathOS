@@ -348,6 +348,28 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
             # Do not disclose paths, SQL, credentials, or backend exception details.
             raise HTTPException(503, "Research inventory unavailable") from None
 
+    @app.post("/api/research/v1/replay-requests/{record_id}")
+    def replay_request(request: Request, record_id: str):
+        # This endpoint creates a plan only. No subprocess or task queue.
+        headers = {"Cache-Control": "private, no-store"}
+        try:
+            require_actor(request, roles=("admin",), mutating=True)
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail, headers=headers) from None
+        if not re.fullmatch(r"[0-9a-f]{64}", record_id):
+            raise HTTPException(422, "Invalid record identity", headers=headers)
+        if research_path is None:
+            raise HTTPException(503, "Research replay planning not configured", headers=headers)
+        try:
+            from mathos.research.local_replay import make_request
+            plan = make_request(research_path, record_id)
+        except (OSError, sqlite3.Error, ImportError, ValueError):
+            raise HTTPException(503, "Research replay planning unavailable", headers=headers) from None
+        if plan is None:
+            raise HTTPException(404, "Stored theorem not found", headers=headers)
+        return JSONResponse({"request": plan, "execution_started": False,
+                             "operator_approval_required": True}, headers=headers)
+
     @app.get("/api/me")
     def me(request: Request):
         user = find_actor(request, required=False)

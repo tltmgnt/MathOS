@@ -264,3 +264,35 @@ def test_research_inventory_missing_database_fails_closed(setup_app, monkeypatch
         assert str(missing) not in res.text
         assert res.headers['cache-control'] == 'private, no-store'
     assert not missing.exists()
+
+
+def test_replay_plan_auth_csrf_and_no_execution(setup_app, monkeypatch):
+    import sqlite3
+    from unittest.mock import patch
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    from mathos.research.local_replay import validate_request, BUDGET
+    _, review_db, _ = setup_app
+    path = review_db.with_name("replay.sqlite")
+    rid, goal = "a"*64, "b"*64
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE theorem_record (id TEXT, profile TEXT, goal_id TEXT)")
+        db.execute("INSERT INTO theorem_record VALUES (?,?,?)", (rid,"lean-init-4.14.0",goal))
+    before = path.read_bytes()
+    uri = "/api/research/v1/replay-requests/"+rid
+    with TestClient(create_app(review_db, DEFAULT_SEED, SOURCE_DOCX, research_db=path)) as client:
+        assert client.post(uri).status_code == 401
+        admin = sign_in(client, "admin@example.org")
+        assert client.post(uri).status_code == 403
+        with patch("mathos.research.local_replay.subprocess.Popen", side_effect=AssertionError("no execution")):
+            res = post(client,uri,admin,{"budget":{"wall_seconds":99999},"path":"ignored"})
+        assert res.status_code == 200
+        assert res.headers["cache-control"] == "private, no-store"
+        data=res.json()
+        assert data["execution_started"] is False and data["operator_approval_required"] is True
+        assert validate_request(data["request"])["budget"] == BUDGET
+        assert data["request"]["body"]["goal_id"] == goal
+        assert post(client,uri[:-64]+"0"*64,admin,{}).status_code == 404
+        assert post(client,uri[:-64]+"bad",admin,{}).status_code == 422
+        peer,_ = new_reviewer(client,admin,"replay-review@example.org","Reviewer")
+        assert post(client,uri,peer,{}).status_code == 403
+    assert path.read_bytes() == before
