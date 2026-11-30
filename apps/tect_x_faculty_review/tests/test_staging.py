@@ -123,3 +123,24 @@ def test_review_only_and_wrong_schema(config):
     wrong.chmod(0o600)
     with pytest.raises(sqlite3.Error):
         staging.preflight(staging.Config(config.review_db,wrong,PORT))
+
+
+def test_launcher_fixed_local_runtime(config,tmp_path,monkeypatch):
+    path=tmp_path/"config.json"
+    path.write_text(json.dumps({"version":staging.VERSION,"profile":"local-staging",
+        "review_db":str(config.review_db),"research_db":None,"port":PORT}))
+    import uvicorn
+    called=[]
+    monkeypatch.setattr(uvicorn,"run",lambda app,**kw: called.append((app,kw)))
+    old=os.umask(0o077)
+    try:
+        assert staging.main(["serve","--config",str(path),"--approve-local-staging"])==0
+    finally:
+        os.umask(old)
+    assert len(called)==1
+    app,kw=called[0]
+    assert isinstance(app,staging.LocalBoundary)
+    assert kw["host"]=="127.0.0.1" and kw["port"]==PORT and kw["workers"]==1
+    assert kw["proxy_headers"] is False and kw["access_log"] is False
+    assert kw["ws"]=="none" and kw["reload"] is False
+    assert kw["limit_concurrency"]==16 and kw["timeout_graceful_shutdown"]==30

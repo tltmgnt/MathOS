@@ -18,7 +18,7 @@ Install the app requirements in an isolated Python 3.11+ environment.
 For a synthetic rehearsal only, initialize the review store and a local
 admin using the existing app functions (password entered via getpass), and
 initialize a separate empty research store using TheoremMemory. For example
-from repository root, after creating a private directory and replacing paths:
+from repository root, after creating the private parent directory and replacing paths:
 
 ```sh
 umask 077
@@ -58,7 +58,9 @@ schema statements) and normal review writes. It requires an existing seeded
 review DB, administrator and the current Scholar table. No automatic new DB
 creation is intended; trusted local filesystem required (not race-proof
 against same-user path replacement). Research access remains read-only by
-the app. Readiness checks required columns/assets and a review admin/claim
+the app. SQLite read-only connections may still need or create WAL/SHM
+sidecars depending on journal mode; do not assume a physically immutable
+filesystem snapshot. Readiness checks required columns/assets and a review admin/claim
 existence, not every row, filesystem integrity, kernel replay, live provider,
 worker health, or scientific validity.
 
@@ -75,7 +77,9 @@ retain their existing session, role and CSRF checks. Readiness SQLite lock
 timeout is 250ms per connection with a progress-handler deadline; not a global
 request/OS/filesystem timeout. This is not protection against a local proxy
 that strips headers, a malicious local operator, or local credential theft.
-No external exposure or reverse proxy is permitted.
+No external exposure or reverse proxy is permitted. Disabling access logs
+is not comprehensive log redaction; unexpected server errors can still be
+logged. Keep runtime logs private and review them before sharing.
 
 ## Hosted acceptance remains blocked
 
