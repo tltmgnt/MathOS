@@ -114,7 +114,7 @@ def _induced(g,u,v,w):
 
 
 def _homotopy(g,u,v,w):
-    Z,A,W,b,add,f,h,s,x = [g.var() for _ in range(8)]
+    Z,A,W,b,add,f,h,s,x = [g.var() for _ in range(9)]
     rel = g.boundary_relation(W,A,b,add)
     equation = g.all(Z,[x],g.eq(g.app(h,x),g.app(add,g.app(f,x),g.app(b,g.app(s,x)))))
     equal = g.all(Z,[x],g.eq(g.qmk(rel,g.app(f,x)),g.qmk(rel,g.app(h,x))))
