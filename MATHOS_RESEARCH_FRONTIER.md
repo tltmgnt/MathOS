@@ -212,3 +212,8 @@ Tab 2 obligations:
 REC-F5 is implementation-in-progress, not discharged. The PR and ledger
 are the durable handoff; direct Tab 2 receipt remains unconfirmed.
 No new mathematical novelty or Millennium theorem validity is claimed.
+
+Integration update: #522 was merged independently during this cycle at main
+e2b3eedfb7591202ade2c807f4493c010c54ce9b. Its merged tree matches the synchronized parent tree.
+The follow-up is retargeted to main; prior evidence is not substituted for
+fresh follow-up CI.
