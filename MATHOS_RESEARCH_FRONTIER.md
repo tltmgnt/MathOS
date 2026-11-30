@@ -712,3 +712,339 @@ REC-F4c1 and REC-F4c2 theorem replays passed. Direct Tab 2 receipt
 unconfirmed. Next: reusable context-sensitive obligations and
 a scoped certificate for concrete graph encoding; no novelty or
 Millennium theorem claim.
+
+## Cycle 011 — Ω-REC-007a: closed contextual hypotheses and safe discharge
+
+Latest main audited at 43464bc995cfdf33ca88582bd1802c70b86895fe
+(#533 merged; #535 also merged). #539 exact verified head
+e73e1db465600d8fa2528ad010c35123ffd024e5 passed run 46357566576
+including seven unified declarations, 259 cross-language fixtures,
+graph metamorphic and all dedicated regressions. Stacked PRs were
+merged into parent research branches, not all into main. Main still
+had cycle-003 ledger and lacked Unified.lean. Compare 13 changed
+paths with common ancestor cc60e2ce39e555cbdf6e41e576f17c471e336ca4:
+no overlapping main changes; final merged research tip
+3b83b87d5e04a0fdb0a58318f1a9e1e2f9713a3e has identical blobs to
+verified head. Two-parent sync candidate #541 head
+997671b76337646ac9cc6371369e04df9c12eef5 preserves both histories and
+all other main files. Fresh main-based CI pending. This contextual
+change is stacked on #541, with no main mutation.
+
+Proposition: for closed propositions H1,...,Hn,C, a local derivation
+of C under hypotheses H1,...,Hn discharges to H1 → ... → Hn → C.
+For finite hypothesis lists, curried discharge is equivalent to
+(∀ h ∈ Γ, meaning h) → C. Context inclusion implies weakening.
+If seeds and inference rules are sound under a meaning predicate,
+least closure from seeds union local context implies the discharged
+proposition, not the unconditional conclusion. Proof uses induction
+on hypothesis lists and prior least-closure soundness. Six Lean
+candidate theorems in ContextualProofPlanning.lean; replay pending.
+
+Implementation: opt-in ContextualDiscovery uses ordered closed UMIR
+graphs and the existing exact curried goal contract. Local search
+proposes lambda terms from hypothesis lookup, conjunction projection,
+AND/OR introduction and True.intro, with iterative traversal and
+existing configurable resource controls on local search. No arbitrary
+depth cutoff. Constructor validates graph syntax, not Proposition
+typing; Lean is authority at admission. Assumptions remain local,
+never inserted as theorem facts. The compiled conditional goal can
+use the existing durable ProofDiscovery agenda. Full discharge
+requires exact freshly replayed exportable same-profile records for
+all ordered hypotheses and conditional goal; existing compose recipe
+retains dependencies and transitive quarantine. No new admission
+recipe or trust path. Search failure/defer is not a refutation.
+No unrestricted implication elimination, dependent/open contexts,
+alpha/definitional matching, or assumption-dependent schema reuse
+implemented. Resource controls do not bound all rendering/validation,
+wall time, memory or kernel execution.
+
+Rejected shortcuts: treating Γ as globally established seeds leaks
+False from False→False; dropping/reordering context changes exact
+contract identity; using a raw proof term with inlined admitted
+theorem dependencies would lose quarantine provenance. Full discharge
+uses compose and rejects wrong/missing proof IDs. Conditional
+and bare target are distinct records. Test cases: projection from
+True∧False, OR/AND introduction, ordered contexts, no leakage,
+resource/deferred outcomes, actual Lean kernel replay, restart,
+wrong discharge record and dependency quarantine. Submitted tests
+and formal replay, no local or exact-head CI success claimed.
+
+Tab 2: REC-F7a contextual soundness and discharge correspondence;
+REC-F7b concrete scoped proof synthesis/refinement and replay
+controls; REC-F7c context-aware recursive agenda and schema reuse;
+REC-F7d dependent telescopes, transport and cross-profile semantics.
+REC-F4b concrete Python operation refinement, REC-F4c2 encoder/DFS,
+REC-F5/F6 formal agenda/scheduler and independent evaluation remain.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 012 — Ω-REC-007b1: contextual support and conditional gap projection
+
+Main at audit 43464bc995cfdf33ca88582bd1802c70b86895fe.
+Synchronization #541 exact head 997671b76337646ac9cc6371369e04df9c12eef5
+passed dedicated run 46399367689. Still a draft on main. #543
+contextual proof synthesis exact head 6fca76ecbd5b1e9d49da957d769680af1d6c4d0e
+has queued run 46399823390 at audit; no acceptance claim. Independent
+sibling on verified #541 avoids depending on unverified synthesis.
+
+Proposition: let F encode completion alternatives over disjoint local
+support leaves and independent-proof leaves. For available context H,
+the residual family consists of A minus H for A in F, pruned by
+inclusion. For any independently supplied S, residual coverage is
+equivalent to original coverage under S union H; context alone suffices
+in the model exactly when the residual covers the empty assignment.
+Context extension cannot invalidate modeled coverage. Combining
+verified residual and executable round semantics with the finite
+rule-head bound yields context_exec_residual, with the fixed graph
+and rule-head coverage hypothesis. Four Lean candidate theorems.
+These are abstract planning statements, not a proof of Python or a
+statement that context hypotheses are globally true.
+
+Implementation: read-only context_gaps(memory,hypotheses,conclusion,
+records=...,profile=...,limits=...,max_replays=...) builds a finite
+syntactic closure of closed formulas from target, local hypotheses
+and explicitly selected freshly replayed exportable theorem records.
+Conjunction introduction/projection, disjunction introduction and
+implication application are the only rules; True is a logical model
+seed. Each unverified formula receives an independent-proof
+alternative (including the target); local hypotheses have distinct
+open support leaves, grouped by exact rendered syntax and with all
+original indices retained. A conditional proof record is a seed for
+its full conditional formula, not its consequent. Analyze mixed
+completion sets and report minimal context-only supports and residual
+independent sets under all supplied hypotheses. No proof admitted and
+no context globally established. Empty residual means model closure
+only; every report is NOT_CERTIFIED. No automatic database-wide
+candidate retrieval, dependent binders, implication introduction,
+disjunction elimination or complete logic decision procedure.
+Records must replay in exact profile with an explicit term, and
+unusable records are excluded. Read transaction rolled back even
+on resource failure. Limits apply separately to construction,
+recursive solver and residual projection; replay limit counts
+unique top-level IDs, not transitive kernel effort. Graph syntax
+checked, proposition typing remains a kernel obligation.
+
+Counterexamples: False→False cannot bootstrap False; a proof of
+False→(0=0) does not justify its consequent in this model without
+a premise; local False is never admitted; quarantine must remove
+the corresponding global seed. Grouped duplicate local assumptions
+are syntactic support, not distinct logical facts. A direct target
+proof alternative is intentional; residual minima are relative to
+this model, not globally necessary mathematical hypotheses.
+No new theorem admission path or scheduler mutation.
+
+Evidence submitted: four test methods (three deterministic/model
+and one actual pinned kernel lifecycle) for local support,
+independent alternatives, duplicates, ungrounded cycle, limits,
+no writes, replay deduplication and quarantine. Axiom audit and
+existing regressions retained. No local execution or new CI pass
+claimed. REC-F7c1 contextual projection and residual semantics
+submitted; REC-F7c2 contextual proof-carrying reuse, durable
+contextual agenda and independent optimization evaluation remain.
+REC-F7a/b #543 pending, REC-F4b/c2 and REC-F5/F6 remain open.
+Reconcile siblings only after replay and review; direct Tab 2
+receipt unconfirmed. No novelty or Millennium theorem claim.
+
+## Cycle 013 — Ω-REC-007b2: contextual proof-carrying composition
+
+Main at audit 43464bc995cfdf33ca88582bd1802c70b86895fe.
+#541 remains open with successful dedicated CI 46399367689.
+Both contextual siblings passed exact-head CI: #543 head
+6fca76ecbd5b1e9d49da957d769680af1d6c4d0e run 46399823390,
+#545 head 1fb2c18e160d8cc835d19453cba751236b8bc199 run 46400990742.
+Reconcile with two-parent commit on isolated branch; preserve both
+ledger suffixes, test suites and axiom audit. No merge to main.
+
+Proposition: if a checked closed combinator establishes
+R1 → ... → Rk → H1 → ... → Hn → C, and each Ri has an
+independently checked proof, then applying only the Ri proofs gives
+H1 → ... → Hn → C. No Hi is asserted globally. In list semantics
+Discharge(R ++ H,C) is equivalent to Discharge(R,Discharge(H,C)).
+Contextual modus ponens and cut follow from discharge_iff.
+Four candidate theorems: discharge_append, discharge_mp,
+discharge_records, discharge_cut. Kernel replay pending.
+
+Implementation: forward_term(context) peels leading nondependent
+arrows of the conclusion into local binders, interns exact rendered
+closed subformulas, and saturates True, conjunction introduction/
+projection, disjunction introduction and implication application.
+Every inserted witness uses only previously grounded premises;
+finite subformula universe bounds successful insertions, with no
+arbitrary depth or round ceiling. No dependent telescope or
+disjunction elimination, unrestricted search, or completeness claim.
+Existing ContextualDiscovery remains unchanged. prove_with_records
+freshly replays explicit selected exportable same-profile IDs,
+constructs a closed combinator with their propositions as extra
+premises, admits it through existing term recipe, then uses existing
+compose recipe to apply actual record proofs. All selected records
+are conservative dependencies, even unused ones; deduplication
+retains first order. No new admission recipe or inlined theorem
+without provenance. Intermediate valid combinator may persist if
+final composition fails. Resource limits separately cover selection
+and synthesis, not all rendering, memory, wall time or transitive
+kernel work. The single-writer contract remains.
+
+Counterexamples: a local False→False cannot establish False without
+a grounded premise; a conditional record is not its consequent;
+inlining a source proof into a dependency-free target term would
+lose quarantine linkage. The combinator itself remains valid
+after source quarantine because the source propositions are its
+explicit premises; the composed result does not. Unresolved is
+not refuted. No automatic retrieval or durable contextual subgoal
+agenda yet. Exact closed formula syntax is a search hint, with
+kernel typing at admission.
+
+Evidence submitted: four new tests for finite forward search,
+leading-arrow intro, two-step conditional theorem chain, missing
+premise, work/replay budgets, simulated and actual pinned kernel
+lifecycle, exact goal IDs, no hypothesis/consequent leakage,
+restart, transitive quarantine and deferred backend. Both prior
+contextual suites retained. New combined CI pending, no local pass
+claimed. REC-F7c2 proof-carrying reuse candidate submitted;
+REC-F7c3 contextual durable agenda and automatic retrieval,
+REC-F7d dependent abstraction remain open. Existing concrete
+Python refinement and scheduler fairness/evaluation obligations
+remain open. Direct Tab 2 receipt unconfirmed. No novelty or
+Millennium theorem claim.
+
+## Cycle 014 — Ω-REC-007c1: persistent contextual retrieval inventory
+
+Main at audit 43464bc995cfdf33ca88582bd1802c70b86895fe.
+#547 exact head 09585337bc2d7b82b37330d0545ce42e095d1ba6 passed
+run 46401690958, including both contextual branches, four new
+Lean theorems, actual contextual composition and prior regressions.
+#541/#543/#545/#547 remain open. Stack on #547, preserve main.
+
+Proposition: for a fixed seed/rule model, extending a finite
+record prefix (rs ++ more) while retaining hypotheses hs preserves
+all grounded derivations. If each admitted record proposition
+has a proof and the modeled rules are sound under meaning, closure
+from records and hypotheses implies Discharge meaning hs (meaning a).
+Proof uses context_grounded_mono, contextual_sound and discharge_records.
+Two new Lean theorem candidates; replay pending. For a frozen finite
+inventory of N entries, starting at cursor 0 and advancing one on
+each nondeferred unsuccessful prefix attempt reaches N after N
+advances; testing all prefixes requires at most N+1 nondeferred
+attempts. This is a scheduling bound, not proof search completeness,
+wall-time bound, or progress during replay failure. Quarantine or
+backend changes may invalidate previously usable records.
+
+Implementation: opt-in ContextualResearch(context), exact project
+identity binds profile, ordered hypothesis graphs, conclusion graph
+and policy; different context splits remain distinct even if the
+curried formula is identical. Same-profile frozen candidate inventory
+sorted by descending syntactic feature overlap and ID tie-break;
+include all zero-overlap candidates. No arbitrary top-K exclusion;
+configurable Limits.max_nodes bounds inventory and prefix,
+max_work counts construction/replay selection, max_replays bounds
+top-level prefix size. SQL scans, proof generation/replay, and
+transitive kernel cost are not globally bounded by these counters.
+Per generation persistent candidate ordinals, cursor, proof pointer,
+attempt history and exclusions. Start with local-only search; one
+prefix attempt per step. On replay unavailable or resource exhaustion
+defer at same cursor. Replay all prefix records freshly; skip and
+log unusable records, then existing prove_with_records and exact
+final replay. Existing compose preserves dependencies. A stored
+proof pointer is rechecked on every use; failed replay defers,
+explicit refresh starts a new generation and preserves prior
+observations. Newly admitted records are not included until refresh.
+A valid theorem/combinator may persist before scheduling checkpoint;
+no claim of atomic multi-operation kernel/agenda commit.
+Read-only gap_snapshot uses current prefix and existing contextual
+gap model; it does not certify results. Trusted single writer/local
+memory only, no hosted authorization or project membership API.
+Inventory and proof search are intentionally incomplete and use
+conservative dependencies; larger pools may exceed resource limits
+or synthesize a rejected candidate. No guarantee of improvement
+in real-world proof success from relevance ranking.
+
+Rejected strategies: permanent top-K selection can omit a needed
+bridge; trusting stored pointer bypasses quarantine; reusing old
+inventory after refresh hides new records; advancing on temporary
+kernel failure loses retry opportunity. Keep history and frozen
+inventory separate from proof truth. Exhaustion means only a finite
+search failed, never refutation.
+
+Evidence submitted: four test methods for automatic multi-record
+chain, restart, frozen inventory, deferred prefix limit, actual
+pinned kernel lifecycle, exact proof/dependency isolation, quarantine,
+read-only contextual diagnostics, atomic refresh failure and
+temporary replay failure. No local or new CI pass claimed.
+REC-F7c3 durable retrieval candidate submitted; proof-guided
+dependency minimization, dynamic premise expansion, context-aware
+schema retrieval, formal checkpoint refinement, held-out evaluation
+and dependent contexts remain open. REC-F4b/c2 and REC-F5/F6 remain
+open. Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 015 — Ω-REC-007c2: proof-guided contextual dependency reduction
+
+Main audited at dde92b65228bb22f3f68c80b9f7c8b763ab7c9de (#541/#542
+merged). #548 exact head fc5530f4630aa21dc12efbe6bca532226cec9acc
+passed run 46408689044 (Lean axioms, contextual retrieval lifecycle
+and previous regressions). #543/#547 were merged into parent research
+branches; their contextual files were still absent on main.
+Three-way comparison against #541 found exactly 12 contextual
+changed paths, none overlapping main edits. Main-based sync PR #550
+head 6252f9997872b86dceb8117e3b5d329331be9a4f copies exact verified
+blobs, preserves both parents and other main files. Fresh main-based
+CI pending. Stack this change on #550; no main mutation.
+
+Proposition: for a monotone feasibility predicate over sets of
+record IDs, if each one-element deletion of a feasible S is
+infeasible, no strict subset of S is feasible. For a strict subset
+T choose a in S minus T; T is included in S minus {a}, so feasibility
+would contradict the exact negative test. A failed exact deletion
+test persists under shrinking S by monotonicity. Two Lean candidate
+theorems (deletion_failure_persists, single_deletion_minimal).
+The actual contextual search is incomplete and can reject/defer
+candidates; its failures are NOT exact infeasibility oracles.
+No mathematical minimality certificate is inferred from the pass.
+Different deletion orders can produce different supports, and
+inclusion-minimal need not mean minimum cardinality.
+
+Implementation: opt-in minimize_records(context,proof) accepts a
+freshly replayed exact conditional proof with a direct term recipe
+or an existing apply recipe whose function is a checked independent
+closed contextual combinator for the ordered source propositions
+and local hypotheses. Recover the actual selected IDs from the
+recipe, not a caller-supplied success report. Try removing each
+original selected record once, retaining the reduction only after
+fresh construction through prove_with_records and exact replay
+of the new record and its source list. Original record immutable;
+failed trials preserve the incumbent. Return the last freshly
+replayed incumbent on budget/deferred search with separate
+optimization status, or no proof if final replay fails.
+max_trials optional (default finite original list length);
+Limits counts selection work and bounds each synthesis separately,
+max_replays per trial pool; no total transitive kernel bound.
+Direct selected-record reduction does not guarantee removal from
+the transitive dependency DAG. Other records may depend on a removed
+ID. The combinator and other valid intermediate records may persist.
+No global cardinality optimum or completeness claim.
+
+ContextualResearch.minimize explicitly optimizes the current pointer,
+appends a durable optimization observation, and updates the pointer
+only on a freshly checked result; failures leave pointer unchanged
+but step still requires replay. Existing step/ranking behavior
+unchanged. No new proof-admission path or hosted authorization API.
+The original search generation and inventory are preserved.
+
+Counterexamples: deleting database dependency edges without reproof
+breaks provenance; an unused direct record may remain a transitive
+dependency of a retained record; a failed search is not proof of
+necessity; a quarantined incumbent is not a usable fallback.
+Test fixture: two-step implication chain under local False and an
+unrelated verified rule. Remove the unrelated record, retain both
+chain records under this search strategy, check exact conditional
+goal and absence of assumption leakage, restart, quarantine removed
+source (reduced proof survives in this fixture), then quarantine
+retained source (reduced proof fails). Test simulated/actual kernel,
+deferred/trial limit, invalid incumbent and durable optimization
+history. Four new test methods and two Lean theorem candidates;
+no local or new combined CI pass claimed.
+
+Tab 2: REC-F7c4 direct dependency reduction and abstract local
+minimality criterion submitted. Exact feasibility oracle, transitive
+support optimization, automatic schema retrieval, dependent
+abstraction, concrete refinement and held-out strategy comparison
+remain open. Direct Tab 2 receipt unconfirmed. No novelty or
+Millennium theorem claim.
