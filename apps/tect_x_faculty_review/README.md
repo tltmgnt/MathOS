@@ -21,7 +21,7 @@ This is an **invitation-only academic collaboration prototype**, seeded directly
 You need Python **3.11 or later** and the two packages listed in `requirements.txt`.
 
 ```bash
-cd tectx_professor_review_app
+cd apps/tect_x_faculty_review
 python -m pip install -r requirements.txt
 python app.py init --email YOUR_EMAIL --name "Curriculum administrator"
 # Enter a unique password of 12 or more characters when prompted.
@@ -29,6 +29,23 @@ python app.py serve
 ```
 
 Visit **http://127.0.0.1:8765** and sign in. The database is created automatically at `data/review.sqlite3`; this is private local application state and is not included in the distributed ZIP.
+
+## Optional REMETHEON research inventory API (local only)
+
+From the repository root, after installing the app requirements and initializing
+its administrator as above, run:
+
+```sh
+python -m apps.tect_x_faculty_review.app serve --research-db /absolute/path/to/research.sqlite
+```
+
+Sign in locally, then open `/api/research/v1/status` in the same browser. This
+admin-only, read-only JSON endpoint reuses `mathos.research.local_workbench.snapshot`.
+It is disabled without `--research-db`; no client can choose the database path.
+It exposes aggregate stored record/task counts, not proof contents or a fresh
+kernel replay. Existing faculty review and standalone local workbench commands
+remain unchanged. This is a local integration slice, not a connection to the
+private hosted Site or authorization to expose it on the Internet.
 
 ### How expert participation works
 

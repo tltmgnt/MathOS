@@ -204,3 +204,63 @@ def test_invited_reviewer_cannot_access_admin_only_operations(setup_app):
     assert client.get('/api/audit-export').status_code==403
     assert post(client,'/api/assign',peer,{'claim_id':'lesson-meeting-1a','reviewer_id':peer['user']['id']}).status_code==403
     assert post(client,'/api/adjudicate',peer,{'claim_id':'lesson-meeting-1a','decision':'approve_teaching','rationale':'Attempt to impersonate administrator.'}).status_code==403
+
+
+def test_research_inventory_disabled_by_default(setup_app):
+    client, _, _ = setup_app
+    uri = '/api/research/v1/status'
+    assert client.get(uri).status_code == 401
+    sign_in(client, 'admin@example.org')
+    res = client.get(uri)
+    assert res.status_code == 503
+    assert res.headers['cache-control'] == 'private, no-store'
+
+
+def test_research_inventory_reuses_real_read_only_snapshot(setup_app, monkeypatch):
+    import sqlite3
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    from mathos.research.local_workbench import snapshot
+
+    _, review_db, _ = setup_app
+    research_db = review_db.with_name('research.sqlite3')
+    with sqlite3.connect(research_db) as con:
+        con.execute('CREATE TABLE theorem_record (id INTEGER PRIMARY KEY)')
+        con.execute('INSERT INTO theorem_record VALUES (1), (2)')
+        con.execute('CREATE TABLE acceleration_gap (proof TEXT)')
+        con.execute("INSERT INTO acceleration_gap VALUES (NULL), ('stored')")
+    expected = snapshot(research_db)
+    before = research_db.read_bytes()
+    uri = '/api/research/v1/status'
+    app = create_app(review_db, DEFAULT_SEED, SOURCE_DOCX, research_db=research_db)
+    with TestClient(app) as client:
+        assert client.get(uri).status_code == 401
+        admin = sign_in(client, 'admin@example.org')
+        res = client.get(uri)
+        assert res.status_code == 200
+        assert res.headers['cache-control'] == 'private, no-store'
+        assert res.json() == expected
+        assert res.json()['counts']['stored_theorem_records'] == 2
+        assert res.json()['counts']['tasks_with_stored_proof'] == 1
+        assert res.json()['counts']['quarantined_records'] is None
+        assert res.json()['fresh_kernel_replay'] is False
+        # A client-provided path must not select another database.
+        assert client.get(uri, params={'path': str(review_db)}).json() == expected
+        peer, _ = new_reviewer(client, admin, 'inventory-review@example.org', 'Reviewer')
+        assert client.get(uri).status_code == 403
+        assert post(client, '/api/logout', peer, {}).status_code == 200
+        assert client.get(uri).status_code == 401
+    assert research_db.read_bytes() == before
+
+
+def test_research_inventory_missing_database_fails_closed(setup_app, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    _, review_db, _ = setup_app
+    missing = review_db.with_name('missing.sqlite3')
+    app = create_app(review_db, DEFAULT_SEED, SOURCE_DOCX, research_db=missing)
+    with TestClient(app) as client:
+        sign_in(client, 'admin@example.org')
+        res = client.get('/api/research/v1/status')
+        assert res.status_code == 503
+        assert str(missing) not in res.text
+        assert res.headers['cache-control'] == 'private, no-store'
+    assert not missing.exists()
