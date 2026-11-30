@@ -20,8 +20,18 @@ def lean_list(value):
     raise ValueError("fixture must contain only nonnegative integers and lists/booleans")
 
 
-def fixture(graph, target):
-    ids = {key: i for i, key in enumerate(sorted(graph))}
+def fixture(graph, target, *, restrict=False):
+    original = analyze_recursive(graph, target)
+    if restrict:
+        # Independent worklist projection; whole graph already validated.
+        keep, pending = set(), [target]
+        while pending:
+            key = pending.pop()
+            if key not in keep:
+                keep.add(key)
+                pending.extend(d for route in graph[key].routes for d in route)
+        graph = {k: graph[k] for k in keep}
+    ids = {key: i for i, key in enumerate(sorted(graph, reverse=restrict))}
     seeds = [[] for _ in graph]
     routes = [[] for _ in graph]
     opens = []
@@ -33,9 +43,12 @@ def fixture(graph, target):
         elif claim.state == "established_external":
             seeds[i] = [[]]
         else:
-            routes[i] = [[ids[d] for d in r] for r in claim.routes]
+            routes[i] = [[ids[d] for d in (dict.fromkeys(r) if restrict else r)]
+                         for r in claim.routes]
     bound = sum(c.state == "derived" for c in graph.values())
-    family = analyze_recursive(graph, target)["minimal_completion_sets"]
+    family = original["minimal_completion_sets"]
+    if restrict and bound != original["productive_round_bound"]:
+        raise AssertionError("reachable derived bound mismatch")
     assignments = []
     expected = []
     for n in range(len(opens) + 1):
@@ -73,6 +86,13 @@ class ExecutableGapRefinementTests(unittest.TestCase):
                  "x": derived(("a", "a"), ("e",)), "y": derived(("x", "x"), ("y",))}
         checks.extend(fixture(graph, target) for target in ("e", "x", "y"))
         self.assertEqual(len(checks), 131)
+        for left, right in itertools.product(choices, repeat=2):
+            graph = {"a": Claim("a", "open"), "b": Claim("b", "open"),
+                     "x": derived(*(r + r for r in left)),
+                     "y": derived(*(r + r for r in right)),
+                     "unrelated": derived(("unrelated",))}
+            checks.extend(fixture(graph, target, restrict=True) for target in ("x", "y"))
+        self.assertEqual(len(checks), 259)
         source = Path(__file__).resolve().parents[1] / "formal" / "RecursiveGapPlanning.lean"
         with tempfile.TemporaryDirectory() as directory:
             generated = Path(directory) / "GapFixtureReplay.lean"
