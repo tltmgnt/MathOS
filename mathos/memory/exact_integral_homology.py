@@ -5,6 +5,9 @@ The incoming differential is transported into the integral kernel basis.
 This is exact Python replay, not a Lean kernel proof.
 """
 from fractions import Fraction
+import hashlib
+import json
+import sqlite3
 from mathos.memory import exact_simplicial_homology as simplicial
 
 
@@ -335,3 +338,80 @@ def verify_simplicial(faces,packet):
     if coefficient_check(dims,boundaries,packet,2)["betti"]!=simplicial.homology(faces)["invariants"]["betti"]:
         raise ValueError("binary simplicial cross-check failed")
     return result
+
+
+class IntegralLab:
+    """Durable exact chain candidates and replayed integral invariants."""
+    def __init__(self,path):
+        self.db = sqlite3.connect(path,timeout=30)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=FULL")
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS integral_task(
+            seq INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT UNIQUE NOT NULL,
+            data TEXT NOT NULL,packet TEXT);
+        CREATE TABLE IF NOT EXISTS integral_cursor(
+            id INTEGER PRIMARY KEY CHECK(id=1),factor INTEGER NOT NULL);
+        INSERT OR IGNORE INTO integral_cursor VALUES(1,2);
+        """)
+
+    def close(self):
+        self.db.close()
+
+    @staticmethod
+    def _id(raw):
+        return hashlib.sha256(("integral-chain-v1:"+raw).encode()).hexdigest()
+
+    def _insert(self,dims,matrices):
+        raw = simplicial._json({"dimensions":dims,"boundaries":matrices})
+        rid = self._id(raw)
+        self.db.execute("INSERT OR IGNORE INTO integral_task(id,data) VALUES(?,?)",(rid,raw))
+        return rid
+
+    def submit(self,dimensions,boundaries):
+        dims,matrices = validate_chain(dimensions,boundaries)
+        with self.db:
+            return self._insert(dims,matrices)
+
+    def submit_facets(self,facets):
+        return self.submit(*simplicial_chain(simplicial.complex_from_facets(facets)))
+
+    def expand(self):
+        """Enumerate a reviewed torsion family in positive homological degree.
+
+        C_2 -> C_1 is multiplication by m, C_0=0.
+        """
+        with self.db:
+            m = self.db.execute("SELECT factor FROM integral_cursor WHERE id=1").fetchone()[0]
+            rid = self._insert([0,1,1],[[],[],[[m]]])
+            self.db.execute("UPDATE integral_cursor SET factor=? WHERE id=1",(m+1,))
+        return rid
+
+    def _decode(self,rid,raw):
+        if self._id(raw)!=rid:
+            raise ValueError("integral candidate identity mismatch")
+        item = json.loads(raw)
+        if type(item) is not dict or set(item)!={"dimensions","boundaries"}:
+            raise ValueError("invalid integral candidate")
+        return validate_chain(item["dimensions"],item["boundaries"])
+
+    def step(self):
+        row = self.db.execute("SELECT id,data FROM integral_task WHERE packet IS NULL ORDER BY seq LIMIT 1").fetchone()
+        if row is None:
+            return {"status":"idle"}
+        rid,raw = row
+        dims,matrices = self._decode(rid,raw)
+        packet = integral_homology(dims,matrices)
+        verify_integral_homology(dims,matrices,packet)
+        with self.db:
+            self.db.execute("UPDATE integral_task SET packet=? WHERE id=?",(simplicial._json(packet),rid))
+        return {"status":"replayed","id":rid}
+
+    def result(self,rid):
+        row = self.db.execute("SELECT data,packet FROM integral_task WHERE id=?",(rid,)).fetchone()
+        if row is None:
+            return None
+        dims,matrices = self._decode(rid,row[0])
+        if row[1] is None:
+            return None
+        return verify_integral_homology(dims,matrices,json.loads(row[1]))
