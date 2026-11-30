@@ -1,4 +1,9 @@
 """Reviewed symbolic higher-structure obligations, exact kernel replay only."""
+import json
+import sqlite3
+
+from mathos.memory import mathlib_adapter as ml
+from mathos.memory import theorem_memory as tm
 from mathos.memory import kernel_category_discovery as cat
 from mathos.memory import kernel_universal_structures as u
 from mathos.memory import kernel_type_adjunctions as adj
@@ -197,3 +202,88 @@ def proof(graph,kind,levels):
 
 def admit(memory,kind,levels):
     return c.admit(memory,goal(kind,levels),recipe(kind,levels))
+
+
+class HigherCoherenceLab:
+    """Durable higher-structure schema frontier."""
+    def __init__(self,path,memory):
+        self.memory = memory
+        self.db = sqlite3.connect(path,timeout=30)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=FULL")
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS higher_coherence_task(
+            seq INTEGER PRIMARY KEY AUTOINCREMENT,kind TEXT NOT NULL,levels TEXT NOT NULL,
+            state TEXT NOT NULL DEFAULT 'pending',turns INTEGER NOT NULL DEFAULT 0,
+            proof TEXT,UNIQUE(kind,levels));
+        CREATE TABLE IF NOT EXISTS higher_coherence_cursor(
+            id INTEGER PRIMARY KEY CHECK(id=1),levels TEXT NOT NULL,
+            kind INTEGER NOT NULL,phase INTEGER NOT NULL);
+        """)
+        with self.db:
+            self.db.execute("INSERT OR IGNORE INTO higher_coherence_cursor VALUES (1,'[0,0,0]',0,0)")
+
+    def close(self):
+        self.db.close()
+
+    def _schedule(self,kind,levels):
+        goal(kind,levels)
+        self.db.execute("INSERT OR IGNORE INTO higher_coherence_task(kind,levels) VALUES (?,?)",
+                        (kind,tm._json(levels)))
+
+    def schedule(self,levels):
+        cat._levels(levels)
+        with self.db:
+            for kind in KINDS:
+                self._schedule(kind,levels)
+
+    def _expand(self):
+        raw,index = self.db.execute("SELECT levels,kind FROM higher_coherence_cursor WHERE id=1").fetchone()
+        levels = json.loads(raw)
+        kind = KINDS[index]
+        with self.db:
+            self._schedule(kind,levels)
+            nxt = index+1
+            cursor = levels
+            if nxt == len(KINDS):
+                cursor,nxt = u.next_levels(levels),0
+            self.db.execute("UPDATE higher_coherence_cursor SET levels=?,kind=? WHERE id=1",
+                            (tm._json(cursor),nxt))
+        return {"status":"proposed","construction":kind,"levels":levels}
+
+    def result(self,kind,levels):
+        expected = goal(kind,levels)
+        row = self.db.execute("SELECT state,proof FROM higher_coherence_task WHERE kind=? AND levels=?",
+                              (kind,tm._json(levels))).fetchone()
+        if row is None or row[0]!="proved":
+            return None
+        item = self.memory.replay(row[1])
+        if item["record"]["profile"]!=tm.MATHLIB_PROFILE or item["evidence"]["id"]!=ml.contract(expected)["id"]:
+            raise ValueError("higher coherence result proof mismatch")
+        return row[1]
+
+    def _work(self):
+        row = self.db.execute("SELECT seq,kind,levels FROM higher_coherence_task WHERE state='pending' ORDER BY turns+seq,seq LIMIT 1").fetchone()
+        if row is None:
+            return None
+        seq,kind,raw = row
+        levels = json.loads(raw)
+        rid = None
+        try:
+            rid = admit(self.memory,kind,levels)
+            state = "proved"
+        except tm.ReplayFailure as exc:
+            state = "pending" if exc.report.get("status") in ("deferred","unavailable") else "unresolved"
+        except ValueError:
+            state = "unresolved"
+        with self.db:
+            self.db.execute("UPDATE higher_coherence_task SET state=?,turns=turns+1,proof=? WHERE seq=?",
+                            (state,rid,seq))
+        return {"status":state,"construction":kind,"levels":levels,"proof":rid}
+
+    def step(self):
+        phase = self.db.execute("SELECT phase FROM higher_coherence_cursor WHERE id=1").fetchone()[0]
+        event = (self._work() or self._expand()) if phase else self._expand()
+        with self.db:
+            self.db.execute("UPDATE higher_coherence_cursor SET phase=? WHERE id=1",(1-phase,))
+        return event
