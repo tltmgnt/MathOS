@@ -427,3 +427,35 @@ refinement. REC-F5/F6b-d remain open at formal/independent-evaluation
 level. Direct Tab 2 receipt unconfirmed. Next: concrete insertion
 refinement and context-sensitive theorem obligations. No mathematical
 novelty or Millennium claim.
+
+## Cycle 006 — Ω-REC-006a: repair pinned Lean compatibility before refinement
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+PR #531 initial head ecccc4a47841411546c261d503de47bd19909919 failed
+workflow 46355114983. The Python recursive regressions passed. The
+kernel log at job 141637305581 shows unknown tactic at line 245
+(by_contra), then unsolved goals. finite_stabilization and dependent
+bounded_family_semantics printed sorryAx; the audit correctly failed.
+The seven other newly added theorem declarations printed no sorryAx.
+This is an elaboration failure, not a demonstrated counterexample to
+the mathematical proposition. Later residual, agenda and scheduler
+checks were skipped, not failed or passed on that head.
+
+Repair strategy: retain the exact theorem statements and replace the
+unavailable by_contra tactic with explicit applications of
+Classical.byContradiction. Construct the strict-growth witness directly
+using the negation of stability instead of relying on a quantified
+negation rewrite. No weakened assumptions, new axioms, sorry placeholders,
+or removal of the existing axiom audit. No runtime behavior changes.
+The new head requires full exact-head verification; local Lean unavailable.
+
+Mathematical proof obligation unchanged: if all potentially changing
+claims occur in xs, the tally cannot strictly increase for xs.length+1
+successive steps. Thus some stable round exists by xs.length, and the
+previous least-closure result implies the bound. The repair only changes
+proof elaboration. Explicitly preserve the failed run and diagnostic.
+
+REC-F2b and REC-F3b stay pending until corrected replay. REC-F4 concrete
+incremental insertion/refinement is deferred rather than stacked on
+a failed prerequisite. Tab 2 handoff remains via this ledger; direct
+receipt unconfirmed. No novelty or Millennium theorem claim.

@@ -242,19 +242,26 @@ theorem finite_stabilization {α : Type} (seed : α → Prop)
   classical
   have stable_exists : ∃ n, n ≤ xs.length ∧
       ∀ a, Grounded seed rule (n + 1) a → Grounded seed rule n a := by
-    by_contra hn
+    apply Classical.byContradiction
+    intro hn
     have grow : ∀ n, n ≤ xs.length →
         tally (Grounded seed rule n) xs < tally (Grounded seed rule (n + 1)) xs := by
       intro n hle
       have hn' : ¬ (∀ a, Grounded seed rule (n + 1) a → Grounded seed rule n a) :=
         fun hs => hn ⟨n, hle, hs⟩
-      obtain ⟨a, ha⟩ := Classical.not_forall.mp hn'
-      have hnext : Grounded seed rule (n + 1) a := by
-        by_contra hx
-        exact ha (fun h => False.elim (hx h))
-      have hnot : ¬ Grounded seed rule n a := fun hp => ha (fun _ => hp)
+      have witness : ∃ a, Grounded seed rule (n + 1) a ∧
+          ¬ Grounded seed rule n a := by
+        apply Classical.byContradiction
+        intro hw
+        apply hn'
+        intro a ha
+        apply Classical.byContradiction
+        intro hna
+        exact hw ⟨a, ha, hna⟩
+      obtain ⟨a, hnext, hnot⟩ := witness
       have hm : a ∈ xs := by
-        by_contra hmem
+        apply Classical.byContradiction
+        intro hmem
         exact hnot (outside a hmem n hnext)
       exact tally_strict _ _ xs (fun _ h => Or.inl h) ⟨a, hm, hnext, hnot⟩
     have lower : ∀ n, n ≤ xs.length + 1 → n ≤ tally (Grounded seed rule n) xs := by
