@@ -391,3 +391,9 @@ four active leases per store, one per job, max eight actions/300 seconds.
 No HTTP execution or scheduling loop. Private credential export; simulated
 kernel fixtures, no actual multi-host run. See docs/portfolio/PROJECT_WORKERS.md.
 No gate promoted, infrastructure provisioned or spending authorized.
+
+Cycle XVI update: repository activity merged #553 into #552's branch at
+eb0f0cbd272d5e67da1da52132b79fd58ea54227 (tree identical to #553 head), not main. #546 merged into main
+ba1fb7615531e4f1523c707c59aef9e6ab2ae99f. Retarget this candidate to #552
+and preserve the agenda merge ancestry. #549/#552 remain open; reconcile
+with current main before promotion. No independent acceptance inferred.
