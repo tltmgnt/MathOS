@@ -100,6 +100,11 @@ on:
       - 'formal/UnboundedQuartic.lean'
       - 'formal/QuarticBorelDense.lean'
       - 'formal/MultiscaleEffectiveRG.lean'
+      - 'formal/SpatialWilsonianRG.lean'
+      - 'mathos/research/spatial_fourier_rg.py'
+      - 'mathos/research/rg_counterterm_trajectory.py'
+      - 'tests/test_spatial_wilsonian_rg.py'
+      - 'docs/portfolio/SPATIAL_WILSONIAN_RG.md'
       - 'mathos/research/multiscale_block_rg.py'
       - 'mathos/research/gaussian_shell_rg.py'
       - 'tests/test_multiscale_effective_rg.py'
@@ -471,6 +476,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_unbounded_quartic.py' -v
       - run: python -m unittest discover -s tests -p 'test_quartic_borel_dense.py' -v
       - run: python -m unittest discover -s tests -p 'test_multiscale_effective_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_spatial_wilsonian_rg.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -979,3 +985,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/multiscale-effective-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/multiscale-effective-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay spatial Wilsonian RG contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/SpatialWilsonianRG.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"; then exit 1; fi
