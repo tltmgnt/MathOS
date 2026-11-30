@@ -1525,6 +1525,18 @@ The [categorical discovery laboratory](docs/portfolio/KERNEL_CATEGORY_DISCOVERY.
 adds reviewed function-category laws, product functor and naturality,
 binary products/coproducts and dependent products with exact kernel replay.
 
+The [universal structure laboratory](docs/portfolio/KERNEL_UNIVERSAL_STRUCTURES.md)
+adds equalizers, pullbacks, dependent diagram limits, quotient colimits,
+currying and covariant Yoneda element obligations with a resumable level frontier.
+
+The [symbolic adjunction laboratory](docs/portfolio/KERNEL_TYPE_ADJUNCTIONS.md)
+adds currying naturality, unit/counit triangles, reader monad and product
+comonad laws, hom equivalence and abstract conditional triangle identities.
+
+The [higher coherence laboratory](docs/portfolio/KERNEL_HIGHER_COHERENCE.md)
+generates reader Kleisli and algebra morphism laws, state monad equations,
+local horizontal interchange and cartesian product pentagon/triangle obligations.
+
 The [adjunction and Yoneda laboratory](docs/portfolio/KERNEL_ADJUNCTION_THEORY.md)
 discovers finite adjoint functors with unit, counit and triangle
 obligations, constructs induced monads and comonads, and assembles
@@ -1954,3 +1966,5 @@ separately tracked blockers. No open conjecture is certified.
 ## TECT-X: preliminary Selmer-infinitude manuscript (submission blocked)
 
 The [preliminary LaTeX note](docs/research/papers/TECT_X_NONISOTRIVIAL_SELMER_PRELIMINARY.tex) audits exact rank-lower-bound certificates in a nonisotrivial elliptic family and an **elementary conditional** average-size implication. It does **not** prove infinitely many 2-Selmer-dimension-three fibers. The three underlying points and Pell-type family are already in Patel--Chakraborty--Chattopadhyay (2026, [published DOI](https://doi.org/10.21136/CMJ.2026.0080-26)); they are not claimed as new. See the [explicit missing proof obligations](docs/research/papers/TECT_X_SELMER_INFINITUDE_PROOF_OBLIGATIONS.md), [publication readiness audit](docs/research/papers/TECT_X_PUBLICATION_READINESS.md), and [machine-readable blocked gate](docs/research/papers/TECT_X_SUBMISSION_STATUS.v1.json). Neither software tests nor a successful LaTeX build constitute independent mathematical proof review.
+
+- [Split binary rank certificates and formal refinement](docs/portfolio/RANK_FACTORIZATION.md): exact GF(2) factorization and Lean matrix-equation replay.

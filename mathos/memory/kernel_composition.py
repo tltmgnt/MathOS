@@ -109,6 +109,18 @@ def dependencies(recipe):
         from mathos.memory.kernel_category_discovery import goal
         goal(recipe["construction"],recipe["levels"])
         ids=[]
+    elif rule=="universal_structure" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_universal_structures import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
+    elif rule=="type_adjunction" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_type_adjunctions import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
+    elif rule=="higher_coherence" and set(recipe)=={"kind","rule","construction","levels"}:
+        from mathos.memory.kernel_higher_coherence import goal
+        goal(recipe["construction"],recipe["levels"])
+        ids=[]
     elif rule=="adjunction_finite" and set(recipe)=={"kind","rule","task","subject","arguments"}:
         from mathos.memory.kernel_adjunction_theory import requirements, goal
         parts=requirements(recipe["task"],recipe["subject"])
@@ -292,6 +304,15 @@ def _proof(graph,recipe,names,bodies):
         return proof(graph,recipe["property"],*recipe["levels"])
     if rule=="categorical_construction":
         from mathos.memory.kernel_category_discovery import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
+    if rule=="universal_structure":
+        from mathos.memory.kernel_universal_structures import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
+    if rule=="type_adjunction":
+        from mathos.memory.kernel_type_adjunctions import proof
+        return proof(graph,recipe["construction"],recipe["levels"])
+    if rule=="higher_coherence":
+        from mathos.memory.kernel_higher_coherence import proof
         return proof(graph,recipe["construction"],recipe["levels"])
     if rule=="adjunction_finite":
         from mathos.memory.kernel_adjunction_theory import proof
