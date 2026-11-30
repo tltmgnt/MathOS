@@ -1230,6 +1230,10 @@ The [higher coherence laboratory](docs/portfolio/KERNEL_HIGHER_COHERENCE.md)
 generates reader Kleisli and algebra morphism laws, state monad equations,
 local horizontal interchange and cartesian product pentagon/triangle obligations.
 
+The [homological structure laboratory](docs/portfolio/KERNEL_HOMOLOGICAL_STRUCTURES.md)
+generates local chain-complex and cycle maps, exactness and contracting
+homotopy laws, boundary quotient factorization and induced homology maps.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
