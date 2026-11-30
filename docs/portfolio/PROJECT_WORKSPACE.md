@@ -41,3 +41,7 @@ OIDC/MFA, account lifecycle, service tokens, project-scoped execution or
 tenant isolation is asserted. Independent review must test browser project
 switching, session replacement, revoke/refresh, stale async responses,
 keyboard navigation and accessibility, as well as separate-store recovery.
+
+
+A separate stacked candidate adds an operator-controlled [project replay queue](PROJECT_REPLAY.md).
+The browser remains read-only for mathematical operations; API submission does not execute.

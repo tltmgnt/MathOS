@@ -103,3 +103,11 @@ production identity, isolation, TLS and recovery remain required.
 
 Project workspace uses session-bound API reads and admin+CSRF membership changes.
 See [project workspace](../../docs/portfolio/PROJECT_WORKSPACE.md).
+
+
+## Project replay queue candidate
+
+See [local project replay](../../docs/portfolio/PROJECT_REPLAY.md). A pending
+request is not execution authority. Local operator approval, current grant
+sequence, project binding, one running request and existing bounded replay
+are required. No HTTP execution, remote worker assignment or proof admission.

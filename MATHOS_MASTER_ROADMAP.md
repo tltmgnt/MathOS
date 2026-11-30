@@ -334,3 +334,22 @@ main-based combined review of #546 plus the workspace; both source heads
 remain ancestral and all newer main research files are preserved. No independent
 acceptance inferred from merges. Fresh combined CI is required; #544 remains
 separate. No gate promoted.
+
+
+## Integration cycle XIV — controlled project replay queue
+
+Main dde92b65228bb22f3f68c80b9f7c8b763ab7c9de unprotected. #549 exact head
+0bae52dd62314b27f0e4c365fddc222432c9de90: 12/14 reported CI successes including faculty 46409291427,
+two TOPO-406 runs pending, no submitted independent reviews. #544/#546
+heads updated by repository activity; previous CI is not current-head
+acceptance. #550 research synchronization remains separate. Stack this
+candidate on #549 for review; no gate promotion.
+
+Project-member CSRF replay submission, persisted scoped queue, 900-second
+pending expiry, max 16 pending, single running per review DB, owner/current
+grant receipt lookup and cancellation. Local explicitly approved runner
+rechecks binding/grant before and after existing bounded read-only replay;
+revocation invalidates publication, no automatic retry or proof admission.
+See docs/portfolio/PROJECT_REPLAY.md. Queue tests use real sessions/stores
+and a mocked execution adapter; independent exact replay integration pending.
+No remote workers, new providers, hosting or spending.
