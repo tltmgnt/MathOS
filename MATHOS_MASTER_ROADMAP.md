@@ -222,3 +222,28 @@ See [local replay](docs/portfolio/LOCAL_REPLAY.md). Separate UI navigation,
 receipt review/persistence, project ACL, external resource isolation and
 concurrency control remain future work. Tests and current-main compatibility
 require independent Tab 2 acceptance. No provider activation or deployment.
+
+
+## Integration cycle V — Scholar local study preview
+
+Main observed e2b3eedfb7591202ade2c807f4493c010c54ce9b, unchanged.
+#525 18/19 reported CI successes, one running; #528 16/16 and #530
+18/18 passed; no recorded independent Tab 2 acceptance established for
+these drafts. No implicit integration. #526/#527/#529 research stack is
+separate. Exact-main required Mathlib and competitive-gaps runs remain
+absent. No acceptance gate promoted.
+
+Proposed independent Scholar slice: reuse the existing six-week/12-lesson
+faculty curriculum and original companion workbook; expose instructional
+content only for current teaching-approved rounds with recorded editorial
+decision and two distinct positive reviews. Separate workbook status from
+lesson approval; preserve original DOCX source and math-scope warnings.
+Authenticated self-study completion in a separate learner table bound to
+user/lesson/round/content digest, private no-store responses and CSRF on
+writes. No grades, credentials, theorem admission, separate student role,
+public enrollment or adaptive tutor. Initially no approved lessons in a
+fresh seed, correctly shown as unavailable. Existing faculty roles and
+review controls unchanged. See apps/tect_x_faculty_review/SCHOLAR.md.
+Fresh CI, browser/privacy review and independent acceptance required.
+Next prioritize product-branch reconciliation and operator-reviewed
+approval before adding hosted or distributed service scope.
