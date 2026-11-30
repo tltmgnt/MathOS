@@ -1100,3 +1100,6 @@ jobs:
 
       - name: Replay induced homology maps and persistent ranks
         run: python -m unittest discover -s tests -p 'test_exact_induced_homology.py' -v
+
+      - name: Replay cohomology ring products and pullbacks
+        run: python -m unittest discover -s tests -p 'test_exact_cohomology_rings.py' -v
