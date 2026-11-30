@@ -271,3 +271,21 @@ operator approval, then current-main checks. Never close source drafts until
 the accepted combined scope is actually merged and verified. Main remains
 unprotected and required exact-main Mathlib/competitive-gaps checks absent.
 No gate closure, provider activation, external deployment or research merge.
+
+
+## Integration cycle XI — encrypted envelope transport
+
+Main observed 43464bc995cfdf33ca88582bd1802c70b86895fe, unprotected, rulesets empty.
+#542 local staging draft 6/13 reported successful CI, including faculty
+review [46399501482](https://github.com/tltmgnt/MathOS/actions/runs/46399501482);
+remaining runs pending, no independent review. #541/#543 are separate
+research stack drafts, not included. No release gate promoted.
+
+Main-based private one-shot TLS 1.3 file transfer, explicit CA and mutual
+leaf pins, server hostname verification, exact expected raw digest, 1 MiB
+cap, 30-second socket deadline, explicit private IPv4 and approval, exclusive
+publication. Existing managed HMAC leases, supervisor and central replay
+unchanged; no transport proof admission, provisioning or remote execution.
+Actual loopback TLS tests in existing competitive CI; no two-host acceptance,
+production PKI, OIDC/MFA, project ACL, service isolation, external hosting or
+paid work claimed. See docs/portfolio/ENVELOPE_TRANSPORT.md.
