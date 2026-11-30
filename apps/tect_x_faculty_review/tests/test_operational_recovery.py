@@ -43,6 +43,8 @@ def test_review_restore_revokes_old_credentials_and_preserves_rows(tmp_path,reco
     receipt=recovery.restore(bundle,dest,"review")
     assert receipt["source_sha256"]==manifest["sha256"]
     assert receipt["sessions_revoked"]==1 and receipt["unused_invitations_revoked"]==1
+    assert receipt["resume_authorized"] is False
+    assert receipt["post_snapshot_revocation_reconciliation_required"] is True
     assert src.read_bytes()==before
     assert recovery._digest(bundle/"database.sqlite")[0]==manifest["sha256"]
     assert stat.S_IMODE(dest.stat().st_mode)==0o600
@@ -83,6 +85,8 @@ def test_research_wal_snapshot_and_tamper_rejection(tmp_path,recovery):
     receipt=recovery.restore(bundle,dest,"research")
     assert receipt["restored_sha256"]==body["sha256"]
     assert receipt["fresh_kernel_replay"] is False
+    assert receipt["worker_key_rotation_required"] is True
+    assert receipt["resume_authorized"] is False
     with sqlite3.connect(dest) as db:
         assert db.execute("SELECT id FROM theorem_record").fetchone()[0]==rid
         assert db.execute("SELECT id FROM theorem_quarantine").fetchone()[0]==rid

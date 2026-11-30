@@ -33,6 +33,18 @@ reissued. User, claim, review, decision and optional Scholar records remain.
 Research restore preserves the backup bytes, including quarantine records;
 mathematical replay is separate and required before a proof claim.
 
+**Do not resume services solely because a restore receipt is successful.**
+A restored snapshot can roll back later quarantines, account/password changes,
+review withdrawals, and consumed worker nonces. Independently reconcile all
+post-snapshot revocations and quarantine/withdrawal history before use. Keep
+research workers stopped; revoke/rotate all old worker signing keys and discard
+outstanding pre-restore envelopes before issuing new tasks. The restored file
+intentionally preserves research bytes, so it cannot itself invalidate old
+worker credentials. For review recovery, reconcile account removal/password
+changes and reset credentials as necessary. If the later history is unavailable,
+keep the recovered system isolated and unresolved. Receipts explicitly report
+that resumption is not authorized.
+
 A manifest digest is not a signature or protection against a malicious
 operator. The backup is unencrypted by this utility; use separately managed
 encrypted storage, retention, permissions and off-host encrypted copies as

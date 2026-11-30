@@ -185,6 +185,9 @@ def restore(bundle,destination,kind):
                 "foreign_keys_checked":True,"sessions_revoked":revoked_sessions,
                 "unused_invitations_revoked":revoked_invitations,
                 "fresh_kernel_replay":False,"independent_review":False,
+                "resume_authorized":False,
+                "worker_key_rotation_required":kind=="research",
+                "post_snapshot_revocation_reconciliation_required":True,
                 "scope":"new local file; not a production recovery attestation"}
     except BaseException:
         if created:
