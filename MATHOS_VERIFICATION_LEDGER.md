@@ -12,7 +12,7 @@ Status: first assurance pass; NOT a release approval, external peer review, or f
 - Local git clone failed DNS; Lean/lake/elan unavailable. GitHub connector provided exact files and PR/job metadata. No independent pinned kernel run, full repository test run, or externally attested runner.
 - Initial branch create transport error; verified branch absent, retry succeeded.
 - Local source snapshot matched Git blob via git hash-object. New four-test suite independently checked 689 binary matrices (all 0..3 x 0..3), dense multiplication and image enumeration; single-bit mutations of all 2x2 generated certificates; malformed types/shapes and substituted inputs; weakened witness counterexamples. Four tests passed, no false acceptances found within tested cases. Runtime ~0.032s, not a comparative benchmark.
-- Tests committed a83f6bb1603754034c3de36c1a8e84459f7e5149. Candidate Lean image/coordinate lemmas committed 462bd2aa498a546ebd2cd379ba15a8d4cdd79a8d; not compiled.
+- Tests committed a83f6bb1603754034c3de36c1a8e84459f7e5149. Candidate Lean image/coordinate lemmas committed 462bd2aa498a546ebd2cd379ba15a8d4cdd79a8d, reverse inclusion associativity corrected in 18d979f86cd634d35623bb2c79e42eb96989c139; not compiled. Candidate exact named proposition substitution and forbidden-axiom/ sorryAx rejection suite committed 44a5464747757bb092344d150479f45904991180; not executed.
 
 ## Claim status vocabulary
 
@@ -72,6 +72,8 @@ Reproduction (on trusted disposable runner, at exact assurance commit):
 
     python -m unittest discover -s tests -p test_assurance_rank.py -v
     python -m unittest discover -s tests -p test_rank_factorization.py -v
+    # With MATHOS_MATHLIB_ROOT set, require all three kernel assurance tests (no skips):
+    python -m unittest discover -s tests -p test_assurance_rank_kernel.py -v
     # Set MATHOS_MATHLIB_ROOT to verified Mathlib checkout, then rerun rank tests.
     # From that checkout:
     lake env lean -DwarningAsError=true /absolute/path/to/MathOS/formal/assurance/RankRefinement.lean
@@ -87,3 +89,10 @@ Also run existing TECT-X typed-argument gate and adversarial dependency/evidence
 The mathematical constructions are classical; compare Emily Riehl, Category Theory in Context (2016), and Allen Hatcher, Algebraic Topology (2002), including homology, cup products, Bockstein and Steenrod operations. No mathematical-literature novelty established; potential software/assurance methodology contribution requires systematic related-work search, native benchmark comparisons, reproducibility and independent human review. No publication claim of general formal verification, breakthrough, or external validation.
 
 Scope limit: targeted categorical/rank/topology PRs and selected source paths inspected, not exhaustive audit of all MathOS mathematical/physics PRs or TECT-X infrastructure. Further audit is required. No product-wide assurance or mathematical defect closure claimed.
+
+## Handoff
+
+- Tab 1 mathematical obligations: https://github.com/tltmgnt/MathOS/issues/523
+- Tab 3 integration and evidence obligations: https://github.com/tltmgnt/MathOS/issues/524
+
+Issues are repository handoffs; no direct access to other chat tabs and no assertion of their receipt or resolution.
