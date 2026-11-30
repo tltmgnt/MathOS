@@ -1238,6 +1238,11 @@ The [exact simplicial homology laboratory](docs/portfolio/EXACT_SIMPLICIAL_HOMOL
 checks signed boundaries, binary rank certificates, cycle representatives,
 Betti and cohomology dimensions, and persistent intervals with exact Python replay.
 
+The [exact integral homology laboratory](docs/portfolio/EXACT_INTEGRAL_HOMOLOGY.md)
+replays unimodular Smith certificates, transports incoming boundaries into
+integral kernel bases, discovers free and torsion invariant factors, and
+cross-checks rational and prime-field dimensions.
+
 ## Millennium Ω research assurance (proposed implementation)
 
 The [Millennium Ω framework](docs/millennium-omega/README.md) adds seven explicit research engine adapters, six deterministic Ω agent stages, TECT research-status governance, scoped Lean 4/Coq policy examples, adversarial tests and a dedicated CI workflow. It reuses the existing seven-track MathOS probes and proof-obligation register rather than claiming new Millennium proofs.
@@ -1650,3 +1655,5 @@ separately tracked blockers. No open conjecture is certified.
 The [preliminary LaTeX note](docs/research/papers/TECT_X_NONISOTRIVIAL_SELMER_PRELIMINARY.tex) audits exact rank-lower-bound certificates in a nonisotrivial elliptic family and an **elementary conditional** average-size implication. It does **not** prove infinitely many 2-Selmer-dimension-three fibers. The three underlying points and Pell-type family are already in Patel--Chakraborty--Chattopadhyay (2026, [published DOI](https://doi.org/10.21136/CMJ.2026.0080-26)); they are not claimed as new. See the [explicit missing proof obligations](docs/research/papers/TECT_X_SELMER_INFINITUDE_PROOF_OBLIGATIONS.md), [publication readiness audit](docs/research/papers/TECT_X_PUBLICATION_READINESS.md), and [machine-readable blocked gate](docs/research/papers/TECT_X_SUBMISSION_STATUS.v1.json). Neither software tests nor a successful LaTeX build constitute independent mathematical proof review.
 
 - [Exact induced simplicial homology maps and persistent ranks](docs/portfolio/EXACT_INDUCED_HOMOLOGY.md): finite F2 quotient-coordinate certificates, composition and exhaustive vertex-map discovery.
+
+- [Integral Smith basis refinement](docs/portfolio/SMITH_BASIS_REFINEMENT.md): explicit unimodular witnesses, integral cycle coordinates, boundary lifts and Lean transport replay.
