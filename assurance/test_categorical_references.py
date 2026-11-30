@@ -5,6 +5,7 @@ Mathlib. Do not interpret skips as evidence. References intentionally use
 ordinary named binders/Lean syntax rather than the production graph builder.
 """
 import copy
+import hashlib
 import os
 from pathlib import Path
 import tempfile
@@ -18,6 +19,23 @@ from mathos.memory import mathlib_adapter as ml
 from mathos.research.lean_first import _parse_axioms
 
 LEVELS = [0, 1, 2]
+SOURCE_BLOBS = {
+    "kernel_universal_structures.py": "85bd9d72a5de2255d5b7904b9899890e8c081cde",
+    "kernel_type_adjunctions.py": "9da64a85b28c8e7f1d1e3b1015f45d6d5b40f178",
+    "kernel_higher_coherence.py": "93277c4b103eacccf8d394d9e6952af8e22598d1",
+    "universal_ir.py": "bce644d24412ddac6f048678151b5f9b8a089b83",
+    "mathlib_adapter.py": "ff1e60f4b0215dd8c9e0ed3e951fe4fab0007c49",
+    "kernel_composition.py": "0b5857a066165e9a5d08161775aa9b9af6b05f1c",
+}
+
+
+def assert_source_identities(test):
+    root = Path(ml.__file__).resolve().parent
+    for name, expected in SOURCE_BLOBS.items():
+        raw = (root / name).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        test.assertEqual(blob, expected, "source identity changed: " + name)
+
 
 # These are exact reference specifications at the reviewed explicit levels.
 # Definitions are reducible so rfl must check the generated proposition itself.
@@ -120,6 +138,7 @@ def Reference : Prop :=
 
 class CategoricalRecipeControls(unittest.TestCase):
     def test_all_twenty_exact_binding_and_substitution(self):
+        assert_source_identities(self)
         ids = set()
         for mod in (u, a, h):
             for kind in mod.KINDS:
@@ -159,6 +178,7 @@ class CategoricalReferenceKernel(unittest.TestCase):
         return result
 
     def source(self, kind):
+        assert_source_identities(self)
         mod = next(m for m in (u,a,h) if kind in m.KINDS)
         graph = mod.goal(kind, LEVELS)
         goal = ml.contract(graph)["goal"]
