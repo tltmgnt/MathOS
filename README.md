@@ -1652,3 +1652,5 @@ The [preliminary LaTeX note](docs/research/papers/TECT_X_NONISOTRIVIAL_SELMER_PR
 - [Exact induced simplicial homology maps and persistent ranks](docs/portfolio/EXACT_INDUCED_HOMOLOGY.md): finite F2 quotient-coordinate certificates, composition and exhaustive vertex-map discovery.
 
 - [Exact cohomology rings and persistent pullbacks](docs/portfolio/EXACT_COHOMOLOGY_RINGS.md): F2 Alexander-Whitney products, quotient witnesses and contravariant ring maps.
+
+- [Exact cohomology operations](docs/portfolio/EXACT_COHOMOLOGY_OPERATIONS.md): finite mod-two higher cups, Steenrod squares, Bockstein and ordered naturality certificates.
