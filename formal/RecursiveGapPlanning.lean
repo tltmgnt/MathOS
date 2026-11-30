@@ -755,7 +755,13 @@ theorem premiseExec_covers (f : Nat → ExecFamily) (ps : List Nat) (s : Nat →
     · intro _ p hp
       simp at hp
     · intro _
-      exact (covers_decode _ _).mpr ⟨[], by simp, by simp [Included, LeafSet]⟩
+      change Covers (Decode ([[]] : ExecFamily)) s
+      apply (covers_decode ([[]] : ExecFamily) s).mpr
+      refine ⟨[], ?_, ?_⟩
+      · exact List.mem_cons.mpr (Or.inl rfl)
+      · intro a ha
+        change a ∈ ([] : List Nat) at ha
+        simp at ha
   | cons p ps ih =>
     change Covers (Decode (joinExec (f p) (premiseExec f ps))) s ↔ _
     rw [joinExec_covers, ih]

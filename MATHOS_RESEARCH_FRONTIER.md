@@ -592,3 +592,18 @@ evaluation remain open. Direct Tab 2 receipt unconfirmed.
 Next: formal graph translation and executable reference differential
 assurance before contextual hypothesis work. No novelty or Millennium
 claim.
+
+### Cycle 009 correction on executable-round sibling #536
+
+Initial workflow 46356440223 completed with failure at
+d809209f05e0a89e571d5afe4ace87d4fb9dcd99. Job 141641516028
+reported "simp made no progress" at line 758 of premiseExec_covers.
+The empty-conjunction witness was implicit. Eleven new declarations
+printed no sorryAx; premiseExec_covers and its three dependents
+reported sorryAx. The cross-language fixture stage was not reached.
+Repair: explicitly change the goal to coverage of the singleton
+empty requirement, provide its membership witness and eliminate
+impossible membership in the empty list. No theorem statement,
+executable definition, or axiom gate changed. Exact-head CI pending.
+The independent graph-translation sibling #537 is based on verified
+#534, not this failed head. Reconcile only after fresh verification.
