@@ -77,8 +77,39 @@ async function showDetail(id){
       detail.append(card);
     }
     if(!data.direct_dependencies.length)line(detail,'Direct dependencies','None stored');
+    addReplayPlan(id, generation);
   }catch(err){if(generation===detailGeneration)detailStatus.textContent='Evidence unavailable: '+err.message;}
 }
 reload.addEventListener('click',()=>{++detailGeneration;detail.replaceChildren();detailStatus.textContent='Choose a stored record.';page();});
 next.addEventListener('click',()=>{if(cursor)page(cursor);});
 page();
+
+/* Request creation only. No execution, proof admission, or receipt import. */
+function addReplayPlan(id,generation){
+  const section=document.createElement('section');section.className='card';detail.append(section);
+  line(section,'Replay','Creates a request for an explicit local operator run. No proof execution starts.');
+  const button=document.createElement('button');button.type='button';button.className='btn outline';
+  button.textContent='Download local replay request';section.append(button);
+  const status=document.createElement('p');status.setAttribute('role','status');section.append(status);
+  button.addEventListener('click',async()=>{
+    if(generation!==detailGeneration)return;
+    button.disabled=true;status.textContent='Preparing request…';
+    try{
+      const me=await read('/api/me');
+      if(generation!==detailGeneration)return;
+      if(!me.signed_in||me.user?.role!=='admin'||!me.csrf)throw Error('Administrator sign-in required');
+      const res=await fetch('/api/research/v1/replay-requests/'+encodeURIComponent(id),{
+        method:'POST',credentials:'same-origin',cache:'no-store',headers:{'X-CSRF-Token':me.csrf}});
+      if(!res.ok)throw Error('HTTP '+res.status);
+      const data=await res.json();
+      if(generation!==detailGeneration)return;
+      if(data.execution_started!==false||data.operator_approval_required!==true||
+         data.request?.body?.record_id!==id||!isId(data.request?.request_id))throw Error('Unexpected plan');
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data.request,null,2)+'\n'],{type:'application/json'}));
+      const link=document.createElement('a');link.href=url;link.download='mathos-replay-request-'+id.slice(0,12)+'.json';
+      section.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      status.textContent='Request created. Run only with explicit local operator approval; no execution has started.';
+    }catch(err){if(generation===detailGeneration)status.textContent='Request unavailable: '+err.message;}
+    finally{if(generation===detailGeneration)button.disabled=false;}
+  });
+}

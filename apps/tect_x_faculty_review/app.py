@@ -289,9 +289,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path == "/scholar" or request.url.path.startswith("/api/scholar/v1/"):
-            response.headers["Cache-Control"] = "private, no-store"
-        if request.url.path in ("/api/research/v1/status", "/api/research/v1/history"):
+        if (request.url.path.startswith(("/api/research/v1/", "/api/scholar/v1/"))
+                or request.url.path in ("/research/evidence", "/scholar")):
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"

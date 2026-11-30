@@ -71,3 +71,11 @@ and restores to a new path, revoking old sessions and unused invitations
 for review databases. It is not encrypted backup automation, a production
 recovery drill, or authorization to expose the service. Independent testing
 and operator-managed encrypted storage/retention remain required.
+
+Combined candidate: research inventory/history/evidence and replay request
+creation require administrator authorization. Replay creation additionally
+requires CSRF; no HTTP handler runs a mathematical subprocess. Scholar is
+session-bound, revision-aware self-study and not part of the faculty audit
+export. The optional research database requires loopback CLI binding.
+No public exposure, reverse proxy or alternate ASGI launcher is authorized;
+browser, privacy, OS isolation and independent security review remain open.

@@ -433,3 +433,52 @@ def test_scholar_approval_private_progress_and_revision(setup_app):
         admin=sign_in(reopened,'admin@example.org')
         assert reopened.get(uri).json()['available_lessons']==0
         assert post(reopened,completion,admin,payload).status_code==409
+
+def test_combined_product_routes_preserve_boundaries(setup_app, monkeypatch):
+    import sqlite3
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
+    from unittest.mock import patch
+    from mathos.memory.theorem_memory import TheoremMemory
+    from mathos.memory.universal_ir import obligation
+    _, review_db, _ = setup_app
+    research = review_db.with_name("combined.sqlite")
+    goal = {"nodes":[{"op":"const","name":"True"}],"root":0}
+    term = {"nodes":[{"op":"const","name":"True.intro"}],"root":0}
+    with patch("mathos.memory.general_theorem.check",side_effect=lambda graph,**kw:
+               {**obligation(graph),"status":"kernel_checked"}):
+        mem=TheoremMemory(research)
+        rid=mem.admit(goal,{"kind":"term","term":term})
+        mem.close()
+    before=research.read_bytes()
+    status="/api/research/v1/status"
+    history="/api/research/v1/history"
+    evidence="/api/research/v1/evidence"
+    replay="/api/research/v1/replay-requests/"+rid
+    scholar="/api/scholar/v1/course"
+    with TestClient(create_app(review_db,DEFAULT_SEED,SOURCE_DOCX,research_db=research)) as client:
+        for path in (status,history,evidence,scholar,"/research/evidence","/scholar"):
+            assert client.get(path).status_code==401
+        admin=sign_in(client,"admin@example.org")
+        assert client.get(status).json()["counts"]["stored_theorem_records"]==1
+        assert client.get(history).json()["history_initialized"] is False
+        item=client.get(evidence+"/"+rid).json()
+        assert item["record"]["record_id"]==rid and not item["fresh_kernel_replay"]
+        assert client.post(replay).status_code==403
+        with patch("mathos.research.local_replay.subprocess.Popen",side_effect=AssertionError("HTTP must never execute")):
+            plan=post(client,replay,admin,{}).json()
+        assert plan["request"]["body"]["record_id"]==rid
+        assert plan["request"]["body"]["goal_id"]==item["record"]["goal_id"]
+        assert plan["execution_started"] is False
+        assert client.get(scholar).json()["available_lessons"]==0
+        for path in (status,history,evidence,scholar,"/research/evidence","/scholar"):
+            res=client.get(path)
+            assert res.status_code==200 and res.headers["cache-control"]=="private, no-store"
+        peer,_=new_reviewer(client,admin,"combined-reviewer@example.org","Combined reviewer")
+        for path in (status,history,evidence,evidence+"/"+rid,"/research/evidence"):
+            assert client.get(path).status_code==403
+        assert post(client,replay,peer,{}).status_code==403
+        assert client.get(scholar).status_code==200
+        assert client.get("/scholar").status_code==200
+        assert post(client,"/api/logout",peer,{}).status_code==200
+        assert client.get(scholar).status_code==401
+    assert research.read_bytes()==before

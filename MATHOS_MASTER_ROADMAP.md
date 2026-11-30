@@ -247,3 +247,27 @@ review controls unchanged. See apps/tect_x_faculty_review/SCHOLAR.md.
 Fresh CI, browser/privacy review and independent acceptance required.
 Next prioritize product-branch reconciliation and operator-reviewed
 approval before adding hosted or distributed service scope.
+
+## Integration cycle VI — combined product review candidate
+
+Baseline remains e2b3eedfb7591202ade2c807f4493c010c54ce9b. All four source drafts remain open; no independent
+Tab 2 review receipt returned. No mathematical research branch is included.
+Source heads and reported CI at audit:
+
+| PR | Exact source head | Reported passing / total |
+| --- | --- | --- |
+| #525 | 94830fef0fd3003734778b1b26eb9c3ddc75c19c | 18/19 |
+| #528 | 9421d126f962f7fc0156c33939c0120ef41d104c | 16/16 |
+| #530 | 4dd6b34dac2165b9d0366752db379041b1a90a68 | 18/18 |
+| #532 | 020af43ff14876f97ec9e990177c6e57583102b7 | 11/13 |
+
+This is a reconciliation for review only, not an approved integration or
+substitute for individual assurance. Preserve all original PRs and histories.
+Shared app routes, middleware, tests and roadmap manually reconciled; all
+nonoverlapping source additions retained. Add shared navigation, evidence-to-
+replay request download (no execution), and cross-slice regression. Require
+fresh exact-head combined CI, independent per-slice and combined review,
+operator approval, then current-main checks. Never close source drafts until
+the accepted combined scope is actually merged and verified. Main remains
+unprotected and required exact-main Mathlib/competitive-gaps checks absent.
+No gate closure, provider activation, external deployment or research merge.

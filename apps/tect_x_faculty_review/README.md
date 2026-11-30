@@ -120,3 +120,13 @@ journal does not store them. A missing journal is distinct from an empty page.
 The CLI refuses a non-loopback bind when a research DB is configured. Do not
 proxy or deploy these previews externally. No browser storage, provider call,
 write or replay is performed by these views.
+
+## REMETHEON local integrated review candidate
+
+After local sign-in, the sidebar provides Research and Chronicle for admins,
+Evidence & replay plans for admins, and Scholar for signed-in accounts.
+The evidence page can download a local replay request. It does not start Lean,
+run a queue, or import a receipt. Follow [the operator replay protocol](../../docs/portfolio/LOCAL_REPLAY.md).
+Scholar remains governed by current faculty approvals. See [Scholar](SCHOLAR.md),
+[evidence inspector](EVIDENCE_INSPECTOR.md), and [integration handoff](INTEGRATION_REVIEW.md).
+These are local previews pending independent approval, not a hosted release.

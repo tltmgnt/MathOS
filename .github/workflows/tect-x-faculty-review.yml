@@ -6,6 +6,9 @@ on:
       - 'apps/tect_x_faculty_review/**'
       - 'mathos/research/operational_recovery.py'
       - 'mathos/research/evidence_inventory.py'
+      - 'mathos/research/local_replay.py'
+      - 'mathos/research/local_workbench.py'
+      - 'curriculum/tect_x_zeta_tda_standalone/EXERCISES.md'
       - '.github/workflows/tect-x-faculty-review.yml'
   workflow_dispatch:
 
