@@ -5,8 +5,8 @@ namespace MathOS.CubicalSurfaceRG
 theorem incidence_degree (d : ℕ) (hd : 2 ≤ d) :
     4*(2*(d-1)-1) = 8*d-12 := by omega
 
-theorem kp_rate_cap (r b D : ℝ) (hr : 0 ≤ r) (hb : 0 < b)
-    (hD : 0 ≤ D) (h : 3*b*r*(D^2+D+1) ≤ 1) :
+theorem kp_rate_cap (r b D : ℝ) (_hr : 0 ≤ r) (_hb : 0 < b)
+    (_hD : 0 ≤ D) (h : 3*b*r*(D^2+D+1) ≤ 1) :
     (D+1)*(3*b*r) ≤ 1-D^2*(3*b*r) := by nlinarith
 
 theorem two_path_telescoping {G : Type*} [Group G] (a b c d : G) :
