@@ -101,6 +101,11 @@ on:
       - 'formal/QuarticBorelDense.lean'
       - 'formal/MultiscaleEffectiveRG.lean'
       - 'formal/SpatialWilsonianRG.lean'
+      - 'formal/LocalPolymerRG.lean'
+      - 'mathos/research/local_polymer_rg.py'
+      - 'mathos/research/su2_path_blocking.py'
+      - 'tests/test_local_polymer_rg.py'
+      - 'docs/portfolio/LOCAL_POLYMER_RG.md'
       - 'mathos/research/spatial_fourier_rg.py'
       - 'mathos/research/rg_counterterm_trajectory.py'
       - 'tests/test_spatial_wilsonian_rg.py'
@@ -477,6 +482,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_quartic_borel_dense.py' -v
       - run: python -m unittest discover -s tests -p 'test_multiscale_effective_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_spatial_wilsonian_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_local_polymer_rg.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -993,3 +999,11 @@ jobs:
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay local polymer and gauge blocking contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/LocalPolymerRG.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/local-polymer-rg-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/local-polymer-rg-axioms.log"; then exit 1; fi
