@@ -545,6 +545,295 @@ theorem covers_insert_all {β : Type} (F : (β → Prop) → Prop)
           exact Or.inl (Or.inr hps)
         · exact Or.inr ⟨p, hp, hps⟩
 
+/- Computable finite-list representation. Leaf IDs are natural numbers;
+   list membership forgets order and multiplicity. No classical decision
+   procedure is used by these executable definitions. -/
+abbrev LeafList := List Nat
+abbrev ExecFamily := List LeafList
+
+def LeafSet (xs : LeafList) : Nat → Prop := fun a => a ∈ xs
+
+def Decode (f : ExecFamily) : (Nat → Prop) → Prop :=
+  fun p => ∃ xs, xs ∈ f ∧ p = LeafSet xs
+
+def subsetB : LeafList → LeafList → Bool
+  | [], _ => true
+  | a :: xs, ys => decide (a ∈ ys) && subsetB xs ys
+
+theorem subsetB_spec (xs ys : LeafList) :
+    subsetB xs ys = true ↔ Included (LeafSet xs) (LeafSet ys) := by
+  induction xs with
+  | nil => simp [subsetB, Included, LeafSet]
+  | cons a xs ih =>
+    have step : subsetB (a :: xs) ys = true ↔
+        a ∈ ys ∧ Included (LeafSet xs) (LeafSet ys) := by
+      simp [subsetB, ih]
+    rw [step]
+    constructor
+    · rintro ⟨ha, hx⟩ b hb
+      rcases List.mem_cons.mp hb with hb | hb
+      · subst b
+        exact ha
+      · exact hx b hb
+    · intro h
+      exact ⟨h a (by simp [LeafSet]), fun b hb => h b (by
+        change b ∈ a :: xs
+        exact List.mem_cons.mpr (Or.inr hb))⟩
+
+def coveredB : ExecFamily → LeafList → Bool
+  | [], _ => false
+  | p :: ps, s => subsetB p s || coveredB ps s
+
+theorem covers_decode (f : ExecFamily) (s : Nat → Prop) :
+    Covers (Decode f) s ↔ ∃ p, p ∈ f ∧ Included (LeafSet p) s := by
+  constructor
+  · rintro ⟨q, ⟨p, hp, rfl⟩, hqs⟩
+    exact ⟨p, hp, hqs⟩
+  · rintro ⟨p, hp, hps⟩
+    exact ⟨LeafSet p, ⟨p, hp, rfl⟩, hps⟩
+
+theorem coveredB_spec (f : ExecFamily) (s : LeafList) :
+    coveredB f s = true ↔ Covers (Decode f) (LeafSet s) := by
+  induction f with
+  | nil => simp [coveredB, covers_decode]
+  | cons p ps ih =>
+    have step : coveredB (p :: ps) s = true ↔
+        Included (LeafSet p) (LeafSet s) ∨ Covers (Decode ps) (LeafSet s) := by
+      simp [coveredB, subsetB_spec, ih]
+    rw [step, covers_decode, covers_decode]
+    constructor
+    · intro h
+      rcases h with h | ⟨q, hq, hqs⟩
+      · exact ⟨p, by simp, h⟩
+      · exact ⟨q, by simp [hq], hqs⟩
+    · rintro ⟨q, hq, hqs⟩
+      rcases List.mem_cons.mp hq with hq | hq
+      · subst q
+        exact Or.inl hqs
+      · exact Or.inr ⟨q, hq, hqs⟩
+
+def insertExec (f : ExecFamily) (c : LeafList) : ExecFamily :=
+  if coveredB f c then f
+  else c :: f.filter (fun p => decide (subsetB c p ≠ true))
+
+theorem decode_insertExec (f : ExecFamily) (c : LeafList) (p : Nat → Prop) :
+    Decode (insertExec f c) p ↔ InsertFamily (Decode f) (LeafSet c) p := by
+  classical
+  have dom : (∃ q, Decode f q ∧ Included q (LeafSet c)) ↔
+      coveredB f c = true := (coveredB_spec f c).symm
+  by_cases h : coveredB f c = true
+  · have hd := dom.mpr h
+    simp only [insertExec, if_pos h, InsertFamily, if_pos hd]
+  · have hd : ¬ (∃ q, Decode f q ∧ Included q (LeafSet c)) :=
+      fun hh => h (dom.mp hh)
+    simp only [insertExec, if_neg h, InsertFamily, if_neg hd]
+    constructor
+    · rintro ⟨xs, hxs, rfl⟩
+      rcases List.mem_cons.mp hxs with hxs | hxs
+      · subst xs
+        exact Or.inl rfl
+      · have hh : xs ∈ f ∧ ¬ Included (LeafSet c) (LeafSet xs) := by
+          simpa [subsetB_spec] using hxs
+        exact Or.inr ⟨⟨xs, hh.1, rfl⟩, hh.2⟩
+    · intro hp
+      rcases hp with hp | ⟨⟨xs, hx, hp⟩, hnot⟩
+      · subst p
+        exact ⟨c, by simp, rfl⟩
+      · subst p
+        refine ⟨xs, List.mem_cons.mpr (Or.inr ?_), rfl⟩
+        have hh : xs ∈ f ∧ ¬ Included (LeafSet c) (LeafSet xs) := ⟨hx, hnot⟩
+        simpa [subsetB_spec] using hh
+
+theorem insertExec_covers (f : ExecFamily) (c : LeafList) (s : Nat → Prop) :
+    Covers (Decode (insertExec f c)) s ↔
+      Covers (Decode f) s ∨ Included (LeafSet c) s := by
+  have eq : Decode (insertExec f c) = InsertFamily (Decode f) (LeafSet c) :=
+    funext (fun p => propext (decode_insertExec f c p))
+  rw [eq]
+  exact covers_insert (Decode f) (LeafSet c) s
+
+theorem insertExec_antichain (f : ExecFamily) (c : LeafList)
+    (hf : IsAntichain (Decode f)) :
+    IsAntichain (Decode (insertExec f c)) := by
+  have eq : Decode (insertExec f c) = InsertFamily (Decode f) (LeafSet c) :=
+    funext (fun p => propext (decode_insertExec f c p))
+  rw [eq]
+  exact insert_antichain (Decode f) (LeafSet c) hf
+
+def pruneInto (f : ExecFamily) : ExecFamily → ExecFamily
+  | [] => f
+  | c :: cs => pruneInto (insertExec f c) cs
+
+theorem pruneInto_antichain (f cs : ExecFamily) (hf : IsAntichain (Decode f)) :
+    IsAntichain (Decode (pruneInto f cs)) := by
+  induction cs generalizing f with
+  | nil => exact hf
+  | cons c cs ih =>
+    exact ih (insertExec f c) (insertExec_antichain f c hf)
+
+theorem pruneInto_covers (f cs : ExecFamily) (s : Nat → Prop) :
+    Covers (Decode (pruneInto f cs)) s ↔ Covers (Decode f) s ∨ Covers (Decode cs) s := by
+  induction cs generalizing f with
+  | nil => simp [pruneInto, covers_decode]
+  | cons c cs ih =>
+    change Covers (Decode (pruneInto (insertExec f c) cs)) s ↔ _
+    rw [ih, insertExec_covers]
+    constructor
+    · intro h
+      rcases h with (h | h) | h
+      · exact Or.inl h
+      · exact Or.inr ((covers_decode _ _).mpr ⟨c, by simp, h⟩)
+      · obtain ⟨p, hp, hs⟩ := (covers_decode _ _).mp h
+        exact Or.inr ((covers_decode _ _).mpr ⟨p, by simp [hp], hs⟩)
+    · intro h
+      rcases h with h | h
+      · exact Or.inl (Or.inl h)
+      · obtain ⟨p, hp, hs⟩ := (covers_decode _ _).mp h
+        rcases List.mem_cons.mp hp with hp | hp
+        · subst p
+          exact Or.inl (Or.inr hs)
+        · exact Or.inr ((covers_decode _ _).mpr ⟨p, hp, hs⟩)
+
+/- Pairwise concatenation represents set union. Pruning after each
+   join preserves coverage even when lists contain repeated leaf IDs. -/
+def rawJoin : ExecFamily → ExecFamily → ExecFamily
+  | [], _ => []
+  | p :: ps, qs => qs.map (fun q => p ++ q) ++ rawJoin ps qs
+
+theorem rawJoin_mem (f g : ExecFamily) (r : LeafList) :
+    r ∈ rawJoin f g ↔ ∃ p q, p ∈ f ∧ q ∈ g ∧ r = p ++ q := by
+  induction f with
+  | nil => simp [rawJoin]
+  | cons p ps ih =>
+    simp only [rawJoin, List.mem_append, List.mem_map, ih]
+    constructor
+    · intro h
+      rcases h with ⟨q, hq, heq⟩ | ⟨a, q, ha, hq, heq⟩
+      · exact ⟨p, q, by simp, hq, heq.symm⟩
+      · exact ⟨a, q, by simp [ha], hq, heq⟩
+    · rintro ⟨a, q, ha, hq, heq⟩
+      rcases List.mem_cons.mp ha with ha | ha
+      · subst a
+        exact Or.inl ⟨q, hq, heq.symm⟩
+      · exact Or.inr ⟨a, q, ha, hq, heq⟩
+
+theorem rawJoin_covers (f g : ExecFamily) (s : Nat → Prop) :
+    Covers (Decode (rawJoin f g)) s ↔
+      Covers (Decode f) s ∧ Covers (Decode g) s := by
+  simp only [covers_decode]
+  constructor
+  · rintro ⟨r, hr, hrs⟩
+    obtain ⟨p, q, hp, hq, heq⟩ := (rawJoin_mem f g r).mp hr
+    subst r
+    exact ⟨⟨p, hp, fun a ha => hrs a (List.mem_append.mpr (Or.inl ha))⟩,
+      ⟨q, hq, fun a ha => hrs a (List.mem_append.mpr (Or.inr ha))⟩⟩
+  · rintro ⟨⟨p, hp, hps⟩, ⟨q, hq, hqs⟩⟩
+    refine ⟨p ++ q, (rawJoin_mem f g _).mpr ⟨p, q, hp, hq, rfl⟩, ?_⟩
+    intro a ha
+    exact (List.mem_append.mp ha).elim (hps a) (hqs a)
+
+def joinExec (f g : ExecFamily) : ExecFamily := pruneInto [] (rawJoin f g)
+
+theorem joinExec_covers (f g : ExecFamily) (s : Nat → Prop) :
+    Covers (Decode (joinExec f g)) s ↔
+      Covers (Decode f) s ∧ Covers (Decode g) s := by
+  unfold joinExec
+  rw [pruneInto_covers, rawJoin_covers]
+  have h : ¬ Covers (Decode []) s := by simp [covers_decode]
+  simp [h]
+
+def premiseExec (f : Nat → ExecFamily) : List Nat → ExecFamily
+  | [] => [[]]
+  | p :: ps => joinExec (f p) (premiseExec f ps)
+
+theorem premiseExec_covers (f : Nat → ExecFamily) (ps : List Nat) (s : Nat → Prop) :
+    Covers (Decode (premiseExec f ps)) s ↔
+      ∀ p ∈ ps, Covers (Decode (f p)) s := by
+  induction ps with
+  | nil =>
+    constructor
+    · intro _ p hp
+      simp at hp
+    · intro _
+      change Covers (Decode ([[]] : ExecFamily)) s
+      apply (covers_decode ([[]] : ExecFamily) s).mpr
+      refine ⟨[], ?_, ?_⟩
+      · exact List.mem_cons.mpr (Or.inl rfl)
+      · intro a ha
+        change a ∈ ([] : List Nat) at ha
+        simp at ha
+  | cons p ps ih =>
+    change Covers (Decode (joinExec (f p) (premiseExec f ps))) s ↔ _
+    rw [joinExec_covers, ih]
+    constructor
+    · rintro ⟨hp, hps⟩ a ha
+      rcases List.mem_cons.mp ha with ha | ha
+      · subst a
+        exact hp
+      · exact hps a ha
+    · intro h
+      exact ⟨h p (by simp), fun a ha => h a (by simp [ha])⟩
+
+def alternativesExec (f : Nat → ExecFamily) : List (List Nat) → ExecFamily
+  | [] => []
+  | ps :: rs => pruneInto (premiseExec f ps) (alternativesExec f rs)
+
+theorem alternativesExec_covers (f : Nat → ExecFamily) (rs : List (List Nat))
+    (s : Nat → Prop) :
+    Covers (Decode (alternativesExec f rs)) s ↔
+      ∃ ps, ps ∈ rs ∧ ∀ p ∈ ps, Covers (Decode (f p)) s := by
+  induction rs with
+  | nil => simp [alternativesExec, covers_decode]
+  | cons ps rs ih =>
+    change Covers (Decode (pruneInto (premiseExec f ps) (alternativesExec f rs))) s ↔ _
+    rw [pruneInto_covers, premiseExec_covers, ih]
+    constructor
+    · intro h
+      rcases h with h | ⟨qs, hq, hqs⟩
+      · exact ⟨ps, by simp, h⟩
+      · exact ⟨qs, by simp [hq], hqs⟩
+    · rintro ⟨qs, hq, hqs⟩
+      rcases List.mem_cons.mp hq with hq | hq
+      · subst qs
+        exact Or.inl hqs
+      · exact Or.inr ⟨qs, hq, hqs⟩
+
+def execRound (init : Nat → ExecFamily) (routes : Nat → List (List Nat)) :
+    Nat → Nat → ExecFamily
+  | 0, a => init a
+  | n + 1, a => pruneInto (alternativesExec (execRound init routes n) (routes a)) (init a)
+
+theorem execRound_covers (init : Nat → ExecFamily) (routes : Nat → List (List Nat))
+    (s : Nat → Prop) (n a : Nat) :
+    Covers (Decode (execRound init routes n a)) s ↔
+      Grounded (fun v => Covers (Decode (init v)) s) (fun ps v => ps ∈ routes v) n a := by
+  induction n generalizing a with
+  | zero => rfl
+  | succ n ih =>
+    change Covers (Decode (pruneInto
+      (alternativesExec (execRound init routes n) (routes a)) (init a))) s ↔ _
+    rw [pruneInto_covers, alternativesExec_covers, grounded_unroll]
+    constructor
+    · intro h
+      rcases h with ⟨ps, hr, hp⟩ | hs
+      · exact Or.inr ⟨ps, hr, fun p hm => (ih p).mp (hp p hm)⟩
+      · exact Or.inl hs
+    · intro h
+      rcases h with hs | ⟨ps, hr, hp⟩
+      · exact Or.inr hs
+      · exact Or.inl ⟨ps, hr, fun p hm => (ih p).mpr (hp p hm)⟩
+
+theorem bounded_execRound (init : Nat → ExecFamily) (routes : Nat → List (List Nat))
+    (xs : List Nat) (s : Nat → Prop)
+    (outside : ∀ a, a ∉ xs → ∀ n,
+      Grounded (fun v => Covers (Decode (init v)) s) (fun ps v => ps ∈ routes v) (n + 1) a →
+      Grounded (fun v => Covers (Decode (init v)) s) (fun ps v => ps ∈ routes v) n a)
+    (a : Nat) :
+    Covers (Decode (execRound init routes xs.length a)) s ↔
+      Closure (fun v => Covers (Decode (init v)) s) (fun ps v => ps ∈ routes v) a := by
+  exact (execRound_covers init routes s xs.length a).trans
+    (finite_stabilization _ _ xs outside a).symm
+
 end RecursiveGapPlanning
 
 #print axioms RecursiveGapPlanning.closure_closed
@@ -574,3 +863,19 @@ end RecursiveGapPlanning
 #print axioms RecursiveGapPlanning.list_insert_antichain
 #print axioms RecursiveGapPlanning.insert_all_antichain
 #print axioms RecursiveGapPlanning.covers_insert_all
+
+#print axioms RecursiveGapPlanning.subsetB_spec
+#print axioms RecursiveGapPlanning.covers_decode
+#print axioms RecursiveGapPlanning.coveredB_spec
+#print axioms RecursiveGapPlanning.decode_insertExec
+#print axioms RecursiveGapPlanning.insertExec_covers
+#print axioms RecursiveGapPlanning.insertExec_antichain
+#print axioms RecursiveGapPlanning.pruneInto_antichain
+#print axioms RecursiveGapPlanning.pruneInto_covers
+#print axioms RecursiveGapPlanning.rawJoin_mem
+#print axioms RecursiveGapPlanning.rawJoin_covers
+#print axioms RecursiveGapPlanning.joinExec_covers
+#print axioms RecursiveGapPlanning.premiseExec_covers
+#print axioms RecursiveGapPlanning.alternativesExec_covers
+#print axioms RecursiveGapPlanning.execRound_covers
+#print axioms RecursiveGapPlanning.bounded_execRound
