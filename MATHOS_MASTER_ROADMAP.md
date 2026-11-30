@@ -351,3 +351,7 @@ main-based combined review of #546 plus the workspace; both source heads
 remain ancestral and all newer main research files are preserved. No independent
 acceptance inferred from merges. Fresh combined CI is required; #544 remains
 separate. No gate promoted.
+
+The workspace branch was reconciled with main at ba1fb7615531, which
+includes both #544 and #546. The combined faculty workflow retains staging,
+project access, workspace, and JavaScript request-lane checks.

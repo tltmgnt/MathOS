@@ -81,16 +81,6 @@ No public exposure, reverse proxy or alternate ASGI launcher is authorized;
 browser, privacy, OS isolation and independent security review remain open.
 
 
-## Optional project-scoped research reads
-
-See [project authorization](../../docs/portfolio/PROJECT_ACCESS.md). Separate
-operator-configured stores and explicit membership grants, current-session
-checks, admin+CSRF grant/revoke, no implicit administrator read access,
-local-only CLI, and separate membership-event metadata. The legacy single-store
-mode is mutually exclusive. No project replay or external hosting is enabled;
-shared process/identity DB and trusted operators are not tenant isolation.
-
-
 ## Dedicated local staging profile
 
 See [staging runbook](../../docs/portfolio/STAGING.md). The separate approved
@@ -101,5 +91,15 @@ It does not authorize or implement an external hosted deployment. Existing
 application and CLI compatibility is preserved. Independent security review,
 production identity, isolation, TLS and recovery remain required.
 
-Project workspace uses session-bound API reads and admin+CSRF membership changes.
-See [project workspace](../../docs/portfolio/PROJECT_WORKSPACE.md).
+
+## Optional project-scoped research reads
+
+See [project authorization](../../docs/portfolio/PROJECT_ACCESS.md). Separate
+operator-configured stores and explicit membership grants, current-session
+checks, admin+CSRF grant/revoke, no implicit administrator read access,
+local-only CLI, and separate membership-event metadata. The legacy single-store
+mode is mutually exclusive. No project replay or external hosting is enabled;
+shared process/identity DB and trusted operators are not tenant isolation.
+
+The [project workspace](../../docs/portfolio/PROJECT_WORKSPACE.md) uses
+session-bound API reads and admin+CSRF membership changes.
