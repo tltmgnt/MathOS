@@ -218,5 +218,55 @@ class SponsorshipTests(unittest.TestCase):
         self.assertFalse(r["publication_authorized"])
 
 
+class FundingDashboardTests(unittest.TestCase):
+    def setUp(self):
+        from commercialization.funding_dashboard import build, render
+        self.build, self.render = build, render
+        root = Path(__file__).parent
+        self.s = json.loads((root / "sponsorship.synthetic.json").read_text())
+        self.c = json.loads((root / "dashboard-commercial.synthetic.json").read_text())
+        self.r = json.loads((root / "sustainability.synthetic.json").read_text())
+
+    def test_separate_channels(self):
+        report = self.build(self.s, self.c, self.r)
+        self.assertEqual(report["sponsorship"]["bank_deposits_cents"], 88000)
+        self.assertEqual(report["commercial"]["gross_receipts_cents"], 300000)
+        self.assertEqual(report["commercial_sustainability"]["required_reserve_cents"], 347640)
+        self.assertIsNone(report["combined_surplus_cents"])
+        self.assertIsNone(report["charitable"]["receipts_cents"])
+        self.assertFalse(report["publication_authorized"])
+        self.assertFalse(report["distribution_authorized"])
+        self.assertIn("SYNTHETIC_ONLY", self.render(report))
+
+    def test_period_mismatch(self):
+        self.c["ledger"]["month"] = "2026-11"
+        for entry in self.c["ledger"]["entries"]:
+            entry["date"] = "2026-11-15"
+        with self.assertRaises(ValueError):
+            self.build(self.s, self.c)
+
+    def test_wrong_channel(self):
+        self.c["channel"] = "github_sponsors"
+        with self.assertRaises(ValueError):
+            self.build(self.s, self.c)
+
+    def test_render_escapes_repository_names(self):
+        name = "<script>alert(1)</script>"
+        self.s["repository_usage"][0]["repository"] = name
+        self.s["repository_budgets"][name] = self.s["repository_budgets"].pop("MathOS")
+        markup = self.render(self.build(self.s, self.c))
+        self.assertNotIn(name, markup)
+        self.assertIn("&lt;script&gt;", markup)
+
+    def test_missing_usage_visible(self):
+        self.s["repository_usage"].pop()
+        self.assertIn("Missing usage (not zero)", self.render(self.build(self.s, self.c)))
+
+    def test_mismatched_sustainability_ledger(self):
+        self.c["ledger"]["entries"][0]["evidence_ref"] = "different ledger"
+        with self.assertRaises(ValueError):
+            self.build(self.s, self.c, self.r)
+
+
 if __name__ == "__main__":
     unittest.main()
