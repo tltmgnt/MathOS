@@ -64,6 +64,7 @@ from mathos.research import multiscale_block_rg, gaussian_shell_rg
 from mathos.research import spatial_fourier_rg, rg_counterterm_trajectory
 from mathos.research import extensive_polymer_rg, exact_chain_rg, su2_planar_blocking
 from mathos.research import su2_surface_cluster_rg, su2_shared_link_rg
+from mathos.research import su2_intertwiner_projector, su2_representation_surface, su2_representation_transfer
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -256,6 +257,7 @@ def campaign(out, workers=7):
                Path(spatial_fourier_rg.__file__), Path(rg_counterterm_trajectory.__file__),
                Path(extensive_polymer_rg.__file__), Path(exact_chain_rg.__file__), Path(su2_planar_blocking.__file__),
                Path(su2_surface_cluster_rg.__file__), Path(su2_shared_link_rg.__file__),
+               Path(su2_intertwiner_projector.__file__), Path(su2_representation_surface.__file__), Path(su2_representation_transfer.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
