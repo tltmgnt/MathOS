@@ -664,7 +664,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.get("/research/evidence")
     def evidence_page(request: Request):
         evidence_actor(request)
-        return FileResponse(ROOT / "static" / "evidence.html",
+        return FileResponse(ROOT / "evidence.html",
                             headers={"Cache-Control": "private, no-store"})
 
     @app.get("/api/research/v1/evidence")

@@ -51,6 +51,7 @@ def test_evidence_auth_paging_and_references(evidence_store):
     with TestClient(create_app(review, DEFAULT_SEED, SOURCE_DOCX, research_db=research)) as client:
         for url in (URI, URI+"/"+b, "/research/evidence"):
             assert client.get(url).status_code == 401
+        assert client.get("/static/evidence.html").status_code == 404
         login(client, "reviewer@example.org")
         assert client.get(URI).status_code == 403
         assert client.get(URI+"/"+b).status_code == 403
