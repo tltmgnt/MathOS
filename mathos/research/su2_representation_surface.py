@@ -62,12 +62,35 @@ def _plus(A,B,scale=1):
 
 def _character(word,n):
     # chi_0=1, chi_1=trace; chi_(n+1)=trace*chi_n-chi_(n-1).
-    a,b={():Q(1)},hn._trace(word)
+    a={():Q(1)}
     if not n:
         return a
+    trace=hn._trace(word)
+    b=trace
     for _ in range(1,n):
-        a,b=b,_plus(hn._multiply(b,hn._trace(word)),a,-1)
+        a,b=b,_plus(hn._multiply(b,trace),a,-1)
     return b
+
+def _integrate_factors(factors):
+    from math import prod
+    count=sum(map(len,factors))
+    while factors:
+        supports=[{k//4 for key in A for k in key} for A in factors]
+        edges=set().union(*supports)
+        if not edges:
+            return Q(prod(A.get((),0) for A in factors)),count
+        e=min(edges,key=lambda j:(prod(len(A) for A,S in zip(factors,supports) if j in S),j))
+        selected=[A for A,S in zip(factors,supports) if e in S]
+        factors=[A for A,S in zip(factors,supports) if e not in S]
+        while len(selected)>2:
+            selected.sort(key=len)
+            selected.append(hn._multiply(selected.pop(0),selected.pop(0)))
+        C=hn._contract(selected[0],selected[1] if len(selected)==2 else {():1},e)
+        count=max(count,len(C))
+        if not C:
+            return Q(0),count
+        factors.append(C)
+    return Q(1),count
 
 
 def network(shape,loops):
@@ -90,21 +113,7 @@ def network(shape,loops):
         val=Q(0)
         terms=0
     else:
-        poly={():Q(1)}
-        for word,n in zip(reduced,labels):
-            poly=hn._multiply(poly,_character(word,n))
-        val=Q(0)
-        for key,c in poly.items():
-            powers={}
-            for k in key:
-                ex=powers.setdefault(k//4,[0]*4)
-                ex[k%4]+=1
-            for ex in powers.values():
-                c*=hn.moment(ex)
-                if not c:
-                    break
-            val+=c
-        terms=len(poly)
+        val,terms=_integrate_factors([_character(word,n) for word,n in zip(reduced,labels)])
     norm=1
     for n in labels:
         norm*=n+1
