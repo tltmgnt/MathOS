@@ -101,6 +101,16 @@ on:
       - 'formal/QuarticBorelDense.lean'
       - 'formal/MultiscaleEffectiveRG.lean'
       - 'formal/SpatialWilsonianRG.lean'
+      - 'formal/LocalPolymerRG.lean'
+      - 'formal/UnboundedPolymerHaar.lean'
+      - 'mathos/research/unbounded_local_polymer.py'
+      - 'mathos/research/su2_shared_link_haar.py'
+      - 'tests/test_unbounded_polymer_haar.py'
+      - 'docs/portfolio/UNBOUNDED_POLYMER_HAAR.md'
+      - 'mathos/research/local_polymer_rg.py'
+      - 'mathos/research/su2_path_blocking.py'
+      - 'tests/test_local_polymer_rg.py'
+      - 'docs/portfolio/LOCAL_POLYMER_RG.md'
       - 'formal/ExtensivePolymerRG.lean'
       - 'mathos/research/extensive_polymer_rg.py'
       - 'mathos/research/exact_chain_rg.py'
@@ -483,6 +493,8 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_quartic_borel_dense.py' -v
       - run: python -m unittest discover -s tests -p 'test_multiscale_effective_rg.py' -v
       - run: python -m unittest discover -s tests -p 'test_spatial_wilsonian_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_local_polymer_rg.py' -v
+      - run: python -m unittest discover -s tests -p 'test_unbounded_polymer_haar.py' -v
       - run: python -m unittest discover -s tests -p 'test_extensive_polymer_rg.py' -v
       - name: Install pinned Lean
         run: |
@@ -1001,6 +1013,21 @@ jobs:
           lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"
           if grep -q 'sorryAx' "$RUNNER_TEMP/spatial-wilsonian-rg-axioms.log"; then exit 1; fi
 
+      - name: Replay local polymer and gauge blocking contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/LocalPolymerRG.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/local-polymer-rg-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/local-polymer-rg-axioms.log"; then exit 1; fi
+
+      - name: Replay unbounded polymer and Haar integration contracts
+        run: |
+          set -o pipefail
+          CONTRACT="$GITHUB_WORKSPACE/formal/UnboundedPolymerHaar.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$CONTRACT" | tee "$RUNNER_TEMP/unbounded-polymer-haar-axioms.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/unbounded-polymer-haar-axioms.log"; then exit 1; fi
       - name: Replay extensive polymer RG contracts
         run: |
           set -o pipefail
