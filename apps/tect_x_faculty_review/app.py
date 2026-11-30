@@ -168,6 +168,14 @@ def init_db(path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED) -> None:
             decision TEXT NOT NULL CHECK(decision IN ('approve_teaching','return_for_revision')),
             rationale TEXT NOT NULL, decided_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS scholar_completion (
+            user_id INTEGER NOT NULL REFERENCES users(id),
+            lesson_id TEXT NOT NULL REFERENCES claims(id),
+            lesson_round INTEGER NOT NULL,
+            content_digest TEXT NOT NULL,
+            completed_at INTEGER NOT NULL,
+            PRIMARY KEY(user_id,lesson_id,lesson_round,content_digest)
+        );
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY, actor_id INTEGER REFERENCES users(id),
             action TEXT NOT NULL, claim_id TEXT, details_json TEXT NOT NULL,
@@ -249,6 +257,11 @@ class RevisionBody(BaseModel):
     rationale: str = Field(min_length=15, max_length=2000)
 
 
+class ScholarCompletionBody(BaseModel):
+    content_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
+    completed: bool = Field(strict=True)
+
+
 class DecisionBody(BaseModel):
     claim_id: str
     decision: Literal["approve_teaching", "return_for_revision"]
@@ -276,7 +289,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path == "/api/research/v1/status":
+        if (request.url.path.startswith(("/api/research/v1/", "/api/scholar/v1/"))
+                or request.url.path in ("/research/evidence", "/scholar")):
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -347,6 +361,41 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         except (OSError, sqlite3.Error, ImportError):
             # Do not disclose paths, SQL, credentials, or backend exception details.
             raise HTTPException(503, "Research inventory unavailable") from None
+
+    @app.get("/api/research/v1/history")
+    def research_history(request: Request, after: int = 0, limit: int = 50):
+        require_actor(request, roles=("admin",))
+        if not 0 <= after <= 2**63 - 1 or not 1 <= limit <= 100:
+            raise HTTPException(422, "Invalid history cursor or page size")
+        if research_path is None:
+            raise HTTPException(503, "Research history is not configured")
+        try:
+            from mathos.research.local_workbench import history_snapshot
+            return history_snapshot(research_path, after=after, limit=limit)
+        except (OSError, sqlite3.Error, ImportError, ValueError):
+            raise HTTPException(503, "Research history unavailable") from None
+
+    @app.post("/api/research/v1/replay-requests/{record_id}")
+    def replay_request(request: Request, record_id: str):
+        # This endpoint creates a plan only. No subprocess or task queue.
+        headers = {"Cache-Control": "private, no-store"}
+        try:
+            require_actor(request, roles=("admin",), mutating=True)
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail, headers=headers) from None
+        if not re.fullmatch(r"[0-9a-f]{64}", record_id):
+            raise HTTPException(422, "Invalid record identity", headers=headers)
+        if research_path is None:
+            raise HTTPException(503, "Research replay planning not configured", headers=headers)
+        try:
+            from mathos.research.local_replay import make_request
+            plan = make_request(research_path, record_id)
+        except (OSError, sqlite3.Error, ImportError, ValueError):
+            raise HTTPException(503, "Research replay planning unavailable", headers=headers) from None
+        if plan is None:
+            raise HTTPException(404, "Stored theorem not found", headers=headers)
+        return JSONResponse({"request": plan, "execution_started": False,
+                             "operator_approval_required": True}, headers=headers)
 
     @app.get("/api/me")
     def me(request: Request):
@@ -649,6 +698,115 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         return JSONResponse(export, headers={"Content-Disposition": "attachment; filename=tectx-review-audit.json",
                                              "Cache-Control": "no-store"})
 
+    # Separate read-only evidence slice; do not instantiate the writable memory.
+    def evidence_actor(request: Request):
+        try:
+            return require_actor(request, roles=("admin",))
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail,
+                                headers={"Cache-Control": "private, no-store"}) from None
+
+    def evidence_response(payload, status=200):
+        return JSONResponse(payload, status_code=status,
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/research/evidence")
+    def evidence_page(request: Request):
+        evidence_actor(request)
+        return FileResponse(ROOT / "evidence.html",
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/research/v1/evidence")
+    def evidence_list(request: Request):
+        evidence_actor(request)
+        after = request.query_params.get("after", "")
+        try:
+            limit = int(request.query_params.get("limit", "25"))
+            if not 1 <= limit <= 50 or (after and not re.fullmatch(r"[0-9a-f]{64}", after)):
+                raise ValueError()
+        except ValueError:
+            return evidence_response({"detail": "Invalid evidence cursor or page size"}, 422)
+        if research_path is None:
+            return evidence_response({"detail": "Research evidence is not configured"}, 503)
+        try:
+            from mathos.research.evidence_inventory import list_evidence
+            return evidence_response(list_evidence(research_path, after=after, limit=limit))
+        except (OSError, sqlite3.Error, ImportError, ValueError, RecursionError):
+            return evidence_response({"detail": "Research evidence unavailable"}, 503)
+
+    @app.get("/api/research/v1/evidence/{record_id}")
+    def evidence_detail(request: Request, record_id: str):
+        evidence_actor(request)
+        if not re.fullmatch(r"[0-9a-f]{64}", record_id):
+            return evidence_response({"detail": "Invalid evidence identity"}, 422)
+        if research_path is None:
+            return evidence_response({"detail": "Research evidence is not configured"}, 503)
+        try:
+            from mathos.research.evidence_inventory import inspect_evidence
+            record = inspect_evidence(research_path, record_id)
+            if record is None:
+                return evidence_response({"detail": "Stored evidence not found"}, 404)
+            return evidence_response(record)
+        except (OSError, sqlite3.Error, ImportError, ValueError, RecursionError):
+            return evidence_response({"detail": "Research evidence unavailable"}, 503)
+
+    # Scholar is a separate authenticated, self-study projection. Do not log
+    # private learner progress into the shared faculty activity or audit feed.
+    def scholar_actor(request: Request, mutating=False):
+        try:
+            return require_actor(request, mutating=mutating)
+        except HTTPException as exc:
+            raise HTTPException(exc.status_code, exc.detail,
+                                headers={"Cache-Control": "private, no-store"}) from None
+
+    def scholar_json(body, status=200):
+        return JSONResponse(body, status_code=status,
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/scholar")
+    def scholar_page(request: Request):
+        scholar_actor(request)
+        return FileResponse(ROOT / "scholar.html",
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/scholar/v1/course")
+    def scholar_course(request: Request):
+        actor = scholar_actor(request)
+        if __package__:
+            from .scholar import course
+        else:
+            from scholar import course
+        with read_db(db_path) as con:
+            con.execute("BEGIN")
+            result = course(con, actor["id"])
+        return scholar_json(result)
+
+    @app.post("/api/scholar/v1/lessons/{lesson_id}/completion")
+    def scholar_completion(lesson_id: str, request: Request, body: ScholarCompletionBody):
+        actor = scholar_actor(request, mutating=True)
+        if __package__:
+            from .scholar import course, companion_exercises
+        else:
+            from scholar import course, companion_exercises
+        exercises = companion_exercises()
+        with write_db(db_path) as con:
+            lesson = next((x for x in course(con, actor["id"], exercises=exercises)["lessons"]
+                           if x["id"] == lesson_id), None)
+            if lesson is None:
+                return scholar_json({"detail": "Unknown course lesson"}, 404)
+            if not lesson["available"] or body.content_digest != lesson["content_digest"]:
+                return scholar_json({"detail": "Lesson unavailable or changed; reload the course"}, 409)
+            key = (actor["id"],lesson_id,lesson["round"],lesson["content_digest"])
+            if body.completed:
+                con.execute("""INSERT OR IGNORE INTO scholar_completion
+                    (user_id,lesson_id,lesson_round,content_digest,completed_at)
+                    VALUES(?,?,?,?,?)""", (*key,now()))
+            else:
+                con.execute("""DELETE FROM scholar_completion WHERE user_id=?
+                    AND lesson_id=? AND lesson_round=? AND content_digest=?""", key)
+            result = course(con, actor["id"], exercises=exercises)
+        return scholar_json(result)
+
     @app.get("/api/curriculum.docx")
     def source_file(request: Request):
         require_actor(request)
@@ -688,6 +846,8 @@ def cli(argv: list[str] | None = None) -> None:
         print("Local administrator created. Run: python app.py serve")
     else:
         if args.host not in ("127.0.0.1", "localhost", "::1"):
+            if args.research_db is not None:
+                parser.error("Research workbench is local-only; do not expose it externally")
             if os.environ.get("TECTX_HTTPS_ONLY") != "1":
                 parser.error("Non-local binds require TECTX_HTTPS_ONLY=1 and a correctly configured TLS proxy")
             if not os.environ.get("TECTX_PUBLIC_URL", "").startswith("https://"):

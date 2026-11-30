@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'apps/tect_x_faculty_review/**'
+      - 'mathos/research/evidence_inventory.py'
+      - 'mathos/research/local_replay.py'
+      - 'mathos/research/local_workbench.py'
+      - 'curriculum/tect_x_zeta_tda_standalone/EXERCISES.md'
       - '.github/workflows/tect-x-faculty-review.yml'
   workflow_dispatch:
 
@@ -42,6 +46,6 @@ jobs:
           print('Original DOCX and source-grounded 12-lesson review seed verified')
           PY
       - name: Adversarial human-in-loop workflow tests
-        run: python -m pytest -q tests/test_workflow.py
+        run: python -m pytest -q tests/test_workflow.py tests/test_evidence_inventory.py
       - name: Compile app backend
         run: python -m py_compile app.py

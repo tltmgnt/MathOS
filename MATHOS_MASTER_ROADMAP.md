@@ -61,3 +61,139 @@ First draft integration slice: authenticated admin-only local research inventory
 Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and evidence. Tab 2 independently verifies corresponding acceptance requirements on that exact commit; record reviewer identity, findings, artifact digests, CI links and unresolved items. A draft PR is not Tab 2 approval. No cross-tab verification evidence obtained in this audit; no experimental branch merge approved.
 
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
+
+
+## Integration cycle II — refreshed baseline and proposed local product slice
+
+Observed main [db506fd501f1](https://github.com/tltmgnt/MathOS/commit/db506fd501f1d670b9dbf0710b3e46b24fd9c699).
+#521 is reported merged; all 13 reported exact-head runs passed, including
+faculty-review [46351472627](https://github.com/tltmgnt/MathOS/actions/runs/46351472627).
+#520 is reported merged and its merge commit 919dbfa3ce55 is ancestral to this
+main. No independent review receipt was returned for either; funding activation
+and hosted maturity are not established. Six reported exact-main push runs
+passed; Mathlib, competitive-gaps and proof-analysis required exact-main runs
+remain absent. Main still reported unprotected. No gate promoted.
+
+#511 is now reported merged into its feature base, but neither #507 nor #511
+merge is ancestral to this main. Reconcile prerequisite before proposing a
+separate main integration; don't repeat feature merge. #522 is a draft recursive
+proof-gap planning candidate; REC-F1–F5 require independent assurance, no
+theorem-memory admission or proof promotion by this product slice.
+
+Proposed next slice: local Research UI consumes the merged inventory API;
+Chronicle previews existing continuous_event rows via a versioned, opt-in
+admin-only history endpoint. Scope is one database's insertion-order history,
+not current proof status, full provenance, a tamper-evident audit, timestamps
+or hosted service. Preserve rejected/unresolved outcomes and root references;
+distinguish uninitialized journal from empty pages. Acceptance: 401/403,
+bounded cursor pagination without dropped rows, historical outcome and root
+fidelity, no database writes, 503 on malformed/unavailable storage, no-store,
+text-only browser rendering, non-loopback CLI rejection, existing regressions.
+Fresh CI and independent Tab 2 assessment required before approval.
+Next after this slice: inspect theorem dependencies, quarantine and revision
+provenance; connect project-scoped authorization and explicit replay workflow;
+build Scholar from reviewed curriculum without equating editorial approval
+with proof. Hosted, distributed and security gates remain open.
+
+
+## Integration cycle III — independent evidence inspection slice
+
+Main observed at e2b3eedfb7591202ade2c807f4493c010c54ce9b (#522 recursive
+proof-gap planning merged). Its twelve reported exact-main runs passed;
+required Mathlib and competitive-gaps runs remain absent. #521 and #520 are
+merged (local research API and offline funding operations respectively);
+independent review receipts were not returned. Main still reported unprotected.
+#525 is a separate draft with 16/19 reported runs passed, two running and one
+queued at this audit, no independent review receipt. Do not integrate it
+implicitly. #526 replay-safe proof-agenda snapshot is a separate draft, with
+formal and independent assurance pending. No acceptance gate promoted.
+
+Proposed next independent slice: local authenticated evidence inspector built
+against main, listing existing theorem record and goal identities, direct
+dependency references, direct quarantine markers and content-digest/index
+consistency. It opens SQLite read-only, does not instantiate a writable
+TheoremMemory, and makes no fresh kernel verdict or transitive clearance claim.
+The UI is a separate page until #525 is approved; no engine or proof identity
+changes. Bounded metadata pages (50), record body (256 KiB) and direct edges
+(100) are presentation limits only. Acceptance: authenticated 401/403,
+consistent pagination, exact content digest, dependency-index mismatch visible,
+quarantine preserved, corrupt/missing store fails closed, read-only bytes,
+no-store, browser text rendering and existing review regressions. Tests use
+real memory storage with simulated kernel checks, not proof verification.
+Independent Tab 2 and fresh integration CI pending. See
+[local evidence inspector](apps/tect_x_faculty_review/EVIDENCE_INSPECTOR.md).
+Next: reconcile #525 roadmap/navigation without overwriting either history;
+add scoped replay requests only after authorization/resource policy and
+independent review. No external charges or deployment.
+
+
+## Integration cycle IV — controlled local replay
+
+Main remains e2b3eedfb7591202ade2c807f4493c010c54ce9b. At inspection #525
+had 18/19 successful runs (Mathlib running) and #528 had 8/16 successful
+runs, one running and seven queued; no independent review receipt for
+#528. Both remain draft. #526 and stacked #527 are separate research
+candidates. Required exact-main Mathlib and competitive-gaps checks remain
+absent. Main unprotected; no gate promoted.
+
+Proposed independent slice: authenticated admin/CSRF replay-plan POST, bound
+to one stored record, goal, profile and fixed operational budget; no web
+execution. Local operator explicitly approves a one-request POSIX runner,
+which uses the existing read-only theorem-memory replay path, limits record
+and edge work, and supervises overall worker elapsed time. Success receipts
+bind exact request and checked IDs with available backend digests; failures
+never certify or refute. Not a signed independent receipt or sandbox.
+See [local replay](docs/portfolio/LOCAL_REPLAY.md). Separate UI navigation,
+receipt review/persistence, project ACL, external resource isolation and
+concurrency control remain future work. Tests and current-main compatibility
+require independent Tab 2 acceptance. No provider activation or deployment.
+
+
+## Integration cycle V — Scholar local study preview
+
+Main observed e2b3eedfb7591202ade2c807f4493c010c54ce9b, unchanged.
+#525 18/19 reported CI successes, one running; #528 16/16 and #530
+18/18 passed; no recorded independent Tab 2 acceptance established for
+these drafts. No implicit integration. #526/#527/#529 research stack is
+separate. Exact-main required Mathlib and competitive-gaps runs remain
+absent. No acceptance gate promoted.
+
+Proposed independent Scholar slice: reuse the existing six-week/12-lesson
+faculty curriculum and original companion workbook; expose instructional
+content only for current teaching-approved rounds with recorded editorial
+decision and two distinct positive reviews. Separate workbook status from
+lesson approval; preserve original DOCX source and math-scope warnings.
+Authenticated self-study completion in a separate learner table bound to
+user/lesson/round/content digest, private no-store responses and CSRF on
+writes. No grades, credentials, theorem admission, separate student role,
+public enrollment or adaptive tutor. Initially no approved lessons in a
+fresh seed, correctly shown as unavailable. Existing faculty roles and
+review controls unchanged. See apps/tect_x_faculty_review/SCHOLAR.md.
+Fresh CI, browser/privacy review and independent acceptance required.
+Next prioritize product-branch reconciliation and operator-reviewed
+approval before adding hosted or distributed service scope.
+
+
+## Integration cycle VI — combined product review candidate
+
+Baseline remains e2b3eedfb7591202ade2c807f4493c010c54ce9b. All four source drafts remain open; no independent
+Tab 2 review receipt returned. No mathematical research branch is included.
+Source heads and reported CI at audit:
+
+| PR | Exact source head | Reported passing / total |
+| --- | --- | --- |
+| #525 | 94830fef0fd3003734778b1b26eb9c3ddc75c19c | 18/19 |
+| #528 | 9421d126f962f7fc0156c33939c0120ef41d104c | 16/16 |
+| #530 | 4dd6b34dac2165b9d0366752db379041b1a90a68 | 18/18 |
+| #532 | 020af43ff14876f97ec9e990177c6e57583102b7 | 11/13 |
+
+This is a reconciliation for review only, not an approved integration or
+substitute for individual assurance. Preserve all original PRs and histories.
+Shared app routes, middleware, tests and roadmap manually reconciled; all
+nonoverlapping source additions retained. Add shared navigation, evidence-to-
+replay request download (no execution), and cross-slice regression. Require
+fresh exact-head combined CI, independent per-slice and combined review,
+operator approval, then current-main checks. Never close source drafts until
+the accepted combined scope is actually merged and verified. Main remains
+unprotected and required exact-main Mathlib/competitive-gaps checks absent.
+No gate closure, provider activation, external deployment or research merge.
