@@ -245,6 +245,11 @@ class ProofDiscovery:
             return {"status": "route_rejected", "goal": gid}
         return {"status": "unresolved", "goal": self.root}
 
+    def gap_snapshot(self, *, limits=None, max_replays=1000):
+        """Read-only diagnostics; modeled closure is not proof admission."""
+        from mathos.memory.discovery_gaps import snapshot
+        return snapshot(self, limits=limits, max_replays=max_replays)
+
     def refresh(self):
         """Retry with new knowledge or after quarantine; no proof is trusted."""
         with self.db:

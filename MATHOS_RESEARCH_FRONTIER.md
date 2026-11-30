@@ -145,3 +145,70 @@ or unrestricted separation. Riemann: all zeros, not finite Li checks.
 Yang–Mills: nontrivial 4D continuum construction and uniform physical gap.
 Poincaré is externally established; independent complete replay remains open.
 These are unchanged from the authoritative obligation register.
+
+## Cycle 002 — Ω-REC-002: read-only agenda gap snapshot
+
+Latest main synchronized: db506fd501f1d670b9dbf0710b3e46b24fd9c699.
+Parent PR #522 original commit a25d481173f79d2546a777b790790a26c8d23d6e
+passed its Python and Lean 4.14.0 workflow (run 46351627526). REC-F1 has
+a successful kernel replay for the scoped soundness lemma at that commit;
+no full antichain implementation refinement or axiom-footprint audit is
+claimed. Parent branch synchronized with main at 4d1ad0c0899d32b79f4a1009a3b2c9043d1b0f5f.
+This change is stacked on #522, not a competing main integration.
+
+Proposition: Given a stable finite agenda snapshot and trusted fresh
+theorem-memory replay, let E be the goals whose stored proof pointers
+replay as exact exportable terms in the same profile. For each remaining
+goal retain only pending, structurally matching logical constructor routes
+and pending implication routes whose function theorem freshly replays as
+an exportable implication with the exact rendered consequent and matching
+premise goal identity. Goals without retained routes are open leaves.
+For this projected model, a completion family containing the empty set
+means a finite grounded route exists using E; it does not imply that the
+root has a checked proof record. A root is reported kernel_checked only
+if its own pointer satisfies the fresh replay predicate. This is a
+conditional semantic design proposition; the Python refinement is open.
+
+Candidate strategies: trust stored proof pointers (rejected, quarantine
+counterexample); treat every agenda goal as a direct open leaf (rejected
+for this diagnostic, hides the route-specific obstruction); replay every
+stored pointer and implication function, then apply the existing
+least-fixed-point analyzer (implemented). Rejected routes are excluded;
+failed replay never promotes a theorem. A cycle without grounding is
+not a refutation. Malformed rehashed logical routes fail structural
+validation. A zero-completion plan and a checked root are intentionally
+distinct states.
+
+API: ProofDiscovery.gap_snapshot(limits=None, max_replays=1000).
+One read transaction on the existing single-writer SQLite connection,
+no theorem or agenda writes, no calls to admit/compose/refresh. Record
+replay is cached only within one call, so subsequent calls recheck
+quarantine. A bounded operational limit controls top-level replay calls;
+each replay can traverse multiple transitive dependencies and invoke
+multiple kernel checks. Existing per-check timeout and TGA node, edge,
+work, frontier and retention controls remain; no total wall-time
+guarantee. Disconnected agenda rows are validated and replayed as well.
+The snapshot is an opt-in diagnostic, not a scheduler or proof certificate.
+It only models recorded routes, not every possible theorem proof.
+
+Evidence: new tests cover read-only planning versus proof acceptance,
+rejected and quarantined implication routes, malformed rehashed routes,
+wrong-goal proof pointers, replay limits and actual Lean closure/quarantine.
+Tests and CI submitted; execution status at submission pending. Direct
+repository cloning and local Lean were unavailable; no local pass claimed.
+Reproduce:
+    MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p 'test_discovery_gaps.py' -v
+
+Tab 2 obligations:
+- REC-F2/F3/F4: finite stabilization, antichain correspondence and
+  implementation refinement remain open.
+- REC-F5a: formalize the exact agenda projection and show every retained
+  route is semantically sufficient under fresh replay and typed translation.
+- REC-F5b: establish snapshot consistency and no stale-pointer promotion
+  under the documented single-writer model; verify transitive quarantine.
+- REC-F5c: independently review the scope of rendered consequent matching,
+  constructor translation, and resource exhaustion nonacceptance.
+- REC-F5d: develop replay-safe strategy scheduling from these diagnostics.
+REC-F5 is implementation-in-progress, not discharged. The PR and ledger
+are the durable handoff; direct Tab 2 receipt remains unconfirmed.
+No new mathematical novelty or Millennium theorem validity is claimed.
