@@ -4,6 +4,8 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_graph_translation.py'
+      - 'formal/RecursiveGapGraphTranslation.lean'
       - 'tests/test_antichain_insertion.py'
       - 'tests/test_completion_algebra.py'
       - 'tests/test_discovery_gaps.py'
@@ -24,6 +26,8 @@ on:
     paths:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
+      - 'tests/test_graph_translation.py'
+      - 'formal/RecursiveGapGraphTranslation.lean'
       - 'tests/test_antichain_insertion.py'
       - 'tests/test_completion_algebra.py'
       - 'tests/test_discovery_gaps.py'
@@ -68,6 +72,17 @@ jobs:
           set -o pipefail
           lean formal/RecursiveGapPlanning.lean | tee recursive-gap-axioms.log
           if grep -q 'sorryAx' recursive-gap-axioms.log; then exit 1; fi
+      - name: Graph translation kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          lean -o "$tmp/RecursiveGapPlanning.olean" formal/RecursiveGapPlanning.lean
+          LEAN_PATH="$tmp" lean formal/RecursiveGapGraphTranslation.lean | tee graph-translation-axioms.log
+          if grep -q 'sorryAx' graph-translation-axioms.log; then exit 1; fi
+      - name: Concrete graph translation checks
+        run: python -m unittest discover -s tests -p 'test_graph_translation.py' -v
       - name: Check residual completion algebra
         run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
 

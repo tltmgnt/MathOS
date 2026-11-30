@@ -528,3 +528,54 @@ translation and round correspondence remain open. REC-F2b/F3b
 abstract theorem replay passed at parent; concrete end-to-end
 refinement, REC-F5/F6 and held-out evaluation remain open. Direct
 Tab 2 receipt unconfirmed. No mathematical novelty or Millennium claim.
+
+## Cycle 009 — Ω-REC-006d: graph translation semantics (parallel branch)
+
+Main at audit e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+PR #536 executable rounds is queued (46356440223); do not assume it
+passed. This independent formal development is based on verified #534
+head e8112241bf198ca50c06f89ba3f154d18dcd901a. Its CI run
+46355945752 passed. Reconcile the sibling branches after both pass;
+do not duplicate changes or merge without review.
+
+Propositions:
+1. Restrict to a predicate keep that is backward closed under every
+   inference route for each kept head. Restrict seeds and rule heads
+   to keep. For every kept claim and stage, groundedness is equivalent
+   before/after restriction. Taking existential union of stages gives
+   closure equivalence. No claim about a concrete DFS implementation.
+2. For injective f, image seeds and rules are exactly those obtained
+   by mapping original claim IDs and premise lists. Groundedness at
+   f(a) is equivalent at each stage, hence closure is preserved. No
+   surjectivity is required; extra numeric IDs receive no image rules.
+3. dedupNat preserves membership of premise lists. Replacing each
+   rule's premises by dedupNat preserves groundedness and closure.
+   Conjunctive premise semantics ignores repeated obligations and
+   order; dedupNat need not preserve first occurrence.
+4. If every rule head belongs to a finite list heads, all vertices
+   outside it are stable, hence least closure equals stage heads.length.
+   Applying this to a backward-closed restriction gives a bound using
+   only reachable rule heads. The list may contain duplicates.
+
+Proof candidates use induction on derivation stages and existing
+finite_stabilization. Nine declarations in a separate module importing
+the verified base library. CI compiles the dependency in a temporary
+directory, replays the new module and rejects sorryAx. No production
+code changes. No local Lean/checkout pass claimed; new CI pending.
+
+Counterexamples: non-injective IDs can identify unrelated goals;
+dropping a necessary dependency invalidates backward closure;
+silently discarding malformed disconnected vertices bypasses input
+validation; comparing list order mistakes equivalent conjunctions.
+Preserve the full graph validator before target restriction.
+Tests use 64 small recursive graph configurations and both targets
+(128 comparisons) with injective renaming, repeated premises and
+disconnected components. They check completion sets, status and
+round bounds; invalid disconnected dependency must still fail.
+Finite tests do not prove the Python graph translator.
+
+Tab 2: REC-F4c2 abstract reachability restriction, injective renaming,
+duplicate membership and reachable-head bounds submitted. Concrete
+DFS closure, numeric table encoding, full model linkage to #536 and
+Python resource semantics remain open. Direct Tab 2 receipt
+unconfirmed. No mathematical novelty or Millennium claim.
