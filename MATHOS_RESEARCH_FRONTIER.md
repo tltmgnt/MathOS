@@ -217,3 +217,66 @@ Integration update: #522 was merged independently during this cycle at main
 e2b3eedfb7591202ade2c807f4493c010c54ce9b. Its merged tree matches the synchronized parent tree.
 The follow-up is retargeted to main; prior evidence is not substituted for
 fresh follow-up CI.
+
+## Cycle 003 — Ω-REC-003: fair grounded proof scheduling
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #526 remains open; its exact-head de2185e7eccfd20cfdcc54e5095e259934949720
+passed workflow 46352636972, including the Python snapshot tests and actual
+Lean lifecycle checks. This is not end-to-end semantic refinement.
+The new PR is stacked on that parent; do not independently duplicate its changes.
+
+Proposition: For a finite modeled completion antichain A with minimum
+cardinality m > 0, an action that establishes one previously open leaf x
+reduces the shortest completion size from m to m-1 exactly when x belongs
+to some size-m member of A, provided no other modeled routes or leaves change.
+Indeed the new completion family is the inclusion-minimal family of
+S minus {x} for S in A. Each cardinality drops by at most one; a shortest
+member containing x attains m-1. Among single-leaf actions, the count of
+shortest members containing x is the count of previously shortest routes
+whose obligations shrink (before deduplication/pruning). It is not a
+probability, time estimate, theorem difficulty or global optimum.
+
+Scheduling: on even durable progress parity, choose the oldest eligible
+action; on odd parity, prefer a ready root route, then ready reachable
+routes, then reachable expansions ordered by shortest-completion incidence
+and all-completion incidence, with deterministic FIFO tie breaking. Other
+actions remain eligible. Reachability is backward from the root through
+retained routes. Proof success and expansion/rejection advance the parity;
+a deferred action ends the step without a progress guarantee. Under a
+single writer, no refresh, finitely many earlier eligible actions, and
+continuing nondeferred progress, an action which stays eligible cannot
+starve: infinitely many oldest-action turns exhaust its older predecessors.
+This is a conditional scheduling argument, not general proof termination.
+Existing step() and default adaptive policy are unchanged. No new theorem
+admission path; the shared attempt function invokes the same compose/admit
+and replay operations. Read-only snapshot metadata is generated anew,
+never accepted from callers for execution. Resource-limit snapshots defer.
+
+Rejected strategies: always choose the highest incidence (may starve
+alternatives); interpret the number of routes as success probability
+(no independence or difficulty model); admit a result when modeled closure
+is empty (counterexample: ready conjunction before proof composition).
+Counterexample controls: shortest routes vs long alternatives, fair turns,
+ready modeled routes vs actual root replay, and quarantine/stale pointers.
+
+API: ProofDiscovery.step_omega(limits=None,max_replays=1000);
+AdaptiveResearch(memory,graph,recursive_policy="omega") opts into a
+distinct method/project identity while retaining reviewed tactic catalog.
+Existing tactic observations can transfer by profile/context; recursive
+FIFO and Ω observations are not conflated. Agenda tables remain shared,
+so concurrent policies are not independent benchmark arms. No local
+checkout/kernel execution claimed; CI tests are submitted and pending.
+Reproduce:
+    MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p 'test_omega_scheduling.py' -v
+    MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
+
+Tab 2: REC-F5d implementation submitted; REC-F6a formalize residual
+antichain and one-leaf cardinality proposition; REC-F6b prove conditional
+fairness under explicitly modeled transitions; REC-F6c refine scheduler
+selection and replay gating; REC-F6d conduct frozen held-out comparisons
+with isolated databases, equal action/wall budgets, replay cost accounting,
+and all deferrals retained. REC-F2–F5 formal refinement remains open.
+No direct Tab 2 receipt, benchmark superiority, novelty or Millennium
+claim. Next: formal residual antichain semantics and contextual proof
+planning; do not scale heuristics ahead of semantic assurance.

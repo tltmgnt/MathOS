@@ -39,9 +39,9 @@ def _snapshot(plan, limits, max_replays):
                            (project,)).fetchone()[0]
         if count > bound:
             raise ResourceLimitError("agenda snapshot row limit exceeded")
-    goals, pointers, contracts = {}, {}, {}
-    for gid, raw, expanded, proof in db.execute(
-            "SELECT id,graph,expanded,proof FROM discovery_goal WHERE project=? ORDER BY id",
+    goals, pointers, contracts, goal_order, expanded_goals = {}, {}, {}, {}, {}
+    for seq, gid, raw, expanded, proof in db.execute(
+            "SELECT rowid,id,graph,expanded,proof FROM discovery_goal WHERE project=? ORDER BY id",
             (project,)):
         graph = json.loads(raw)
         claim = _contract(profile, graph)
@@ -50,14 +50,15 @@ def _snapshot(plan, limits, max_replays):
         if proof is not None:
             _id(proof)
         goals[gid], pointers[gid], contracts[gid] = graph, proof, claim
+        goal_order[gid], expanded_goals[gid] = seq, expanded
     if plan.root not in goals or _digest({"profile": profile, "root": plan.root}) != project:
         raise ValueError("missing or mismatched project root")
 
     # Validate every stored route, including disconnected and rejected rows.
     routes = []
     edges = 0
-    for rid, gid, raw, state in db.execute(
-            "SELECT id,goal,recipe,state FROM discovery_route WHERE project=? ORDER BY id",
+    for seq, rid, gid, raw, state in db.execute(
+            "SELECT rowid,id,goal,recipe,state FROM discovery_route WHERE project=? ORDER BY id",
             (project,)):
         recipe = json.loads(raw)
         if (type(recipe) is not dict or set(recipe) != {"kind", "goals", "function"}
@@ -80,7 +81,7 @@ def _snapshot(plan, limits, max_replays):
                         for kind, graphs in logical_routes(goals[gid])]
             if recipe["function"] is not None or (recipe["kind"], children) not in expected:
                 raise ValueError("logical route does not match its goal")
-        routes.append((rid, gid, recipe, state))
+        routes.append((seq, rid, gid, recipe, state))
 
     cache = {}
     def replay(rid):
@@ -110,8 +111,8 @@ def _snapshot(plan, limits, max_replays):
             unusable[gid] = rid
 
     retained = {gid: [] for gid in goals}
-    excluded = {}
-    for rid, gid, recipe, state in routes:
+    excluded, retained_details = {}, []
+    for seq, rid, gid, recipe, state in routes:
         if state == "rejected":
             excluded[rid] = "rejected"
             continue
@@ -130,6 +131,7 @@ def _snapshot(plan, limits, max_replays):
                     or _contract(profile, subgraph(f, top["left"]))["id"] != recipe["goals"][0]):
                 raise ValueError("implication route does not match its goal")
         retained[gid].append(tuple(recipe["goals"]))
+        retained_details.append({"route": rid, "goal": gid, "recipe": recipe, "order": seq})
 
     graph = {}
     for gid, contract in contracts.items():
@@ -145,6 +147,15 @@ def _snapshot(plan, limits, max_replays):
     result = analyze_recursive(graph, plan.root, limits=limits)
     result["minimal_blocking_sets"] = minimal_blockers(
         result["minimal_completion_sets"], limits=limits)
+    # Scheduling metadata is derived in the same read transaction. No caller
+    # supplied snapshot is ever accepted as a proof or execution authority.
+    pending = [{"goal": gid, "order": goal_order[gid]} for gid in goals
+               if not expanded_goals[gid] and pointers[gid] is None]
+    ready = [dict(r, goal_order=goal_order[r["goal"]]) for r in retained_details
+             if pointers[r["goal"]] is None and
+             all(g in verified for g in r["recipe"]["goals"])]
+    progress = (sum(expanded_goals.values()) + sum(p is not None for p in pointers.values())
+                + sum(state == "rejected" for _, _, _, _, state in routes))
     return {
         "schema": "mathos.discovery-gap-snapshot/v1", "project": project,
         "profile": profile, "root": plan.root,
@@ -154,5 +165,7 @@ def _snapshot(plan, limits, max_replays):
         "excluded_routes": excluded, "replay_calls": len(cache),
         "open_goals": {gid: c.label for gid, c in graph.items() if c.state == "open"},
         "planning": result,
+        "scheduling": {"pending_expansions": pending, "ready_routes": ready,
+                       "retained_routes": retained_details, "progress": progress},
         "scope": "Recorded routes only; modeled closure is not a root proof",
     }

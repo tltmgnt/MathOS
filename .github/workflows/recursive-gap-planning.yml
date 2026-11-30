@@ -5,6 +5,9 @@ on:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_discovery_gaps.py'
+      - 'tests/test_omega_scheduling.py'
+      - 'mathos/memory/omega_scheduling.py'
+      - 'mathos/memory/adaptive_research.py'
       - 'mathos/memory/discovery_gaps.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_memory.py'
@@ -20,6 +23,9 @@ on:
       - 'mathos/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_discovery_gaps.py'
+      - 'tests/test_omega_scheduling.py'
+      - 'mathos/memory/omega_scheduling.py'
+      - 'mathos/memory/adaptive_research.py'
       - 'mathos/memory/discovery_gaps.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_memory.py'
@@ -56,3 +62,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_discovery_gaps.py' -v
+
+      - name: Check topological scheduler and existing adaptive policy
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: |
+          python -m unittest discover -s tests -p 'test_omega_scheduling.py' -v
+          python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
