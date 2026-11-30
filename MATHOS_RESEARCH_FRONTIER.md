@@ -356,3 +356,74 @@ Tab 2 formal handoff:
 Direct Tab 2 receipt unconfirmed. Next: finite stabilization and
 concrete representation refinement, then contextual proof planning.
 No mathematical novelty or Millennium claim.
+
+## Cycle 005 — Ω-REC-005: finite stabilization and representation semantics
+
+Main at audit: e2b3eedfb7591202ade2c807f4493c010c54ce9b.
+Parent #529 exact head 8dd7d9470d5cb42e06d23871e5fff974e0a5c71f
+passed workflow 46353907033 (Lean closure/residual theorem replay, sorryAx
+audit, Python residual and earlier agenda/scheduler regressions).
+#526, #527 and #529 remain open. This change is stacked on #529.
+
+Proposition A: Let xs be a finite list containing every claim that can
+change between successive Boolean grounded stages (outside xs, next
+implies current). The least closure equals stage xs.length. Proof:
+stage tally on xs is monotone, rises strictly on a productive stage,
+and is bounded by xs.length. A stable stage exists at or before this
+bound; earlier stability implies completeness. The list need not be
+duplicate-free. The ambient type need not be finite.
+For a finite graph and fixed choice of open leaves, list only reachable
+derived vertices; open and established leaves cannot change. Thus D
+reachable derived vertices bound productive rounds, uniformly in the
+leaf assignment, with one additional equality check.
+
+Proposition B: Boolean cumulative grounding agrees with noncumulative
+replacement rounds starting with seed families and using seed OR rule
+premises. Folding pairwise family unions along a finite premise list
+represents conjunction of upward conditions, including the empty
+conjunction. Induction over rounds establishes FamilyRound coverage
+iff Grounded for each fixed assignment. Combining with A proves
+bounded_family_semantics under the stated outside-list hypothesis.
+
+Proposition C: Two antichains with the same upward semantics are
+extensionally equal. For p in F choose q in G below p, then r in F
+below q; antichain minimality forces p and r to be mutually included,
+hence q=p by predicate extensionality. Symmetry gives equality.
+This and the earlier pruning theorem motivate the concrete D+1 guard.
+The remaining refinement must prove incremental Budget.insert
+preserves the antichain invariant, and that graph translation, duplicate
+premise handling and each actual round implement these specifications.
+
+Nine theorem candidates (plus helper definitions) added to the existing
+Lean library; axiom printing extends the prior audit. New local Lean
+execution unavailable; exact-head replay is pending. No sorry placeholders.
+The Python engine reports productive_round_bound and
+stabilization_round_bound and raises an internal invariant error if the
+bound is exceeded without equality. It never returns a truncated
+frontier. The guard is a model-derived bound, not an application-level
+proof-search depth ceiling. Existing resource controls remain.
+
+Counterexample/strategy review: do not use number of subsets of leaves
+as a necessary stage bound; D suffices uniformly even if antichains
+are exponentially large. A fixed arbitrary cap fails on long chains.
+Counting seed vertices is unnecessarily loose. Graph cycles without
+grounding remain unproved; an equality check is required before
+success. A round bound does not bound frontier size, total wall time
+or open-ended discovery of new rules.
+
+Evidence submitted: existing exhaustive 3,025 graph oracle comparisons
+now also check the uniform stage bound; a 128-derived-vertex chain
+attains 129 evaluation rounds including equality; a two-way cycle
+with alternative open leaves attains three rounds; disconnected
+derived vertices do not inflate the bound. New exact-head CI pending.
+Reproduce:
+    python -m unittest discover -s tests -p 'test_recursive_gaps.py' -v
+    lean formal/RecursiveGapPlanning.lean
+
+Tab 2: REC-F2b finite stage bound, REC-F3b abstract round correspondence
+and antichain uniqueness submitted for kernel replay. REC-F4 remains
+open: concrete Python graph/route translation, insertion and budget
+refinement. REC-F5/F6b-d remain open at formal/independent-evaluation
+level. Direct Tab 2 receipt unconfirmed. Next: concrete insertion
+refinement and context-sensitive theorem obligations. No mathematical
+novelty or Millennium claim.

@@ -46,6 +46,12 @@ def analyze_recursive(graph, target, *, limits=None):
             reachable.add(key)
             stack.extend(d for r in graph[key].routes for d in r)
     keys = sorted(reachable)
+    # A finite Boolean closure for each assignment has at most D productive
+    # rounds, where D counts reachable derived vertices. Exact antichains
+    # encode the same assignments, so allow one additional equality check.
+    # This is an invariant guard, never a partial-result stopping rule.
+    productive_round_bound = sum(graph[k].state == "derived" for k in keys)
+    stabilization_round_bound = productive_round_bound + 1
     current = {k: ({frozenset({k})} if graph[k].state == "open" else
                    {frozenset()} if graph[k].state == "established_external" else set())
                for k in keys}
@@ -86,6 +92,8 @@ def analyze_recursive(graph, target, *, limits=None):
         rounds += 1
         if following == current:
             break
+        if rounds >= stabilization_round_bound:
+            raise RuntimeError("recursive gap stabilization invariant violated")
         current = following
         retained = next_retained
     sets = sorted_sets(current[target])
@@ -93,4 +101,6 @@ def analyze_recursive(graph, target, *, limits=None):
             "status": ("NO_GROUNDED_ROUTE" if not sets else
                        "ROUTE_CLOSED" if sets == [[]] else "BLOCKED"),
             "rounds": rounds, "work_units": budget.work,
+            "productive_round_bound": productive_round_bound,
+            "stabilization_round_bound": stabilization_round_bound,
             "mathematical_certification": "NOT_CERTIFIED"}

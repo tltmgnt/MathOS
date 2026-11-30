@@ -189,6 +189,215 @@ theorem shortest_drop {ι : Type} (cost : ι → Nat)
   · rintro ⟨i, hi, h⟩
     exact ⟨i, by simp [residualCost, hi, h]⟩
 
+/- A finite list covering every potentially changing vertex gives a
+   uniform stage bound. The list may contain duplicates. -/
+noncomputable def tally {α : Type} (P : α → Prop) : List α → Nat
+  | [] => 0
+  | a :: xs => @ite Nat (P a) (Classical.propDecidable _) 1 0 + tally P xs
+
+theorem tally_bound {α : Type} (P : α → Prop) (xs : List α) :
+    tally P xs ≤ xs.length := by
+  classical
+  induction xs with
+  | nil => simp [tally]
+  | cons a xs ih =>
+    by_cases hp : P a <;> simp [tally, hp] <;> omega
+
+theorem tally_mono {α : Type} (P Q : α → Prop) (xs : List α)
+    (h : ∀ a, P a → Q a) : tally P xs ≤ tally Q xs := by
+  classical
+  induction xs with
+  | nil => simp [tally]
+  | cons a xs ih =>
+    by_cases hp : P a
+    · have hq := h a hp
+      simp [tally, hp, hq] <;> omega
+    · by_cases hq : Q a <;> simp [tally, hp, hq] <;> omega
+
+theorem tally_strict {α : Type} (P Q : α → Prop) (xs : List α)
+    (h : ∀ a, P a → Q a) (w : ∃ a, a ∈ xs ∧ Q a ∧ ¬ P a) :
+    tally P xs < tally Q xs := by
+  classical
+  induction xs with
+  | nil =>
+    obtain ⟨a, ha, _, _⟩ := w
+    simp at ha
+  | cons a xs ih =>
+    obtain ⟨b, hb, hqb, hpb⟩ := w
+    rcases List.mem_cons.mp hb with hb | hb
+    · subst b
+      have htail := tally_mono P Q xs h
+      simp [tally, hpb, hqb] <;> omega
+    · have htail := ih ⟨b, hb, hqb, hpb⟩
+      by_cases hp : P a
+      · have hq := h a hp
+        simp [tally, hp, hq] <;> omega
+      · by_cases hq : Q a <;> simp [tally, hp, hq] <;> omega
+
+theorem finite_stabilization {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (xs : List α)
+    (outside : ∀ a, a ∉ xs → ∀ n,
+      Grounded seed rule (n + 1) a → Grounded seed rule n a) :
+    ∀ a, Closure seed rule a ↔ Grounded seed rule xs.length a := by
+  classical
+  have stable_exists : ∃ n, n ≤ xs.length ∧
+      ∀ a, Grounded seed rule (n + 1) a → Grounded seed rule n a := by
+    by_contra hn
+    have grow : ∀ n, n ≤ xs.length →
+        tally (Grounded seed rule n) xs < tally (Grounded seed rule (n + 1)) xs := by
+      intro n hle
+      have hn' : ¬ (∀ a, Grounded seed rule (n + 1) a → Grounded seed rule n a) :=
+        fun hs => hn ⟨n, hle, hs⟩
+      obtain ⟨a, ha⟩ := Classical.not_forall.mp hn'
+      have hnext : Grounded seed rule (n + 1) a := by
+        by_contra hx
+        exact ha (fun h => False.elim (hx h))
+      have hnot : ¬ Grounded seed rule n a := fun hp => ha (fun _ => hp)
+      have hm : a ∈ xs := by
+        by_contra hmem
+        exact hnot (outside a hmem n hnext)
+      exact tally_strict _ _ xs (fun _ h => Or.inl h) ⟨a, hm, hnext, hnot⟩
+    have lower : ∀ n, n ≤ xs.length + 1 → n ≤ tally (Grounded seed rule n) xs := by
+      intro n
+      induction n with
+      | zero => intro _; exact Nat.zero_le _
+      | succ n ih =>
+        intro hle
+        have h1 := ih (by omega)
+        have h2 := grow n (by omega)
+        omega
+    have h := lower (xs.length + 1) (Nat.le_refl _)
+    have hcap := tally_bound (Grounded seed rule (xs.length + 1)) xs
+    omega
+  obtain ⟨n, hn, stable⟩ := stable_exists
+  intro a
+  constructor
+  · intro h
+    have h0 := (stable_round_complete seed rule n stable a).mp h
+    have h1 := grounded_add seed rule n (xs.length - n) a h0
+    have heq : n + (xs.length - n) = xs.length := by omega
+    rw [heq] at h1
+    exact h1
+  · intro h
+    exact ⟨xs.length, h⟩
+
+/- Cumulative Boolean derivability agrees with the replacement-round
+   recurrence (seed OR a rule whose premises held at the last stage). -/
+theorem grounded_unroll {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (n : Nat) (a : α) :
+    Grounded seed rule (n + 1) a ↔
+      seed a ∨ ∃ ps, rule ps a ∧ ∀ p ∈ ps, Grounded seed rule n p := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    constructor
+    · intro h
+      change Grounded seed rule (n + 1) a ∨
+        (∃ ps, rule ps a ∧ ∀ p ∈ ps, Grounded seed rule (n + 1) p) at h
+      rcases h with h | h
+      · rcases ih.mp h with hs | ⟨ps, hr, hp⟩
+        · exact Or.inl hs
+        · exact Or.inr ⟨ps, hr, fun p hm => Or.inl (hp p hm)⟩
+      · exact Or.inr h
+    · intro h
+      rcases h with hs | hr
+      · exact Or.inl (ih.mpr (Or.inl hs))
+      · exact Or.inr hr
+
+/- Abstract family fold: empty conjunction is the empty requirement;
+   pairwise unions implement conjunction of upward conditions. -/
+def PremiseFamily {α β : Type} (F : α → (β → Prop) → Prop) :
+    List α → (β → Prop) → Prop
+  | [] => fun r => r = (fun _ => False)
+  | a :: xs => JoinFamily (F a) (PremiseFamily F xs)
+
+theorem covers_premises {α β : Type} (F : α → (β → Prop) → Prop)
+    (ps : List α) (s : β → Prop) :
+    Covers (PremiseFamily F ps) s ↔ ∀ p ∈ ps, Covers (F p) s := by
+  induction ps with
+  | nil =>
+    constructor
+    · intro _ p hp
+      simp at hp
+    · intro _
+      exact ⟨(fun _ => False), rfl, fun _ h => False.elim h⟩
+  | cons a xs ih =>
+    change Covers (JoinFamily (F a) (PremiseFamily F xs)) s ↔ _
+    rw [covers_join, ih]
+    constructor
+    · rintro ⟨ha, hx⟩ p hp
+      rcases List.mem_cons.mp hp with hp | hp
+      · subst p
+        exact ha
+      · exact hx p hp
+    · intro h
+      exact ⟨h a (by simp), fun p hp => h p (by simp [hp])⟩
+
+def FamilyRound {α β : Type} (init : α → (β → Prop) → Prop)
+    (rule : List α → α → Prop) : Nat → α → (β → Prop) → Prop
+  | 0, a => init a
+  | n + 1, a => fun r => init a r ∨
+      ∃ ps, rule ps a ∧ PremiseFamily (FamilyRound init rule n) ps r
+
+theorem covers_family_round {α β : Type} (init : α → (β → Prop) → Prop)
+    (rule : List α → α → Prop) (s : β → Prop) (n : Nat) (a : α) :
+    Covers (FamilyRound init rule n a) s ↔
+      Grounded (fun v => Covers (init v) s) rule n a := by
+  induction n generalizing a with
+  | zero => rfl
+  | succ n ih =>
+    rw [grounded_unroll]
+    constructor
+    · rintro ⟨r, h, hrs⟩
+      change init a r ∨
+        (∃ ps, rule ps a ∧ PremiseFamily (FamilyRound init rule n) ps r) at h
+      rcases h with hi | ⟨ps, hr, hp⟩
+      · exact Or.inl ⟨r, hi, hrs⟩
+      · have hc := (covers_premises (FamilyRound init rule n) ps s).mp ⟨r, hp, hrs⟩
+        exact Or.inr ⟨ps, hr, fun p hm => (ih p).mp (hc p hm)⟩
+    · intro h
+      rcases h with ⟨r, hi, hrs⟩ | ⟨ps, hr, hp⟩
+      · exact ⟨r, Or.inl hi, hrs⟩
+      · have hc := (covers_premises (FamilyRound init rule n) ps s).mpr
+          (fun p hm => (ih p).mpr (hp p hm))
+        obtain ⟨r, hrp, hrs⟩ := hc
+        exact ⟨r, Or.inr ⟨ps, hr, hrp⟩, hrs⟩
+
+/- Antichains with equal upward semantics are extensionally identical.
+   This is the bridge from semantic equality to exact set equality;
+   incremental Python insertion refinement remains separate. -/
+def IsAntichain {β : Type} (F : (β → Prop) → Prop) : Prop :=
+  ∀ p q, F p → F q → Included p q → Included q p
+
+theorem antichain_unique {β : Type} (F G : (β → Prop) → Prop)
+    (hf : IsAntichain F) (hg : IsAntichain G)
+    (same : ∀ s, Covers F s ↔ Covers G s) :
+    ∀ p, F p ↔ G p := by
+  have forward : ∀ (A B : (β → Prop) → Prop), IsAntichain A →
+      (∀ s, Covers A s ↔ Covers B s) → ∀ p, A p → B p := by
+    intro A B ha hs p hp
+    obtain ⟨q, hq, hqp⟩ := (hs p).mp ⟨p, hp, fun _ h => h⟩
+    obtain ⟨r, hr, hrq⟩ := (hs q).mpr ⟨q, hq, fun _ h => h⟩
+    have hpr := ha r p hr hp (fun a h => hqp a (hrq a h))
+    have eq : q = p := funext (fun a => propext
+      ⟨hqp a, fun h => hrq a (hpr a h)⟩)
+    rw [eq] at hq
+    exact hq
+  intro p
+  exact ⟨forward F G hf same p, forward G F hg (fun s => (same s).symm) p⟩
+
+theorem bounded_family_semantics {α β : Type}
+    (init : α → (β → Prop) → Prop) (rule : List α → α → Prop)
+    (xs : List α)
+    (outside : ∀ (s : β → Prop) a, a ∉ xs → ∀ n,
+      Grounded (fun v => Covers (init v) s) rule (n + 1) a →
+      Grounded (fun v => Covers (init v) s) rule n a)
+    (s : β → Prop) (a : α) :
+    Covers (FamilyRound init rule xs.length a) s ↔
+      Closure (fun v => Covers (init v) s) rule a := by
+  exact (covers_family_round init rule s xs.length a).trans
+    (finite_stabilization _ rule xs (outside s) a).symm
+
 end RecursiveGapPlanning
 
 #print axioms RecursiveGapPlanning.closure_closed
@@ -199,3 +408,13 @@ end RecursiveGapPlanning
 #print axioms RecursiveGapPlanning.covers_residual
 #print axioms RecursiveGapPlanning.residual_cost_lower
 #print axioms RecursiveGapPlanning.shortest_drop
+
+#print axioms RecursiveGapPlanning.tally_bound
+#print axioms RecursiveGapPlanning.tally_mono
+#print axioms RecursiveGapPlanning.tally_strict
+#print axioms RecursiveGapPlanning.finite_stabilization
+#print axioms RecursiveGapPlanning.grounded_unroll
+#print axioms RecursiveGapPlanning.covers_premises
+#print axioms RecursiveGapPlanning.covers_family_round
+#print axioms RecursiveGapPlanning.antichain_unique
+#print axioms RecursiveGapPlanning.bounded_family_semantics
