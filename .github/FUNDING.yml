@@ -1,0 +1,3 @@
+# Activation prerequisite: verify tltmgnt Sponsors profile is published and payout-ready before merging.
+# This file does not enroll the account, publish tiers, or activate payments.
+github: [tltmgnt]
