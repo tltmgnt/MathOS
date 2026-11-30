@@ -251,3 +251,45 @@ From assurance checkout:
     PYTHONPATH=. MATHOS_MATHLIB_ROOT="$MATHLIB_ROOT" python assurance/test_categorical_references.py -v
     (cd "$MATHLIB_ROOT" && lake env lean "$ASSURANCE_ROOT/formal/assurance/ReaderFreeUniversal.lean")
 Require actual pinned Lean 4.14.0 / Mathlib revision, named axiom allowlist, non-skipped tests and independent reference review. Local clone DNS blocked and Lean absent; 7 local test methods passed (four finite-model tests and three actual renderer/contract tests), full generator execution, reference replay and exact per-declaration axiom lists outstanding. No production edits or main merge. No external human review, benchmark reproduction, or newly closed release gate. Scope decision: prioritize three categorical schema families; integral Smith, newer replay/security and other research stacks await separate audit.
+
+## Phase VI — integral homology, Smith invariant factors and lattice quotient semantics
+
+Observed main 43464bc995cfdf33ca88582bd1802c70b86895fe (merge #533); assurance baseline 6f749e18672e42b2cd6aa15986c9671358f8c069. PR #499 head 3f990756e6dfed89a6b5dfccf3b179ff757f5eba, feature merge de8a90ba19d87c245aae1ebf3f26cec773ead283; #509 head 71d98a62f25a30fd8ebcf639a59cd12861a47397, feature merge ddfbbf6b5a320bc6c9fd8cf43731aa20ca5173e5. Both feature merge commits diverge from observed main. Direct exact-main requests for exact_integral_homology.py, smith_basis_refinement.py and formal/SmithBasis.lean all returned 404; no main integration inferred. Historical #499 run 46342351919, #509 run 46334966826: each 9/9 observed workflows successful. #509 pinned jobs 141573073948 (Smith basis, Python verification plus pinned Lean transport/kernel-equivalence step), 141573074081 (integral homology Python replay) all steps successful. Not fresh main release evidence or independent local Lean replay.
+
+### Actual independent replay
+
+Recovered full exact #509 implementation files from GitHub connector, verified local git hash-object matches:
+- mathos/memory/exact_integral_homology.py 78b6b257f72c050d4c5a5800953688a69c517938
+- mathos/memory/smith_basis_refinement.py ab14ee6f37523765ac17876888d37dbe14fbe1d8
+- formal/SmithBasis.lean 55c9c1306bac10ad4593ab5adbf57f90f515882b (connector source identity, not local Lean execution).
+
+Local isolated namespace package used an explicit dependency fixture supplying only the exact simplicial _json helper (from blob 72b2ed32040abbdbd4000187e7cfd4a385c273e8), not the full simplicial implementation. No mocked arithmetic, Smith verifier, quotient verifier or coefficient routine. No simplicial or durable lab lifecycle testing in this pass. Local git ls-remote still DNS-failed, lean absent.
+
+assurance/test_assurance_smith.py initial commit 37b29d0eac95f7011cf86d40c353dfbb3b70d3f9; exact integer cardinality update 2c27511fc7fbcd95d3e00c6baeb3fbf85fecbb66, local and committed blob ed872f08c910e7402a999bea45c037982bea45b3. Actual final run 4/4 methods passed, 1.569s (not a performance comparison):
+- 945 matrix cases: all 625 integer 2x2 matrices with entries -2..2, plus 320 seeded rectangular cases of dimensions 0..3, entries -9..9 (includes repeated empty shapes). Both transcript and explicit basis verifiers checked against gcd of minors via independent Leibniz determinant formula.
+- 164 valid local chain cases; 2,388 cycle reconstructions; 52,192 cycle-pair comparisons. Oracle uses determinantal divisors of D versus augmented [D | x-y], not Smith reduction, to decide lattice membership. All pairs of enumerated cycles with ambient dimension <=2, selected pairs for free dimension 3. Torsion factors and free rank compared with independent determinantal oracle; noncycles rejected; residue ranges, boundary lifts, cycle representatives checked.
+- 12 prime-field Betti comparisons with direct image enumeration over p=2,3,5, and three independent mod-8 class counts for multiplication 2,4,8. No floating-point rank calculation in final oracle.
+- 13 malformed packet/operation/input controls rejected: nondividing, zero-before-nonzero, negative or boolean diagonal; four corrupted inverse/basis witnesses; substituted matrix; invalid chain square; invalid elementary operations. Legitimate sign-changed free basis accepted and changed coordinates as expected.
+No false acceptance found in tested valid-domain matrices/quotients. Finite-instance testing, not general Smith or integral homology theorem proof.
+
+### FV-28 — formal Smith predicate scope (Tab 1)
+
+Existing Lean check verifies only (U*A)*V=S and four inverse identities. For A=S=diag(2,3) with all four basis matrices identity, checker equations hold but 2 does not divide 3. True Smith factors are (1,6), by gcd of entries and determinant. Similarly A=S=[[1,1],[0,1]] with identity bases satisfies checker but S is not diagonal. These are direct mathematical scope counterexamples, not false acceptance by the Python verify_basis (which requires diagonal form, nonnegative factors, zero suffix, divisibility and inverse equations). Existing Lean transport and kernel equivalence remain valid. Require explicit full predicate and formal bridge to actual integer invariant factors. Candidate formal/assurance/SmithDiagonalQuotient.lean includes named original-checker countermodels, not yet compiled.
+
+### FV-29 — prime-field validation cannot identify torsion exponent (Tab 1/3)
+
+For complexes C2=C1=Z, C0=0, d2 multiplication by 2,4,8, integral H1 is respectively Z/2, Z/4, Z/8. All three have identical Betti vectors over every prime field (p=2 gives [0,1,1], all odd p [0,0,0]). Actual tests confirmed p=2,3,5 and independent mod-8 quotient cardinalities 2,4,8. Thus even complete prime-field Betti agreement plus rational rank does not characterize integral torsion powers. Python coefficient_check is correctly described as a cross-check; do not promote it to independent complete torsion certificate. Keep unimodular exact-integer witnesses mandatory; use prime-power quotient cardinalities as supplemental diagnostics where appropriate. This is a scope limitation, not a defect in existing prime-field prediction.
+
+### FV-30 — integral quotient fiber and basis binding (Tab 1/3)
+
+Mathematical argument: if S=UAV with integer inverse witnesses, r nonzero diagonal positions, the kernel is carried by the last n-r coordinates of V^-1 x. Incoming D satisfies AD=0, so V^-1 D has zero leading rows. Let M be its tail. Second Smith basis T=U2 M V2 maps incoming image to diagonal lattice. For cycle x, c=U2 tail(V^-1 x); two cycles differ by a boundary iff their c-coordinates agree modulo positive diagonal entries and agree exactly in the zero/free positions. Unit factors contribute trivial summands. Hence H is Z^(n-r-s) plus cyclic factors Z/d_i for d_i>1, provided both Smith predicates and integer transport hypotheses hold. Canonical invariant factors are intrinsic; coordinate representatives are basis-relative. Direct sign-change control: same free quotient with valid U2=1 and U2=-1 sends cycle 3 to 3 and -3 respectively. Bind exported coordinates and boundary lifts to original chain, coefficient ring, degree and exact basis packet. No demonstrated verifier defect.
+
+Candidate formal/assurance/SmithDiagonalQuotient.lean commit a9215886bf056887a05c5fcbe9611d14f22935b5, blob cfa203b0ea9bb46bf450838094d3438f53f0ae8f: diagonal remainder fiber over integer vectors including zero/free coordinate, original checker scope countermodels and named axiom directives. Does NOT establish full rectangular matrix-to-coordinate translation, quotient additive group isomorphism, Smith existence or invariant-factor uniqueness. Candidate assurance/test_assurance_smith_kernel.py commit 7fd5710b542eff7ba5bf60485537eece4000fb2a, blob e714941a762282a457080d1540deec3c3b24ec30: exact original Lean source identity, independent residue fiber reference, substituted wrong reference rejection, named approved-axiom audit for original and candidate declarations. Neither candidate compiled/executed locally; exact transitive axiom lists outstanding. FV-08 remains open, not superseded by finite evidence.
+
+### Reproduction, scope and release
+
+From separate checkout of exact #509 head 71d98a62f25a30fd8ebcf639a59cd12861a47397:
+    python -m unittest discover -s "$ASSURANCE_ROOT/assurance" -p test_assurance_smith.py -v
+From assurance checkout with trusted pinned Lean/Mathlib and exact #509 checkout:
+    MATHOS_SMITH_ROOT="$SMITH_ROOT" MATHOS_MATHLIB_ROOT="$MATHLIB_ROOT" python -m unittest discover -s assurance -p test_assurance_smith_kernel.py -v
+Local final log smith_replay.log, source blobs and executed test identity verified. No new release gate closure, no main or production edits, no external human review. Scope decision: focus on #499/#509 integer matrix and quotient core, not full simplicial input, cup products, Steenrod operations, or release/security infrastructure. Next proposed audit: exact local replay receipt provenance and resource isolation (#530 and integrated #533), including previous FV-13/14 and newer source identities.
