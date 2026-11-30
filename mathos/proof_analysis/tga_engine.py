@@ -33,8 +33,17 @@ class Budget:
             raise ResourceLimitError("TGA work limit exceeded")
 
     def insert(self, frontier, candidate):
-        # Incremental inclusion pruning is exact: union is monotone.
-        # Compare before modifying so exhaustion cannot leak a partial result.
+        """Insert a candidate into an inclusion-minimal frontier in place.
+
+        Contract (set of frozensets; frontier initially an antichain):
+        an existing subset causes a no-op, otherwise remove strict
+        supersets and add the candidate. Successful insertion preserves
+        upward coverage of the union and the antichain invariant.
+        ResourceLimitError leaves the frontier and peak counter unchanged;
+        consumed work is not rolled back. Arbitrary runtime failures are
+        not covered by this atomicity contract.
+        """
+        # Compare before modifying so budget exhaustion cannot leak a partial result.
         self.tick()
         dominated = []
         for old in ordered(frontier):
