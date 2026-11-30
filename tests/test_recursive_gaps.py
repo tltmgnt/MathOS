@@ -36,7 +36,10 @@ class RecursiveGapTests(unittest.TestCase):
         for left, right in itertools.product(options, repeat=2):
             graph = {"a": Claim("a", "open"), "b": Claim("b", "open"),
                      "x": derived(*left), "y": derived(*right)}
-            self.assertEqual(analyze_recursive(graph, "x")["minimal_completion_sets"], oracle(graph, "x"))
+            result = analyze_recursive(graph, "x")
+            self.assertEqual(result["minimal_completion_sets"], oracle(graph, "x"))
+            self.assertLessEqual(result["rounds"], result["stabilization_round_bound"])
+            self.assertLessEqual(result["productive_round_bound"], 2)
 
     def test_cycles_and_external_grounding(self):
         graph = {"x": derived(("y",)), "y": derived(("x",))}
@@ -47,6 +50,32 @@ class RecursiveGapTests(unittest.TestCase):
         graph["a"] = Claim("a", "open")
         graph["y"] = derived(("x",), ("a",))
         self.assertEqual(analyze_recursive(graph, "x")["minimal_completion_sets"], [["a"]])
+
+    def test_tight_chain_bound_and_disconnected_vertices(self):
+        graph = {"a": Claim("a", "open")}
+        self.assertEqual(analyze_recursive(graph, "a")["rounds"], 1)
+        previous = "a"
+        for n in range(128):
+            key = "d" + str(n)
+            graph[key] = derived((previous,))
+            previous = key
+        graph["disconnected"] = derived(("disconnected",))
+        result = analyze_recursive(graph, previous)
+        self.assertEqual(result["minimal_completion_sets"], [["a"]])
+        self.assertEqual(result["productive_round_bound"], 128)
+        self.assertEqual(result["stabilization_round_bound"], 129)
+        self.assertEqual(result["rounds"], 129)
+
+    def test_alternatives_stabilize_uniformly_across_assignments(self):
+        # Each assignment can activate a different path, but the same D
+        # bound applies simultaneously to their symbolic representation.
+        graph = {"a": Claim("a", "open"), "b": Claim("b", "open"),
+                 "x": derived(("a",), ("y",)),
+                 "y": derived(("b",), ("x",))}
+        result = analyze_recursive(graph, "x")
+        self.assertEqual(result["minimal_completion_sets"], [["a"], ["b"]])
+        self.assertEqual(result["rounds"], 3)
+        self.assertEqual(result["stabilization_round_bound"], 3)
 
     def test_dag_compatibility_and_budget(self):
         graph = {"a": Claim("a", "open"), "b": Claim("b", "open"),
