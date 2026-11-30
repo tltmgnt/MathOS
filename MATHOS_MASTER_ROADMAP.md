@@ -61,3 +61,26 @@ First draft integration slice: authenticated admin-only local research inventory
 Tab 1 proposes exact commit, dependencies, file scope, mathematical scope and evidence. Tab 2 independently verifies corresponding acceptance requirements on that exact commit; record reviewer identity, findings, artifact digests, CI links and unresolved items. A draft PR is not Tab 2 approval. No cross-tab verification evidence obtained in this audit; no experimental branch merge approved.
 
 Before promotion: pin baseline and candidate, compare ancestry and collisions, preserve legacy API/schema/evidence, replay scoped proof artifacts, run appropriate negative/compatibility tests and fresh CI on integrated candidate, resolve independent findings, then submit for operator approval. After approval and merge, require exact main release checks, document residual scope, and prepare rollback/recovery instructions. Do not equate GitHub merge or green CI with external scientific acceptance. No billable provider call or infrastructure deployment without explicit operator approval.
+
+
+## Integration cycle VII — local recovery and release governance
+
+Main e2b3eedfb7591202ade2c807f4493c010c54ce9b remained unprotected,
+rulesets empty. Combined #533 head 38d16987476a29a91e44688df18f089e7ffecf56
+had 18/19 reported passing CI runs; Mathlib queued and no submitted
+independent review. Keep #533 and source PRs unmerged pending acceptance.
+Required exact-main Mathlib/competitive-gaps evidence remains absent.
+No gate promoted.
+
+Independent main-based operations slice: local SQLite backup API snapshots,
+private exclusive bundle, schema/integrity/foreign-key verification,
+hash-bound manifest, restore only to new destination, review session and
+unused invitation revocation, research quarantine preservation. Existing
+faculty CI extended with synthetic-account and actual SQLite recovery
+tests (simulated kernel for storage setup only). No backup of real user data
+executed. No encrypted storage, external transfer, scheduled execution or
+production recovery objective claimed. Branch-protection proposal remains
+operator-reviewed and unapplied. See docs/portfolio/OPERATIONAL_RECOVERY.md.
+Reconcile workflow, security and roadmap edits with #533 after approval.
+Independent recovery/security review and representative integrated drill
+remain required before any hosted or multi-host operation.

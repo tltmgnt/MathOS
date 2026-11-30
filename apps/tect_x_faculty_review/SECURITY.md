@@ -51,3 +51,13 @@ errors. It exposes aggregate counts only; missing tables are not initialized and
 no fresh proof replay is implied. Keep both databases private and run from the
 repository root. This does not provide tenant isolation or hosted authentication;
 no public exposure is authorized by this addition.
+
+
+## Local recovery candidate
+
+See [local recovery runbook](../../docs/portfolio/OPERATIONAL_RECOVERY.md).
+The operator-only utility creates private SQLite snapshots, checks integrity
+and restores to a new path, revoking old sessions and unused invitations
+for review databases. It is not encrypted backup automation, a production
+recovery drill, or authorization to expose the service. Independent testing
+and operator-managed encrypted storage/retention remain required.
