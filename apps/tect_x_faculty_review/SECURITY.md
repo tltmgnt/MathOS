@@ -98,8 +98,19 @@ See [project authorization](../../docs/portfolio/PROJECT_ACCESS.md). Separate
 operator-configured stores and explicit membership grants, current-session
 checks, admin+CSRF grant/revoke, no implicit administrator read access,
 local-only CLI, and separate membership-event metadata. The legacy single-store
-mode is mutually exclusive. No project replay or external hosting is enabled;
-shared process/identity DB and trusted operators are not tenant isolation.
+mode is mutually exclusive. Project replay requires local operator approval. The shared process and
+identity database rely on trusted operators.
 
 The [project workspace](../../docs/portfolio/PROJECT_WORKSPACE.md) uses
 session-bound API reads and admin+CSRF membership changes.
+
+
+## Project replay queue candidate
+
+See [local project replay](../../docs/portfolio/PROJECT_REPLAY.md). A pending
+request is not execution authority. Local operator approval, current grant
+sequence, project binding, one running request and existing bounded replay
+are required. No HTTP execution, remote worker assignment or proof admission.
+
+
+See [project worker operations](../../docs/portfolio/PROJECT_WORKERS.md) for the operator-only scoped worker candidate; no HTTP execution or production service identity.

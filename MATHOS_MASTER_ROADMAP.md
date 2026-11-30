@@ -355,3 +355,69 @@ separate. No gate promoted.
 The workspace branch was reconciled with main at ba1fb7615531, which
 includes both #544 and #546. The combined faculty workflow retains staging,
 project access, workspace, and JavaScript request-lane checks.
+
+
+## Integration cycle XIV — controlled project replay queue
+
+Main dde92b65228bb22f3f68c80b9f7c8b763ab7c9de unprotected. #549 exact head
+0bae52dd62314b27f0e4c365fddc222432c9de90: 12/14 reported CI successes including faculty 46409291427,
+two TOPO-406 runs pending, no submitted independent reviews. #544/#546
+heads updated by repository activity; previous CI is not current-head
+acceptance. #550 research synchronization remains separate. Stack this
+candidate on #549 for review; no gate promotion.
+
+Project-member CSRF replay submission, persisted scoped queue, 900-second
+pending expiry, max 16 pending, single running per review DB, owner/current
+grant receipt lookup and cancellation. Local explicitly approved runner
+rechecks binding/grant before and after existing bounded read-only replay;
+revocation invalidates publication, no automatic retry or proof admission.
+See docs/portfolio/PROJECT_REPLAY.md. Queue tests use real sessions/stores
+and a mocked execution adapter; independent exact replay integration pending.
+No remote workers, new providers, hosting or spending.
+
+Cycle XIV CI correction: faculty run 46410273252 reported 32 passed, two
+failed (obsolete endpoint-absence assertion after adding project replay, and
+missing json import in replacement-generation test). Retain denial checks,
+assert accepted requests do not execute, cancel test request, restore import.
+Fresh head CI required; no failure waived.
+
+
+## Integration cycle XV — project agenda advisory view
+
+Main dde92b65228bb22f3f68c80b9f7c8b763ab7c9de at audit; #549 14/14 passed,
+#552 7/8 passed with faculty failure (32 passed, two failed). Repaired #552
+before stacking this slice. Fresh CI required. Read-only bounded existing
+GapAgenda projection, authenticated project route, dependency metadata and
+advisory attempts/sequence order, workspace agenda view. No fresh replay,
+worker assignment, scheduling execution or mathematical admission. See
+docs/portfolio/PROJECT_AGENDA.md. No gate promotion or spending.
+
+Cycle XV follow-up: corrected #552 head 8c27caac206c247ffc98fc8eacee133987a15203
+faculty workflow 46411131180 passed (6/8 reported successes, two TOPO-406
+running at checkpoint). #544 merged by repository activity, advancing main to
+ac0c760b1cf92be44572b281a54be7403d024530. Keep the agenda stack explicitly
+based on #552; reconcile parent candidates with main before promotion. No
+transport or mathematical acceptance inferred from merge.
+
+
+## Integration cycle XVI — project-bound worker authorization
+
+Main ac0c760b1cf92be44572b281a54be7403d024530 at audit, unprotected.
+#553 12/12 exact-head CI passed including faculty 46411539603; no submitted
+independent review. #549 advanced by repository activity to
+bb6b5cdaadb76615021f946e0beffee0fe50a62a. Keep this slice stacked on exact
+#553; reconcile parent stack before promotion. Project-bound operator adapter
+uses existing managed leases and exact GapAgenda acceptance, scoped keys,
+four active leases per store, one per job, max eight actions/300 seconds.
+No HTTP execution or scheduling loop. Private credential export; simulated
+kernel fixtures, no actual multi-host run. See docs/portfolio/PROJECT_WORKERS.md.
+No gate promoted, infrastructure provisioned or spending authorized.
+
+Cycle XVI update: repository activity merged #553 into #552's branch at
+eb0f0cbd272d5e67da1da52132b79fd58ea54227 (tree identical to #553 head), not main. #546 merged into main
+ba1fb7615531e4f1523c707c59aef9e6ab2ae99f. Retarget this candidate to #552
+and preserve the agenda merge ancestry. #549/#552 remain open; reconcile
+with current main before promotion. No independent acceptance inferred.
+
+After #549 merged, #552 was reconciled with main. The branch retains the
+agenda and project worker changes brought in by #553 and #556.

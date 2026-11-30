@@ -272,9 +272,10 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
                source_docx: Path = SOURCE_DOCX, *, research_db: Path | None = None,
                project_config: Path | None = None) -> FastAPI:
     if __package__:
-        from . import project_access as projects
+        from . import project_access as projects, project_replay as replays
     else:
         import project_access as projects
+        import project_replay as replays
     if project_config is not None and research_db is not None:
         raise ValueError("project and legacy research modes are mutually exclusive")
     if project_config is not None and any(os.environ.get(k) for k in
@@ -285,6 +286,7 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     if catalog is not None:
         with write_db(db_path) as con:
             projects.initialize(con)
+            replays.initialize(con)
     app = FastAPI(title="ResearchOS TECT-X | Professor Review Portal", version="1.0.0",
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db_path = db_path
@@ -442,6 +444,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
                 project.checked_path()
             with write_db(db_path) as con:
                 changed = projects.change(con,project,user_id,actor["id"],grant,now())
+                if changed:
+                    replays.invalidate_pending(con,project,user_id,now())
         except (OSError, sqlite3.Error, ValueError):
             raise HTTPException(503, "Project membership unavailable") from None
         if changed is None:
@@ -456,6 +460,15 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     @app.post("/api/research/v2/projects/{project_id}/members/{user_id}/revoke")
     def project_revoke(request: Request, project_id: str, user_id: int):
         return update_project_member(request,project_id,user_id,False)
+
+    @app.get("/api/research/v2/projects/{project_id}/agenda")
+    def project_agenda(request: Request, project_id: str):
+        path=project_access(request,project_id)
+        try:
+            from mathos.research.agenda_inventory import snapshot
+            return {"project_id":project_id, **snapshot(path)}
+        except (OSError,sqlite3.Error,ImportError,ValueError,TypeError,KeyError,RecursionError):
+            raise HTTPException(503,"Project agenda unavailable") from None
 
     @app.get("/api/research/v2/projects/{project_id}/status")
     def project_status(request: Request, project_id: str):
@@ -501,6 +514,76 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         if record is None:
             raise HTTPException(404, "Stored evidence not found")
         return {"project_id":project_id, **record}
+
+    def project_replay_actor(request,project_id,mutating=False):
+        actor=require_actor(request,mutating=mutating)
+        project=project_catalog().get(project_id)
+        if project is None:
+            raise HTTPException(404,"Project not found")
+        return actor,project
+
+    @app.post("/api/research/v2/projects/{project_id}/replay-requests/{record_id}")
+    def project_replay_create(request: Request,project_id: str,record_id: str):
+        actor,project=project_replay_actor(request,project_id,True)
+        if not projects.RECORD.fullmatch(record_id):
+            raise HTTPException(422,"Invalid record identity")
+        try:
+            with write_db(db_path) as con:
+                result=replays.enqueue(con,project,actor["id"],record_id,now())
+        except PermissionError:
+            raise HTTPException(404,"Project not found") from None
+        except OverflowError:
+            raise HTTPException(409,"An active request exists or the local queue is full") from None
+        except (OSError,sqlite3.Error,ImportError,ValueError,RecursionError):
+            raise HTTPException(503,"Project replay unavailable") from None
+        if result is None:
+            raise HTTPException(404,"Stored evidence not found")
+        return JSONResponse({**result,"execution_started":False},status_code=202)
+
+    @app.get("/api/research/v2/projects/{project_id}/replay-requests")
+    def project_replay_list(request: Request,project_id: str,after: str=""):
+        actor,project=project_replay_actor(request,project_id)
+        if after and not projects.RECORD.fullmatch(after):
+            raise HTTPException(422,"Invalid request cursor")
+        try:
+            with read_db(db_path) as con:
+                return replays.owned(con,project,actor["id"],now(),after=after)
+        except PermissionError:
+            raise HTTPException(404,"Project not found") from None
+        except (OSError,sqlite3.Error,ValueError,TypeError):
+            raise HTTPException(503,"Project replay unavailable") from None
+
+    @app.get("/api/research/v2/projects/{project_id}/replay-requests/{request_id}")
+    def project_replay_detail(request: Request,project_id: str,request_id: str):
+        actor,project=project_replay_actor(request,project_id)
+        if not projects.RECORD.fullmatch(request_id):
+            raise HTTPException(404,"Request not found")
+        try:
+            with read_db(db_path) as con:
+                result=replays.owned(con,project,actor["id"],now(),request_id)
+        except PermissionError:
+            raise HTTPException(404,"Request not found") from None
+        except (OSError,sqlite3.Error,ValueError,TypeError):
+            raise HTTPException(503,"Project replay unavailable") from None
+        if result is None:
+            raise HTTPException(404,"Request not found")
+        return result
+
+    @app.post("/api/research/v2/projects/{project_id}/replay-requests/{request_id}/cancel")
+    def project_replay_cancel(request: Request,project_id: str,request_id: str):
+        actor,project=project_replay_actor(request,project_id,True)
+        if not projects.RECORD.fullmatch(request_id):
+            raise HTTPException(404,"Pending request not found")
+        try:
+            with write_db(db_path) as con:
+                result=replays.cancel(con,project,actor["id"],request_id,now())
+        except PermissionError:
+            raise HTTPException(404,"Pending request not found") from None
+        except sqlite3.Error:
+            raise HTTPException(503,"Project replay unavailable") from None
+        if not result:
+            raise HTTPException(404,"Pending request not found")
+        return {"id":request_id,"state":"cancelled"}
 
     @app.get("/api/research/v1/status")
     def research_status(request: Request):
