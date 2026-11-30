@@ -69,6 +69,14 @@ Millennium Prize result or general proof-search completeness. A checked
 subgoal is not automatic closure of a canonical problem.
 
 
+## Optional managed worker candidate
+
+See [managed worker exchange](MANAGED_WORKERS.md) for the registry, signed
+bounded leases, rotation/revocation and operator-controlled portable exchange.
+The legacy v1 interface remains unchanged. This is not a deployed service or
+actual two-host acceptance; never use legacy commands to bypass managed policy.
+
+
 ## Optional local worker supervisor candidate
 
 See [worker execution supervision](WORKER_SUPERVISION.md) for bounded Linux
