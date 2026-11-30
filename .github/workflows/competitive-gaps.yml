@@ -17,6 +17,8 @@ on:
       - 'tests/test_worker_supervisor.py'
       - 'mathos/research/managed_workers.py'
       - 'mathos/research/managed_worker_cli.py'
+      - 'mathos/research/envelope_transport.py'
+      - 'tests/test_envelope_transport.py'
       - 'tests/test_managed_workers.py'
       - 'tests/test_competitive_gaps.py'
       - '.github/workflows/competitive-gaps.yml'
@@ -57,6 +59,8 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_local_replay.py' -v
+      - name: Check real loopback mutual TLS worker file transport
+        run: python -m unittest discover -s tests -p 'test_envelope_transport.py' -v
       - name: Publish reproducible baseline without simulated external evidence
         run: |
           python -m mathos.research.competitive_gaps --output competitive-gap-report.json

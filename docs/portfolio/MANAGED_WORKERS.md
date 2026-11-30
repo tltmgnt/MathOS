@@ -85,3 +85,11 @@ replayed envelopes, and reproduce the central exact kernel proof. Record host
 identities without secrets, commits, evidence digests, clocks, failures and
 operator approvals. Consolidation remains a prerequisite; no distributed gate
 is closed by this candidate.
+
+
+## Optional private mTLS transport candidate
+
+See [private envelope transport](ENVELOPE_TRANSPORT.md) for an explicitly
+approved one-shot TLS 1.3 transfer, mutual certificate trust/pins, exact
+file identity and local loopback tests. The managed worker authentication
+and central replay remain mandatory; no physical two-host test is claimed.
