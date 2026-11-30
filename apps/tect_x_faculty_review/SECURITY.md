@@ -51,3 +51,13 @@ errors. It exposes aggregate counts only; missing tables are not initialized and
 no fresh proof replay is implied. Keep both databases private and run from the
 repository root. This does not provide tenant isolation or hosted authentication;
 no public exposure is authorized by this addition.
+
+
+The Chronicle preview reads only the existing coordinator event journal, with
+administrator authorization, bounded cursor pages and private/no-store
+responses. It does not expose claim bodies or proof terms. Historical labels
+and root references are not freshly replayed or attested. The UI inserts
+stored fields as text. The CLI refuses non-loopback binding with a configured
+research DB; this is not a substitute for network isolation and no reverse
+proxy or external deployment is authorized. Browser-level security and
+resource-exhaustion review remain required.
