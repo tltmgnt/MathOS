@@ -1024,6 +1024,16 @@ diagrams and a divergent perturbation-series diagnostic. Smearing
 and spacing remain fixed; no local unsmeared Phi4_2 or canonical
 claim is certified.
 
+## Spatial Gaussian shells and conditional Wilsonian RG budgets
+
+The [spatial RG milestone](docs/portfolio/SPATIAL_WILSONIAN_RG.md)
+adds correlated finite-graph Gaussian shells on bounded periodic weights,
+support-weighted and anchored activity contraction, nonlinear logarithm
+remainders, directional coefficients, conditional counterterm budgets
+and a single-loop SU(2) heat benchmark. It does not establish spatial
+rescaling, extensive polymer contraction or a physical continuum limit.
+No canonical claim is promoted.
+
 ## Multiscale effective actions and running mass
 
 The [multiscale effective RG milestone](docs/portfolio/MULTISCALE_EFFECTIVE_RG.md)
