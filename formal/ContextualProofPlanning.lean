@@ -1,0 +1,157 @@
+import RecursiveGapPlanning
+
+/- Abstract local contexts. This is not a proof of the Python synthesizer. -/
+namespace ContextualProofPlanning
+open RecursiveGapPlanning
+
+def Discharge {α : Type} (P : α → Prop) : List α → Prop → Prop
+  | [], q => q
+  | a :: xs, q => P a → Discharge P xs q
+
+theorem discharge_iff {α : Type} (P : α → Prop) (xs : List α) (q : Prop) :
+    Discharge P xs q ↔ ((∀ a ∈ xs, P a) → q) := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro h _
+      exact h
+    · intro h
+      apply h
+      intro a ha
+      simp at ha
+  | cons a xs ih =>
+    constructor
+    · intro h all
+      exact ih.mp (h (all a (by simp))) (fun b hb => all b (by simp [hb]))
+    · intro h ha
+      apply ih.mpr
+      intro hs
+      apply h
+      intro b hb
+      rcases List.mem_cons.mp hb with hb | hb
+      · subst b
+        exact ha
+      · exact hs b hb
+
+theorem discharge_weaken {α : Type} (P : α → Prop) (xs ys : List α)
+    (q : Prop) (sub : ∀ a ∈ xs, a ∈ ys) :
+    Discharge P xs q → Discharge P ys q := by
+  intro h
+  apply (discharge_iff P ys q).mpr
+  intro hy
+  exact (discharge_iff P xs q).mp h (fun a ha => hy a (sub a ha))
+
+theorem discharge_membership {α : Type} (P : α → Prop) (xs : List α)
+    (a : α) (ha : a ∈ xs) : Discharge P xs (P a) :=
+  (discharge_iff P xs (P a)).mpr (fun h => h a ha)
+
+theorem discharge_apply {α : Type} (P : α → Prop) (xs : List α)
+    (q : Prop) (h : Discharge P xs q) (all : ∀ a ∈ xs, P a) : q :=
+  (discharge_iff P xs q).mp h all
+
+def ContextSeed {α : Type} (seed : α → Prop) (xs : List α) (a : α) : Prop :=
+  seed a ∨ a ∈ xs
+
+theorem context_grounded_mono {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (xs ys : List α)
+    (sub : ∀ a ∈ xs, a ∈ ys) (n : Nat) (a : α) :
+    Grounded (ContextSeed seed xs) rule n a →
+    Grounded (ContextSeed seed ys) rule n a := by
+  induction n generalizing a with
+  | zero =>
+    intro h
+    rcases h with h | h
+    · exact Or.inl h
+    · exact Or.inr (sub a h)
+  | succ n ih =>
+    intro h
+    rcases h with h | ⟨ps, hr, hp⟩
+    · exact Or.inl (ih a h)
+    · exact Or.inr ⟨ps, hr, fun p hm => ih p (hp p hm)⟩
+
+theorem contextual_sound {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (meaning : α → Prop)
+    (base : ∀ a, seed a → meaning a)
+    (closed : ∀ ps a, rule ps a → (∀ p ∈ ps, meaning p) → meaning a)
+    (xs : List α) (a : α)
+    (h : Closure (ContextSeed seed xs) rule a) :
+    Discharge meaning xs (meaning a) := by
+  apply (discharge_iff meaning xs (meaning a)).mpr
+  intro hs
+  apply closure_least (ContextSeed seed xs) rule meaning _ closed a h
+  intro b hb
+  rcases hb with hb | hb
+  · exact base b hb
+  · exact hs b hb
+
+/- Composition with an explicit local context; admitted record
+   propositions are arguments, not axioms introduced into the context. -/
+theorem discharge_append {α : Type} (P : α → Prop) (xs ys : List α) (q : Prop) :
+    Discharge P (xs ++ ys) q ↔ Discharge P xs (Discharge P ys q) := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    change (P a → Discharge P (xs ++ ys) q) ↔ (P a → Discharge P xs (Discharge P ys q))
+    exact ⟨fun h ha => ih.mp (h ha), fun h ha => ih.mpr (h ha)⟩
+
+theorem discharge_mp {α : Type} (P : α → Prop) (xs : List α) (p q : Prop) :
+    Discharge P xs (p → q) → Discharge P xs p → Discharge P xs q := by
+  intro hf hp
+  apply (discharge_iff P xs q).mpr
+  intro all
+  exact (discharge_iff P xs (p → q)).mp hf all ((discharge_iff P xs p).mp hp all)
+
+theorem discharge_records {α : Type} (P : α → Prop) (rs xs : List α) (q : Prop)
+    (h : Discharge P (rs ++ xs) q) (records : ∀ r ∈ rs, P r) :
+    Discharge P xs q :=
+  discharge_apply P rs (Discharge P xs q) ((discharge_append P rs xs q).mp h) records
+
+theorem discharge_cut {α : Type} (P : α → Prop) (xs ys : List α) (q : Prop)
+    (h : Discharge P ys q) (premises : ∀ y ∈ ys, Discharge P xs (P y)) :
+    Discharge P xs q := by
+  apply (discharge_iff P xs q).mpr
+  intro all
+  apply (discharge_iff P ys q).mp h
+  intro y hy
+  exact (discharge_iff P xs (P y)).mp (premises y hy) all
+
+/- Inventory ordering is a scheduling choice: for a fixed sound rule
+   system, extending the available record prefix preserves derivability.
+   These statements do not prove the Python checkpoint implementation. -/
+theorem retrieval_prefix_mono {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (rs more hs : List α) (n : Nat) (a : α) :
+    Grounded (ContextSeed seed (rs ++ hs)) rule n a →
+      Grounded (ContextSeed seed ((rs ++ more) ++ hs)) rule n a := by
+  apply context_grounded_mono seed rule (rs ++ hs) ((rs ++ more) ++ hs)
+  intro b hb
+  rcases List.mem_append.mp hb with hb | hb
+  · exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl hb)))
+  · exact List.mem_append.mpr (Or.inr hb)
+
+theorem retrieval_prefix_sound {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (meaning : α → Prop)
+    (base : ∀ a, seed a → meaning a)
+    (closed : ∀ ps a, rule ps a → (∀ p ∈ ps, meaning p) → meaning a)
+    (rs hs : List α) (a : α)
+    (records : ∀ r ∈ rs, meaning r)
+    (h : Closure (ContextSeed seed (rs ++ hs)) rule a) :
+    Discharge meaning hs (meaning a) :=
+  discharge_records meaning rs hs (meaning a)
+    (contextual_sound seed rule meaning base closed (rs ++ hs) a h) records
+
+end ContextualProofPlanning
+
+#print axioms ContextualProofPlanning.discharge_iff
+#print axioms ContextualProofPlanning.discharge_weaken
+#print axioms ContextualProofPlanning.discharge_membership
+#print axioms ContextualProofPlanning.discharge_apply
+#print axioms ContextualProofPlanning.context_grounded_mono
+#print axioms ContextualProofPlanning.contextual_sound
+
+#print axioms ContextualProofPlanning.discharge_append
+#print axioms ContextualProofPlanning.discharge_mp
+#print axioms ContextualProofPlanning.discharge_records
+#print axioms ContextualProofPlanning.discharge_cut
+
+#print axioms ContextualProofPlanning.retrieval_prefix_mono
+#print axioms ContextualProofPlanning.retrieval_prefix_sound
