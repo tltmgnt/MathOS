@@ -51,3 +51,23 @@ errors. It exposes aggregate counts only; missing tables are not initialized and
 no fresh proof replay is implied. Keep both databases private and run from the
 repository root. This does not provide tenant isolation or hosted authentication;
 no public exposure is authorized by this addition.
+
+
+The Chronicle preview reads only the existing coordinator event journal, with
+administrator authorization, bounded cursor pages and private/no-store
+responses. It does not expose claim bodies or proof terms. Historical labels
+and root references are not freshly replayed or attested. The UI inserts
+stored fields as text. The CLI refuses non-loopback binding with a configured
+research DB; this is not a substitute for network isolation and no reverse
+proxy or external deployment is authorized. Browser-level security and
+resource-exhaustion review remain required.
+
+
+## Local recovery candidate
+
+See [local recovery runbook](../../docs/portfolio/OPERATIONAL_RECOVERY.md).
+The operator-only utility creates private SQLite snapshots, checks integrity
+and restores to a new path, revoking old sessions and unused invitations
+for review databases. It is not encrypted backup automation, a production
+recovery drill, or authorization to expose the service. Independent testing
+and operator-managed encrypted storage/retention remain required.
