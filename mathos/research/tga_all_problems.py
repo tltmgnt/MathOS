@@ -63,6 +63,7 @@ from mathos.research import quartic_borel, dense_lattice_quartic, quartic_block_
 from mathos.research import multiscale_block_rg, gaussian_shell_rg
 from mathos.research import spatial_fourier_rg, rg_counterterm_trajectory
 from mathos.research import local_polymer_rg, su2_path_blocking
+from mathos.research import unbounded_local_polymer, su2_shared_link_haar
 
 # These attacks are concrete research directions, not generated or checked proofs.
 TRACKS = {
@@ -254,6 +255,7 @@ def campaign(out, workers=7):
                Path(multiscale_block_rg.__file__), Path(gaussian_shell_rg.__file__),
                Path(spatial_fourier_rg.__file__), Path(rg_counterterm_trajectory.__file__),
                Path(local_polymer_rg.__file__), Path(su2_path_blocking.__file__),
+               Path(unbounded_local_polymer.__file__), Path(su2_shared_link_haar.__file__),
                ROOT / "mathos/proof_analysis/tga_engine.py",
                ROOT / "mathos/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
