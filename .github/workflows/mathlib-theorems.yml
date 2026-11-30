@@ -106,6 +106,10 @@ on:
       - 'tests/test_rank_factorization.py'
       - 'formal/RankFactorization.lean'
       - 'formal/ChainSplit.lean'
+      - 'formal/ExactSequence.lean'
+      - 'mathos/memory/relative_exact_sequences.py'
+      - 'tests/test_relative_exact_sequences.py'
+      - 'docs/portfolio/RELATIVE_EXACT_SEQUENCES.md'
       - 'mathos/memory/split_chain_certificates.py'
       - 'tests/test_split_chain_certificates.py'
       - 'docs/portfolio/SPLIT_CHAIN_CERTIFICATES.md'
@@ -1558,3 +1562,6 @@ jobs:
 
       - name: Replay split chain decomposition and boundary invariance
         run: python -m unittest discover -s tests -p 'test_split_chain_certificates.py' -v
+
+      - name: Replay relative homology and local exactness certificates
+        run: python -m unittest discover -s tests -p 'test_relative_exact_sequences.py' -v

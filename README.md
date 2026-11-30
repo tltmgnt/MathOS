@@ -1970,3 +1970,5 @@ The [preliminary LaTeX note](docs/research/papers/TECT_X_NONISOTRIVIAL_SELMER_PR
 - [Split binary rank certificates and formal refinement](docs/portfolio/RANK_FACTORIZATION.md): exact GF(2) factorization and Lean matrix-equation replay.
 
 - [Split chain certificates](docs/portfolio/SPLIT_CHAIN_CERTIFICATES.md): exact binary homology quotient coordinates and Lean split-equation replay.
+
+- [Relative exact sequences](docs/portfolio/RELATIVE_EXACT_SEQUENCES.md): finite binary relative homology, connecting maps, explicit local exactness witnesses and Lean replay.
