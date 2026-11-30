@@ -86,6 +86,29 @@ class LocalReplayTests(unittest.TestCase):
             if os.name=="posix":
                 self.assertEqual(run_bounded(path,db)["body"]["status"],"unavailable")
 
+    def test_supervisor_timeout_fails_closed(self):
+        if os.name != "posix":
+            self.skipTest("POSIX supervisor only")
+        with tempfile.TemporaryDirectory() as tmp, patch(
+                "mathos.memory.general_theorem.check",side_effect=simulated):
+            db=Path(tmp)/"store.sqlite"
+            mem=TheoremMemory(db)
+            rid=mem.admit(TRUE,{"kind":"term","term":TERM})
+            mem.close()
+            path=Path(tmp)/"request.json"
+            path.write_text(json.dumps(make_request(db,rid)))
+            import subprocess
+            with patch("mathos.research.local_replay.subprocess.Popen") as spawn, patch(
+                    "mathos.research.local_replay.os.killpg") as kill:
+                proc=spawn.return_value
+                proc.pid=12345
+                proc.wait.side_effect=[subprocess.TimeoutExpired("worker",120),-9]
+                receipt=run_bounded(path,db)["body"]
+                self.assertEqual(receipt["status"],"budget_exhausted")
+                self.assertFalse(receipt["fresh_kernel_replay"])
+                self.assertEqual(receipt["checked_records"],[])
+                kill.assert_called_once()
+
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN")=="1" and os.name=="posix",
                          "requires installed pinned Lean and POSIX")
     def test_real_kernel_supervised_replay(self):

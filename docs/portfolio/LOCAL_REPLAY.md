@@ -43,5 +43,10 @@ The source database is not modified.
 
 Tests: storage/contract tests use simulated kernel checks; optional
 `MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p test_local_replay.py -v`
-requires a real pinned Lean installation. Fresh CI and independent assurance
+requires a real pinned Lean installation. The existing competitive-gaps CI
+runs this suite with its preinstalled pinned Lean; faculty-review CI exercises
+HTTP authorization. The CLI rejects non-loopback binding when research is
+configured; a proxy or alternative ASGI launcher is not covered by this guard.
+The internal worker entrypoint is not a security boundary against a local user.
+Fresh CI and independent assurance
 remain required.

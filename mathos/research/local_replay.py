@@ -141,6 +141,10 @@ def replay_local(request, path, *, lean=None, mathlib_root=None):
     memory = None
     try:
         memory = _ReadOnlyMemory(path, lean, mathlib_root)
+        root = memory.db.execute("SELECT profile,goal_id FROM theorem_record WHERE id=?",
+                                 (body["record_id"],)).fetchone()
+        if root is not None and root != (body["profile"],body["goal_id"]):
+            return _receipt(request, "request_mismatch")
         item = memory.replay(body["record_id"])
         evidence = item["evidence"]
         if evidence["id"] != body["goal_id"] or evidence["profile"] != body["profile"]:
@@ -182,7 +186,7 @@ def run_bounded(request_path, db, *, lean=None, mathlib_root=None):
         cmd = [sys.executable, "-m", "mathos.research.local_replay", "_worker",
                "--request", str(fixed), "--db", str(Path(db).resolve())]
         if lean is not None:
-            cmd += ["--lean", str(Path(lean).resolve())]
+            cmd += ["--lean", os.path.abspath(lean)]
         if mathlib_root is not None:
             cmd += ["--mathlib-root", str(Path(mathlib_root).resolve())]
         with tempfile.TemporaryFile() as out:
@@ -211,10 +215,23 @@ def run_bounded(request_path, db, *, lean=None, mathlib_root=None):
                 raise ValueError()
             receipt = json.loads(raw)
             b = receipt["body"]
-            if (receipt["receipt_id"] != _digest(b)
+            if (type(receipt) is not dict or set(receipt) != {"body", "receipt_id"}
+                    or type(b) is not dict or receipt["receipt_id"] != _digest(b)
                     or b["request_id"] != request["request_id"]
                     or b["record_id"] != request["body"]["record_id"]
-                    or b["version"] != "local-replay-receipt/v1"):
+                    or b["version"] != "local-replay-receipt/v1"
+                    or b["status"] not in ("kernel_checked", "budget_exhausted",
+                        "request_mismatch", "unavailable", "deferred", "rejected",
+                        "unresolved", "invalid_or_quarantined_record")
+                    or b["fresh_kernel_replay"] is not (b["status"] == "kernel_checked")
+                    or b["independent_review"] is not False
+                    or type(b["checked_records"]) is not list
+                    or (b["status"] != "kernel_checked" and b["checked_records"])
+                    or (b["status"] == "kernel_checked" and not any(
+                        x["record_id"] == b["record_id"] and
+                        x["evidence"]["id"] == request["body"]["goal_id"] and
+                        x["evidence"]["profile"] == request["body"]["profile"]
+                        for x in b["checked_records"]))):
                 raise ValueError()
             return receipt
         except (ValueError, TypeError, KeyError):
