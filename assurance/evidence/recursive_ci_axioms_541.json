@@ -1,0 +1,319 @@
+{
+  "schema": "assurance-ci-axiom-extraction/v1",
+  "scope": "Repository CI observation, not independent kernel execution or runner attestation",
+  "observed_main": "dde92b65228bb22f3f68c80b9f7c8b763ab7c9de",
+  "pr_head": "997671b76337646ac9cc6371369e04df9c12eef5",
+  "run_id": 46399367689,
+  "job_id": 141781509111,
+  "source_blobs": {
+    "formal/RecursiveGapPlanning.lean": "403409a1824648e9f2b0064392a1c91feac7226d",
+    "formal/RecursiveGapGraphTranslation.lean": "87efa5df2c749592c7c6ae3018a340a03c93bc95",
+    "formal/RecursiveGapUnified.lean": "d779d5ed68a15ed42539023c70cb0d4a3c745d78"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_named_reports": 56,
+  "observed_distinct_reports": 56,
+  "observations": 96,
+  "missing": [],
+  "unexpected": [],
+  "conflicting_reports": [],
+  "forbidden": [],
+  "histogram": {
+    "Quot.sound, propext": 12,
+    "none": 9,
+    "Classical.choice, Quot.sound, propext": 33,
+    "propext": 2
+  },
+  "reports": {
+    "RecursiveGapPlanning.closure_closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.closure_least": [],
+    "RecursiveGapPlanning.stable_round_complete": [],
+    "RecursiveGapPlanning.covers_pruning": [],
+    "RecursiveGapPlanning.covers_join": [],
+    "RecursiveGapPlanning.covers_residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.residual_cost_lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.shortest_drop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.tally_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.tally_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.tally_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.finite_stabilization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.grounded_unroll": [],
+    "RecursiveGapPlanning.covers_premises": [
+      "propext"
+    ],
+    "RecursiveGapPlanning.covers_family_round": [
+      "propext"
+    ],
+    "RecursiveGapPlanning.antichain_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.bounded_family_semantics": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.covers_insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.insert_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.insert_provenance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.list_insert_refines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.list_insert_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.list_insert_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.insert_all_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.covers_insert_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.subsetB_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.covers_decode": [],
+    "RecursiveGapPlanning.coveredB_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.decode_insertExec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.insertExec_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.insertExec_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.pruneInto_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.pruneInto_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.rawJoin_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.rawJoin_covers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.joinExec_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.premiseExec_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.alternativesExec_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.execRound_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapPlanning.bounded_execRound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.grounded_restrict": [],
+    "RecursiveGapGraphTranslation.closure_restrict": [],
+    "RecursiveGapGraphTranslation.grounded_rename": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.closure_rename": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.mem_dedupNat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.grounded_dedup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.closure_dedup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.rule_head_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapGraphTranslation.reachable_head_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapUnified.grounded_congr": [],
+    "RecursiveGapUnified.joinExec_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapUnified.premiseExec_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapUnified.alternativesExec_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapUnified.execRound_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapUnified.translated_round_closure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapUnified.translated_round_decides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "RecursiveGapPlanning.closure_closed": 2,
+    "RecursiveGapPlanning.closure_least": 2,
+    "RecursiveGapPlanning.stable_round_complete": 2,
+    "RecursiveGapPlanning.covers_pruning": 2,
+    "RecursiveGapPlanning.covers_join": 2,
+    "RecursiveGapPlanning.covers_residual": 2,
+    "RecursiveGapPlanning.residual_cost_lower": 2,
+    "RecursiveGapPlanning.shortest_drop": 2,
+    "RecursiveGapPlanning.tally_bound": 2,
+    "RecursiveGapPlanning.tally_mono": 2,
+    "RecursiveGapPlanning.tally_strict": 2,
+    "RecursiveGapPlanning.finite_stabilization": 2,
+    "RecursiveGapPlanning.grounded_unroll": 2,
+    "RecursiveGapPlanning.covers_premises": 2,
+    "RecursiveGapPlanning.covers_family_round": 2,
+    "RecursiveGapPlanning.antichain_unique": 2,
+    "RecursiveGapPlanning.bounded_family_semantics": 2,
+    "RecursiveGapPlanning.covers_insert": 2,
+    "RecursiveGapPlanning.insert_antichain": 2,
+    "RecursiveGapPlanning.insert_provenance": 2,
+    "RecursiveGapPlanning.list_insert_refines": 2,
+    "RecursiveGapPlanning.list_insert_covers": 2,
+    "RecursiveGapPlanning.list_insert_antichain": 2,
+    "RecursiveGapPlanning.insert_all_antichain": 2,
+    "RecursiveGapPlanning.covers_insert_all": 2,
+    "RecursiveGapPlanning.subsetB_spec": 2,
+    "RecursiveGapPlanning.covers_decode": 2,
+    "RecursiveGapPlanning.coveredB_spec": 2,
+    "RecursiveGapPlanning.decode_insertExec": 2,
+    "RecursiveGapPlanning.insertExec_covers": 2,
+    "RecursiveGapPlanning.insertExec_antichain": 2,
+    "RecursiveGapPlanning.pruneInto_antichain": 2,
+    "RecursiveGapPlanning.pruneInto_covers": 2,
+    "RecursiveGapPlanning.rawJoin_mem": 2,
+    "RecursiveGapPlanning.rawJoin_covers": 2,
+    "RecursiveGapPlanning.joinExec_covers": 2,
+    "RecursiveGapPlanning.premiseExec_covers": 2,
+    "RecursiveGapPlanning.alternativesExec_covers": 2,
+    "RecursiveGapPlanning.execRound_covers": 2,
+    "RecursiveGapPlanning.bounded_execRound": 2,
+    "RecursiveGapGraphTranslation.grounded_restrict": 1,
+    "RecursiveGapGraphTranslation.closure_restrict": 1,
+    "RecursiveGapGraphTranslation.grounded_rename": 1,
+    "RecursiveGapGraphTranslation.closure_rename": 1,
+    "RecursiveGapGraphTranslation.mem_dedupNat": 1,
+    "RecursiveGapGraphTranslation.grounded_dedup": 1,
+    "RecursiveGapGraphTranslation.closure_dedup": 1,
+    "RecursiveGapGraphTranslation.rule_head_bound": 1,
+    "RecursiveGapGraphTranslation.reachable_head_bound": 1,
+    "RecursiveGapUnified.grounded_congr": 1,
+    "RecursiveGapUnified.joinExec_antichain": 1,
+    "RecursiveGapUnified.premiseExec_antichain": 1,
+    "RecursiveGapUnified.alternativesExec_antichain": 1,
+    "RecursiveGapUnified.execRound_antichain": 1,
+    "RecursiveGapUnified.translated_round_closure": 1,
+    "RecursiveGapUnified.translated_round_decides": 1
+  }
+}
