@@ -117,7 +117,7 @@ def _interchange(g,u,v,w):
     # Pointwise horizontal interchange, for three component types A,B,C.
     # P,Q have actions on functions; beta : P => Q is natural.
     # gamma : Q => R is evaluated at C; its naturality is not needed here.
-    P,Q,R,pm,qm,beta,gamma,A,B,C,f,h,x = [g.var() for _ in range(12)]
+    P,Q,R,pm,qm,beta,gamma,A,B,C,f,h,x = [g.var() for _ in range(13)]
     def action(F):
         a,b = g.var(),g.var()
         return g.binders([(a,u),(b,u)],g.arr(g.arr(a,b),g.arr(g.app(F,a),g.app(F,b))))
