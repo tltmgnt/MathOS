@@ -6,6 +6,8 @@ on:
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_contextual_discovery.py'
       - 'tests/test_contextual_composition.py'
+      - 'tests/test_contextual_research.py'
+      - 'mathos/memory/contextual_research.py'
       - 'mathos/memory/contextual_composition.py'
       - 'tests/test_context_gap_analysis.py'
       - 'mathos/memory/context_gap_analysis.py'
@@ -38,6 +40,8 @@ on:
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_contextual_discovery.py'
       - 'tests/test_contextual_composition.py'
+      - 'tests/test_contextual_research.py'
+      - 'mathos/memory/contextual_research.py'
       - 'mathos/memory/contextual_composition.py'
       - 'tests/test_context_gap_analysis.py'
       - 'mathos/memory/context_gap_analysis.py'
@@ -120,6 +124,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_context_gap_analysis.py' -v
           python -m unittest discover -s tests -p 'test_contextual_composition.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_research.py' -v
       - name: Check residual completion algebra
         run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
 

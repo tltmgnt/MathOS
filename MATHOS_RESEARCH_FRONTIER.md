@@ -905,3 +905,72 @@ REC-F7d dependent abstraction remain open. Existing concrete
 Python refinement and scheduler fairness/evaluation obligations
 remain open. Direct Tab 2 receipt unconfirmed. No novelty or
 Millennium theorem claim.
+
+## Cycle 014 — Ω-REC-007c1: persistent contextual retrieval inventory
+
+Main at audit 43464bc995cfdf33ca88582bd1802c70b86895fe.
+#547 exact head 09585337bc2d7b82b37330d0545ce42e095d1ba6 passed
+run 46401690958, including both contextual branches, four new
+Lean theorems, actual contextual composition and prior regressions.
+#541/#543/#545/#547 remain open. Stack on #547, preserve main.
+
+Proposition: for a fixed seed/rule model, extending a finite
+record prefix (rs ++ more) while retaining hypotheses hs preserves
+all grounded derivations. If each admitted record proposition
+has a proof and the modeled rules are sound under meaning, closure
+from records and hypotheses implies Discharge meaning hs (meaning a).
+Proof uses context_grounded_mono, contextual_sound and discharge_records.
+Two new Lean theorem candidates; replay pending. For a frozen finite
+inventory of N entries, starting at cursor 0 and advancing one on
+each nondeferred unsuccessful prefix attempt reaches N after N
+advances; testing all prefixes requires at most N+1 nondeferred
+attempts. This is a scheduling bound, not proof search completeness,
+wall-time bound, or progress during replay failure. Quarantine or
+backend changes may invalidate previously usable records.
+
+Implementation: opt-in ContextualResearch(context), exact project
+identity binds profile, ordered hypothesis graphs, conclusion graph
+and policy; different context splits remain distinct even if the
+curried formula is identical. Same-profile frozen candidate inventory
+sorted by descending syntactic feature overlap and ID tie-break;
+include all zero-overlap candidates. No arbitrary top-K exclusion;
+configurable Limits.max_nodes bounds inventory and prefix,
+max_work counts construction/replay selection, max_replays bounds
+top-level prefix size. SQL scans, proof generation/replay, and
+transitive kernel cost are not globally bounded by these counters.
+Per generation persistent candidate ordinals, cursor, proof pointer,
+attempt history and exclusions. Start with local-only search; one
+prefix attempt per step. On replay unavailable or resource exhaustion
+defer at same cursor. Replay all prefix records freshly; skip and
+log unusable records, then existing prove_with_records and exact
+final replay. Existing compose preserves dependencies. A stored
+proof pointer is rechecked on every use; failed replay defers,
+explicit refresh starts a new generation and preserves prior
+observations. Newly admitted records are not included until refresh.
+A valid theorem/combinator may persist before scheduling checkpoint;
+no claim of atomic multi-operation kernel/agenda commit.
+Read-only gap_snapshot uses current prefix and existing contextual
+gap model; it does not certify results. Trusted single writer/local
+memory only, no hosted authorization or project membership API.
+Inventory and proof search are intentionally incomplete and use
+conservative dependencies; larger pools may exceed resource limits
+or synthesize a rejected candidate. No guarantee of improvement
+in real-world proof success from relevance ranking.
+
+Rejected strategies: permanent top-K selection can omit a needed
+bridge; trusting stored pointer bypasses quarantine; reusing old
+inventory after refresh hides new records; advancing on temporary
+kernel failure loses retry opportunity. Keep history and frozen
+inventory separate from proof truth. Exhaustion means only a finite
+search failed, never refutation.
+
+Evidence submitted: four test methods for automatic multi-record
+chain, restart, frozen inventory, deferred prefix limit, actual
+pinned kernel lifecycle, exact proof/dependency isolation, quarantine,
+read-only contextual diagnostics, atomic refresh failure and
+temporary replay failure. No local or new CI pass claimed.
+REC-F7c3 durable retrieval candidate submitted; proof-guided
+dependency minimization, dynamic premise expansion, context-aware
+schema retrieval, formal checkpoint refinement, held-out evaluation
+and dependent contexts remain open. REC-F4b/c2 and REC-F5/F6 remain
+open. Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

@@ -115,6 +115,30 @@ theorem discharge_cut {α : Type} (P : α → Prop) (xs ys : List α) (q : Prop)
   intro y hy
   exact (discharge_iff P xs (P y)).mp (premises y hy) all
 
+/- Inventory ordering is a scheduling choice: for a fixed sound rule
+   system, extending the available record prefix preserves derivability.
+   These statements do not prove the Python checkpoint implementation. -/
+theorem retrieval_prefix_mono {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (rs more hs : List α) (n : Nat) (a : α) :
+    Grounded (ContextSeed seed (rs ++ hs)) rule n a →
+      Grounded (ContextSeed seed ((rs ++ more) ++ hs)) rule n a := by
+  apply context_grounded_mono seed rule (rs ++ hs) ((rs ++ more) ++ hs)
+  intro b hb
+  rcases List.mem_append.mp hb with hb | hb
+  · exact List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl hb)))
+  · exact List.mem_append.mpr (Or.inr hb)
+
+theorem retrieval_prefix_sound {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (meaning : α → Prop)
+    (base : ∀ a, seed a → meaning a)
+    (closed : ∀ ps a, rule ps a → (∀ p ∈ ps, meaning p) → meaning a)
+    (rs hs : List α) (a : α)
+    (records : ∀ r ∈ rs, meaning r)
+    (h : Closure (ContextSeed seed (rs ++ hs)) rule a) :
+    Discharge meaning hs (meaning a) :=
+  discharge_records meaning rs hs (meaning a)
+    (contextual_sound seed rule meaning base closed (rs ++ hs) a h) records
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -128,3 +152,6 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.discharge_mp
 #print axioms ContextualProofPlanning.discharge_records
 #print axioms ContextualProofPlanning.discharge_cut
+
+#print axioms ContextualProofPlanning.retrieval_prefix_mono
+#print axioms ContextualProofPlanning.retrieval_prefix_sound
