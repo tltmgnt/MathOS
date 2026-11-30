@@ -139,6 +139,34 @@ theorem retrieval_prefix_sound {α : Type} (seed : α → Prop)
   discharge_records meaning rs hs (meaning a)
     (contextual_sound seed rule meaning base closed (rs ++ hs) a h) records
 
+/- A one-deletion test certifies inclusion minimality only for a
+   monotone feasibility predicate with exact negative information.
+   Search failure or a rejected candidate is not such information. -/
+theorem deletion_failure_persists {α : Type} (feasible : (α → Prop) → Prop)
+    (mono : ∀ S T, Included S T → feasible S → feasible T)
+    (S T : α → Prop) (a : α) (sub : Included T S)
+    (failed : ¬ feasible (fun x => S x ∧ x ≠ a)) :
+    ¬ feasible (fun x => T x ∧ x ≠ a) := by
+  intro h
+  apply failed
+  exact mono _ _ (fun x hx => ⟨sub x hx.1, hx.2⟩) h
+
+theorem single_deletion_minimal {α : Type} (feasible : (α → Prop) → Prop)
+    (mono : ∀ S T, Included S T → feasible S → feasible T)
+    (S T : α → Prop) (sub : Included T S)
+    (strict : ∃ a, S a ∧ ¬ T a)
+    (failed : ∀ a, S a → ¬ feasible (fun x => S x ∧ x ≠ a)) :
+    ¬ feasible T := by
+  obtain ⟨a, ha, hnot⟩ := strict
+  intro ht
+  apply failed a ha
+  apply mono T (fun x => S x ∧ x ≠ a) _ ht
+  intro x hx
+  refine ⟨sub x hx, ?_⟩
+  intro heq
+  subst x
+  exact hnot hx
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -155,3 +183,6 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.retrieval_prefix_mono
 #print axioms ContextualProofPlanning.retrieval_prefix_sound
+
+#print axioms ContextualProofPlanning.deletion_failure_persists
+#print axioms ContextualProofPlanning.single_deletion_minimal

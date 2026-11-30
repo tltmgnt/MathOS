@@ -217,6 +217,34 @@ class ContextualResearch:
                                 "progress" if cursor < size else "pool_exhausted",
                                 detail=detail, advance=True)
 
+    def minimize(self, *, limits=None, max_trials=None, max_replays=1000):
+        """Explicitly optimize the current checked proof, preserving observations.
+
+        An unsuccessful optimization never clears the incumbent pointer.
+        As with step(), a pointer is usable only after fresh replay.
+        """
+        from mathos.memory.contextual_minimization import minimize_records
+        self._idle()
+        generation, cursor, size, proof = self._state()
+        if proof is None:
+            return {"project": self.project, "generation": generation, "cursor": cursor,
+                    "pool_size": size, "status": "deferred",
+                    "optimization_status": "no_incumbent"}
+        result = minimize_records(self.context, proof, limits=limits,
+                                  max_trials=max_trials, max_replays=max_replays)
+        # Append an observation even when the incumbent is unavailable;
+        # do not turn a failed optimization into a proof pointer update.
+        with self.db:
+            self.db.execute("INSERT INTO contextual_attempt(project,generation,cursor,outcome,proof,detail) "
+                            "VALUES (?,?,?,?,?,?)",
+                            (self.project, generation, cursor, "optimization", result.get("proof"),
+                             _json(result)))
+            if result["status"] == "kernel_checked":
+                self.db.execute("UPDATE contextual_project SET proof=? WHERE id=?",
+                                (result["proof"], self.project))
+        return {"project": self.project, "generation": generation, "cursor": cursor,
+                "pool_size": size, **result}
+
     def gap_snapshot(self, *, limits=None, max_replays=1000):
         """Read-only modeled diagnostic for the current prefix, not proof evidence."""
         self._idle()
