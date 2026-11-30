@@ -1,6 +1,8 @@
 import copy
 import itertools
 import math
+import tempfile
+from pathlib import Path
 import unittest
 
 from mathos.memory import exact_integral_homology as h
@@ -94,6 +96,30 @@ class IntegralHomologyTests(unittest.TestCase):
             h.verify_smith([[2,0],[0,3]],2,2,{"operations":[],"diagonal":[2,3]})
         with self.assertRaises(ValueError):
             h.coefficient_check(dims,boundaries,packet,4)
+
+    def test_durable_torsion_search_and_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"integral.sqlite"
+            lab = h.IntegralLab(path)
+            first = lab.expand()
+            self.assertEqual(first,lab.submit([0,1,1],[[],[],[[2]]]))
+            self.assertEqual(lab.step()["id"],first)
+            self.assertEqual(lab.result(first)["groups"][1]["torsion"],[2])
+            second = lab.expand()
+            lab.close()
+            lab = h.IntegralLab(path)
+            try:
+                self.assertEqual(lab.step()["id"],second)
+                self.assertEqual(lab.result(second)["groups"][1]["torsion"],[3])
+                rid = lab.submit_facets([(0,1),(1,2),(0,2)])
+                self.assertEqual(lab.step()["id"],rid)
+                self.assertEqual(lab.result(rid)["rational_betti"],[1,1])
+                with lab.db:
+                    lab.db.execute("UPDATE integral_task SET packet='{}' WHERE id=?",(first,))
+                with self.assertRaises(ValueError):
+                    lab.result(first)
+            finally:
+                lab.close()
 
 
 if __name__=="__main__":
