@@ -8,6 +8,7 @@ per-arm meter; evaluation charges checker calls and instrumented Budget.tick
 units, not all CPU work. Sequential Init-profile execution only.
 """
 import argparse
+from collections import Counter
 import json
 from unittest.mock import patch
 
@@ -20,17 +21,19 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
 from mathos.proof_analysis.tga_engine import Budget, ResourceLimitError
-from scripts.contextual_strategy_benchmark import Meter, TRUE, fingerprint
+from scripts.contextual_strategy_benchmark import Meter, TRUE, eq, fingerprint
 from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance, source_fixture
 from scripts.contextual_strategy_evaluation import binary
 
 ARMS = ("first_proof", "resilience_expansion")
 THREE_ARMS = ARMS + ("multistep_expansion",)
+ALLOCATION_ARMS = ("sequential_allocation", "adaptive_allocation")
 
 
 def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeout=30,
-            missing_antecedent=False, max_discovery_steps=8):
-    if (type(missing_antecedent) is not bool or any(type(x) is not int or x < 1 for x in
+            missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False):
+    if (type(missing_antecedent) is not bool or type(allocation_comparison) is not bool
+            or (allocation_comparison and not missing_antecedent) or any(type(x) is not int or x < 1 for x in
             (check_cap, work_cap, max_expansions, max_discovery_steps))):
         raise ValueError("positive benchmark bounds required")
     mem = TheoremMemory(":memory:", timeout=timeout)
@@ -50,6 +53,20 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
                     "setup_status": bridge["status"], "runs": []}
         if missing_antecedent and list(mem.exact_candidates(antecedent, profile=ctx.profile)):
             raise ValueError("missing antecedent already has a stored proof")
+        competing = []
+        if allocation_comparison:
+            other = binary("and", eq(101), eq(102))
+            other_ctx = ContextualDiscovery(mem, [other] + ctx._hypotheses,
+                                            ctx._conclusion, profile=ctx.profile)
+            alternative = prove_with_records(other_ctx, selected, case_analysis=True)
+            if alternative["status"] != "kernel_checked":
+                return {"case": name, "sources": provenance(name), "status": "setup_unusable",
+                        "setup_status": alternative["status"], "runs": []}
+            for graph, rid in ((antecedent, bridge["proof"]), (other, alternative["proof"])):
+                if list(mem.exact_candidates(graph, profile=ctx.profile)):
+                    raise ValueError("competing antecedent already proved")
+                competing.append({"goal": ContextualDiscovery(mem, [], graph,
+                                  profile=ctx.profile).goal_id, "bridge": rid})
         initial = fingerprint(mem)
         manifest = {"case": name, "sources": provenance(name), "goal": ctx.goal_id,
                     "baseline": initial, "selected_records": selected,
@@ -57,8 +74,12 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
         if missing_antecedent:
             manifest.update(antecedent_goal=ContextualDiscovery(mem, [], antecedent,
                             profile=ctx.profile).goal_id, antecedent_mode="missing")
+        if allocation_comparison:
+            manifest["competing_antecedents"] = competing
         runs = []
-        for arm in THREE_ARMS if missing_antecedent else ARMS:
+        arms = (ALLOCATION_ARMS if allocation_comparison else
+                THREE_ARMS if missing_antecedent else ARMS)
+        for arm in arms:
             clone = TheoremMemory(":memory:", lean=mem.lean, timeout=mem.timeout)
             try:
                 mem.db.backup(clone.db)
@@ -85,8 +106,10 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
                             if arm != "first_proof":
                                 for _ in range(max_expansions):
                                     event = (expand_proof_portfolio_multistep(
-                                        local, max_discovery_steps=max_discovery_steps)
-                                        if arm == "multistep_expansion" else
+                                        local, max_discovery_steps=max_discovery_steps,
+                                        allocation_policy=("adaptive" if arm == "adaptive_allocation"
+                                                           else "sequential"))
+                                        if arm in ("multistep_expansion", *ALLOCATION_ARMS) else
                                         expand_proof_portfolio(local))
                                     events.append(event)
                                     if event["status"] not in ("portfolio_expanded", "antecedent_step_limit"):
@@ -103,6 +126,8 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
                     return {"routes": len(p["supports"]),
                             "minimum_withdrawal_count": p["minimum_withdrawal_count"],
                             "common_records": p["common_records"]}
+                distribution = Counter(e["antecedent"] for event in events
+                                       for e in event.get("antecedent_search", []))
                 runs.append({"arm": arm, "baseline": initial, "goal": local.goal_id,
                              "first_status": result["status"], "first_proof": proof,
                              "before_expansion": metric(baseline),
@@ -110,6 +135,8 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
                              "after_withdrawal": metric(after),
                              "survived_withdrawal": (bool(after["supports"]) if after is not None else None),
                              "evaluation_failure": failure, "expansion_events": events,
+                             "discovery_distribution": dict(sorted(distribution.items())),
+                             "discovery_steps": sum(distribution.values()),
                              "checker_calls": meter.checks, "charged_work_units": meter.work,
                              "denied_checker_calls": meter.denied_checks,
                              "denied_work_charges": meter.denied_work})
@@ -124,19 +151,22 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
 
 
 def run(*, cases=CASES, check_cap=512, work_cap=5_000_000, max_expansions=2, timeout=30,
-        missing_antecedent=False, max_discovery_steps=8):
+        missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False):
     if not cases or len(set(cases)) != len(cases) or any(c not in CASES for c in cases):
         raise ValueError("invalid benchmark cases")
     results = [measure(c, check_cap=check_cap, work_cap=work_cap,
                        max_expansions=max_expansions, timeout=timeout,
                        missing_antecedent=missing_antecedent,
-                       max_discovery_steps=max_discovery_steps) for c in cases]
-    return {"schema": ("mathos.source-resilience-benchmark/v2" if missing_antecedent else
+                       max_discovery_steps=max_discovery_steps,
+                       allocation_comparison=allocation_comparison) for c in cases]
+    return {"schema": ("mathos.source-resilience-benchmark/v3" if allocation_comparison else
+                       "mathos.source-resilience-benchmark/v2" if missing_antecedent else
                        "mathos.source-resilience-benchmark/v1"), "upstream_commit": UPSTREAM,
             "corpus": "authored_closed_instances_with_authored_implication_support",
             "check_cap": check_cap, "work_cap": work_cap, "max_expansions": max_expansions,
             "per_check_timeout": timeout, "cases": results,
             "missing_antecedent": missing_antecedent, "max_discovery_steps": max_discovery_steps,
+            "allocation_comparison": allocation_comparison,
             "generalization_certification": "NOT_CERTIFIED"}
 
 
@@ -148,10 +178,12 @@ def main():
     parser.add_argument("--max-expansions", type=int, default=2)
     parser.add_argument("--missing-antecedent", action="store_true")
     parser.add_argument("--max-discovery-steps", type=int, default=8)
+    parser.add_argument("--allocation-comparison", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(cases=tuple(args.case or CASES), check_cap=args.check_cap,
                          work_cap=args.work_cap, max_expansions=args.max_expansions,
-                         missing_antecedent=args.missing_antecedent,
+                         missing_antecedent=args.missing_antecedent or args.allocation_comparison,
+                         allocation_comparison=args.allocation_comparison,
                          max_discovery_steps=args.max_discovery_steps),
                      sort_keys=True))
 
