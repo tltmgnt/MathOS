@@ -658,6 +658,161 @@ class CaseResearch:
         except (ValueError, ReplayFailure):
             return self._refinement_event("deferred", reason="acquisition_or_replay_unusable")
 
+    def repair_quarantine(self, *, limits=None, max_replays=1000,
+                          max_dependency_visits=10000):
+        """Reconcile a checkpoint with explicit transitive quarantine.
+
+        No proof is admitted or unquarantined. Retained pointers are freshly
+        replayed. An unusable immutable source or non-quarantine replay error
+        blocks repair. A bad major discards its dependent scheduling subtree,
+        not theorem records. Invalid acquisition rows become explicitly
+        retryable. The single-writer checkpoint and row changes commit together.
+        Visit/replay limits are not bounds on kernel time or transitive replay.
+        """
+        self._idle()
+        if any(type(x) is not int or x < 1 for x in
+               (max_replays, max_dependency_visits)):
+            raise ValueError("repair limits must be positive integers")
+        budget = Budget(Limits() if limits is None else limits)
+        state = self._state()
+        previous = _digest(state)
+        tree = state["nodes"]
+        visits = checks = 0
+
+        def tainted(rid):
+            nonlocal visits
+            seen, todo = set(), [rid]
+            while todo:
+                current = todo.pop()
+                budget.tick()
+                if current in seen:
+                    continue
+                seen.add(current)
+                visits += 1
+                if visits > max_dependency_visits:
+                    raise ResourceLimitError("repair dependency visit limit exceeded")
+                _id(current)
+                if self.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?",
+                                   (current,)).fetchone():
+                    return True
+                body = self.memory._load(current)
+                budget.tick(len(body["dependencies"]))
+                todo.extend(body["dependencies"])
+            return False
+
+        def verify(ctx, rid, graph):
+            nonlocal checks
+            checks += 1
+            if checks > max_replays:
+                raise ResourceLimitError("repair replay limit exceeded")
+            budget.tick()
+            if tainted(rid):
+                return False
+            ctx._checked(rid, graph)
+            return True
+
+        def outcome(status, **detail):
+            return {"project": self.project, "goal": self.context.goal_id,
+                    "status": status, **detail}
+
+        try:
+            for rid in self.records:
+                checks += 1
+                if checks > max_replays:
+                    raise ResourceLimitError("repair replay limit exceeded")
+                if tainted(rid):
+                    return outcome("blocked", reason="immutable_source_quarantined",
+                                   source=rid)
+            _, root = self._root(budget, max_replays)
+            contexts = self._contexts(state, root, budget)
+            invalid_acquisitions = []
+            for leaf, raw, status, proof in self.db.execute(
+                    "SELECT obligation,graph,status,proof FROM case_research_acquisition "
+                    "WHERE project=? ORDER BY obligation", (self.project,)):
+                budget.tick()
+                graph = json.loads(raw)
+                budget.tick(len(graph["nodes"]))
+                if self._obligation_key(graph) != leaf or status not in (
+                        "active", "unresolved", "deferred", "checked"):
+                    raise ValueError("invalid acquisition row")
+                if status == "checked":
+                    if not verify(self.context, proof, graph):
+                        invalid_acquisitions.append((leaf, proof))
+                elif proof is not None:
+                    raise ValueError("unchecked acquisition has proof pointer")
+
+            removed, reopened = [], []
+            # Top-down: only retain descendants of a replayed major.
+            for path in sorted(tree, key=lambda p: (len(p), p)):
+                budget.tick()
+                if path not in tree:
+                    continue
+                node = tree[path]
+                ctx, _ = contexts[path]
+                if "major" in node:
+                    major = ContextualDiscovery(self.memory, ctx._hypotheses,
+                                                node["major"], profile=ctx.profile)
+                    if not verify(major, node["major_proof"], major._conditional):
+                        for child in list(tree):
+                            budget.tick()
+                            if child != path and child.startswith(path):
+                                removed.append(child)
+                                del tree[child]
+                        tree[path] = {"status": "pending"}
+                        reopened.append(path)
+            # Bottom-up: a checked join cannot survive a reopened child.
+            for path in sorted(tree, key=lambda p: (-len(p), p)):
+                budget.tick()
+                node = tree[path]
+                if node["status"] != "checked":
+                    continue
+                ctx, _ = contexts[path]
+                valid = verify(ctx, node["proof"], ctx._conditional)
+                split = "major" in node
+                if split and any(tree[path+s]["status"] != "checked" for s in ("L", "R")):
+                    valid = False
+                if not valid:
+                    del node["proof"]
+                    node["status"] = "split" if split else "unresolved"
+                    reopened.append(path)
+
+            final_cleared = False
+            if state["final"] is not None:
+                valid = verify(self.context, state["final"], self.context._conditional)
+                if not valid or tree[""]["status"] != "checked":
+                    state["final"] = None
+                    final_cleared = True
+            self._contexts(state, root, budget)
+            event = outcome("repaired" if (invalid_acquisitions or reopened or final_cleared)
+                            else "unchanged",
+                            reopened=sorted(reopened), discarded_paths=sorted(removed),
+                            invalid_acquisitions=[leaf for leaf, _ in invalid_acquisitions],
+                            final_cleared=final_cleared, dependency_visits=visits,
+                            replay_checks=checks)
+            if event["status"] == "unchanged":
+                return event
+            with self.db:
+                cur = self.db.execute(
+                    "UPDATE case_research_project SET checkpoint=?,checksum=? "
+                    "WHERE id=? AND checksum=?",
+                    (_json(state), _digest(state), self.project, previous))
+                if cur.rowcount != 1:
+                    raise ValueError("case checkpoint changed concurrently")
+                for leaf, proof in invalid_acquisitions:
+                    cur = self.db.execute(
+                        "UPDATE case_research_acquisition SET status='deferred',proof=NULL "
+                        "WHERE project=? AND obligation=? AND status='checked' AND proof=?",
+                        (self.project, leaf, proof))
+                    if cur.rowcount != 1:
+                        raise ValueError("case acquisition changed concurrently")
+                self.db.execute("INSERT INTO case_research_attempt(project,detail) VALUES(?,?)",
+                                (self.project, _json(event)))
+            return event
+        except ResourceLimitError:
+            return outcome("deferred", reason="resource_limit")
+        except (ValueError, ReplayFailure):
+            return outcome("deferred", reason="non_quarantine_replay_or_checkpoint_error")
+
     def retry_obligation(self, obligation):
         """Refresh an exhausted/deferred closed-goal agenda, preserving case tree.
 
