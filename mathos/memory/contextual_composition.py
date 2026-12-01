@@ -10,16 +10,9 @@ from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _id
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
-def forward_term(context, *, limits=None):
-    """Find a proof term in a finite closed propositional fragment.
-
-    Peel leading nondependent arrows in the conclusion, then saturate
-    subformulas by True, conjunction introduction/projection, disjunction
-    introduction and implication application. Each fact gets a witness
-    only after its premises do. Incomplete search; no negative theorem.
-    """
-    limits = Limits() if limits is None else limits
-    budget = Budget(limits)
+def _forward_model(context, budget, extra_graphs=()):
+    """Shared finite syntactic inference model; extra graphs are not seeds."""
+    limits = budget.limits
     profile = context.profile
     hypotheses = list(context._hypotheses)
     goal = context._conclusion
@@ -54,6 +47,7 @@ def forward_term(context, *, limits=None):
 
     target = intern(goal)
     local = [intern(h) for h in hypotheses]
+    record_keys = [intern(g) for g in extra_graphs]
     seeds = set()
     while pending:
         name = pending.pop()
@@ -74,6 +68,22 @@ def forward_term(context, *, limits=None):
             route(name, "Or.inr", b)
         else:
             route(b, "apply", name, a)
+
+    return formulas, rules, target, local, seeds, hypotheses, record_keys
+
+
+def forward_term(context, *, limits=None):
+    """Find a proof term in a finite closed propositional fragment.
+
+    Peel leading nondependent arrows in the conclusion, then saturate
+    subformulas by True, conjunction introduction/projection, disjunction
+    introduction and implication application. Each fact gets a witness
+    only after its premises do. Incomplete search; no negative theorem.
+    """
+    limits = Limits() if limits is None else limits
+    budget = Budget(limits)
+    profile = context.profile
+    formulas, rules, target, local, seeds, hypotheses, _ = _forward_model(context, budget)
 
     nodes, facts, domains = [], {}, []
 
