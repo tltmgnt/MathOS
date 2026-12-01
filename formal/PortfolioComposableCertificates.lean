@@ -14,11 +14,13 @@ theorem pair_check_sound (m : Model) (k : Nat) (a b : Certificate)
   obtain ⟨hfb, hlb, hub⟩ := check_sound m k b hb
   constructor
   · by_cases h : a.lower ≤ b.lower
-    · exact ⟨b.selected, hfb, by rw [max_eq_right h, ← hlb]⟩
+    · exact ⟨b.selected, hfb, by omega⟩
     · have h' : b.lower ≤ a.lower := by omega
-      exact ⟨a.selected, hfa, by rw [max_eq_left h', ← hla]⟩
+      exact ⟨a.selected, hfa, by omega⟩
   · intro rs hf
-    exact Nat.le_min.mpr ⟨hua rs hf, hub rs hf⟩
+    have h1 := hua rs hf
+    have h2 := hub rs hf
+    omega
 
 #print axioms pair_check_sound
 end PortfolioComposableCertificates
