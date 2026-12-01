@@ -3725,3 +3725,51 @@ may be needed for an atomic expansion. Single trusted writer; no
 distributed execution. Shared theorem memory enables subsequent reuse
 but no new autonomous cross-engine coordinator is included.
 No novelty, performance or Millennium Problem claim.
+
+## Cycle 061 — rational operator ideals and symbolic completeness certificates
+
+Stack on provisional #644 exact head 643f5df7ed94caef37a15987ea64535b5ba9df0c.
+Initial audit #637 8/9, #640 8/9, #641 9/10, #642 7/9, #643 6/9
+and #644 4/9 observed workflows successful; remaining runs queued or
+in progress. No main mutation.
+
+The new operator_ideal module exports a certificate from a completed
+Omega-060 signed polynomial operator search. Independent checking does
+not trust saved elimination rows. It verifies every generator by direct
+translation-stencil replay, checks the finite standard-monomial set is
+downward closed, disjoint from the generated leading monomial ideal,
+and covers the origin and every coordinate border modulo leading
+monomial divisibility. Finally it recomputes the polynomial images of
+the standard monomials by direct translations and checks their rational
+linear independence. Sound generators give inclusion in Ann(p); border
+closure gives spanning by the standard monomials under multivariate
+division; independence gives the reverse inclusion. This is a finite
+symbolic certificate of a Groebner basis of Ann(p) in the rational
+constant-coefficient coordinate-difference polynomial ring.
+
+Exact rational multivariate division returns a quotient for each
+generator and an irreducible standard-monomial remainder. An independent
+witness verifier reconstructs the input operator from the quotient
+equation and checks the remainder and membership flag. Nonzero remainder
+certifies nonmembership in this fragment. For a nonzero member, a
+separate exact Mathlib ring obligation verifies its primitive integer
+normalization acting on p. No previously admitted generator is trusted
+to establish the new identity. The zero operator is reported separately.
+The full ideal completeness argument, reduction equation, and Python
+arithmetic implementation are not formally kernel verified.
+
+Regression tests cover p=x-y with standard monomials 1, Delta_y;
+rational membership of one-half Delta_x squared; nonmembership of
+Delta_x; zero, quadratic and univariate cubic examples; missing
+generators, altered standard sets, forged quotient witnesses and
+membership flags; checker denial and simulated/pinned Mathlib replay.
+Existing symbolic-infinite test suite extended; CI source trigger added.
+No local test execution; fresh CI required.
+
+Limits: rational constant-coefficient commuting differences applied to
+one signed polynomial, not arbitrary operator rings, differential
+operators or dynamical invariant ideals. The underlying discovery
+frontier remains persistent; certificate checking and reduction are
+synchronous and restart on exhaustion. Existing resource-accounting
+limitations remain. No distributed execution, formal completeness
+theorem, novel result, performance or Millennium Problem claim.
