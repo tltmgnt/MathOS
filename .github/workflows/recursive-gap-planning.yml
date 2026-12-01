@@ -246,6 +246,11 @@ jobs:
         run: |
           set -o pipefail
           python -m scripts.case_strategy_selection --mode preacquired --check-cap 256 | tee case-strategy-selection.json
+      - name: Measure autonomous alternative proof recovery
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.case_recovery_benchmark --mode preacquired --autonomous-replacement --check-cap 512 --steps 64 | tee case-autonomous-replacement.json
       - name: Retain paired observations
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -254,4 +259,5 @@ jobs:
             case-preacquired.json
             case-library.json
             case-strategy-selection.json
+            case-autonomous-replacement.json
           if-no-files-found: error
