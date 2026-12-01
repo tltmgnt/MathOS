@@ -6,7 +6,7 @@ from unittest.mock import patch
 from mathos.memory.theorem_memory import _digest
 from mathos.memory.universal_ir import obligation
 from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance
-from scripts.source_resilience_benchmark import ARMS, THREE_ARMS, run
+from scripts.source_resilience_benchmark import ARMS, THREE_ARMS, ALLOCATION_ARMS, run
 
 
 def simulated_check(goal, **kwargs):
@@ -110,6 +110,49 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         report = run(cases=cases, missing_antecedent=True)
         self._check_missing(report, cases)
         print("SOURCE_RESILIENCE_THREE_ARM " + json.dumps(report, sort_keys=True), flush=True)
+
+    def _check_allocation(self, report, cases):
+        self.assertEqual(report["schema"], "mathos.source-resilience-benchmark/v3")
+        self.assertEqual(tuple(c["case"] for c in report["cases"]), cases)
+        for case in report["cases"]:
+            self.assertEqual(case["status"], "evaluated", case)
+            manifest = {k: case[k] for k in (
+                "case", "sources", "goal", "baseline", "selected_records",
+                "authored_bridge", "antecedent", "antecedent_goal",
+                "antecedent_mode", "competing_antecedents")}
+            self.assertEqual(case["manifest_id"], _digest(manifest))
+            self.assertEqual(tuple(a["arm"] for a in case["runs"]), ALLOCATION_ARMS)
+            goals = {a["goal"] for a in case["competing_antecedents"]}
+            self.assertEqual(len(goals), 2)
+            sequential, adaptive = case["runs"]
+            for arm in case["runs"]:
+                self.assertEqual(arm["first_status"], "kernel_checked", arm)
+                self.assertIsNone(arm["evaluation_failure"], arm)
+                self.assertEqual(arm["baseline"], case["baseline"])
+                self.assertEqual(arm["first_proof"], sequential["first_proof"])
+                self.assertEqual(arm["before_expansion"], sequential["before_expansion"])
+                self.assertLessEqual(arm["checker_calls"], report["check_cap"])
+                self.assertLessEqual(arm["charged_work_units"], report["work_cap"])
+                self.assertEqual(arm["discovery_steps"], 2)
+                self.assertEqual(sum(arm["discovery_distribution"].values()), 2)
+                self.assertTrue(set(arm["discovery_distribution"]) <= goals)
+            self.assertEqual(list(sequential["discovery_distribution"].values()), [2])
+            self.assertEqual(sorted(adaptive["discovery_distribution"].values()), [1, 1])
+
+    def test_simulated_matched_allocation(self):
+        cases = ("or_comm_forward", "nat_add_identities")
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = run(cases=cases, missing_antecedent=True, allocation_comparison=True,
+                         max_expansions=1, max_discovery_steps=2)
+        self._check_allocation(report, cases)
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_matched_allocation(self):
+        cases = ("or_comm_forward",)
+        report = run(cases=cases, missing_antecedent=True, allocation_comparison=True,
+                     max_expansions=1, max_discovery_steps=2)
+        self._check_allocation(report, cases)
+        print("SOURCE_RESILIENCE_ALLOCATION " + json.dumps(report, sort_keys=True), flush=True)
 
 if __name__ == "__main__":
     unittest.main()
