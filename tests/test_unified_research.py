@@ -27,6 +27,8 @@ def examples():
         ("circuit.bounds",{"circuit":C},{"degree":2,"essential_inputs":2,"depth_lower_bound":1,"binary_gate_lower_bound":1}),
         ("zeta.enclosure",{"sigma":2,"t":0,"terms":8,"bits":32,"method":"dirichlet"},"nonzero_enclosed"),
         ("prime.count",{"n":100},25),
+        ("fluid.chain_tail_audit",{"initial":[],"viscosity":1,"order":2,
+                                 "steps":[],"radius":"1/100"},"global_mild_solution"),
         ("fluid.continuation_audit",{"initial":[],"viscosity":1,"order":2,
                                     "radius":"1/100","data_scope":"supplied_initial"},
          "global_mild_solution"),

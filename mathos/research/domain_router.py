@@ -69,6 +69,11 @@ def _verify_continuation_audit(initial, viscosity, order, radius, data_scope, ca
     return _json(candidate) == _json(expected)
 
 
+def _verify_chain_tail(initial, viscosity, order, steps, radius, candidate):
+    expected = continuation.chain_tail_audit(initial, viscosity, order, steps, radius)
+    return _json(candidate) == _json(expected)
+
+
 def _transform(facets,moves,target):
     c=topo.transform(facets,moves)
     if not topo.verify_transform(facets,target,c):
@@ -96,6 +101,8 @@ _ROUTES={
                            circuit.verify_algebraic,lambda c:c["bounds"]),
     "zeta.enclosure":Route("riemann",("sigma","t","terms","bits","method"),_zeta,_verify_zeta,_status),
     "prime.count":Route("riemann",("n",),zeta.prime_count,zeta.verify_prime_count,lambda c:c["count"]),
+    "fluid.chain_tail_audit":Route("navier_stokes",("initial","viscosity","order","steps","radius"),
+                                  continuation.chain_tail_audit,_verify_chain_tail,_status),
     "fluid.continuation_audit":Route("navier_stokes",
                                     ("initial","viscosity","order","radius","data_scope"),
                                     continuation.continuation_audit,

@@ -50,6 +50,14 @@ This audits the time-zero small-data route under the analytic assumptions in
 [NS_CONTINUATION.md](NS_CONTINUATION.md). Both runs leave arbitrary-data
 global regularity open.
 
+For a finite chain followed by decay, submit `fluid.chain_tail_audit`
+with `initial`, `viscosity`, `order`, `steps` (the continuation engine's slab list),
+and `radius` (the tail ball). Inspect `chain.covered_until` for the certified
+finite prefix. A failed slab identifies its zero-based index and failed
+inequality. After a complete chain, the tail norm includes endpoint
+uncertainty. Only a certified infinite tail receives a `tail_start`.
+All conclusions concern the supplied initial field.
+
 ## Assurance boundary
 
 Domain workers stage candidates, not trusted results. The coordinator

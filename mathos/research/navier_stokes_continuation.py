@@ -205,6 +205,36 @@ def global_from_chain(initial,viscosity,order,steps,certificate,radius):
             "tail":_global_bound(M,nu,B,order)}
 
 
+def chain_tail_audit(initial, viscosity, order, steps, radius):
+    """Locate the first failed sufficient condition on a supplied trajectory."""
+    if rational(radius) <= 0:
+        raise ValueError("positive tail radius required")
+    prefix = chain(initial, viscosity, order, steps)
+    report = {"version": "ns-chain-tail-audit/v1", "chain": prefix,
+              "tail_start": None, "tail": None, "status": "unresolved",
+              "first_gap": None, "arbitrary_data_global_regularity": "open"}
+    if prefix["status"] != "covered":
+        failed = prefix["steps"][-1]
+        index = failed["index"]
+        cert = failed["certificate"]
+        condition = ("invariant_ball" if unpack(cert["robust_image"]) >
+                     rational(steps[index]["radius"]) else "strict_contraction")
+        report["first_gap"] = {"stage": "slab", "index": index, "condition": condition}
+        return report
+    if (ns._K0, 0) in local._initial(initial):
+        report["first_gap"] = {"stage": "tail", "condition": "mean_zero"}
+        return report
+    tail = global_from_chain(initial, viscosity, order, steps, prefix, radius)["tail"]
+    report["tail"] = tail
+    if tail["status"] == "global_mild_solution":
+        report.update(status=tail["status"], tail_start=prefix["covered_until"])
+    else:
+        condition = ("invariant_ball" if unpack(tail["image_bound"]) >
+                     unpack(tail["radius"]) else "strict_contraction")
+        report["first_gap"] = {"stage": "tail", "condition": condition}
+    return report
+
+
 def verify_global_from_chain(initial,viscosity,order,steps,certificate,radius,c):
     try:
         return c==global_from_chain(initial,viscosity,order,steps,certificate,radius)

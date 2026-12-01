@@ -69,6 +69,25 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual(glued["tail"]["status"],"global_mild_solution")
         self.assertTrue(g.verify_global_from_chain(SMALL,1,2,plan,c,"1/100",glued))
 
+    def test_chain_tail_audit(self):
+        first = step(SMALL)
+        endpoint = g._rows(g._endpoint(first["approximation"], Q(1,16)))
+        steps = [first, step(endpoint)]
+        def audit(radius):
+            return g.chain_tail_audit(SMALL, 1, 2, steps, radius)
+        ok = audit("1/100")
+        self.assertEqual(unpack(ok["tail_start"]), Q(1,8))
+        self.assertGreater(unpack(ok["chain"]["endpoint_error"]), 0)
+        for radius, condition in [("1/100000", "invariant_ball"), ("1/36", "strict_contraction")]:
+            bad = audit(radius)
+            self.assertEqual(bad["first_gap"], {"stage":"tail","condition":condition})
+            self.assertIsNone(bad["tail_start"])
+        steps[1] = step(endpoint, R="1/1000000000000")
+        bad = audit("1/100")
+        self.assertEqual(bad["first_gap"], {"stage":"slab","index":1,"condition":"invariant_ball"})
+        self.assertEqual(unpack(bad["chain"]["covered_until"]), Q(1,16))
+        self.assertIsNone(bad["tail"])
+
     def test_failed_slab_does_not_advance(self):
         first=step(SMALL)
         endpoint=g._rows(g._endpoint(first["approximation"],Q(1,16)))
