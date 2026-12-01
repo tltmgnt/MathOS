@@ -1,0 +1,7 @@
+# Cycle 042 — Ω-REC-009b2q
+
+Provisional stack on exact #613 head 14d5578342d3a065ae9e13c80dbfe86434b5a05c, dedicated CI queued at audit. Corrected #600 executable and #605 composition dedicated workflows passed (46585956051, 46585962764). No main mutation.
+
+Durable SQLite checkpoint keyed by freshly reconstructed model identity. Empty subset initializes two endpoint certificates; a size-then-lexical cursor enumerates finite subsets in bounded calls. Only improved endpoint candidates are kernel-checked; both stored endpoints are rechecked on every restart. The interval intersects accepted bounds, stops on equality or bounded trial exhaustion. Exhausted cursor alone does not assert a closed gap. Explicit expected model identity rejects stale resume; omission permits a new independent checkpoint. Final replay rebinds before atomic checkpoint commit; verification errors roll back the step. Assumes trusted caller-provisioned Lean and imports, local single-writer databases, separate stage budgets, no cross-database atomicity or formal Python refinement. Local checksum detects corruption but is not authentication. The checkpoint cursor is scheduling state, not evidence of exhaustive search.
+
+One Lean abstract interval-intersection candidate and three regression methods: 56 cursor parameter pairs, simulated restart and failure rollback, and pinned Lean restart/quarantine lifecycle. No local execution claimed. Next: verified search pruning and tighter source-derived benchmark comparisons. Direct Tab 2 receipt unconfirmed.
