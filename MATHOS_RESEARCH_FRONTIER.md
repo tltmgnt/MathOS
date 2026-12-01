@@ -4777,3 +4777,21 @@ and quarantine controls registered. No general stability decision,
 rate optimality or inference from search failure. R12 remains partial;
 17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
 No local tests, merge or main mutation. Next unified dynamical systems.
+
+## Cycle 095 — unified polynomial dynamical systems (R12)
+
+Stack on provisional #678 head f3de01136290544e1337cb83a4862ad749a66617.
+Typed shared observable-action interface (pullback or Lie derivative)
+and seven native discovery job kinds with persistent round-robin lanes,
+recoverable stream harvest, atomic candidate insertion, deduplication
+and native proof retry rotation. Exact job-bound certificate dispatch,
+finite-template membership checking and fresh proof replay preserve
+native semantics and assurance boundaries. All-lane, restart, wrong-type,
+template, native recovery and quarantine controls registered.
+No automatic goal invention, dependency promotion, general cross-domain
+transfer, trajectory kernel proof, or guaranteed termination. Strict
+stability still requires a supplied base Lyapunov certificate. R12
+remains partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No local tests, merge or main mutation.
+Next typed autonomous theory construction and evidence-aware dependency
+promotion.
