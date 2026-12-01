@@ -14,6 +14,69 @@ def _json(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"))
 
 
+def validate_session_rows(contract, rows):
+    """Pure bounded accounting validator shared by storage and export."""
+    project_id = _digest(contract)
+    if (contract.get("schema") != "mathos.research-session-log/v1"
+            or type(contract.get("max_sessions")) is not int
+            or not 1 <= contract["max_sessions"] <= 1024
+            or any(type(contract.get(k)) is not int or contract[k] < 0
+                   for k in ("check_cap", "work_cap"))):
+        raise ValueError("invalid project allowance")
+    if len(rows) > contract["max_sessions"]:
+        raise ValueError("session count exceeded")
+    prev, checks, work, pending, sessions = project_id, 0, 0, None, []
+    for index, (seq, raw, checksum) in enumerate(rows, 1):
+        body = json.loads(raw)
+        if (seq != index or body["seq"] != seq or body["project"] != project_id
+                or body["previous"] != prev or _digest(body) != checksum
+                or pending is not None):
+            raise ValueError("invalid session chain")
+        request = body["request"]
+        c, w = request["check_cap"], request["work_cap"]
+        if any(type(x) is not int or x < 0 for x in (c, w)):
+            raise ValueError("invalid reservation")
+        if checks+c > contract["check_cap"] or work+w > contract["work_cap"]:
+            raise ValueError("reservation exceeds project allowance")
+        status = body["status"]
+        receipt = body["receipt"]
+        if status == "completed":
+            if type(receipt) is not dict:
+                raise ValueError("missing completed receipt")
+            content = {k: v for k, v in receipt.items() if k != "receipt_id"}
+            contract = receipt["contract"]
+            if (receipt["schema"] != "mathos.governed-research-receipt/v1"
+                    or _digest(content) != receipt["receipt_id"]
+                    or any(contract.get(k) != contract[k]
+                           for k in ("goal", "profile", "conditional_graph"))
+                    or any(contract.get(k) != v for k, v in request.items())):
+                raise ValueError("receipt contract mismatch")
+            usage = receipt["usage"]
+            if (usage["check_cap"] != c or usage["work_cap"] != w
+                    or type(usage["checker_calls"]) is not int
+                    or type(usage["charged_work_units"]) is not int
+                    or not 0 <= usage["checker_calls"] <= c
+                    or not 0 <= usage["charged_work_units"] <= w):
+                raise ValueError("receipt usage mismatch")
+            c, w = usage["checker_calls"], usage["charged_work_units"]
+        elif status in ("pending", "abandoned"):
+            if receipt is not None:
+                raise ValueError("unexpected incomplete receipt")
+            if status == "pending":
+                pending = seq
+        else:
+            raise ValueError("unknown session status")
+        checks += c
+        work += w
+        sessions.append({**body, "checksum": checksum})
+        prev = checksum
+    return {"project": project_id, "sessions": sessions, "pending": pending,
+            "charged_checks": checks, "charged_work": work,
+            "remaining_checks": contract["check_cap"]-checks,
+            "remaining_work": contract["work_cap"]-work,
+            "chain_head": prev, "historical_execution_authenticated": False}
+
+
 class ResearchSessionLog:
     def __init__(self, context, *, name, check_cap, work_cap, max_sessions=128):
         if not isinstance(context, ContextualDiscovery):
@@ -74,58 +137,7 @@ class ResearchSessionLog:
             "SELECT seq,body,checksum FROM governed_research_session "
             "WHERE project=? ORDER BY seq LIMIT ?",
             (self.project, self.contract["max_sessions"]+1)).fetchall()
-        if len(rows) > self.contract["max_sessions"]:
-            raise ValueError("session count exceeded")
-        prev, checks, work, pending, sessions = self.project, 0, 0, None, []
-        for index, (seq, raw, checksum) in enumerate(rows, 1):
-            body = json.loads(raw)
-            if (seq != index or body["seq"] != seq or body["project"] != self.project
-                    or body["previous"] != prev or _digest(body) != checksum
-                    or pending is not None):
-                raise ValueError("invalid session chain")
-            request = body["request"]
-            c, w = request["check_cap"], request["work_cap"]
-            if any(type(x) is not int or x < 0 for x in (c, w)):
-                raise ValueError("invalid reservation")
-            if checks+c > self.contract["check_cap"] or work+w > self.contract["work_cap"]:
-                raise ValueError("reservation exceeds project allowance")
-            status = body["status"]
-            receipt = body["receipt"]
-            if status == "completed":
-                if type(receipt) is not dict:
-                    raise ValueError("missing completed receipt")
-                content = {k: v for k, v in receipt.items() if k != "receipt_id"}
-                contract = receipt["contract"]
-                if (receipt["schema"] != "mathos.governed-research-receipt/v1"
-                        or _digest(content) != receipt["receipt_id"]
-                        or any(contract.get(k) != self.contract[k]
-                               for k in ("goal", "profile", "conditional_graph"))
-                        or any(contract.get(k) != v for k, v in request.items())):
-                    raise ValueError("receipt contract mismatch")
-                usage = receipt["usage"]
-                if (usage["check_cap"] != c or usage["work_cap"] != w
-                        or type(usage["checker_calls"]) is not int
-                        or type(usage["charged_work_units"]) is not int
-                        or not 0 <= usage["checker_calls"] <= c
-                        or not 0 <= usage["charged_work_units"] <= w):
-                    raise ValueError("receipt usage mismatch")
-                c, w = usage["checker_calls"], usage["charged_work_units"]
-            elif status in ("pending", "abandoned"):
-                if receipt is not None:
-                    raise ValueError("unexpected incomplete receipt")
-                if status == "pending":
-                    pending = seq
-            else:
-                raise ValueError("unknown session status")
-            checks += c
-            work += w
-            sessions.append({**body, "checksum": checksum})
-            prev = checksum
-        return {"project": self.project, "sessions": sessions, "pending": pending,
-                "charged_checks": checks, "charged_work": work,
-                "remaining_checks": self.contract["check_cap"]-checks,
-                "remaining_work": self.contract["work_cap"]-work,
-                "chain_head": prev, "historical_execution_authenticated": False}
+        return validate_session_rows(self.contract, rows)
 
     def advance(self, *, check_cap, work_cap, replay_checks, replay_work,
                 rounds=1, allocation_policy="sequential", checker_weight=64,
