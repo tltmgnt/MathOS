@@ -22,7 +22,7 @@ from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
 from mathos.proof_analysis.tga_engine import Budget, ResourceLimitError
 from scripts.contextual_strategy_benchmark import Meter, TRUE, eq, fingerprint
-from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance, source_fixture
+from scripts.contextual_strategy_source_evaluation import CASES, PROSPECTIVE_CASES, UPSTREAM, provenance, source_fixture
 from scripts.contextual_strategy_evaluation import binary
 
 ARMS = ("first_proof", "resilience_expansion")
@@ -161,7 +161,7 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
 
 def run(*, cases=CASES, check_cap=512, work_cap=5_000_000, max_expansions=2, timeout=30,
         missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False, checker_weights=()):
-    if not cases or len(set(cases)) != len(cases) or any(c not in CASES for c in cases):
+    if not cases or len(set(cases)) != len(cases) or any(c not in CASES + PROSPECTIVE_CASES for c in cases):
         raise ValueError("invalid benchmark cases")
     results = [measure(c, check_cap=check_cap, work_cap=work_cap,
                        max_expansions=max_expansions, timeout=timeout,
@@ -182,7 +182,7 @@ def run(*, cases=CASES, check_cap=512, work_cap=5_000_000, max_expansions=2, tim
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", action="append", choices=CASES)
+    parser.add_argument("--case", action="append", choices=CASES + PROSPECTIVE_CASES)
     parser.add_argument("--check-cap", type=int, default=512)
     parser.add_argument("--work-cap", type=int, default=5_000_000)
     parser.add_argument("--max-expansions", type=int, default=2)
