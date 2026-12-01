@@ -177,6 +177,41 @@ def convergence_bound(field,item,initial_energy,time,*,work_cap):
     return {**result,"usage":usage}
 
 
+def initial_energy(field,item,point,*,work_cap):
+    """Evaluate V at a canonical rational initial point after fresh replay."""
+    with limit_discovery_cost(work_cap=work_cap,check_cap=0) as grant:
+        try:
+            v,_,_,_,_=_check(field,item)
+            n=field["dimension"]
+            if type(point) is not list or len(point)!=n:
+                raise ValueError("initial point dimension mismatch")
+            coords=[]
+            for raw in point:
+                charge_work(1)
+                if type(raw) is not str:
+                    raise ValueError("canonical rational coordinate required")
+                q=Fraction(raw)
+                if str(q)!=raw:
+                    raise ValueError("canonical rational coordinate required")
+                coords.append(q)
+            value=Fraction(0)
+            for m,a in v.items():
+                for q,k in zip(coords,m):
+                    charge_work(k.bit_length()+1)
+                    a*=q**k
+                value+=a
+            if value<0:
+                raise ArithmeticError("checked energy evaluated negative")
+            result={"status":"initial_energy_checked","energy":str(value),
+                    "point":point,"certificate":_digest(item)}
+        except ResourceLimitError:
+            result={"status":"deferred","reason":"resource_limit"}
+        except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError) as exc:
+            result={"status":"rejected","reason":str(exc)}
+        usage=grant.snapshot()
+    return {**result,"usage":usage}
+
+
 def problem(field,lyapunov,rates,*,power=1):
     l._check(field,lyapunov)
     _exponent(power)
