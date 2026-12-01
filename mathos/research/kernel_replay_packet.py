@@ -40,7 +40,7 @@ def _audit(body, report):
     axioms = report.get("transitive_axioms")
     _require(type(axioms) is list and all(type(a) is str and a in ALLOWED_AXIOMS for a in axioms)
              and axioms == sorted(set(axioms)), "invalid axiom audit")
-    result = {"goal":claim["id"],"source_sha256":source,
+    result = {"goal_id":claim["id"],"source_sha256":source,
               "lean_version":version,"transitive_axioms":axioms}
     if body["profile"] == MATHLIB_PROFILE:
         _require(report.get("mathlib_revision") == MATHLIB_REV, "wrong Mathlib revision")
@@ -82,6 +82,7 @@ def validate_packet(packet):
                          for d in body["dependencies"]), "invalid dependency order or profile")
         claim=_contract(body["profile"],body["graph"])
         _require(type(attestation) is dict,"invalid audit metadata")
+        _require(attestation.get("goal_id")==claim["id"],"wrong recorded goal identity")
         synthetic={**claim,**attestation,"status":"kernel_checked"}
         _require(_audit(body,synthetic)==attestation,"invalid recorded audit")
         known[rid]=body
