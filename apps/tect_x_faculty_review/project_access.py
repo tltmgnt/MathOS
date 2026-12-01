@@ -135,13 +135,16 @@ def initialize(con):
 
 def member(con,project,user_id):
     return con.execute("""SELECT 1 FROM research_project_member
-        WHERE project_id=? AND user_id=? AND binding=?""",
+        WHERE project_id=? AND user_id=? AND binding=? AND NOT EXISTS
+        (SELECT 1 FROM account_disabled d WHERE d.user_id=research_project_member.user_id)""",
         (project.id,user_id,project.binding)).fetchone() is not None
 
 
 def change(con,project,user_id,actor_id,grant,now):
     """Caller owns a write transaction; admin authorization is at API boundary."""
     if con.execute("SELECT 1 FROM users WHERE id=?",(user_id,)).fetchone() is None:
+        return None
+    if grant and con.execute("SELECT 1 FROM account_disabled WHERE user_id=?",(user_id,)).fetchone():
         return None
     previous=con.execute("SELECT binding FROM research_project_member WHERE project_id=? AND user_id=?",
                          (project.id,user_id)).fetchone()

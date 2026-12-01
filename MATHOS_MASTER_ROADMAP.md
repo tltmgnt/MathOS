@@ -470,3 +470,14 @@ triggers, settings mutation, provisioning or spend authorized.
 Cycle XX checkpoint: #564 merged into main 543edd02a4a94a148ab07ec787a16c1d33fe2c23; preserve both
 roadmap entries. Prior #566 head had 15/16 reported successful CI runs;
 fresh reconciled-head CI required. No independent acceptance inferred.
+
+## Integration cycle XX — account lifecycle candidate
+
+Main 543edd02a4a94a148ab07ec787a16c1d33fe2c23 includes #564 (13/13 source CI passed). #566 had 15/16
+reported successful runs before main advanced; reconciled its branch with
+main at b1696880fcfb38b0cfed649ddaf8205b2e6af2b5, fresh CI required.
+Local account disable/reactivate/reset/session-revoke CLI, disabled-account
+login/session/project denial, last-admin protection, explicit operator stop
+confirmation, credential change revokes project grants and pending replay,
+retains scientific history. No external identity, MFA, remote admin route,
+production deployment or independent acceptance. See docs/portfolio/ACCOUNT_LIFECYCLE.md.
