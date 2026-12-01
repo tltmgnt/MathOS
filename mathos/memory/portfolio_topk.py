@@ -87,7 +87,7 @@ def kernel_check_topk(model, k, cert, *, lean_executable, lean_path,
         raise ValueError("invalid kernel timeout")
     if not check_topk_certificate(model, k, cert, limits=limits):
         return False
-    executable = Path(lean_executable).resolve(strict=True)
+    executable = Path(lean_executable).absolute()
     imports = Path(lean_path).resolve(strict=True)
     if not executable.is_file() or not imports.is_dir():
         raise ValueError("invalid trusted Lean installation or import path")
