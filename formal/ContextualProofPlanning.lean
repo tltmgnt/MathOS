@@ -564,6 +564,16 @@ theorem portfolio_expansion_preserves_coverage {α : Type}
   rcases covered with ⟨p, hp, hs⟩
   exact ⟨p, extension p hp, hs⟩
 
+theorem selected_case_union_quarantine {α β : Type}
+    (D : α → β → Prop) (Q : β → Prop) (ps : List α) :
+    (∃ d, Q d ∧ (∃ p ∈ ps, D p d)) ↔
+      ∃ p ∈ ps, ∃ d, D p d ∧ Q d := by
+  constructor
+  · rintro ⟨d, hq, p, hp, hd⟩
+    exact ⟨p, hp, d, hd, hq⟩
+  · rintro ⟨p, hp, d, hd, hq⟩
+    exact ⟨d, hq, p, hp, hd⟩
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -630,3 +640,5 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.portfolio_withdrawal_duality
 
 #print axioms ContextualProofPlanning.portfolio_expansion_preserves_coverage
+
+#print axioms ContextualProofPlanning.selected_case_union_quarantine
