@@ -1997,3 +1997,64 @@ New CI pending; no local execution or mathematical novelty claim.
 Next: bounded alternative-proof generation for quarantined
 deterministic recipes and source-derived repair benchmarks.
 Direct Tab 2 receipt unconfirmed; no Millennium solution claim.
+
+
+## Cycle 031 — Ω-REC-009b2f: alternative scoped proof routes
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PRs #578 and #579 remain open with all observed workflows
+successful. PR #582 exact provisional head
+618c11431bc05d01a666ad9ea77897ee7c213941 was open with
+dedicated CI still running at audit. Stack separately on that
+head without changing parent branches or main.
+
+Proposition: if a fixed completion family contains two disjoint
+sufficient supports p and q, both included in availability S,
+then withdrawing any single obligation w preserves coverage
+under S minus {w}. Lean candidate
+disjoint_support_single_withdrawal, by cases on membership
+of w in p. This is abstract set coverage, not a certificate
+of concrete theorem-record dependency independence.
+
+Implementation: opt-in step_alternative(path=None) first repairs
+the checkpoint, then chooses an unresolved or pending leaf by
+fewest prior attempts (lexical tie break), or an explicit leaf.
+The exact closed conditional graph enters existing ProofDiscovery
+Omega search, without supplying any local assumption as an
+unconditional seed. Positive quarantine reachability of a stored
+root pointer triggers refresh. An exact exportable root result
+must freshly replay and have no quarantined dependency before
+becoming the leaf proof. Internal joins still use major and both
+checked branches. Persistent attempt metadata keyed by project,
+path and exact goal; atomically commit successful leaf checkpoint,
+attempt metadata and event. Bounded recorded discovery steps per
+leaf and explicit retry_alternative to restart exhausted search.
+Opt-in step_recover(alternative_routes=True) falls back after
+ordinary candidate/leaf/acquisition failure; the failed ordinary
+attempt and a discovery action may both be observed in one call.
+Default recovery unchanged.
+
+Controlled regression: after withdrawal of a local-assumption
+branch proof, a distinct closed implication source establishes
+the same conditional by reflexivity. The existing discovery
+engine must generate the exact replacement by applying that
+source, rather than find a pre-admitted replacement. Preserve
+the checked sibling and restart across the persistent step cap;
+recombine while old proofs remain quarantined. Simulated and
+pinned Lean lifecycle plus simulated deferral and explicit retry.
+One Lean candidate and three regression methods. Exact-head CI
+pending; no local execution claimed.
+
+Limits: only unresolved/pending leaves, not arbitrary replacement
+of joins, majors or immutable sources. Search uses the existing
+finite discovery catalog and available theorem memory; no new
+general tactic engine, semantic independence guarantee, or
+completeness claim. Step cap counts committed discovery outcomes,
+not exception paths or total transitive kernel work. Discovery
+writes and case checkpoint writes are separate transactions;
+refresh affects shared exact-goal agenda. No automatic retry of
+terminal unresolved alternative until explicit reset. No
+unquarantine or cosmetic mutation of a withdrawn recipe.
+Next: quantitative proof dependency diversity and failure-resilient
+route selection across multiple checked records.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
