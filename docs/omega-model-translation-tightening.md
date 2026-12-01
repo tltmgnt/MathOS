@@ -1,0 +1,7 @@
+# Cycle 040 — Ω-REC-009b2o
+
+Audit found #599 dedicated CI failed on a zero-gain sum induction simplification; #600 inherited the same failure. Correct the shared Lean file on all three existing research branches #599/#600/#605 using the induction hypothesis without unfolding it. New branch from corrected #605 head 7648043861e5dbc37c6272f840205b012387fbc6; fresh CI required. No main mutation.
+
+Lean candidates noHit_iff and translated_membership establish correspondence between finite record lists, disjointness and membership of a route in the compiled live-incidence list. No formal refinement of Python's dense encoding, theorem-memory record authentication or executable check_sound until CI. Cross-language test compares 24 actual Lean live lists to Python-compiled rows.
+
+Bounded deterministic local search over one immutable model tries additions and exchanges and retains independently justified lower and upper witnesses. A replay-bound wrapper rebuilds and verifies the endpoint packets after search, rejecting intervening model changes. Intervals monotonically tighten; local exhaustion or trial limit need not close a gap. Separate stage caps; no global work or bit-complexity claim. Three regression methods (64 oracle comparisons, improvement/cap and cross-language translation). No local Lean execution claimed. Direct Tab 2 receipt unconfirmed. Next: runtime kernel-backed certificate checks and verified tighter top-k marginal bounds.
