@@ -1180,3 +1180,200 @@ REC-F8b1 partial binding compatibility and multi-anchor search
 submitted. REC-F8b2 dependent/open substitution and typed
 constraint solving, REC-F8c durable schema scheduling remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 018 — Ω-REC-008b2: scoped closed substitution and dependent application
+
+Main audited at 59db4cfe323fba7ffc0b50867cb9e923743a972a.
+#550/#551 merged to main, #554/#555 merged to research parents.
+Exact #555 head a289db4d23d0d8548275e8c161f8ecade543a5a7 passed
+workflow 46412717618 (five Lean declarations and multi-anchor tests).
+Six schema paths were still absent/outdated in main: tree comparison
+against #550 merged head cabd2c9b1af49fb78b6a4af183019709620a3be4
+showed no overlap. Sync PR #560 head b7bf1e6a026d7e0c835f9181a1d1123d0c51373e
+preserves verified schema blobs from merged tip
+2c7af69a75536b06a06706762108dcd9971269f9 and latest main.
+Stack new work on #560. Fresh exact-head CI required.
+
+Proposition: lexical masking of partial substitution at a binder
+removes its binding in the body, leaves other bindings unchanged,
+and commutes for successive masks. A dependent schema
+forall x, forall y : D(x), H(x,y) -> forall z : E(x,y), C(x,y,z)
+with well-typed x,y and contextual H(x,y) yields contextual
+forall z, C(x,y,z). Four Lean candidate declarations formalize
+mask lookup and abstract dependent application. No theorem yet
+connects the full concrete UMIR DAG algorithm to Lean semantics.
+
+Implementation: opt-in scoped=True extends the existing
+specialize_contextual / prove_with_schemas path. Default remains
+binder-free. The leading telescope has distinct parameter IDs;
+the checked schema may now retain nested binders in the matrix.
+Only closed arguments are inferred, via existing alpha-aware
+matcher and optional multi-anchor unions. Never substitute open
+terms or extract anchors below binder scopes. Scope-aware matrix
+instantiation uses iterative DAG postorder, memoized by
+(node, masked parameter IDs). A binder shadows its identifier
+only in its body, not its domain. Closed arguments are copied
+once and checked for closure. Preserve nested binders and all
+conditional premises. Entire instance must be admitted and
+replayed via existing specialize recipe with source dependency.
+Lean checks argument typing including dependent domains.
+No new admission mechanism, no general dependent type inference,
+no metavariable synthesis, no higher-order or definitional
+unification. Budget charges traversal states, masks, references
+and copied nodes, bounds output nodes and memo states; it does not
+measure every matcher/render/kernel operation or all memory.
+
+Counterexamples: caching by node alone mis-substitutes shared
+nodes occurring inside and outside a shadowing binder; masking
+a binder in its domain is incorrect; accepting free variables
+in arguments risks capture; matching an argument of the wrong
+dependent type does not establish the instance. Treat kernel
+rejection as candidate failure, not a refutation. Preserve source
+quarantine and contextual hypothesis isolation.
+
+Evidence submitted: five new tests for shared-node shadowing,
+domain-before-body masking, closed nested argument and free-variable
+rejection, resource bounds, iterative depth 1500, actual kernel
+nested forall specialization and dependent proof argument
+specialization with wrong-type rejection, plus transitive
+quarantine. Existing regression suites retained. No local or
+exact-head CI pass claimed. REC-F8b2 scoped closed substitution
+and dependent application submitted. General open substitution,
+type-directed inference, formal concrete substitution refinement,
+persistent schema agenda and held-out strategy evaluation remain
+open. Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 019 — Ω-REC-008c1: persistent recursive schema discovery
+
+Main audited at 635eb9f34ff42f11552e879818cb331b1faea034 (#560 merged;
+main tree identical to #560 head). #562 exact head
+9bfa96b59d62e457b9ecf8c59131d17ae86f3ad8 passed workflow
+46561984361, including four new Lean declarations and scoped
+substitution/kernel lifecycle checks. Stack on verified #562.
+No main mutation.
+
+Proposition: for a fixed instance-generation operator G, inflationary
+growth F(S)=S union G(S) extends S; if G is monotone, F is monotone;
+if G(S) is included in S, F(S)=S. Three abstract Lean candidate
+theorems (schema_growth_extends, schema_growth_mono,
+schema_growth_stationary). These do not assert monotonicity or
+completeness of bounded Python search, or termination for an
+unbounded schema universe. Proof by disjunction and extensionality.
+
+Implementation: opt-in SchemaResearch and ContextualResearch.schema_agenda
+share existing theorem memory, specialization and composition.
+Exact project identity binds ordered context, goal, profile, explicit
+base record IDs and matching policy. A generation freezes indexed
+same-profile schema IDs; each round takes previous freshly replayed
+whole instances and base records as extra closed syntactic anchors,
+without turning their subformulas into facts. New specialization
+calls accept explicit frozen sources and extra anchors (syntax
+only); previous defaults preserved. Checked instances must replay,
+carry an existing specialize recipe whose source is in inventory,
+and retain its dependency. Prior pool and expanded pool are tried
+through prove_with_records; whole instances, not consequents,
+enter composition. New instance IDs accumulate after a nondeferred
+round, and become anchors next round. Exact proof pointer is
+replayed on use. Two SQLite tables hold checkpoint and observations;
+explicit refresh freezes a new inventory and clears current pool,
+retains history. Deferred round preserves prior checkpoint; independently
+admitted checked records may persist and be retried. No arbitrary
+round ceiling. Limits apply per phase, with configurable inventory,
+matching, instance and top-level composition bounds; not a bound on
+all transitive kernel, memory or wall-time work. Single writer/local
+trusted API only. No-new-instances means no new record IDs on this
+pass; not a mathematical fixed-point certificate, exhaustion proof,
+or a permanent terminal state. Changing backend/quarantine may
+alter feasibility; stale record replay defers, explicit refresh
+allows recovery. No automatic external retrieval or unrestricted
+dependent elaboration, and no global relevance/optimality claim.
+
+Counterexamples: promoting an anchor to a premise leaks unproved
+formulas; a second schema can require an argument present only in
+a first instance; newly admitted schemas must not silently alter
+a frozen generation; a persisted proof pointer cannot bypass
+withdrawal. Repeated rounds can generate infinitely many distinct
+terms in principle; use cooperative per-step budgets, no termination
+claim.
+
+Evidence submitted: four tests for two-round bridge discovery from
+A(7) to B(7) to C, where the second schema parameter is not inferable
+from C alone; simulated and actual kernel lifecycle, restart,
+source quarantine, local premise isolation, deferred checkpoint,
+frozen inventory, atomic refresh failure, and no-new-instance
+observation. Existing suites retained. No local or new CI success
+claimed. REC-F8c1 persistent schema rounds submitted; concrete
+checkpoint and matcher refinement, proof-guided instance selection,
+open/dependent inference and independent benchmarking remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 020 — Ω-REC-008c2: proof-guided instance support selection
+
+Main audited at 5f08d7ca6e317cac52d9b98fb37e91e31003123a.
+#562 merged into research parent; #563 exact head
+7c2d20d7fba577d96237ed71178a778e10083762 passed workflow
+46562932571, including three growth declarations and recursive
+schema lifecycle. Stack on verified #563; synchronization with
+main still required. No main mutation.
+
+Proposition: in a fixed rule model with base seeds and record
+relation R(r,a), a record assignment S seeds a when base(a) or
+some r in S satisfies R(r,a). Increasing S preserves grounded
+closure. If base and selected record propositions are sound
+and rules preserve meaning, closure under local hypotheses
+implies the discharged contextual proposition. Two new Lean
+candidate declarations use closure_least and contextual_sound.
+The exact minimal support family of the finite modeled graph is
+computed with existing recursive antichains; not a theorem about
+global proof feasibility or concrete Python refinement.
+
+Implementation: factor the existing forward_term rule projection
+into a shared _forward_model without changing its default seeds,
+rule construction or witness synthesis. Read-only record_supports
+freshly replays all pool records, treats each record ID as a
+distinct open leaf, treats local hypotheses (including peeled
+leading arrows) and True as modeled seeds, and encodes unsupported
+formulas by ungrounded self-loops. No independent-proof alternatives
+are introduced. Reuse recursive TGA to enumerate minimal direct
+record sets in the frozen full-pool formula universe. Return
+NOT_CERTIFIED. prove_guided chooses a minimum-cardinality modeled
+support with deterministic ID tie-break, preserves original record
+order, and invokes existing proof composition. Fall back to full
+pool on unsuccessful reduced search, absent support, or planning
+resource exhaustion; replay failure defers. This is a full-pool
+fallback, not exhaustive search over all subsets. Every successful
+result requires exact kernel replay via existing admission path.
+Reduced search may lose syntactic intermediate formulas present
+only in the full universe; the modeled support is a hint, not
+a promise that reduced search will succeed. Direct selected IDs
+only; no transitive minimization or new trusted mechanism.
+Limits apply separately to planning and each composition attempt,
+not a common total resource budget. May increase total work.
+No performance improvement claim absent controlled evaluation.
+
+Opt-in SchemaResearch(guided=True) and schema_agenda(guided=True)
+use a distinct persistent policy identity; default identity and
+behavior preserved. Both prior and expanded pool composition
+attempts record selection details in the existing history.
+All generated instances remain available as future anchors.
+No permanent removal or ranking of schema-generation candidates;
+this cycle optimizes proof composition selection, not generation
+cost. Single writer trusted local use.
+
+Counterexamples: a conditional support cannot prove its consequent
+without a grounded premise; ungrounded cycles remain false;
+distinct records of one proposition can be alternatives;
+an omitted record may still be a transitive dependency; planning
+can exceed resources; smaller support need not minimize runtime.
+Tests submitted: independent concrete subset forward-synthesis
+comparison on all 32 subsets of a five-record pool with two
+alternative chains, read-only snapshot, empty/no support,
+simulated and actual Lean reduction/quarantine, full-pool
+fallback and persistent policy identity. Four test methods;
+two Lean candidates; new exact CI pending, no local pass claim.
+
+REC-F8c2 modeled support selection submitted. REC-F8c3
+controlled strategy comparison and instance-generation optimization,
+concrete rule projection refinement, open/dependent inference,
+and other prior obligations remain open. Direct Tab 2 receipt
+unconfirmed. No novelty or Millennium theorem claim.
