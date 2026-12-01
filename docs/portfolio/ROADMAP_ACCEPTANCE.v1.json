@@ -221,7 +221,26 @@
       "category": "external",
       "acceptance": "Freeze independent unseen advanced cases across Millennium research domains; independent evaluator records exact goals, results and failures without implying open problem solutions.",
       "acceptance_status": "blocked",
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/independent_evaluation.py",
+          "source_sha": "13e6dce6ec70f865a77a1521a10fe34a9d135b55",
+          "scope": "Evaluator-owned corpus commitment, exact proof replay and lab report comparison; no independent evaluator evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_independent_evaluation.py",
+          "source_sha": "259920e9a3b7f7d3d6a8c79253fd419b4e0f9959",
+          "scope": "Synthetic controls; actual test execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEPENDENT_EVALUATION.md",
+          "source_sha": "2eb70f6de59981bf504d31e2b002e891aed65779",
+          "scope": "Handoff procedure for external participants."
+        }
+      ],
       "review": null
     },
     {
@@ -313,7 +332,26 @@
       "category": "external",
       "acceptance": "Independent external reproduction report with source SHA, environment, artifacts, discrepancies and reviewer independence disclosure.",
       "acceptance_status": "blocked",
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/independent_evaluation.py",
+          "source_sha": "13e6dce6ec70f865a77a1521a10fe34a9d135b55",
+          "scope": "Evaluator-owned corpus commitment, exact proof replay and lab report comparison; no independent evaluator evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_independent_evaluation.py",
+          "source_sha": "259920e9a3b7f7d3d6a8c79253fd419b4e0f9959",
+          "scope": "Synthetic controls; actual test execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEPENDENT_EVALUATION.md",
+          "source_sha": "2eb70f6de59981bf504d31e2b002e891aed65779",
+          "scope": "Handoff procedure for external participants."
+        }
+      ],
       "review": null
     },
     {
