@@ -342,6 +342,27 @@ theorem record_support_conditional_sound {α ι : Type} (base : α → Prop)
   · exact base_sound b hb
   · exact record_sound r b hr hrec
 
+/- Accepted additive charges in an abstract shared allowance. -/
+inductive ChargeTrace (cap : Nat) : Nat → List Nat → Nat → Prop where
+  | nil (used : Nat) (ok : used ≤ cap) : ChargeTrace cap used [] used
+  | cons (used charge final : Nat) (rest : List Nat)
+      (fits : used + charge ≤ cap)
+      (tail : ChargeTrace cap (used + charge) rest final) :
+      ChargeTrace cap used (charge :: rest) final
+
+theorem charge_trace_bound (cap used : Nat) (charges : List Nat) (final : Nat)
+    (h : ChargeTrace cap used charges final) : final ≤ cap := by
+  induction h with
+  | nil _ ok => exact ok
+  | cons _ _ _ _ _ _ ih => exact ih
+
+theorem charge_trace_exact (cap used : Nat) (charges : List Nat) (final : Nat)
+    (h : ChargeTrace cap used charges final) :
+    final = charges.foldl Nat.add used := by
+  induction h with
+  | nil => rfl
+  | cons _ _ _ _ _ _ ih => exact ih
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -383,3 +404,6 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.record_support_mono
 #print axioms ContextualProofPlanning.record_support_conditional_sound
+
+#print axioms ContextualProofPlanning.charge_trace_bound
+#print axioms ContextualProofPlanning.charge_trace_exact

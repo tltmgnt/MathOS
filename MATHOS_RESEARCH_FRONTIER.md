@@ -1377,3 +1377,71 @@ controlled strategy comparison and instance-generation optimization,
 concrete rule projection refinement, open/dependent inference,
 and other prior obligations remain open. Direct Tab 2 receipt
 unconfirmed. No novelty or Millennium theorem claim.
+
+## Cycle 021 — Ω-REC-008c3: controlled contextual strategy benchmarking
+
+Main audited at 543edd02a4a94a148ab07ec787a16c1d33fe2c23 (#564
+merged). #565 exact head f39a2e4b8a5210931c82104b263fc0f2f096ec1c
+passed run 46564731528 including support selection, two Lean
+declarations and 32 subset comparisons. #562/#563/#565 merged
+to research parents, not main. Eleven blobs relative to #560
+b7bf1e6a026d7e0c835f9181a1d1123d0c51373e are unchanged on main
+and equal to verified #565 in merged tip ef5d3256c93a073400eb07039541327cf6723534.
+Sync PR #567 head 3ccd3b8dfa1663a04db11cbf70f657f0ddb806da
+preserves exact verified blobs and all other main files.
+Stack on #567; fresh CI required. No main mutation.
+
+Proposition: an abstract trace of accepted nonnegative additive
+charges starting inside cap and admitting each next charge only
+if the updated sum fits has final spend at most cap; the final
+spend equals the left fold of charges from the starting amount.
+Two candidate Lean declarations charge_trace_bound/exact use
+induction on ChargeTrace. No formal correspondence to Python
+instrumentation or comprehensive cost model claimed.
+
+Implementation: standalone sequential Init-profile benchmark
+scripts/contextual_strategy_benchmark.py compares full_pool,
+guided, full_then_minimize on isolated SQLite in-memory backups
+of one source. Verify logical dump fingerprints before each arm
+and source unchanged after each arm. Same record IDs, goal,
+phase limits, per-check timeout, shared checker allowance and
+shared measured Budget.tick work allowance. Process-local
+instrumentation wraps existing general_theorem.check and
+Budget.tick, delegates allowed calls unchanged, returns deferred
+when checker allowance exhausted, raises ResourceLimitError
+when a work charge would exceed allowance. Count all attempted
+delegated checks including transitive admission/replay and
+rejections, denied calls separately, status counts, elapsed and
+checker seconds, generated records, direct selected IDs count,
+and strategy observations. Additional exact final replay charged
+inside the allowance; no success if that replay fails, even if
+a prior candidate was checked. No new trust/admission mechanism.
+Patches are benchmark-only, sequential, restored after each arm;
+not safe for concurrent work in same process. Source preparation
+and SQLite cloning excluded from arm timing. Backend checker
+invocations are not internal Lean step counts; Budget.tick is
+partial work instrumentation, not wall time, total CPU, memory
+or I/O. Each phase retains its own limits, in addition to
+shared benchmark caps. No hosted use, general speedup, global
+minimality or held-out performance claim.
+
+Counterexamples: running arms in one mutable theorem store
+allows prior proofs to contaminate later comparisons; same
+per-phase limit need not mean same total allowance; a previously
+checked proof cannot count if final replay exceeds budget;
+minimum direct support need not minimize kernel cost.
+Curated elementary fixtures local_only, redundant_chain,
+alternative_chains, unresolved. Default CLI emits JSON per
+fixture with raw evidence. Actual kernel CI test emits one
+redundant-chain comparison (three records vs expected two for
+guided and minimization). Other test methods simulate the
+backend and assert isolation, shared checker/work caps, final
+replay failure, unresolved outcomes and arm-order independence.
+Four test methods, two Lean candidates. No new local or exact
+CI pass claimed, no measured performance result yet.
+Run: python -m scripts.contextual_strategy_benchmark --check-cap 512
+--work-cap 5000000 --case redundant_chain
+REC-F8c3a benchmark instrumentation submitted; REC-F8c3b
+held-out multi-domain corpus and repeated controlled evaluation,
+generation optimization and concrete refinements remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
