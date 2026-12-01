@@ -72,6 +72,14 @@ def _dependencies(recipe):
         return []
     if kind == "term" and set(recipe) == {"kind", "term"}:
         return []
+    if kind == "scoped_apply" and set(recipe) == {"kind", "term", "arguments"}:
+        args = recipe["arguments"]
+        if type(args) is not list or not args:
+            raise ValueError("scoped application requires theorem arguments")
+        ids = [_id(x) for x in args]
+        if len(set(ids)) != len(ids):
+            raise ValueError("duplicate scoped theorem argument")
+        return ids
     if kind == "strategy" and set(recipe) == {"kind", "strategy"}:
         return []
     if kind == "apply" and set(recipe) == {"kind", "function", "arguments"}:
@@ -157,6 +165,23 @@ def _application(recipe, resolved):
     nodes.append({"op": "app", "fn": roots[recipe["function"]],
                   "args": [roots[x] for x in recipe["arguments"]]})
     return {"nodes": nodes, "root": len(nodes) - 1}
+
+
+def _scoped_application(recipe, resolved):
+    """Apply a closed conditional proof to freshly replayed theorem terms."""
+    nodes = []
+    fn = _append(nodes, recipe["term"])
+    args = []
+    for rid in recipe["arguments"]:
+        item = resolved[rid]
+        if item["term"] is None:
+            raise ValueError("scoped application requires explicit proof terms")
+        p = _append(nodes, item["term"])
+        t = _append(nodes, item["record"]["graph"])
+        args.append(len(nodes))
+        nodes.append({"op": "ascribe", "left": p, "right": t})
+    nodes.append({"op": "app", "fn": fn, "args": args})
+    return {"nodes": nodes, "root": len(nodes)-1}
 
 
 def _specialization(recipe, resolved):
@@ -289,8 +314,11 @@ class TheoremMemory:
                 _contract(profile, arg)
         if kind == "congruence":
             _contract(profile, recipe["context"])
+        if kind == "scoped_apply":
+            _contract(profile, recipe["term"])
         term = (recipe["term"] if kind == "term" else
                 _application(recipe, resolved) if kind == "apply" else
+                _scoped_application(recipe, resolved) if kind == "scoped_apply" else
                 _construction(recipe, resolved) if kind == "construct" else
                 _specialization(recipe, resolved) if kind == "specialize" else
                 _equality_composition(recipe, resolved) if kind in ("congruence", "transitivity") else None)
