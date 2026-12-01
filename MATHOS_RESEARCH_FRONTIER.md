@@ -1890,3 +1890,58 @@ Fresh exact-head CI pending; no local test execution claimed.
 Next: controlled source-derived comparison of acquisition policies,
 minimal acquisition dependencies and bounded retry/repair.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 029 — Ω-REC-009b2d: scoped acquisition dependency reduction
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #578 remains open/draft at exact head
+1b4fcfc1e6b0e106a61f6826dcdb8afd98b6f512. All thirteen observed
+workflows passed, including dedicated run 46578190556. Stack
+on verified head; main and parent PR remain unmodified.
+Integrate the stack in dependency order or retarget after parent
+merge; merging a child into an already integrated branch does
+not itself update main.
+
+Proposition: if each scoped family F_i is covered by a selection
+T_i contained in acquired pool R, the union U of the T_i is
+contained in R and covers every F_i. Lean candidate
+selected_case_union_coverage; abstract extensional coverage only.
+The union need not be globally cardinality-minimum.
+
+Implementation: opt-in step_refine(dependency_policy="delete",
+max_dependency_trials=16). Start with a checked branch composition,
+then call existing replay-gated minimize_records on the exact
+original conditional context. Accept only a freshly replayed
+incumbent with an ordered subset of its original acquisition pool;
+check final recipe arguments before updating the branch checkpoint.
+Zero trials preserves the original proof; bounded/deferred trials
+can retain a checked incumbent, while unusable incumbent defers.
+Ordinary case joins and project identity remain unchanged.
+Default "all" preserves existing conservative behavior. Persist
+selected IDs, before/after direct edge counts, trial count and
+optimization status in branch refinement history. Trial proofs may
+persist independently; no cross-agenda atomicity claim.
+
+Controlled comparison fixture: two distinct branch-local implication
+supports and one irrelevant acquired reflexive theorem, seeded
+with real term recipes into trusted local acquisition metadata.
+Compare identical pre-acquired pools, not autonomous acquisition
+order or source-derived benchmark. Expected direct acquisition
+edge counts across two branches: all=6, delete=2; extra deletion
+trials=0 vs 6. Regression checks withdrawal of irrelevant source
+invalidates conservative final proof but not reduced final proof;
+withdrawal of left retained source invalidates left and final, not
+right. Simulated comparison and zero-trial test, pinned Lean
+reduced-policy lifecycle. These are expected assertions until CI
+passes, not measured speedups. No claim of minimum transitive
+dependency set, optimal search, or mathematical necessity from
+failed trials. Global acquisition row replay still fails closed
+when an unused acquisition is withdrawn; final proof replay itself
+depends only on actual recorded dependencies. No automatic repair.
+
+One new Lean candidate and three regression methods. Fresh CI
+pending, no local execution claimed. Next: bounded quarantine repair
+and persistent invalidation of affected proof-tree nodes, followed
+by controlled source-derived acquisition-policy benchmarking.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
