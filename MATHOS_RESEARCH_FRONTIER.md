@@ -2305,3 +2305,47 @@ local execution, measured speedup or generalization claimed.
 Next: audit autonomous and weighted verification; controlled paired
 weighted expansion evaluation and integration reconciliation.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 035 — Ω-REC-009b2j: weighted proof portfolio withdrawal resilience
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46.
+Integration #590 and autonomous recovery #588 still pending dedicated
+CI. Parallel #587 and #589 expansion/benchmark work remains under
+verification. Corrected #585 head 3bea80d6b583867c3ed65047fa2edaaee452eb12
+passed 8/8 observed workflows, including 46581499033, and merged into
+its research parent. The #585 head branch still points to that exact
+verified commit. Stack an isolated diagnostic on it, not on the
+provisional expansion branch. No main mutation.
+
+For finite nonempty route supports D_i (including root record IDs),
+a protected set B and positive integer withdrawal costs w, define
+rho_w = min sum_{r in Q} w(r) over Q disjoint from B and meeting
+every D_i. No routes implies cost zero; an entirely protected support
+implies no feasible disabling withdrawal. Strictly positive weights
+ensure that every minimum cost cut is inclusion-minimal: deleting
+a redundant element strictly lowers cost. Therefore remove protected
+elements from supports and enumerate the existing exact minimal
+withdrawal family, then select all minimum-cost ties. Unit costs
+recover the ordinary cardinality metric. This is a finite combinatorial
+argument, not a new kernel-checked Lean theorem.
+
+New portfolio_resilience module has pure weighted_cutsets and
+freshly replayed weighted_proof_portfolio wrapper. Explicit costs
+are positive integers up to 2^63-1; unspecified records default to
+one. Unknown or excluded records fail validation. Protected records
+are only model constraints, never exemptions from replay. Resource
+exhaustion fails closed; combined modeled work is checked before
+return, not a shared interruptible kernel or wall-clock cap. No
+probabilistic risk, semantic independence or mathematical refutation
+claim. No changes to proof generation, admission or quarantine.
+
+Four regression methods: exhaustive comparison with direct enumeration
+over all 128 families of nonempty subsets of three records and eight
+protection assignments (1024 cases, some equivalent after restriction);
+weighted versus cardinality preference and invalid inputs/budget;
+simulated and pinned-kernel read-only lifecycle with quarantine.
+Existing CI registers both new files and tests. No local execution,
+fresh CI pending. Next: audit autonomous recovery and source-derived
+portfolio observations, then compare resilience improvement under
+explicit cost models without changing evidence admission.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
