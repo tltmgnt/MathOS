@@ -60,10 +60,25 @@ theorem subtract_generator (a u r q g : R) :
 theorem move_to_remainder (a u r t : R) :
     a + u + r = a + (u - t) + (r + t) := by ring
 
-/-- A finite list of certified transitions preserves the initial quantity. -/
-theorem trace_preserves (initial : R) (states : List R)
-    (h : ∀ s ∈ states, s = initial) (last : R) (hlast : last ∈ states) :
-    last = initial := h last hlast
+/-- An ordered trace carries a transition certificate for every edge. -/
+def ValidTrace (step : R → R → Prop) : R → List R → Prop
+  | _, [] => True
+  | a, b :: bs => step a b ∧ ValidTrace step b bs
+
+/-- Induction lifts single-step conservation to every state in the trace. -/
+theorem trace_preserves (step : R → R → Prop)
+    (conserves : ∀ a b, step a b → a = b)
+    (initial : R) (states : List R) (h : ValidTrace step initial states) :
+    ∀ last ∈ states, last = initial := by
+  induction states generalizing initial with
+  | nil => simp
+  | cons b bs ih =>
+      change step initial b ∧ ValidTrace step b bs at h
+      have hb : initial = b := conserves initial b h.1
+      intro last hl
+      rcases List.mem_cons.mp hl with hl | hl
+      · exact hl.trans hb.symm
+      · exact (ih b h.2 last hl).trans hb.symm
 
 end Division
 
