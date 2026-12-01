@@ -3435,3 +3435,47 @@ and independent evidence exporters require compatibility review. Frozen
 horizon assumes trusted single writer and no record deletion. Checkpoint
 hashes are not authentication; a crash may repeat an admission. No
 novelty, performance or Millennium claim.
+
+## Cycle 054 — autonomous conjecture and independent lemma research
+
+Stack on provisional #637 head 2fd3a96465fcedd9b63b4124508704716bd2568b.
+Initial audit #636 had 5/6 observed workflows successful and #637 had
+3/9 successful, remaining workflows running or queued. No main mutation.
+
+AutonomousLemmaResearch coordinates a durable conjecture queue,
+independent ScopedProofResearch jobs, and target proof search. Recursive
+conclusion conjunction decomposition retains all enclosing forall/arrow
+premises; no local hypothesis is promoted to a theorem. A frozen
+same-profile theorem-record horizon and monotone pair cursor propose
+numeric generalizations by anti-unification when every disagreement is
+a natural literal. Examples are proposal hints, not proof dependencies.
+Each conjecture must receive its own exact kernel-checked closed proof
+and fresh replay before it enters the verified-history queue. No
+conjecture is accepted on the basis of similarity or instance evidence.
+
+The scheduler rotates generation, independent verification and target
+research, prioritizing pending lemma jobs with the fewest prior attempts.
+Caller can select a phase and renew work/check allowances each round.
+Verified generalized lemmas are automatically matched and specialized
+to the target, preserving transitive dependency replay and quarantine.
+Per-job reuse flags handle out-of-order lemma completion. New learned
+lemmas trigger a fresh indexed retrieval horizon for target research;
+candidate generation may continue after a target is established.
+
+Regression tests cover numeric anti-unification, independent proof
+without example dependencies, conjecture/verification separation,
+premise-preserving decomposition, restart before replay, automatic
+specialization, dependency quarantine, and nonnumeric rejection.
+Simulated and pinned Lean cases added to existing suite; CI triggers
+extended. No local execution; fresh CI required.
+
+Limits: natural-literal anti-unification and conjunction decomposition,
+not arbitrary conjecture invention, semantic ranking or unrestricted
+recursive theorem discovery. Pair horizon is fixed per project epoch.
+An unresolved lemma search is not refutation; retries of terminal jobs
+require a new research epoch. Independent lemma proof uses the finite
+scoped rule vocabulary; the target may reuse learned theorems through
+the indexed engine. No distributed execution; SQLite row/serialization,
+anti-unification, rendering and kernel runtime are not fully metered.
+Checkpoint hashes are not authentication. No novelty, performance or
+Millennium Problem claim.
