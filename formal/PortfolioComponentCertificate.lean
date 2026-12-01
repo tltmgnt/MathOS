@@ -53,7 +53,8 @@ theorem total_append' {α : Type} (f : α → Nat) (xs ys : List α) :
   induction xs with
   | nil => simp [total]
   | cons x xs ih =>
-    simp only [List.cons_append, total, ih, Nat.add_assoc]
+    change f x + total f (xs ++ ys) = (f x + total f xs) + total f ys
+    rw [ih, Nat.add_assoc]
 
 theorem total_congr' {α : Type} (f g : α → Nat) (xs : List α)
     (h : ∀ x ∈ xs, f x = g x) : total f xs = total g xs := by
@@ -151,7 +152,7 @@ theorem blocks_sound (bs : List Block) (k capacity : Nat) (p : Nat → Bool)
     have hik : i ≤ k := by omega
     have ht : (pickRoutes p (combined bs).routes).length ≤ capacity - i := by omega
     have htk : capacity - i ≤ k := by omega
-    have hl := local_sound b k i p hh.1 hik (by rfl)
+    have hl := local_sound b k i p hh.1 hik (Nat.le_refl _)
     have hr := ih (capacity - i) hh.2.2.2 htk ht
     change score (merge b.model (combined bs))
       (pickRoutes p (merge b.model (combined bs)).routes) ≤
