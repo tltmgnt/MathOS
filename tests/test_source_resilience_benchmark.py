@@ -295,5 +295,52 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["incomplete_budgets"], [2])
         self.assertIsNone(report["retrospective_analysis"])
 
+    def test_simulated_prospective_robust_policy(self):
+        from copy import deepcopy
+        from scripts.contextual_strategy_source_evaluation import PROSPECTIVE_CASES
+        from scripts.resilience_prospective_policy import run as prospective, evaluate
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = prospective(caps=(2, 4), checker_weights=(16, 64))
+        self.assertEqual(report["status"], "evaluated")
+        policy = report["policy"]
+        self.assertIn(policy["chosen_arm"], policy["shortlist"])
+        self.assertEqual(policy["evaluation_cases"], list(PROSPECTIVE_CASES))
+        self.assertEqual(report["summary"], evaluate(policy, report["calibration"], report["evaluation"]))
+        self.assertEqual(report["study_id"], _digest({
+            k: v for k, v in report.items() if k != "study_id"}))
+        bad = deepcopy(policy)
+        bad["chosen_arm"] = "unregistered"
+        with self.assertRaises(ValueError):
+            evaluate(bad, report["calibration"], report["evaluation"])
+        with self.assertRaises(ValueError):
+            evaluate(policy, report["calibration"], report["calibration"])
+
+    def test_incomplete_calibration_does_not_construct_evaluation(self):
+        from scripts.resilience_prospective_policy import run as prospective
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = prospective(caps=(2,), checker_weights=(16,), check_cap=1)
+        self.assertEqual(report["status"], "calibration_incomplete")
+        self.assertIsNone(report["policy"])
+        self.assertEqual(report["evaluation"], [])
+
+    def test_simulated_cross_domain_transfer(self):
+        from scripts.contextual_strategy_source_evaluation import CROSS_DOMAIN_CASES
+        from scripts.resilience_prospective_policy import run as prospective
+        from scripts.resilience_cross_domain import transfer
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            reference = prospective(caps=(2,), checker_weights=(16,))
+            result = transfer(reference)
+        self.assertEqual(result["status"], "evaluated")
+        self.assertEqual(result["policy_id"], reference["policy"]["policy_id"])
+        self.assertEqual(result["chosen_arm"], reference["policy"]["chosen_arm"])
+        self.assertEqual(result["cases"], list(CROSS_DOMAIN_CASES))
+        self.assertEqual(result["transfer_id"], _digest({
+            k: v for k, v in result.items() if k != "transfer_id"}))
+        self.assertTrue(all(a["first_status"] == "kernel_checked"
+                            for row in result["observations"]
+                            for c in row["observations"]["cases"] for a in c["runs"]))
+        with self.assertRaises(ValueError):
+            transfer(dict(reference, status="incomplete"))
+
 if __name__ == "__main__":
     unittest.main()
