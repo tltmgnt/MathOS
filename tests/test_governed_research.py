@@ -26,7 +26,7 @@ class GovernedResearchTests(unittest.TestCase):
             seed = mem.admit(TRUE, {"kind": "term", "term": primitive(TRUE, ctx.profile)})
             source = rule(mem, TRUE, 71)
             report = run_governed_session(ctx, rounds=1, check_cap=512,
-                                          replay_checks=128)
+                                          replay_checks=128, allocation_policy="pareto")
             self.assertEqual(report["final_status"], "kernel_checked", report)
             self.assertEqual(len(report["new_verified_roots"]), 1)
             proof = report["new_verified_roots"][0]
