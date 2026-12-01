@@ -2173,3 +2173,49 @@ No global optimization or cross-agenda transaction claim.
 Next: source-derived resilience evaluation and integration audit,
 then multi-step novelty-of-support search.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 034 — Ω-REC-009b2i: paired source-derived resilience benchmark
+
+PR #578 passed 13/13 workflows and merged into main, observed
+at a5dde854717b435872732df49b2ef2cba42ebe46. Main includes scoped
+refinement but not selective repair or proof portfolios. PR #585
+corrected head 3bea80d6b583867c3ed65047fa2edaaee452eb12 passed
+8/8 observed workflows and merged into its research parent.
+PR #587 original head failed run 46581771162 because "extends"
+is a reserved Lean identifier. The same log verifies the corrected
+portfolio_withdrawal_duality without sorryAx. Renamed parameter
+to extension, corrected commit df3c9599128bfd3d659657d72eeeb73a88de5e44;
+fresh dedicated run 46582074343 is in progress at audit. Stack
+on corrected provisional head; no direct main mutation.
+
+New scripts/source_resilience_benchmark.py reuses the four
+existing authored instances of Lean Init propositions with
+pinned upstream commit 410fab7284703f41660ca2454218dcca9b2ec896
+and inherited declaration/blob/line provenance. It adds an authored
+checked implication bridge and True antecedent to each baseline,
+not an upstream proof or independently sourced benchmark.
+Compare first_proof versus resilience_expansion on identical
+SQLite clones. The same case-aware first-proof search is used
+by each arm; only the expansion arm continues bounded search.
+Both arms receive the same checker call and measured-work caps
+using the existing Meter, including final portfolio replays and
+a withdrawal intervention on the first proof. Record initial,
+expanded and post-withdrawal exact portfolio metrics, failures,
+meter denials, expansion events and source manifest digest.
+Setup cost is outside both arm budgets; no total runtime cap
+or hidden theorem corpus claim. No source database mutation.
+
+Three regression methods: simulated paired evaluation of all
+four source instances, shared-check-budget failure preservation,
+and pinned Lean or_comm_forward paired smoke case. Actual test
+prints JSON observations in dedicated workflow. Workflow path
+filters and test invocation updated. Expected resilience increases
+for logical instances and survival after first-root withdrawal;
+arithmetic alternatives share arithmetic source records, so
+minimum withdrawal cardinality remains 1 despite extra route.
+Expectations only until CI passes; no local execution claimed.
+No new Lean theorem candidate; benchmark and correction focus.
+Next: verify exact heads, inspect actual benchmark observations,
+integrate research stack safely, then multi-step diversity search.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
