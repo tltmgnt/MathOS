@@ -506,6 +506,46 @@ theorem selected_case_union_quarantine {α β : Type}
   · rintro ⟨p, hp, d, hd, hq⟩
     exact ⟨d, hq, p, hp, hd⟩
 
+/- A fixed modeled case frontier remains covered after withdrawal
+   precisely when each family has a supported witness avoiding withdrawal.
+   This is not an executable replay or proof-repair completeness theorem. -/
+theorem aggregate_case_withdrawal_coverage {α : Type}
+    (fs : List ((α → Prop) → Prop)) (S W : α → Prop) :
+    Covers (aggregateCaseFamily fs) (fun a => S a ∧ ¬ W a) ↔
+      ∀ F ∈ fs, ∃ p, F p ∧ Included p S ∧ (∀ a, p a → ¬ W a) := by
+  rw [aggregate_case_coverage]
+  constructor
+  · intro all F hF
+    rcases all F hF with ⟨p, hp, hs⟩
+    exact ⟨p, hp, fun a ha => (hs a ha).1, fun a ha => (hs a ha).2⟩
+  · intro all F hF
+    rcases all F hF with ⟨p, hp, hs, hw⟩
+    exact ⟨p, hp, fun a ha => ⟨hs a ha, hw a ha⟩⟩
+
+/- Two disjoint sufficient supports cannot both be blocked by
+   withdrawing a single obligation. This is a statement about a fixed
+   modeled family, not about independence of concrete proof recipes. -/
+theorem disjoint_support_single_withdrawal {α : Type}
+    (F : (α → Prop) → Prop) (p q S : α → Prop) (w : α)
+    (hp : F p) (hq : F q)
+    (ps : Included p S) (qs : Included q S)
+    (disjoint : ∀ a, p a → ¬ q a) :
+    Covers F (fun a => S a ∧ a ≠ w) := by
+  classical
+  by_cases hw : p w
+  · refine ⟨q, hq, ?_⟩
+    intro a ha
+    refine ⟨qs a ha, ?_⟩
+    intro eq
+    subst a
+    exact disjoint w hw ha
+  · refine ⟨p, hp, ?_⟩
+    intro a ha
+    refine ⟨ps a ha, ?_⟩
+    intro eq
+    subst a
+    exact hw ha
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -566,3 +606,7 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.selected_case_union_coverage
 
 #print axioms ContextualProofPlanning.selected_case_union_quarantine
+
+#print axioms ContextualProofPlanning.aggregate_case_withdrawal_coverage
+
+#print axioms ContextualProofPlanning.disjoint_support_single_withdrawal
