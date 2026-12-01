@@ -4329,3 +4329,29 @@ partial. R15/R18 remain blocked pending independent participants.
 The strict register now records 0 accepted, 13 partial, 2 blocked,
 12 unassessed; README unchanged at 10/27. No tests run locally,
 no verified pilot outcomes yet, no merge or main mutation.
+
+## Cycle 076 — evaluator-owned corpus commitment and reproduction handoff (R15/R18)
+
+Stack on provisional #659 head 0fe1417fbd64c835d06a15e832ea3391ca96bf5c.
+Audit #630 remains open with 11/11 observed successes; #641/#643 retain
+signed recurrence failures. #653 advanced to 5/11 observed successes
+with six pending, #655 1/10, #656 1/8, #657 0/8, #658 0/9 and #659 0/10;
+remaining workflows pending. No verification of the proposed repair yet.
+
+Adds salted evaluator-owned formal corpus commitments, exact challenge
+projection, frozen goal/profile/source binding, proof packet replay with
+complete missing/rejected/deferred/positive outcomes, and lab reproduction
+comparison with recomputed event aggregates and exact discrepancy reporting.
+CLI supports private local files. Independent evaluator procedure and
+synthetic regression controls are documented and registered in CI.
+The seven domain labels are declared metadata, not semantic difficulty
+or relevance checks. Formal replay does not measure autonomous proof
+discovery. Per-check timeout is not a whole-case wall-time budget.
+Content hashes and declared metadata do not authenticate identity,
+independence, registration timing, source checkout or fresh execution.
+
+R15/R18 now have implementation source evidence and handoff procedures
+but remain blocked for genuinely external evaluation and reproduction.
+README remains 10/27; stricter register 0 accepted, 13 partial, 2 blocked,
+12 unassessed. No external reviewer, independent corpus, local tests,
+verified reproduction, merge or main mutation claimed.
