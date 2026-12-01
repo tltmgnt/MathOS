@@ -375,6 +375,8 @@ on:
       - 'tests/test_agent_orchestration.py'
       - 'mathos/memory/proof_archive.py'
       - 'tests/test_proof_archive.py'
+      - 'mathos/research/external_linear_certificates.py'
+      - 'tests/test_external_linear_certificates.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -667,6 +669,8 @@ jobs:
 
       - name: Replay portable Mathlib proof closure packets
         run: python -m unittest discover -s tests -p 'test_kernel_replay_packet.py' -v
+      - name: Replay rational linear solver certificate goals
+        run: python -m unittest discover -s tests -p 'test_external_linear_certificates.py' -v
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
