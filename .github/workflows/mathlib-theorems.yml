@@ -47,6 +47,7 @@ on:
       - 'mathos/research/category_limits.py'
       - 'mathos/research/symbolic_polynomials.py'
       - 'mathos/research/symbolic_sequences.py'
+      - 'mathos/research/algebraic_discovery.py'
       - 'mathos/research/certified_convergence.py'
       - 'mathos/research/polynomial_analysis.py'
       - 'mathos/research/hilbert_operators.py'
