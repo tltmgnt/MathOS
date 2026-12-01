@@ -3393,3 +3393,45 @@ Checkpoint is a whole-frontier snapshot, not distributed scalable storage.
 Serialization, copying, rendering, kernel runtime and all physical
 resources are not fully metered. Checksums are not authentication.
 No novelty, performance or Millennium Problem claim.
+
+## Cycle 053 — indexed theorem-driven proof research
+
+Stack on exact provisional #636 head c49fad7ef7aaca14a46737682a44ed396c361e38.
+Initial audit #635 had 5/6 workflows successful and #636 had 4/6;
+remaining workflows were in progress. No direct main mutation.
+
+IndexedProofResearch stores one SQL row per partial proof plan, with
+indexed FIFO and completion eligibility. Completed expansion atomically
+replaces one row by its successors and advances a durable checkpoint.
+Automatically retrieves same-profile theorem records through a keyset
+cursor over a frozen insertion horizon; caller can start a fresh epoch
+to include later records. Alternates theorem retrieval and proof-plan
+expansion, continues incomplete plans when checker allowance is exhausted.
+No configured lifetime round, queue-size or proof-depth ceiling.
+
+Theorem metadata is only a search hint. Single-source and cumulative
+source contexts expose closed theorem types as local witnesses to the
+scoped synthesizer. Before admission, compute lexical free variables,
+abstract only used source witnesses and construct a closed conditional
+proof term. The new scoped_apply recipe explicitly applies this term to
+freshly replayed, typed source proof terms. Exact target admission and
+fresh transitive replay remain mandatory; quarantine propagates to
+dependent proofs. No unsupported theorem assumptions are admitted.
+
+Tests exercise combining two stored arithmetic theorems, pruning an
+unused source, indexed restart, admission/replay separation, zero checker
+allowance, quarantine, and frozen retrieval horizon versus fresh epoch.
+Simulated and pinned Lean lifecycle tests in existing suite; source
+triggers extended. No local execution; fresh CI required.
+
+Limits: theorem retrieval scans the selected profile rather than semantic
+ranking; no general dependent unification, arbitrary new lemma invention,
+or distributed execution. Recursive subgoals are still syntax-directed.
+Cumulative source contexts, per-plan DAG copies, SQL serialization and
+kernel work have scaling costs; not all work is metered. Explicit-term
+source recipes only; other replayable recipes not automatically exported.
+New scoped_apply recipe verified by theorem memory; broader portability
+and independent evidence exporters require compatibility review. Frozen
+horizon assumes trusted single writer and no record deletion. Checkpoint
+hashes are not authentication; a crash may repeat an admission. No
+novelty, performance or Millennium claim.
