@@ -493,6 +493,22 @@ theorem selected_case_union_coverage {α ι : Type}
     rcases sufficient i with ⟨p, hp, hs⟩
     exact ⟨p, hp, fun a ha => ⟨i, hs a ha⟩⟩
 
+/- A fixed modeled case frontier remains covered after withdrawal
+   precisely when each family has a supported witness avoiding withdrawal.
+   This is not an executable replay or proof-repair completeness theorem. -/
+theorem aggregate_case_withdrawal_coverage {α : Type}
+    (fs : List ((α → Prop) → Prop)) (S W : α → Prop) :
+    Covers (aggregateCaseFamily fs) (fun a => S a ∧ ¬ W a) ↔
+      ∀ F ∈ fs, ∃ p, F p ∧ Included p S ∧ (∀ a, p a → ¬ W a) := by
+  rw [aggregate_case_coverage]
+  constructor
+  · intro all F hF
+    rcases all F hF with ⟨p, hp, hs⟩
+    exact ⟨p, hp, fun a ha => (hs a ha).1, fun a ha => (hs a ha).2⟩
+  · intro all F hF
+    rcases all F hF with ⟨p, hp, hs, hw⟩
+    exact ⟨p, hp, fun a ha => ⟨hs a ha, hw a ha⟩⟩
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -551,3 +567,5 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.aggregate_case_residual_coverage
 
 #print axioms ContextualProofPlanning.selected_case_union_coverage
+
+#print axioms ContextualProofPlanning.aggregate_case_withdrawal_coverage
