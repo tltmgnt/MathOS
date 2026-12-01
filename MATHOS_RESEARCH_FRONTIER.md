@@ -4107,3 +4107,53 @@ quarantine, with simulated and pinned Mathlib cases. CI source triggers
 and formal replay registered. No local execution or Lean compilation.
 No main mutation, new distributed or autonomous coordinator, novelty,
 performance or Millennium Problem claim.
+
+## Cycle 069 — finite quotient action and concrete intertwining certificates
+
+Stack on provisional #652 head f740a377b7c2b7b6e6455f8cc69303fac32a502f.
+Initial audit #641 9/10 and #643 8/9 with actual pinned Mathlib
+failures in the inherited signed-recurrence test. Both failed proof-replay
+jobs (142763920406 and 142769155607) reported candidate_rejected rather
+than deferred at first signed summation admission. The latter job passed
+actual higher-difference and mixed-invariant replay tests. The logs did
+not contain Lean's underlying diagnostic. The signed-sum tactic now
+explicitly rewrites the successor sum, distributes the scale and applies
+the induction hypothesis before cast normalization and ring; it uses
+the reviewed generated-source wrapper. The recurrence report preserves
+the checker diagnostic on failure. This is a proposed repair, not a
+verified fix. Earlier branch heads remain unchanged and failed checks
+remain integration blockers until repaired and replayed.
+
+The new operator_quotient_action module constructs a rational matrix C_i
+for every coordinate operator from the standard monomials and explicit
+border remainders. The unit/origin vector, matrix dimensions and entries
+are bound to the exact ideal and hypothesis certificates. Independent
+checking verifies that the origin image equals the supplied polynomial,
+each C_i column acts as the actual forward difference on the polynomial
+images, and all coordinate matrices commute. This includes the zero
+polynomial/empty standard set. No configured dimension or degree ceiling;
+export is synchronous and may need a larger renewable work grant.
+
+QuotientActionResearch reuses the durable proof cursor with a distinct
+project identity. Its obligations include the complete Omega-068
+hypothesis set plus the rational origin identity, direct translated
+polynomial intertwining identities for every coordinate and standard
+monomial, and universal rational matrix commutation equations.
+Exact goals preserve polynomial translations and matrix products.
+The existing ordered conjunction and fresh replay mechanisms apply.
+
+formal/OperatorQuotientAction.lean states word decomposition modulo a
+stable relation submodule, spanning of the sum of relation and normal
+form spaces given ambient coordinate-word spanning, and kernel equality
+given spanning, soundness and independence. These abstract hypotheses
+are explicit. They are not yet instantiated by a verified representation
+map for the concrete executable polynomial quotient. Neither the
+generated finite arithmetic goals nor the abstract source alone prove
+the full executable completeness theorem. Lean compilation is pending.
+
+Tests cover explicit matrices for p=x-y, zero-dimensional action,
+tampered origin/matrices/bindings, all exact obligation kinds, allowance
+denial, persistent admission/replay, composed theorem replay and
+quarantine. CI triggers and formal replay registered. No local tests
+or Lean compilation; no main mutation. No new autonomous coordinator,
+distributed execution, novelty, performance or Millennium Problem claim.
