@@ -245,6 +245,8 @@ class SignedRecurrenceResearch:
             except ReplayFailure as exc:
                 result = {"status": "candidate_rejected" if exc.report.get("status") == "rejected"
                           else "deferred", "reason": "checker_" + exc.report.get("status", "unknown")}
+                if "diagnostic" in exc.report:
+                    result["diagnostic"] = exc.report["diagnostic"]
             except ValueError:
                 result = {"status": "deferred", "reason": "invalid_input_or_replay"}
             self._save(state, previous)
