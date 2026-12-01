@@ -94,13 +94,16 @@ class AutonomousLemmaResearch:
           seq INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL,
           goal TEXT NOT NULL, body TEXT NOT NULL, checksum TEXT NOT NULL,
           status TEXT NOT NULL, attempts INTEGER NOT NULL, proof TEXT,
+          reused INTEGER NOT NULL DEFAULT 0,
           UNIQUE(project,goal));
         CREATE INDEX IF NOT EXISTS autonomous_lemma_pending
           ON autonomous_lemma_job(project,status,attempts,seq);
+        CREATE INDEX IF NOT EXISTS autonomous_lemma_reuse
+          ON autonomous_lemma_job(project,status,reused,seq);
         """)
         horizon = self.db.execute("SELECT COALESCE(MAX(rowid),0) FROM theorem_record").fetchone()[0]
         state = {"horizon": horizon, "outer": 0, "inner": 0, "decomposed": False,
-                 "pairs_done": False, "rounds": 0, "reuse_cursor": 0,
+                 "pairs_done": False, "rounds": 0,
                  "target_proof": None, "learned": 0}
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO autonomous_lemma_project VALUES(?,?,?)",
@@ -118,7 +121,7 @@ class AutonomousLemmaResearch:
         if row is None:
             raise ValueError("missing lemma project")
         state = json.loads(row[0])
-        integers = ("horizon", "outer", "inner", "rounds", "reuse_cursor", "learned")
+        integers = ("horizon", "outer", "inner", "rounds", "learned")
         if (_digest(state) != row[1] or set(state) !=
                 set(integers) | {"decomposed", "pairs_done", "target_proof"}
                 or any(type(state[k]) is not int or state[k] < 0 for k in integers)
@@ -253,8 +256,8 @@ class AutonomousLemmaResearch:
                     else:
                         row = self.db.execute(
                             "SELECT seq,proof FROM autonomous_lemma_job WHERE project=? "
-                            "AND status='verified' AND seq>? ORDER BY seq LIMIT 1",
-                            (self.project, state["reuse_cursor"])).fetchone()
+                            "AND status='verified' AND reused=0 ORDER BY seq LIMIT 1",
+                            (self.project,)).fetchone()
                         if row is not None:
                             seq, source = row
                             try:
@@ -269,8 +272,10 @@ class AutonomousLemmaResearch:
                                     raise
                             except ValueError:
                                 pass
-                            state["reuse_cursor"] = seq
                             with self.db:
+                                self.db.execute(
+                                    "UPDATE autonomous_lemma_job SET reused=1 WHERE project=? AND seq=?",
+                                    (self.project, seq))
                                 previous = self._write(state, previous)
                             if state["target_proof"] is not None:
                                 result = self._replay_target(state["target_proof"])
