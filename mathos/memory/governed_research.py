@@ -42,7 +42,7 @@ def run_governed_session(context, *, check_cap=512, work_cap=5_000_000,
         raise ValueError("invalid session allowances")
     if replay_checks > check_cap or replay_work > work_cap:
         raise ValueError("reserve exceeds total allowance")
-    if allocation_policy not in ("sequential", "adaptive", "cost_sensitive"):
+    if allocation_policy not in ("sequential", "adaptive", "cost_sensitive", "pareto"):
         raise ValueError("unsupported allocation policy")
     if any(type(x) is not int or x < 1 for x in (
             checker_weight, max_discovery_steps, max_replays,
