@@ -3259,3 +3259,31 @@ local execution, new theorem or performance claim.
 Next: audit combined CI, coordinate mainline merges and reconcile
 ledger/benchmark schema before claiming a complete runtime.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+## Cycle 049 — bounded quantified implication composition and scoped dependent witnesses
+
+PR #630 exact head bcc153586e559fcb70a40b491c88b053d3eae7e2
+reported 11/11 successful workflows, open and mergeable against main.
+Fresh retarget-specific CI not independently distinguished from prior runs.
+Stack on this exact provisional head, not directly on main.
+
+Opt-in extended=True preserves the default proof search. It adds typed
+local telescope witnesses (including explicitly named dependent proof
+assumptions), identity lambdas and two-arrow composition for structurally
+matching arrows already present in reachable subformulas. Repeated
+saturation may reuse derived arrows; it does not invent arbitrary
+intermediate types. Fresh binder identifiers preserve scope. Instrumented
+work, source and emitted nodes, and combined source/rule/emitted edges
+are bounded; rendering and kernel work are not fully bounded here.
+No Python-side general type inference, dependent substitution, induction
+or arbitrary tactics. Only the exact closed goal is admitted after
+kernel checking and replay. Unresolved search is not a refutation.
+
+Regression cases exercise implication composition plus identity,
+a predicate depending on an earlier proof binder, absent witnesses,
+budget exhaustion, deterministic term generation, simulated admission
+and pinned Lean lifecycle with restart replay. The existing recursive
+planning workflow already registers the modified source and test files.
+New tests are not locally executed; fresh CI required. No theorem
+novelty, Millennium progress or performance claim. Direct Tab 2 receipt
+unconfirmed.
