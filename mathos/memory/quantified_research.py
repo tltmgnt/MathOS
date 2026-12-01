@@ -31,6 +31,11 @@ def _seeds(graph):
     while nodes[root]["op"] == "forall":
         pending.append(nodes[root]["domain"])
         root = nodes[root]["body"]
+    # Match the synthesizer: the leading arrows are discharged as local
+    # assumptions; the conditional spine itself is not an available fact.
+    while nodes[root]["op"] == "arrow":
+        pending.append(nodes[root]["left"])
+        root = nodes[root]["right"]
     pending.append(root)
     seen, pairs = set(), set()
     while pending:
@@ -111,20 +116,28 @@ class QuantifiedResearch:
     def advance(self, *, work_cap, check_cap, expansion_steps=None, limits=None):
         """Advance a fair pair cursor, commit it, then attempt exact proof.
 
-        Default allocation reserves one quarter of charged work for frontier
-        expansion and the remainder for proof search. Callers may change
-        allocations every round. If the local or shared allowance is too
+        Default allocation adapts to frontier state and checker availability:
+        expansion-only rounds use the full allowance; completed frontiers
+        use none; other rounds prioritize expansion until a new candidate
+        appears and then reserve more work for proof search. Callers may
+        override allocations every round. If the local or shared allowance is too
         small, the saved frontier is retained for a larger future allowance.
         Rendering, checkpoint I/O and kernel runtime are not fully metered.
         """
         if any(type(v) is not int or v < 0 for v in (work_cap, check_cap)):
             raise ValueError("invalid round allowance")
-        if expansion_steps is None:
-            expansion_steps = work_cap // 4
-        if type(expansion_steps) is not int or not 0 <= expansion_steps <= work_cap:
-            raise ValueError("invalid expansion allowance")
         state, previous = self._load()
         pairs = state["pairs"]
+        if expansion_steps is None:
+            if state["stage"] == len(pairs):
+                expansion_steps = 0
+            elif check_cap == 0:
+                expansion_steps = work_cap
+            else:
+                divisor = 2 if len(pairs) == len(self.seeds) else 4
+                expansion_steps = min(work_cap, max(1, work_cap // divisor))
+        if type(expansion_steps) is not int or not 0 <= expansion_steps <= work_cap:
+            raise ValueError("invalid expansion allowance")
         known = {tuple(p) for p in pairs}
         expanded = 0
         with limit_discovery_cost(work_cap=work_cap, check_cap=check_cap) as allowance:
