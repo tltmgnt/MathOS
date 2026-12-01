@@ -128,6 +128,16 @@ def init_db(path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED) -> None:
             user_id INTEGER PRIMARY KEY REFERENCES users(id),
             disabled_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS federation_binding (
+            identity_digest TEXT PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES users(id),
+            policy_digest TEXT NOT NULL,
+            active INTEGER NOT NULL CHECK(active IN (0,1)),
+            created_at INTEGER NOT NULL,
+            changed_at INTEGER NOT NULL
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS federation_active_account
+            ON federation_binding(user_id) WHERE active=1;
         CREATE TABLE IF NOT EXISTS invitations (
             id INTEGER PRIMARY KEY, email TEXT NOT NULL,
             role TEXT NOT NULL CHECK(role IN ('reviewer','editor')),

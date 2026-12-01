@@ -481,3 +481,16 @@ login/session/project denial, last-admin protection, explicit operator stop
 confirmation, credential change revokes project grants and pending replay,
 retains scientific history. No external identity, MFA, remote admin route,
 production deployment or independent acceptance. See docs/portfolio/ACCOUNT_LIFECYCLE.md.
+
+
+## Integration cycle XXI — federated identity preparation
+
+Main 56822f7f96378b6e612e85333fd1e9eee6fe234b includes #566 (15/15 final-head reported CI) and #568 (16/16).
+No open PRs at audit, main unprotected, rulesets empty, no #568 submitted
+reviews. Add offline strict HTTPS issuer/client/redirect/assurance policy,
+explicit issuer-subject bindings for enabled non-admin accounts, historical
+non-reassignment and lifecycle invalidation. No JWT processing, session
+issuance, external authentication or MFA verified. See
+ docs/portfolio/FEDERATION_POLICY.md. Real provider integration, independent
+security and exact-main release acceptance remain outstanding. No gate closure,
+production credentials, network provisioning or spending.
