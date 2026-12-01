@@ -10,7 +10,7 @@ from mathos.research.continuous_invariants import vector_field
 from mathos.research.operator_algebra import _encode
 from mathos.research import lyapunov_synthesis as l
 from mathos.research.nonlinear_stability import (
-    StabilityResearch, certificate, convergence_bound, problem, prove, verify,
+    StabilityResearch, certificate, convergence_bound, initial_energy, problem, prove, verify,
 )
 
 
@@ -50,6 +50,10 @@ class NonlinearStabilityTests(unittest.TestCase):
         self.assertEqual(verify(F,bad,work_cap=10000)["status"],"rejected")
         smaller=certificate(F,L,"1",1,[sq(1,X),sq(1,Y)])
         self.assertEqual(verify(F,smaller,work_cap=10000)["status"],"strict_dissipation_checked")
+        energy=initial_energy(F,C,["3/2","-1/2"],work_cap=10000)
+        self.assertEqual(energy["energy"],"5/2")
+        self.assertEqual(initial_energy(F,C,["1"],work_cap=10000)["status"],"rejected")
+        self.assertEqual(initial_energy(F,C,["2/2","0"],work_cap=10000)["status"],"rejected")
         result=convergence_bound(F,C,"4","3/2",work_cap=10000)
         self.assertEqual(result["upper"],"1")
         self.assertEqual(result["power"],1)
