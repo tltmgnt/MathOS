@@ -114,3 +114,7 @@ are required. No HTTP execution, remote worker assignment or proof admission.
 
 
 See [project worker operations](../../docs/portfolio/PROJECT_WORKERS.md) for the operator-only scoped worker candidate; no HTTP execution or production service identity.
+
+
+See [local operational monitoring](../../docs/portfolio/OPERATIONS_MONITOR.md).
+Operator-only aggregate inspection; no public endpoint or automatic remediation.
