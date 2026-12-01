@@ -554,6 +554,16 @@ theorem portfolio_withdrawal_duality {α : Type}
     obtain ⟨a, ha, hw⟩ := hit p hp (fun b hb => (hs b hb).1)
     exact (hs a ha).2 hw
 
+/- Adding a support cannot disable previously covered availability,
+   including availability after an arbitrary withdrawal. -/
+theorem portfolio_expansion_preserves_coverage {α : Type}
+    (F G : (α → Prop) → Prop) (S W : α → Prop)
+    (extends : ∀ p, F p → G p)
+    (covered : Covers F (fun a => S a ∧ ¬ W a)) :
+    Covers G (fun a => S a ∧ ¬ W a) := by
+  rcases covered with ⟨p, hp, hs⟩
+  exact ⟨p, extends p hp, hs⟩
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -618,3 +628,5 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.disjoint_support_single_withdrawal
 
 #print axioms ContextualProofPlanning.portfolio_withdrawal_duality
+
+#print axioms ContextualProofPlanning.portfolio_expansion_preserves_coverage
