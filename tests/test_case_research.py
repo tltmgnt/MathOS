@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from mathos.memory.case_research import CaseResearch, aggregate_completion_families
 from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json
+from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.universal_ir import obligation
 from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
@@ -429,6 +429,116 @@ class CaseResearchTests(unittest.TestCase):
                 self.assertEqual(event["status"], "checkpoint_repaired", event)
                 self.assertEqual(event["discarded"], ["L", "R"])
                 self.assertEqual(agenda._state()["nodes"], {"": {"status": "pending"}})
+            finally:
+                mem.close()
+
+    def _alternative_route_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory)/"alternative.sqlite"
+            a, b = eq(41), eq(42)
+            major, goal = binary("or", a, b), binary("or", b, a)
+            mem = TheoremMemory(db)
+            try:
+                agenda = CaseResearch(ContextualDiscovery(mem, [major], goal))
+                for expected in ("split", "branch_checked", "branch_checked",
+                                 "joined", "kernel_checked"):
+                    event = agenda.step()
+                    self.assertEqual(event["status"], expected, event)
+                old_final = event["proof"]
+                before = agenda._state()
+                old_left = before["nodes"]["L"]["proof"]
+                right = before["nodes"]["R"]["proof"]
+                target = ContextualDiscovery(mem, [major, a], goal)
+                # A distinct source proves the same conditional using
+                # reflexivity instead of the withdrawn local-assumption
+                # proof. No exact replacement has yet been admitted.
+                source = ContextualDiscovery(mem, [TRUE, major, a], goal)
+                nodes = []
+                proof = _append(nodes, primitive(a, source.profile))
+                fn = len(nodes)
+                nodes.append({"op": "const", "name": "Or.inr"})
+                body = len(nodes)
+                nodes.append({"op": "app", "fn": fn, "args": [proof]})
+                target_type = _append(nodes, goal)
+                root = len(nodes)
+                nodes.append({"op": "ascribe", "left": body, "right": target_type})
+                for binder, domain in reversed(list(enumerate([TRUE, major, a]))):
+                    typ = _append(nodes, domain)
+                    index = len(nodes)
+                    nodes.append({"op": "lambda", "binder": binder,
+                                  "domain": typ, "body": root})
+                    root = index
+                support = mem.admit(source.conditional_graph,
+                                    {"kind": "term", "term": {"nodes": nodes, "root": root}})
+                mem.quarantine(old_left, "withdraw original local-assumption construction")
+                self.assertEqual(list(mem.exact_candidates(target.conditional_graph)), [old_left])
+                event = agenda.repair_checkpoint()
+                self.assertEqual(event["status"], "checkpoint_repaired", event)
+                self.assertEqual(event["preserved_checked"], ["R"])
+                repaired = agenda._state()
+                event = agenda.step_recover(alternative_routes=True, max_alternative_steps=1)
+                self.assertEqual(event["status"], "alternative_attempted", event)
+                self.assertEqual(event["path"], "L")
+                self.assertEqual(event["attempt"], 1)
+                self.assertEqual(agenda._state(), repaired)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                agenda = CaseResearch(ContextualDiscovery(mem, [major], goal))
+                self.assertEqual(agenda._state(), repaired)
+                event = agenda.step_alternative("L", max_alternative_steps=1)
+                self.assertEqual(event["reason"], "alternative_frontier_exhausted")
+                for _ in range(16):
+                    event = agenda.step_recover(alternative_routes=True)
+                    if event["status"] == "branch_alternative_checked":
+                        break
+                    self.assertEqual(event["status"], "alternative_attempted", event)
+                self.assertEqual(event["status"], "branch_alternative_checked", event)
+                alternative = event["proof"]
+                self.assertNotEqual(alternative, old_left)
+                self.assertIn(support, mem.replay(alternative)["record"]["dependencies"])
+                self.assertEqual(agenda._state()["nodes"]["R"]["proof"], right)
+                self.assertEqual(agenda.step_recover()["status"], "joined")
+                event = agenda.step_recover()
+                self.assertEqual(event["status"], "kernel_checked", event)
+                self.assertNotEqual(event["proof"], old_final)
+                with self.assertRaises(ValueError):
+                    mem.replay(old_left)
+                with self.assertRaises(ValueError):
+                    mem.replay(old_final)
+                self.assertIsNotNone(mem.replay(event["proof"])["term"])
+                self.assertEqual(agenda._state()["nodes"]["R"]["proof"], right)
+            finally:
+                mem.close()
+
+    def test_simulated_alternative_route_lifecycle(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._alternative_route_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_alternative_route_lifecycle(self):
+        self._alternative_route_lifecycle()
+
+    def test_alternative_deferred_and_explicit_retry(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            mem = TheoremMemory(":memory:")
+            try:
+                false = {"nodes": [{"op": "const", "name": "False"}], "root": 0}
+                agenda = CaseResearch(ContextualDiscovery(mem, [], false))
+                before = agenda._state()
+                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                           return_value={"status": "deferred"}):
+                    event = agenda.step_alternative(max_alternative_steps=1)
+                self.assertEqual(event["status"], "alternative_attempted")
+                self.assertEqual(event["discovery_status"], "deferred")
+                self.assertEqual(agenda._state(), before)
+                self.assertEqual(agenda.step_alternative(max_alternative_steps=1)["reason"],
+                                 "alternative_frontier_exhausted")
+                self.assertEqual(agenda.retry_alternative("")["status"], "alternative_retried")
+                event = agenda.step_alternative(max_alternative_steps=1)
+                self.assertEqual(event["attempt"], 1)
+                self.assertEqual(agenda._state(), before)
             finally:
                 mem.close()
 
