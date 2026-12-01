@@ -4189,3 +4189,36 @@ This is a consolidation increment, not closure of all 27 objectives.
 No main mutation, PR merge, external review or preregistered
 evaluation is claimed. Fresh CI required; earlier failed branch heads
 remain unchanged. No new mathematical discovery claim.
+
+## Cycle 071 — versioned claim/evidence/result contracts (R19)
+
+Stack on provisional #654 exact head 14abffce76972aa9d9a1cb5635e75206ff9c4c72.
+Initial audit #630 11/11 observed workflows successful but open;
+#641–643 retain the signed recurrence failures; #653 and #654 each
+0/11 observed successful workflows with all pending. No new failure
+diagnostic from the proposed repair yet. No main mutation.
+
+New evidence_contracts.py provides v1 canonical content-addressed
+claim, candidate evidence and result envelopes for exact theorem-memory
+and existing domain-router obligations. Claims bind native target IDs,
+graphs or domain requests, and a declared source SHA. Evidence binds
+a candidate to its exact claim; fresh replay distinguishes kernel
+proof, resolved domain observation, inconclusive observation,
+rejected, deferred and unavailable results. Historical positive result
+metadata, including a correctly recomputed hash, is not authority.
+Fresh exact theorem dependency replay honors quarantine. Domain
+verification uses the existing checker and never claims Lean assurance.
+Renewable check allowances apply; full arithmetic and I/O metering
+remain incomplete. Source SHA is metadata, not authenticated provenance.
+Legacy native formats are unchanged; unsupported envelope versions
+are rejected rather than implicitly migrated.
+
+Added documentation, deterministic and simulated tests, pinned Lean
+replay case, and workflow triggers. No local test execution or CI
+confirmation yet. R19 is recorded partial with exact source references
+rather than prematurely accepted. Register progress changes from 8
+partial / 15 not assessed / 4 blocked / 0 accepted to 9 partial / 14
+not assessed / 4 blocked / 0 accepted. README remains 10/27 checked.
+These are register assessment counts, not verified effort percentages.
+Full system migration, external evidence authentication, release review,
+and independent evaluation remain outside this increment.
