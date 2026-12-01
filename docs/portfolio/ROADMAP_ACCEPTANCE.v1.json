@@ -249,6 +249,24 @@
           "reference": "docs/portfolio/INVARIANT_AGENDA.md",
           "source_sha": "3f2c6f082001fc877aebb7e91e53c35ded92b8bd",
           "scope": "Agenda interface and explicit fragment, trust and verification limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/polynomial_bridge_discovery.py",
+          "source_sha": "1c45f45b02c7c3362820c0bb9091f24999f65756",
+          "scope": "Persistent polynomial bridge discovery into homogeneous linear systems with independent exact replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_polynomial_bridge_discovery.py",
+          "source_sha": "b39c8bd37c9f5e3f1d40001221ca9916bd6ccfff",
+          "scope": "Affine, nonlinear, vector, restart and optional pinned kernel regressions; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/POLYNOMIAL_BRIDGE_DISCOVERY.md",
+          "source_sha": "2cfa629ab5acc26d1b3f12af853a5b27f605647b",
+          "scope": "Supported discovery fragment, verification and limitations."
         }
       ],
       "review": null
