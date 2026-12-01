@@ -493,6 +493,19 @@ theorem selected_case_union_coverage {α ι : Type}
     rcases sufficient i with ⟨p, hp, hs⟩
     exact ⟨p, hp, fun a ha => ⟨i, hs a ha⟩⟩
 
+/- Abstract dependency-union invalidation: a selected dependency of
+   some branch is quarantined iff the union meets the quarantine set.
+   This does not formalize SQLite traversal or proof replay. -/
+theorem selected_case_union_quarantine {α β : Type}
+    (D : α → β → Prop) (Q : β → Prop) (ps : List α) :
+    (∃ d, Q d ∧ (∃ p ∈ ps, D p d)) ↔
+      ∃ p ∈ ps, ∃ d, D p d ∧ Q d := by
+  constructor
+  · rintro ⟨d, hq, p, hp, hd⟩
+    exact ⟨p, hp, d, hd, hq⟩
+  · rintro ⟨p, hp, d, hd, hq⟩
+    exact ⟨d, hq, p, hp, hd⟩
+
 /- A fixed modeled case frontier remains covered after withdrawal
    precisely when each family has a supported witness avoiding withdrawal.
    This is not an executable replay or proof-repair completeness theorem. -/
@@ -591,6 +604,8 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.aggregate_case_residual_coverage
 
 #print axioms ContextualProofPlanning.selected_case_union_coverage
+
+#print axioms ContextualProofPlanning.selected_case_union_quarantine
 
 #print axioms ContextualProofPlanning.aggregate_case_withdrawal_coverage
 
