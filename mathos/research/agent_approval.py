@@ -5,6 +5,7 @@ not authentication, a sandbox, or protection against direct DB access.
 A hash chain detects edits relative to an independently retained anchor.
 """
 import json
+import re
 import uuid
 
 from mathos.memory.theorem_memory import _digest, _json
@@ -63,8 +64,9 @@ class ApprovalGate:
 
     def _deny(self,events,actor,request,reason):
         # Never persist raw candidate data, credentials, or exception strings.
-        return self._append(events,actor if type(actor) is str else "<invalid>",
-                            "denied",request,{"reason":reason})
+        return self._append(events,actor if type(actor) is str and actor in self.principals else "<unknown>",
+                            "denied",request if type(request) is str and re.fullmatch(r"[0-9a-f]{64}",request) else None,
+                            {"reason":reason})
 
     def _find(self,events,rid):
         history=[e for e in events if e["request"]==rid]
