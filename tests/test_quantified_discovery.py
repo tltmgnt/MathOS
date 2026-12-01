@@ -673,5 +673,128 @@ class IndexedTheoremDiscoveryTests(unittest.TestCase):
             mem.close()
 
 
+
+class AutonomousLemmaResearchTests(unittest.TestCase):
+    def _eq(self, n):
+        return graph({"op": "nat", "value": n},
+                     {"op": "eq", "left": 0, "right": 0})
+
+    def _admit_eq(self, mem, n):
+        term = graph({"op": "const", "name": "Eq.refl"},
+                     {"op": "nat", "value": n},
+                     {"op": "app", "fn": 0, "args": [1]})
+        return mem.admit(self._eq(n), {"kind": "term", "term": term})
+
+    def _lifecycle(self):
+        from mathos.memory.autonomous_lemma import AutonomousLemmaResearch
+        goal = self._eq(123)
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "autonomous.sqlite"
+            mem = TheoremMemory(db)
+            try:
+                examples = [self._admit_eq(mem, n) for n in (2, 7)]
+                research = AutonomousLemmaResearch(mem, goal)
+                research.advance(work_cap=10000, check_cap=0, mode="discover")
+                proposal = research.advance(work_cap=10000, check_cap=0, mode="discover")
+                self.assertEqual(proposal["result"]["added"], 1)
+                self.assertEqual(proposal["pending"], 1)
+                self.assertEqual(proposal["verified_history"], 0)
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 2)
+                partial = research.advance(work_cap=10000, check_cap=1, mode="verify")
+                self.assertEqual(partial["result"]["status"], "deferred", partial)
+                self.assertEqual(partial["pending"], 1)
+                saved = research.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = AutonomousLemmaResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                verified = research.advance(work_cap=10000, check_cap=10, mode="verify")
+                self.assertEqual(verified["result"]["status"], "kernel_checked", verified)
+                lemma = verified["result"]["proof"]
+                self.assertEqual(verified["verified_history"], 1)
+                item = mem.replay(lemma)
+                self.assertEqual(item["record"]["dependencies"], [])
+                self.assertEqual(item["record"]["graph"]["nodes"]
+                                 [item["record"]["graph"]["root"]]["op"], "forall")
+                # The generalized theorem was proved independently, not by trusting examples.
+                mem.quarantine(examples[0], "withdraw example")
+                self.assertEqual(mem.replay(lemma)["evidence"]["status"], "kernel_checked")
+                target = research.advance(work_cap=10000, check_cap=2, mode="target")
+                self.assertEqual(target["result"]["status"], "deferred", target)
+                self.assertIsNotNone(target["target_proof"])
+                saved = research.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = AutonomousLemmaResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                result = research.advance(work_cap=10000, check_cap=10, mode="target")
+                self.assertEqual(result["result"]["status"], "kernel_checked", result)
+                proof = result["result"]["proof"]
+                item = mem.replay(proof)
+                self.assertEqual(item["evidence"]["id"], obligation(goal)["id"])
+                self.assertEqual(item["record"]["dependencies"], [lemma])
+                self.assertEqual(item["record"]["recipe"]["kind"], "specialize")
+                mem.quarantine(lemma, "withdraw learned theorem")
+                self.assertNotEqual(research.advance(work_cap=10000, check_cap=10,
+                                                    mode="target")["result"]["status"],
+                                    "kernel_checked")
+            finally:
+                mem.close()
+
+    def test_simulated_autonomous_generalization(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_autonomous_generalization(self):
+        self._lifecycle()
+
+    def test_conclusion_decomposition_preserves_local_premises(self):
+        from mathos.memory.autonomous_lemma import AutonomousLemmaResearch, conclusion_lemmas
+        goal = graph({"op": "prop"}, {"op": "var", "binder": 0},
+                     {"op": "const", "name": "True"},
+                     {"op": "and", "left": 1, "right": 2},
+                     {"op": "arrow", "left": 1, "right": 3},
+                     {"op": "forall", "binder": 0, "domain": 0, "body": 4})
+        lemmas = list(conclusion_lemmas(goal))
+        self.assertEqual(len(lemmas), 2)
+        for lemma in lemmas:
+            nodes = lemma["nodes"]
+            outer = nodes[lemma["root"]]
+            self.assertEqual(outer["op"], "forall")
+            conditional = nodes[outer["body"]]
+            self.assertEqual(conditional["op"], "arrow")
+            self.assertEqual(nodes[conditional["left"]]["binder"], outer["binder"])
+            obligation(lemma)
+        mem = TheoremMemory(":memory:")
+        try:
+            research = AutonomousLemmaResearch(mem, goal)
+            report = research.advance(work_cap=10000, check_cap=0, mode="discover")
+            self.assertEqual(report["pending"], 2)
+            self.assertEqual(report["verified_history"], 0)
+            self.assertEqual(mem.db.execute(
+                "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+            with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+                for _ in range(2):
+                    verified = research.advance(work_cap=10000, check_cap=10, mode="verify")
+                    self.assertEqual(verified["result"]["status"], "kernel_checked", verified)
+                self.assertEqual(research.snapshot()["verified_history"], 2)
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 2)
+        finally:
+            mem.close()
+
+    def test_nonnumeric_disagreement_not_generalized(self):
+        from mathos.memory.autonomous_lemma import numeric_conjecture
+        self.assertIsNone(numeric_conjecture(
+            graph({"op": "const", "name": "True"}),
+            graph({"op": "const", "name": "False"})))
+
+
 if __name__ == "__main__":
     unittest.main()
