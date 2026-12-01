@@ -3869,3 +3869,53 @@ certificate of the entire ideal or executable refinement. Atomic
 certificate checks and rendering still require sufficient allowances.
 No distributed execution, novel theorem, performance or Millennium
 Problem claim.
+
+## Cycle 064 — ranked reduction termination and portable sparse traces
+
+Stack on provisional #647 head 7f77cec022d2fd1a39b8439127e621e72a415220.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 8/9, #644 8/9,
+#645 6/8, #646 5/10, #647 0/10 observed successful workflows.
+Outstanding pinned Mathlib checks remain requirements. No main mutation.
+
+The new formal/OperatorTermination.lean defines a sparse list of
+rational-coefficient monomials and its evaluation on rational coordinate
+vectors, with append and singleton evaluation lemmas. It also supplies
+a natural-rank descending-trace length bound and an abstract termination
+theorem for a total transition with strict rank descent at every
+nonterminal state. The formal source and axiom reports are registered
+for pinned Lean replay, not yet compiled locally.
+
+The executable rank maps the largest graded-lex monomial to a natural
+number using the actual input degree D and radix D+1. The degree is the
+most significant block, exponents the remaining digits, with zero
+reserved for empty pending support. The persistent reducer now checks
+strict rank decrease in addition to the existing exact transition
+conservation before each committed division step. This gives a finite
+symbolic step bound depending on input degree and dimension, not a
+configured resource ceiling. The concrete rank embedding and sparse
+Python representation have not been formally refined into Lean.
+
+The new operator_trace module regenerates a portable complete ordered
+sequence of sparse reduction states from the input and verified ideal.
+The independent verifier checks exact initial state, every transition,
+rank descent, trace length bound, terminal pending state, problem and
+ideal bindings, and the complete final quotient/remainder witness.
+Export is reproducible, not an audit record of historical persisted
+transitions. Full-state trace export is synchronous and restarts on
+exhaustion; the existing reducer remains resumable. These traces are
+symbolic evidence, not themselves kernel-checked proof certificates.
+
+Regression tests cover graded-lex rank monotonicity over small finite
+domains, zero/invalid rank, exact member and nonmember traces, zero
+operator, JSON roundtrip, duplicate/skipped transitions, tampered
+witnesses, wrong binding, zero allowance and equality to one-shot and
+persistent division. Existing Mathlib suite and formal replay step
+extended. No local tests or Lean compilation; fresh CI required.
+
+Limits: rational constant-coefficient operator polynomial division.
+Abstract termination assumes strict decrease and total steps; the
+Python rank and representation map, formal concrete ideal hypotheses,
+kernel-level trace checking and full executable refinement remain open.
+Full-state traces may be large, and arithmetic, copying, hashing, I/O
+and kernel execution are not completely metered. No distributed execution,
+novel theorem, performance or Millennium Problem claim.
