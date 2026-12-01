@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from mathos.memory.case_research import (CaseResearch, aggregate_completion_families,
                                          proof_portfolio, withdrawal_cutsets,
-                                         expand_proof_portfolio)
+                                         expand_proof_portfolio, expand_proof_portfolio_multistep)
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
 from mathos.memory.proof_discovery import primitive
@@ -677,6 +677,53 @@ class CaseResearchTests(unittest.TestCase):
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
     def test_actual_portfolio_expansion_restart(self):
         self._portfolio_expansion_lifecycle()
+
+    def _multistep_portfolio_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory)/"multistep.sqlite"
+            c, a, b = (eq(n) for n in (91, 92, 93))
+            premise = binary("and", a, b)
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], c)
+                direct = mem.admit(c, {"kind": "term", "term": primitive(c, ctx.profile)})
+                source = rule(mem, premise, 91)
+                self.assertEqual(expand_proof_portfolio(ctx)["status"], "no_improving_route")
+                self.assertEqual(list(mem.exact_candidates(premise)), [])
+                event = expand_proof_portfolio_multistep(ctx, max_discovery_steps=1)
+                self.assertEqual(event["status"], "antecedent_step_limit", event)
+                self.assertEqual(len(event["antecedent_search"]), 1)
+                self.assertEqual(proof_portfolio(ctx)["minimum_withdrawal_count"], 1)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], c)
+                event = expand_proof_portfolio_multistep(ctx, max_discovery_steps=16)
+                self.assertEqual(event["status"], "portfolio_expanded", event)
+                self.assertLessEqual(len(event["antecedent_search"]), 16)
+                self.assertEqual(event["minimum_withdrawal_after"], 2)
+                self.assertEqual(event["source"], source)
+                proof = event["proof"]
+                self.assertIn(event["acquired_antecedent"],
+                              mem.replay(proof)["record"]["dependencies"])
+                report = proof_portfolio(ctx)
+                self.assertEqual(set(report["supports"]), {direct, proof})
+                self.assertEqual(report["pairs"][0]["overlap_count"], 0)
+                mem.quarantine(direct, "withdraw initial proof")
+                self.assertEqual(proof_portfolio(ctx)["preferred_proof"], proof)
+                self.assertEqual(expand_proof_portfolio_multistep(ctx)["status"],
+                                 "no_promising_missing_antecedent")
+            finally:
+                mem.close()
+
+    def test_simulated_multistep_portfolio_restart(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._multistep_portfolio_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_multistep_portfolio_restart(self):
+        self._multistep_portfolio_lifecycle()
 
 if __name__=="__main__":
     unittest.main()

@@ -2219,3 +2219,65 @@ No new Lean theorem candidate; benchmark and correction focus.
 Next: verify exact heads, inspect actual benchmark observations,
 integrate research stack safely, then multi-step diversity search.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 035 — Ω-REC-009b2j: multi-step resilience-guided antecedent discovery
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46;
+shared acquisition and dependency reduction integrated, but not
+selective repair or portfolio analysis. PR #582 latest observed
+head 187f1dd58a202a34f50807cea0aa05919ee01704 passed 8/8 workflows.
+PR #585 corrected head passed 8/8 and merged into research parent.
+PR #587 corrected head df3c9599128bfd3d659657d72eeeb73a88de5e44
+had six successful workflows and two running. PR #589 exact
+provisional head 0c5d16f7ce5b13c642f3ed54681bce799e9b00ad
+had dedicated run 46582362453 in progress. No actual source
+benchmark measurement available at audit. Stack separately on
+that provisional head; no direct main or parent modification.
+
+Mathematical pruning observation: if a prospective source support
+P intersects every minimum-cardinality withdrawal cut W of the
+existing portfolio, every such cut also intersects any new route
+support containing P. Adding such a route can neither increase
+minimum withdrawal cardinality nor reduce the count of smallest
+cuts. This follows from set inclusion, not a new formal Lean
+candidate. The number of smallest cuts avoided by P is an
+optimistic estimate; a subsequently discovered antecedent can
+introduce dependencies that eliminate the potential improvement.
+
+New expand_proof_portfolio_multistep(context) first attempts
+existing one-step expansion. If no improving route exists,
+enumerates bounded same-profile source prefix, validates
+source support through proof_portfolio, and ranks missing
+antecedents by descending count of smallest current cuts avoided,
+then smaller source support and deterministic IDs. Skip sources
+avoiding no smallest cut, already proved antecedents and direct
+self-target antecedents. Discover the closed antecedent using
+existing durable ProofDiscovery.step_omega, with per-call step
+cap. Once exact antecedent proof is freshly replayed, recompute
+the actual candidate portfolio using the existing expansion
+gate; no local hypotheses, quarantine bypass, or new proof
+admission path. Discovery metadata and any admitted antecedent
+remain durable even if final expansion does not improve.
+
+Two new regression methods, simulated and pinned Lean:
+initial reflexive target and a checked implication whose
+conjunctive antecedent is not yet proved. One-step expansion
+cannot improve; one discovery operation checkpoints progress;
+restart and discover antecedent using logical constructors and
+primitive equalities, then expand with disjoint transitive
+support. Expected withdrawal resilience 1 -> 2, and survival
+after withdrawal of initial proof. No local execution claimed.
+
+Limits: existing discovery catalog only; source scan prefix can
+truncate; no fairness or optimum guarantee, no novel antecedent
+alternative generation if an exact proof already exists, no
+automatic refresh of exhausted or deferred discovery. Step
+cap applies per call; separate budgets and repeated replays
+are not a global work/time bound. Discovery may use target
+records indirectly; only actual improvement gate decides
+whether this is useful. No fresh CI results claimed.
+Next: inspect actual benchmark measurements, fix any failures
+and reconcile verified stack integration; compare multi-step
+and one-step strategies under paired resource budgets.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
