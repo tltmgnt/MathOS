@@ -1945,3 +1945,52 @@ pending, no local execution claimed. Next: bounded quarantine repair
 and persistent invalidation of affected proof-tree nodes, followed
 by controlled source-derived acquisition-policy benchmarking.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 030 — Ω-REC-009b2e: bounded quarantine reconciliation
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #580 integration CI was still running. PR #578 independently
+restores the aggregate changes and adds shared acquisition; all
+13 observed workflows passed. PR #579 stacks on #578; exact head
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8 passed all eight observed
+workflows, including dedicated run 46578860776. Stack on that
+verified head; do not merge overlapping integration paths blindly.
+
+Proposition: the union of selected dependency sets meets quarantine
+iff some selected branch dependency meets quarantine. Lean candidate
+selected_case_union_quarantine is abstract set logic, not a proof of
+the concrete traversal or evidence validity.
+
+Explicit CaseResearch.repair_quarantine traverses record bodies using
+the existing validated load operation, looking for explicit quarantine
+in transitive dependencies. Freshly replay retained acquisition,
+major, branch and final pointers. Unexplained replay errors or budget
+exhaustion defer without changing checkpoint or acquisition rows.
+Immutable selected source quarantine blocks the original project;
+changing its identity is outside this operation. Reopen an affected
+checked leaf as unresolved; demote an affected join to split.
+An invalid major conservatively discards its scheduling descendants
+and reopens the split as pending; theorem records are not deleted.
+Clear stale final pointers. Invalid acquired rows become deferred
+with no proof pointer, eligible for existing explicit retry. Retain
+unaffected sibling records and final proof if still valid.
+
+Checkpoint checksum compare-and-update, acquisition pointer checks
+and repair event commit in one local single-writer transaction.
+No automatic unquarantine, theorem admission or replacement proof.
+Bound explicit dependency visits, top-level checks and modeled work;
+not a global transitive replay or kernel time/memory cap. Repair
+cannot guarantee reacquisition of a distinct valid theorem recipe
+and cannot recover from unexplained corruption. No automatic
+scheduling or new project migration.
+
+Three simulated regression methods: unused and transitive source
+withdrawal with sibling retention, restart, explicit retry, idempotence
+and atomic resource deferral; invalid major subtree collapse with
+records preserved; immutable source blocking and unexplained replay
+failure. One abstract Lean candidate. Fresh exact-head CI pending;
+no local execution claimed. Next: source-derived acquisition-policy
+benchmark and recovery evaluation under controlled withdrawal, with
+concrete refinement and shared resource accounting still open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
