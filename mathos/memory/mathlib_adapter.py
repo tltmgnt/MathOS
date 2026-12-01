@@ -53,6 +53,12 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
                    "(simp only [Nat.add_eq, Nat.mul_eq, Nat.mul_add, "
                    "Nat.zero_add, Nat.add_zero, Nat.zero_mul, Nat.mul_zero, "
                    "Nat.one_mul, Nat.mul_one] at *; omega)"),
+    # Values lie in Int; the index and Finset.range remain natural.
+    "signed_sum_induction": ("intro n\n  induction n with\n"
+                             "  | zero => norm_num [Finset.range_zero]\n"
+                             "  | succ n ih =>\n"
+                             "    simp only [Finset.sum_range_succ, mul_add, ih, Nat.cast_succ]\n"
+                             "    all_goals ring"),
     "nat_sum_induction": ("intro n\n  induction n with\n"
                           "  | zero => norm_num [Finset.range_zero]\n"
                           "  | succ n ih =>\n"
