@@ -4957,3 +4957,18 @@ or kernel success claimed; 25 partial, 2 blocked, 0 accepted;
 README 10/27 unchanged. No merge or main modification. Next Ω-105:
 investigate focused regression outcomes and verify proof receipts,
 prioritizing observed failures and reproducible source compatibility.
+
+## Cycle 105 — fail-closed focused proof regression receipts
+
+Stack on provisional #688 head 57cf7c9d133713ac488385c99e2e9630802227e9.
+All 13 observed workflows queued; focused replay 46722965092 has
+no artifacts. Local checkout DNS blocked. Source inspection found
+skip-blind focused suite success. Require 13 named actual kernel
+tests across eleven suites to pass exactly once; nonpassing, empty
+or duplicate runs block the gate. JSON suite receipts and logs
+preserved. Six isolated tests passed on Python 3.13.5 with matching
+committed blob identities; two synthetic CLI controls verified
+skip and pass exits. No actual native/kernel execution claimed.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-106: exact-head regression
+evidence triage, prioritize actual native failures and proof replay.
