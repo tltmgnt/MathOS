@@ -4706,3 +4706,19 @@ formal executable refinement, or automatic seed selection. Regression
 and CI controls registered; no local test execution. R12 remains partial:
 17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
 No merge or main mutation. Next continuous-time polynomial invariants.
+
+## Cycle 091 — continuous-time polynomial invariants (R12)
+
+Stack on provisional #674 head aa5b1cd116d36d95167f2b64c6cc4662ca219c03.
+Adds exact graded-lex Lie derivative column elimination for autonomous
+rational polynomial vector fields, separate schema and persistent atomic
+checkpoints. Independent coordinate-wise derivative replay validates
+nonconstant first-integral certificates; optional pinned Mathlib ring
+replay checks the unexpanded algebraic identity over Rat. Oscillator,
+quadratic vector field with cubic integral, rational and negative
+controls registered in CI. No formal trajectory theorem, verified
+derivative translator, global existence, algebraic independence,
+fixed degree ceiling or general absence decision. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No local test execution, merge or main mutation. Next differential algebra
+and iterated derivation relations.
