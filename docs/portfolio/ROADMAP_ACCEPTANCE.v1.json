@@ -611,6 +611,18 @@
           "reference": "docs/portfolio/STACK_VERIFICATION.md",
           "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
           "scope": "Source-inspection triage and observed CI metadata, not an execution report."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/dynamics_polynomial_oracle.py",
+          "source_sha": "eede137bb4ec8ca3bffa0888fdfb325dfcebf7d0",
+          "scope": "Standalone exact polynomial oracle; eight isolated mathematical fixture tests passed on matching Git blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXACT_ORACLE_REGRESSION.md",
+          "source_sha": "471c3d7042af7cf213dba4c530c1018f50ef3d04",
+          "scope": "Actual isolated arithmetic evidence, not native discovery, integration, kernel or external validation."
         }
       ],
       "review": null
@@ -912,6 +924,18 @@
           "reference": "docs/portfolio/STACK_VERIFICATION.md",
           "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
           "scope": "Source-inspection triage and observed CI metadata, not an execution report."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/dynamics_polynomial_oracle.py",
+          "source_sha": "eede137bb4ec8ca3bffa0888fdfb325dfcebf7d0",
+          "scope": "Standalone exact polynomial oracle; eight isolated mathematical fixture tests passed on matching Git blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXACT_ORACLE_REGRESSION.md",
+          "source_sha": "471c3d7042af7cf213dba4c530c1018f50ef3d04",
+          "scope": "Actual isolated arithmetic evidence, not native discovery, integration, kernel or external validation."
         }
       ],
       "review": null
@@ -1616,6 +1640,15 @@
       {
         "pr": 688,
         "sha": "57cf7c9d133713ac488385c99e2e9630802227e9",
+        "merged": false,
+        "passed": 0,
+        "total": 13,
+        "failed": [],
+        "pending": 13
+      },
+      {
+        "pr": 689,
+        "sha": "7a181d61bad70bb14b92da6b9b2e5b4ffe94b46e",
         "merged": false,
         "passed": 0,
         "total": 13,
