@@ -3817,3 +3817,55 @@ final verification remain atomic; checkpoints assume a trusted single
 writer. Arithmetic, hashing, rendering, database and kernel work are
 not fully metered. No general dynamical invariants, distributed
 execution, novel theorem, performance or Millennium Problem claim.
+
+## Cycle 063 — concrete forward-difference action and reduction transition contracts
+
+Stack on provisional #646 head d08a8aeaa30d654cd849be977ac5762db11e848b.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 7/9,
+#644 7/9, #645 4/8 and #646 0/10 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+No direct main mutation.
+
+The formal/OperatorRefinement.lean file defines concrete translations
+and forward differences on rational-valued functions of natural
+coordinate vectors. It supplies Lean proofs of translation composition,
+commuting differences, additivity, scalar compatibility and preservation
+of the zero function. Abstract commutative-ring transition identities
+preserve the accumulated quotient contribution plus pending polynomial
+and remainder, and a finite-trace induction lifts conservation across
+a sequence of certified transitions. Axiom reports and pinned Lean
+replay are registered. These formal proofs await compilation.
+
+The executable PersistentOperatorReduction now invokes a separate local
+transition verifier before committing each durable division step.
+It checks strict graded-lex leading-term descent, exact conservation,
+a single quotient monomial change for a reduction, or an irreducible
+leading-term move to the remainder. Resource denial leaves the earlier
+checkpoint intact. The final witness remains independently validated.
+
+A new quotient_graph translator generates the exact universal quotient
+identity F = sum_i Q_i G_i + R after clearing rational denominators and
+separating signed contributions into a Nat equality. It retains the
+individual monomial products, rather than comparing two pre-normalized
+coefficient dictionaries. prove_quotient admits and freshly replays
+that exact Mathlib ring goal for both membership and nonmembership
+witnesses. This is separate from kernel checking the annihilator action.
+It does not formalize the implication from a nonzero remainder to
+nonmembership, nor prove the ideal-completeness hypotheses.
+
+Regression tests exercise valid and forged local transitions, strict
+descent, irreducible moves, rational member and nonmember witnesses,
+tampered quotients, zero checker allowance and simulated/pinned
+Mathlib replay. Existing restart tests also exercise the new guard.
+CI triggers and a dedicated formal replay step added. No local test
+execution or Lean compilation; fresh CI required.
+
+Limits: the concrete Lean function action and abstract division
+conservation lemmas have not been connected by a verified representation
+map to the sparse Python executable state. Leading-term descent is
+checked at runtime, not a formal termination theorem for this algorithm.
+The quotient identity is a cleared universal equality, not a kernel
+certificate of the entire ideal or executable refinement. Atomic
+certificate checks and rendering still require sufficient allowances.
+No distributed execution, novel theorem, performance or Millennium
+Problem claim.
