@@ -2424,3 +2424,55 @@ Next: inspect actual allocation results, reconcile stacked
 research integration into main, and evaluate a resource-allocation
 case with differing objective discovery costs.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 039 — Ω-REC-009b2n: cost-sensitive discovery allocation
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 provisional head 4c0fded3d144411b3ff8b4c917102d1c88b9caf8
+had four successful observed workflows and two pending at
+initial audit. PR #602 head 7f1a1083e6a4960f7f03ef075b70ed3cd4aa996f
+had queued dedicated run 46584559792. PR #587 externally
+updated to 9cbbf79b0e6401f84bf37b6f842901443b5d63ac;
+fresh integration verification pending. No measured allocation
+benchmark outcome available at initial audit. Stack separately
+on exact provisional #602 head; no direct main/parent mutation.
+
+New context-local research_cost observer records instrumented
+Budget.tick charges and actual theorem-memory checker dispatches
+during one ProofDiscovery.step_omega operation. ContextVar
+restores prior observer on exit, including exceptions; nested
+observers are isolated. Default unobserved behavior and proof
+admission semantics unchanged. Counts are not CPU time, Lean
+inference steps or total resource expenditure. Checker dispatch
+may include replay, failed or externally denied checks.
+Instrumentation is observational, not a new budget gate.
+
+New opt-in allocation_policy="cost_sensitive" uses priority
+optimistic cuts avoided / (1 + attempts + work + checker_weight
+* checker dispatches), with exact rational comparison, existing
+tie breaks and positive configurable checker_weight (default
+64, heuristic not calibrated). Separate durable SQLite history
+stores attempts, work and checker counts per target/antecedent.
+Raw components retained so weights may be changed on later
+calls. Existing sequential and adaptive policies unchanged.
+Only completed/returned discovery operations record history;
+exceptions restore observer and may leave durable discovery
+progress without corresponding cost entry. Other scanning,
+ranking, setup and final composition costs are not attributed
+to individual antecedents. Existing limits and replay gate
+remain unchanged; not a shared end-to-end resource budget.
+
+Three new regression methods: isolated nested observer and
+exception cleanup; simulated and pinned Lean controlled
+unequal-cost scheduling/restart fixture. Fixture controls
+discovery events and work charges while using actual memory
+replay for checker dispatch accounting in pinned Lean mode.
+Expected first objective 100 work + 2 checks, competing goal
+two operations of 1 work + 1 check each; preference for cheaper
+objective despite equal initial benefit. This establishes
+testable policy behavior, not actual discovery efficiency.
+No new Lean theorem, no local execution or measured improvement.
+Next: compare all three policies under actual matched discovery
+budgets and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
