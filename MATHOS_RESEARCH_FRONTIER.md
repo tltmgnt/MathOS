@@ -2476,3 +2476,45 @@ No new Lean theorem, no local execution or measured improvement.
 Next: compare all three policies under actual matched discovery
 budgets and reconcile verified stack into main.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 040 — Ω-REC-009b2o: frozen empirical cost-policy selection
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 observed five successful workflows, dedicated run
+46583633594 still running. PR #602 dedicated run 46584559792
+still running. PR #603 provisional exact head
+d66bd38d7631360bdc6310f8592851475b4b8b8f had ten observed
+workflows, dedicated run 46585018875 queued. Stack separately
+on that exact head. No direct main or parent mutation.
+
+Extend source resilience allocation comparison to schema v4
+with a bounded grid of positive checker weights, each an
+independent cloned cost-sensitive policy arm alongside sequential
+and adaptive policies. Existing v1-v3 modes preserved.
+New scripts/resilience_cost_calibration.py uses fixed calibration
+instances and_imp_left, and_imp and separate evaluation instances
+or_comm_forward, nat_add_identities. Default weight grid 16,64,256.
+All per-arm resource caps and provenance retained. Predeclared
+lexicographic objective: maximize complete observed outcomes,
+withdrawal survival, and minimum withdrawal cardinality sum;
+then minimize checker calls and measured work, deterministic
+arm ID tie break. Freeze selected weight and overall chosen
+policy before constructing held-out observations; bind policy,
+scores, split and resource contract by digest. Evaluation checks
+digest, selection consistency, fixed split and equal caps.
+Retrospective best held-out arm is a comparator, not a retuned
+selection. No runtime calibration or generalization guarantee.
+
+Two new regression methods: simulated complete frozen-split
+experiment with two weights, policy tamper/changed-contract/
+wrong-split rejection; pinned Lean single-instance four-arm
+comparison at two discovery steps. Actual full calibration is
+not yet performed; CLI can run it. Setup outside per-arm caps,
+grid arms each have separate caps, no global calibration budget.
+The cases are authored concrete source-derived instances with
+authored competing implication support, not an independently
+curated theorem corpus. No new Lean theorem or local execution.
+Next: obtain actual allocation/weight comparison measurements,
+perform full calibration and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
