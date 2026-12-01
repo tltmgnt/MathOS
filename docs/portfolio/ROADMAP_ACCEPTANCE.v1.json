@@ -365,8 +365,33 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Frozen explanation and transfer datasets with provenance, splits, rubric and held-out evaluation.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXPLANATION_TRANSFER.v1.json",
+          "source_sha": "909c4fbdf5a61ee7a7bf3a45a954c66ad5c0ea3f",
+          "scope": "Public pilot with six disjoint families and explicit answer keys."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/explanation_transfer.py",
+          "source_sha": "0e17dcd4b8be0fcf3f970bc6b6e0e5a6851f32e5",
+          "scope": "Exact answer and transfer metrics, split validation, declared review binding."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_explanation_transfer.py",
+          "source_sha": "3bf3f7cbab0c7c0fb6f30c498bc5e1207bf1a434",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXPLANATION_TRANSFER.md",
+          "source_sha": "a31f48818a6c68e486a5b8fc4e1197a0e401191f",
+          "scope": "Scoring procedure and public fixture limitations."
+        }
+      ],
       "review": null
     },
     {
