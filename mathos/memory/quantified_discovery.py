@@ -68,9 +68,18 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False)
         representatives.setdefault(key, i)
 
     def emit(node):
+        nonlocal edges
         budget.tick()
         if len(nodes) >= budget.limits.max_nodes:
             raise ResourceLimitError("quantified term node limit exceeded")
+        if extended:
+            added = sum(k in node for k in
+                        ("left", "right", "arg", "fn", "domain", "body"))
+            added += len(node.get("args", ()))
+            budget.tick(added)
+            if edges + added > budget.limits.max_edges:
+                raise ResourceLimitError("quantified emitted edge limit exceeded")
+            edges += added
         nodes.append(node)
         return len(nodes) - 1
 
@@ -97,7 +106,8 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False)
             rules.add(rule)
 
     for binder, domain in witnesses:
-        budget.tick()
+        if extended:
+            budget.tick()
         key = keys[domain]
         if key not in facts:
             fact(key, emit({"op": "var", "binder": binder}))
