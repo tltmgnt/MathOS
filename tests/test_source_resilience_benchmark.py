@@ -248,5 +248,52 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare(reference, step_caps=(2,))
 
+    def test_regret_ties_and_quality_precedence(self):
+        from scripts.resilience_policy_regret import minimax
+        def score(survival, checks):
+            return dict(complete=2, survival=survival, resilience=3,
+                        checks=checks, work=100)
+        rows = [{"budget": 2, "scores": {"a": score(2, 30), "b": score(2, 30),
+                                       "c": score(1, 1)}},
+                {"budget": 8, "scores": {"a": score(2, 40), "b": score(2, 30),
+                                       "c": score(2, 20)}}]
+        result = minimax(rows)
+        self.assertEqual(result["minimax_shortlist"], ["b", "c"])
+        self.assertEqual(result["policies"]["a"]["ordinal_regret"], [0, 2])
+        self.assertEqual(result["policies"]["b"]["ordinal_regret"], [0, 1])
+        self.assertEqual(result["policies"]["c"]["ordinal_regret"], [1, 0])
+        # b and c tie in minimax and sum; quality gap is not a cost saving.
+        self.assertIsNone(result["policies"]["c"]["gaps"][0]["checker_gap"])
+
+    def test_simulated_budget_regret_evidence(self):
+        from copy import deepcopy
+        from scripts.resilience_budget_stability import compare
+        from scripts.resilience_policy_regret import analyze
+        from scripts.resilience_cost_calibration import summarize
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            reference = calibrate_run(checker_weights=(16, 64), max_discovery_steps=4)
+            study = compare(reference, step_caps=(2, 4))
+        result = analyze(reference, study)
+        self.assertEqual(result["status"], "evaluated")
+        self.assertEqual(result["budgets"], [2, 4])
+        self.assertEqual(result["analysis_id"], _digest({
+            k: v for k, v in result.items() if k != "analysis_id"}))
+        bad = deepcopy(study)
+        bad["results"][0]["all_arm_scores"]["adaptive_allocation"]["checks"] += 1
+        bad["study_id"] = _digest({k: v for k, v in bad.items() if k != "study_id"})
+        with self.assertRaises(ValueError):
+            analyze(reference, bad)
+        incomplete = deepcopy(study)
+        row = incomplete["results"][0]
+        row["observations"]["cases"][0]["runs"][0]["evaluation_failure"] = "deferred"
+        row["all_arm_scores"] = summarize(row["observations"], EVALUATION)
+        row["frozen_scores"] = row["all_arm_scores"][row["frozen_arm"]]
+        row["all_observations_complete"] = False
+        incomplete["study_id"] = _digest({k: v for k, v in incomplete.items() if k != "study_id"})
+        report = analyze(reference, incomplete)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["incomplete_budgets"], [2])
+        self.assertIsNone(report["retrospective_analysis"])
+
 if __name__ == "__main__":
     unittest.main()
