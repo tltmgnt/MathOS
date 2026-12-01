@@ -222,7 +222,8 @@ def proof_portfolio(context, *, limits=None, max_replays=1000, max_candidates=32
 
 
 def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
-                           max_candidates=32, max_sources=64, max_routes=64):
+                           max_candidates=32, max_sources=64, max_routes=64,
+                           withdrawal_costs=None, protected_records=None):
     """Attempt one genuinely new checked implication application.
 
     Unlike first-proof search, continue with a proved goal. Search a bounded
@@ -246,6 +247,36 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
     claim = _contract(profile, goal)
     report = {"goal": context.goal_id, "mathematical_certification": "NOT_CERTIFIED"}
     admitted = None
+    weighted = withdrawal_costs is not None or protected_records is not None
+    costs = {} if withdrawal_costs is None else withdrawal_costs
+    protected = [] if protected_records is None else protected_records
+    if type(costs) is not dict or type(protected) is not list:
+        raise ValueError("invalid withdrawal policy")
+    if max(len(costs), len(protected)) > budget.limits.max_nodes:
+        raise ResourceLimitError("withdrawal policy limit exceeded")
+    for rid in set(costs) | set(protected):
+        budget.tick()
+        _id(rid)
+        if not mem.db.execute("SELECT 1 FROM theorem_record WHERE id=? AND profile=?",
+                              (rid, profile)).fetchone():
+            raise ValueError("withdrawal policy requires existing same-profile records")
+    if any(type(w) is not int or not 1 <= w <= 2**63-1 for w in costs.values()):
+        raise ValueError("withdrawal costs must be positive bounded integers")
+
+    def weighted_score(supports):
+        from mathos.memory.portfolio_resilience import weighted_cutsets
+        universe = set()
+        for support in supports:
+            budget.tick(len(support))
+            universe.update(support)
+        result = weighted_cutsets(supports, costs={r: w for r, w in costs.items() if r in universe},
+                                  protected=sorted(set(protected) & universe), limits=budget.limits)
+        budget.tick(result["work_units"])
+        cost = result["minimum_withdrawal_cost"]
+        score = (int(cost is None), 0 if cost is None else cost,
+                 -len(result["minimum_cost_withdrawal_sets"]))
+        return score, result
+
     try:
         before = proof_portfolio(context, limits=budget.limits,
                                  max_replays=max_replays, max_candidates=max_candidates)
@@ -255,6 +286,9 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
         cuts = before["minimal_withdrawal_sets"]
         old_min = sum(len(w) == rho for w in cuts)
         report.update(minimum_withdrawal_before=rho, routes_before=len(old))
+        if weighted:
+            base_score, base_weighted = weighted_score(old)
+            report.update(weighted_before=base_weighted, weighted_policy=True)
         if len(old) + len(before["excluded"]) >= min(max_candidates, max_replays):
             raise ResourceLimitError("no space for an additional exact candidate")
         rows = mem.db.execute(
@@ -312,9 +346,16 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
                 budget.tick(predicted["work_units"])
                 n = predicted["minimum_withdrawal_count"]
                 m = sum(len(w) == n for w in predicted["minimal_withdrawal_sets"])
-                if (n, -m) <= (rho, -old_min):
-                    continue
-                ranked.append(((-n, m, len(support), rid), source, argument, rid, n))
+                if weighted:
+                    score, projected = weighted_score(old + [support])
+                    if score <= base_score:
+                        continue
+                    key = tuple(-v for v in score) + (len(support), rid)
+                else:
+                    if (n, -m) <= (rho, -old_min):
+                        continue
+                    key, projected = (-n, m, len(support), rid), None
+                ranked.append((key, source, argument, rid, n, support, projected))
             if routes >= max_routes:
                 truncated = True
                 break
@@ -322,7 +363,7 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
                       search_truncated=truncated)
         if not ranked:
             return {**report, "status": "no_improving_route", "work_units": budget.work}
-        _, source, argument, expected, predicted_rho = min(ranked)
+        _, source, argument, expected, predicted_rho, predicted_support, projected = min(ranked)
         admitted = mem.compose(goal, source, [argument], profile=profile)
         if admitted != expected:
             raise ValueError("unexpected composed record identity")
@@ -330,9 +371,16 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
         after = proof_portfolio(context, limits=budget.limits,
                                 max_replays=max_replays, max_candidates=max_candidates)
         budget.tick(after["work_units"])
-        if (admitted not in after["supports"] or
+        if (after["supports"].get(admitted) != predicted_support or
                 after["minimum_withdrawal_count"] != predicted_rho):
             raise ValueError("portfolio prediction mismatch")
+        if weighted:
+            actual_score, actual = weighted_score(list(after["supports"].values()))
+            if (actual_score <= base_score or
+                    any(actual[k] != projected[k] for k in ("minimum_withdrawal_cost",
+                        "minimum_cost_withdrawal_sets", "withdrawal_feasible"))):
+                raise ValueError("weighted portfolio prediction mismatch")
+            report["weighted_after"] = actual
         return {**report, "status": "portfolio_expanded", "proof": admitted,
                 "source": source, "argument": argument, "routes_after": len(after["supports"]),
                 "minimum_withdrawal_after": after["minimum_withdrawal_count"],
