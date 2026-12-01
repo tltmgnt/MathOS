@@ -260,8 +260,27 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Versioned claim/evidence/result schemas, validation, compatibility and failure-closed tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/evidence_contracts.py",
+          "source_sha": "4ac3f78e47d9d812276f190166e0e55f004202e9",
+          "scope": "Versioned exact theorem and domain claim/evidence/result envelopes; fresh replay, not an acceptance report."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_evidence_contracts.py",
+          "source_sha": "265bdb7eed9291d0c861f38acd33473fe364b1de",
+          "scope": "Regression source; execution and review pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EVIDENCE_CONTRACTS.md",
+          "source_sha": "4f571b4e8ea9d5178bccd5b902da78b21bd58c0e",
+          "scope": "Compatibility and assurance documentation."
+        }
+      ],
       "review": null
     },
     {
