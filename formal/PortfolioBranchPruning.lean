@@ -9,7 +9,8 @@ theorem covered_append (s : Scenario) (a b : List Nat) :
   induction a with
   | nil => rfl
   | cons r rs ih =>
-    change (survives r s || coveredBy survives s (rs ++ b)) = _
+    change (survives r s || coveredBy survives s (rs ++ b)) =
+      ((survives r s || coveredBy survives s rs) || coveredBy survives s b)
     rw [ih]
     cases survives r s <;> rfl
 
