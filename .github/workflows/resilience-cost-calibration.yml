@@ -6,6 +6,7 @@ on:
       - 'scripts/source_resilience_benchmark.py'
       - 'scripts/validate_resilience_calibration.py'
       - 'scripts/resilience_budget_stability.py'
+      - 'scripts/resilience_policy_regret.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/theorem_memory.py'
       - 'mathos/proof_analysis/**'
@@ -50,6 +51,14 @@ jobs:
           python -m scripts.resilience_budget_stability \
             --reference calibration-evidence/report.json > calibration-evidence/budget-stability.json
           python -c 'import json; r=json.load(open("calibration-evidence/budget-stability.json")); print("RESILIENCE_BUDGET_STABILITY " + json.dumps({**r, "results": [{k:v for k,v in row.items() if k != "observations"} for row in r["results"]]}, sort_keys=True))'
+      - name: Compute retrospective resource-budget regret
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.resilience_policy_regret \
+            --reference calibration-evidence/report.json \
+            --study calibration-evidence/budget-stability.json > calibration-evidence/policy-regret.json
+          python -c 'import json; r=json.load(open("calibration-evidence/policy-regret.json")); print("RESILIENCE_POLICY_REGRET " + json.dumps(r, sort_keys=True))'
       - name: Preserve measurement evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
