@@ -2613,3 +2613,388 @@ stack are excluded from this candidate. No local execution or direct
 main mutation. Next: verify the combined integration and resolve
 the pending session-stack conflict before expanding the evidence API.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Parallel research ledger — cost-sensitive and cross-domain validation
+
+
+
+## Cycle 038 — Ω-REC-009b2m: matched adaptive allocation benchmark
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+Main case research still lacks selective repair, portfolio analysis,
+multistep expansion and adaptive allocation. PR #589 passed 5/5
+and #592 passed 6/6, both merged into research parents. PR #595
+exact head 2661ed1ef068ec45a748660fddb3a9d1149c819e passed 5/5
+and merged into its research parent during this audit. PR #597
+provisional head 4c0fded3d144411b3ff8b4c917102d1c88b9caf8 had
+four successful observed workflows and two queued at last audit.
+Stack separately on that exact head; no direct main mutation.
+
+Actual pinned Lean three-arm benchmark, run 46583151992,
+job 142422457935, or_comm_forward, manifest
+8e39b544b9d38e16b44676d29d1812c3d8ab966e6a0e6945b17212d7fd57dbb7.
+First-proof / one-step / multistep: checked routes 1/1/2;
+minimum withdrawal cardinality 1/1/2; surviving routes after
+first-root withdrawal 0/0/1; kernel calls 5/7/59; charged work
+372/427/1416; no evaluation failures. Multistep acquired the
+missing antecedent in three discovery steps and expanded the
+portfolio. This is a controlled authored source-derived instance,
+not a general efficiency result. Shared caps 512 calls and
+5,000,000 charged units.
+
+New opt-in allocation_comparison mode in source resilience
+benchmark (schema v3) compares sequential_allocation and
+adaptive_allocation on identical cloned baseline, with two
+distinct checked implication sources and two missing conjunctive
+antecedents (True ∧ True, and two reflexive equalities).
+Both arms share first proof, withdrawal intervention and meter.
+Manifest binds both exact missing goals and source record IDs.
+Report includes per-antecedent discovery distribution and total
+steps, alongside existing measured work, checks, survival and
+resilience. Original v1/v2 modes retained. CLI:
+python -m scripts.source_resilience_benchmark --allocation-comparison
+
+Two new regression methods: simulated logical and arithmetic cases
+and pinned Lean logical smoke. Under one expansion call and two
+discovery steps, expected sequential distribution [2] versus
+adaptive [1,1]. This tests allocation behavior, not superior
+proof success. CLI allows larger budgets; no general efficiency
+claim, no global optimality or new Lean theorem. No local
+execution claimed. CI awaits verification.
+Next: inspect actual allocation results, reconcile stacked
+research integration into main, and evaluate a resource-allocation
+case with differing objective discovery costs.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 039 — Ω-REC-009b2n: cost-sensitive discovery allocation
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 provisional head 4c0fded3d144411b3ff8b4c917102d1c88b9caf8
+had four successful observed workflows and two pending at
+initial audit. PR #602 head 7f1a1083e6a4960f7f03ef075b70ed3cd4aa996f
+had queued dedicated run 46584559792. PR #587 externally
+updated to 9cbbf79b0e6401f84bf37b6f842901443b5d63ac;
+fresh integration verification pending. No measured allocation
+benchmark outcome available at initial audit. Stack separately
+on exact provisional #602 head; no direct main/parent mutation.
+
+New context-local research_cost observer records instrumented
+Budget.tick charges and actual theorem-memory checker dispatches
+during one ProofDiscovery.step_omega operation. ContextVar
+restores prior observer on exit, including exceptions; nested
+observers are isolated. Default unobserved behavior and proof
+admission semantics unchanged. Counts are not CPU time, Lean
+inference steps or total resource expenditure. Checker dispatch
+may include replay, failed or externally denied checks.
+Instrumentation is observational, not a new budget gate.
+
+New opt-in allocation_policy="cost_sensitive" uses priority
+optimistic cuts avoided / (1 + attempts + work + checker_weight
+* checker dispatches), with exact rational comparison, existing
+tie breaks and positive configurable checker_weight (default
+64, heuristic not calibrated). Separate durable SQLite history
+stores attempts, work and checker counts per target/antecedent.
+Raw components retained so weights may be changed on later
+calls. Existing sequential and adaptive policies unchanged.
+Only completed/returned discovery operations record history;
+exceptions restore observer and may leave durable discovery
+progress without corresponding cost entry. Other scanning,
+ranking, setup and final composition costs are not attributed
+to individual antecedents. Existing limits and replay gate
+remain unchanged; not a shared end-to-end resource budget.
+
+Three new regression methods: isolated nested observer and
+exception cleanup; simulated and pinned Lean controlled
+unequal-cost scheduling/restart fixture. Fixture controls
+discovery events and work charges while using actual memory
+replay for checker dispatch accounting in pinned Lean mode.
+Expected first objective 100 work + 2 checks, competing goal
+two operations of 1 work + 1 check each; preference for cheaper
+objective despite equal initial benefit. This establishes
+testable policy behavior, not actual discovery efficiency.
+No new Lean theorem, no local execution or measured improvement.
+Next: compare all three policies under actual matched discovery
+budgets and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 040 — Ω-REC-009b2o: frozen empirical cost-policy selection
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 observed five successful workflows, dedicated run
+46583633594 still running. PR #602 dedicated run 46584559792
+still running. PR #603 provisional exact head
+d66bd38d7631360bdc6310f8592851475b4b8b8f had ten observed
+workflows, dedicated run 46585018875 queued. Stack separately
+on that exact head. No direct main or parent mutation.
+
+Extend source resilience allocation comparison to schema v4
+with a bounded grid of positive checker weights, each an
+independent cloned cost-sensitive policy arm alongside sequential
+and adaptive policies. Existing v1-v3 modes preserved.
+New scripts/resilience_cost_calibration.py uses fixed calibration
+instances and_imp_left, and_imp and separate evaluation instances
+or_comm_forward, nat_add_identities. Default weight grid 16,64,256.
+All per-arm resource caps and provenance retained. Predeclared
+lexicographic objective: maximize complete observed outcomes,
+withdrawal survival, and minimum withdrawal cardinality sum;
+then minimize checker calls and measured work, deterministic
+arm ID tie break. Freeze selected weight and overall chosen
+policy before constructing held-out observations; bind policy,
+scores, split and resource contract by digest. Evaluation checks
+digest, selection consistency, fixed split and equal caps.
+Retrospective best held-out arm is a comparator, not a retuned
+selection. No runtime calibration or generalization guarantee.
+
+Two new regression methods: simulated complete frozen-split
+experiment with two weights, policy tamper/changed-contract/
+wrong-split rejection; pinned Lean single-instance four-arm
+comparison at two discovery steps. Actual full calibration is
+not yet performed; CLI can run it. Setup outside per-arm caps,
+grid arms each have separate caps, no global calibration budget.
+The cases are authored concrete source-derived instances with
+authored competing implication support, not an independently
+curated theorem corpus. No new Lean theorem or local execution.
+Next: obtain actual allocation/weight comparison measurements,
+perform full calibration and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 041 — Ω-REC-009b2p: full empirical validation and integration audit
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #587 updated head 9cbbf79b0e6401f84bf37b6f842901443b5d63ac
+passed 8/8 observed workflows; #597 exact head
+4c0fded3d144411b3ff8b4c917102d1c88b9caf8 passed 6/6.
+PRs #602, #603 and #606 still verifying at initial audit.
+Main includes shared refinement but lacks selective repair,
+proof portfolio analysis and multistep/adaptive expansion.
+Comparison of verified #597 against main: 31 ahead, 23 behind,
+seven research-side files; shared ancestor
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8.
+Do not overwrite main or claim automatic integration.
+
+New dedicated Full resilience cost calibration workflow checks
+out exact PR head, installs pinned Lean 4.14.0, runs the full
+default calibration and separate evaluation (four authored
+source-derived instances, five policy arms, 20 observations),
+and preserves full JSON, source commit, Lean version and
+validated receipt as workflow artifacts. Separate 35-minute
+job timeout; existing per-arm caps and fixed selection contract
+unchanged. Validator recomputes frozen selection and evaluation,
+checks default resource contract and all completed observations,
+binds report digest and source/toolchain metadata, and emits
+compact machine-readable log. Incomplete observations cannot
+produce a successful full-calibration receipt. Digest is not
+an independent kernel certificate or authenticated signature.
+One new simulated receipt regression includes corruption and
+incomplete-observation rejection. Full actual measurements
+await dedicated workflow; no local execution claimed.
+Separate draft integration review of verified #597 baseline
+against main; no direct main or existing research parent mutation.
+Next: inspect full actual calibration evidence, resolve integration
+review and assess policy stability under different budgets.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 043 — Ω-REC-009b2r: frozen policy budget stability
+
+PR #603 passed 9/10 observed workflows, including dedicated
+mathematical verification 46585018875; pinned Mathlib queued.
+PR #606 exact head 978060bf312a42527b9423f0635ebfd5360c87de
+passed 5/5. Actual pinned Lean cost-grid benchmark from run
+46585470088, job 142430176051, or_comm_forward, two discovery
+operations: sequential 13 checker calls and 589 charged work;
+adaptive, cost_sensitive_16 and cost_sensitive_64 each 11
+calls and 560 work. All arms rho=1, no surviving route after
+first-proof withdrawal. Both cost-sensitive arms measured
+four discovery work units and zero checker dispatches per
+operation. This is a controlled low-budget fixture, not an
+optimal weight or general efficiency finding.
+
+Full calibration PR #608 exact head
+a9b1b3fb9601399dd04937e54236659238ab877a dedicated run
+46586073052 still in progress at audit. Reconciled integration
+PR #612 exact head c084048c3d2154a8c1b73938a08bcdf1a7816d47
+mergeable with thirteen queued workflows. No actual full
+calibration or integrated-main verification claimed.
+
+New scripts/resilience_budget_stability.py compares a frozen
+reference policy across discovery-step caps 2,4,8 by default.
+Reference calibration and evaluation selection are recomputed
+and verified. Held-out case manifests, candidate weights,
+checker/work caps, expansion allowance and timeout remain
+fixed. Changed-budget observations are fresh independent runs;
+reference-cap observations reused. No retuning; report each
+budget's frozen scores, retrospective best and completeness.
+Incomplete observations cannot establish a stable best policy.
+Digest binds the study and reference evidence; no kernel
+certification or generalization claim.
+
+New simulated regression tests reference-policy integrity,
+unchanged manifests, repeated cap rejection and mismatched
+contract rejection. Extend full actual calibration workflow
+to reuse its report and produce budget-transfer evidence,
+including compact log and artifact; job timeout 50 minutes.
+No local execution claimed. Stack on exact provisional #608
+head; no direct main or parent mutation. Next: inspect actual
+calibration and budget-transfer receipts, resolve integrated
+verification, and assess policy regret under resource changes.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 044 — Ω-REC-009b2s: retrospective resource-robust policy regret
+
+Full pinned Lean 4.14.0 calibration PR #608 exact head
+a9b1b3fb9601399dd04937e54236659238ab877a, run 46586073052,
+job 142432164741 passed. Receipt ID
+1e5bd801b179e47736c720bd94fe3d8062fd7e472e19baf80501a93abe96bb99.
+All 20 observations complete; all survive original proof withdrawal.
+Calibration checks/work: sequential 92/1873, adaptive and all
+three cost-sensitive weights 96/1965. Separate evaluation:
+sequential 181/5258, adaptive 165/4457, cost-sensitive
+16,64,256 each 159/4383. Equal quality across arms within
+each split; calibration chose sequential, retrospective evaluation
+best tied cost-sensitive (16 selected by deterministic arm ID).
+No uniquely optimal weight or generalization claim.
+PR #612 integrated-main candidate remained mergeable with
+2/13 observed workflows passed at initial audit. PR #615
+budget stability verification queued. Main observed unchanged
+at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+
+New scripts/resilience_policy_regret.py validates reference
+calibration, digest-bound budget study, resource contract,
+case manifests and recomputed observations. For complete
+budget rows, define ordinal regret as the number of distinct
+strictly better lexicographic objective vectors. Exact ties
+share rank; no arm-ID tie break affects regret. Minimize
+worst regret, then sum, retain all tied policies. Signed
+checker/work gaps reported only against a best vector of
+equal quality. Incomplete budget rows suppress the entire
+retrospective shortlist, not interpreted as negative theorems.
+Two regressions: synthetic ties/quality priority and simulated
+bound-study recomputation, tampering and incomplete outcomes.
+Full calibration workflow now emits regret JSON with evidence.
+
+This is retrospective analysis of already evaluated cases,
+not a new held-out policy validation or deployment guarantee.
+No new Lean theorem; no local execution claimed. Stack on
+provisional #615 exact head 620038a9e28c1fd75508e8338d4863ea765c52dc.
+No direct main or parent mutation. Next: obtain actual budget
+transfer and regret evidence, verify integration, then freeze
+a robust policy using a separate calibration grid and new
+evaluation cases. Direct Tab 2 receipt unconfirmed.
+No novelty or Millennium claim.
+
+
+## Cycle 045 — Ω-REC-009b2t: prospective resource-robust policy validation
+
+Full calibration #608 exact head a9b1b3fb9601399dd04937e54236659238ab877a
+passed 6/6 observed workflows. Integration #612 exact head
+c084048c3d2154a8c1b73938a08bcdf1a7816d47 was mergeable with 9/13
+observed workflows passed at initial audit. #615 budget stability and
+#619 regret analysis queued. No measured budget-regret result yet.
+#603 head externally moved to 32cbed60ba2323dfacdb38ac7f8bdee95d466de4
+with no runs returned at audit; no verification claim for that head.
+
+New prospective study uses calibration-only cases and_imp_left,
+and_imp at step caps 2,4,8, with the existing five policy arms.
+Freeze the tie-aware minimax ordinal regret shortlist and choose
+a deterministic member before constructing new evaluation instances.
+Two new source-derived propositions are and_comm (pinned Lean Core
+line 849) and and_left_comm (PropLemmas line 56); declaration and blob
+checked against upstream commit 410fab7284703f41660ca2454218dcca9b2ec896.
+Historical case defaults remain unchanged. These are previously unused
+in the resilience experiments, authored concrete conjunction instances,
+not independently curated or hidden theorems. No evaluation data used
+by the new selection procedure. Validate manifests, resource contracts,
+goal disjointness and recomputed scores; incomplete calibration abstains
+before evaluation; incomplete evaluation cannot yield a retrospective
+shortlist. Separate actual pinned-Lean workflow preserves full report,
+source and toolchain metadata, with planned 60 observations
+(30 calibration and 30 evaluation) under default grid. Two simulated
+regressions cover selection and abstention. No actual new measurements
+or local execution claimed. Stack on provisional #619 exact head
+3300fece48ddcd24cd1be77a47c03937175dbc48; no direct main mutation.
+Next: verify exact heads and prospective evidence, prioritize integration
+if regressions fail, and examine broader source-derived proof diversity.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 046 — Ω-REC-009b2u: arithmetic transfer and integrated verification
+
+Reconciled integration #612 exact head c084048c3d2154a8c1b73938a08bcdf1a7816d47
+passed all 13 observed workflows, including dedicated run 46586646151.
+Main at initial audit 07361884ef7e9c171a90ade44fe61d1abc4de9a1;
+no merge or direct main modification. Prior budget-transfer #615
+head 620038a9e28c1fd75508e8338d4863ea765c52dc failed full calibration
+run 46587392234 at budget transfer: case baseline changed.
+Externally updated head 55d41e21e2904f6a4b9b08fc45f910e76692f854
+sets PYTHONHASHSEED=0 for reproducibility across Python processes;
+new verification queued. Propagate that setting to both evidence
+workflows on this descendant; not a verified root-cause fix yet.
+#619 and #621 verification queued at audit.
+
+New opt-in arithmetic instances nat_mul_identities and nat_mul_comm_zero
+derive from pinned Lean Init/Data/Nat/Basic.lean lines 227,230,222,202
+(Nat.mul_one, Nat.one_mul, Nat.mul_comm, Nat.mul_zero).
+Upstream blob and declaration verified at commit
+410fab7284703f41660ca2454218dcca9b2ec896. Concrete numeral
+equalities admitted using Eq.refl, then combined by existing
+contextual composition; no general multiplication theorem discovery.
+Existing default corpus unchanged. New cross-domain transfer consumes
+completed prospective report, recomputes frozen calibration selection
+and logic evaluation, checks report digest, keeps exact policy and
+resource contract, validates arithmetic manifests and disjoint goals.
+No retuning on arithmetic. Separate retrospective comparator withheld
+if observations incomplete. One simulated regression and extension
+of actual prospective workflow; 30 additional planned observations
+(2 cases x 3 budgets x 5 policies), 65-minute job timeout.
+No actual transfer measurements or local execution claimed.
+Stack on provisional #621 exact head df6eef2b0ac63fac6d3d0d6c90797f417301867d.
+Next: verify fixed hash-seed budget transfer, inspect prospective
+and arithmetic evidence, and review integration of verified #612.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 047 — Ω-REC-009b2v: verified cross-domain integration and canonical baseline identity
+
+PR #612 merged into main, all 13 observed workflows passed.
+Main observed at 13007b00e475835e74d4802f08c7950c823c19bf.
+PR #615 fixed hash-seed head 55d41e21e2904f6a4b9b08fc45f910e76692f854
+passed 6/6 and merged into research parent.
+PR #623 exact head d8073ccab997236a21487aaf6300a6b3c5c097dd
+passed 7/7, including actual full calibration/budget/regret run
+46589223115 and prospective/arithmetic run 46589223299.
+Earlier #619/#621 calibration failures superseded by the successful
+descendant evidence, not retroactively marked passed.
+
+Actual budget regret: sequential [1,0,2], adaptive [0,1,1],
+all three cost-sensitive weights [0,1,0] at caps 2,4,8.
+The same ordinal patterns appeared on new conjunction and
+multiplication evaluation cases. Calibration froze sequential.
+At cap 4 sequential achieved survival on both cases in each
+evaluation domain while competing policies did not match quality.
+At cap 8 quality matched: conjunction checks/work sequential
+118/2029 vs cost-sensitive 96/1709; arithmetic 231/7566 vs
+222/7078. All three cost-sensitive weights tied. Prospective
+study 128801b24ed292519eec3f2bc5aa22d006300a7520065bdf99199593e4395340;
+arithmetic transfer 2fdebf1ba904b17ec13e396a3ac7099297d8e876e40ee4b1eda132e0a137913e.
+These authored instances do not establish generalization.
+
+Port verified #623 code, tests and evidence workflows to a fresh
+main-based integration candidate; preserve main quarantine API,
+tests and research workflows/ledger. Add scoped canonical resilience
+fingerprint using sorted complete SQL dump statements and a
+domain-separated digest. This eliminates dependence on row order
+in the baseline hash, not every possible source of nondeterminism.
+Old order-sensitive report identities cannot be mixed with new
+ones. Retain fixed hash seed for evidence CI. New subprocess
+regression compares two distinct hash seeds and different fixtures
+under a simulated checker. Fresh integration and reproducibility
+verification required. No direct main mutation or local execution.
+Next: obtain integrated evidence, review remaining nondeterminism
+and consider genuinely quantified mathematical theorem tasks.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
