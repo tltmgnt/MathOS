@@ -3679,3 +3679,49 @@ theorem memory. Sparse support and stencil expansion can grow rapidly;
 SQLite storage, hashing, arithmetic, rendering and kernel time are not
 fully metered. Single trusted writer; no distributed computation.
 No novelty, performance or Millennium Problem claim.
+
+## Cycle 060 — signed polynomial operator algebra and annihilator relations
+
+Stack on provisional #643 exact head 1f9c534497c72b591fd07add33a2bca854b2ee9e.
+Initial audit #637 8/9, #640 8/9, #641 8/10, #642 7/9 and #643 1/9
+observed workflows successful; remaining workflows running or queued.
+No main mutation.
+
+OperatorAlgebraResearch accepts a canonical sparse signed integer
+polynomial and explores commuting coordinate-difference monomials in
+graded lexicographic order. Exact rational incremental elimination
+retains independent polynomial images and discovers linear dependencies.
+Primitive integer operator relations clear denominators and normalize
+the leading coefficient sign. Independent columns schedule their
+coordinate multiples; discovered leading annihilator monomials prune
+multiples. The image space is finite dimensional, with no configured
+order, degree, dimension or lifetime-round ceiling.
+
+Each completed column and relation is checkpointed in SQLite. Separate
+verification expands the operator into translations and directly checks
+the signed polynomial cancellation. Exact Mathlib goals express positive
+and negative contributions as opposite sides of a universally quantified
+Nat equality. Each relation requires independent ring admission and
+fresh replay; admission/replay checkpoints are durable and explicit
+replay honors quarantine. The image-space rank and search completeness
+are not kernel-verified claims. No general ideal-generation certificate
+is produced.
+
+Tests cover p=x-y, whose annihilator includes Delta_x+Delta_y despite
+neither single operator annihilating p, Delta_y squared, signed
+quadratic cancellation, zero, tampered relations, resource denial,
+restart, admission/replay separation and quarantine, with simulated
+and pinned Mathlib cases. Existing symbolic-infinite suite extended;
+workflow source trigger registered. No local execution; fresh CI
+required.
+
+Limits: signed sparse polynomial input and constant-coefficient
+coordinate differences only; no arbitrary operator coefficients,
+general dynamical invariants, higher-order induction synthesis, or
+recursive abstraction hierarchy. The frontier and elimination matrix
+are whole-state checkpoints. Arithmetic, normalization, serialization,
+rendering and kernel execution are not fully metered; larger grants
+may be needed for an atomic expansion. Single trusted writer; no
+distributed execution. Shared theorem memory enables subsequent reuse
+but no new autonomous cross-engine coordinator is included.
+No novelty, performance or Millennium Problem claim.
