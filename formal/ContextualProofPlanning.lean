@@ -558,11 +558,11 @@ theorem portfolio_withdrawal_duality {α : Type}
    including availability after an arbitrary withdrawal. -/
 theorem portfolio_expansion_preserves_coverage {α : Type}
     (F G : (α → Prop) → Prop) (S W : α → Prop)
-    (extends : ∀ p, F p → G p)
+    (extension : ∀ p, F p → G p)
     (covered : Covers F (fun a => S a ∧ ¬ W a)) :
     Covers G (fun a => S a ∧ ¬ W a) := by
   rcases covered with ⟨p, hp, hs⟩
-  exact ⟨p, extends p hp, hs⟩
+  exact ⟨p, extension p hp, hs⟩
 
 end ContextualProofPlanning
 
