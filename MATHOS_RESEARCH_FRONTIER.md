@@ -4942,3 +4942,18 @@ with shared dependency triggers. No executed regression or kernel claim.
 25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
 No merge or main mutation. Next Ω-104: further compatibility triage
 and exact-head regression evidence, prioritizing actual workflow outcomes.
+
+## Cycle 104 — focused proof replay compatibility
+
+Stack on provisional #687 head 4a4895a40259e2fab0d4e4323d40c444248a2e9a.
+All 13 observed workflows queued. Local full checkout DNS blocked.
+Preserve portable source/receiving audit budget deferral with a shared
+fail-closed status gate. Four isolated gate tests executed on Python
+3.13.5, all passed; source/test blob hashes matched committed files.
+Two additional portable control-flow tests registered, unexecuted.
+Focused exact-head pinned Mathlib workflow isolates eleven native
+dynamics/dependency suites and preserves failure logs. No full-stack
+or kernel success claimed; 25 partial, 2 blocked, 0 accepted;
+README 10/27 unchanged. No merge or main modification. Next Ω-105:
+investigate focused regression outcomes and verify proof receipts,
+prioritizing observed failures and reproducible source compatibility.
