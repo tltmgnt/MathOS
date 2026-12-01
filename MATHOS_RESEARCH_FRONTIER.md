@@ -4623,3 +4623,23 @@ R12 remains partial with expanded evidence; strict register 17 partial,
 2 blocked, 8 unassessed, 0 accepted. README 10/27 unchanged. No merge or
 main mutation. Next expand cross-domain theorem synthesis using explicit
 typed translations and exact independent proof obligations.
+
+## Cycle 087 — explicit cross-system invariant transport (R12)
+
+Stack on provisional #670 head 9ce5acdcb4437c4a110309f9b9ace75764a8d31f.
+Continues expansion without waiting for merges. Adds dimension-changing
+polynomial bridges H between target F and source G. Exact symbolic replay
+checks H(F(x))=G(H(x)), the source first integral P(G(y))=P(y), and the
+normalized nonconstant pullback P(H(x)). Certificate binds all four input
+identities and the exact target invariant. Invalid bridges and constant
+pullbacks are rejected. Optional pinned Mathlib replay independently
+proves every source/bridge/target equality and combines them into a
+dependency-bound ordered conjunction. Separate abstract Lean lemmas for
+pullback and bridge composition registered in CI. The executable decoder
+is not refined and the bundle does not formally derive the target from
+the abstract lemma. No automatic bridge discovery or unrestricted
+cross-domain theorem synthesis claim.
+
+R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main mutation.
+Next expand autonomous research scheduling of typed discovery and transfer.
