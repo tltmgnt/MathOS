@@ -38,6 +38,18 @@ SOURCES = {
     ],
 }
 CASES = tuple(SOURCES)
+# Keep historical default case sets and manifests unchanged.
+PROSPECTIVE_CASES = ("and_comm_forward", "and_left_comm_forward")
+SOURCES.update({
+    "and_comm_forward": [
+        ("src/Init/Core.lean", "46b3644d19612366d4ba990f2ef1ba0f30b9047b",
+         849, "and_comm", "a ∧ b ↔ b ∧ a"),
+    ],
+    "and_left_comm_forward": [
+        ("src/Init/PropLemmas.lean", "f1ee950b88b17c511fb19c806909a18d249e21c5",
+         56, "and_left_comm", "a ∧ b ∧ c ↔ b ∧ a ∧ c"),
+    ],
+})
 
 
 def provenance(name):
@@ -78,6 +90,15 @@ def source_fixture(mem, name):
         b, rb = add_identity(mem, 7, True)
         return ContextualDiscovery(mem, [], binary("and", a, b)), [
             rule(mem, TRUE, 84), ra, rb]
+    if name == "and_comm_forward":
+        a, b = eq(121), eq(122)
+        return ContextualDiscovery(mem, [binary("and", a, b)],
+                                   binary("and", b, a)), [rule(mem, TRUE, 85)]
+    if name == "and_left_comm_forward":
+        a, b, c = (eq(n) for n in (131, 132, 133))
+        return ContextualDiscovery(mem, [binary("and", a, binary("and", b, c))],
+                                   binary("and", b, binary("and", a, c))), [
+                                       rule(mem, TRUE, 86)]
     raise ValueError("unknown source-derived case")
 
 
