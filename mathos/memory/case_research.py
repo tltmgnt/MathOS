@@ -178,6 +178,10 @@ class CaseResearch:
           project TEXT NOT NULL REFERENCES case_research_project(id),
           obligation TEXT NOT NULL, graph TEXT NOT NULL, status TEXT NOT NULL,
           proof TEXT, PRIMARY KEY(project,obligation));
+        CREATE TABLE IF NOT EXISTS case_research_alternative(
+          project TEXT NOT NULL REFERENCES case_research_project(id),
+          path TEXT NOT NULL, goal TEXT NOT NULL, attempts INTEGER NOT NULL,
+          outcome TEXT NOT NULL, PRIMARY KEY(project,path,goal));
         CREATE INDEX IF NOT EXISTS case_research_history
           ON case_research_attempt(project,seq);
         """)
@@ -822,13 +826,16 @@ class CaseResearch:
             return self._refinement_event("deferred", reason="repair_replay_unusable")
 
     def step_recover(self, *, limits=None, max_replays=1000, max_diagnostics=32,
-                     dependency_policy="delete", max_dependency_trials=16):
+                     dependency_policy="delete", max_dependency_trials=16,
+                     alternative_routes=False, max_alternative_steps=16):
         """Repair first; otherwise retry one relevant withdrawn acquisition or refine.
 
         No automatic retry of merely exhausted/deferred discovery. A directly
         quarantined deterministic recipe may need an alternative supplied by
         the caller. Immutable project input IDs cannot be changed in place.
         """
+        if type(alternative_routes) is not bool or type(max_alternative_steps) is not int or max_alternative_steps < 1:
+            raise ValueError("invalid alternative route policy or step cap")
         if type(max_diagnostics) is not int or max_diagnostics < 1:
             raise ValueError("max_diagnostics must be positive")
         if dependency_policy not in ("all", "delete"):
@@ -851,10 +858,125 @@ class CaseResearch:
                 return self._refinement_event("deferred", reason="repair_snapshot_limit")
             except (ValueError, ReplayFailure):
                 return self._refinement_event("deferred", reason="repair_snapshot_unusable")
-        return self.step_refine(limits=limits, max_replays=max_replays,
-                                max_diagnostics=max_diagnostics,
-                                dependency_policy=dependency_policy,
-                                max_dependency_trials=max_dependency_trials)
+        result = self.step_refine(limits=limits, max_replays=max_replays,
+                                  max_diagnostics=max_diagnostics,
+                                  dependency_policy=dependency_policy,
+                                  max_dependency_trials=max_dependency_trials)
+        if alternative_routes and result.get("reason") in (
+                "case_replay_or_candidate_unusable", "modeled_leaf_not_checked",
+                "no_available_acquisition"):
+            # The ordinary attempt did not advance the checkpoint. The
+            # fallback may perform one closed-goal discovery operation.
+            return self.step_alternative(result.get("path"), limits=limits,
+                                         max_replays=max_replays,
+                                         max_alternative_steps=max_alternative_steps)
+        return result
+
+    def step_alternative(self, path=None, *, limits=None, max_replays=1000,
+                         max_alternative_steps=16):
+        """One bounded closed-goal discovery step for an unresolved scoped leaf.
+
+        No local assumption is admitted as an independent theorem. The exact
+        discharged goal enters the existing durable discovery agenda. A new
+        checked proof can use a genuinely different theorem route, but no
+        proof is manufactured by relabeling a quarantined record. Internal
+        joins still require both branches and the major.
+        """
+        self._idle()
+        if type(max_alternative_steps) is not int or max_alternative_steps < 1:
+            raise ValueError("alternative step cap must be positive")
+        repair = self.repair_checkpoint(limits=limits, max_replays=max_replays)
+        if repair["status"] != "checkpoint_clean":
+            return repair
+        budget = Budget(Limits() if limits is None else limits)
+        state = self._state()
+        previous = _digest(state)
+        tree = state["nodes"]
+        try:
+            _, root = self._root(budget, max_replays)
+            contexts = self._contexts(state, root, budget)
+            eligible = [p for p, n in tree.items()
+                        if n["status"] in ("pending", "unresolved")]
+            if path is not None and path not in eligible:
+                raise ValueError("alternative discovery requires an unresolved leaf")
+            candidates = []
+            for p in eligible if path is None else [path]:
+                budget.tick()
+                ctx, _ = contexts[p]
+                row = self.db.execute(
+                    "SELECT attempts,outcome FROM case_research_alternative "
+                    "WHERE project=? AND path=? AND goal=?",
+                    (self.project, p, ctx.goal_id)).fetchone()
+                count, outcome = row if row is not None else (0, "active")
+                if count >= max_alternative_steps or outcome == "unresolved":
+                    continue
+                candidates.append((count, p))
+            if not candidates:
+                return self._refinement_event("unresolved", reason="alternative_frontier_exhausted")
+            count, path = min(candidates)
+            ctx, _ = contexts[path]
+            plan = ProofDiscovery(self.memory, ctx.conditional_graph, profile=ctx.profile)
+            _, pointer = plan._read(plan.root)
+            if pointer is not None and self._withdrawn(pointer, budget):
+                # Only confirmed withdrawal triggers automatic refresh.
+                plan.refresh()
+                outcome, proof = "withdrawn_pointer_refreshed", None
+            else:
+                result = plan.step_omega(limits=budget.limits, max_replays=max_replays)
+                outcome, proof = result["status"], None
+                if outcome in ("proved", "proved_goal") and result["goal"] == plan.root:
+                    proof = result["proof"]
+                    ctx._checked(proof, ctx._conditional)
+                    if self._withdrawn(proof, budget):
+                        raise ValueError("alternative depends on withdrawn theorem")
+                    tree[path].update(status="checked", proof=proof)
+            event = {"project": self.project, "goal": self.context.goal_id,
+                     "status": "branch_alternative_checked" if proof else "alternative_attempted",
+                     "path": path, "conditional_goal": ctx.goal_id,
+                     "discovery_status": outcome, "attempt": count + 1}
+            if proof is not None:
+                event["proof"] = proof
+            with self.db:
+                if proof is not None:
+                    cur = self.db.execute("UPDATE case_research_project SET checkpoint=?,checksum=? "
+                                          "WHERE id=? AND checksum=?",
+                                          (_json(state), _digest(state), self.project, previous))
+                    if cur.rowcount != 1:
+                        raise ValueError("case checkpoint changed concurrently")
+                self.db.execute("INSERT INTO case_research_alternative VALUES(?,?,?,?,?) "
+                                "ON CONFLICT(project,path,goal) DO UPDATE SET "
+                                "attempts=excluded.attempts,outcome=excluded.outcome",
+                                (self.project, path, ctx.goal_id, count + 1,
+                                 "checked" if proof else outcome))
+                self.db.execute("INSERT INTO case_research_attempt(project,detail) VALUES(?,?)",
+                                (self.project, _json(event)))
+            return event
+        except ResourceLimitError:
+            return self._refinement_event("deferred", reason="alternative_resource_limit")
+        except (ValueError, ReplayFailure):
+            return self._refinement_event("deferred", reason="alternative_replay_unusable")
+
+    def retry_alternative(self, path, *, limits=None, max_replays=1000):
+        """Explicitly reset the bounded search round for an unresolved leaf.
+
+        The exact-goal discovery agenda is shared with other research users
+        of this database. Refresh does not edit admitted theorem evidence.
+        """
+        self._idle()
+        budget = Budget(Limits() if limits is None else limits)
+        state = self._state()
+        if path not in state["nodes"] or state["nodes"][path]["status"] not in (
+                "pending", "unresolved"):
+            raise ValueError("alternative retry requires an unresolved leaf")
+        _, root = self._root(budget, max_replays)
+        ctx, _ = self._contexts(state, root, budget)[path]
+        ProofDiscovery(self.memory, ctx.conditional_graph, profile=ctx.profile).refresh()
+        with self.db:
+            self.db.execute("DELETE FROM case_research_alternative "
+                            "WHERE project=? AND path=? AND goal=?",
+                            (self.project, path, ctx.goal_id))
+        return self._refinement_event("alternative_retried", path=path,
+                                     conditional_goal=ctx.goal_id)
 
     def gap_snapshot(self,path="",*,limits=None,max_replays=1000):
         """Read-only diagnostics for one exact scoped node, not proof evidence."""
