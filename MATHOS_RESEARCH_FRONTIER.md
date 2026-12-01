@@ -4471,3 +4471,30 @@ unassessed. All five evaluation and both governance objectives have
 partial source evidence. Next prioritize R14 scalable proof storage,
 external solver adapters and distributed scheduling, then revisit
 the existing checked objectives against actual acceptance evidence.
+
+## Cycle 081 — indexed compatible scheduling (R14)
+
+Stack on provisional #664 head 0f2479f36e202d33ae430141161e5255d16dfbdb.
+Continue expansion without waiting for merges, as directed by the
+maintainer. The #653 pinned Mathlib run 46693401652 is still queued;
+10/11 observed workflows successful, repair unconfirmed.
+
+Adds opt-in IndexedResearch, compatible domain/profile SQLite expression
+indexes, separate queued and expired lease selection and global sequence
+FIFO. Preserves native task identity and central replay, atomic lease
+assignment, stale token fencing and existing record formats. Tests cover
+migration, compatible FIFO, lease recovery and concurrent local workers.
+Independent lightweight workflow runs tests and a synthetic scaling
+benchmark that records identity validation counts, single-claim wall
+time and logical SQLite page bytes. No benchmark has been executed
+locally. Expired selection may sort; index creation/maintenance cost
+and full proof storage scaling are not measured. Existing external
+SAT/RUP adapters and signed worker transport are unchanged; no multi-host
+fault testing or distributed consensus claim.
+
+R14 advances from not assessed to partial. Strict register 0 accepted,
+17 partial, 2 blocked, 8 not assessed. README remains 10/27. All
+17 originally unchecked objectives now have partial source evidence or
+external handoff preparation; this is not completion or verification.
+Continue expansion toward scalable proof storage and solver integration.
+No local tests, merge or main mutation.
