@@ -55,6 +55,8 @@ on:
       - 'mathos/research/operator_ideal.py'
       - 'mathos/research/persistent_operator_reduction.py'
       - 'formal/OperatorReduction.lean'
+      - 'formal/OperatorRefinement.lean'
+      - 'mathos/research/operator_refinement.py'
       - 'mathos/research/certified_convergence.py'
       - 'mathos/research/polynomial_analysis.py'
       - 'mathos/research/hilbert_operators.py'
@@ -731,6 +733,12 @@ jobs:
       - name: Replay abstract operator reduction completeness lemmas
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/OperatorReduction.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay concrete forward difference and reduction transition lemmas
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/OperatorRefinement.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 
