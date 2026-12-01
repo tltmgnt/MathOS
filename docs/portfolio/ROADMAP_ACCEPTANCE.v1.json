@@ -296,6 +296,24 @@
           "reference": "tests/test_symbolic_infinite.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/deterministic_regression.py",
+          "source_sha": "48eea6aaf3516b5d2e66c20993bf1255c7712253",
+          "scope": "24 visible deterministic examples across 21 registered operations; replay results pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_deterministic_regression.py",
+          "source_sha": "c67e959d432f4b6fc1016a70dcae6483c3b38e90",
+          "scope": "Deterministic regression and mismatch retention tests, not yet run."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DETERMINISTIC_REGRESSION.md",
+          "source_sha": "c30a36a16cde808cafee7403edbca19c194e6b48",
+          "scope": "Documented coverage and reproduction commands."
         }
       ],
       "review": null

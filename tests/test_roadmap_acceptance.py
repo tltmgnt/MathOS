@@ -21,6 +21,15 @@ class RoadmapAcceptanceTests(unittest.TestCase):
                          sum(mark for _, mark in readme_objectives(self.readme)))
         self.assertEqual(sum(report["acceptance_counts"].values()), report["objectives"])
         self.assertFalse(report["external_validation_performed"])
+        categories=report["categories"]
+        self.assertEqual(sum(c["total"] for c in categories.values()),report["objectives"])
+        self.assertEqual(sum(c["readme_checked"] for c in categories.values()),report["readme_checked"])
+        for category,c in categories.items():
+            self.assertEqual(sum(c["acceptance_counts"].values()),c["total"])
+            expected=[o["id"] for o in self.register["objectives"]
+                      if o["category"]==category and
+                      (not o["readme_checked"] or o["acceptance_status"]!="accepted")]
+            self.assertEqual(c["remaining_objectives"],expected)
 
     def test_missing_or_reordered_objective(self):
         broken = copy.deepcopy(self.register)

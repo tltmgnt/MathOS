@@ -52,6 +52,9 @@ def audit(readme, register, *, root=None):
     _require(isinstance(objectives, list) and len(objectives) == len(rows),
              "roadmap coverage mismatch")
     counts = dict.fromkeys(sorted(_STATUSES), 0)
+    categories = {k: {"total": 0, "readme_checked": 0,
+                      "acceptance_counts": dict.fromkeys(sorted(_STATUSES), 0),
+                      "remaining_objectives": []} for k in sorted(_CATEGORIES)}
     for index, (row, obj) in enumerate(zip(rows, objectives), 1):
         ident = f"R{index:02d}"
         _require(isinstance(obj, dict) and obj.get("id") == ident,
@@ -87,6 +90,12 @@ def audit(readme, register, *, root=None):
                          and e["source_sha"] == review["source_sha"] for e in evidence),
                      f"{ident}: missing category-specific evidence on reviewed SHA")
         counts[status] += 1
+        summary = categories[category]
+        summary["total"] += 1
+        summary["readme_checked"] += int(row[1])
+        summary["acceptance_counts"][status] += 1
+        if not row[1] or status != "accepted":
+            summary["remaining_objectives"].append(ident)
     integration = register.get("integration")
     _require(isinstance(integration, dict)
              and _nonempty(integration.get("observed_on"))
@@ -122,7 +131,8 @@ def audit(readme, register, *, root=None):
     complete = counts["accepted"] == len(rows) and not integration_open and not blockers
     return {"status": "structurally_consistent", "objectives": len(rows),
             "readme_checked": sum(mark for _, mark in rows),
-            "acceptance_counts": counts, "open_observed_prs": integration_open,
+            "acceptance_counts": counts, "categories": categories,
+            "open_observed_prs": integration_open,
             "recorded_blockers": blockers, "recorded_acceptance_complete": complete,
             "external_validation_performed": False}
 
