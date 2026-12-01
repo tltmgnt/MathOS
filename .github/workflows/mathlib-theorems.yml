@@ -363,6 +363,8 @@ on:
       - 'formal/AnalyticNumberTheory.lean'
       - 'docs/portfolio/ANALYTIC_NUMBER_THEORY.md'
       - 'mathos/memory/theorem_memory.py'
+      - 'mathos/research/evidence_contracts.py'
+      - 'tests/test_evidence_contracts.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -588,6 +590,10 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay versioned theorem evidence contracts
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_evidence_contracts.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
