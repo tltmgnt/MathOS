@@ -5,6 +5,7 @@ on:
       - 'scripts/resilience_cost_calibration.py'
       - 'scripts/source_resilience_benchmark.py'
       - 'scripts/validate_resilience_calibration.py'
+      - 'scripts/resilience_budget_stability.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/theorem_memory.py'
       - 'mathos/proof_analysis/**'
@@ -15,7 +16,7 @@ permissions:
 jobs:
   calibration:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -42,6 +43,13 @@ jobs:
             --commit "$(cat calibration-evidence/source-commit.txt)" \
             --lean-version "$(cat calibration-evidence/lean-version.txt)" \
             --output calibration-evidence/receipt.json
+      - name: Transfer frozen policy to smaller discovery-step allowances
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.resilience_budget_stability \
+            --reference calibration-evidence/report.json > calibration-evidence/budget-stability.json
+          python -c 'import json; r=json.load(open("calibration-evidence/budget-stability.json")); print("RESILIENCE_BUDGET_STABILITY " + json.dumps({**r, "results": [{k:v for k,v in row.items() if k != "observations"} for row in r["results"]]}, sort_keys=True))'
       - name: Preserve measurement evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
