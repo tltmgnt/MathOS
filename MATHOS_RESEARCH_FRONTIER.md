@@ -2038,3 +2038,55 @@ or empirical superiority claim. Next: audit paired observations, expand
 fixed source-derived cases with alternative valid replacement routes
 and freeze calibration/held-out policy split before adaptive selection.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 032 — Ω-REC-009b2g: replacement certificates and frozen policy
+
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641.
+#580 merged into main; #579 and #581 merged into research parents.
+#578 remains open and reported nonmergeable; its updated head passed
+13/13 observed workflows. #583 exact head
+21645c009611f6ad37bbeae5ad41a3a9789ca589 passed all five observed
+workflows; both dedicated jobs in 46580464134 successful. Stack on
+that verified head; no main or parent mutation. Integration still
+requires reconciliation of diverged research branches.
+
+Measured baseline from benchmark job 142413409406 JSON log (artifact
+15455305832, reported digest sha256:
+ac7d5cd715edb823a36fb1744f8043675f1ba5ee06e89745d3da32d3630a0df0).
+192 checks and 32 steps per phase. Preacquired all/delete: initial
+checker calls 113/159, edges 4/2; preserved leaves 0/1; recovery
+checker calls 96/80. Library all/delete: initial calls 131/164,
+edges 3/2, preserved leaves 1/1, recovery calls 23/23. All four
+initial proofs credited, zero recovery proofs. No denied checks or
+work charges in these runs. This is one authored fixture; no
+generalized efficiency or speed claim. Observations read from job
+log, artifact digest reported by GitHub, not independently hashed.
+
+Extend benchmark with predeclared numeral pairs and optional replacement
+certificate: exact same target, independently admitted distinct term
+recipe by explicit type ascription of the original reflexivity term.
+Admit and replay only after withdrawal, inside recovery allowance;
+no dependency on the withdrawn record. Same certificate in both arms.
+This is a controlled supplied alternative proof record, not automatic
+novel mathematical discovery or an independent mathematical method.
+Existing repair/retry/discovery must find and use the replacement.
+Default original benchmark remains unchanged.
+
+New case_strategy_selection freezes a digest-bound policy on calibration
+(11,13) before evaluation on (17,19) and (23,29). Equal mode, budgets,
+goal disjointness and paired clone identity checked; success requires
+exact replay within phase allowance. Predeclared ranking: recovery
+successes, initial successes, checker calls, measured work, preserved
+leaves, deterministic tie-break. Compare frozen policy to retrospective
+best on separate instances of the same authored scaffold, not a hidden
+or independent theorem corpus. Default selection experiment uses
+preacquired mode, 256 checks and 32 steps per phase. Two simulated
+regressions and one pinned-kernel replacement recovery method, plus
+CI JSON observations. No new Lean candidate. Fresh CI pending, no
+local execution or new measured recovery success claimed.
+
+Next: inspect new evidence; extend to structurally distinct source-derived
+case families and independently generated proof routes; design bounded
+reacquisition with alternative proof recipes, then reconcile integration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
