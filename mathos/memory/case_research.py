@@ -221,6 +221,133 @@ def proof_portfolio(context, *, limits=None, max_replays=1000, max_candidates=32
             "work_units": budget.work, "mathematical_certification": "NOT_CERTIFIED"}
 
 
+def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
+                           max_candidates=32, max_sources=64, max_routes=64):
+    """Attempt one genuinely new checked implication application.
+
+    Unlike first-proof search, continue with a proved goal. Search a bounded
+    deterministic prefix of stored source records and exact antecedent
+    proofs; no fresh assumptions, relabeling, or speculative admissions.
+    Rank candidates by projected withdrawal resilience, then surviving
+    minimum cut count and support size. This is a local one-step heuristic,
+    not exhaustive proof search. Every accepted route uses ordinary
+    immutable theorem composition and fresh kernel replay.
+    """
+    if not isinstance(context, ContextualDiscovery):
+        raise ValueError("expected contextual discovery")
+    if any(type(x) is not int or x < 1 for x in
+           (max_replays, max_candidates, max_sources, max_routes)):
+        raise ValueError("portfolio expansion bounds must be positive integers")
+    mem, profile = context.memory, context.profile
+    if mem.db.in_transaction:
+        raise ValueError("portfolio expansion requires no active transaction")
+    budget = Budget(Limits() if limits is None else limits)
+    goal = context.conditional_graph
+    claim = _contract(profile, goal)
+    report = {"goal": context.goal_id, "mathematical_certification": "NOT_CERTIFIED"}
+    admitted = None
+    try:
+        before = proof_portfolio(context, limits=budget.limits,
+                                 max_replays=max_replays, max_candidates=max_candidates)
+        budget.tick(before["work_units"])
+        old = list(before["supports"].values())
+        rho = before["minimum_withdrawal_count"]
+        cuts = before["minimal_withdrawal_sets"]
+        old_min = sum(len(w) == rho for w in cuts)
+        report.update(minimum_withdrawal_before=rho, routes_before=len(old))
+        if len(old) + len(before["excluded"]) >= min(max_candidates, max_replays):
+            raise ResourceLimitError("no space for an additional exact candidate")
+        rows = mem.db.execute(
+            "SELECT id FROM theorem_record WHERE profile=? ORDER BY id LIMIT ?",
+            (profile, max_sources + 1)).fetchall()
+        truncated = len(rows) > max_sources
+        ranked, scanned, routes = [], 0, 0
+        source_cache, argument_cache = {}, {}
+
+        def portfolio_for(graph, cache):
+            key = _contract(profile, graph)["id"]
+            if key not in cache:
+                p = proof_portfolio(ContextualDiscovery(mem, [], graph, profile=profile),
+                                    limits=budget.limits, max_replays=max_replays,
+                                    max_candidates=max_candidates)
+                budget.tick(p["work_units"])
+                cache[key] = p["supports"]
+            return cache[key]
+
+        for (source,) in rows[:max_sources]:
+            budget.tick()
+            scanned += 1
+            if mem.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?",
+                              (source,)).fetchone():
+                continue
+            record = mem._load(source)
+            graph = record["graph"]
+            budget.tick(len(graph["nodes"]))
+            top = graph["nodes"][graph["root"]]
+            if top["op"] != "arrow":
+                continue
+            consequent = subgraph(graph, top["right"])
+            if _contract(profile, consequent)["goal"] != claim["goal"]:
+                continue
+            source_support = portfolio_for(graph, source_cache).get(source)
+            if source_support is None:
+                continue
+            antecedent = subgraph(graph, top["left"])
+            arguments = portfolio_for(antecedent, argument_cache)
+            for argument, argument_support in sorted(arguments.items()):
+                if routes >= max_routes:
+                    truncated = True
+                    break
+                routes += 1
+                budget.tick(1 + len(source_support) + len(argument_support))
+                recipe = {"kind": "apply", "function": source, "arguments": [argument]}
+                rid = _digest({"version": "theorem-memory/v1", "profile": profile,
+                               "graph": goal, "recipe": recipe,
+                               "dependencies": list(dict.fromkeys([source, argument]))})
+                if mem.db.execute("SELECT 1 FROM theorem_record WHERE id=?",
+                                  (rid,)).fetchone():
+                    continue
+                support = sorted(set(source_support) | set(argument_support) | {rid})
+                predicted = withdrawal_cutsets(old + [support], limits=budget.limits)
+                budget.tick(predicted["work_units"])
+                n = predicted["minimum_withdrawal_count"]
+                m = sum(len(w) == n for w in predicted["minimal_withdrawal_sets"])
+                if (n, -m) <= (rho, -old_min):
+                    continue
+                ranked.append(((-n, m, len(support), rid), source, argument, rid, n))
+            if routes >= max_routes:
+                truncated = True
+                break
+        report.update(scanned_sources=scanned, considered_routes=routes,
+                      search_truncated=truncated)
+        if not ranked:
+            return {**report, "status": "no_improving_route", "work_units": budget.work}
+        _, source, argument, expected, predicted_rho = min(ranked)
+        admitted = mem.compose(goal, source, [argument], profile=profile)
+        if admitted != expected:
+            raise ValueError("unexpected composed record identity")
+        context._checked(admitted, goal)
+        after = proof_portfolio(context, limits=budget.limits,
+                                max_replays=max_replays, max_candidates=max_candidates)
+        budget.tick(after["work_units"])
+        if (admitted not in after["supports"] or
+                after["minimum_withdrawal_count"] != predicted_rho):
+            raise ValueError("portfolio prediction mismatch")
+        return {**report, "status": "portfolio_expanded", "proof": admitted,
+                "source": source, "argument": argument, "routes_after": len(after["supports"]),
+                "minimum_withdrawal_after": after["minimum_withdrawal_count"],
+                "minimum_cut_count_before": old_min,
+                "minimum_cut_count_after": sum(
+                    len(w) == predicted_rho for w in after["minimal_withdrawal_sets"]),
+                "work_units": budget.work}
+    except ResourceLimitError:
+        return {**report, "status": "deferred", "reason": "portfolio_expansion_limit",
+                "admitted_record": admitted}
+    except (ValueError, ReplayFailure):
+        return {**report, "status": "deferred", "reason": "portfolio_expansion_replay_unusable",
+                "admitted_record": admitted}
+
+
 def _join_term(parent, major, left, right, budget):
     """Closed combinator: major -> left -> right -> parent, in that order."""
     nodes = []

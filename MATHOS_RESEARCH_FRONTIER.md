@@ -2113,6 +2113,113 @@ resilience benchmarking, followed by integration audit.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
 
 
+## Cycle 033 — Ω-REC-009b2h: bounded proof portfolio expansion
+
+PR #584 exact head passed 8/8 observed workflows and merged
+into its research parent. PR #585 original head
+b3b21832cc70fdb7b0a68e2aca8000c642e690e4 passed 7/8;
+dedicated run 46581110875 failed at
+ContextualProofPlanning.lean:546 (unknown tactic by_contra).
+Corrected the parent proof using explicit Classical.byContradiction,
+commit 3bea80d6b583867c3ed65047fa2edaaee452eb12.
+Fresh verification run 46581499033 still running at audit.
+Stack new research on corrected provisional parent head.
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641;
+no direct main mutation.
+
+Proposition: if support family F is contained in G, every
+availability assignment after arbitrary withdrawal that covers F
+also covers G. Lean candidate
+portfolio_expansion_preserves_coverage. For fixed finite record
+supports, adding a route cannot reduce the minimum cardinality
+of a withdrawal hitting set. This is abstract coverage, not
+proof discovery completeness.
+
+Implementation: expand_proof_portfolio(context) searches even
+when the exact closed goal already has a checked proof. Enumerate
+a bounded deterministic prefix of stored same-profile records,
+identify implications with matching rendered consequent, and
+enumerate exact checked exportable antecedent records. Compute
+projected support from the transitive supports of both source
+and argument plus the predicted immutable composed record ID.
+Skip already stored recipes, never unquarantine, and prefer
+increase in minimum withdrawal cardinality, then reduction in
+the number of smallest cutsets, then smaller support and ID.
+Only compose one improving candidate per call using the existing
+memory kernel admission and fresh replay. Recompute exact
+portfolio and verify predicted withdrawal cardinality. Record
+before/after metrics, scanned sources, route count and truncation.
+No candidate improvement is not a negative theorem or evidence
+of global optimum. Repeated calls resume via admitted immutable
+record recipes; no separate persistent search cursor.
+
+Two new regression methods, simulated and pinned Lean: controlled
+fixture with initial reflexive theorem and two independently
+checked implication routes and antecedents. Expected resilience
+1 -> 2 -> 3, across restart; shared-dependency overlap zero;
+withdrawal of initial route leaves resilience 2. A source
+requiring unproved False must not be used. Candidate capacity
+defers without mutation. These are test expectations, not
+verified results or source-derived benchmark. One Lean candidate.
+No local execution claimed.
+
+Limits: one-step implication composition only; no fresh
+antecedent search, exhaustive proof generation or semantic
+independence guarantee. Source and route prefixes can truncate.
+Portfolio and cutset checks have separate bounds, not a global
+kernel work/time limit. Admission can commit before post-admission
+diagnostic failure; deferred report identifies any admitted record.
+No global optimization or cross-agenda transaction claim.
+Next: source-derived resilience evaluation and integration audit,
+then multi-step novelty-of-support search.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 034 — Ω-REC-009b2i: paired source-derived resilience benchmark
+
+PR #578 passed 13/13 workflows and merged into main, observed
+at a5dde854717b435872732df49b2ef2cba42ebe46. Main includes scoped
+refinement but not selective repair or proof portfolios. PR #585
+corrected head 3bea80d6b583867c3ed65047fa2edaaee452eb12 passed
+8/8 observed workflows and merged into its research parent.
+PR #587 original head failed run 46581771162 because "extends"
+is a reserved Lean identifier. The same log verifies the corrected
+portfolio_withdrawal_duality without sorryAx. Renamed parameter
+to extension, corrected commit df3c9599128bfd3d659657d72eeeb73a88de5e44;
+fresh dedicated run 46582074343 is in progress at audit. Stack
+on corrected provisional head; no direct main mutation.
+
+New scripts/source_resilience_benchmark.py reuses the four
+existing authored instances of Lean Init propositions with
+pinned upstream commit 410fab7284703f41660ca2454218dcca9b2ec896
+and inherited declaration/blob/line provenance. It adds an authored
+checked implication bridge and True antecedent to each baseline,
+not an upstream proof or independently sourced benchmark.
+Compare first_proof versus resilience_expansion on identical
+SQLite clones. The same case-aware first-proof search is used
+by each arm; only the expansion arm continues bounded search.
+Both arms receive the same checker call and measured-work caps
+using the existing Meter, including final portfolio replays and
+a withdrawal intervention on the first proof. Record initial,
+expanded and post-withdrawal exact portfolio metrics, failures,
+meter denials, expansion events and source manifest digest.
+Setup cost is outside both arm budgets; no total runtime cap
+or hidden theorem corpus claim. No source database mutation.
+
+Three regression methods: simulated paired evaluation of all
+four source instances, shared-check-budget failure preservation,
+and pinned Lean or_comm_forward paired smoke case. Actual test
+prints JSON observations in dedicated workflow. Workflow path
+filters and test invocation updated. Expected resilience increases
+for logical instances and survival after first-root withdrawal;
+arithmetic alternatives share arithmetic source records, so
+minimum withdrawal cardinality remains 1 despite extra route.
+Expectations only until CI passes; no local execution claimed.
+No new Lean theorem candidate; benchmark and correction focus.
+Next: verify exact heads, inspect actual benchmark observations,
+integrate research stack safely, then multi-step diversity search.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
 ## Cycle 035 — Ω-REC-009b2j: weighted proof portfolio withdrawal resilience
 
 Main observed at a5dde854717b435872732df49b2ef2cba42ebe46.

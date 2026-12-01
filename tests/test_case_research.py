@@ -5,7 +5,8 @@ import unittest
 from unittest.mock import patch
 
 from mathos.memory.case_research import (CaseResearch, aggregate_completion_families,
-                                         proof_portfolio, withdrawal_cutsets)
+                                         proof_portfolio, withdrawal_cutsets,
+                                         expand_proof_portfolio)
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
 from mathos.memory.proof_discovery import primitive
@@ -618,6 +619,64 @@ class CaseResearchTests(unittest.TestCase):
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
     def test_actual_proof_portfolio_lifecycle(self):
         self._portfolio_lifecycle()
+
+    def _portfolio_expansion_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory)/"portfolio_expansion.sqlite"
+            c, a = eq(71), eq(72)
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], c)
+                direct = mem.admit(c, {"kind": "term", "term": primitive(c, ctx.profile)})
+                t = mem.admit(TRUE, {"kind": "term", "term": primitive(TRUE, ctx.profile)})
+                p = mem.admit(a, {"kind": "term", "term": primitive(a, ctx.profile)})
+                bridges = {rule(mem, TRUE, 71), rule(mem, a, 71)}
+                false = {"nodes": [{"op": "const", "name": "False"}], "root": 0}
+                unavailable = rule(mem, false, 71)
+                self.assertEqual(proof_portfolio(ctx)["minimum_withdrawal_count"], 1)
+                dump = list(mem.db.iterdump())
+                self.assertEqual(expand_proof_portfolio(ctx, max_candidates=1)["status"],
+                                 "deferred")
+                self.assertEqual(list(mem.db.iterdump()), dump)
+                event = expand_proof_portfolio(ctx)
+                self.assertEqual(event["status"], "portfolio_expanded", event)
+                self.assertEqual((event["minimum_withdrawal_before"],
+                                  event["minimum_withdrawal_after"]), (1, 2))
+                self.assertIn(event["source"], bridges)
+                first = event["proof"]
+                self.assertIn(event["argument"], (t, p))
+                self.assertIn(event["source"], mem.replay(first)["record"]["dependencies"])
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], c)
+                event = expand_proof_portfolio(ctx)
+                self.assertEqual(event["status"], "portfolio_expanded", event)
+                self.assertEqual((event["minimum_withdrawal_before"],
+                                  event["minimum_withdrawal_after"]), (2, 3))
+                second = event["proof"]
+                self.assertNotEqual(first, second)
+                self.assertIn(event["source"], bridges)
+                self.assertNotEqual(event["source"], unavailable)
+                report = proof_portfolio(ctx)
+                self.assertEqual(set(report["supports"]), {direct, first, second})
+                self.assertTrue(all(pair["overlap_count"] == 0 for pair in report["pairs"]))
+                self.assertEqual(expand_proof_portfolio(ctx)["status"], "no_improving_route")
+                mem.quarantine(direct, "withdraw initial independent proof")
+                self.assertEqual(proof_portfolio(ctx)["minimum_withdrawal_count"], 2)
+                self.assertEqual(list(mem.exact_candidates(false)), [])
+                self.assertEqual(expand_proof_portfolio(ctx)["status"], "no_improving_route")
+            finally:
+                mem.close()
+
+    def test_simulated_portfolio_expansion_restart(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._portfolio_expansion_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_portfolio_expansion_restart(self):
+        self._portfolio_expansion_lifecycle()
 
 if __name__=="__main__":
     unittest.main()
