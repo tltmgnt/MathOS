@@ -49,12 +49,14 @@ class ProviderAdapter(BaseAdapter):
         raw=jwt.encode(claims,f.get("signing_key",f["key"]),algorithm="RS256",
                        headers={"kid":f.get("kid","fixture-key"),**f.get("headers",{})})
         response=Response()
-        response.status_code=200
+        response.status_code=f.get("status_code",200)
         response.url=request.url
         response.request=request
         response.headers["Content-Type"]="application/json"
+        if response.status_code==302:
+            response.headers["Location"]="https://attacker.example.invalid/token"
         response._content=json.dumps({"access_token":"synthetic-access","token_type":"Bearer",
-                                      "id_token":raw}).encode()
+                                      "id_token":raw,**f.get("extra_response",{})}).encode()
         return response
 
     def close(self):
@@ -165,3 +167,16 @@ def test_no_default_transport_and_transaction_ceiling(flow,monkeypatch):
     with pytest.raises(oidc.Rejected):
         f["core"].begin(secrets.token_urlsafe(32))
     assert f["calls"]==0
+
+
+@pytest.mark.parametrize("response",[
+    {"status_code":302},
+    {"extra_response":{"padding":"x"*oidc.RESPONSE_BYTES}}
+])
+def test_endpoint_response_denied_without_retry(flow,response):
+    flow.update(response)
+    with pytest.raises(oidc.Rejected):
+        finish(flow)
+    with pytest.raises(oidc.Rejected):
+        finish(flow)
+    assert flow["calls"]==1

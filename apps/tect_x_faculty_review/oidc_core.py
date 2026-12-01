@@ -33,6 +33,7 @@ VERSION="remetheon-oidc-core/v1"
 MAX_PENDING=32
 TRANSACTION_SECONDS=180
 TOKEN_BYTES=16384
+RESPONSE_BYTES=65536
 TOKEN_LIFETIME=600
 OPAQUE=re.compile(r"[A-Za-z0-9_-]{43}\Z")
 
@@ -93,6 +94,15 @@ class _Transaction:
     expires: float
 
 
+def _check_response(response, *args, **kwargs):
+    # Post-transport limit: the approved adapter must enforce streaming caps.
+    if (response.status_code!=200
+            or response.headers.get("Content-Type","").split(";",1)[0].strip().lower()!="application/json"
+            or len(response.content)>RESPONSE_BYTES):
+        raise Rejected("token endpoint response rejected")
+    return response
+
+
 class _DenyAdapter(BaseAdapter):
     def send(self,*args,**kwargs):
         raise Rejected("non-HTTPS transport disabled")
@@ -130,6 +140,7 @@ class Core:
                    token_endpoint_auth_method="client_secret_basic",
                    code_challenge_method="S256")
         client.trust_env=False
+        client.hooks["response"].append(_check_response)
         client.mount("http://",_DenyAdapter())
         try:
             adapter=self._transport_factory() if exchange else _DenyAdapter()
@@ -156,10 +167,10 @@ class Core:
         stamp=time.monotonic()
         with self._lock:
             self._pending={k:v for k,v in self._pending.items() if v.expires>stamp}
-            if len(self._pending)>=MAX_PENDING:
-                raise Rejected("transaction ceiling reached")
             # One outstanding transaction per browser binding.
             self._pending={k:v for k,v in self._pending.items() if v.browser_hash!=browser}
+            if len(self._pending)>=MAX_PENDING:
+                raise Rejected("transaction ceiling reached")
             self._pending[_hash(state)]=_Transaction(nonce,verifier,browser,stamp+TRANSACTION_SECONDS)
         return {"authorization_url":uri,"state":state,"expires_in":TRANSACTION_SECONDS,
                 "session_issued":False}

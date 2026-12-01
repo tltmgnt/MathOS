@@ -506,3 +506,8 @@ nonce, pinned issuer/key/assurance, current local account binding. Synthetic
 adapter and real RSA negative controls; no browser routes, sessions, live
 provider or MFA claim. Optional dependencies confined to existing faculty
 CI regression. See docs/portfolio/OIDC_CORE.md. No gate closure or spend.
+
+Cycle XXII update: #572 merged by repository activity at ae0c1fc2cb82c1d0d4b57c0072af0f1434c08ea0;
+its merge tree is identical to the original federation head. Reconciled this
+candidate to current main, added response-status/content-type/size rejection
+and corresponding negative controls. No independent approval inferred.

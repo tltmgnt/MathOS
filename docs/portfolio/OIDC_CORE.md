@@ -1,6 +1,6 @@
 # OIDC relying-party core — unwired candidate
 
-Stacked on federation preparation #572. The default application, local
+Built on federation preparation #572; reconciled to main after its merge. The default application, local
 password authentication and project authorization are unchanged. No OIDC
 HTTP routes, browser cookie handling, session issuance or real provider
 registration is introduced. This module is not a login service.
@@ -27,7 +27,8 @@ the authorization-URL-only path mounts denial adapters. The code uses the
 library's client_secret_basic and PKCE code exchange with a five-second
 request timeout, no redirects and environment proxies disabled. The provided
 adapter must enforce response-size limits and trustworthy HTTPS itself;
-the core bounds ID/access token fields only after the exchange. It is not
+the core bounds JSON response and ID/access token fields only after the
+transport has returned; rejects non-200 and non-JSON responses. It is not
 a production HTTP transport.
 
 One process holds at most 32 login transactions for 180 seconds; one
