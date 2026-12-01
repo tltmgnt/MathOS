@@ -2281,3 +2281,48 @@ Next: inspect actual benchmark measurements, fix any failures
 and reconcile verified stack integration; compare multi-step
 and one-step strategies under paired resource budgets.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 038 — Ω-REC-009b2m: Pareto-layer antecedent allocation
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#590 recovery integration passed 13/13 observed workflows and merged
+into main. #593 weighted withdrawal diagnostics passed 6/6 and
+merged into its research parent. #592 multistep discovery passed
+6/6, dedicated 46582756583, and merged into its research parent.
+Stack on exact verified #592 head 2eed255813565ec4fd867db1c2cb9ddcbe3020dc.
+#598 exact portfolio Pareto optimization and updated #596 weighted
+expansion still pending CI. #597 parallel adaptive scheduling uses
+attempt counts; this independent sibling uses finite nondomination
+layers and per-call round-robin allocation. Reconcile before merging.
+
+For each existing per-antecedent representative implication source
+(selected by the previous ranking), use three optimistic objectives:
+maximize number of current minimum withdrawal cuts avoided by source
+support; minimize source support size; minimize antecedent graph node
+count. This does not model all possible sources, actual antecedent
+support, weighted cut costs or measured verification expense.
+Compute strict-dominance DAG, peel successive nondominated layers,
+retain objective ties, use deterministic order. Bounded comparisons
+and edges; no partial layer result on exhaustion.
+
+Opt-in antecedent_policy="pareto" in existing multistep expansion.
+Within a layer, allocate one durable ProofDiscovery step per active
+candidate each round; remove unresolved candidates, defer on replay
+deferral, stop at first acquired antecedent and re-enter existing
+checked expansion gate. Lower layers are attempted only when earlier
+layers exhaust; global cross-call fairness is not guaranteed and
+the cursor is not persisted. Discovery state itself remains durable.
+Sequential default and kernel admission unchanged. The total
+discovery step count is bounded per call, not total kernel work.
+
+Four regression methods: direct peeling oracle for 495 multisets of
+up to four vectors from eight binary objective combinations (including
+empty), deterministic input reversal, bound/validation failure,
+simulated and pinned Lean round-robin two-antecedent restart with
+fresh checked expansion and original root withdrawal. Expected
+assertions, not measured outcomes. Fresh CI pending; no local
+execution or new Lean theorem claim. Next: audit competing policies
+and build a matched Pareto allocation benchmark with actual checker
+and work meters, then reconcile integration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
