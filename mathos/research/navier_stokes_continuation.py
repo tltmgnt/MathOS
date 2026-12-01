@@ -153,6 +153,45 @@ def verify_small_data(initial,viscosity,order,radius,c):
         return False
 
 
+def continuation_audit(initial, viscosity, order, radius, data_scope):
+    """Audit the zero-centered Wiener contraction route at time zero.
+
+    For arbitrary data the supplied initial field is a replayable example,
+    never evidence for a uniform initial norm bound.
+    """
+    if data_scope not in ("supplied_initial", "arbitrary_mean_zero"):
+        raise ValueError("unknown initial-data scope")
+    sample = small_data(initial, viscosity, order, radius)
+    bound = sample["bound"]
+    radius_value = unpack(bound["radius"])
+    invariant = unpack(bound["image_bound"]) <= radius_value
+    contracts = unpack(bound["contraction_factor"]) < 1
+    has_norm = data_scope == "supplied_initial"
+    steps = []
+
+    def record(name, requires, statement, justified):
+        steps.append({"id": name, "requires": requires, "statement": statement,
+                      "status": "discharged" if justified else "open"})
+
+    record("initial_norm", [], "The initial Wiener norm is at most M.", has_norm)
+    record("invariant_ball", ["initial_norm"], "M + K B² ≤ B",
+           has_norm and invariant)
+    record("strict_contraction", [], "2 K B < 1", contracts)
+    record("global_tail", ["invariant_ball", "strict_contraction"],
+           "For every t ≥ 0 the mild solution satisfies ||u(t)||_s ≤ B exp(-νt/2).",
+           has_norm and invariant and contracts)
+    first_gap = next((s["id"] for s in steps if s["status"] == "open"), None)
+    return {"version": "ns-continuation-audit/v1", "data_scope": data_scope,
+            "setting": "unforced real solenoidal mean-zero fields on the periodic 3-torus",
+            "target": steps[-1]["statement"], "horizon": "infinite",
+            "cutoff_dependence": "K = 18/ν is independent of the Fourier cutoff",
+            "analytic_dependencies": ["weighted Wiener semigroup estimate",
+                                      "completeness", "Banach fixed-point theorem"],
+            "sample": sample, "steps": steps, "first_gap": first_gap,
+            "status": "unresolved" if first_gap else "global_mild_solution",
+            "arbitrary_data_global_regularity": "open"}
+
+
 def global_from_chain(initial,viscosity,order,steps,certificate,radius):
     """Attach an infinite tail only to a replayed successful finite chain."""
     if not verify_chain(initial,viscosity,order,steps,certificate) or certificate["status"]!="covered":
@@ -164,6 +203,36 @@ def global_from_chain(initial,viscosity,order,steps,certificate,radius):
     M=local._bound(f,1,order)+unpack(certificate["endpoint_error"])
     return {"version":"ns-continuation-global/v1","chain":certificate,
             "tail":_global_bound(M,nu,B,order)}
+
+
+def chain_tail_audit(initial, viscosity, order, steps, radius):
+    """Locate the first failed sufficient condition on a supplied trajectory."""
+    if rational(radius) <= 0:
+        raise ValueError("positive tail radius required")
+    prefix = chain(initial, viscosity, order, steps)
+    report = {"version": "ns-chain-tail-audit/v1", "chain": prefix,
+              "tail_start": None, "tail": None, "status": "unresolved",
+              "first_gap": None, "arbitrary_data_global_regularity": "open"}
+    if prefix["status"] != "covered":
+        failed = prefix["steps"][-1]
+        index = failed["index"]
+        cert = failed["certificate"]
+        condition = ("invariant_ball" if unpack(cert["robust_image"]) >
+                     rational(steps[index]["radius"]) else "strict_contraction")
+        report["first_gap"] = {"stage": "slab", "index": index, "condition": condition}
+        return report
+    if (ns._K0, 0) in local._initial(initial):
+        report["first_gap"] = {"stage": "tail", "condition": "mean_zero"}
+        return report
+    tail = global_from_chain(initial, viscosity, order, steps, prefix, radius)["tail"]
+    report["tail"] = tail
+    if tail["status"] == "global_mild_solution":
+        report.update(status=tail["status"], tail_start=prefix["covered_until"])
+    else:
+        condition = ("invariant_ball" if unpack(tail["image_bound"]) >
+                     unpack(tail["radius"]) else "strict_contraction")
+        report["first_gap"] = {"stage": "tail", "condition": condition}
+    return report
 
 
 def verify_global_from_chain(initial,viscosity,order,steps,certificate,radius,c):

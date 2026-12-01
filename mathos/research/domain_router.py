@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from mathos.memory.theorem_memory import _json, _digest
 from mathos.research import (
+    navier_stokes_continuation as continuation,
     pnp_circuit_engine as circuit, riemann_engine as zeta,
     navier_stokes_engine as fluid, bsd_engine as elliptic,
     rational_ideals as ideals, rational_cohomology as coh,
@@ -63,6 +64,16 @@ def _verify_fluid(modes,rows,nu,orders,c):
     return c["orders"]==orders and fluid.verify(modes,rows,nu,c)
 
 
+def _verify_continuation_audit(initial, viscosity, order, radius, data_scope, candidate):
+    expected = continuation.continuation_audit(initial, viscosity, order, radius, data_scope)
+    return _json(candidate) == _json(expected)
+
+
+def _verify_chain_tail(initial, viscosity, order, steps, radius, candidate):
+    expected = continuation.chain_tail_audit(initial, viscosity, order, steps, radius)
+    return _json(candidate) == _json(expected)
+
+
 def _transform(facets,moves,target):
     c=topo.transform(facets,moves)
     if not topo.verify_transform(facets,target,c):
@@ -90,6 +101,12 @@ _ROUTES={
                            circuit.verify_algebraic,lambda c:c["bounds"]),
     "zeta.enclosure":Route("riemann",("sigma","t","terms","bits","method"),_zeta,_verify_zeta,_status),
     "prime.count":Route("riemann",("n",),zeta.prime_count,zeta.verify_prime_count,lambda c:c["count"]),
+    "fluid.chain_tail_audit":Route("navier_stokes",("initial","viscosity","order","steps","radius"),
+                                  continuation.chain_tail_audit,_verify_chain_tail,_status),
+    "fluid.continuation_audit":Route("navier_stokes",
+                                    ("initial","viscosity","order","radius","data_scope"),
+                                    continuation.continuation_audit,
+                                    _verify_continuation_audit,_status),
     "fluid.instantaneous":Route("navier_stokes",("modes","rows","viscosity","orders"),
                                 _fluid,_verify_fluid,_status),
     "elliptic.scalar":Route("bsd",("curve","n","point"),elliptic.scalar_certificate,
