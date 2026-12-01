@@ -334,5 +334,117 @@ class CaseResearchTests(unittest.TestCase):
         with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
             self.assertEqual(self._dependency_comparison("delete", trials=0), (6, 0))
 
+
+    def test_repair_transitive_quarantine_and_preserve_sibling(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            with tempfile.TemporaryDirectory() as directory:
+                db = Path(directory)/"repair.sqlite"
+                p, r, c, noise = (eq(n) for n in (11, 12, 13, 99))
+                major = binary("or", binary("arrow", p, c), binary("arrow", r, c))
+                mem = TheoremMemory(db)
+                try:
+                    agenda = CaseResearch(ContextualDiscovery(mem, [major], c))
+                    for expected in ("split", "branch_unresolved", "branch_unresolved"):
+                        self.assertEqual(agenda.step_refine()["status"], expected)
+                    sources = []
+                    for graph in (p, r, noise):
+                        rid = mem.admit(graph, {"kind": "term",
+                                                "term": primitive(graph, agenda.context.profile)},
+                                        profile=agenda.context.profile)
+                        sources.append(rid)
+                        with mem.db:
+                            mem.db.execute("INSERT INTO case_research_acquisition VALUES(?,?,?,?,?)",
+                                           (agenda.project, agenda._obligation_key(graph),
+                                            _json(graph), "checked", rid))
+                    for side in ("L", "R"):
+                        result = agenda.step_refine(dependency_policy="delete")
+                        self.assertEqual((result["status"], result["path"]),
+                                         ("branch_refined", side), result)
+                    self.assertEqual(agenda.step_refine()["status"], "joined")
+                    self.assertEqual(agenda.step_refine()["status"], "kernel_checked")
+                    before = agenda._state()
+                    mem.quarantine(sources[2], "unused acquisition")
+                    dump = list(mem.db.iterdump())
+                    self.assertEqual(agenda.repair_quarantine(max_dependency_visits=1)["status"],
+                                     "deferred")
+                    self.assertEqual(list(mem.db.iterdump()), dump)
+                    result = agenda.repair_quarantine()
+                    self.assertEqual(result["status"], "repaired", result)
+                    self.assertEqual(result["reopened"], [])
+                    self.assertFalse(result["final_cleared"])
+                    self.assertEqual(agenda._state(), before)
+                    self.assertEqual(agenda.refinement_snapshot()["acquisition_statuses"]
+                                     [agenda._obligation_key(noise)], "deferred")
+                    self.assertEqual(agenda.repair_quarantine()["status"], "unchanged")
+                    mem.quarantine(sources[0], "left acquisition")
+                    result = agenda.repair_quarantine()
+                    self.assertEqual(result["status"], "repaired", result)
+                    self.assertEqual(result["reopened"], ["", "L"])
+                    self.assertTrue(result["final_cleared"])
+                    self.assertEqual(agenda._state()["nodes"]["R"], before["nodes"]["R"])
+                    self.assertEqual(agenda._state()["nodes"]["L"]["status"], "unresolved")
+                    self.assertEqual(agenda._state()["nodes"][""]["status"], "split")
+                    self.assertIsNone(agenda._state()["final"])
+                    with self.assertRaises(ValueError):
+                        mem.replay(before["final"])
+                    self.assertIsNotNone(mem.replay(before["nodes"]["R"]["proof"])["term"])
+                    saved = agenda._state()
+                finally:
+                    mem.close()
+                mem = TheoremMemory(db)
+                try:
+                    agenda = CaseResearch(ContextualDiscovery(mem, [major], c))
+                    self.assertEqual(agenda._state(), saved)
+                    self.assertEqual(agenda.repair_quarantine()["status"], "unchanged")
+                    self.assertEqual(set(agenda.refinement_snapshot()["branch_families"]), {"L"})
+                    self.assertEqual(agenda.retry_obligation(agenda._obligation_key(p))["status"],
+                                     "acquisition_retried")
+                    self.assertEqual(agenda._state(), saved)
+                finally:
+                    mem.close()
+
+    def test_repair_quarantined_major_discards_only_checkpoint_subtree(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            mem = TheoremMemory(":memory:")
+            try:
+                a, b = eq(1), eq(2)
+                agenda = CaseResearch(ContextualDiscovery(
+                    mem, [binary("or", a, b)], binary("or", b, a)))
+                for expected in ("split", "branch_checked", "branch_checked",
+                                 "joined", "kernel_checked"):
+                    self.assertEqual(agenda.step()["status"], expected)
+                before = agenda._state()
+                mem.quarantine(before["nodes"][""]["major_proof"], "withdraw major")
+                result = agenda.repair_quarantine()
+                self.assertEqual(result["status"], "repaired", result)
+                self.assertEqual(result["discarded_paths"], ["L", "R"])
+                self.assertEqual(agenda._state(), {"nodes": {"": {"status": "pending"}},
+                                                   "final": None})
+                for side in ("L", "R"):
+                    self.assertIsNotNone(mem.replay(before["nodes"][side]["proof"])["term"])
+            finally:
+                mem.close()
+
+    def test_repair_blocks_immutable_source_and_unexplained_replay_error(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            mem = TheoremMemory(":memory:")
+            try:
+                a, b, c = (eq(n) for n in (1, 2, 3))
+                bridge = rule(mem, TRUE, 3)
+                agenda = CaseResearch(ContextualDiscovery(
+                    mem, [binary("arrow", c, binary("or", a, b))],
+                    binary("or", b, a)), records=[bridge])
+                self.assertEqual(agenda.step()["status"], "split")
+                dump = list(mem.db.iterdump())
+                with patch.object(mem, "replay", side_effect=ValueError("unexplained failure")):
+                    self.assertEqual(agenda.repair_quarantine()["status"], "deferred")
+                self.assertEqual(list(mem.db.iterdump()), dump)
+                mem.quarantine(bridge, "immutable source withdrawn")
+                dump = list(mem.db.iterdump())
+                self.assertEqual(agenda.repair_quarantine()["status"], "blocked")
+                self.assertEqual(list(mem.db.iterdump()), dump)
+            finally:
+                mem.close()
+
 if __name__=="__main__":
     unittest.main()
