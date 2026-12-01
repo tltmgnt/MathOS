@@ -725,5 +725,63 @@ class CaseResearchTests(unittest.TestCase):
     def test_actual_multistep_portfolio_restart(self):
         self._multistep_portfolio_lifecycle()
 
+    def _allocation_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory)/"allocation.sqlite"
+            target, a, b, c, d = (eq(n) for n in (101, 102, 103, 104, 105))
+            premises = (binary("and", a, b), binary("and", c, d))
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], target)
+                direct = mem.admit(target, {"kind": "term", "term": primitive(target, ctx.profile)})
+                sources = {rule(mem, p, 101) for p in premises}
+                self.assertEqual(proof_portfolio(ctx)["minimum_withdrawal_count"], 1)
+                event = expand_proof_portfolio_multistep(
+                    ctx, allocation_policy="adaptive", max_discovery_steps=1)
+                self.assertEqual(event["status"], "antecedent_step_limit", event)
+                first = event["antecedent_search"][0]
+                self.assertEqual(first["allocation_attempt"], 1)
+                self.assertIn(first["source"], sources)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], target)
+                event = expand_proof_portfolio_multistep(
+                    ctx, allocation_policy="adaptive", max_discovery_steps=1)
+                self.assertEqual(event["status"], "antecedent_step_limit", event)
+                second = event["antecedent_search"][0]
+                self.assertNotEqual(second["antecedent"], first["antecedent"])
+                self.assertEqual(second["allocation_attempt"], 1)
+                rows = mem.db.execute("SELECT attempts FROM portfolio_allocation "
+                                      "WHERE target=?", (ctx.goal_id,)).fetchall()
+                self.assertEqual(sorted(rows), [(1,), (1,)])
+                event = expand_proof_portfolio_multistep(
+                    ctx, allocation_policy="adaptive", max_discovery_steps=16)
+                self.assertEqual(event["status"], "portfolio_expanded", event)
+                self.assertEqual(event["minimum_withdrawal_after"], 2)
+                self.assertLessEqual(len(event["antecedent_search"]), 16)
+                mem.quarantine(direct, "withdraw initial route")
+                self.assertEqual(proof_portfolio(ctx)["preferred_proof"], event["proof"])
+            finally:
+                mem.close()
+
+    def test_simulated_adaptive_allocation_restart(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._allocation_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_adaptive_allocation_restart(self):
+        self._allocation_lifecycle()
+
+    def test_adaptive_allocation_rejects_unknown_policy(self):
+        mem = TheoremMemory(":memory:")
+        try:
+            ctx = ContextualDiscovery(mem, [], eq(101))
+            with self.assertRaises(ValueError):
+                expand_proof_portfolio_multistep(ctx, allocation_policy="unknown")
+        finally:
+            mem.close()
+
 if __name__=="__main__":
     unittest.main()

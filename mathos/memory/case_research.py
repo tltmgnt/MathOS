@@ -6,6 +6,7 @@ local single-writer scheduling state, not theorem evidence or authorization.
 """
 import json
 from itertools import islice
+from fractions import Fraction
 
 from mathos.memory.context_gap_analysis import context_gaps
 from mathos.memory.contextual_composition import _forward_term, prove_with_records
@@ -350,7 +351,8 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
 
 def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                                      max_candidates=32, max_sources=64,
-                                     max_routes=64, max_discovery_steps=8):
+                                     max_routes=64, max_discovery_steps=8,
+                                     allocation_policy="sequential"):
     """Extend a proved goal through bounded discovery of missing antecedents.
 
     First try the existing one-step expansion. If it has no improving route,
@@ -360,12 +362,17 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
     Only the existing exact portfolio expansion can accept the final route.
     Search stages have separate bounds; this is not a total kernel allowance.
     Durable closed-goal discovery state resumes across calls/restarts.
+    Optional adaptive allocation takes one step per selection, using exact
+    rational optimistic benefit / (1 + recorded steps), and a persistent
+    per-target/antecedent attempt count. This is a scheduling heuristic.
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected contextual discovery")
     if any(type(x) is not int or x < 1 for x in (
             max_replays, max_candidates, max_sources, max_routes, max_discovery_steps)):
         raise ValueError("multistep bounds must be positive integers")
+    if allocation_policy not in ("sequential", "adaptive"):
+        raise ValueError("unknown antecedent allocation policy")
     options = {"limits": limits, "max_replays": max_replays,
                "max_candidates": max_candidates, "max_sources": max_sources,
                "max_routes": max_routes}
@@ -378,7 +385,8 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
     goal = context.conditional_graph
     claim = _contract(profile, goal)
     base = {"goal": context.goal_id, "mathematical_certification": "NOT_CERTIFIED",
-            "initial_expansion": first, "antecedent_search": events}
+            "initial_expansion": first, "antecedent_search": events,
+            "allocation_policy": allocation_policy}
     try:
         report = proof_portfolio(context, limits=budget.limits, max_replays=max_replays,
                                  max_candidates=max_candidates)
@@ -433,27 +441,65 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                 ranked[key] = (priority, antecedent)
 
         base["promising_missing_antecedents"] = len(ranked)
-        for priority, graph in sorted(ranked.values(), key=lambda x: x[0]):
-            if len(events) >= max_discovery_steps:
+        if allocation_policy == "adaptive":
+            # Scheduler metadata is not mathematical evidence. Persist counts
+            # only after a discovery operation returns, independent of proof
+            # admission. Single-writer memory as elsewhere in this module.
+            mem.db.execute("""CREATE TABLE IF NOT EXISTS portfolio_allocation(
+                target TEXT NOT NULL, antecedent TEXT NOT NULL,
+                attempts INTEGER NOT NULL,
+                PRIMARY KEY(target, antecedent))""")
+            mem.db.commit()
+        attempts = {}
+        for key in ranked:
+            count = 0
+            if allocation_policy == "adaptive":
+                row = mem.db.execute(
+                    "SELECT attempts FROM portfolio_allocation "
+                    "WHERE target=? AND antecedent=?", (context.goal_id, key)).fetchone()
+                if row is not None:
+                    count = row[0]
+                if type(count) is not int or count < 0:
+                    raise ValueError("invalid allocation counter")
+            attempts[key] = count
+        exhausted = set()
+        while len(events) < max_discovery_steps:
+            remaining = [key for key in ranked if key not in exhausted]
+            if not remaining:
                 break
+
+            def rank_key(key):
+                priority = ranked[key][0]
+                if allocation_policy == "adaptive":
+                    return (-Fraction(-priority[0], 1 + attempts[key]),
+                            attempts[key], *priority)
+                return priority
+
+            budget.tick(len(remaining))
+            key = min(remaining, key=rank_key)
+            priority, graph = ranked[key]
             plan = ProofDiscovery(mem, graph, profile=profile)
-            # No local hypotheses and no special admission path.
-            while len(events) < max_discovery_steps:
-                budget.tick()
-                event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
-                events.append({"antecedent": plan.root, "source": priority[2],
-                               "optimistic_cuts_avoided": -priority[0], **event})
-                if event["status"] in ("proved", "proved_goal") and event["goal"] == plan.root:
-                    ContextualDiscovery(mem, [], graph, profile=profile)._checked(event["proof"], graph)
-                    # The actual antecedent's dependencies may negate the
-                    # optimistic estimate. Recompute and use the existing gate.
-                    result = expand_proof_portfolio(context, **options)
-                    return {**base, **result, "antecedent_search": events,
-                            "acquired_antecedent": event["proof"]}
-                if event["status"] == "deferred":
-                    return {**base, "status": "deferred", "reason": "antecedent_search_deferred"}
-                if event["status"] == "unresolved":
-                    break
+            budget.tick()
+            event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
+            attempts[key] += 1
+            if allocation_policy == "adaptive":
+                with mem.db:
+                    mem.db.execute(
+                        "INSERT INTO portfolio_allocation VALUES(?,?,?) "
+                        "ON CONFLICT(target,antecedent) DO UPDATE SET attempts=excluded.attempts",
+                        (context.goal_id, key, attempts[key]))
+            events.append({"antecedent": plan.root, "source": priority[2],
+                           "optimistic_cuts_avoided": -priority[0],
+                           "allocation_attempt": attempts[key], **event})
+            if event["status"] in ("proved", "proved_goal") and event["goal"] == plan.root:
+                ContextualDiscovery(mem, [], graph, profile=profile)._checked(event["proof"], graph)
+                result = expand_proof_portfolio(context, **options)
+                return {**base, **result, "antecedent_search": events,
+                        "acquired_antecedent": event["proof"]}
+            if event["status"] == "deferred":
+                return {**base, "status": "deferred", "reason": "antecedent_search_deferred"}
+            if event["status"] == "unresolved":
+                exhausted.add(key)
         return {**base, "status": ("antecedent_step_limit" if len(events) >= max_discovery_steps
                                   else "no_promising_missing_antecedent"),
                 "work_units": budget.work}
