@@ -4972,3 +4972,18 @@ skip and pass exits. No actual native/kernel execution claimed.
 25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
 No merge or main mutation. Next Ω-106: exact-head regression
 evidence triage, prioritize actual native failures and proof replay.
+
+## Cycle 106 — exact polynomial oracle regression
+
+Stack on provisional #689 head 7a181d61bad70bb14b92da6b9b2e5b4ffe94b46e.
+All 13 observed workflows queued, focused replay 46723724785 no artifacts.
+Local checkout DNS blocked. Extract independent polynomial oracle and
+reject malformed dimensions, canonical encoding, bridge/closure shape
+and invalid operator order. Eight isolated exact arithmetic tests
+passed on Python 3.13.5 with matching committed blob hashes; seven
+native identity kinds exercised by hand-built fixtures. Integrated
+audit and evaluation use the new oracle; integration not executed.
+No native discovery or Lean success, external validation, acceptance
+promotion or merge. 25 partial, 2 blocked, 0 accepted; README 10/27.
+Next Ω-107: native arithmetic and discovery regression, or actual
+focused CI failure triage when evidence is available.
