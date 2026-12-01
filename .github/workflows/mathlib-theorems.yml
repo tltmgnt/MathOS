@@ -234,6 +234,7 @@ on:
       - 'docs/portfolio/NS_CONCENTRATION.md'
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
+      - 'mathos/research/ns_certificate_lean.py'
       - 'formal/NSContinuation.lean'
       - 'docs/portfolio/NS_CONTINUATION.md'
       - 'tests/test_navier_stokes_continuum.py'
@@ -757,6 +758,15 @@ jobs:
           CONTRACT="$GITHUB_WORKSPACE/formal/NSContinuation.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
+
+      - name: Replay a generated small-data scalar certificate
+        run: |
+          set -eo pipefail
+          contract="$RUNNER_TEMP/SmallDataReplay.lean"
+          python -m mathos.research.ns_certificate_lean "$contract"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean -DwarningAsError=true "$contract" | tee "$RUNNER_TEMP/small-data-axioms.log"
+          if grep -q sorryAx "$RUNNER_TEMP/small-data-axioms.log"; then exit 1; fi
 
       - name: Replay infinite topology and invariant transport contracts
         run: |

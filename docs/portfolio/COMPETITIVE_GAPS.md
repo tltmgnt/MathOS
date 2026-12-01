@@ -125,3 +125,25 @@ model version, independently curate complete native benchmark mappings, run
 resource-isolated repeated trials, and create independent review/acceptance
 mechanisms for the remaining gates. Engineering acceptance does not substitute
 for external scientific validation.
+
+### Reproduce the release, scalar refinement and proof-review checks
+
+From a checkout of the selected release, an operator with Actions write access
+can run `python -m mathos.research.dispatch_release_checks RELEASE_SHA`.
+This requests missing workflow runs after checking the current main head.
+Admission still requires completed runs on the exact SHA via
+`python -m mathos.research.release_evidence RELEASE_SHA`.
+
+Generate the replayed Wiener certificate with
+`python -m mathos.research.ns_certificate_lean /tmp/SmallDataReplay.lean`.
+Run `lake env lean /tmp/SmallDataReplay.lean` from the pinned Mathlib checkout.
+The generated proposition binds the actual norm, ball radius, viscosity and
+decay estimate. The analytic continuation implication and the norm bound
+are explicit hypotheses. A second theorem shows that removing the bound
+invalidates universal ball invariance.
+
+Run `python -m mathos.proof_review_benchmark` to score shared open
+dependencies on five frozen, project-authored graphs against a direct-input
+comparator. Cases were authored separately from the existing analyzer and
+include alternative and closed routes. The score measures structured graph
+reasoning. Expert adjudication and a blinded human review study remain open.

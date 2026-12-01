@@ -1,0 +1,173 @@
+[
+  {
+    "id": "shared-tail",
+    "graph": {
+      "local": {
+        "state": "open"
+      },
+      "tail": {
+        "state": "derived",
+        "routes": [
+          [
+            "size",
+            "decay"
+          ]
+        ]
+      },
+      "direct": {
+        "state": "open"
+      },
+      "size": {
+        "state": "open"
+      },
+      "decay": {
+        "state": "established_external"
+      },
+      "goal": {
+        "state": "derived",
+        "routes": [
+          [
+            "local",
+            "tail"
+          ],
+          [
+            "direct",
+            "tail"
+          ]
+        ]
+      }
+    },
+    "target": "goal",
+    "expected_shared": [
+      "size"
+    ]
+  },
+  {
+    "id": "alternative-witnesses",
+    "graph": {
+      "cycle": {
+        "state": "open"
+      },
+      "comparison": {
+        "state": "open"
+      },
+      "period": {
+        "state": "open"
+      },
+      "goal": {
+        "state": "derived",
+        "routes": [
+          [
+            "cycle"
+          ],
+          [
+            "comparison",
+            "period"
+          ]
+        ]
+      }
+    },
+    "target": "goal",
+    "expected_shared": []
+  },
+  {
+    "id": "nested-transfer",
+    "graph": {
+      "bound": {
+        "state": "established_external"
+      },
+      "transport": {
+        "state": "derived",
+        "routes": [
+          [
+            "source",
+            "map"
+          ],
+          [
+            "source",
+            "equivalence"
+          ]
+        ]
+      },
+      "source": {
+        "state": "open"
+      },
+      "map": {
+        "state": "open"
+      },
+      "equivalence": {
+        "state": "open"
+      },
+      "goal": {
+        "state": "derived",
+        "routes": [
+          [
+            "bound",
+            "transport"
+          ]
+        ]
+      }
+    },
+    "target": "goal",
+    "expected_shared": [
+      "source"
+    ]
+  },
+  {
+    "id": "closed-route",
+    "graph": {
+      "known": {
+        "state": "established_external"
+      },
+      "estimate": {
+        "state": "open"
+      },
+      "regularity": {
+        "state": "open"
+      },
+      "goal": {
+        "state": "derived",
+        "routes": [
+          [
+            "known"
+          ],
+          [
+            "estimate",
+            "regularity"
+          ]
+        ]
+      }
+    },
+    "target": "goal",
+    "expected_shared": []
+  },
+  {
+    "id": "joint-conditions",
+    "graph": {
+      "domain": {
+        "state": "open"
+      },
+      "uniform": {
+        "state": "open"
+      },
+      "passage": {
+        "state": "established_external"
+      },
+      "goal": {
+        "state": "derived",
+        "routes": [
+          [
+            "domain",
+            "uniform",
+            "passage"
+          ]
+        ]
+      }
+    },
+    "target": "goal",
+    "expected_shared": [
+      "domain",
+      "uniform"
+    ]
+  }
+]
