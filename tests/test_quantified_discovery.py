@@ -447,5 +447,128 @@ class PersistentSpecializationTests(unittest.TestCase):
         self._lifecycle()
 
 
+
+class ScopedProofFrontierTests(unittest.TestCase):
+    def test_open_substitution_avoids_capture(self):
+        from mathos.memory.scoped_discovery import substitute_open
+        from mathos.memory.theorem_schema import alpha_equal
+        # Substitute free v1 with free v2 under a lambda binding v2.
+        nodes = [{"op": "const", "name": "Nat"},
+                 {"op": "var", "binder": 1},
+                 {"op": "var", "binder": 2},
+                 {"op": "eq", "left": 1, "right": 2},
+                 {"op": "lambda", "binder": 2, "domain": 0, "body": 3}]
+        root = substitute_open(nodes, 4, 1, 2)
+        self.assertNotEqual(nodes[root]["binder"], 2)
+        nodes.append({"op": "lambda", "binder": 2, "domain": 0, "body": root})
+        closed = {"nodes": nodes, "root": len(nodes)-1}
+        expected = graph({"op": "const", "name": "Nat"},
+                         {"op": "var", "binder": 8},
+                         {"op": "var", "binder": 9},
+                         {"op": "eq", "left": 1, "right": 2},
+                         {"op": "lambda", "binder": 9, "domain": 0, "body": 3},
+                         {"op": "lambda", "binder": 8, "domain": 0, "body": 4})
+        self.assertTrue(alpha_equal(closed, expected))
+
+    def _nested_lambda(self):
+        # forall P Q : Prop, (P -> Q) -> ((P -> Q and P) and True)
+        return graph({"op": "prop"}, {"op": "var", "binder": 0},
+                     {"op": "var", "binder": 1},
+                     {"op": "arrow", "left": 1, "right": 2},
+                     {"op": "and", "left": 2, "right": 1},
+                     {"op": "arrow", "left": 1, "right": 4},
+                     {"op": "const", "name": "True"},
+                     {"op": "and", "left": 5, "right": 6},
+                     {"op": "arrow", "left": 3, "right": 7},
+                     {"op": "forall", "binder": 1, "domain": 0, "body": 8},
+                     {"op": "forall", "binder": 0, "domain": 0, "body": 9})
+
+    def _dependent_application(self):
+        # forall (P : Nat -> Prop) (h : forall n : Nat, P n) (m : Nat), P m
+        return graph({"op": "const", "name": "Nat"}, {"op": "prop"},
+                     {"op": "arrow", "left": 0, "right": 1},
+                     {"op": "var", "binder": 0}, {"op": "var", "binder": 1},
+                     {"op": "app", "fn": 3, "args": [4]},
+                     {"op": "forall", "binder": 1, "domain": 0, "body": 5},
+                     {"op": "var", "binder": 3},
+                     {"op": "app", "fn": 3, "args": [7]},
+                     {"op": "forall", "binder": 3, "domain": 0, "body": 8},
+                     {"op": "forall", "binder": 2, "domain": 6, "body": 9},
+                     {"op": "forall", "binder": 0, "domain": 2, "body": 10})
+
+    def _existential(self):
+        # forall n : Nat, exists m : Nat, m = n
+        return graph({"op": "const", "name": "Nat"},
+                     {"op": "var", "binder": 0}, {"op": "var", "binder": 1},
+                     {"op": "eq", "left": 2, "right": 1},
+                     {"op": "exists", "binder": 1, "domain": 0, "body": 3},
+                     {"op": "forall", "binder": 0, "domain": 0, "body": 4})
+
+    def _lifecycle(self):
+        from mathos.memory.scoped_discovery import ScopedProofResearch
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "scoped.sqlite"
+            goal = self._nested_lambda()
+            mem = TheoremMemory(db)
+            try:
+                research = ScopedProofResearch(mem, goal)
+                first = research.advance(work_cap=1000, check_cap=0)
+                self.assertEqual(first["result"]["status"], "deferred", first)
+                self.assertGreater(first["steps"], 0)
+                self.assertGreater(first["frontier"], 0)
+                self.assertEqual(first["usage"]["checker_calls"], 0)
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+                saved = research.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = ScopedProofResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                admitted = research.advance(work_cap=100000, check_cap=1)
+                self.assertEqual(admitted["result"]["status"], "deferred", admitted)
+                self.assertIsNotNone(admitted["pending_proof"])
+                saved = research.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = ScopedProofResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                for task in (goal, self._dependent_application(), self._existential()):
+                    result = ScopedProofResearch(mem, task).advance(work_cap=100000, check_cap=20)
+                    self.assertEqual(result["result"]["status"], "kernel_checked", result)
+                    item = mem.replay(result["result"]["proof"])
+                    self.assertEqual(item["evidence"]["id"], obligation(task)["id"])
+                    self.assertEqual(item["record"]["graph"], task)
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 3)
+            finally:
+                mem.close()
+
+    def test_simulated_scoped_restart_and_replay(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_scoped_restart_and_replay(self):
+        self._lifecycle()
+
+    def test_exhaustion_is_not_negative_evidence(self):
+        from mathos.memory.scoped_discovery import ScopedProofResearch
+        mem = TheoremMemory(":memory:")
+        try:
+            goal = graph({"op": "const", "name": "False"})
+            research = ScopedProofResearch(mem, goal)
+            result = research.advance(work_cap=1000, check_cap=0)
+            self.assertEqual(result["result"]["status"], "unresolved")
+            self.assertEqual(result["frontier"], 0)
+            self.assertEqual(mem.db.execute(
+                "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+        finally:
+            mem.close()
+
+
 if __name__ == "__main__":
     unittest.main()
