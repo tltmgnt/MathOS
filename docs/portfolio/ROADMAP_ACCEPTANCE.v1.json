@@ -339,6 +339,24 @@
           "reference": "docs/portfolio/LYAPUNOV_SYNTHESIS.md",
           "source_sha": "21b120ffe507f2e1e0f8714a83ab12747f0db8c4",
           "scope": "Lyapunov certificate normalization, finite synthesis and analytic assurance boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/nonlinear_stability.py",
+          "source_sha": "106f509aadaba3f299985eb452f3dc72d89a4b63",
+          "scope": "Strict SOS dissipation, persistent rate search, exact initial energy and rational comparison bounds."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_nonlinear_stability.py",
+          "source_sha": "7b8a89bad786d8db63da9fae56f4e26b414f53cd",
+          "scope": "Exponential and algebraic decay, initial energy, restart, negative and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NONLINEAR_STABILITY.md",
+          "source_sha": "01932b74e04fe7168d9e09eff4daec2316d7d742",
+          "scope": "Documented global continuation and stability comparison proof; analytic kernel proof not established."
         }
       ],
       "review": null
