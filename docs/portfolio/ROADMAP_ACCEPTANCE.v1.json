@@ -213,6 +213,24 @@
           "reference": "docs/portfolio/POLYNOMIAL_CONSERVATION.md",
           "source_sha": "2eac4edd246fa0a1de5f1678b97794c2db6acac5",
           "scope": "Supported invariant fragment and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_transport.py",
+          "source_sha": "264e171398b6bd2148f26f304149396985a0f4f6",
+          "scope": "Exact dimension-changing polynomial invariant transport, bridge validation and proof bundle."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/InvariantTransport.lean",
+          "source_sha": "78fe54513996e685f3ff905dcdeb4c178068c476",
+          "scope": "Abstract pullback and bridge composition lemma source; executable refinement not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_transport.py",
+          "source_sha": "e6207fce8ba66e2c4d78857a9bb8df8fcd7b6f7d",
+          "scope": "Positive and negative transport and pinned Mathlib tests; execution pending."
         }
       ],
       "review": null
