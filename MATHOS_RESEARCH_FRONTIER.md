@@ -2555,3 +2555,49 @@ against main; no direct main or existing research parent mutation.
 Next: inspect full actual calibration evidence, resolve integration
 review and assess policy stability under different budgets.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 043 — Ω-REC-009b2r: frozen policy budget stability
+
+PR #603 passed 9/10 observed workflows, including dedicated
+mathematical verification 46585018875; pinned Mathlib queued.
+PR #606 exact head 978060bf312a42527b9423f0635ebfd5360c87de
+passed 5/5. Actual pinned Lean cost-grid benchmark from run
+46585470088, job 142430176051, or_comm_forward, two discovery
+operations: sequential 13 checker calls and 589 charged work;
+adaptive, cost_sensitive_16 and cost_sensitive_64 each 11
+calls and 560 work. All arms rho=1, no surviving route after
+first-proof withdrawal. Both cost-sensitive arms measured
+four discovery work units and zero checker dispatches per
+operation. This is a controlled low-budget fixture, not an
+optimal weight or general efficiency finding.
+
+Full calibration PR #608 exact head
+a9b1b3fb9601399dd04937e54236659238ab877a dedicated run
+46586073052 still in progress at audit. Reconciled integration
+PR #612 exact head c084048c3d2154a8c1b73938a08bcdf1a7816d47
+mergeable with thirteen queued workflows. No actual full
+calibration or integrated-main verification claimed.
+
+New scripts/resilience_budget_stability.py compares a frozen
+reference policy across discovery-step caps 2,4,8 by default.
+Reference calibration and evaluation selection are recomputed
+and verified. Held-out case manifests, candidate weights,
+checker/work caps, expansion allowance and timeout remain
+fixed. Changed-budget observations are fresh independent runs;
+reference-cap observations reused. No retuning; report each
+budget's frozen scores, retrospective best and completeness.
+Incomplete observations cannot establish a stable best policy.
+Digest binds the study and reference evidence; no kernel
+certification or generalization claim.
+
+New simulated regression tests reference-policy integrity,
+unchanged manifests, repeated cap rejection and mismatched
+contract rejection. Extend full actual calibration workflow
+to reuse its report and produce budget-transfer evidence,
+including compact log and artifact; job timeout 50 minutes.
+No local execution claimed. Stack on exact provisional #608
+head; no direct main or parent mutation. Next: inspect actual
+calibration and budget-transfer receipts, resolve integrated
+verification, and assess policy regret under resource changes.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
