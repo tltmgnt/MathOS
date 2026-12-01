@@ -6,6 +6,7 @@ on:
       - 'mathos/memory/**'
       - 'mathos/proof_analysis/**'
       - 'tests/test_integrated_dynamics_audit.py'
+      - 'tests/test_dynamics_polynomial_oracle.py'
       - '.github/workflows/integrated-dynamics-audit.yml'
   workflow_dispatch:
 permissions:
@@ -22,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Standalone mathematical oracle regression
+        run: python -m unittest discover -s tests -p 'test_dynamics_polynomial_oracle.py' -v
       - name: Negative oracle controls
         run: python -m unittest discover -s tests -p 'test_integrated_dynamics_audit.py' -v
       - name: Generate deterministic integrated developer evidence
