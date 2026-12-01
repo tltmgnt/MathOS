@@ -4522,3 +4522,28 @@ cost. R14 remains partial with expanded evidence. Strict register 17
 partial, 2 blocked, 8 not assessed, 0 accepted. README 10/27 unchanged.
 No local tests, verified benchmark, merge or main mutation. Next target
 external solver certificate integration.
+
+## Cycle 083 — external exact rational linear certificates (R14)
+
+Stack on provisional #666 head 164839a9770bfde0e3b02b86775233c5af02b5d2.
+Continues expansion without waiting for merges. Existing external SAT/DRUP
+route unchanged. Adds exact rational Ax<=b input, solver-independent feasible
+point and Farkas infeasibility certificate replay, canonical problem-bound
+envelopes, generated QF_LRA SMT-LIB export, and optional Z3 producer.
+A primal UNSAT flag is not trusted; a second exact dual feasibility query
+produces nonnegative multipliers, independently checked for cancellation
+and strictly negative weighted bound. Unknown or rejected candidates never
+resolve a claim. Optional pinned Mathlib replay checks the exact cleared
+closed point or universally quantified infeasibility goal via reviewed
+tactics, not a formal derivation from the external multiplier vector.
+No verified Python decoder refinement. Strict/nonlinear/integer systems
+and arbitrary SMT proof parsing not supported. Work grants and per-call
+solver timeout are not full runtime/memory limits.
+
+Standalone pinned optional Z3 regression, simulated and actual Mathlib
+controls, invalid certificate cases, documentation and R14 source
+evidence added. No local execution or measured solver performance.
+Strict register remains 17 partial, 2 blocked, 8 not assessed, 0 accepted;
+README 10/27 unchanged. No merge or main mutation. Next expand distributed
+mathematical discovery using the existing leased and authenticated worker
+interfaces.
