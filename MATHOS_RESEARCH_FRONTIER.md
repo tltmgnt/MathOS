@@ -4673,3 +4673,19 @@ remain partial; strict register 17 partial, 2 blocked, 8 not assessed,
 0 accepted. README 10/27 unchanged. No local tests, merge or main
 mutation. Next expansion: discover polynomial observation bridges to
 linear systems via exact substitution equations and independent replay.
+
+## Cycle 089 — automatic polynomial bridge discovery (R12)
+
+Stack on provisional #672 head 5b21eb23882f2dbf2b84d2c3078d6ea6d0f3a7d7.
+At inspection #672 0/11 successful workflows, all pending. Adds exact
+incremental column elimination for polynomial H satisfying H(F)=G(H)
+where F is a rational polynomial map and G is supplied homogeneous
+linear. Constants included in the search; constant-only bridges omitted.
+Independent exact coordinate replay, durable checkpoints, renewable
+work grants, and optional pinned Mathlib proof bundles. Affine,
+nonlinear and vector bridge controls and transfer regression added.
+No fixed degree ceiling, nonlinear-source solver, automatic agenda
+ingestion or proof of absence/completeness. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 strictly accepted; README 10/27.
+No local tests, merge or main mutation. Next finite-dimensional
+linear abstraction of nonlinear polynomial systems.
