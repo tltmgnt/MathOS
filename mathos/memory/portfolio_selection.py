@@ -84,6 +84,8 @@ def select_portfolio(supports, scenarios, k, *, strategy="exact", limits=None):
     k = min(k, len(roots))
     selected, covered, score = (), set(), 0
     evaluated = 0
+    bounds = []
+    gains = []
     if strategy == "exact":
         for size in range(k + 1):
             for candidate in combinations(roots, size):
@@ -103,18 +105,42 @@ def select_portfolio(supports, scenarios, k, *, strategy="exact", limits=None):
                 marginal = value(coverage[root] - covered)
                 if marginal > gain:
                     best, gain = root, marginal
+            # Any optimal k-route set covers at most k times this largest
+            # remaining marginal beyond the currently covered scenarios.
+            bounds.append(score + k * gain)
             if best is None:
                 break
             selected += (best,)
             covered.update(coverage[best])
             score += gain
+            gains.append(gain)
             remaining.remove(best)
     upper = value(covered_by(roots))
+    if strategy == "greedy":
+        upper = min([upper] + bounds)
+        # A tighter a posteriori bound using final residual marginals.
+        final_gain = 0
+        for root in roots:
+            budget.tick(1 + len(coverage[root]))
+            final_gain = max(final_gain, value(coverage[root] - covered))
+        upper = min(upper, score + k * final_gain)
+        # Exact rational finite-k guarantee, no floating point or exp.
+        budget.tick(k)
+        denominator = k ** k if k else 1
+        numerator = denominator - (k - 1) ** k if k else 1
+        if numerator:
+            upper = min(upper, score * denominator // numerator)
+        guarantee = {"numerator": numerator, "denominator": denominator}
+    else:
+        guarantee = {"numerator": 1, "denominator": 1}
     return {"selected": list(selected), "covered_scenarios": sorted(covered),
             "uncovered_scenarios": sorted(set(names) - covered),
             "score": score, "total_weight": sum(weights.values()),
             "upper_bound": score if strategy == "exact" else upper,
             "strategy": strategy, "evaluated": evaluated,
+            "marginal_gains": gains, "round_upper_bounds": bounds,
+            "guaranteed_fraction": guarantee,
+            "absolute_optimality_gap_bound": (0 if strategy == "exact" else upper - score),
             "work_units": budget.work,
             "optimal_for_fixed_model": strategy == "exact" or score == upper,
             "mathematical_certification": "NOT_CERTIFIED"}
