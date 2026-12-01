@@ -2333,6 +2333,49 @@ search allocation across multiple competing missing antecedents.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
 
 
+## Cycle 037 — Ω-REC-009b2l: persistent adaptive antecedent allocation
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46.
+PR #587 passed 8/8 and #589 passed 5/5 observed workflows.
+Actual pinned Lean benchmark run 46582362453, or_comm_forward:
+first-proof versus expansion, checked routes 1 vs 2, minimum
+withdrawal cardinality 1 vs 2, surviving routes after first-root
+withdrawal 0 vs 1, checker calls 5 vs 30, charged work 372 vs 824.
+Single authored instance with supplied implication support, not
+a general performance claim. PR #592 dedicated run 46582756583
+still in progress; PR #595 provisional head
+2661ed1ef068ec45a748660fddb3a9d1149c819e had three successful
+observed workflows and two queued at audit. No three-arm actual
+benchmark observations yet. Stack separately on that exact head.
+No direct main or parent mutation.
+
+New optional allocation_policy="adaptive" for
+expand_proof_portfolio_multistep. At each discovery operation,
+rank eligible missing antecedents by exact rational optimistic
+smallest-cut avoidance count / (1 + recorded discovery attempts).
+Break ties by fewer attempts, existing deterministic source
+priority and IDs. Persist the per-target/antecedent attempt count
+in SQLite across restarts. Counts track returned discovery operations,
+not kernel calls, wall time or actual proof cost. The sequential
+policy remains default. Exhausted objectives skipped within a
+call; deferred operations stop the current call. Existing bounded
+source scans, durable proof discovery, exact replay and actual
+portfolio improvement gate remain unchanged. Scheduler metadata
+is not proof evidence; discovery and counter commits are separate.
+
+Three regression methods: simulated and pinned Lean restart
+with two competing conjunctive antecedents; unknown policy
+rejection. Expected alternate selection after one step and restart,
+then acquisition of an antecedent and resilience increase from
+one to two with survival after original proof withdrawal.
+No local execution or new verified mathematical theorem claim.
+No fairness theorem, globally optimal allocation or measured
+efficiency claim. Attempt history can become stale after source
+changes; no shared end-to-end kernel budget beyond existing
+benchmark instrumentation. Next: compare allocation policies
+under matched budgets, verify stacked PRs and reconcile main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
 ## Cycle 040 — Ω-REC-009b2o: robust empirical strategy selection
 
 Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
