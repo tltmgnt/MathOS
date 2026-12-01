@@ -323,5 +323,24 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         self.assertIsNone(report["policy"])
         self.assertEqual(report["evaluation"], [])
 
+    def test_simulated_cross_domain_transfer(self):
+        from scripts.contextual_strategy_source_evaluation import CROSS_DOMAIN_CASES
+        from scripts.resilience_prospective_policy import run as prospective
+        from scripts.resilience_cross_domain import transfer
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            reference = prospective(caps=(2,), checker_weights=(16,))
+            result = transfer(reference)
+        self.assertEqual(result["status"], "evaluated")
+        self.assertEqual(result["policy_id"], reference["policy"]["policy_id"])
+        self.assertEqual(result["chosen_arm"], reference["policy"]["chosen_arm"])
+        self.assertEqual(result["cases"], list(CROSS_DOMAIN_CASES))
+        self.assertEqual(result["transfer_id"], _digest({
+            k: v for k, v in result.items() if k != "transfer_id"}))
+        self.assertTrue(all(a["first_status"] == "kernel_checked"
+                            for row in result["observations"]
+                            for c in row["observations"]["cases"] for a in c["runs"]))
+        with self.assertRaises(ValueError):
+            transfer(dict(reference, status="incomplete"))
+
 if __name__ == "__main__":
     unittest.main()
