@@ -1,0 +1,41 @@
+name: Replay-bound composable portfolio certificates
+on:
+  pull_request:
+    paths:
+      - 'formal/PortfolioComposableCertificates.lean'
+      - 'formal/PortfolioExecutableCertificate.lean'
+      - 'mathos/memory/portfolio_bound_certificates.py'
+      - 'tests/test_portfolio_bound_certificates.py'
+      - '.github/workflows/portfolio-composable-certificates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check dependency chain and replay lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          export LEAN_PATH="$tmp"
+          lean -o "$tmp/PortfolioWeightedMarginals.olean" formal/PortfolioWeightedMarginals.lean | tee marginal-axioms.log
+          lean -o "$tmp/PortfolioExecutableCertificate.olean" formal/PortfolioExecutableCertificate.lean | tee executable-axioms.log
+          lean formal/PortfolioComposableCertificates.lean | tee compose-axioms.log
+          if grep -q sorryAx marginal-axioms.log executable-axioms.log compose-axioms.log; then exit 1; fi
+          MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p 'test_portfolio_kernel_model.py' -v
+          MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p 'test_portfolio_bound_certificates.py' -v
