@@ -1,0 +1,40 @@
+name: Compact partition certificates and source-derived benchmark
+on:
+  pull_request:
+    paths:
+      - 'mathos/memory/portfolio_compaction.py'
+      - 'scripts/source_portfolio_optimization_benchmark.py'
+      - 'tests/test_portfolio_compaction.py'
+      - '.github/workflows/portfolio-compaction-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify certificate modules and matched benchmarks
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          export LEAN_PATH="$tmp"
+          for module in PortfolioWeightedMarginals PortfolioExecutableCertificate PortfolioTopKCertificate PortfolioBranchPruning PortfolioPartitionCertificate; do
+            lean -o "$tmp/$module.olean" "formal/$module.lean" | tee "$module.log"
+            if grep -q sorryAx "$module.log"; then exit 1; fi
+          done
+          MATHOS_TEST_LEAN=1 python -m unittest discover -s tests -p 'test_portfolio_compaction.py' -v
+          python -m scripts.source_portfolio_optimization_benchmark --lean "$(command -v lean)" --lean-path "$tmp" | tee source-portfolio-benchmark.json
