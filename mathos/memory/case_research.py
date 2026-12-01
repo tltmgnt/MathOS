@@ -348,6 +348,121 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
                 "admitted_record": admitted}
 
 
+def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
+                                     max_candidates=32, max_sources=64,
+                                     max_routes=64, max_discovery_steps=8):
+    """Extend a proved goal through bounded discovery of missing antecedents.
+
+    First try the existing one-step expansion. If it has no improving route,
+    rank missing antecedents by the number of smallest current withdrawal
+    sets that their checked implication source avoids. This is an optimistic
+    bound: discovering the antecedent may introduce common dependencies.
+    Only the existing exact portfolio expansion can accept the final route.
+    Search stages have separate bounds; this is not a total kernel allowance.
+    Durable closed-goal discovery state resumes across calls/restarts.
+    """
+    if not isinstance(context, ContextualDiscovery):
+        raise ValueError("expected contextual discovery")
+    if any(type(x) is not int or x < 1 for x in (
+            max_replays, max_candidates, max_sources, max_routes, max_discovery_steps)):
+        raise ValueError("multistep bounds must be positive integers")
+    options = {"limits": limits, "max_replays": max_replays,
+               "max_candidates": max_candidates, "max_sources": max_sources,
+               "max_routes": max_routes}
+    first = expand_proof_portfolio(context, **options)
+    events = []
+    if first["status"] != "no_improving_route":
+        return {**first, "antecedent_search": events}
+    mem, profile = context.memory, context.profile
+    budget = Budget(Limits() if limits is None else limits)
+    goal = context.conditional_graph
+    claim = _contract(profile, goal)
+    base = {"goal": context.goal_id, "mathematical_certification": "NOT_CERTIFIED",
+            "initial_expansion": first, "antecedent_search": events}
+    try:
+        report = proof_portfolio(context, limits=budget.limits, max_replays=max_replays,
+                                 max_candidates=max_candidates)
+        budget.tick(report["work_units"])
+        cuts = [set(w) for w in report["minimal_withdrawal_sets"]
+                if len(w) == report["minimum_withdrawal_count"]]
+        rows = mem.db.execute("SELECT id FROM theorem_record WHERE profile=? "
+                              "ORDER BY id LIMIT ?", (profile, max_sources+1)).fetchall()
+        base["source_prefix_truncated"] = len(rows) > max_sources
+        ranked, cache = {}, {}
+
+        def supports(graph):
+            key = _contract(profile, graph)["id"]
+            if key not in cache:
+                snapshot = proof_portfolio(ContextualDiscovery(mem, [], graph, profile=profile),
+                                           limits=budget.limits, max_replays=max_replays,
+                                           max_candidates=max_candidates)
+                budget.tick(snapshot["work_units"])
+                cache[key] = snapshot["supports"]
+            return cache[key]
+
+        for (rid,) in rows[:max_sources]:
+            budget.tick()
+            if mem.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?", (rid,)).fetchone():
+                continue
+            record = mem._load(rid)
+            graph = record["graph"]
+            budget.tick(len(graph["nodes"]))
+            top = graph["nodes"][graph["root"]]
+            if top["op"] != "arrow":
+                continue
+            consequent = subgraph(graph, top["right"])
+            if _contract(profile, consequent)["goal"] != claim["goal"]:
+                continue
+            support = supports(graph).get(rid)
+            if support is None:
+                continue
+            support = set(support)
+            avoided = 0
+            for cut in cuts:
+                budget.tick(1 + len(cut) + len(support))
+                avoided += int(not (cut & support))
+            if not avoided:
+                continue
+            antecedent = subgraph(graph, top["left"])
+            identity = _contract(profile, antecedent)
+            if identity["goal"] == claim["goal"] or supports(antecedent):
+                continue
+            key = identity["id"]
+            priority = (-avoided, len(support), rid, key)
+            if key not in ranked or priority < ranked[key][0]:
+                ranked[key] = (priority, antecedent)
+
+        base["promising_missing_antecedents"] = len(ranked)
+        for priority, graph in sorted(ranked.values(), key=lambda x: x[0]):
+            if len(events) >= max_discovery_steps:
+                break
+            plan = ProofDiscovery(mem, graph, profile=profile)
+            # No local hypotheses and no special admission path.
+            while len(events) < max_discovery_steps:
+                budget.tick()
+                event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
+                events.append({"antecedent": plan.root, "source": priority[2],
+                               "optimistic_cuts_avoided": -priority[0], **event})
+                if event["status"] in ("proved", "proved_goal") and event["goal"] == plan.root:
+                    ContextualDiscovery(mem, [], graph, profile=profile)._checked(event["proof"], graph)
+                    # The actual antecedent's dependencies may negate the
+                    # optimistic estimate. Recompute and use the existing gate.
+                    result = expand_proof_portfolio(context, **options)
+                    return {**base, **result, "antecedent_search": events,
+                            "acquired_antecedent": event["proof"]}
+                if event["status"] == "deferred":
+                    return {**base, "status": "deferred", "reason": "antecedent_search_deferred"}
+                if event["status"] == "unresolved":
+                    break
+        return {**base, "status": ("antecedent_step_limit" if len(events) >= max_discovery_steps
+                                  else "no_promising_missing_antecedent"),
+                "work_units": budget.work}
+    except ResourceLimitError:
+        return {**base, "status": "deferred", "reason": "multistep_resource_limit"}
+    except (ValueError, ReplayFailure):
+        return {**base, "status": "deferred", "reason": "multistep_replay_unusable"}
+
+
 def _join_term(parent, major, left, right, budget):
     """Closed combinator: major -> left -> right -> parent, in that order."""
     nodes = []
