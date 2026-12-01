@@ -123,3 +123,8 @@ Operator-only aggregate inspection; no public endpoint or automatic remediation.
 See [local account lifecycle](../../docs/portfolio/ACCOUNT_LIFECYCLE.md).
 Stop all writers before explicitly approved account changes. No remote
 password reset or production identity provider is enabled.
+
+
+See [federation preparation](../../docs/portfolio/FEDERATION_POLICY.md).
+Offline binding records are not authenticated identities; no external login
+route or MFA enforcement is enabled.

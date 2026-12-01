@@ -67,7 +67,10 @@ def apply(path,user_id,action,*,approved=False,password=None):
         invitations=0
         memberships=0
         invalidated=0
+        federation_revoked=0
         if action!="revoke-sessions":
+            if _table(con,"federation_binding"):
+                federation_revoked=con.execute("UPDATE federation_binding SET active=0,changed_at=? WHERE user_id=? AND active=1",(stamp,user_id)).rowcount
             invitations=con.execute("""UPDATE invitations SET used_at=? WHERE used_at IS NULL
                 AND (issued_by=? OR email=?)""",(stamp,user_id,user["email"])).rowcount
             if _table(con,"research_project_member"):
@@ -77,7 +80,8 @@ def apply(path,user_id,action,*,approved=False,password=None):
                     WHERE user_id=? AND state='pending'""",(stamp,user_id)).rowcount
         details={"subject_id":str(user_id),"operation":action,"sessions_revoked":sessions,
                  "invitations_revoked":invitations,"memberships_removed":memberships,
-                 "pending_replays_invalidated":invalidated,"operator":"local_offline"}
+                 "pending_replays_invalidated":invalidated,"federation_bindings_revoked":federation_revoked,
+                 "operator":"local_offline"}
         log_event(con,None,"ACCOUNT_LIFECYCLE",None,details)
     return {"version":VERSION,"status":"applied",**details,
             "disabled":action=="disable" or (disabled and action=="revoke-sessions"),
