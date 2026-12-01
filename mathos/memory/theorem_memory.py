@@ -277,6 +277,7 @@ class TheoremMemory:
         return body
 
     def _verify(self, body, resolved):
+        from mathos.proof_analysis.research_cost import charge_check
         profile, graph, recipe = body["profile"], body["graph"], body["recipe"]
         claim = _contract(profile, graph)
         if any(resolved[d]["record"]["profile"] != profile for d in body["dependencies"]):
@@ -365,8 +366,10 @@ class TheoremMemory:
             kwargs = ({"strategy": recipe["strategy"]} if kind == "strategy"
                       else {"proof_term": term})
         if profile == INIT_PROFILE:
+            charge_check()
             report = general_theorem.check(graph, lean=self.lean, timeout=self.timeout, **kwargs)
         elif self.mathlib_root is not None:
+            charge_check()
             report = mathlib_adapter.check(graph, mathlib_root=self.mathlib_root,
                                           timeout=self.timeout, **kwargs)
         else:
