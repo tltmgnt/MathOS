@@ -66,3 +66,7 @@ The existing faculty CI tests actual local account/session behavior, private
 configuration, identity non-reassignment, policy rotation, lifecycle revocation
 and absent auth routes. No synthetic token is accepted as an authenticated
 user. Independent provider integration and security acceptance remain open.
+
+
+See the stacked [OIDC relying-party core](OIDC_CORE.md) candidate. The
+application still has no external login route or federated session issuance.
