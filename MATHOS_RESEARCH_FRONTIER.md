@@ -2971,3 +2971,223 @@ verification required. No direct main mutation or local execution.
 Next: obtain integrated evidence, review remaining nondeterminism
 and consider genuinely quantified mathematical theorem tasks.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 041 — Ω-REC-009b2p: scoped computational resource governance
+
+Main at audit 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#596 weighted expansion passed 6/6 observed workflows, including
+46584224426. #604 and #607 policy experiments still pending.
+Parallel #608 full calibration evidence, #609 draft integration and
+#610 certificate tightening are distinct pending tracks. Do not merge
+unreconciled branches or duplicate their changes. Stack on provisional
+#603 exact head d66bd38d7631360bdc6310f8592851475b4b8b8f
+(8/10 observed successful, dedicated 46585018875 running at audit)
+to reuse context-local instrumentation instead of monkey-patching
+the checker or creating a second admission boundary.
+
+New opt-in limit_discovery_cost scopes enforce nonnegative checker
+dispatch and charged work allowances at existing theorem-memory
+and Budget.tick hooks. All active scopes must permit a charge;
+all consume it if permitted, none consume it if denied, all count
+the denial. Nested observers retain their prior isolated accounting.
+Zero-cap and exception restoration are supported; denied dispatch
+raises ResourceLimitError before invoking checker. Ordinary theorem
+admission transaction rolls back on denial; earlier completed
+admissions remain durable. No proof admission authority changes.
+Scopes are synchronous single-writer only. Direct backend invocations,
+uninstrumented CPU work, memory, kernel inference steps and wall time
+are not governed; local Budget failures may occur after shared charge
+reservation. Not a cross-operation transaction or a sandbox.
+
+Four regression methods cover nested atomic reservation, zero caps
+and restoration, simulated and pinned Lean transitive composition
+denial and rollback followed by successful replay. Existing CI
+runs them. No local execution or fresh verification claim.
+Next: audit dedicated checks; integrate scoped allowances into
+matched allocation runs and record verified receipts, reconcile
+parallel policy and integration branches before new search features.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+## Cycle 042 — Ω-REC-009b2q: governed research session receipts
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#588 autonomous recovery passed 7/7 observed workflows and merged
+into its research parent. #604 three-policy allocation passed 6/6
+observed workflows. Actual pinned Lean observation from workflow
+46585256336 job 142429460504, or_comm_forward, two discovery steps:
+sequential/adaptive/Pareto checker calls 13/11/13, charged work
+589/560/590, allocation 2:0/1:1/0:2, no surviving withdrawal route
+in any arm. One short controlled fixture, no efficiency or
+generalization claim. #612 reconciled integration and #613 runtime
+certificates are separate pending tracks. No main mutation.
+
+Stack provisionally on #611 exact head
+6de05bb17c278c0e8ded9a5ee434b7fc1731c5fe; its eight observed workflows
+were queued at audit. New governed_research wrapper uses cumulative
+scopes to reserve separate final-replay checker and work allowances.
+Search, including initial snapshot, cannot borrow final reserve.
+Final replay cannot borrow unused search allowance. All charges
+also consume outer total. Capture exact goal/profile/graph, bounded
+policy parameters, initial/final replayed support maps, exclusion
+reasons, search outcome, new verified roots only when both snapshots
+exist, phase and total usage, and canonical receipt identity.
+No search event alone is proof evidence. A denied final replay
+does not undo earlier checked admissions or certify them in receipt.
+Receipt replay rechecks current entire exact portfolio, rejecting
+identity mismatch and distinguishing stale, empty, unavailable and
+matched checked portfolios. Hash is identity, not authentication of
+historical costs or execution. No separate durable session log;
+caller may retain returned receipt. Synchronous single-writer only.
+No uninstrumented CPU, wall time or direct backend bound.
+
+Three new regression methods: simulated and pinned Lean expansion,
+exact support identity, total accounting, tamper/withdrawal checks;
+simulated zero-reserve and search-deferred/final-replayed cases.
+Fresh CI pending; no local execution or new mathematical theorem.
+Next: audit receipt and resource verification, integrate verified
+allowances and receipt validation into calibration and allocation
+benchmarks, reconcile parallel research branches.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+## Cycle 043 — Ω-REC-009b2r: persistent governed research session log
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#607 robust selection and #606 cost calibration each passed 5/5
+observed workflows; #608 dedicated full calibration run 46586073052
+passed. #612 integration still pending. Parallel #614 persistent
+portfolio interval refinement and #615 budget-transfer evaluation
+remain separate tracks. Stack provisionally on exact #616 head
+d41861f2c1b0081ca971f0710b61994d52aea5c7, six workflows queued at
+audit, with #611 scoped allowance verification still running.
+
+New ResearchSessionLog stores a goal/profile/graph-bound project
+contract and a bounded sequential checksum chain in the theorem-memory
+SQLite database. Reserve each session's maximum checker/work caps
+durably before invoking governed execution. Completed reservations
+charge actual receipt usage after identity and bound validation.
+Interrupted pending reservations block new sessions; explicit
+abandonment after the prior writer has stopped closes them at full
+reserved cost, with no fabricated receipt or inferred proof success.
+Previously committed theorem admissions survive interruption and are
+eligible for later fresh replay. The new session uses the persistent
+underlying discovery state; it does not resume the interrupted call.
+One writer only, no concurrent/nested log execution, no authentication
+or external anchor against wholesale log rewrite/truncation, no
+cross-operation atomicity. Project allowance applies only to logged
+operations, not other memory usage or external receipt replay.
+
+Three regression methods: simulated and pinned Lean restart,
+interruption, conservative abandonment, budget rejection, historical
+receipt replay and withdrawal staleness; simulated checksum corruption
+and invalid request rejection. Fresh CI required. No local execution
+or new theorem claim. Next: audit and reconcile verified branches,
+add explicit replayed progression and receipt-chain export validation.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+## Cycle 044 — Ω-REC-009b2s: portable research evidence chains
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#608 full calibration passed all six observed workflows; run
+46586073052 job 142432164741 reported 20/20 complete observations,
+all survived original-root withdrawal. On calibration, sequential
+92 checker calls/1873 work versus adaptive and each cost-sensitive
+arm 96/1965, all 2/2 survival. These are controlled authored cases.
+#612 integration 9/13 passed at audit; #611 6/8, #616 and #618
+queued. #603 nonmergeable against changed parent; reconcile before
+integration. Stack provisionally on exact #618 head
+44922c51680939b9ec0d3a92afd33a0bd06a3e2d.
+
+Extract shared pure session-row accounting validator, preserving
+project contract and original reservation semantics. Export canonical
+JSON-compatible project contract, session bodies/checksums, exact
+chain head and digest. Offline validation recomputes reservation
+accounting without theorem memory; optional externally retained exact
+head detects truncation/replacement relative to that anchor. No
+signature, authentication, historical execution proof or theorem
+record archive. Replaying an export checks the latest completed
+receipt against current exact portfolio using existing bounded replay;
+trailing incomplete sessions explicitly reported, no positive claim
+from pending or abandoned records. Earlier receipts are historical
+reports, not claims of current validity. The original theorem memory
+or equivalent checked record inventory is required for replay.
+Three regression methods cover JSON round trip, retained anchor
+mismatch, cumulative accounting, withdrawal staleness and pending
+tamper rejection, including pinned Lean lifecycle. Fresh CI pending;
+no local execution or new theorem claim. Next: audit integration
+and stacked verification, then resolve conflicts and consolidate
+verified results before further orchestration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+## Cycle 046 — Ω-REC-009b2u: reconciled persistent research execution
+
+Main observed at 13007b00e475835e74d4802f08c7950c823c19bf; #612
+passed 13/13 and merged into main. #622 exact head
+80fc103494c4e0af61dee1cce801f75d6a2d9ee4 passed 10/10 observed
+workflows, including scenario 46589143960, greedy 46589144131
+and recursive TGA 46589143950. No direct main mutation.
+
+#603 corrected head 6f9d8beae1661f64e997b786ead74f05583f35de
+passed 11/11, #611 corrected head a212cc9d932916bb0a60de7e79b05fac85382981
+passed 10/10, and #616 corrected head
+03fc1169c32bd80cc4503482262972ac78d8c61d passed 6/6; each merged
+into its research parent. #618 original head
+44922c51680939b9ec0d3a92afd33a0bd06a3e2d passed 6/6 but is
+nonmergeable; #620 head a64d0838524d501782b75d802516132a6459c61c
+passed 6/6 including 46588475481. Comparison identifies overlapping
+workflow and ledger changes, with four isolated session/export
+source and regression files. New successor branch from exact
+verified #616 carries those four files from #620, preserving corrected
+scheduler and cost instrumentation, and registers both test suites
+in the corrected workflow. Preserve cycles 043 and 044 here.
+
+Corrected underlying scheduler accepts four policies: sequential,
+adaptive, cost_sensitive and pareto; wrapper and persistent log
+previously accepted only three. Extend both allowlists to include
+pareto without modifying scheduler or admission. Adapt existing
+governed expansion and durable restart regression fixtures to exercise
+the Pareto contract (the expansion fixture has a ready antecedent,
+not a distinct Pareto allocation experiment). No changed budget
+semantics, new theorem, runtime claim or local execution. Combined
+fresh CI needed; use this successor instead of independently merging
+conflicting #618 and its old-base descendant #620. #622 integration
+is a separate verified candidate; do not claim these modules are
+already on main. Next: integrate verified resource/session stack
+onto current main without reverting recovery or portfolio changes.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 048 — Ω-REC-009b2w: mainline governed mathematical runtime
+
+Main observed at 13007b00e475835e74d4802f08c7950c823c19bf.
+#628 exact portfolio head 80fc103494c4e0af61dee1cce801f75d6a2d9ee4
+passed 15/15 fresh main-target workflows (25/25 including prior
+research runs); open at audit. #625 reconciled session head
+fd454b32e7e76bdcc14be120ff224e0a9bfee4e9 passed 6/6 including
+46647659399; parent advanced and #625 became nonmergeable.
+#618 corrected head 1e0ff2849daa41c0097b9e49c07c6b18e8cd449b
+passed 6/6 and merged into its research parent.
+#627 main-derived policy integration head
+7ac1e8be87b3b38dc8e95ee0ee4be34a6f9e062a passed 16/17 observed
+workflows, including recursive TGA 46648168011 and full calibration
+46648168248; Mathlib 46648168030 still running at audit.
+
+Stack on exact #627 rather than revert its canonical benchmark
+baseline and main-derived recovery. Port nine isolated runtime and
+test files from exact verified #625. Replace only the multistep
+scheduler function with the verified four-policy version; preserve
+remaining case research implementation. Carry verified scoped
+research_cost implementation; theorem_memory and tga_engine hooks
+already have identical Git blob hashes on both source heads.
+Register five carried test suites and source path triggers in
+existing main-derived workflow, preserve prior policy benchmarks
+and calibration schema. The earlier Pareto-specific matched
+benchmark format is not ported because it overlaps the cost-grid
+benchmark schema; retain its dedicated scheduler regressions.
+#628 is separate main-target integration with no shared source
+changes except ledger; do not duplicate its implementation here.
+Fresh combined verification required. No direct main mutation,
+local execution, new theorem or performance claim.
+Next: audit combined CI, coordinate mainline merges and reconcile
+ledger/benchmark schema before claiming a complete runtime.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
