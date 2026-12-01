@@ -420,6 +420,8 @@ on:
       - 'tests/test_proof_discovery.py'
       - 'docs/portfolio/PROOF_DISCOVERY.md'
       - 'tests/test_theorem_memory.py'
+      - 'mathos/memory/proof_dependency_audit.py'
+      - 'tests/test_proof_dependency_audit.py'
       - 'docs/portfolio/THEOREM_MEMORY.md'
       - 'mathos/research/lean_first.py'
       - 'tests/test_universal_ir.py'
@@ -541,6 +543,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_universal_ir.py' -v
       - run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
       - run: python -m unittest discover -s tests -p 'test_theorem_memory.py' -v
+      - run: python -m unittest discover -s tests -p 'test_proof_dependency_audit.py' -v
       - run: python -m unittest discover -s tests -p 'test_proof_discovery.py' -v
       - run: python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
       - run: python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
@@ -733,6 +736,11 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_theorem_memory.py' -v
+
+      - name: Audit fresh kernel proof dependencies and quarantine propagation
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_proof_dependency_audit.py' -v
 
       - name: Replay autonomous logical decomposition and lemma discovery
         env:
