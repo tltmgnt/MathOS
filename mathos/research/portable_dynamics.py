@@ -14,6 +14,7 @@ from mathos.memory.proof_dependency_audit import audit
 from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from mathos.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import unified_dynamics as u
+from mathos.research.replay_audit_status import audit_failure
 
 
 def _require(ok,message):
@@ -106,8 +107,9 @@ def export_packet(memory,j,item,*,kernel=False,work_cap,check_cap=0):
                         return {**native,"usage":grant.snapshot()}
                     root=native["proof"]
                     inspection=audit(memory,[root],work_cap=work_cap,check_cap=0)
-                    _require(inspection["reports"][0]["status"]=="structural_only",
-                             "source dependency audit not clean")
+                    blocked=audit_failure(inspection["reports"][0],"structural_only")
+                    if blocked is not None:
+                        return {**blocked,"usage":grant.snapshot()}
                     records=[]
                     for row in export_records(memory,root):
                         charge_work(len(_json(row))+1)
@@ -166,10 +168,9 @@ def reproduce(packet,*,work_cap,check_cap,mathlib_root=None,timeout=None):
                                  and replay["evidence"]["status"]=="kernel_checked",
                                  "receiving proof mismatch")
                         report=audit(receiving,[proof["root"]],work_cap=work_cap,check_cap=check_cap)
-                        root_report=report["reports"][0]
-                        if root_report["status"]!="kernel_checked":
-                            return {"status":"replay_unconfirmed","audit":root_report,
-                                    "usage":grant.snapshot()}
+                        blocked=audit_failure(report["reports"][0],"kernel_checked")
+                        if blocked is not None:
+                            return {**blocked,"usage":grant.snapshot()}
                         result={"status":"kernel_reproduced","root":proof["root"],"goal":proof["goal"],
                                 "packet":packet["digest"],"audit_digest":report["digest"],
                                 "native_status":native["status"],
