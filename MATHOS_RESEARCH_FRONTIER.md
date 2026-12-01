@@ -1242,3 +1242,67 @@ and dependent application submitted. General open substitution,
 type-directed inference, formal concrete substitution refinement,
 persistent schema agenda and held-out strategy evaluation remain
 open. Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 019 — Ω-REC-008c1: persistent recursive schema discovery
+
+Main audited at 635eb9f34ff42f11552e879818cb331b1faea034 (#560 merged;
+main tree identical to #560 head). #562 exact head
+9bfa96b59d62e457b9ecf8c59131d17ae86f3ad8 passed workflow
+46561984361, including four new Lean declarations and scoped
+substitution/kernel lifecycle checks. Stack on verified #562.
+No main mutation.
+
+Proposition: for a fixed instance-generation operator G, inflationary
+growth F(S)=S union G(S) extends S; if G is monotone, F is monotone;
+if G(S) is included in S, F(S)=S. Three abstract Lean candidate
+theorems (schema_growth_extends, schema_growth_mono,
+schema_growth_stationary). These do not assert monotonicity or
+completeness of bounded Python search, or termination for an
+unbounded schema universe. Proof by disjunction and extensionality.
+
+Implementation: opt-in SchemaResearch and ContextualResearch.schema_agenda
+share existing theorem memory, specialization and composition.
+Exact project identity binds ordered context, goal, profile, explicit
+base record IDs and matching policy. A generation freezes indexed
+same-profile schema IDs; each round takes previous freshly replayed
+whole instances and base records as extra closed syntactic anchors,
+without turning their subformulas into facts. New specialization
+calls accept explicit frozen sources and extra anchors (syntax
+only); previous defaults preserved. Checked instances must replay,
+carry an existing specialize recipe whose source is in inventory,
+and retain its dependency. Prior pool and expanded pool are tried
+through prove_with_records; whole instances, not consequents,
+enter composition. New instance IDs accumulate after a nondeferred
+round, and become anchors next round. Exact proof pointer is
+replayed on use. Two SQLite tables hold checkpoint and observations;
+explicit refresh freezes a new inventory and clears current pool,
+retains history. Deferred round preserves prior checkpoint; independently
+admitted checked records may persist and be retried. No arbitrary
+round ceiling. Limits apply per phase, with configurable inventory,
+matching, instance and top-level composition bounds; not a bound on
+all transitive kernel, memory or wall-time work. Single writer/local
+trusted API only. No-new-instances means no new record IDs on this
+pass; not a mathematical fixed-point certificate, exhaustion proof,
+or a permanent terminal state. Changing backend/quarantine may
+alter feasibility; stale record replay defers, explicit refresh
+allows recovery. No automatic external retrieval or unrestricted
+dependent elaboration, and no global relevance/optimality claim.
+
+Counterexamples: promoting an anchor to a premise leaks unproved
+formulas; a second schema can require an argument present only in
+a first instance; newly admitted schemas must not silently alter
+a frozen generation; a persisted proof pointer cannot bypass
+withdrawal. Repeated rounds can generate infinitely many distinct
+terms in principle; use cooperative per-step budgets, no termination
+claim.
+
+Evidence submitted: four tests for two-round bridge discovery from
+A(7) to B(7) to C, where the second schema parameter is not inferable
+from C alone; simulated and actual kernel lifecycle, restart,
+source quarantine, local premise isolation, deferred checkpoint,
+frozen inventory, atomic refresh failure, and no-new-instance
+observation. Existing suites retained. No local or new CI success
+claimed. REC-F8c1 persistent schema rounds submitted; concrete
+checkpoint and matcher refinement, proof-guided instance selection,
+open/dependent inference and independent benchmarking remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

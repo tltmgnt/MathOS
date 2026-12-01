@@ -17,9 +17,9 @@ def _positive_int(value, label):
         raise ValueError(label + " must be a positive integer")
 
 
-def _anchors(context, budget):
+def _anchors(context, budget, extra_anchors=()):
     """Freeze closed propositional subformulas; do not generate new anchors."""
-    pending = [context._conclusion, *context._hypotheses]
+    pending = [context._conclusion, *context._hypotheses, *extra_anchors]
     seen = {}
     while pending:
         graph = pending.pop()
@@ -267,7 +267,8 @@ def _argument_candidates(body, params, anchors, profile, budget, multi_anchor):
 
 
 def specialize_contextual(context, *, limits=None, max_candidates=1000,
-                          max_attempts=1000, multi_anchor=False, scoped=False):
+                          max_attempts=1000, multi_anchor=False, scoped=False,
+                          schema_records=None, extra_anchors=()):
     """Retrieve indexed schemas and construct exact checked instances.
 
     Candidate and attempt limits are configurable. The work counter charges
@@ -278,6 +279,8 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
     No parameter absent from the combined matches is guessed. Opt-in scoped
     substitution permits nested binders; arguments remain closed and Lean
     checks all dependent types. No open-argument inference is performed.
+    Optional schema_records freezes an explicit source list. Extra closed
+    anchors are syntax hints only, never hypotheses or proof records.
     A rejected instance is not a negative mathematical result.
     """
     if not isinstance(context, ContextualDiscovery):
@@ -291,14 +294,23 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
         raise ValueError("schema search requires no active transaction")
     budget = Budget(Limits() if limits is None else limits)
     instances, observations, tried = [], [], set()
-    inventory = []
+    if schema_records is not None and type(schema_records) is not list:
+        raise ValueError("schema_records must be a list or None")
+    if not isinstance(extra_anchors, (list, tuple)):
+        raise ValueError("extra_anchors must be a list or tuple")
+    inventory, seen_ids = [], set()
     try:
-        for rid in mem.schema_candidates(profile=profile):
+        sources = mem.schema_candidates(profile=profile) if schema_records is None else schema_records
+        for rid in sources:
             budget.tick()
-            if len(inventory) >= max_candidates:
+            _id(rid)
+            if rid in seen_ids:
+                continue
+            if len(inventory) >= min(max_candidates, budget.limits.max_nodes):
                 raise ResourceLimitError("schema candidate limit exceeded")
-            inventory.append(_id(rid))
-        anchors = _anchors(context, budget)
+            inventory.append(rid)
+            seen_ids.add(rid)
+        anchors = _anchors(context, budget, extra_anchors)
         for rid in inventory:
             budget.tick()
             try:
