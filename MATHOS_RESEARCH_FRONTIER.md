@@ -2331,3 +2331,51 @@ generalization claim. Next: obtain actual CI benchmark results,
 reconcile verified stack against main, and evaluate portfolio
 search allocation across multiple competing missing antecedents.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 040 — Ω-REC-009b2o: robust empirical strategy selection
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#598 Pareto portfolio optimization and #597 adaptive allocation each
+passed 6/6 observed workflows. #602 and #604 matched allocation
+experiments still pending dedicated verification. #603 cost-sensitive
+allocation and #606 frozen checker-weight calibration overlap the
+next research frontier. This separate diagnostic builds on exact
+verified #595 head 2661ed1ef068ec45a748660fddb3a9d1149c819e
+(5/5 observed workflows, dedicated run 46583151992), not the pending
+allocation branches. No main or parent mutation.
+
+Measured pinned Lean three-arm v2 observation from job 142422457935
+for or_comm_forward: first-proof / one-step / multistep checker calls
+5/7/59, charged work 372/427/1416, survival false/false/true, minimum
+withdrawal cardinality before intervention 1/1/2. These are one
+controlled source-derived authored bridge fixture, not a performance
+generalization. The multistep arm alone passes the survival gate.
+
+New resilience_robust_policy module ranks matched arms by lexicographic
+completion and survival counts, then minimizes maximum exact rational
+regret across fixed priority triples. Utility is resilience weight
+times rho/(1+rho), minus checker and work weights times respective
+usage fractions of declared caps. Fixed default profiles emphasize
+resilience, checker expenditure, work expenditure, and balance.
+Within gate-eligible arms, regret is the difference from the best
+utility under each profile; choose least worst regret, then least
+total regret and deterministic name. No probabilistic inference or
+verification time prediction; the priority profiles and utility
+transform are authored modeling choices.
+
+Freeze on and_imp_left/and_imp, evaluate on or_comm_forward/
+nat_add_identities. Recompute policy from calibration evidence,
+check disjoint goal IDs, digest-bound manifests, fixed resource
+contract, paired first proof identity and survival consistency.
+Digest is identity, not authentication of the supplied benchmark
+report. v2 verified benchmark is executable default; explicit v3
+and Pareto v4 report readers are forward-compatible proposals only,
+not measured results, and reject the distinct cost-grid v4 format.
+Three regression methods: exact rational regret and hard gate,
+simulated full split/tampering, actual pinned Lean single-case
+audit. Fresh CI pending, no local execution or full actual
+calibration/evaluation claim. Next: audit measured allocation reports
+and reconcile benchmark contracts and policies before broadening
+the source corpus. Direct Tab 2 receipt unconfirmed; no novelty
+or Millennium claim.
