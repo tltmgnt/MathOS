@@ -66,6 +66,9 @@ def validate_corpus(rows):
 
 def freeze(plan,rows,source_sha):
     validate_plan(plan);validate_corpus(rows)
+    if plan["scope"]=="external_candidate":
+        require({r["obligation"]["domain"] for r in rows}==DOMAINS,
+                "external candidate corpus must cover all seven domains")
     require(type(source_sha) is str and re.fullmatch(r"[0-9a-f]{40}",source_sha),
             "invalid source SHA")
     body={"version":"mathos-lab-freeze/v1","plan":plan,"corpus_sha256":_digest(rows),
@@ -123,7 +126,8 @@ def invoke(body,arm,budget,source_sha):
 
 def run(frozen,rows,*,source_sha,runner=invoke):
     require(type(frozen) is dict and "plan" in frozen,"invalid frozen plan")
-    require(frozen==freeze(frozen["plan"],rows,source_sha),"frozen input mismatch")
+    require(_json(frozen)==_json(freeze(frozen["plan"],rows,source_sha)),
+            "frozen input mismatch")
     plan=frozen["plan"]
     events=[]
     for index,row in enumerate(rows):
@@ -147,12 +151,16 @@ def run(frozen,rows,*,source_sha,runner=invoke):
     by_case={(e["case"],e["arm"]):e for e in events}
     discordant=[r["id"] for r in rows if
                 by_case[r["id"],ARMS[0]]["matched"]!=by_case[r["id"],ARMS[1]]["matched"]]
+    outcome_disagreements=[r["id"] for r in rows if
+        _json({k:by_case[r["id"],ARMS[0]]["result"][k] for k in ("status","observation")})
+        !=_json({k:by_case[r["id"],ARMS[1]]["result"][k] for k in ("status","observation")})]
     body={"version":"mathos-lab-report/v1","frozen_plan":frozen["id"],"source_sha":source_sha,
           "scope":plan["scope"],"independent_held_out_verified":False,
           "registration_authenticated":False,"preparation":plan["preparation"],
           "environment":{"python":platform.python_version(),"platform":platform.platform()},
           "summary":stats,"paired_match_difference":{"numerator":stats[ARMS[1]]["matched"]-stats[ARMS[0]]["matched"],
           "denominator":len(rows)},"discordant_cases":discordant,
+          "outcome_disagreements":outcome_disagreements,
           "uncertainty":"Descriptive fixed-corpus counts only; no population or independence inference.",
           "events":events}
     return {**body,"id":_digest(body)}
