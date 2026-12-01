@@ -59,6 +59,8 @@ on:
       - 'formal/OperatorTermination.lean'
       - 'formal/OperatorTraceCertificate.lean'
       - 'formal/OperatorDenominatorClearing.lean'
+      - 'formal/OperatorSparseRepresentation.lean'
+      - 'mathos/research/rational_operator_trace.py'
       - 'mathos/research/composed_operator_trace.py'
       - 'mathos/research/kernel_operator_trace.py'
       - 'mathos/research/operator_trace.py'
@@ -763,6 +765,12 @@ jobs:
       - name: Replay rational denominator clearing and signed-half lemmas
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/OperatorDenominatorClearing.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay sparse rational evaluation and aggregate clearing lemmas
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/OperatorSparseRepresentation.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 
