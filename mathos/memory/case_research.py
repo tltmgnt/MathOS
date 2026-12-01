@@ -350,7 +350,8 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
 
 def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                                      max_candidates=32, max_sources=64,
-                                     max_routes=64, max_discovery_steps=8):
+                                     max_routes=64, max_discovery_steps=8,
+                                     antecedent_policy="sequential"):
     """Extend a proved goal through bounded discovery of missing antecedents.
 
     First try the existing one-step expansion. If it has no improving route,
@@ -360,12 +361,16 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
     Only the existing exact portfolio expansion can accept the final route.
     Search stages have separate bounds; this is not a total kernel allowance.
     Durable closed-goal discovery state resumes across calls/restarts.
+    Optional Pareto allocation interleaves one discovery step per active
+    representative in each successive nondomination layer.
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected contextual discovery")
     if any(type(x) is not int or x < 1 for x in (
             max_replays, max_candidates, max_sources, max_routes, max_discovery_steps)):
         raise ValueError("multistep bounds must be positive integers")
+    if antecedent_policy not in ("sequential", "pareto"):
+        raise ValueError("unknown antecedent allocation policy")
     options = {"limits": limits, "max_replays": max_replays,
                "max_candidates": max_candidates, "max_sources": max_sources,
                "max_routes": max_routes}
@@ -433,6 +438,43 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                 ranked[key] = (priority, antecedent)
 
         base["promising_missing_antecedents"] = len(ranked)
+        if antecedent_policy == "pareto":
+            from mathos.memory.antecedent_pareto import antecedent_layers
+            ranking = antecedent_layers([
+                {"goal": key, "avoided": -priority[0],
+                 "support_size": priority[1], "graph_size": len(graph["nodes"])}
+                for key, (priority, graph) in ranked.items()], limits=budget.limits)
+            budget.tick(ranking["work_units"])
+            base["antecedent_layers"] = ranking["layers"]
+            base["antecedent_policy"] = antecedent_policy
+            for layer in ranking["layers"]:
+                active = [(key, ProofDiscovery(mem, ranked[key][1], profile=profile))
+                          for key in layer]
+                while active and len(events) < max_discovery_steps:
+                    remaining = []
+                    for key, plan in active:
+                        if len(events) >= max_discovery_steps:
+                            break
+                        priority, graph = ranked[key]
+                        budget.tick()
+                        event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
+                        events.append({"antecedent": plan.root, "source": priority[2],
+                                       "optimistic_cuts_avoided": -priority[0], **event})
+                        if event["status"] in ("proved", "proved_goal") and event["goal"] == plan.root:
+                            ContextualDiscovery(mem, [], graph, profile=profile)._checked(event["proof"], graph)
+                            result = expand_proof_portfolio(context, **options)
+                            return {**base, **result, "antecedent_search": events,
+                                    "acquired_antecedent": event["proof"]}
+                        if event["status"] == "deferred":
+                            return {**base, "status": "deferred", "reason": "antecedent_search_deferred"}
+                        if event["status"] != "unresolved":
+                            remaining.append((key, plan))
+                    active = remaining
+                if len(events) >= max_discovery_steps:
+                    break
+            return {**base, "status": ("antecedent_step_limit" if len(events) >= max_discovery_steps
+                                       else "no_promising_missing_antecedent"),
+                    "work_units": budget.work}
         for priority, graph in sorted(ranked.values(), key=lambda x: x[0]):
             if len(events) >= max_discovery_steps:
                 break
