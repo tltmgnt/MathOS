@@ -1306,3 +1306,74 @@ claimed. REC-F8c1 persistent schema rounds submitted; concrete
 checkpoint and matcher refinement, proof-guided instance selection,
 open/dependent inference and independent benchmarking remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 020 — Ω-REC-008c2: proof-guided instance support selection
+
+Main audited at 5f08d7ca6e317cac52d9b98fb37e91e31003123a.
+#562 merged into research parent; #563 exact head
+7c2d20d7fba577d96237ed71178a778e10083762 passed workflow
+46562932571, including three growth declarations and recursive
+schema lifecycle. Stack on verified #563; synchronization with
+main still required. No main mutation.
+
+Proposition: in a fixed rule model with base seeds and record
+relation R(r,a), a record assignment S seeds a when base(a) or
+some r in S satisfies R(r,a). Increasing S preserves grounded
+closure. If base and selected record propositions are sound
+and rules preserve meaning, closure under local hypotheses
+implies the discharged contextual proposition. Two new Lean
+candidate declarations use closure_least and contextual_sound.
+The exact minimal support family of the finite modeled graph is
+computed with existing recursive antichains; not a theorem about
+global proof feasibility or concrete Python refinement.
+
+Implementation: factor the existing forward_term rule projection
+into a shared _forward_model without changing its default seeds,
+rule construction or witness synthesis. Read-only record_supports
+freshly replays all pool records, treats each record ID as a
+distinct open leaf, treats local hypotheses (including peeled
+leading arrows) and True as modeled seeds, and encodes unsupported
+formulas by ungrounded self-loops. No independent-proof alternatives
+are introduced. Reuse recursive TGA to enumerate minimal direct
+record sets in the frozen full-pool formula universe. Return
+NOT_CERTIFIED. prove_guided chooses a minimum-cardinality modeled
+support with deterministic ID tie-break, preserves original record
+order, and invokes existing proof composition. Fall back to full
+pool on unsuccessful reduced search, absent support, or planning
+resource exhaustion; replay failure defers. This is a full-pool
+fallback, not exhaustive search over all subsets. Every successful
+result requires exact kernel replay via existing admission path.
+Reduced search may lose syntactic intermediate formulas present
+only in the full universe; the modeled support is a hint, not
+a promise that reduced search will succeed. Direct selected IDs
+only; no transitive minimization or new trusted mechanism.
+Limits apply separately to planning and each composition attempt,
+not a common total resource budget. May increase total work.
+No performance improvement claim absent controlled evaluation.
+
+Opt-in SchemaResearch(guided=True) and schema_agenda(guided=True)
+use a distinct persistent policy identity; default identity and
+behavior preserved. Both prior and expanded pool composition
+attempts record selection details in the existing history.
+All generated instances remain available as future anchors.
+No permanent removal or ranking of schema-generation candidates;
+this cycle optimizes proof composition selection, not generation
+cost. Single writer trusted local use.
+
+Counterexamples: a conditional support cannot prove its consequent
+without a grounded premise; ungrounded cycles remain false;
+distinct records of one proposition can be alternatives;
+an omitted record may still be a transitive dependency; planning
+can exceed resources; smaller support need not minimize runtime.
+Tests submitted: independent concrete subset forward-synthesis
+comparison on all 32 subsets of a five-record pool with two
+alternative chains, read-only snapshot, empty/no support,
+simulated and actual Lean reduction/quarantine, full-pool
+fallback and persistent policy identity. Four test methods;
+two Lean candidates; new exact CI pending, no local pass claim.
+
+REC-F8c2 modeled support selection submitted. REC-F8c3
+controlled strategy comparison and instance-generation optimization,
+concrete rule projection refinement, open/dependent inference,
+and other prior obligations remain open. Direct Tab 2 receipt
+unconfirmed. No novelty or Millennium theorem claim.

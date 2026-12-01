@@ -15,12 +15,12 @@ from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 class SchemaResearch:
-    def __init__(self, context, *, records=None, multi_anchor=True, scoped=True, limits=None):
+    def __init__(self, context, *, records=None, multi_anchor=True, scoped=True, limits=None, guided=False):
         if not isinstance(context, ContextualDiscovery):
             raise ValueError("expected ContextualDiscovery")
         if records is None:
             records = []
-        if type(records) is not list or type(multi_anchor) is not bool or type(scoped) is not bool:
+        if type(records) is not list or type(multi_anchor) is not bool or type(scoped) is not bool or type(guided) is not bool:
             raise ValueError("invalid schema research policy")
         self.context = ContextualDiscovery(context.memory, context._hypotheses,
                                            context._conclusion, profile=context.profile)
@@ -37,6 +37,8 @@ class SchemaResearch:
                          "hypotheses": self.context._hypotheses,
                          "conclusion": self.context._conclusion, "records": list(selected),
                          "multi_anchor": multi_anchor, "scoped": scoped}
+        if guided:
+            self.contract["policy"] = "context-schema-guided/v1"
         self.project = _digest(self.contract)
         self._idle()
         self.db.executescript("""
@@ -147,11 +149,23 @@ class SchemaResearch:
         budget = Budget(limits)
         generation, round_no, inventory, pool, proof = self._state()
 
+        selection = []
+
+        def compose(selected):
+            if self.contract["policy"] == "context-schema-guided/v1":
+                from mathos.memory.contextual_support import prove_guided
+                result = prove_guided(self.context, selected, limits=limits, max_replays=max_replays)
+                selection.append(result["selection"])
+                return result
+            return prove_with_records(self.context, selected, limits=limits, max_replays=max_replays)
+
         def checkpoint(status, *, following=None, retained=None, result_proof=None, detail=None):
             report = {"project": self.project, "generation": generation,
                       "round": round_no if following is None else following,
                       "status": status, "instance_count": len(pool if retained is None else retained),
                       "detail": detail or {}}
+            if selection:
+                report["detail"]["selection"] = selection
             if result_proof is not None:
                 report["proof"] = result_proof
             with self.db:
@@ -184,7 +198,7 @@ class SchemaResearch:
                 budget.tick()
                 anchors.append(self._checked_record(rid, source_set if rid in pool else None))
             # Existing local/record search may already suffice.
-            result = prove_with_records(self.context, selected, limits=limits, max_replays=max_replays)
+            result = compose(selected)
             if result["status"] == "kernel_checked":
                 self.context._checked(result["proof"], self.context._conditional)
                 return checkpoint("kernel_checked", following=round_no+1, retained=pool,
@@ -215,7 +229,7 @@ class SchemaResearch:
             if len(selected) > min(max_replays, limits.max_nodes):
                 raise ResourceLimitError("schema composition pool limit exceeded")
             if added:
-                result = prove_with_records(self.context, selected, limits=limits, max_replays=max_replays)
+                result = compose(selected)
                 if result["status"] == "deferred":
                     return checkpoint("deferred", detail={"reason": "expanded_pool_deferred",
                                                           "observed_instances": added})
