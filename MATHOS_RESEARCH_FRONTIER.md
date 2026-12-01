@@ -4015,3 +4015,49 @@ trace. No formal representation refinement, concrete ideal completeness
 theorem, autonomous research integration beyond theorem-memory reuse,
 or fully verified executable algorithm. No distributed execution,
 novel theorem, performance or Millennium Problem claim.
+
+## Cycle 067 — direct rational sparse evaluation and denominator bridges
+
+Stack on provisional #650 exact head 0db95464bb77556cfb915f70743799cb1c3e97f1.
+Initial audit #640 passed 9/9 observed workflows including pinned
+Mathlib; #641 9/10, #642–644 8/9 each, #645 8/9, #646 9/10,
+#647 6/10, #648 1/10, #649 0/10, #650 0/11.
+Other pinned Mathlib verification remains outstanding. No main mutation.
+
+The new formal/OperatorSparseRepresentation.lean defines rational
+weighted-list evaluation and positive/negative cleared evaluations.
+It proves append composition, lifts exact per-coefficient clearing to
+the whole sum by induction, and proves equality of original rational
+evaluations given a nonzero common scale, exact coefficient hypotheses,
+and equality of the signed halves. The formal source is registered
+for pinned Lean replay and axiom reporting. It has not been compiled
+locally.
+
+RationalTraceResearch reuses the existing persistent trace proof cursor
+with a separate project identity. It generates a universal Rat
+denominator bridge for every state, direct rational conservation
+for every adjacent pair, and a direct rational initial/final quotient
+equation. Coefficients use explicit numerator/denominator casts and
+signs. The direct expression retains quotient-generator products;
+the scaled signed halves use independently expanded coefficient
+products. A reviewed rational normalization/ring strategy checks the
+exact graphs. The original Nat trace project and order are unchanged.
+All rational obligations support the existing composite theorem
+constructor and fresh dependency replay, including quarantine.
+
+Tests cover explicit rational syntax, forged traces, invalid indices,
+separate project identities, deferred admission/replay, exact goal
+matching, composite replay and dependency quarantine, using simulated
+and pinned Mathlib backends. No local execution or Lean compilation;
+fresh CI is required.
+
+Limits: direct rational arithmetic obligations and abstract list
+lemmas do not formally prove the Python sparse/hex decoder, the
+correctness of its generated term list, the relation between every
+old Nat graph and new Rat graph, ideal completeness or full executable
+refinement. The bridge scales can differ per state; the direct
+conservation identities are separately checked, not inferred from
+those bridges. Whole-set replay remains atomic and can require a
+larger grant; arithmetic, I/O and kernel time are not fully metered.
+No new autonomous coordinator, distributed execution, novel theorem,
+performance or Millennium Problem claim.
