@@ -2586,3 +2586,30 @@ cross-API behavior and merged-baseline verification still need review.
 No local execution claimed. Budget sensitivity deferred until
 full calibrated measurements and integration CI are available.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 045 — Ω-REC-009b2t: verified portfolio research consolidation
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+Reconciled integration #612 exact head c084048c3d2154a8c1b73938a08bcdf1a7816d47
+passed 12/13 observed workflows; recursive TGA still running.
+#596 and #598 verified and merged into their respective research
+parents; #604 and #608 also merged into research parents. Updated
+#603/#611/#616 heads require fresh verification; #618 is nonmergeable
+and #620 is queued. Do not extend or merge the provisional session stack.
+
+On a new branch from exact #612, port thirteen isolated files from
+scenario research parent eda05f76d42607d193ef118b68967c06db98e4af:
+scenario selection (#591), greedy bounds (#594), exact Pareto
+optimization (#598), documentation, three test suites, two Lean files
+and two dedicated workflows. All thirteen paths were absent from the
+integration base according to commit comparison. No replacement of
+main-derived recovery, admission, or scheduler code. Original research
+components passed their dedicated verification; combined integration
+requires fresh CI. No new theorem candidate or performance claim.
+The updated weighted expansion, cost-sensitive/Pareto scheduling
+reconciliation, runtime certificate stack and persistent session
+stack are excluded from this candidate. No local execution or direct
+main mutation. Next: verify the combined integration and resolve
+the pending session-stack conflict before expanding the evidence API.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
