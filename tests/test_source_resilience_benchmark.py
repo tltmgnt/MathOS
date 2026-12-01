@@ -1,0 +1,115 @@
+import json
+import os
+import unittest
+from unittest.mock import patch
+
+from mathos.memory.theorem_memory import _digest
+from mathos.memory.universal_ir import obligation
+from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance
+from scripts.source_resilience_benchmark import ARMS, THREE_ARMS, run
+
+
+def simulated_check(goal, **kwargs):
+    return {**obligation(goal), "status": "kernel_checked"}
+
+
+class SourceResilienceBenchmarkTests(unittest.TestCase):
+    def _check(self, report, cases):
+        self.assertEqual(report["upstream_commit"], UPSTREAM)
+        self.assertEqual(report["generalization_certification"], "NOT_CERTIFIED")
+        self.assertEqual(tuple(c["case"] for c in report["cases"]), cases)
+        for case in report["cases"]:
+            self.assertEqual(case["status"], "evaluated", case)
+            self.assertEqual(case["sources"], provenance(case["case"]))
+            manifest = {k: case[k] for k in (
+                "case", "sources", "goal", "baseline", "selected_records",
+                "authored_bridge", "antecedent")}
+            self.assertEqual(case["manifest_id"], _digest(manifest))
+            self.assertEqual(tuple(a["arm"] for a in case["runs"]), ARMS)
+            ordinary, expanded = case["runs"]
+            self.assertEqual(ordinary["first_proof"], expanded["first_proof"])
+            self.assertEqual(ordinary["before_expansion"], expanded["before_expansion"])
+            for arm in case["runs"]:
+                self.assertEqual(arm["first_status"], "kernel_checked", arm)
+                self.assertIsNone(arm["evaluation_failure"], arm)
+                self.assertEqual(arm["baseline"], case["baseline"])
+                self.assertLessEqual(arm["checker_calls"], report["check_cap"])
+                self.assertLessEqual(arm["charged_work_units"], report["work_cap"])
+            self.assertFalse(ordinary["survived_withdrawal"])
+            self.assertTrue(expanded["survived_withdrawal"], expanded)
+            self.assertGreater(expanded["before_withdrawal"]["routes"],
+                               ordinary["before_withdrawal"]["routes"])
+            if case["case"] != "nat_add_identities":
+                self.assertGreaterEqual(expanded["before_withdrawal"]["minimum_withdrawal_count"], 2)
+            else:
+                # Shared arithmetic records prevent two fully disjoint routes.
+                self.assertEqual(expanded["before_withdrawal"]["minimum_withdrawal_count"], 1)
+
+    def test_simulated_paired_source_cases(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._check(run(), CASES)
+
+    def test_shared_check_cap_is_not_negative_evidence(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = run(cases=("or_comm_forward",), check_cap=1)
+        for arm in report["cases"][0]["runs"]:
+            self.assertLessEqual(arm["checker_calls"], 1)
+            self.assertIsNone(arm["survived_withdrawal"])
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_source_resilience_case(self):
+        cases = ("or_comm_forward",)
+        report = run(cases=cases)
+        self._check(report, cases)
+        print("SOURCE_RESILIENCE_BENCHMARK " + json.dumps(report, sort_keys=True), flush=True)
+
+
+    def _check_missing(self, report, cases):
+        self.assertEqual(report["schema"], "mathos.source-resilience-benchmark/v2")
+        self.assertTrue(report["missing_antecedent"])
+        self.assertEqual(tuple(c["case"] for c in report["cases"]), cases)
+        for case in report["cases"]:
+            self.assertEqual(case["status"], "evaluated", case)
+            self.assertIsNone(case["antecedent"])
+            self.assertEqual(case["antecedent_mode"], "missing")
+            self.assertEqual(case["sources"], provenance(case["case"]))
+            manifest = {k: case[k] for k in (
+                "case", "sources", "goal", "baseline", "selected_records",
+                "authored_bridge", "antecedent", "antecedent_goal", "antecedent_mode")}
+            self.assertEqual(case["manifest_id"], _digest(manifest))
+            self.assertEqual(tuple(a["arm"] for a in case["runs"]), THREE_ARMS)
+            first, one, multi = case["runs"]
+            for arm in case["runs"]:
+                self.assertEqual(arm["first_status"], "kernel_checked", arm)
+                self.assertIsNone(arm["evaluation_failure"], arm)
+                self.assertEqual(arm["baseline"], case["baseline"])
+                self.assertEqual(arm["first_proof"], first["first_proof"])
+                self.assertEqual(arm["before_expansion"], first["before_expansion"])
+                self.assertLessEqual(arm["checker_calls"], report["check_cap"])
+                self.assertLessEqual(arm["charged_work_units"], report["work_cap"])
+            self.assertFalse(first["survived_withdrawal"])
+            self.assertFalse(one["survived_withdrawal"])
+            self.assertTrue(multi["survived_withdrawal"], multi)
+            self.assertEqual(one["expansion_events"][0]["status"], "no_improving_route")
+            self.assertTrue(any(e["status"] == "portfolio_expanded" and
+                                e.get("acquired_antecedent") and e.get("antecedent_search")
+                                for e in multi["expansion_events"]), multi)
+            self.assertGreater(multi["before_withdrawal"]["routes"],
+                               one["before_withdrawal"]["routes"])
+            expected = 1 if case["case"] == "nat_add_identities" else 2
+            self.assertEqual(multi["before_withdrawal"]["minimum_withdrawal_count"], expected)
+
+    def test_simulated_three_arm_missing_antecedent(self):
+        cases = ("or_comm_forward", "nat_add_identities")
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._check_missing(run(cases=cases, missing_antecedent=True), cases)
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_three_arm_missing_antecedent(self):
+        cases = ("or_comm_forward",)
+        report = run(cases=cases, missing_antecedent=True)
+        self._check_missing(report, cases)
+        print("SOURCE_RESILIENCE_THREE_ARM " + json.dumps(report, sort_keys=True), flush=True)
+
+if __name__ == "__main__":
+    unittest.main()

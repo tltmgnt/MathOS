@@ -2124,3 +2124,465 @@ theorem candidate or new discovery implementation in this integration
 cycle. Next: audit autonomous recovery and portfolio observations,
 then structurally diverse bounded theorem-schema alternatives.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Parallel research ledger — verified adaptive allocation branch
+
+The following entries retain the research branch's original cycle numbering; main has independent entries for overlapping cycle numbers.
+
+
+## Cycle 030 — Ω-REC-009b2e: selective quarantine-aware proof repair
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #578 remains open, 13/13 workflows passed; PR #579 remains
+open at bc908d5a0c2cb80c08b46f99c87ed4b7921819b8, all eight
+observed workflows passed including dedicated run 46578860776.
+Stack on the latter verified head; neither parent nor main mutated.
+
+Proposition: a fixed finite aggregate completion family is covered
+by S minus withdrawn W iff every branch family has a witness
+contained in S and disjoint from W. Lean candidate
+aggregate_case_withdrawal_coverage, using existing aggregate coverage.
+This describes fixed modeled availability, not a proof that a
+replacement theorem exists or that executable repair is complete.
+
+Implementation: repair_checkpoint scans bounded checkpoint and
+acquisition pointers, uses validated immutable recipe dependencies
+to detect positive quarantine reachability, and freshly replays
+retained exact proofs. Malformed/missing records, kernel replay
+unavailability, resource exhaustion and immutable source withdrawal
+defer repair without changing checkpoint or acquisition rows.
+Confirmed withdrawn acquisitions become withdrawn with no proof
+pointer. Affected leaf proofs reopen as unresolved, ancestor joins
+as split; stale final pointers clear. A withdrawn major discards
+its descendant scopes and reopens that node as pending. Unaffected
+siblings retain exact proof IDs. Checkpoint, acquisition status and
+repair event commit together using the prior checkpoint checksum.
+No unquarantine, theorem deletion or rewriting of immutable records.
+
+step_recover performs repair first; on a clean checkpoint it
+retries a relevant withdrawn acquisition using the existing closed
+discovery agenda, otherwise runs ordinary refinement. Default
+dependency policy for this opt-in API is delete. It does not
+automatically retry unrelated exhaustion or temporary deferral.
+An alternative independently checked record can replace a withdrawn
+acquisition, including across database restart. Retry resets the
+shared exact-goal discovery agenda; no cross-agenda transaction
+claim. A directly quarantined deterministic term/major/join recipe
+may still stall without an alternative; immutable project source
+withdrawal requires a new project. Dependency traversal, diagnostics
+and proof replay have separate bounds, not a total kernel/time cap.
+
+Three regression methods: simulated and pinned Lean selective
+repair/restart with an exact alternative record, retained sibling,
+cleared final and rechecked recombination; simulated major
+withdrawal and transient failure preservation. One Lean candidate.
+New CI pending; no local execution or mathematical novelty claim.
+Next: bounded alternative-proof generation for quarantined
+deterministic recipes and source-derived repair benchmarks.
+Direct Tab 2 receipt unconfirmed; no Millennium solution claim.
+
+
+## Cycle 031 — Ω-REC-009b2f: alternative scoped proof routes
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PRs #578 and #579 remain open with all observed workflows
+successful. PR #582 exact provisional head
+618c11431bc05d01a666ad9ea77897ee7c213941 was open with
+dedicated CI still running at audit. Stack separately on that
+head without changing parent branches or main.
+
+Proposition: if a fixed completion family contains two disjoint
+sufficient supports p and q, both included in availability S,
+then withdrawing any single obligation w preserves coverage
+under S minus {w}. Lean candidate
+disjoint_support_single_withdrawal, by cases on membership
+of w in p. This is abstract set coverage, not a certificate
+of concrete theorem-record dependency independence.
+
+Implementation: opt-in step_alternative(path=None) first repairs
+the checkpoint, then chooses an unresolved or pending leaf by
+fewest prior attempts (lexical tie break), or an explicit leaf.
+The exact closed conditional graph enters existing ProofDiscovery
+Omega search, without supplying any local assumption as an
+unconditional seed. Positive quarantine reachability of a stored
+root pointer triggers refresh. An exact exportable root result
+must freshly replay and have no quarantined dependency before
+becoming the leaf proof. Internal joins still use major and both
+checked branches. Persistent attempt metadata keyed by project,
+path and exact goal; atomically commit successful leaf checkpoint,
+attempt metadata and event. Bounded recorded discovery steps per
+leaf and explicit retry_alternative to restart exhausted search.
+Opt-in step_recover(alternative_routes=True) falls back after
+ordinary candidate/leaf/acquisition failure; the failed ordinary
+attempt and a discovery action may both be observed in one call.
+Default recovery unchanged.
+
+Controlled regression: after withdrawal of a local-assumption
+branch proof, a distinct closed implication source establishes
+the same conditional by reflexivity. The existing discovery
+engine must generate the exact replacement by applying that
+source, rather than find a pre-admitted replacement. Preserve
+the checked sibling and restart across the persistent step cap;
+recombine while old proofs remain quarantined. Simulated and
+pinned Lean lifecycle plus simulated deferral and explicit retry.
+One Lean candidate and three regression methods. Exact-head CI
+pending; no local execution claimed.
+
+Limits: only unresolved/pending leaves, not arbitrary replacement
+of joins, majors or immutable sources. Search uses the existing
+finite discovery catalog and available theorem memory; no new
+general tactic engine, semantic independence guarantee, or
+completeness claim. Step cap counts committed discovery outcomes,
+not exception paths or total transitive kernel work. Discovery
+writes and case checkpoint writes are separate transactions;
+refresh affects shared exact-goal agenda. No automatic retry of
+terminal unresolved alternative until explicit reset. No
+unquarantine or cosmetic mutation of a withdrawn recipe.
+Next: quantitative proof dependency diversity and failure-resilient
+route selection across multiple checked records.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 032 — Ω-REC-009b2g: quantitative proof portfolio resilience
+
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641.
+PR #578 current head 0158ec786047c9832892730efd27649af2975cb7
+passed 13/13 observed workflows, #579 merged into research parent,
+#582 passed 8/8 observed workflows but remains open. PR #584
+provisional head 181c3e7e6691becef0f74b993ed45f333ca45be1
+had 6/8 successful workflows initially, 7/8 at subsequent audit;
+dedicated run 46580583298 was still in progress. Stack separately
+on that exact provisional head; do not change main or parents.
+
+Proposition: under availability S, withdrawal W disables a fixed
+support family iff every support included in S intersects W.
+Lean candidate portfolio_withdrawal_duality. Finite exact
+inclusion-minimal hitting sets computed by incremental antichain
+product, including the empty portfolio unit [[]]. For a portfolio
+of replayed theorem records, each route support contains the
+root record and all validated transitive dependencies. Distinct
+record IDs alone do not imply disjoint supports.
+
+Implementation: read-only proof_portfolio(context) enumerates
+bounded exact candidates, rejects silent truncation, detects positive
+quarantine reachability using validated immutable bodies, freshly
+replays surviving records and excludes nonexportable results.
+Other replay/identity failures defer rather than produce a partial
+portfolio. Computes pairwise intersections, common records,
+minimum withdrawal count and all inclusion-minimal withdrawal sets.
+Select pair by minimum overlap, then combined support size and
+lexical IDs; choose smaller support as primary. Optional
+step_alternative(route_policy="resilient", max_candidates=32)
+uses preferred checked root for unresolved leaf, otherwise existing
+discovery. Recheck selected proof and atomically checkpoint using
+existing alternative attempt metadata. Default discovery unchanged.
+One new Lean candidate and three regression methods: exhaustive
+128 support families over three record IDs against brute force;
+simulated and pinned Lean portfolio/repair lifecycle with direct
+proof and two composed alternatives sharing a bridge. Expected
+minimum withdrawal cardinality 2, then 1 after direct withdrawal,
+then 0 after common bridge withdrawal. No local test execution.
+
+Limits: exact metrics concern stored exact exportable records only,
+not semantic independence of mathematical arguments, or kernel
+and axiom failures. Root IDs included, so withdrawal of an entire
+record counts as one failure. No proof of globally optimal primary
+or portfolio search, no generation of additional routes solely
+to improve diversity, and no guarantee of recovery. The cap bounds
+top-level candidate replays and separately bounded graph and
+cutset work, not total transitive kernel work or wall time.
+Next: bounded portfolio expansion and controlled source-derived
+resilience benchmarking, followed by integration audit.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 033 — Ω-REC-009b2h: bounded proof portfolio expansion
+
+PR #584 exact head passed 8/8 observed workflows and merged
+into its research parent. PR #585 original head
+b3b21832cc70fdb7b0a68e2aca8000c642e690e4 passed 7/8;
+dedicated run 46581110875 failed at
+ContextualProofPlanning.lean:546 (unknown tactic by_contra).
+Corrected the parent proof using explicit Classical.byContradiction,
+commit 3bea80d6b583867c3ed65047fa2edaaee452eb12.
+Fresh verification run 46581499033 still running at audit.
+Stack new research on corrected provisional parent head.
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641;
+no direct main mutation.
+
+Proposition: if support family F is contained in G, every
+availability assignment after arbitrary withdrawal that covers F
+also covers G. Lean candidate
+portfolio_expansion_preserves_coverage. For fixed finite record
+supports, adding a route cannot reduce the minimum cardinality
+of a withdrawal hitting set. This is abstract coverage, not
+proof discovery completeness.
+
+Implementation: expand_proof_portfolio(context) searches even
+when the exact closed goal already has a checked proof. Enumerate
+a bounded deterministic prefix of stored same-profile records,
+identify implications with matching rendered consequent, and
+enumerate exact checked exportable antecedent records. Compute
+projected support from the transitive supports of both source
+and argument plus the predicted immutable composed record ID.
+Skip already stored recipes, never unquarantine, and prefer
+increase in minimum withdrawal cardinality, then reduction in
+the number of smallest cutsets, then smaller support and ID.
+Only compose one improving candidate per call using the existing
+memory kernel admission and fresh replay. Recompute exact
+portfolio and verify predicted withdrawal cardinality. Record
+before/after metrics, scanned sources, route count and truncation.
+No candidate improvement is not a negative theorem or evidence
+of global optimum. Repeated calls resume via admitted immutable
+record recipes; no separate persistent search cursor.
+
+Two new regression methods, simulated and pinned Lean: controlled
+fixture with initial reflexive theorem and two independently
+checked implication routes and antecedents. Expected resilience
+1 -> 2 -> 3, across restart; shared-dependency overlap zero;
+withdrawal of initial route leaves resilience 2. A source
+requiring unproved False must not be used. Candidate capacity
+defers without mutation. These are test expectations, not
+verified results or source-derived benchmark. One Lean candidate.
+No local execution claimed.
+
+Limits: one-step implication composition only; no fresh
+antecedent search, exhaustive proof generation or semantic
+independence guarantee. Source and route prefixes can truncate.
+Portfolio and cutset checks have separate bounds, not a global
+kernel work/time limit. Admission can commit before post-admission
+diagnostic failure; deferred report identifies any admitted record.
+No global optimization or cross-agenda transaction claim.
+Next: source-derived resilience evaluation and integration audit,
+then multi-step novelty-of-support search.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 034 — Ω-REC-009b2i: paired source-derived resilience benchmark
+
+PR #578 passed 13/13 workflows and merged into main, observed
+at a5dde854717b435872732df49b2ef2cba42ebe46. Main includes scoped
+refinement but not selective repair or proof portfolios. PR #585
+corrected head 3bea80d6b583867c3ed65047fa2edaaee452eb12 passed
+8/8 observed workflows and merged into its research parent.
+PR #587 original head failed run 46581771162 because "extends"
+is a reserved Lean identifier. The same log verifies the corrected
+portfolio_withdrawal_duality without sorryAx. Renamed parameter
+to extension, corrected commit df3c9599128bfd3d659657d72eeeb73a88de5e44;
+fresh dedicated run 46582074343 is in progress at audit. Stack
+on corrected provisional head; no direct main mutation.
+
+New scripts/source_resilience_benchmark.py reuses the four
+existing authored instances of Lean Init propositions with
+pinned upstream commit 410fab7284703f41660ca2454218dcca9b2ec896
+and inherited declaration/blob/line provenance. It adds an authored
+checked implication bridge and True antecedent to each baseline,
+not an upstream proof or independently sourced benchmark.
+Compare first_proof versus resilience_expansion on identical
+SQLite clones. The same case-aware first-proof search is used
+by each arm; only the expansion arm continues bounded search.
+Both arms receive the same checker call and measured-work caps
+using the existing Meter, including final portfolio replays and
+a withdrawal intervention on the first proof. Record initial,
+expanded and post-withdrawal exact portfolio metrics, failures,
+meter denials, expansion events and source manifest digest.
+Setup cost is outside both arm budgets; no total runtime cap
+or hidden theorem corpus claim. No source database mutation.
+
+Three regression methods: simulated paired evaluation of all
+four source instances, shared-check-budget failure preservation,
+and pinned Lean or_comm_forward paired smoke case. Actual test
+prints JSON observations in dedicated workflow. Workflow path
+filters and test invocation updated. Expected resilience increases
+for logical instances and survival after first-root withdrawal;
+arithmetic alternatives share arithmetic source records, so
+minimum withdrawal cardinality remains 1 despite extra route.
+Expectations only until CI passes; no local execution claimed.
+No new Lean theorem candidate; benchmark and correction focus.
+Next: verify exact heads, inspect actual benchmark observations,
+integrate research stack safely, then multi-step diversity search.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 035 — Ω-REC-009b2j: multi-step resilience-guided antecedent discovery
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46;
+shared acquisition and dependency reduction integrated, but not
+selective repair or portfolio analysis. PR #582 latest observed
+head 187f1dd58a202a34f50807cea0aa05919ee01704 passed 8/8 workflows.
+PR #585 corrected head passed 8/8 and merged into research parent.
+PR #587 corrected head df3c9599128bfd3d659657d72eeeb73a88de5e44
+had six successful workflows and two running. PR #589 exact
+provisional head 0c5d16f7ce5b13c642f3ed54681bce799e9b00ad
+had dedicated run 46582362453 in progress. No actual source
+benchmark measurement available at audit. Stack separately on
+that provisional head; no direct main or parent modification.
+
+Mathematical pruning observation: if a prospective source support
+P intersects every minimum-cardinality withdrawal cut W of the
+existing portfolio, every such cut also intersects any new route
+support containing P. Adding such a route can neither increase
+minimum withdrawal cardinality nor reduce the count of smallest
+cuts. This follows from set inclusion, not a new formal Lean
+candidate. The number of smallest cuts avoided by P is an
+optimistic estimate; a subsequently discovered antecedent can
+introduce dependencies that eliminate the potential improvement.
+
+New expand_proof_portfolio_multistep(context) first attempts
+existing one-step expansion. If no improving route exists,
+enumerates bounded same-profile source prefix, validates
+source support through proof_portfolio, and ranks missing
+antecedents by descending count of smallest current cuts avoided,
+then smaller source support and deterministic IDs. Skip sources
+avoiding no smallest cut, already proved antecedents and direct
+self-target antecedents. Discover the closed antecedent using
+existing durable ProofDiscovery.step_omega, with per-call step
+cap. Once exact antecedent proof is freshly replayed, recompute
+the actual candidate portfolio using the existing expansion
+gate; no local hypotheses, quarantine bypass, or new proof
+admission path. Discovery metadata and any admitted antecedent
+remain durable even if final expansion does not improve.
+
+Two new regression methods, simulated and pinned Lean:
+initial reflexive target and a checked implication whose
+conjunctive antecedent is not yet proved. One-step expansion
+cannot improve; one discovery operation checkpoints progress;
+restart and discover antecedent using logical constructors and
+primitive equalities, then expand with disjoint transitive
+support. Expected withdrawal resilience 1 -> 2, and survival
+after withdrawal of initial proof. No local execution claimed.
+
+Limits: existing discovery catalog only; source scan prefix can
+truncate; no fairness or optimum guarantee, no novel antecedent
+alternative generation if an exact proof already exists, no
+automatic refresh of exhausted or deferred discovery. Step
+cap applies per call; separate budgets and repeated replays
+are not a global work/time bound. Discovery may use target
+records indirectly; only actual improvement gate decides
+whether this is useful. No fresh CI results claimed.
+Next: inspect actual benchmark measurements, fix any failures
+and reconcile verified stack integration; compare multi-step
+and one-step strategies under paired resource budgets.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 036 — Ω-REC-009b2k: comparative resource-bounded resilience evaluation
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46.
+PR #582 passed 8/8 and merged into its research parent.
+PR #587 corrected head df3c9599128bfd3d659657d72eeeb73a88de5e44
+passed 8/8, including dedicated workflow 46582074343.
+PR #589 exact head 0c5d16f7ce5b13c642f3ed54681bce799e9b00ad
+still had dedicated workflow 46582362453 in progress; no
+actual benchmark measurement available. PR #592 provisional
+head 2eed255813565ec4fd867db1c2cb9ddcbe3020dc had dedicated
+workflow 46582756583 queued. Stack separately on that head.
+No direct main or parent mutation.
+
+Extend scripts/source_resilience_benchmark.py with opt-in
+missing_antecedent=True and three matched arms: first_proof,
+resilience_expansion (one-step), multistep_expansion.
+Original paired benchmark mode remains the default. Use the
+same pinned source-derived instances and inherited provenance,
+but construct an authored checked implication with antecedent
+True ∧ True rather than supplying its proof. Confirm that
+exact antecedent has no stored proof at baseline. All arms
+receive identical cloned memory and first-proof construction;
+equal checker and measured-work budgets include search and
+post-withdrawal portfolio replay. Multi-step search has
+explicit per-call discovery cap and expansion call cap.
+The v2 manifest binds missing antecedent goal and mode; output
+includes all search events, actual first-proof record,
+before/after resilience, intervention survival, meter charges
+and denials. Setup remains outside arm budgets.
+
+New regression methods: simulated comparison for or_comm_forward
+and nat_add_identities, and actual pinned Lean or_comm_forward
+smoke. Expected first and one-step strategies cannot survive
+withdrawal of initial proof; multi-step acquires missing
+antecedent and generates a surviving route. Expected minimum
+withdrawal cardinality 2 for logical instance, 1 for arithmetic
+with shared dependencies. Assertions are not measured results.
+No new Lean theorem; no local execution claimed. Existing
+dedicated workflow already invokes this test file.
+
+Limits: authored missing-antecedent fixture tests a specific
+capability, not a representative distribution or independently
+curated benchmark. Equal caps do not imply equal expenditure.
+No speedup, global optimality, semantic independence or
+generalization claim. Next: obtain actual CI benchmark results,
+reconcile verified stack against main, and evaluate portfolio
+search allocation across multiple competing missing antecedents.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 037 — Ω-REC-009b2l: persistent adaptive antecedent allocation
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46.
+PR #587 passed 8/8 and #589 passed 5/5 observed workflows.
+Actual pinned Lean benchmark run 46582362453, or_comm_forward:
+first-proof versus expansion, checked routes 1 vs 2, minimum
+withdrawal cardinality 1 vs 2, surviving routes after first-root
+withdrawal 0 vs 1, checker calls 5 vs 30, charged work 372 vs 824.
+Single authored instance with supplied implication support, not
+a general performance claim. PR #592 dedicated run 46582756583
+still in progress; PR #595 provisional head
+2661ed1ef068ec45a748660fddb3a9d1149c819e had three successful
+observed workflows and two queued at audit. No three-arm actual
+benchmark observations yet. Stack separately on that exact head.
+No direct main or parent mutation.
+
+New optional allocation_policy="adaptive" for
+expand_proof_portfolio_multistep. At each discovery operation,
+rank eligible missing antecedents by exact rational optimistic
+smallest-cut avoidance count / (1 + recorded discovery attempts).
+Break ties by fewer attempts, existing deterministic source
+priority and IDs. Persist the per-target/antecedent attempt count
+in SQLite across restarts. Counts track returned discovery operations,
+not kernel calls, wall time or actual proof cost. The sequential
+policy remains default. Exhausted objectives skipped within a
+call; deferred operations stop the current call. Existing bounded
+source scans, durable proof discovery, exact replay and actual
+portfolio improvement gate remain unchanged. Scheduler metadata
+is not proof evidence; discovery and counter commits are separate.
+
+Three regression methods: simulated and pinned Lean restart
+with two competing conjunctive antecedents; unknown policy
+rejection. Expected alternate selection after one step and restart,
+then acquisition of an antecedent and resilience increase from
+one to two with survival after original proof withdrawal.
+No local execution or new verified mathematical theorem claim.
+No fairness theorem, globally optimal allocation or measured
+efficiency claim. Attempt history can become stale after source
+changes; no shared end-to-end kernel budget beyond existing
+benchmark instrumentation. Next: compare allocation policies
+under matched budgets, verify stacked PRs and reconcile main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 042 — Ω-REC-009b2q: reconciled integration candidate
+
+Main baseline 07361884ef7e9c171a90ade44fe61d1abc4de9a1;
+verified adaptive research head 4c0fded3d144411b3ff8b4c917102d1c88b9caf8
+(6/6 observed workflows), common ancestor bc908d5a0c2cb80c08b46f99c87ed4b7921819b8.
+Prior integration PR #609 conflicts. Reconcile on a new main-based
+branch rather than rewrite main or the original review. Preserve
+main's repair_quarantine method and its distinct status contract,
+accept withdrawn acquisition rows introduced by research, retain
+all three main quarantine regressions and the corresponding
+selected_case_union_quarantine Lean theorem/axiom audit. Port
+verified research case repair, alternative discovery, proof portfolio,
+multistep and adaptive APIs and tests. Preserve main workflow and
+artifact steps, add source-resilience benchmark coverage. Keep both
+ledger histories. No merge or direct main mutation.
+
+PR #602 passed 5/5 observed workflows at audit; #603, #606
+and #608 still verifying. Full calibration evidence not available.
+This candidate excludes later provisional cost-sensitive and
+calibration work, and independent scenario-portfolio branch changes.
+Two repair entry points coexist for backward compatibility;
+cross-API behavior and merged-baseline verification still need review.
+No local execution claimed. Budget sensitivity deferred until
+full calibrated measurements and integration CI are available.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
