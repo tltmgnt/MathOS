@@ -4643,3 +4643,33 @@ cross-domain theorem synthesis claim.
 R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
 0 accepted. README 10/27 unchanged. No local tests, merge or main mutation.
 Next expand autonomous research scheduling of typed discovery and transfer.
+
+## Cycle 088 — autonomous polynomial invariant agenda (R12 / R25)
+
+Stack on provisional #671 head f4db97883a09086ec08625535d4f36704f249dcf.
+Continues expansion without waiting for merges. At inspection #671
+0/12 observed successful workflows, all remaining checks pending.
+
+Adds opt-in ordered multi-system agenda with persistent round-robin
+discovery, harvest, transfer and proof lanes. Existing conservation
+search commits independently; harvest cursor recovers completed
+candidates after interruptions. Exact deduplication and first-origin
+records, atomic harvest/transfer insertion and cursor progression,
+renewable nested resource grants, and deferred proof rotation by
+last-turn order. A checked polynomial bridge transfers candidates;
+the target receives its own native proof rather than relying on
+historical source proof flags. Fresh exact proof replay respects
+quarantine. The existing transfer bundle remains available for explicit
+source/bridge proof dependencies. Standalone and pinned Mathlib
+regressions cover restart, transfer, invalid bridge, deduplication,
+deferred proof scheduling and quarantine.
+
+This is an autonomous scheduler within a caller-selected polynomial
+fragment, not unrestricted mathematical discovery. No automatic bridge
+or system invention, generalized type inference integration, external
+solver orchestration, background execution, complete resource accounting
+or guaranteed termination. Single trusted local writer. R12/R25
+remain partial; strict register 17 partial, 2 blocked, 8 not assessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main
+mutation. Next expansion: discover polynomial observation bridges to
+linear systems via exact substitution equations and independent replay.
