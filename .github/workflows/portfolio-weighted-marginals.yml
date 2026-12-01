@@ -1,0 +1,37 @@
+name: Weighted portfolio marginal algebra and trace verification
+on:
+  pull_request:
+    paths:
+      - 'mathos/memory/portfolio_certificate.py'
+      - 'mathos/memory/portfolio_selection.py'
+      - 'formal/PortfolioWeightedMarginals.lean'
+      - 'tests/test_portfolio_certificate.py'
+      - '.github/workflows/portfolio-weighted-marginals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m unittest discover -s tests -p 'test_portfolio_selection.py' -v
+          python -m unittest discover -s tests -p 'test_portfolio_greedy_bounds.py' -v
+          python -m unittest discover -s tests -p 'test_portfolio_certificate.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify weighted marginal algebra
+        run: |
+          set -o pipefail
+          lean formal/PortfolioWeightedMarginals.lean | tee marginal-axioms.log
+          if grep -q sorryAx marginal-axioms.log; then exit 1; fi
