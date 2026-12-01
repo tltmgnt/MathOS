@@ -10,6 +10,8 @@ on:
       - 'tests/test_inferred_contextual_cases.py'
       - 'tests/test_case_research.py'
       - 'tests/test_case_recovery_benchmark.py'
+      - 'tests/test_case_strategy_selection.py'
+      - 'scripts/case_strategy_selection.py'
       - 'scripts/case_recovery_benchmark.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/contextual_cases.py'
@@ -69,6 +71,8 @@ on:
       - 'tests/test_inferred_contextual_cases.py'
       - 'tests/test_case_research.py'
       - 'tests/test_case_recovery_benchmark.py'
+      - 'tests/test_case_strategy_selection.py'
+      - 'scripts/case_strategy_selection.py'
       - 'scripts/case_recovery_benchmark.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/contextual_cases.py'
@@ -209,7 +213,7 @@ jobs:
 
   case-recovery-benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -233,6 +237,15 @@ jobs:
           set -o pipefail
           python -m scripts.case_recovery_benchmark --mode preacquired --check-cap 192 --steps 32 | tee case-preacquired.json
           python -m scripts.case_recovery_benchmark --mode library --check-cap 192 --steps 32 | tee case-library.json
+      - name: Replacement and frozen policy regressions
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_case_strategy_selection.py' -v
+      - name: Frozen recovery policy evaluation
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.case_strategy_selection --mode preacquired --check-cap 256 | tee case-strategy-selection.json
       - name: Retain paired observations
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -240,4 +253,5 @@ jobs:
           path: |
             case-preacquired.json
             case-library.json
+            case-strategy-selection.json
           if-no-files-found: error
