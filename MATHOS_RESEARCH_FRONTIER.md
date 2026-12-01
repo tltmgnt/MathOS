@@ -4601,3 +4601,25 @@ and pinned Lean specialization controls, documentation and R12 evidence.
 R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
 0 accepted. README 10/27 unchanged. No local tests, merge or main
 mutation. Next expand advanced symbolic invariant discovery.
+
+## Cycle 086 — polynomial-map conservation discovery (R12)
+
+Stack on provisional #669 head 867da5980d3cc4038ae66d2aaa6ee9fd3fc3e896.
+Continues expansion without waiting for merges. Adds an opt-in persistent
+graded-lex monomial search for polynomial first integrals P(F(x))=P(x)
+of rational discrete polynomial maps. Incremental exact elimination of
+substitution differences discovers nonconstant candidates; independent
+direct substitution validates each candidate. Atomic monomial checkpoints,
+renewable work grants and optional exact rational Mathlib ring goals
+preserve the existing native replay authority. Tests cover rotational
+energy, nonlinear shear, translation search prefix, cursor progression,
+restart, tampering and pinned replay. No fixed degree ceiling or general
+termination claim. No invariant-algebra generation completeness,
+continuous-time dynamics, stability or formally verified decoder claim.
+Standalone symbolic regression and pinned Mathlib controls registered.
+No local tests or verified CI results for this cycle yet.
+
+R12 remains partial with expanded evidence; strict register 17 partial,
+2 blocked, 8 unassessed, 0 accepted. README 10/27 unchanged. No merge or
+main mutation. Next expand cross-domain theorem synthesis using explicit
+typed translations and exact independent proof obligations.
