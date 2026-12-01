@@ -643,5 +643,103 @@ class OperatorAlgebraResearchTests(unittest.TestCase):
         self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class OperatorIdealTests(unittest.TestCase):
+    def _certificate(self,memory):
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research
+        problem=signed_polynomial(2,[([1,0],1),([0,1],-1)])
+        research=OperatorAlgebraResearch(memory,problem)
+        r=research.advance(work_cap=100000,check_cap=0,mode="discover")
+        self.assertEqual(r["frontier"],0,r)
+        return problem,certificate_from_research(research)
+
+    def test_complete_ideal_and_rational_reduction(self):
+        from mathos.research.operator_ideal import verify_ideal,reduce_operator,verify_reduction
+        m=TheoremMemory(":memory:")
+        try:
+            problem,c=self._certificate(m)
+            self.assertTrue(verify_ideal(problem,c))
+            self.assertEqual(c["standard"],[[0,0],[0,1]])
+            self.assertEqual(len(c["generators"]),2)
+            self.assertFalse(verify_ideal(problem,{**c,"generators":c["generators"][:1]}))
+            self.assertFalse(verify_ideal(problem,{**c,"standard":[[0,0]]}))
+            self.assertFalse(verify_ideal(problem,{**c,"standard":[[0,0],[0,1],[1,0]]}))
+            self.assertFalse(verify_ideal(problem,{**c,"problem":"wrong"}))
+            # (1/2) Delta_x^2 is in the ideal; Delta_x reduces to -Delta_y.
+            member=reduce_operator(problem,c,[[[2,0],"1","2"]])
+            self.assertTrue(member["member"])
+            self.assertEqual(member["remainder"],[])
+            self.assertTrue(verify_reduction(problem,c,member))
+            nonmember=reduce_operator(problem,c,[[[1,0],"1","1"]])
+            self.assertFalse(nonmember["member"])
+            self.assertEqual(nonmember["remainder"],[[[0,1],"-1","1"]])
+            self.assertTrue(verify_reduction(problem,c,nonmember))
+            self.assertFalse(verify_reduction(problem,c,{**member,"quotients":[[],[]]}))
+            self.assertFalse(verify_reduction(problem,c,{**nonmember,"member":True}))
+            self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+        finally:
+            m.close()
+
+    def test_zero_and_quadratic_ideals(self):
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research,verify_ideal,reduce_operator
+        m=TheoremMemory(":memory:")
+        try:
+            for problem,rank in (
+                (signed_polynomial(2,[]),0),
+                (signed_polynomial(2,[([2,0],1),([0,2],-1)]),4),
+                (signed_polynomial(1,[([3],1)]),4),
+            ):
+                p=OperatorAlgebraResearch(m,problem)
+                with self.assertRaises(ValueError):
+                    certificate_from_research(p)
+                p.advance(work_cap=100000,check_cap=0,mode="discover")
+                c=certificate_from_research(p)
+                self.assertTrue(verify_ideal(problem,c))
+                self.assertEqual(len(c["standard"]),rank)
+                if rank==0:
+                    self.assertTrue(reduce_operator(problem,c,[[[0,0],"1","1"]])["member"])
+        finally:
+            m.close()
+
+    def _kernel(self,mathlib_root):
+        from mathos.research.operator_ideal import reduce_operator,prove_member
+        from mathos.research.operator_algebra import relation_graph
+        from mathos.memory.mathlib_adapter import contract
+        m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
+        try:
+            problem,c=self._certificate(m)
+            witness=reduce_operator(problem,c,[[[2,0],"1","2"]])
+            r=prove_member(m,problem,c,witness,work_cap=100000,check_cap=0)
+            self.assertEqual(r["status"],"deferred")
+            self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+            r=prove_member(m,problem,c,witness,work_cap=100000,check_cap=2)
+            self.assertEqual(r["status"],"kernel_checked",r)
+            goal=relation_graph(problem,r["normalized_operator"])
+            item=m.replay(r["proof"])
+            self.assertEqual(item["record"]["graph"],goal)
+            self.assertEqual(item["evidence"]["id"],contract(goal)["id"])
+            self.assertEqual(item["record"]["dependencies"],[])
+            self.assertEqual(r["normalized_operator"]["operator"],[[[2,0],"1"]])
+            nonmember=reduce_operator(problem,c,[[[1,0],"1","1"]])
+            with self.assertRaises(ValueError):
+                prove_member(m,problem,c,nonmember,work_cap=100000,check_cap=2)
+        finally:
+            m.close()
+
+    def test_simulated_ideal_member_replay(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._kernel("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_ideal_member_replay(self):
+        self._kernel(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
