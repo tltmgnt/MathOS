@@ -57,6 +57,8 @@ on:
       - 'formal/OperatorReduction.lean'
       - 'formal/OperatorRefinement.lean'
       - 'formal/OperatorTermination.lean'
+      - 'formal/OperatorTraceCertificate.lean'
+      - 'mathos/research/kernel_operator_trace.py'
       - 'mathos/research/operator_trace.py'
       - 'mathos/research/operator_refinement.py'
       - 'mathos/research/certified_convergence.py'
@@ -747,6 +749,12 @@ jobs:
       - name: Replay sparse evaluation and rank termination lemmas
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/OperatorTermination.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay radix comparison and trace conservation lemmas
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/OperatorTraceCertificate.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 
