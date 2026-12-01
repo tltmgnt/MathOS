@@ -393,6 +393,24 @@
           "reference": "docs/portfolio/AUTONOMOUS_THEORY.md",
           "source_sha": "5fe11391081a4c50a71f8ba1734c75bb487be16e",
           "scope": "Scoped automatic research-goal generation and native evidence boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/integrated_dynamics_audit.py",
+          "source_sha": "77356c20a787199b35f48f7c1dea3b6f3c3f782d",
+          "scope": "Integrated developer regression harness, separate polynomial oracle and deterministic restart comparison; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_integrated_dynamics_audit.py",
+          "source_sha": "7b48c2adee88aa8cacf1f88841f821bca6b3170b",
+          "scope": "Negative oracle controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
+          "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
+          "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
         }
       ],
       "review": null
@@ -926,6 +944,24 @@
           "reference": "docs/portfolio/AUTONOMOUS_THEORY.md",
           "source_sha": "5fe11391081a4c50a71f8ba1734c75bb487be16e",
           "scope": "Scoped automatic research-goal generation and native evidence boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/integrated_dynamics_audit.py",
+          "source_sha": "77356c20a787199b35f48f7c1dea3b6f3c3f782d",
+          "scope": "Integrated developer regression harness, separate polynomial oracle and deterministic restart comparison; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_integrated_dynamics_audit.py",
+          "source_sha": "7b48c2adee88aa8cacf1f88841f821bca6b3170b",
+          "scope": "Negative oracle controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
+          "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
+          "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
         }
       ],
       "review": null
