@@ -369,6 +369,8 @@ on:
       - 'tests/test_kernel_replay_packet.py'
       - 'mathos/research/independent_evaluation.py'
       - 'tests/test_independent_evaluation.py'
+      - 'mathos/research/uncertainty_calibration.py'
+      - 'tests/test_uncertainty_calibration.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -606,6 +608,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_independent_evaluation.py' -v
+      - name: Replay exact counterinstance controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_uncertainty_calibration.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
