@@ -29,7 +29,7 @@ def gainAt (weight : Nat) (base extra : Bool) : Nat :=
 theorem gainAt_union (weight : Nat) (base left right : Bool) :
     gainAt weight base (left || right) ≤
       gainAt weight base left + gainAt weight base right := by
-  cases base <;> cases left <;> cases right <;> simp [gainAt]
+  cases base <;> cases left <;> cases right <;> simp [gainAt] <;> omega
 
 def coveredBy {R S : Type} (covers : R → S → Bool) (s : S) :
     List R → Bool
