@@ -3558,3 +3558,38 @@ serialization and Lean execution are not fully metered. Successful
 admission before deferred replay can be durable; a fresh proof attempt
 is idempotent under existing record identity. No novel theorem or
 Millennium Problem claim, and no performance claim before measurement.
+
+## Cycle 057 — signed recurrence discovery and durable induction research
+
+Stack on provisional #640 head 58b81d985be76df8ab0ad059f90460eef359430f.
+Initial audit #637 8/9, #638 6/6, #639 5/6, #640 6/9 observed
+workflows successful, remainder running or queued. No main mutation.
+
+SignedRecurrenceResearch constructs exact rational polynomial
+antidifferences by triangular coefficient elimination, persisting each
+completed coefficient step in SQLite. Fresh work allowances resume the
+saved cursor; there is no configured degree or lifetime-round ceiling.
+Normalize to a positive integer scale and signed integer coefficients.
+The independent arithmetic verifier checks canonical coefficient data,
+exact problem binding, zero constant term and the full symbolic forward
+difference. Signed closed forms no longer require truncated Nat
+subtraction: the exact UMIR proposition uses Nat indices and Int-valued
+summands and closed forms. Reviewed signed_sum_induction uses the pinned
+Mathlib finite-sum recurrence and ring normalization. Admission and
+fresh replay are separate checkpoints, and only exact closed kernel
+evidence is reported as kernel_checked. Quarantine invalidates later replay.
+
+Tests cover the signed forms for sum i and sum i^2, zero summand, tampered
+coefficients, resource denial, coefficient restart, admission/replay
+restart, and simulated/pinned Mathlib verification. Existing symbolic
+infinite suite extended; workflow trigger registered. No local test
+execution; fresh CI required.
+
+Limits: input still a supplied univariate Nat polynomial DAG; only
+polynomial antidifferences and finite sums, not arbitrary recurrence
+inference, higher-order induction, signed input grammar, or analytic
+infinite series. Per-coefficient checkpoints may require a larger work
+grant for an atomic step. Existing normal-form computation, big integer
+arithmetic, rendering, database operations and Lean execution are not
+fully metered. Checksums detect corruption, not malicious modification.
+No novelty, performance or Millennium Problem claim.
