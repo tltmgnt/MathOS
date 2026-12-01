@@ -438,3 +438,16 @@ exact replay, duplicate-task cross-project rejection, consumed nonce and
 quarantine. Disposable synthetic stores/certificates only; test opt-in,
 existing competitive CI extended. No independent, physical two-host or
 production assurance claimed. See docs/portfolio/PROJECT_ROUNDTRIP.md.
+
+
+## Integration cycle XVIII — local operational inspection
+
+Main 5f08d7ca6e317cac52d9b98fb37e91e31003123a contains #561; final source head 12/12 reported successful CI,
+including competitive 46561855898 with integrated synthetic loopback and
+pinned Lean regression. No independent review returned. Main unprotected,
+rulesets empty. At audit exact-main TECT evidence passed, TOPO-406 running,
+Mathlib, competitive and proof-analysis absent. No gate promoted.
+New operator-only read-only operations snapshot aggregates queue/lease
+states, expiry, overdue, stale catalog and quota anomalies, per-project
+stored counts. No heartbeat, remote alerts, automatic remediation, proofs,
+external service or spending. See docs/portfolio/OPERATIONS_MONITOR.md.
