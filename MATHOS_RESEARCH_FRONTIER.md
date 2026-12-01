@@ -2518,3 +2518,40 @@ curated theorem corpus. No new Lean theorem or local execution.
 Next: obtain actual allocation/weight comparison measurements,
 perform full calibration and reconcile verified stack into main.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 041 — Ω-REC-009b2p: full empirical validation and integration audit
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #587 updated head 9cbbf79b0e6401f84bf37b6f842901443b5d63ac
+passed 8/8 observed workflows; #597 exact head
+4c0fded3d144411b3ff8b4c917102d1c88b9caf8 passed 6/6.
+PRs #602, #603 and #606 still verifying at initial audit.
+Main includes shared refinement but lacks selective repair,
+proof portfolio analysis and multistep/adaptive expansion.
+Comparison of verified #597 against main: 31 ahead, 23 behind,
+seven research-side files; shared ancestor
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8.
+Do not overwrite main or claim automatic integration.
+
+New dedicated Full resilience cost calibration workflow checks
+out exact PR head, installs pinned Lean 4.14.0, runs the full
+default calibration and separate evaluation (four authored
+source-derived instances, five policy arms, 20 observations),
+and preserves full JSON, source commit, Lean version and
+validated receipt as workflow artifacts. Separate 35-minute
+job timeout; existing per-arm caps and fixed selection contract
+unchanged. Validator recomputes frozen selection and evaluation,
+checks default resource contract and all completed observations,
+binds report digest and source/toolchain metadata, and emits
+compact machine-readable log. Incomplete observations cannot
+produce a successful full-calibration receipt. Digest is not
+an independent kernel certificate or authenticated signature.
+One new simulated receipt regression includes corruption and
+incomplete-observation rejection. Full actual measurements
+await dedicated workflow; no local execution claimed.
+Separate draft integration review of verified #597 baseline
+against main; no direct main or existing research parent mutation.
+Next: inspect full actual calibration evidence, resolve integration
+review and assess policy stability under different budgets.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
