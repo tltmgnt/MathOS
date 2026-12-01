@@ -217,11 +217,11 @@ class ContextualResearch:
                                 "progress" if cursor < size else "pool_exhausted",
                                 detail=detail, advance=True)
 
-    def schema_agenda(self, *, records=None, multi_anchor=True, scoped=True, limits=None):
+    def schema_agenda(self, *, records=None, multi_anchor=True, scoped=True, limits=None, guided=False):
         """Open an independent persistent schema policy for this exact context."""
         from mathos.memory.schema_research import SchemaResearch
         return SchemaResearch(self.context, records=records, multi_anchor=multi_anchor,
-                              scoped=scoped, limits=limits)
+                              scoped=scoped, limits=limits, guided=guided)
 
     def minimize(self, *, limits=None, max_trials=None, max_replays=1000):
         """Explicitly optimize the current checked proof, preserving observations.

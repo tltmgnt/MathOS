@@ -307,6 +307,41 @@ theorem schema_growth_stationary {α : Type} (step : (α → Prop) → α → Pr
   apply propext
   exact ⟨fun h => h.elim id (stable a), Or.inl⟩
 
+/- Selection is a hypothetical availability assignment, not an
+   admission of all records. Fixed-model closure is monotone in it. -/
+def RecordSeed {α ι : Type} (base : α → Prop) (record : ι → α → Prop)
+    (S : ι → Prop) (a : α) : Prop :=
+  base a ∨ ∃ r, S r ∧ record r a
+
+theorem record_support_mono {α ι : Type} (base : α → Prop)
+    (record : ι → α → Prop) (rule : List α → α → Prop)
+    (S T : ι → Prop) (sub : Included S T) (a : α)
+    (h : Closure (RecordSeed base record S) rule a) :
+    Closure (RecordSeed base record T) rule a := by
+  apply closure_least (RecordSeed base record S) rule
+    (Closure (RecordSeed base record T) rule) _ _ a h
+  · intro b hb
+    apply closure_seed
+    rcases hb with hb | ⟨r, hr, hrec⟩
+    · exact Or.inl hb
+    · exact Or.inr ⟨r, sub r hr, hrec⟩
+  · intro ps b hr hp
+    exact closure_closed _ _ ps b hr hp
+
+theorem record_support_conditional_sound {α ι : Type} (base : α → Prop)
+    (record : ι → α → Prop) (rule : List α → α → Prop)
+    (meaning : α → Prop) (S : ι → Prop) (hs : List α) (a : α)
+    (base_sound : ∀ b, base b → meaning b)
+    (record_sound : ∀ r b, S r → record r b → meaning b)
+    (closed : ∀ ps b, rule ps b → (∀ p ∈ ps, meaning p) → meaning b)
+    (h : Closure (ContextSeed (RecordSeed base record S) hs) rule a) :
+    Discharge meaning hs (meaning a) := by
+  apply contextual_sound (RecordSeed base record S) rule meaning _ closed hs a h
+  intro b hb
+  rcases hb with hb | ⟨r, hr, hrec⟩
+  · exact base_sound b hb
+  · exact record_sound r b hr hrec
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -345,3 +380,6 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.schema_growth_extends
 #print axioms ContextualProofPlanning.schema_growth_mono
 #print axioms ContextualProofPlanning.schema_growth_stationary
+
+#print axioms ContextualProofPlanning.record_support_mono
+#print axioms ContextualProofPlanning.record_support_conditional_sound
