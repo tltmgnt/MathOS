@@ -15,3 +15,21 @@ class ScalarReplayTests(unittest.TestCase):
         invalid = (*args[:-1], "1/36")
         with self.assertRaises(ValueError):
             render(*invalid, small_data(*invalid))
+
+    def test_kernel_binding_when_mathlib_available(self):
+        import copy
+        import os
+        from mathos.research.ns_certificate_lean import bind, verify_binding
+        root = os.environ.get("MATHOS_MATHLIB_ROOT")
+        if not root:
+            self.skipTest("requires pinned Mathlib")
+        args = example()
+        record = bind(args, small_data(*args), root)
+        verify_binding(record, root)
+        self.assertIn("initial_bound", record["theorems"]["tail"]["declaration"])
+        self.assertIn("scalar_conditions", record["theorems"]["tail"]["requires"])
+        for field in ("declaration", "requires", "transitive_axioms"):
+            bad = copy.deepcopy(record)
+            bad["theorems"]["tail"][field] = None
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_binding(bad, root)

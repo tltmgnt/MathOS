@@ -147,3 +147,22 @@ dependencies on five frozen, project-authored graphs against a direct-input
 comparator. Cases were authored separately from the existing analyzer and
 include alternative and closed routes. The score measures structured graph
 reasoning. Expert adjudication and a blinded human review study remain open.
+
+### Kernel binding for a small-data certificate
+
+The Mathlib workflow publishes `ns-small-data-kernel-binding`. Its JSON records
+the original arguments and canonical domain certificate, Lean version, Mathlib
+revision, manifest digest, generated source digest, exact declarations, direct
+application dependencies, and the kernel's transitive axiom report for each
+declaration. The scalar conditions are closed arithmetic propositions. The
+decay theorem additionally requires the initial norm bound and the analytic
+continuation rule stated in its binders.
+
+To reproduce a downloaded binding against the trusted pinned Mathlib checkout:
+
+    python -m mathos.research.ns_certificate_lean receipt.json --mathlib-root /path/to/mathlib --verify
+
+Verification regenerates the certificate and source and invokes Lean again.
+For another supported certificate, call `bind(inputs, certificate, mathlib_root)`
+in `mathos.research.ns_certificate_lean`. The binding digest identifies the
+record; successful fresh replay establishes its contents.

@@ -763,12 +763,15 @@ jobs:
 
       - name: Replay a generated small-data scalar certificate
         run: |
-          set -eo pipefail
-          contract="$RUNNER_TEMP/SmallDataReplay.lean"
-          python -m mathos.research.ns_certificate_lean "$contract"
-          cd "$MATHOS_MATHLIB_ROOT"
-          lake env lean -DwarningAsError=true "$contract" | tee "$RUNNER_TEMP/small-data-axioms.log"
-          if grep -q sorryAx "$RUNNER_TEMP/small-data-axioms.log"; then exit 1; fi
+          receipt="$RUNNER_TEMP/ns-small-data-binding.json"
+          python -m mathos.research.ns_certificate_lean "$receipt" --mathlib-root "$MATHOS_MATHLIB_ROOT"
+          python -m mathos.research.ns_certificate_lean "$receipt" --mathlib-root "$MATHOS_MATHLIB_ROOT" --verify
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-small-data-kernel-binding
+          path: ${{ runner.temp }}/ns-small-data-binding.json
+          if-no-files-found: error
 
       - name: Replay infinite topology and invariant transport contracts
         run: |

@@ -10,11 +10,10 @@ for attempt in 1 2 3 4; do
     if curl --fail --location --silent --show-error --max-time 90 "$url" -o "$stage/archive" &&
         echo "$digest  $stage/archive" | sha256sum --check --status; then
         tar xzf "$stage/archive" -C "$stage" "$asset/leantar"
-        mkdir -p "$RUNNER_TEMP/mathlib-tools"
-        install -m 755 "$stage/$asset/leantar" "$RUNNER_TEMP/mathlib-tools/leantar"
-        export PATH="$RUNNER_TEMP/mathlib-tools:$PATH"
-        leantar --version
-        echo "$RUNNER_TEMP/mathlib-tools" >> "${GITHUB_PATH:?}"
+        cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/mathlib"
+        mkdir -p "$cache_dir"
+        install -m 755 "$stage/$asset/leantar" "$cache_dir/leantar-0.1.14"
+        "$cache_dir/leantar-0.1.14" --version
         exit 0
     fi
     echo "leantar download or checksum failed on attempt $attempt" >&2
