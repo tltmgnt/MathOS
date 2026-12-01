@@ -4,6 +4,8 @@ on:
     paths:
       - 'mathos/research/polynomial_conservation.py'
       - 'tests/test_polynomial_conservation.py'
+      - 'mathos/research/invariant_transport.py'
+      - 'tests/test_invariant_transport.py'
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
       - '.github/workflows/polynomial-conservation.yml'
@@ -22,3 +24,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p 'test_polynomial_conservation.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_invariant_transport.py' -v
