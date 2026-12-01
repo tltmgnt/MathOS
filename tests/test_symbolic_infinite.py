@@ -1117,5 +1117,75 @@ class ComposedOperatorTraceTests(unittest.TestCase):
         self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class RationalOperatorTraceTests(unittest.TestCase):
+    def _lifecycle(self,mathlib_root):
+        import copy
+        from mathos.research.kernel_operator_trace import KernelTraceResearch
+        from mathos.research.rational_operator_trace import (
+            RationalTraceResearch,rational_obligation_count,rational_obligation,
+        )
+        from mathos.research.composed_operator_trace import compose_trace
+        from mathos.memory.mathlib_adapter import contract
+        m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
+        try:
+            p,c,op,trace=KernelOperatorTraceTests()._inputs(m)
+            original=KernelTraceResearch(m,p,c,op,trace)
+            rational=RationalTraceResearch(m,p,c,op,trace)
+            self.assertNotEqual(original.project,rational.project)
+            count=rational_obligation_count(trace)
+            jobs=[rational_obligation(p,c,op,trace,i) for i in range(count)]
+            self.assertEqual([j["kind"] for j in jobs],
+                ["state_denominator_bridge"]*len(trace["states"])
+                +["rational_conservation"]*(len(trace["states"])-1)
+                +["rational_quotient_equation"])
+            first=jobs[0]["graph"]
+            names={n.get("name") for n in first["nodes"] if n["op"]=="const"}
+            self.assertTrue({"Rat","HDiv.hDiv","HSub.hSub","Nat.cast"}<=names)
+            forged=copy.deepcopy(trace)
+            forged["states"].insert(1,copy.deepcopy(forged["states"][0]))
+            with self.assertRaises(ValueError):
+                rational_obligation(p,c,op,forged,0)
+            with self.assertRaises(ValueError):
+                rational_obligation(p,c,op,trace,count)
+            denied=rational.advance(work_cap=100000,check_cap=1)
+            self.assertEqual(denied["result"]["status"],"deferred",denied)
+            self.assertIsNotNone(denied["pending_proof"])
+            reopened=RationalTraceResearch(m,p,c,op,trace)
+            self.assertEqual(reopened.snapshot(),rational.snapshot())
+            for i in range(count):
+                r=reopened.advance(work_cap=100000,check_cap=1 if i==0 else 2)
+                self.assertEqual(r["result"]["status"],"obligation_checked",r)
+                self.assertEqual(r["result"]["goal"],contract(jobs[i]["graph"])["id"])
+            self.assertEqual(original.snapshot()["completed_history"],0)
+            fresh=reopened.replay_all(work_cap=100000,check_cap=count)
+            self.assertEqual(fresh["status"],"kernel_checked_trace_obligations",fresh)
+            distinct=len(set(reopened.snapshot()["records"]))
+            bundle=compose_trace(reopened,work_cap=100000,check_cap=2*(distinct+1))
+            self.assertEqual(bundle["status"],"kernel_checked_bundle",bundle)
+            self.assertEqual(bundle["obligation_count"],count)
+            m.quarantine(fresh["obligations"][0]["proof"],"withdraw rational bridge")
+            self.assertNotEqual(compose_trace(reopened,work_cap=100000,check_cap=2*(distinct+1))
+                                ["status"],"kernel_checked_bundle")
+        finally:
+            m.close()
+
+    def test_simulated_rational_trace(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            if kwargs.get("composition") is not None:
+                from mathos.memory.kernel_composition import translate
+                c=kwargs["composition"]
+                translate(graph,c["recipe"],c["records"])
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_rational_trace(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
