@@ -1781,3 +1781,52 @@ REC-F9b2a persistent case tree submitted; REC-F9b2b aggregated
 branch-sensitive gap families, retry policy and prioritization,
 formal concrete refinement and controlled evaluation remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 027 — Ω-REC-009b2b: aggregate scoped completion families
+
+Main observed at e568ad1ebbd77f6458d542e91426537286d793d0.
+#576 open/draft at df9b3388aa89d1bb45ae5abd9dda9f8d2a34c629;
+11/13 observed workflows successful, dedicated recursive TGA and
+TOPO-406 still running at audit. Stack on this exact provisional
+head, not on main; no modification or merge of the parent PR.
+
+Proposition: for finite families F_i, coverage of their iterated
+union-product is equivalent to coverage of every F_i under a common
+availability assignment. Unit is the family containing the empty
+set, not the empty family. Lean candidate aggregate_case_coverage
+extends covers_join by list induction; no executable refinement claim.
+
+CaseResearch.aggregate_gap_snapshot reconstructs scopes, replays
+selected sources, checked majors, checked nodes and final pointer
+before omitting checked obligations. For each pending or unresolved
+leaf, use the independent residual after discharging only its own
+local hypotheses. Join via bounded antichain insertion of set unions;
+equal profile/rendered-formula independent IDs share a hypothetical
+global proof obligation. Context leaves never enter the aggregate.
+Report minimum-by-inclusion residual sets, branch-local families,
+formula identities, singleton modeled closure and branch occurrence
+counts, checkpoint digest, and deterministic branch priority.
+No report certifies a proof or introduces a theorem.
+
+Optional step(scheduling="gap") prioritizes model-closed pending
+branches, then shared occurrence count, then smallest modeled residual
+size, then path. Default lexical behavior and project identity remain
+unchanged. Ready joins retain precedence. No unresolved-leaf retry,
+global optimality, proof acquisition, learned scoring, or fairness
+guarantee. The heuristic only reorders existing branch attempts.
+Bounds on diagnostic count and top-level replay calls; each solver
+has separate Limits, not a shared wall-clock or kernel budget.
+Failure is explicit; no partial aggregate is returned and a deferred
+step preserves checkpoint. Local single-writer assumption remains.
+
+Three new regression methods: exhaustive coverage on pairs of
+families over two leaves, unit/zero distinction and antichain
+minimality; shared singleton impact, scope-ID rejection and resource
+exhaustion; actual checkpoint API with simulated kernel, right-first
+selection, read-only diagnostics, deferral and stale checked branch
+rejection. One Lean candidate. Exact-head CI pending; no local
+execution claimed. Next: proof acquisition/retry across immutable
+project identities, measured adaptive strategy evaluation, shared
+budget refinement and concrete executable/semantic correspondence.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
