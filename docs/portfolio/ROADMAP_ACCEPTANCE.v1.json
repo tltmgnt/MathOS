@@ -569,6 +569,24 @@
           "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
           "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
           "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
         }
       ],
       "review": null
@@ -852,6 +870,24 @@
           "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
           "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
           "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
         }
       ],
       "review": null
@@ -1300,6 +1336,24 @@
           "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
           "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
           "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
         }
       ],
       "review": null
@@ -1480,6 +1534,15 @@
         "total": 11,
         "failed": [],
         "pending": 11
+      },
+      {
+        "pr": 686,
+        "sha": "3dd29735653ec03f0a579802f12c3721a7cd418f",
+        "merged": false,
+        "passed": 1,
+        "total": 11,
+        "failed": [],
+        "pending": 10
       }
     ],
     "blockers": [
