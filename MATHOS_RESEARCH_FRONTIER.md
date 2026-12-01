@@ -1520,3 +1520,196 @@ against this candidate shows only seven intended benchmark/evaluation
 paths differ, no main-only files. Merge latest main ancestry into
 this isolated candidate and retain all product files unchanged.
 Fresh exact-head CI required; no main mutation.
+
+## Cycle 023 — Ω-REC-008c4b1: source-derived evaluation with pinned provenance
+
+Main audited at ec146cf7b4a5d6556b6dffb932be569414d2c338.
+#570 exact head cc1ab43973224ec9e074f0945401f9bd84aa2f50 passed
+run 46566553306; job 142366845915 emitted CONTEXTUAL_EVALUATION.
+At checker allowance 128, calibration selected guided, policy
+50a44e7089bc0a36c04d999ffb44fbc0122e36994831a7065ce5a174c0105039.
+Four disjoint authored synthetic evaluation cases:
+arm                  successes  direct  checks  work
+full_pool            3/4        10      62      450
+guided               3/4         5      53     1106
+full_then_minimize   3/4         5     209     1233
+All arms unresolved on the unresolved fixture. Guided matches the
+retrospective ranking, fewer selected direct records and checker
+calls but more measured work than full pool. No general speedup
+or independent validation claim. #570 still draft at audit;
+stack this candidate on its verified exact head.
+
+Proposition: the source-derived logical instances of And.imp_left
+and And.imp are derivable by conjunction projection, implication
+application and conjunction introduction. The two closed arithmetic
+identities are kernel-checkable by reflexivity after reduction.
+The forward direction of or_comm is valid but this finite search
+fragment lacks general disjunction elimination; the chosen case
+should remain unresolved absent a useful record. This is a
+capability test, not a negative mathematical result.
+No new abstract Lean declaration is needed; the benchmark invokes
+the existing pinned kernel on actual contextual proof candidates.
+
+Source audit: GitHub leanprover/lean4 tag v4.14.0 resolves to commit
+410fab7284703f41660ca2454218dcca9b2ec896. Read exact files at this
+commit: src/Init/PropLemmas.lean blob
+f1ee950b88b17c511fb19c806909a18d249e21c5 lines 39-40 And.imp and
+And.imp_left; src/Init/Core.lean blob
+46b3644d19612366d4ba990f2ef1ba0f30b9047b lines 614 and 853
+Nat.add_zero and or_comm; src/Init/Data/Nat/Basic.lean blob
+ea2c6253c7062df2388c1dd4959bba01d7f243e1 line 142 Nat.zero_add.
+Record exact provenance URLs, declaration names, statements and
+blob identities. Source text is not needed at runtime. These
+are authored closed specializations/directions of independently
+published statements, NOT an independently selected or hidden
+corpus. Arithmetic identity records are pre-admitted checked
+premises: this evaluates reuse/composition, not discovery of
+arithmetic theorems. Logical propositions use closed instances,
+not universal theorem discovery.
+
+Implementation: scripts/contextual_strategy_source_evaluation.py
+reuses compare and calibration only on prior calibration cases.
+Freeze policy before creating source-derived contexts. Four cases:
+and_imp_left, and_imp, or_comm_forward, nat_add_identities.
+All arms use isolated identical stores, same allowances and final
+replay. Manifest binds sources, exact goal IDs, baseline hashes
+and record IDs; content digest recorded. No change to ranking or
+production strategy, no online learning or new trusted mechanism.
+Unresolved is never refuted. Two test methods (simulated and actual
+pinned kernel), check manifest and expected successes, disjunction
+limitation and arithmetic dependency reduction. New CI pending;
+no local execution or measured source-derived results yet.
+
+Counterexamples: an upstream theorem name is not a checked proof
+of a translated target; a true theorem may exceed available search
+rules; provided proof records change the task from discovery to
+reuse; an authored source-derived split is not independent corpus
+selection. REC-F8c4b1 submitted; externally curated multi-domain
+benchmark, repeated budget-controlled evaluation, disjunction
+elimination and adaptive strategy learning remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 024 — Ω-REC-009a: scoped recursive disjunction elimination
+
+Main audited at 56822f7f96378b6e612e85333fd1e9eee6fe234b.
+#571 exact head ffd730439fa6024156655c1c7fd7531f95294d14 passed
+run 46567294053; job 142369359279 emitted source-derived evaluation,
+manifest 00e1961784f2b33ff19f3d53ef324bc66511a221fc783bb9a1d408999791adcd.
+Calibration selected guided, cap 128:
+arm                  successes  direct  checks  work
+full_pool            3/4        5       42      656
+guided               3/4        2       28      1500
+full_then_minimize   3/4        2       91      1275
+All three unresolved on or_comm_forward. Not a refutation;
+disjunction elimination absent. No general performance claim.
+#571 merged into research parent only; four exact verified blobs
+relative to #570 head cc1ab43973224ec9e074f0945401f9bd84aa2f50
+nonoverlapping with main, identical in merge db9848baf7040f21b74c392d7337d783815c1a4d.
+Integrated these into isolated main-based two-parent commit
+303e3cb00a67e7c058612119954e52c4fffda1fc. No main mutation.
+
+Proposition: if Γ derives A∨B, Γ,A derives C and Γ,B derives C,
+then Γ derives C. Keep both branch hypotheses scoped; discharge
+them before recombination. Two Lean candidates discharge_or_elim
+and discharge_or_comm_forward, using discharge_append, discharge_iff,
+and ordinary Or.elim. Abstract result, not proof of concrete
+Python refinement.
+
+Implementation: opt-in contextual_cases.case_term and
+prove_with_cases; existing prove_with_records accepts optional
+case_analysis=True, defaults unchanged. Added reviewed Init
+constant Or.elim, also inherited by Mathlib allowlist. Kernel
+still sole proof authority. Peel leading arrows, run existing
+forward search first, choose first explicit top-level disjunction
+not split along current path, retain original context, append
+one disjunct per branch. Iterate DFS over solve/join tasks, no
+recursive Python call stack or arbitrary branch depth ceiling.
+Each branch yields closed lambda; combine by applying branch
+proofs to original variables and respective local disjunct,
+then Or.elim and discharge all original hypotheses. If a leaf
+fails, return unresolved; no branch admitted to theorem memory.
+Existing admission/compose/replay preserves source dependencies.
+One shared charged-work budget across case tree and leaf search
+(and record selection when called through compose); bounded
+individual graph sizes and retained task/result counts, not
+complete CPU/memory/rendering or kernel cost accounting.
+Finite path because splits only explicit original or proper
+disjunct subformulas and each rendered disjunction split once
+per path. Potential exponential branch count. Not complete
+propositional reasoning; no splitting of inferred disjunctions,
+no branch-specific persistent agenda, no arbitrary implication
+introduction except leading arrows, no automatic explosion
+or general disjunction elimination search. No changes to
+baseline benchmark strategy or historical measurements.
+
+Counterexamples: A∨B does not entail A; one successful branch
+does not establish a shared conclusion; global admission of
+branch assumptions leaks context; repeated splitting of same
+disjunction can loop. Tests: simulated and actual kernel
+lifecycle on source-derived or_comm_forward, nested case split,
+leading implication goal, two-record branch proof and quarantine,
+missing branch, no local hypothesis leakage, work exhaustion
+and unchanged memory on failure. Existing source benchmark
+continues to expect unresolved for baseline policies.
+Three test methods and two Lean theorem candidates submitted;
+new CI pending, no local execution claimed. REC-F9a scoped
+case analysis submitted; inferred-disjunction selection,
+persistent case obligations, abstract completeness for a
+defined fragment and concrete refinement remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 025 — Ω-REC-009b1: grounded inferred-disjunction case analysis
+
+Main audited at ae0c1fc2cb82c1d0d4b57c0072af0f1434c08ea0.
+#573 exact head 260b3f91e5d4133858585354d5c6d5ac80072745 passed
+run 46568549095; job 142373587482 confirms actual case lifecycle
+and axiom audit (discharge_or_elim and discharge_or_comm_forward
+depend on propext). #573 open against main at audit; stack on
+its exact verified head. No main mutation.
+
+Proposition: a grounded proof of major m under Γ with a sound
+interpretation meaning(m) -> meaning(a) ∨ meaning(b), together
+with grounded proofs of c under Γ,a and Γ,b, yields the discharged
+meaning(c) under Γ. Two Lean candidates grounded_major_or_elim
+and grounded_major_branches compose contextual_sound and
+discharge_or_elim. Abstract model, not a proof of Python refinement.
+
+Implementation: opt-in inferred=True on case_term/prove_with_cases
+and inferred_cases=True (requires case_analysis=True) on existing
+prove_with_records. Defaults unchanged. Extend existing forward
+saturation with optional split_used input: if target fails,
+choose a witnessed disjunction from reachable facts, excluding
+explicit hypotheses (handled separately), already split names,
+and disjunctions for which a disjunct is already witnessed.
+Deterministic rendered-name ordering, not a learned relevance
+ranking. Close major term under current hypotheses using the
+same witness graph. The existing case DFS prefers explicit
+disjunctions and otherwise splits this derived major. Recombine
+via Or.elim on the major applied to original local variables
+(or directly if no variables), with two separately discharged
+branch terms. Never treat the major or disjuncts as global
+facts. Only existing whole combinator admission and exact
+composition replay; conservative selected record dependencies.
+Shared measured work across saturation, branch traversal and
+recombination. Finite original subformula universe, split
+each rendered disjunction once per path; exponential possible.
+No completeness claim. No general implication introduction,
+unrestricted dependent proof search or generation of new formulas.
+No persistent branch checkpoint yet; deferred calls restart
+from original context. No change to historical benchmark modes.
+
+Counterexamples: an ungrounded implication with disjunctive
+consequent is not a proof of the major; one branch cannot
+establish shared result; mere disjunction introduction from
+known disjunct adds no information; a closed proof of a major
+under local hypotheses is not an unconditional fact. Tests
+include projection/implication-derived majors, nested branch
+inference, selected bridge provenance and withdrawal, no
+bare hypothesis admission, ungrounded/missing branch, opt-in
+validation and budget failure. Four test methods and two
+Lean candidates. New CI pending; no local execution claimed.
+REC-F9b1 inferred majors submitted. REC-F9b2 durable branch
+obligations and branch-sensitive gap planning, concrete
+refinement, completeness in a defined fragment and strategy
+evaluation remain open. Direct Tab 2 receipt unconfirmed.
+No novelty or Millennium theorem claim.
