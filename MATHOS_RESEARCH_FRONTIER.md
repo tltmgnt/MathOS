@@ -3514,3 +3514,47 @@ No inferred induction invariant, semantic retrieval, cross-domain
 analogy, arbitrary abstraction hierarchy or distributed computation.
 Existing finite proof rules and resource-accounting limitations remain.
 No novelty, performance or Millennium Problem claim.
+
+## Cycle 056 — constructive algebraic discovery and carrier analogies
+
+Stack on provisional #639 head c97cbc1c5789519608c77fde3937f54245645f93.
+Initial audit: #637 8/9, #638 5/6 and #639 3/6 observed workflows
+successful; the remainder were running or queued. No direct main mutation.
+
+Reuse the existing exact natural-polynomial normal-form engine rather than
+introduce a duplicate algebraic checker. Group equal normal forms in a
+supplied finite expression universe to propose a spanning set of identities.
+Translate the same addition/multiplication skeleton into Nat, Int, Rat,
+Real and Complex, with explicit carrier binders and type ascriptions.
+Each carrier is a separate conjecture requiring its own pinned Mathlib
+ring proof, exact goal admission and fresh replay. A proof from one carrier
+is not assumed to establish the corresponding statement in another.
+
+Construct scaled finite-partial-sum formulas from a supplied univariate
+natural polynomial summand, without requiring a caller-provided closed form.
+Solve the triangular coefficient equations Q(n+1)-Q(n)=p(n), Q(0)=0
+over exact rational arithmetic; clear denominators and construct the
+natural-polynomial candidate by Horner evaluation. Verify the existing
+telescoping certificate and use the reviewed Mathlib induction strategy.
+Signed coefficients unsupported by the Nat representation are reported
+explicitly, not misclassified as recurrence failure. No claim about
+convergence of analytic infinite series.
+
+Regression cases cover automatic identity proposals, distinct carrier goal
+identities, odd-number and triangular partial sums without supplied closed
+forms, signed coefficient limitations, resource denial, malformed recurrence
+certificates, independent simulated and pinned Mathlib replay. Existing
+test_symbolic_infinite.py is run in the pinned Mathlib workflow; new source
+trigger added. No local execution; fresh CI required.
+
+Limits: supplied finite expression universe, positive-coefficient Nat
+polynomial summands and reviewed concrete commutative carriers. No general
+algebraic structure inference, arbitrary induction invariant generation,
+semantic theorem retrieval, recursive abstraction hierarchy, or distributed
+computation. Discovery helpers do not independently checkpoint their
+intermediate coefficient work; scoped allowances meter instrumented
+operations only. Existing normal-form calculations, big-integer arithmetic,
+serialization and Lean execution are not fully metered. Successful
+admission before deferred replay can be durable; a fresh proof attempt
+is idempotent under existing record identity. No novel theorem or
+Millennium Problem claim, and no performance claim before measurement.
