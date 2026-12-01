@@ -1945,3 +1945,55 @@ pending, no local execution claimed. Next: bounded quarantine repair
 and persistent invalidation of affected proof-tree nodes, followed
 by controlled source-derived acquisition-policy benchmarking.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 030 — Ω-REC-009b2e: selective quarantine-aware proof repair
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #578 remains open, 13/13 workflows passed; PR #579 remains
+open at bc908d5a0c2cb80c08b46f99c87ed4b7921819b8, all eight
+observed workflows passed including dedicated run 46578860776.
+Stack on the latter verified head; neither parent nor main mutated.
+
+Proposition: a fixed finite aggregate completion family is covered
+by S minus withdrawn W iff every branch family has a witness
+contained in S and disjoint from W. Lean candidate
+aggregate_case_withdrawal_coverage, using existing aggregate coverage.
+This describes fixed modeled availability, not a proof that a
+replacement theorem exists or that executable repair is complete.
+
+Implementation: repair_checkpoint scans bounded checkpoint and
+acquisition pointers, uses validated immutable recipe dependencies
+to detect positive quarantine reachability, and freshly replays
+retained exact proofs. Malformed/missing records, kernel replay
+unavailability, resource exhaustion and immutable source withdrawal
+defer repair without changing checkpoint or acquisition rows.
+Confirmed withdrawn acquisitions become withdrawn with no proof
+pointer. Affected leaf proofs reopen as unresolved, ancestor joins
+as split; stale final pointers clear. A withdrawn major discards
+its descendant scopes and reopens that node as pending. Unaffected
+siblings retain exact proof IDs. Checkpoint, acquisition status and
+repair event commit together using the prior checkpoint checksum.
+No unquarantine, theorem deletion or rewriting of immutable records.
+
+step_recover performs repair first; on a clean checkpoint it
+retries a relevant withdrawn acquisition using the existing closed
+discovery agenda, otherwise runs ordinary refinement. Default
+dependency policy for this opt-in API is delete. It does not
+automatically retry unrelated exhaustion or temporary deferral.
+An alternative independently checked record can replace a withdrawn
+acquisition, including across database restart. Retry resets the
+shared exact-goal discovery agenda; no cross-agenda transaction
+claim. A directly quarantined deterministic term/major/join recipe
+may still stall without an alternative; immutable project source
+withdrawal requires a new project. Dependency traversal, diagnostics
+and proof replay have separate bounds, not a total kernel/time cap.
+
+Three regression methods: simulated and pinned Lean selective
+repair/restart with an exact alternative record, retained sibling,
+cleared final and rechecked recombination; simulated major
+withdrawal and transient failure preservation. One Lean candidate.
+New CI pending; no local execution or mathematical novelty claim.
+Next: bounded alternative-proof generation for quarantined
+deterministic recipes and source-derived repair benchmarks.
+Direct Tab 2 receipt unconfirmed; no Millennium solution claim.
