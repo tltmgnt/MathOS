@@ -137,6 +137,51 @@ class AgenticClayResearchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "max_model_calls"):
             run_agent(OfflineBackend(), track="Hodge", max_model_calls=0)
 
+    def test_checkpoint_continuation_is_scoped_and_unverified(self):
+        class CapturingBackend(OfflineBackend):
+            def __init__(self):
+                self.contexts = []
+            def complete(self, role, context):
+                self.contexts.append(context)
+                return super().complete(role, context)
+
+        previous = run_agent(OfflineBackend(), track="Hodge", rounds=1,
+                             max_model_calls=4)
+        backend = CapturingBackend()
+        report = run_agent(backend, track="Hodge", rounds=1,
+                           max_model_calls=4, prior_report=previous)
+        self.assertEqual(report["packets"][0]["continuation"],
+                         "resumed_unverified_context")
+        self.assertEqual(backend.contexts[0]["prior_unverified_attempt"]["status"],
+                         "UNVERIFIED_PRIOR_ATTEMPT")
+        self.assertEqual(report["certification"], "NOT_CERTIFIED")
+        self.assertEqual(report["bounded_model_calls"], 4)
+
+    def test_checkpoint_stale_sources_and_forged_promotion(self):
+        previous = run_agent(OfflineBackend(), track="Hodge", rounds=1,
+                             max_model_calls=4)
+        previous["source_sha256"] = {}
+        report = run_agent(OfflineBackend(), track="Hodge", rounds=1,
+                           max_model_calls=4, prior_report=previous)
+        self.assertEqual(report["packets"][0]["continuation"], "source_changed")
+        previous["proof_promotion"] = "PROVED"
+        with self.assertRaisesRegex(ValueError, "checkpoint"):
+            run_agent(OfflineBackend(), track="Hodge", rounds=1,
+                      max_model_calls=4, prior_report=previous)
+
+    def test_checkpoint_wrong_track_and_size_rejected(self):
+        from mathos.research.agentic_clay import read_checkpoint, MAX_CHECKPOINT_BYTES
+        previous = run_agent(OfflineBackend(), track="Hodge", rounds=1,
+                             max_model_calls=4)
+        with self.assertRaisesRegex(ValueError, "track mismatch"):
+            run_agent(OfflineBackend(), track="Riemann", rounds=1,
+                      max_model_calls=4, prior_report=previous)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "oversize.json"
+            p.write_bytes(b" " * (MAX_CHECKPOINT_BYTES + 1))
+            with self.assertRaisesRegex(ValueError, "byte limit"):
+                read_checkpoint(p)
+
     def test_original_canonical_register_unchanged(self):
         targets = TARGETS_PATH.read_bytes()
         obligations = OBLIGATIONS.read_bytes()
