@@ -541,7 +541,8 @@ class CaseResearch:
         return {**result, "acquisition_statuses": {k: v[1] for k, v in rows.items()}}
 
     def step_refine(self, *, limits=None, max_replays=1000, max_diagnostics=32,
-                    dependency_policy="all", max_dependency_trials=16):
+                    dependency_policy="all", max_dependency_trials=16,
+                    alternative_terms=False):
         """One ordinary case action, closed-goal acquisition, or leaf refinement.
 
         First exhaust pending structural work and ready joins. Independent
@@ -554,6 +555,8 @@ class CaseResearch:
         Per-stage bounds are not a global kernel/time budget. Single writer.
         """
         self._idle()
+        if type(alternative_terms) is not bool:
+            raise ValueError("alternative_terms must be boolean")
         if dependency_policy not in ("all", "delete"):
             raise ValueError("unknown case dependency policy")
         if type(max_dependency_trials) is not int or max_dependency_trials < 0:
@@ -634,7 +637,9 @@ class CaseResearch:
                     raise ResourceLimitError("case acquisition row limit exceeded")
                 # Existing durable closed-goal agenda; no scoped assumptions.
                 plan = ProofDiscovery(self.memory, graph, profile=self.context.profile)
-                event = plan.step_omega(limits=limits, max_replays=max_replays)
+                event = (plan.step_omega(limits=limits, max_replays=max_replays,
+                                         alternative_terms=True) if alternative_terms else
+                         plan.step_omega(limits=limits, max_replays=max_replays))
                 outcome, proof = event["status"], None
                 status = "active"
                 if outcome in ("proved", "proved_goal") and event["goal"] == plan.root:

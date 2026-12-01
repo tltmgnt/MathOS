@@ -63,6 +63,49 @@ def primitive(graph, profile):
     return {"nodes": nodes, "root": len(nodes)-1}
 
 
+def alternative_arithmetic_terms(graph, profile, *, limits=None):
+    """Bounded structural proposals from pinned Init arithmetic declarations.
+
+    Match a closed numeral instance of Nat.add_zero or Nat.zero_add.
+    Unlike definitional reflexivity, the candidate applies the named lemma.
+    It reads no stored proof term and creates no record dependencies.
+    Exact kernel admission remains the only authority.
+    """
+    if profile != INIT_PROFILE:
+        return []
+    from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+    budget = Budget(Limits() if limits is None else limits)
+    nodes = graph["nodes"]
+    if len(nodes) > budget.limits.max_nodes:
+        raise ResourceLimitError("alternative graph node limit exceeded")
+    budget.tick(len(nodes))
+    _contract(profile, graph)
+    root = nodes[graph["root"]]
+    if root["op"] != "eq":
+        return []
+    lhs, rhs = nodes[root["left"]], nodes[root["right"]]
+    if (lhs["op"] != "app" or len(lhs["args"]) != 2 or
+            nodes[lhs["fn"]] != {"op": "const", "name": "Nat.add"} or
+            rhs["op"] != "nat"):
+        return []
+    a, b = (nodes[i] for i in lhs["args"])
+    zero = {"op": "nat", "value": 0}
+    names = []
+    if b == zero and a == rhs:
+        names.append("Nat.add_zero")
+    if a == zero and b == rhs:
+        names.append("Nat.zero_add")
+    proposals = []
+    for name in names:
+        budget.tick(3)
+        if budget.limits.max_nodes < 3:
+            raise ResourceLimitError("alternative term node limit exceeded")
+        proposals.append({"nodes": [{"op": "const", "name": name}, dict(rhs),
+                                    {"op": "app", "fn": 0, "args": [1]}],
+                          "root": 2})
+    return proposals
+
+
 def logical_routes(graph):
     n = graph["nodes"][graph["root"]]
     if n["op"] not in ("and", "or", "iff"):
@@ -151,7 +194,7 @@ class ProofDiscovery:
                 return rid
         return None
 
-    def _expand(self, gid, graph):
+    def _expand(self, gid, graph, *, alternative_terms=False, limits=None):
         rid = self._existing(graph)
         if rid is not None:
             return self._proof(gid, rid)
@@ -165,6 +208,26 @@ class ProofDiscovery:
                     return {"status": "deferred", "goal": gid}
             except ValueError:
                 pass
+        # Optional structured alternatives are independent of a withdrawn
+        # primitive certificate. A failed candidate never establishes falsity.
+        if alternative_terms:
+            from mathos.proof_analysis.tga_engine import ResourceLimitError
+            try:
+                proposals = alternative_arithmetic_terms(graph, self.profile, limits=limits)
+            except ResourceLimitError:
+                return {"status": "deferred", "goal": gid,
+                        "reason": "alternative term resource limit"}
+            for candidate in proposals:
+                try:
+                    rid = self.memory.admit(graph, {"kind": "term", "term": candidate},
+                                            profile=self.profile)
+                    return self._proof(gid, rid)
+                except ReplayFailure as exc:
+                    if exc.report.get("status") in ("deferred", "unavailable"):
+                        return {"status": "deferred", "goal": gid}
+                except ValueError:
+                    # In particular, do not readmit a quarantined recipe.
+                    continue
         # Import lazily: schema matching uses this module's subgraph extractor.
         from mathos.memory.theorem_schema import specialize_matching
         matched = specialize_matching(self.memory, graph, profile=self.profile)
@@ -251,10 +314,13 @@ class ProofDiscovery:
                             (self.project, route_id))
         return {"status": "route_rejected", "goal": gid}
 
-    def step_omega(self, *, limits=None, max_replays=1000):
+    def step_omega(self, *, limits=None, max_replays=1000, alternative_terms=False):
         """Opt-in grounded, fair scheduling; proof admission is unchanged."""
         from mathos.memory.omega_scheduling import step
-        return step(self, limits=limits, max_replays=max_replays)
+        if type(alternative_terms) is not bool:
+            raise ValueError("alternative_terms must be boolean")
+        return step(self, limits=limits, max_replays=max_replays,
+                    alternative_terms=alternative_terms)
 
     def gap_snapshot(self, *, limits=None, max_replays=1000):
         """Read-only diagnostics; modeled closure is not proof admission."""
