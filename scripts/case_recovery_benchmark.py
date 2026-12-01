@@ -13,7 +13,7 @@ from unittest.mock import patch
 from mathos.memory import general_theorem
 from mathos.memory.case_research import CaseResearch
 from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _json
+from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _append, _json
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import FALSE, Meter, fingerprint
 from scripts.contextual_strategy_evaluation import binary
@@ -21,13 +21,18 @@ from scripts.contextual_strategy_source_evaluation import add_identity, provenan
 
 ARMS = ("all", "delete")
 MODES = ("library", "preacquired")
+CASES = {"original": (5, 7), "calibration": (11, 13),
+         "evaluation_a": (17, 19), "evaluation_b": (23, 29)}
 
 
-def source_fixture(memory):
+def source_fixture(memory, case="original"):
     # The Nat.add identities are sourced; the disjunction and False
     # target are authored. Neither branch assumption is a global fact.
-    p, left = add_identity(memory, 5, False)
-    q, right = add_identity(memory, 7, True)
+    if case not in CASES:
+        raise ValueError("unknown case fixture")
+    a, b = CASES[case]
+    p, left = add_identity(memory, a, False)
+    q, right = add_identity(memory, b, True)
     major = binary("or", binary("arrow", p, FALSE), binary("arrow", q, FALSE))
     return ContextualDiscovery(memory, [major], FALSE), [(p, left), (q, right)]
 
@@ -77,7 +82,8 @@ def _search(agenda, policy, steps, limits, max_replays):
             "dependency_trials": sum(e.get("dependency_trials", 0) for e in events)}
 
 
-def compare(*, mode="library", check_cap=4096, work_cap=5_000_000,
+def compare(*, mode="library", case="original", replacement=False,
+            check_cap=4096, work_cap=5_000_000,
             steps=64, max_replays=1000, timeout=30):
     """Same library, graph, withdrawal and per-phase allowance in each arm.
 
@@ -87,14 +93,23 @@ def compare(*, mode="library", check_cap=4096, work_cap=5_000_000,
     bounded repair/retry/search phase. No success is credited without final
     exact replay inside its phase allowance. No automatic unquarantine.
     """
-    if mode not in MODES or any(type(x) is not int or x < 1 for x in
+    if mode not in MODES or case not in CASES or type(replacement) is not bool or any(type(x) is not int or x < 1 for x in
                               (check_cap, work_cap, steps, max_replays)):
         raise ValueError("invalid benchmark mode or budget")
     source = TheoremMemory(":memory:", timeout=timeout)
     try:
-        ctx, pool = source_fixture(source)
+        ctx, pool = source_fixture(source, case)
         baseline = fingerprint(source)
         withdrawal = pool[0][1]
+        # Freeze the alternate certificate before either arm, but admit it
+        # only after withdrawal and inside the measured recovery allowance.
+        target = pool[0][0]
+        original_term = source._load(withdrawal)["recipe"]["term"]
+        alternate_nodes = []
+        left = _append(alternate_nodes, original_term)
+        right = _append(alternate_nodes, target)
+        alternate_nodes.append({"op": "ascribe", "left": left, "right": right})
+        alternate = {"nodes": alternate_nodes, "root": len(alternate_nodes)-1}
         limits = Limits()
         runs = []
         for arm in ARMS:
@@ -130,10 +145,18 @@ def compare(*, mode="library", check_cap=4096, work_cap=5_000_000,
                     preserved = sorted(p for p, n in before["nodes"].items()
                                        if n["status"] == "checked" and "major" not in n
                                        and after["nodes"].get(p) == n)
+                    replacement_id = None
+                    if replacement:
+                        replacement_id = clone.admit(target, {"kind": "term", "term": alternate},
+                                                     profile=agenda.context.profile)
+                        checked = agenda.context._checked(replacement_id, target)
+                        if replacement_id == withdrawal or checked["record"]["dependencies"]:
+                            raise ValueError("replacement must be distinct and independent")
                     for leaf in repair["invalid_acquisitions"]:
                         agenda.retry_obligation(leaf)
                     result = _search(agenda, arm, steps, limits, max_replays)
-                    return {**result, "repair": repair, "preserved_leaf_paths": preserved}
+                    return {**result, "repair": repair, "preserved_leaf_paths": preserved,
+                            "replacement_record": replacement_id}
 
                 second = _metered(check_cap, work_cap, recover)
                 runs.append({"arm": arm, "initial": initial, "first": first,
@@ -145,7 +168,8 @@ def compare(*, mode="library", check_cap=4096, work_cap=5_000_000,
             if fingerprint(source) != baseline:
                 raise ValueError("benchmark mutated source library")
         return {"schema": "mathos.case-recovery-benchmark/v1",
-                "profile": INIT_PROFILE, "mode": mode, "baseline": baseline,
+                "profile": INIT_PROFILE, "mode": mode, "case": case,
+                "replacement": replacement, "baseline": baseline,
                 "goal": ctx.goal_id, "sources": provenance("nat_add_identities"),
                 "pool": [rid for _, rid in pool], "withdrawal": withdrawal,
                 "check_cap_per_phase": check_cap, "work_cap_per_phase": work_cap,
@@ -159,12 +183,15 @@ def compare(*, mode="library", check_cap=4096, work_cap=5_000_000,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=MODES, default="library")
+    parser.add_argument("--case", choices=CASES, default="original")
+    parser.add_argument("--replacement", action="store_true")
     parser.add_argument("--check-cap", type=int, default=4096)
     parser.add_argument("--work-cap", type=int, default=5_000_000)
     parser.add_argument("--steps", type=int, default=64)
     parser.add_argument("--timeout", type=float, default=30)
     args = parser.parse_args()
-    print(json.dumps(compare(mode=args.mode, check_cap=args.check_cap,
+    print(json.dumps(compare(mode=args.mode, case=args.case, replacement=args.replacement,
+                             check_cap=args.check_cap,
                              work_cap=args.work_cap, steps=args.steps,
                              timeout=args.timeout), sort_keys=True), flush=True)
 
