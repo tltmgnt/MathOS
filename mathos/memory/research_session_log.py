@@ -44,12 +44,12 @@ def validate_session_rows(contract, rows):
             if type(receipt) is not dict:
                 raise ValueError("missing completed receipt")
             content = {k: v for k, v in receipt.items() if k != "receipt_id"}
-            contract = receipt["contract"]
+            receipt_contract = receipt["contract"]
             if (receipt["schema"] != "mathos.governed-research-receipt/v1"
                     or _digest(content) != receipt["receipt_id"]
-                    or any(contract.get(k) != contract[k]
+                    or any(receipt_contract.get(k) != contract[k]
                            for k in ("goal", "profile", "conditional_graph"))
-                    or any(contract.get(k) != v for k, v in request.items())):
+                    or any(receipt_contract.get(k) != v for k, v in request.items())):
                 raise ValueError("receipt contract mismatch")
             usage = receipt["usage"]
             if (usage["check_cap"] != c or usage["work_cap"] != w
