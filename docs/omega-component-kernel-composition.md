@@ -1,0 +1,7 @@
+# Cycle 047 — Ω-REC-009b2v
+
+Exact #629 head b232d1eac23967e2535ac42bb0d948530e1adbfc, 8/8 observed workflows passed (dedicated 46648473396); #626 6/6 passed. Both open at audit. Main unchanged.
+
+Lean candidates score_merge, blocks_sound and global_components_sound: crossFree checks both directions of scenario/route incidence, localCheck validates a complete partition tree for every capacity up to k, and the capacity recurrence bounds every global feasible mask. The witness is checked on the concatenated block model. No trust in Python's reported upper score is required by the concrete predicate. The checked domain is the concatenated blocks; equivalence to the original input model (reordering routes/rows and dropping zero or impossible rows) is Python-side, not a verified refinement. The abstract recursive upper recurrence may be expensive for many blocks; no efficiency claim.
+
+Python generates local bound tables with bounded partition refinement and an exact component optimizer lower witness. Runtime Lean verifies the assembled checker equation. Separate stage caps and trusted modules/binary; no formal resource guarantee or theorem-memory replay authentication. Three regression methods, 32 small interval comparisons (loose/refined), malformed/resource cases, actual Lean positive and crossing-row negative examples. No local execution claimed. Next: efficient verified capacity recurrence and replay-bound component model identity, followed by matched larger benchmark. Direct Tab 2 receipt unconfirmed.
