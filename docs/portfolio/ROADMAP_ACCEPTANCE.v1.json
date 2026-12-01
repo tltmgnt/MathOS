@@ -195,6 +195,24 @@
           "reference": "docs/portfolio/STRUCTURAL_TYPE_INFERENCE.md",
           "source_sha": "dc580df75ed4d8e7360c5486c3b498a89bf453ca",
           "scope": "Supported fragment, explicit unsupported cases and assurance boundary."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/polynomial_conservation.py",
+          "source_sha": "6f3f23d54e7f5b4612e5b346506cc6d9a4a3ee45",
+          "scope": "Persistent rational polynomial-map conservation search and direct symbolic substitution replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_polynomial_conservation.py",
+          "source_sha": "ebb39b3e0ac01f391341e36f14fff80828fcd38b",
+          "scope": "Rotation, nonlinear shear, restart and optional pinned Lean controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/POLYNOMIAL_CONSERVATION.md",
+          "source_sha": "2eac4edd246fa0a1de5f1678b97794c2db6acac5",
+          "scope": "Supported invariant fragment and limitations."
         }
       ],
       "review": null
