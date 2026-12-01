@@ -80,7 +80,18 @@ class AutonomousTheoryTests(unittest.TestCase):
                 self.assertEqual(item["native"]["rate"],"2")
                 self.assertEqual(u.verify(jobs[child],item,work_cap=100000)["status"],
                                  "strict_dissipation_checked")
-                self.assertEqual(a.snapshot()["derived_jobs"],2)
+                event=until(a,lambda e:e["result"].get("rule")=="exact_decay_to_differential"
+                            and e["result"]["status"]=="promoted")
+                grandchild=event["result"]["children"][0]
+                edge=next(e for e in a.dependencies() if e["child"]==grandchild)
+                self.assertEqual(edge["parent"],child)
+                self.assertEqual(a.replay_dependency(edge["parent"],edge["candidate"],
+                    edge["child"],edge["rule"],work_cap=100000)["status"],"premise_checked")
+                until(a,lambda e:e["lane"]==["discover",grandchild] and
+                      bool(list(a.candidates(grandchild))))
+                item=next(a.candidates(grandchild))["certificate"]
+                self.assertEqual(item["native"]["operator"],poly(((0,),2),((1,),1)))
+                self.assertEqual(a.snapshot()["derived_jobs"],3)
             finally:
                 m.close()
 
