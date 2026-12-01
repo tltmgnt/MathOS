@@ -1,0 +1,32 @@
+{
+  "version": "mathos-lab-plan/v1",
+  "study": "matched-domain-replay-pilot",
+  "scope": "visible_pilot",
+  "hypothesis": "The versioned evidence wrapper preserves resolved observations relative to native domain replay; measure any disagreement and runtime overhead, not general theorem-solving superiority.",
+  "arms": [
+    "native_replay",
+    "envelope_replay"
+  ],
+  "budget": {
+    "wall_seconds_per_case_arm": 30,
+    "work_cap": 1000,
+    "check_cap": 1
+  },
+  "metrics": [
+    "matched_fraction_all_cases",
+    "paired_match_difference",
+    "outcome_counts",
+    "elapsed_wall_seconds",
+    "declared_preparation_seconds"
+  ],
+  "analysis": "Every frozen case is attempted once per arm in alternating arm order. Count missing, timeout, error, rejected, inconclusive and mismatch as nonmatches. Report paired agreement and all discordant outcomes; no significance or population generalization from this visible pilot.",
+  "seed": 0,
+  "preparation": {
+    "seconds": null,
+    "notes": "Historical preparation time was not measured; unknown, not zero."
+  },
+  "registration": {
+    "reference": "Repository pilot plan; not an independent preregistration.",
+    "status": "draft"
+  }
+}
