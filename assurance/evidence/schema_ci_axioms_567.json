@@ -1,0 +1,187 @@
+{
+  "scope": "Repository CI observation, not independent kernel execution",
+  "pr_head": "3ccd3b8dfa1663a04db11cbf70f657f0ddb806da",
+  "observed_main": "2f57fbf2e45583363d79c2b3907dd34af902c51e",
+  "run_id": 46565613712,
+  "job_id": 142363654860,
+  "source_blobs": {
+    "formal/ContextualProofPlanning.lean": {
+      "head": "bdf41382f6d378b32c3bbd01c2b89b4d61481558",
+      "main": "22d05b0b5182e5617bb0818176fa2a8f91d0d461"
+    },
+    "formal/RecursiveGapContextGaps.lean": {
+      "head": "439e42745b35b4489bf21020b604357793f98d9f",
+      "main": "439e42745b35b4489bf21020b604357793f98d9f"
+    }
+  },
+  "expected": 35,
+  "distinct": 35,
+  "missing": [],
+  "unexpected": [],
+  "conflicts": [],
+  "forbidden": [],
+  "histogram": {
+    "propext": 21,
+    "none": 9,
+    "Quot.sound, propext": 2,
+    "Classical.choice, Quot.sound, propext": 3
+  },
+  "reports": {
+    "ContextualProofPlanning.discharge_iff": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_weaken": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_membership": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_apply": [
+      "propext"
+    ],
+    "ContextualProofPlanning.context_grounded_mono": [],
+    "ContextualProofPlanning.contextual_sound": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_append": [],
+    "ContextualProofPlanning.discharge_mp": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_records": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_cut": [
+      "propext"
+    ],
+    "ContextualProofPlanning.retrieval_prefix_mono": [
+      "propext"
+    ],
+    "ContextualProofPlanning.retrieval_prefix_sound": [
+      "propext"
+    ],
+    "ContextualProofPlanning.deletion_failure_persists": [],
+    "ContextualProofPlanning.single_deletion_minimal": [],
+    "ContextualProofPlanning.specialize_discharge": [],
+    "ContextualProofPlanning.specialize_conditional_mp": [
+      "propext"
+    ],
+    "ContextualProofPlanning.specialize_dependent_conditional": [
+      "propext"
+    ],
+    "ContextualProofPlanning.merge_binding_left": [
+      "propext"
+    ],
+    "ContextualProofPlanning.merge_binding_right": [
+      "propext"
+    ],
+    "ContextualProofPlanning.agreement_of_extension": [],
+    "ContextualProofPlanning.merge_binding_least": [
+      "propext"
+    ],
+    "ContextualProofPlanning.binding_compatible_iff": [
+      "propext"
+    ],
+    "ContextualProofPlanning.mask_binding_self": [
+      "propext"
+    ],
+    "ContextualProofPlanning.mask_binding_other": [
+      "propext"
+    ],
+    "ContextualProofPlanning.mask_binding_commute": [
+      "propext"
+    ],
+    "ContextualProofPlanning.specialize_nested_dependent": [
+      "propext"
+    ],
+    "ContextualProofPlanning.schema_growth_extends": [],
+    "ContextualProofPlanning.schema_growth_mono": [],
+    "ContextualProofPlanning.schema_growth_stationary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ContextualProofPlanning.record_support_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ContextualProofPlanning.record_support_conditional_sound": [
+      "propext"
+    ],
+    "RecursiveGapContextGaps.coverage_mono": [],
+    "RecursiveGapContextGaps.context_only_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapContextGaps.context_residual_weaken": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapContextGaps.context_exec_residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "ContextualProofPlanning.discharge_iff": 1,
+    "ContextualProofPlanning.discharge_weaken": 1,
+    "ContextualProofPlanning.discharge_membership": 1,
+    "ContextualProofPlanning.discharge_apply": 1,
+    "ContextualProofPlanning.context_grounded_mono": 1,
+    "ContextualProofPlanning.contextual_sound": 1,
+    "ContextualProofPlanning.discharge_append": 1,
+    "ContextualProofPlanning.discharge_mp": 1,
+    "ContextualProofPlanning.discharge_records": 1,
+    "ContextualProofPlanning.discharge_cut": 1,
+    "ContextualProofPlanning.retrieval_prefix_mono": 1,
+    "ContextualProofPlanning.retrieval_prefix_sound": 1,
+    "ContextualProofPlanning.deletion_failure_persists": 1,
+    "ContextualProofPlanning.single_deletion_minimal": 1,
+    "ContextualProofPlanning.specialize_discharge": 1,
+    "ContextualProofPlanning.specialize_conditional_mp": 1,
+    "ContextualProofPlanning.specialize_dependent_conditional": 1,
+    "ContextualProofPlanning.merge_binding_left": 1,
+    "ContextualProofPlanning.merge_binding_right": 1,
+    "ContextualProofPlanning.agreement_of_extension": 1,
+    "ContextualProofPlanning.merge_binding_least": 1,
+    "ContextualProofPlanning.binding_compatible_iff": 1,
+    "ContextualProofPlanning.mask_binding_self": 1,
+    "ContextualProofPlanning.mask_binding_other": 1,
+    "ContextualProofPlanning.mask_binding_commute": 1,
+    "ContextualProofPlanning.specialize_nested_dependent": 1,
+    "ContextualProofPlanning.schema_growth_extends": 1,
+    "ContextualProofPlanning.schema_growth_mono": 1,
+    "ContextualProofPlanning.schema_growth_stationary": 1,
+    "ContextualProofPlanning.record_support_mono": 1,
+    "ContextualProofPlanning.record_support_conditional_sound": 1,
+    "RecursiveGapContextGaps.coverage_mono": 1,
+    "RecursiveGapContextGaps.context_only_iff": 1,
+    "RecursiveGapContextGaps.context_residual_weaken": 1,
+    "RecursiveGapContextGaps.context_exec_residual": 1
+  },
+  "tests": [
+    "2026-12-01T03:03:18.1651153Z \u001b[36;1mpython -m unittest discover -s tests -p 'test_contextual_schema.py' -v\u001b[0m",
+    "2026-12-01T03:03:18.1652223Z \u001b[36;1mpython -m unittest discover -s tests -p 'test_scoped_schema.py' -v\u001b[0m",
+    "2026-12-01T03:03:18.1652753Z \u001b[36;1mpython -m unittest discover -s tests -p 'test_schema_research.py' -v\u001b[0m",
+    "2026-12-01T03:03:18.1653271Z \u001b[36;1mpython -m unittest discover -s tests -p 'test_contextual_support.py' -v\u001b[0m",
+    "2026-12-01T03:03:50.1773219Z test_actual_kernel_lifecycle (test_contextual_schema.ContextualSchemaTests.test_actual_kernel_lifecycle) ... ok",
+    "2026-12-01T03:03:50.1801455Z test_budget_and_deferred_backend (test_contextual_schema.ContextualSchemaTests.test_budget_and_deferred_backend) ... ok",
+    "2026-12-01T03:03:50.1890820Z test_simulated_lifecycle (test_contextual_schema.ContextualSchemaTests.test_simulated_lifecycle) ... ok",
+    "2026-12-01T03:03:50.1911465Z test_uninferred_parameter_and_nested_binder_are_not_guessed (test_contextual_schema.ContextualSchemaTests.test_uninferred_parameter_and_nested_binder_are_not_guessed) ... ok",
+    "2026-12-01T03:03:50.7414518Z test_wrong_parameter_type_rejected (test_contextual_schema.ContextualSchemaTests.test_wrong_parameter_type_rejected) ... ok",
+    "2026-12-01T03:03:54.6927387Z test_deep_iterative_scope (test_scoped_schema.ScopedSchemaTests.test_deep_iterative_scope) ... ok",
+    "2026-12-01T03:03:59.6282011Z test_dependent_argument_kernel_accepts_and_rejects (test_scoped_schema.ScopedSchemaTests.test_dependent_argument_kernel_accepts_and_rejects) ... ok",
+    "2026-12-01T03:03:59.6285374Z test_domain_before_mask_and_closed_argument (test_scoped_schema.ScopedSchemaTests.test_domain_before_mask_and_closed_argument) ... ok",
+    "2026-12-01T03:04:02.2163497Z test_nested_schema_kernel_and_quarantine (test_scoped_schema.ScopedSchemaTests.test_nested_schema_kernel_and_quarantine) ... ok",
+    "2026-12-01T03:04:02.2165420Z test_shared_node_under_shadow_and_outside (test_scoped_schema.ScopedSchemaTests.test_shared_node_under_shadow_and_outside) ... ok",
+    "2026-12-01T03:04:11.2355677Z test_kernel_recursive_restart (test_schema_research.SchemaResearchTests.test_kernel_recursive_restart) ... ok",
+    "2026-12-01T03:04:11.2398606Z test_no_new_and_frozen_inventory (test_schema_research.SchemaResearchTests.test_no_new_and_frozen_inventory) ... ok",
+    "2026-12-01T03:04:11.2932699Z test_simulated_recursive_restart (test_schema_research.SchemaResearchTests.test_simulated_recursive_restart) ... ok",
+    "2026-12-01T03:04:11.2997228Z test_unavailable_schema_does_not_advance (test_schema_research.SchemaResearchTests.test_unavailable_schema_does_not_advance) ... ok",
+    "2026-12-01T03:04:14.5030344Z test_actual_kernel_selection (test_contextual_support.SupportSelectionTests.test_actual_kernel_selection) ... ok",
+    "2026-12-01T03:04:14.5140046Z test_fallback_and_persistent_policy (test_contextual_support.SupportSelectionTests.test_fallback_and_persistent_policy) ... ok",
+    "2026-12-01T03:04:14.5354972Z test_model_supports_against_all_subsets (test_contextual_support.SupportSelectionTests.test_model_supports_against_all_subsets) ... ok",
+    "2026-12-01T03:04:14.5420667Z test_simulated_selection (test_contextual_support.SupportSelectionTests.test_simulated_selection) ... ok"
+  ]
+}
