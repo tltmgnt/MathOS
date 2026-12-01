@@ -60,11 +60,11 @@ class InvariantAgenda:
             seq INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL,
             system TEXT NOT NULL, id TEXT NOT NULL, body TEXT NOT NULL,
             origin TEXT NOT NULL, state TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
-            proof TEXT, UNIQUE(project,system,id));
+            proof TEXT, last_turn INTEGER NOT NULL, UNIQUE(project,system,id));
         CREATE INDEX IF NOT EXISTS invariant_agenda_transfer
             ON invariant_agenda_item(project,system,seq);
         CREATE INDEX IF NOT EXISTS invariant_agenda_proof
-            ON invariant_agenda_item(project,system,state,attempts,seq);
+            ON invariant_agenda_item(project,system,state,last_turn,seq);
         """)
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO invariant_agenda_project VALUES (?,0)",(self.project,))
@@ -88,8 +88,8 @@ class InvariantAgenda:
     def _insert(self,sid,item,origin):
         rid=_digest(item)
         cur=self.db.execute("""INSERT OR IGNORE INTO invariant_agenda_item
-            (project,system,id,body,origin,state) VALUES (?,?,?,?,?,'pending')""",
-            (self.project,sid,rid,_json(item),_json(origin)))
+            (project,system,id,body,origin,state,last_turn) VALUES (?,?,?,?,?,'pending',?)""",
+            (self.project,sid,rid,_json(item),_json(origin),self._dispatch_count()))
         stored=self.db.execute("SELECT body FROM invariant_agenda_item WHERE project=? AND system=? AND id=?",
                                (self.project,sid,rid)).fetchone()
         require(stored==(_json(item),),"candidate identity mismatch")
@@ -143,7 +143,7 @@ class InvariantAgenda:
             return {"status":"deferred","reason":"no_checker_grant"}
         row=self.db.execute("""SELECT seq,id,body FROM invariant_agenda_item
             WHERE project=? AND system=? AND state='pending'
-            ORDER BY attempts,seq LIMIT 1""",(self.project,sid)).fetchone()
+            ORDER BY last_turn,seq LIMIT 1""",(self.project,sid)).fetchone()
         if row is None:
             return {"status":"idle"}
         seq,rid,raw=row
@@ -152,15 +152,18 @@ class InvariantAgenda:
         result=c.prove(self.memory,self.systems[sid],item,work_cap=work_cap,check_cap=check_cap)
         state={"kernel_checked":"proved","rejected":"rejected"}.get(result["status"],"pending")
         with self.db:
-            self.db.execute("""UPDATE invariant_agenda_item SET state=?,proof=?,attempts=attempts+1
-                WHERE project=? AND seq=?""",(state,result.get("proof"),self.project,seq))
+            self.db.execute("""UPDATE invariant_agenda_item SET state=?,proof=?,attempts=attempts+1,last_turn=?
+                WHERE project=? AND seq=?""",(state,result.get("proof"),self._dispatch_count(),self.project,seq))
         return {"status":result["status"],"candidate":rid,"result":result}
 
-    def snapshot(self):
+    def _dispatch_count(self):
         row=self.db.execute("SELECT cursor FROM invariant_agenda_project WHERE id=?",
                             (self.project,)).fetchone()
         require(row is not None and type(row[0]) is int and row[0]>=0,"invalid agenda cursor")
-        n=row[0]
+        return row[0]
+
+    def snapshot(self):
+        n=self._dispatch_count()
         counts=dict(self.db.execute("SELECT state,COUNT(*) FROM invariant_agenda_item WHERE project=? GROUP BY state",
                                     (self.project,)))
         return {"project":self.project,"dispatches":n,"next_lane":list(self.lanes[n%len(self.lanes)]),
@@ -171,7 +174,7 @@ class InvariantAgenda:
             lane=None
             try:
                 charge_work(1)
-                n=self.snapshot()["dispatches"]
+                n=self._dispatch_count()
                 kind,identity=self.lanes[n%len(self.lanes)]
                 lane=[kind,identity]
                 # Commit before invoking an independent durable sub-engine.
