@@ -48,6 +48,46 @@ def repeated_equality(n):
                  {"op": "and", "left": 1, "right": 1})
 
 
+
+def composed_implications():
+    # forall P Q R : Prop, (P -> Q) -> (Q -> R) -> (P -> R) and (P -> P)
+    return graph({"op": "prop"},
+                 {"op": "var", "binder": 1}, {"op": "var", "binder": 2},
+                 {"op": "var", "binder": 3},
+                 {"op": "arrow", "left": 1, "right": 2},
+                 {"op": "arrow", "left": 2, "right": 3},
+                 {"op": "arrow", "left": 1, "right": 3},
+                 {"op": "arrow", "left": 1, "right": 1},
+                 {"op": "and", "left": 6, "right": 7},
+                 {"op": "arrow", "left": 5, "right": 8},
+                 {"op": "arrow", "left": 4, "right": 9},
+                 {"op": "forall", "binder": 3, "domain": 0, "body": 10},
+                 {"op": "forall", "binder": 2, "domain": 0, "body": 11},
+                 {"op": "forall", "binder": 1, "domain": 0, "body": 12})
+
+
+def dependent_witness():
+    # forall (P : Prop) (h : P) (Q : P -> Prop) (k : Q h), Q h and P
+    return graph({"op": "prop"}, {"op": "var", "binder": 1},
+                 {"op": "arrow", "left": 1, "right": 0},
+                 {"op": "var", "binder": 3}, {"op": "var", "binder": 2},
+                 {"op": "app", "fn": 3, "args": [4]},
+                 {"op": "and", "left": 5, "right": 1},
+                 {"op": "forall", "binder": 4, "domain": 5, "body": 6},
+                 {"op": "forall", "binder": 3, "domain": 2, "body": 7},
+                 {"op": "forall", "binder": 2, "domain": 1, "body": 8},
+                 {"op": "forall", "binder": 1, "domain": 0, "body": 9})
+
+
+def missing_witness():
+    # forall (P Q : Prop) (h : P), P and Q -- not derivable here.
+    return graph({"op": "prop"}, {"op": "var", "binder": 1},
+                 {"op": "var", "binder": 2},
+                 {"op": "and", "left": 1, "right": 2},
+                 {"op": "forall", "binder": 3, "domain": 1, "body": 3},
+                 {"op": "forall", "binder": 2, "domain": 0, "body": 4},
+                 {"op": "forall", "binder": 1, "domain": 0, "body": 5})
+
 def simulated_check(goal, **kwargs):
     return {**obligation(goal), "status": "kernel_checked"}
 
@@ -129,6 +169,168 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
                      {"op": "forall", "binder": 0, "domain": 0, "body": 2},
                      {"op": "forall", "binder": 0, "domain": 0, "body": 3})
         self.assertIsNone(quantified_term(goal))
+
+
+
+    def _extended_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "extended.sqlite"
+            mem = TheoremMemory(db)
+            saved = []
+            try:
+                for goal in (composed_implications(), dependent_witness()):
+                    self.assertIsNone(quantified_term(goal))
+                    term = quantified_term(goal, extended=True)
+                    self.assertIsNotNone(term)
+                    self.assertEqual(term, quantified_term(goal, extended=True))
+                    _contract(INIT_PROFILE, term)
+                    result = prove_quantified(mem, goal, extended=True)
+                    self.assertEqual(result["status"], "kernel_checked", result)
+                    self.assertEqual(result["goal"], obligation(goal)["id"])
+                    saved.append((goal, result["proof"]))
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 2)
+                before = list(mem.db.iterdump())
+                self.assertEqual(prove_quantified(mem, missing_witness(),
+                    extended=True)["status"], "unresolved")
+                self.assertEqual(prove_quantified(mem, composed_implications(),
+                    extended=True, limits=Limits(max_work=1))["status"], "deferred")
+                self.assertEqual(list(mem.db.iterdump()), before)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                for goal, rid in saved:
+                    item = mem.replay(rid)
+                    self.assertEqual(item["evidence"]["id"], obligation(goal)["id"])
+                    self.assertEqual(item["record"]["dependencies"], [])
+                    self.assertIsNotNone(item["term"])
+            finally:
+                mem.close()
+
+    def test_simulated_extended_lifecycle(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._extended_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_extended_lifecycle(self):
+        self._extended_lifecycle()
+
+    def test_extended_rejection_does_not_admit(self):
+        mem = TheoremMemory(":memory:")
+        try:
+            before = list(mem.db.iterdump())
+            with patch("mathos.memory.general_theorem.check",
+                       return_value={"status": "deferred"}):
+                result = prove_quantified(mem, dependent_witness(), extended=True)
+                self.assertEqual(result["status"], "deferred")
+            self.assertEqual(list(mem.db.iterdump()), before)
+        finally:
+            mem.close()
+
+
+def long_implication_chain(length=3):
+    # All intermediate edge types are absent from the original graph.
+    # forall P0 ... Pn : Prop, (P0 -> P1) -> ... ->
+    #     (P(n-1) -> Pn) -> (P0 -> Pn) and (P0 -> P0)
+    nodes = [{"op": "prop"}]
+    for i in range(length + 1):
+        nodes.append({"op": "var", "binder": i})
+    def emit(node):
+        nodes.append(node)
+        return len(nodes) - 1
+    assumptions = [emit({"op": "arrow", "left": i + 1, "right": i + 2})
+                   for i in range(length)]
+    target = emit({"op": "arrow", "left": 1, "right": length + 1})
+    identity = emit({"op": "arrow", "left": 1, "right": 1})
+    root = emit({"op": "and", "left": target, "right": identity})
+    for a in reversed(assumptions):
+        root = emit({"op": "arrow", "left": a, "right": root})
+    for i in reversed(range(length + 1)):
+        root = emit({"op": "forall", "binder": i, "domain": 0, "body": root})
+    return {"nodes": nodes, "root": root}
+
+
+class ResumableQuantifiedResearchTests(unittest.TestCase):
+    def _restart_lifecycle(self):
+        from mathos.memory.quantified_research import QuantifiedResearch
+        goal = long_implication_chain()
+        self.assertIsNone(quantified_term(goal, extended=True))
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "frontier.sqlite"
+            mem = TheoremMemory(db)
+            try:
+                research = QuantifiedResearch(mem, goal)
+                initial = research.snapshot()
+                self.assertEqual(initial["rounds"], 0)
+                first = research.advance(work_cap=1, check_cap=0, expansion_steps=1)
+                self.assertEqual(first["expanded_pairs"], 1)
+                self.assertEqual(first["usage"]["charged_work_units"], 1)
+                self.assertEqual(first["result"]["status"], "deferred")
+                saved = research.snapshot()
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = QuantifiedResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                result = research.advance(work_cap=100000, check_cap=20)
+                self.assertGreater(result["new_arrows"], 0)
+                self.assertTrue(result["closure_exhausted"])
+                self.assertEqual(result["result"]["status"], "kernel_checked", result)
+                proof = result["result"]["proof"]
+                self.assertEqual(mem.replay(proof)["evidence"]["id"], obligation(goal)["id"])
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 1)
+            finally:
+                mem.close()
+
+    def test_simulated_resume_and_expansion(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._restart_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_resume_and_expansion(self):
+        self._restart_lifecycle()
+
+    def test_many_rounds_match_one_round(self):
+        from mathos.memory.quantified_research import QuantifiedResearch
+        goal = long_implication_chain(5)
+        left, right = TheoremMemory(":memory:"), TheoremMemory(":memory:")
+        try:
+            a, b = QuantifiedResearch(left, goal), QuantifiedResearch(right, goal)
+            first = a.advance(work_cap=0, check_cap=0)
+            self.assertEqual(first["expanded_pairs"], 0)
+            self.assertFalse(first["closure_exhausted"])
+            # No theorem checker is needed for comparing candidate frontiers.
+            for _ in range(10000):
+                if a.snapshot()["closure_exhausted"]:
+                    break
+                a.advance(work_cap=1, check_cap=0, expansion_steps=1)
+            self.assertTrue(a.snapshot()["closure_exhausted"])
+            b.advance(work_cap=100000, check_cap=0, expansion_steps=100000)
+            self.assertTrue(b.snapshot()["closure_exhausted"])
+            self.assertEqual(a._load()[0]["pairs"], b._load()[0]["pairs"])
+            self.assertGreater(a.snapshot()["rounds"], 128)
+            self.assertGreater(a.snapshot()["new_arrows"], 0)
+        finally:
+            left.close()
+            right.close()
+
+    def test_unresolved_remains_non_evidence(self):
+        from mathos.memory.quantified_research import QuantifiedResearch
+        mem = TheoremMemory(":memory:")
+        try:
+            research = QuantifiedResearch(mem, missing_witness())
+            result = research.advance(work_cap=10000, check_cap=10)
+            self.assertTrue(result["closure_exhausted"])
+            self.assertEqual(result["result"]["status"], "unresolved")
+            self.assertEqual(mem.db.execute(
+                "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+        finally:
+            mem.close()
 
 
 if __name__ == "__main__":

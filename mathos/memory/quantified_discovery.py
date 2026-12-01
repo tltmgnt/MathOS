@@ -1,6 +1,7 @@
 """Bounded forward proof synthesis under an explicit universal telescope.
 
 Search is syntactic and incomplete. Open hypotheses are local terms only.
+Opt-in extended search adds exact local witnesses and bounded arrow composition.
 No specialization, induction, arbitrary tactics or type inference. Lean
 checks the complete lambda against the original quantified proposition.
 """
@@ -8,9 +9,19 @@ from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _contract
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
-def quantified_term(graph, *, profile=INIT_PROFILE, limits=None):
+def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False, extra_arrows=()):
     budget = Budget(Limits() if limits is None else limits)
-    source = graph["nodes"]
+    source = list(graph["nodes"])
+    original_count = len(source)
+    if extra_arrows and not extended:
+        raise ValueError("expanded arrows require extended search")
+    for a, b in extra_arrows:
+        budget.tick()
+        if any(type(i) is not int or not 0 <= i < original_count for i in (a, b)):
+            raise ValueError("invalid expanded arrow endpoint")
+        if len(source) >= budget.limits.max_nodes:
+            raise ResourceLimitError("expanded arrow node limit exceeded")
+        source.append({"op": "arrow", "left": a, "right": b})
     if len(source) > budget.limits.max_nodes:
         raise ResourceLimitError("quantified source node limit exceeded")
     budget.tick(len(source))
@@ -67,14 +78,29 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None):
         representatives.setdefault(key, i)
 
     def emit(node):
+        nonlocal edges
         budget.tick()
         if len(nodes) >= budget.limits.max_nodes:
             raise ResourceLimitError("quantified term node limit exceeded")
+        if extended:
+            added = sum(k in node for k in
+                        ("left", "right", "arg", "fn", "domain", "body"))
+            added += len(node.get("args", ()))
+            budget.tick(added)
+            if edges + added > budget.limits.max_edges:
+                raise ResourceLimitError("quantified emitted edge limit exceeded")
+            edges += added
         nodes.append(node)
         return len(nodes) - 1
 
     facts, rules, visited = {}, set(), set()
-    pending = [root, *(i for _, i in assumptions)]
+    arrows = {}
+    # In extended mode every explicit telescope binder is a typed local
+    # witness of its exact domain (not necessarily a proposition). The kernel
+    # alone decides whether the final closed goal is a theorem.
+    witnesses = telescope + assumptions if extended else assumptions
+    pending = [root, *(i for _, i in witnesses)]
+    pending.extend(range(original_count, len(source)))
 
     def fact(key, term):
         facts[key] = emit({"op": "ascribe", "left": term,
@@ -90,7 +116,9 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None):
                 raise ResourceLimitError("quantified rule edge limit exceeded")
             rules.add(rule)
 
-    for binder, domain in assumptions:
+    for binder, domain in witnesses:
+        if extended:
+            budget.tick()
         key = keys[domain]
         if key not in facts:
             fact(key, emit({"op": "var", "binder": binder}))
@@ -121,6 +149,27 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None):
                 route(key, "Or.inr", b)
             else:
                 route(b, "apply", key, a)
+                if extended:
+                    arrows[key] = (a, b)
+                    if a == b:
+                        route(key, "arrow_identity")
+
+    # Only compose to arrows already present in reachable subformulas.
+    # Index by endpoints; charge every candidate, including unsuccessful
+    # matches. No unrestricted invention of intermediate arrow types.
+    if extended:
+        incoming, by_pair = {}, {}
+        for key, (a, b) in sorted(arrows.items()):
+            budget.tick()
+            incoming.setdefault(b, []).append((a, key))
+            by_pair[(a, b)] = key
+        for key, (a, b) in sorted(arrows.items()):
+            budget.tick()
+            for middle, second in incoming.get(b, ()):
+                budget.tick()
+                first = by_pair.get((a, middle))
+                if first is not None and key not in (first, second):
+                    route(key, "arrow_compose", first, second)
 
     target = keys[root]
     ordered = sorted(rules)
@@ -131,11 +180,21 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None):
             if key in facts or any(a not in facts for a in args):
                 continue
             terms = [facts[a] for a in args]
-            if op == "apply":
-                fn, terms = terms[0], terms[1:]
+            if op in ("arrow_identity", "arrow_compose"):
+                a, _ = arrows[key]
+                binder = fresh
+                fresh += 1
+                body = emit({"op": "var", "binder": binder})
+                for fn in terms:
+                    body = emit({"op": "app", "fn": fn, "args": [body]})
+                fact(key, emit({"op": "lambda", "binder": binder,
+                                "domain": representatives[a], "body": body}))
             else:
-                fn = emit({"op": "const", "name": op})
-            fact(key, emit({"op": "app", "fn": fn, "args": terms}))
+                if op == "apply":
+                    fn, terms = terms[0], terms[1:]
+                else:
+                    fn = emit({"op": "const", "name": op})
+                fact(key, emit({"op": "app", "fn": fn, "args": terms}))
             changed = True
             if target in facts:
                 break
@@ -149,14 +208,15 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None):
     return term
 
 
-def prove_quantified(memory, graph, *, profile=INIT_PROFILE, limits=None):
+def prove_quantified(memory, graph, *, profile=INIT_PROFILE, limits=None, extended=False, extra_arrows=()):
     """Admit and replay only the exact closed quantified goal.
 
     A failed search is not refutation; a failed replay is not evidence.
     Limits bound instrumented search, not rendering or transitive kernel work.
     """
     try:
-        term = quantified_term(graph, profile=profile, limits=limits)
+        term = quantified_term(graph, profile=profile, limits=limits, extended=extended,
+                               extra_arrows=extra_arrows)
         if term is None:
             return {"status": "unresolved"}
         claim = _contract(profile, graph)
