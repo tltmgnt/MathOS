@@ -1,0 +1,89 @@
+{
+  "scope": "independent Boolean assignment closure oracle, not Python analyzer execution or expert adjudication",
+  "main": "5f08d7ca6e317cac52d9b98fb37e91e31003123a",
+  "corpus_blob": "596ef2d07156afa7d6f1286d1cba439dfbed6512",
+  "assignments": 32,
+  "rows": [
+    {
+      "case": "shared-tail",
+      "assignments": 8,
+      "satisfying": 3,
+      "shared": [
+        "size"
+      ],
+      "expected": [
+        "size"
+      ],
+      "match": true,
+      "direct_missed": [
+        "size"
+      ],
+      "direct_spurious": [
+        "direct",
+        "local"
+      ]
+    },
+    {
+      "case": "alternative-witnesses",
+      "assignments": 8,
+      "satisfying": 5,
+      "shared": [],
+      "expected": [],
+      "match": true,
+      "direct_missed": [],
+      "direct_spurious": [
+        "comparison",
+        "cycle",
+        "period"
+      ]
+    },
+    {
+      "case": "nested-transfer",
+      "assignments": 8,
+      "satisfying": 3,
+      "shared": [
+        "source"
+      ],
+      "expected": [
+        "source"
+      ],
+      "match": true,
+      "direct_missed": [
+        "source"
+      ],
+      "direct_spurious": []
+    },
+    {
+      "case": "closed-route",
+      "assignments": 4,
+      "satisfying": 4,
+      "shared": [],
+      "expected": [],
+      "match": true,
+      "direct_missed": [],
+      "direct_spurious": [
+        "estimate",
+        "regularity"
+      ]
+    },
+    {
+      "case": "joint-conditions",
+      "assignments": 4,
+      "satisfying": 1,
+      "shared": [
+        "domain",
+        "uniform"
+      ],
+      "expected": [
+        "domain",
+        "uniform"
+      ],
+      "match": true,
+      "direct_missed": [],
+      "direct_spurious": []
+    }
+  ],
+  "matched": 5,
+  "direct_missed": 2,
+  "direct_spurious": 7
+}
