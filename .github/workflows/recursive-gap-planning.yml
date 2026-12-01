@@ -9,6 +9,10 @@ on:
       - 'tests/test_contextual_cases.py'
       - 'tests/test_inferred_contextual_cases.py'
       - 'tests/test_case_research.py'
+      - 'tests/test_case_recovery_benchmark.py'
+      - 'tests/test_case_strategy_selection.py'
+      - 'scripts/case_strategy_selection.py'
+      - 'scripts/case_recovery_benchmark.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/contextual_cases.py'
       - 'tests/test_contextual_research.py'
@@ -66,6 +70,10 @@ on:
       - 'tests/test_contextual_cases.py'
       - 'tests/test_inferred_contextual_cases.py'
       - 'tests/test_case_research.py'
+      - 'tests/test_case_recovery_benchmark.py'
+      - 'tests/test_case_strategy_selection.py'
+      - 'scripts/case_strategy_selection.py'
+      - 'scripts/case_recovery_benchmark.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/contextual_cases.py'
       - 'tests/test_contextual_research.py'
@@ -202,3 +210,48 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_omega_scheduling.py' -v
           python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
+
+  case-recovery-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean 4.14.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Benchmark contract regressions
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_case_recovery_benchmark.py' -v
+      - name: Measure paired policies with pinned kernel
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.case_recovery_benchmark --mode preacquired --check-cap 192 --steps 32 | tee case-preacquired.json
+          python -m scripts.case_recovery_benchmark --mode library --check-cap 192 --steps 32 | tee case-library.json
+      - name: Replacement and frozen policy regressions
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_case_strategy_selection.py' -v
+      - name: Frozen recovery policy evaluation
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.case_strategy_selection --mode preacquired --check-cap 256 | tee case-strategy-selection.json
+      - name: Retain paired observations
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: case-recovery-benchmark
+          path: |
+            case-preacquired.json
+            case-library.json
+            case-strategy-selection.json
+          if-no-files-found: error

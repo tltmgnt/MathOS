@@ -1945,3 +1945,182 @@ pending, no local execution claimed. Next: bounded quarantine repair
 and persistent invalidation of affected proof-tree nodes, followed
 by controlled source-derived acquisition-policy benchmarking.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 030 — Ω-REC-009b2e: bounded quarantine reconciliation
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #580 integration CI was still running. PR #578 independently
+restores the aggregate changes and adds shared acquisition; all
+13 observed workflows passed. PR #579 stacks on #578; exact head
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8 passed all eight observed
+workflows, including dedicated run 46578860776. Stack on that
+verified head; do not merge overlapping integration paths blindly.
+
+Proposition: the union of selected dependency sets meets quarantine
+iff some selected branch dependency meets quarantine. Lean candidate
+selected_case_union_quarantine is abstract set logic, not a proof of
+the concrete traversal or evidence validity.
+
+Explicit CaseResearch.repair_quarantine traverses record bodies using
+the existing validated load operation, looking for explicit quarantine
+in transitive dependencies. Freshly replay retained acquisition,
+major, branch and final pointers. Unexplained replay errors or budget
+exhaustion defer without changing checkpoint or acquisition rows.
+Immutable selected source quarantine blocks the original project;
+changing its identity is outside this operation. Reopen an affected
+checked leaf as unresolved; demote an affected join to split.
+An invalid major conservatively discards its scheduling descendants
+and reopens the split as pending; theorem records are not deleted.
+Clear stale final pointers. Invalid acquired rows become deferred
+with no proof pointer, eligible for existing explicit retry. Retain
+unaffected sibling records and final proof if still valid.
+
+Checkpoint checksum compare-and-update, acquisition pointer checks
+and repair event commit in one local single-writer transaction.
+No automatic unquarantine, theorem admission or replacement proof.
+Bound explicit dependency visits, top-level checks and modeled work;
+not a global transitive replay or kernel time/memory cap. Repair
+cannot guarantee reacquisition of a distinct valid theorem recipe
+and cannot recover from unexplained corruption. No automatic
+scheduling or new project migration.
+
+Three simulated regression methods: unused and transitive source
+withdrawal with sibling retention, restart, explicit retry, idempotence
+and atomic resource deferral; invalid major subtree collapse with
+records preserved; immutable source blocking and unexplained replay
+failure. One abstract Lean candidate. Fresh exact-head CI pending;
+no local execution claimed. Next: source-derived acquisition-policy
+benchmark and recovery evaluation under controlled withdrawal, with
+concrete refinement and shared resource accounting still open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 031 — Ω-REC-009b2f: paired case acquisition and recovery benchmark
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #581 remains open at 9f15f0f73879ea30e5f8d9117d98b3bfdf4dfe65.
+Seven of eight observed workflows passed at branch creation; dedicated
+recursive TGA run 46579720886 remained in progress. Stack provisionally
+on that exact head, not a claim that its repair is already verified.
+PR #578 restores #577 independently; reconcile overlapping #580 before
+integrating the research stack. Main unchanged.
+
+New scripts/case_recovery_benchmark.py compares all versus delete
+dependency policies in two modes: identical initial theorem libraries
+with autonomous acquisition, and identical preacquired pools to isolate
+dependency selection. Concrete Nat.add_zero and Nat.zero_add instances
+reuse existing pinned Lean source metadata and exact kernel admission.
+The case split and target False are authored scaffolding; this is a
+single controlled source-derived fixture, not a held-out theorem corpus.
+Each arm starts on a fingerprint-checked SQLite clone. The same
+predeclared record is quarantined after the first search in each arm.
+Recovery applies explicit repair, retries invalid acquisition rows once,
+and continues bounded case refinement; no automatic unquarantine.
+
+Each arm receives equal independent phase allowances for actual checker
+invocations, instrumented Budget.tick work and refinement steps.
+Library setup is outside allowances. Final credit requires extra exact
+replay inside the phase budget. Report acquisitions, refinements, direct
+acquisition edges, deletion trials, resource denials and identical
+surviving leaf pointers after fresh repair replay. Recovery success
+requires credited success in both phases; a failed replay may reflect
+budget exhaustion. No wall-time/kernel inference or global optimality
+claim. No new proof admission path or mathematical theorem candidate.
+
+Two simulated contract regressions (paired preacquired expected direct
+edges 4 versus 2, retained right leaf after withdrawal only with deletion;
+tiny-budget library mode no credited proof) and one actual pinned-kernel
+source replay method. Separate CI job runs both modes with the pinned
+kernel, 192 checker calls and 32 steps per phase, retaining JSON
+observations. Fresh CI and measured results pending; no local execution
+or empirical superiority claim. Next: audit paired observations, expand
+fixed source-derived cases with alternative valid replacement routes
+and freeze calibration/held-out policy split before adaptive selection.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 032 — Ω-REC-009b2g: replacement certificates and frozen policy
+
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641.
+#580 merged into main; #579 and #581 merged into research parents.
+#578 remains open and reported nonmergeable; its updated head passed
+13/13 observed workflows. #583 exact head
+21645c009611f6ad37bbeae5ad41a3a9789ca589 passed all five observed
+workflows; both dedicated jobs in 46580464134 successful. Stack on
+that verified head; no main or parent mutation. Integration still
+requires reconciliation of diverged research branches.
+
+Measured baseline from benchmark job 142413409406 JSON log (artifact
+15455305832, reported digest sha256:
+ac7d5cd715edb823a36fb1744f8043675f1ba5ee06e89745d3da32d3630a0df0).
+192 checks and 32 steps per phase. Preacquired all/delete: initial
+checker calls 113/159, edges 4/2; preserved leaves 0/1; recovery
+checker calls 96/80. Library all/delete: initial calls 131/164,
+edges 3/2, preserved leaves 1/1, recovery calls 23/23. All four
+initial proofs credited, zero recovery proofs. No denied checks or
+work charges in these runs. This is one authored fixture; no
+generalized efficiency or speed claim. Observations read from job
+log, artifact digest reported by GitHub, not independently hashed.
+
+Extend benchmark with predeclared numeral pairs and optional replacement
+certificate: exact same target, independently admitted distinct term
+recipe by explicit type ascription of the original reflexivity term.
+Admit and replay only after withdrawal, inside recovery allowance;
+no dependency on the withdrawn record. Same certificate in both arms.
+This is a controlled supplied alternative proof record, not automatic
+novel mathematical discovery or an independent mathematical method.
+Existing repair/retry/discovery must find and use the replacement.
+Default original benchmark remains unchanged.
+
+New case_strategy_selection freezes a digest-bound policy on calibration
+(11,13) before evaluation on (17,19) and (23,29). Equal mode, budgets,
+goal disjointness and paired clone identity checked; success requires
+exact replay within phase allowance. Predeclared ranking: recovery
+successes, initial successes, checker calls, measured work, preserved
+leaves, deterministic tie-break. Compare frozen policy to retrospective
+best on separate instances of the same authored scaffold, not a hidden
+or independent theorem corpus. Default selection experiment uses
+preacquired mode, 256 checks and 32 steps per phase. Two simulated
+regressions and one pinned-kernel replacement recovery method, plus
+CI JSON observations. No new Lean candidate. Fresh CI pending, no
+local execution or new measured recovery success claimed.
+
+Next: inspect new evidence; extend to structurally distinct source-derived
+case families and independently generated proof routes; design bounded
+reacquisition with alternative proof recipes, then reconcile integration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 034 — verified recovery integration and structural-diversity audit
+
+Main a5dde854717b435872732df49b2ef2cba42ebe46 integrates #578 and
+#579 dependency reduction but lacks #581 repair and #583 benchmark.
+The five existing affected file blobs exactly match the pre-repair
+#579 head bc908d5a0c2cb80c08b46f99c87ed4b7921819b8; the benchmark
+files are absent. Restore exact verified #583 and #586 changes on
+current main, preserving all unrelated main content. #586 exact head
+f751864055738299f806c144b055d2e2b414c067 passed all five observed
+workflows, dedicated run 46581275734 and benchmark job 142416163399.
+The new integration candidate requires fresh CI. No main mutation.
+
+Measured frozen policy results from job 142416163399: supplied
+replacement certificates enabled both policies to recover on the
+calibration case and both separate evaluation instances. Calibration
+all/delete checker calls 228/286; frozen choice all. Evaluation
+all/delete recovery successes 2/2, checker calls 468/584,
+charged work 11083/11350, preserved leaves 0/2.
+Retrospective best all under the declared lexicographic ranking;
+recovery shortfall zero. These are same-scaffold instances with
+supplied alternative certificates, not autonomous recovery or
+independent corpus generalization. No speedup claim.
+
+#588 autonomous arithmetic alternatives still lacked completed
+dedicated verification at initial audit. Parallel #582 selective
+repair and #585/#587 proof portfolio and resilience work overlap
+the next frontier. Do not duplicate or blindly merge these branches;
+review exact interfaces and integrate after verification. No new
+theorem candidate or new discovery implementation in this integration
+cycle. Next: audit autonomous recovery and portfolio observations,
+then structurally diverse bounded theorem-schema alternatives.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
