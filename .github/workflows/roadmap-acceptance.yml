@@ -16,6 +16,8 @@ on:
       - 'tests/test_independent_evaluation.py'
       - 'mathos/research/uncertainty_calibration.py'
       - 'tests/test_uncertainty_calibration.py'
+      - 'mathos/research/agent_orchestration.py'
+      - 'tests/test_agent_orchestration.py'
       - 'docs/portfolio/UNCERTAINTY_CALIBRATION.md'
       - 'mathos/research/lab_evaluation.py'
       - 'mathos/research/kernel_replay_packet.py'
@@ -48,5 +50,6 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_explanation_transfer.py' -v
       - run: python -m unittest discover -s tests -p 'test_independent_evaluation.py' -v
       - run: python -m unittest discover -s tests -p 'test_uncertainty_calibration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_agent_orchestration.py' -v
       - name: Audit register consistency (not release authorization)
         run: python -m mathos.research.roadmap_acceptance
