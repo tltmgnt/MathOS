@@ -741,5 +741,88 @@ class OperatorIdealTests(unittest.TestCase):
         self._kernel(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class PersistentOperatorReductionTests(unittest.TestCase):
+    def _problem(self,m):
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research
+        p=signed_polynomial(2,[([1,0],1),([0,1],-1)])
+        research=OperatorAlgebraResearch(m,p)
+        research.advance(work_cap=100000,check_cap=0,mode="discover")
+        return p,certificate_from_research(research)
+
+    def _lifecycle(self,mathlib_root):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from mathos.research.persistent_operator_reduction import PersistentOperatorReduction
+        from mathos.research.operator_ideal import reduce_operator,verify_reduction
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/"division.sqlite"
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                p,c=self._problem(m)
+                # Delta_x^2 + (1/2) Delta_x Delta_y
+                op=[[[1,1],"1","2"],[[2,0],"1","1"]]
+                research=PersistentOperatorReduction(m,p,c,op)
+                denied=research.advance(work_cap=0,check_cap=0)
+                self.assertEqual(denied["result"]["status"],"deferred")
+                self.assertEqual(denied["steps"],0)
+                first=research.advance(work_cap=100000,check_cap=0,max_steps=1)
+                self.assertEqual(first["steps"],1)
+                self.assertEqual(first["result"]["status"],"deferred")
+                self.assertGreater(first["pending_terms"],0)
+                saved=research.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                research=PersistentOperatorReduction(m,p,c,op)
+                self.assertEqual(research.snapshot(),saved)
+                done=research.advance(work_cap=100000,check_cap=0)
+                self.assertEqual(done["result"]["status"],"symbolic_member",done)
+                self.assertEqual(done["witness"],reduce_operator(p,c,op))
+                self.assertTrue(verify_reduction(p,c,done["witness"]))
+                self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+                admitted=research.advance(work_cap=100000,check_cap=1)
+                self.assertEqual(admitted["result"]["status"],"deferred",admitted)
+                self.assertIsNotNone(admitted["pending_proof"])
+                saved=research.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                research=PersistentOperatorReduction(m,p,c,op)
+                self.assertEqual(research.snapshot(),saved)
+                done=research.advance(work_cap=100000,check_cap=1)
+                self.assertEqual(done["result"]["status"],"kernel_checked",done)
+                rid=done["result"]["proof"]
+                from mathos.research.operator_algebra import relation_graph
+                self.assertEqual(m.replay(rid)["record"]["graph"],
+                                 relation_graph(p,done["result"]["normalized_operator"]))
+                m.quarantine(rid,"withdraw derived relation")
+                self.assertNotEqual(research.advance(work_cap=100000,check_cap=1)
+                                    ["result"]["status"],"kernel_checked")
+                nonmember=PersistentOperatorReduction(m,p,c,[[[1,0],"1","1"]])
+                result=nonmember.advance(work_cap=100000,check_cap=0)
+                self.assertEqual(result["result"]["status"],"symbolic_nonmember")
+                self.assertTrue(verify_reduction(p,c,result["witness"]))
+                zero=PersistentOperatorReduction(m,p,c,[]).advance(work_cap=100000,check_cap=0)
+                self.assertEqual(zero["result"]["status"],"zero_operator")
+            finally:
+                m.close()
+
+    def test_simulated_persistent_reduction(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_persistent_reduction(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
