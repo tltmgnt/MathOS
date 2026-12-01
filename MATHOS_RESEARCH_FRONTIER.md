@@ -2679,3 +2679,39 @@ or local execution claimed. Stack on provisional #619 exact head
 Next: verify exact heads and prospective evidence, prioritize integration
 if regressions fail, and examine broader source-derived proof diversity.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 046 — Ω-REC-009b2u: arithmetic transfer and integrated verification
+
+Reconciled integration #612 exact head c084048c3d2154a8c1b73938a08bcdf1a7816d47
+passed all 13 observed workflows, including dedicated run 46586646151.
+Main at initial audit 07361884ef7e9c171a90ade44fe61d1abc4de9a1;
+no merge or direct main modification. Prior budget-transfer #615
+head 620038a9e28c1fd75508e8338d4863ea765c52dc failed full calibration
+run 46587392234 at budget transfer: case baseline changed.
+Externally updated head 55d41e21e2904f6a4b9b08fc45f910e76692f854
+sets PYTHONHASHSEED=0 for reproducibility across Python processes;
+new verification queued. Propagate that setting to both evidence
+workflows on this descendant; not a verified root-cause fix yet.
+#619 and #621 verification queued at audit.
+
+New opt-in arithmetic instances nat_mul_identities and nat_mul_comm_zero
+derive from pinned Lean Init/Data/Nat/Basic.lean lines 227,230,222,202
+(Nat.mul_one, Nat.one_mul, Nat.mul_comm, Nat.mul_zero).
+Upstream blob and declaration verified at commit
+410fab7284703f41660ca2454218dcca9b2ec896. Concrete numeral
+equalities admitted using Eq.refl, then combined by existing
+contextual composition; no general multiplication theorem discovery.
+Existing default corpus unchanged. New cross-domain transfer consumes
+completed prospective report, recomputes frozen calibration selection
+and logic evaluation, checks report digest, keeps exact policy and
+resource contract, validates arithmetic manifests and disjoint goals.
+No retuning on arithmetic. Separate retrospective comparator withheld
+if observations incomplete. One simulated regression and extension
+of actual prospective workflow; 30 additional planned observations
+(2 cases x 3 budgets x 5 policies), 65-minute job timeout.
+No actual transfer measurements or local execution claimed.
+Stack on provisional #621 exact head df6eef2b0ac63fac6d3d0d6c90797f417301867d.
+Next: verify fixed hash-seed budget transfer, inspect prospective
+and arithmetic evidence, and review integration of verified #612.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
