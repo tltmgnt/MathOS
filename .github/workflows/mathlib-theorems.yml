@@ -385,6 +385,8 @@ on:
       - 'tests/test_invariant_transport.py'
       - 'mathos/research/invariant_agenda.py'
       - 'tests/test_invariant_agenda.py'
+      - 'mathos/research/polynomial_bridge_discovery.py'
+      - 'tests/test_polynomial_bridge_discovery.py'
       - 'formal/InvariantTransport.lean'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
@@ -686,6 +688,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_external_linear_certificates.py' -v
       - name: Replay polynomial conservation law controls
         run: python -m unittest discover -s tests -p 'test_polynomial_conservation.py' -v
+      - name: Replay discovered polynomial bridge goals
+        run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
       - name: Replay autonomous invariant agenda controls
         run: python -m unittest discover -s tests -p 'test_invariant_agenda.py' -v
       - name: Replay invariant transport controls
