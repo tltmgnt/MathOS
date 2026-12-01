@@ -3773,3 +3773,47 @@ frontier remains persistent; certificate checking and reduction are
 synchronous and restart on exhaustion. Existing resource-accounting
 limitations remain. No distributed execution, formal completeness
 theorem, novel result, performance or Millennium Problem claim.
+
+## Cycle 062 — abstract formal completeness and persistent operator reduction
+
+Stack on provisional #645 head 820160436a25787ebc79880182ffb38801559ef9.
+Initial audit #645 had 1/8 workflows successful; pinned Mathlib checks
+remain outstanding across #637 and #640–645. No main mutation.
+
+The new formal/OperatorReduction.lean states and supplies proofs of
+three abstract linear-algebra lemmas: zero-remainder equivalence to
+kernel membership, equality of the kernel with a sound submodule under
+spanning and remainder independence, and uniqueness of remainders.
+The intended specialization is the rational operator ring, generated
+ideal as a submodule, standard-monomial span and action on a polynomial.
+Axiom reports and pinned Lean replay are registered in existing CI.
+This is an abstract theorem conditional on soundness, spanning and
+independence, not a Lean refinement of the Python border or elimination
+checker. The concrete instantiation and executable refinement remain
+open. Formal source not locally compiled; fresh CI required.
+
+PersistentOperatorReduction validates the ideal certificate, saves
+the rational division basis, and checkpoints pending terms, quotients
+and remainder after every completed leading-term division step.
+Renewable work and optional per-round step allowances enable resume
+without a configured lifetime step ceiling. The final quotient equation
+and standard remainder are independently checked by Omega-061 verifier.
+Nonmembership is symbolic; for a nonzero member, primitive normalization
+receives a fresh exact Mathlib ring obligation. Admission and replay
+checkpoints are separate; subsequent replay honors quarantine. The
+zero operator has separate status. No trusted generator proof is needed
+for independent member verification.
+
+Regression tests cover zero allowance, one-step restart, equality to
+one-shot reduction, independent witness verification, zero/nonmember,
+admission/replay restart and quarantine, with simulated and pinned
+Mathlib cases. Source triggers and explicit Lean file replay added.
+No local test execution; fresh CI required.
+
+Limits: rational constant-coefficient commuting coordinate differences.
+The abstract formal lemma does not prove the concrete certificate
+hypotheses, algorithm termination or refinement. Basis validation and
+final verification remain atomic; checkpoints assume a trusted single
+writer. Arithmetic, hashing, rendering, database and kernel work are
+not fully metered. No general dynamical invariants, distributed
+execution, novel theorem, performance or Millennium Problem claim.
