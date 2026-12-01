@@ -369,6 +369,9 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
     per-target/antecedent attempt count. Cost-sensitive allocation uses
     cumulative observed Budget.tick work plus checker_weight times checker
     dispatches. It is a deterministic cost proxy, not measured runtime.
+    Pareto allocation peels static
+    optimistic objective layers and uses per-call round-robin within each
+    layer. These are scheduling heuristics; no cross-call Pareto fairness.
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected contextual discovery")
@@ -376,7 +379,7 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
             max_replays, max_candidates, max_sources, max_routes, max_discovery_steps,
             checker_weight)):
         raise ValueError("multistep bounds must be positive integers")
-    if allocation_policy not in ("sequential", "adaptive", "cost_sensitive"):
+    if allocation_policy not in ("sequential", "adaptive", "cost_sensitive", "pareto"):
         raise ValueError("unknown antecedent allocation policy")
     options = {"limits": limits, "max_replays": max_replays,
                "max_candidates": max_candidates, "max_sources": max_sources,
@@ -462,6 +465,16 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                 PRIMARY KEY(target, antecedent))""")
             mem.db.commit()
         attempts, costs = {}, {}
+        layer_index = {}
+        if allocation_policy == "pareto":
+            from mathos.memory.antecedent_pareto import antecedent_layers
+            result = antecedent_layers([
+                {"goal": key, "avoided": -priority[0], "support_size": priority[1],
+                 "graph_size": len(graph["nodes"])}
+                for key, (priority, graph) in ranked.items()], limits=budget.limits)
+            budget.tick(result["work_units"])
+            base["antecedent_layers"] = result["layers"]
+            layer_index = {key: i for i, layer in enumerate(result["layers"]) for key in layer}
         for key in ranked:
             count = 0
             if allocation_policy == "adaptive":
@@ -498,6 +511,9 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                     work, checks = costs[key]
                     charge = work + checker_weight * checks + attempts[key]
                     return (-Fraction(-priority[0], 1 + charge), attempts[key], *priority)
+                if allocation_policy == "pareto":
+                    return (layer_index[key], attempts[key], priority[0], priority[1],
+                            len(ranked[key][1]["nodes"]), key)
                 return priority
 
             budget.tick(len(remaining))
