@@ -1830,3 +1830,118 @@ execution claimed. Next: proof acquisition/retry across immutable
 project identities, measured adaptive strategy evaluation, shared
 budget refinement and concrete executable/semantic correspondence.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 028 — Ω-REC-009b2c: shared obligation acquisition and refinement
+
+Repository audit: PR #576 merged into main at
+39b6f68080d5ed013b285584fdaece7940d242b6 (13/13 observed workflows
+passed). PR #577 exact head 04594711a3ea3075d8d27e428d59d280473826a4
+passed all eight observed workflows, including dedicated run
+46576989045, but merged into its research parent after the parent
+had been integrated. All four relevant main file blobs matched
+the older #576 head, not #577. New branch based on current main,
+restoring verified #577 changes before extending them. No main
+mutation.
+
+Proposition: for finite families F_i and common independent
+acquisition assignment R, Covers(aggregateCaseFamily(fs), S ∪ R)
+iff every Covers(ResidualFamily(R,F_i), S). Lean candidate
+aggregate_case_residual_coverage follows from finite coverage
+and covers_residual. This is a fixed-model extensional theorem,
+not a concrete discovery refinement or completeness proof.
+
+Implementation: opt-in CaseResearch.step_refine first runs existing
+case steps while pending structural obligations or ready joins
+exist. At a stalled frontier, replay checked majors and branches,
+then rank independent obligations by shared singleton closures
+and branch occurrence. Obtain exact graphs from the internal
+aggregate diagnostic, validate profile/rendered-formula identity,
+and execute one step of the existing closed-goal ProofDiscovery
+Omega agenda without local assumptions. Only exact replayed,
+exportable kernel-checked root records enter durable acquisition
+rows. Unresolved/deferred acquisitions can be explicitly retried
+with retry_obligation; discovery refresh affects the shared exact
+closed-goal agenda, not theorem records. Case identity and old
+checkpoint schema remain unchanged.
+
+refinement_snapshot recomputes each leaf's model with acquired
+records as independent seeds. A model-closed leaf is re-proved
+under its original hypotheses with prove_with_records and explicit
+acquired record dependencies; only checked proof IDs enter the
+checkpoint. Retain prior checked nodes and recombine via existing
+major/left/right join. Withdrawal of a used acquisition invalidates
+dependent branches and final result by existing transitive replay.
+Acquisition rows are local single-writer scheduling metadata, not
+evidence; replay before use. No assumptions promoted to facts.
+Proof memory and discovery steps can commit before case metadata;
+restart can reuse checked records, not an atomic cross-agenda
+transaction. Conservative all-acquisition dependencies for refined
+leaves; failed modeled closure defers, not a refutation. No automatic
+quarantine recovery of acquired rows, learned cost, global fairness,
+or completeness guarantee. Per-stage limits not a shared kernel
+work/time bound. Terminal acquisition attempts require explicit retry.
+
+Three new test methods (simulated and pinned Lean lifecycle with
+shared reflexive obligation, restart, provenance and quarantine;
+simulated retry without checkpoint loss). One new Lean candidate,
+in addition to restored verified #577 candidate and three tests.
+Fresh exact-head CI pending; no local test execution claimed.
+Next: controlled source-derived comparison of acquisition policies,
+minimal acquisition dependencies and bounded retry/repair.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 029 — Ω-REC-009b2d: scoped acquisition dependency reduction
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #578 remains open/draft at exact head
+1b4fcfc1e6b0e106a61f6826dcdb8afd98b6f512. All thirteen observed
+workflows passed, including dedicated run 46578190556. Stack
+on verified head; main and parent PR remain unmodified.
+Integrate the stack in dependency order or retarget after parent
+merge; merging a child into an already integrated branch does
+not itself update main.
+
+Proposition: if each scoped family F_i is covered by a selection
+T_i contained in acquired pool R, the union U of the T_i is
+contained in R and covers every F_i. Lean candidate
+selected_case_union_coverage; abstract extensional coverage only.
+The union need not be globally cardinality-minimum.
+
+Implementation: opt-in step_refine(dependency_policy="delete",
+max_dependency_trials=16). Start with a checked branch composition,
+then call existing replay-gated minimize_records on the exact
+original conditional context. Accept only a freshly replayed
+incumbent with an ordered subset of its original acquisition pool;
+check final recipe arguments before updating the branch checkpoint.
+Zero trials preserves the original proof; bounded/deferred trials
+can retain a checked incumbent, while unusable incumbent defers.
+Ordinary case joins and project identity remain unchanged.
+Default "all" preserves existing conservative behavior. Persist
+selected IDs, before/after direct edge counts, trial count and
+optimization status in branch refinement history. Trial proofs may
+persist independently; no cross-agenda atomicity claim.
+
+Controlled comparison fixture: two distinct branch-local implication
+supports and one irrelevant acquired reflexive theorem, seeded
+with real term recipes into trusted local acquisition metadata.
+Compare identical pre-acquired pools, not autonomous acquisition
+order or source-derived benchmark. Expected direct acquisition
+edge counts across two branches: all=6, delete=2; extra deletion
+trials=0 vs 6. Regression checks withdrawal of irrelevant source
+invalidates conservative final proof but not reduced final proof;
+withdrawal of left retained source invalidates left and final, not
+right. Simulated comparison and zero-trial test, pinned Lean
+reduced-policy lifecycle. These are expected assertions until CI
+passes, not measured speedups. No claim of minimum transitive
+dependency set, optimal search, or mathematical necessity from
+failed trials. Global acquisition row replay still fails closed
+when an unused acquisition is withdrawn; final proof replay itself
+depends only on actual recorded dependencies. No automatic repair.
+
+One new Lean candidate and three regression methods. Fresh CI
+pending, no local execution claimed. Next: bounded quarantine repair
+and persistent invalidation of affected proof-tree nodes, followed
+by controlled source-derived acquisition-policy benchmarking.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

@@ -7,9 +7,10 @@ local single-writer scheduling state, not theorem evidence or authorization.
 import json
 
 from mathos.memory.context_gap_analysis import context_gaps
-from mathos.memory.contextual_composition import _forward_term
+from mathos.memory.contextual_composition import _forward_term, prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import subgraph
+from mathos.memory.contextual_minimization import minimize_records
+from mathos.memory.proof_discovery import ProofDiscovery, subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _digest, _id, _json
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError, ordered, sorted_sets
 
@@ -173,6 +174,10 @@ class CaseResearch:
           seq INTEGER PRIMARY KEY AUTOINCREMENT,
           project TEXT NOT NULL REFERENCES case_research_project(id),
           detail TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS case_research_acquisition(
+          project TEXT NOT NULL REFERENCES case_research_project(id),
+          obligation TEXT NOT NULL, graph TEXT NOT NULL, status TEXT NOT NULL,
+          proof TEXT, PRIMARY KEY(project,obligation));
         CREATE INDEX IF NOT EXISTS case_research_history
           ON case_research_attempt(project,seq);
         """)
@@ -407,7 +412,7 @@ class CaseResearch:
         except (ValueError,ReplayFailure):
             return report("deferred",reason="case_replay_or_candidate_unusable")
 
-    def _aggregate(self, state, contexts, budget, max_replays, max_diagnostics):
+    def _aggregate(self, state, contexts, budget, max_replays, max_diagnostics, acquired=()):
         tree = state["nodes"]
         leaves = [p for p, n in sorted(tree.items())
                   if n["status"] in ("pending", "unresolved")]
@@ -415,7 +420,7 @@ class CaseResearch:
             raise ResourceLimitError("case diagnostic count limit exceeded")
         # A checkpoint is not evidence. Recheck all omitted obligations,
         # including majors and checked joins, before reporting the residual.
-        checks = len(self.records) + sum(
+        checks = len(self.records) + len(acquired) + sum(
             int("major" in n) + int(n["status"] == "checked")
             for n in tree.values()) + int(state["final"] is not None)
         if checks > max_replays:
@@ -433,18 +438,22 @@ class CaseResearch:
         if state["final"] is not None:
             budget.tick()
             self.context._checked(state["final"], self.context._conditional)
-        families, formulas = {}, {}
+        families, formulas, graphs = {}, {}, {}
         for path in leaves:
             budget.tick()
             ctx, _ = contexts[path]
             gap = context_gaps(self.memory, ctx._hypotheses, ctx._conclusion,
                                profile=ctx.profile, limits=budget.limits,
-                               max_replays=max_replays)
+                               records=list(acquired), max_replays=max_replays)
+            if gap["unusable_records"]:
+                raise ValueError("acquired record unavailable in branch model")
             family = gap["remaining_independent_sets"]
             for row in family:
                 for leaf in row:
                     budget.tick()
-                    formula = gap["independent_obligations"][leaf]["formula"]
+                    entry = gap["independent_obligations"][leaf]
+                    formula = entry["formula"]
+                    graphs.setdefault(leaf, entry["graph"])
                     if formulas.setdefault(leaf, formula) != formula:
                         raise ValueError("case obligation identity collision")
             families[path] = family
@@ -454,6 +463,7 @@ class CaseResearch:
                 "project": self.project, "checkpoint": _digest(state),
                 "branch_statuses": {p: tree[p]["status"] for p in leaves},
                 "obligation_formulas": formulas,
+                "obligation_graphs": graphs, "acquired_records": list(acquired),
                 "model_status": ("MODEL_CLOSED_WITH_CONTEXT"
                                  if result["remaining_independent_sets"] == [[]]
                                  else "MODEL_ADDITIONAL_PROOFS")}
@@ -475,6 +485,199 @@ class CaseResearch:
         _, root = self._root(budget, max_replays)
         contexts = self._contexts(state, root, budget)
         return self._aggregate(state, contexts, budget, max_replays, max_diagnostics)
+
+    def _obligation_key(self, graph):
+        return "independent:formula:" + _digest({
+            "profile": self.context.profile,
+            "goal": _contract(self.context.profile, graph)["goal"]})
+
+    def _acquisition_rows(self, budget, max_replays):
+        rows, proofs = {}, []
+        for leaf, raw, status, proof in self.db.execute(
+                "SELECT obligation,graph,status,proof FROM case_research_acquisition "
+                "WHERE project=? ORDER BY obligation", (self.project,)):
+            budget.tick()
+            if len(rows) >= max_replays:
+                raise ResourceLimitError("case acquisition row limit exceeded")
+            graph = json.loads(raw)
+            budget.tick(len(graph["nodes"]))
+            if self._obligation_key(graph) != leaf or status not in (
+                    "active", "unresolved", "deferred", "checked"):
+                raise ValueError("invalid acquisition row")
+            if status == "checked":
+                _id(proof)
+                self.context._checked(proof, graph)
+                proofs.append(proof)
+            elif proof is not None:
+                raise ValueError("unchecked acquisition has proof pointer")
+            rows[leaf] = (graph, status, proof)
+        return rows, list(dict.fromkeys(proofs))
+
+    def _refinement_event(self, status, *, state=None, previous=None, **detail):
+        event = {"project": self.project, "goal": self.context.goal_id,
+                 "status": status, **detail}
+        with self.db:
+            if state is not None:
+                cur = self.db.execute("UPDATE case_research_project SET checkpoint=?,checksum=? "
+                                      "WHERE id=? AND checksum=?",
+                                      (_json(state), _digest(state), self.project, previous))
+                if cur.rowcount != 1:
+                    raise ValueError("case checkpoint changed concurrently")
+            self.db.execute("INSERT INTO case_research_attempt(project,detail) VALUES(?,?)",
+                            (self.project, _json(event)))
+        return event
+
+    def refinement_snapshot(self, *, limits=None, max_replays=1000, max_diagnostics=32):
+        """Read-only scoped residual under freshly replayed independent acquisitions."""
+        self._idle()
+        if any(type(x) is not int or x < 1 for x in (max_replays, max_diagnostics)):
+            raise ValueError("case diagnostic limits must be positive integers")
+        budget = Budget(Limits() if limits is None else limits)
+        state = self._state()
+        _, root = self._root(budget, max_replays)
+        contexts = self._contexts(state, root, budget)
+        rows, acquired = self._acquisition_rows(budget, max_replays)
+        result = self._aggregate(state, contexts, budget, max_replays, max_diagnostics, acquired)
+        return {**result, "acquisition_statuses": {k: v[1] for k, v in rows.items()}}
+
+    def step_refine(self, *, limits=None, max_replays=1000, max_diagnostics=32,
+                    dependency_policy="all", max_dependency_trials=16):
+        """One ordinary case action, closed-goal acquisition, or leaf refinement.
+
+        First exhaust pending structural work and ready joins. Independent
+        obligations are discovered without branch hypotheses. Acquisitions
+        never change the original project identity or scope. Checked branch
+        proofs use explicit theorem composition with replayed source IDs.
+        Optional deletion policy retains only a freshly replayed incumbent.
+        Failed deletion attempts do not establish necessity. The trial cap
+        bounds extra synthesis calls for this branch, not transitive replay.
+        Per-stage bounds are not a global kernel/time budget. Single writer.
+        """
+        self._idle()
+        if dependency_policy not in ("all", "delete"):
+            raise ValueError("unknown case dependency policy")
+        if type(max_dependency_trials) is not int or max_dependency_trials < 0:
+            raise ValueError("dependency trial cap must be a nonnegative integer")
+        if any(type(x) is not int or x < 1 for x in (max_replays, max_diagnostics)):
+            raise ValueError("case diagnostic limits must be positive integers")
+        limits = Limits() if limits is None else limits
+        budget = Budget(limits)
+        state = self._state()
+        tree = state["nodes"]
+        if (state["final"] is not None or tree[""]["status"] == "checked"
+                or any(n["status"] == "pending" for n in tree.values())
+                or any(n["status"] == "split" and all(
+                    tree[p+s]["status"] == "checked" for s in ("L", "R"))
+                       for p, n in tree.items())):
+            return self.step(limits=limits, max_replays=max_replays)
+        try:
+            _, root = self._root(budget, max_replays)
+            contexts = self._contexts(state, root, budget)
+            rows, acquired = self._acquisition_rows(budget, max_replays)
+            report = self._aggregate(state, contexts, budget, max_replays,
+                                     max_diagnostics, acquired)
+            # A model-closed leaf is only a candidate; re-prove its original
+            # conditional goal with explicit independent record dependencies.
+            if acquired:
+                for path in report["branch_priority"]:
+                    if report["branch_families"][path] != [[]]:
+                        continue
+                    ctx, _ = contexts[path]
+                    result = prove_with_records(ctx, acquired, limits=limits,
+                                                max_replays=max_replays)
+                    if result["status"] != "kernel_checked":
+                        return self._refinement_event("deferred", path=path,
+                                                     reason="modeled_leaf_not_checked")
+                    rid = result["proof"]
+                    selected = list(acquired)
+                    optimization = {"optimization_status": "not_requested",
+                                    "trials": [], "minimality_certification": "NOT_CERTIFIED"}
+                    if dependency_policy == "delete":
+                        optimization = minimize_records(
+                            ctx, rid, limits=limits, max_trials=max_dependency_trials,
+                            max_replays=max_replays)
+                        if optimization["status"] != "kernel_checked":
+                            return self._refinement_event("deferred", path=path,
+                                                         reason="dependency_incumbent_unusable")
+                        rid = optimization["proof"]
+                        selected = optimization["selected_records"]
+                        if (optimization["original_records"] != acquired
+                                or selected != [r for r in acquired if r in selected]):
+                            raise ValueError("invalid optimized acquisition subset")
+                    item = ctx._checked(rid, ctx._conditional)
+                    recipe = item["record"]["recipe"]
+                    if selected:
+                        if recipe["kind"] != "apply" or recipe["arguments"] != selected:
+                            raise ValueError("refinement dependency mismatch")
+                    elif recipe["kind"] != "term" or item["record"]["dependencies"]:
+                        raise ValueError("empty acquisition selection must be independent")
+                    previous = _digest(state)
+                    tree[path].update(status="checked", proof=rid)
+                    return self._refinement_event(
+                        "branch_refined", state=state, previous=previous, path=path,
+                        proof=rid, acquired_records=acquired, selected_records=selected,
+                        dependency_policy=dependency_policy,
+                        direct_count_before=len(acquired), direct_count_after=len(selected),
+                        optimization_status=optimization["optimization_status"],
+                        dependency_trials=len(optimization["trials"]),
+                        minimality_certification="NOT_CERTIFIED")
+            # Prefer shared singleton closures, then branch occurrence count.
+            # Failed agendas are skipped until an explicit retry.
+            for impact in report["obligation_impacts"]:
+                leaf = impact["obligation"]
+                if leaf in rows and rows[leaf][1] != "active":
+                    continue
+                graph = rows[leaf][0] if leaf in rows else report["obligation_graphs"][leaf]
+                if self._obligation_key(graph) != leaf:
+                    raise ValueError("independent obligation identity mismatch")
+                if leaf not in rows and len(rows) >= max_replays:
+                    raise ResourceLimitError("case acquisition row limit exceeded")
+                # Existing durable closed-goal agenda; no scoped assumptions.
+                plan = ProofDiscovery(self.memory, graph, profile=self.context.profile)
+                event = plan.step_omega(limits=limits, max_replays=max_replays)
+                outcome, proof = event["status"], None
+                status = "active"
+                if outcome in ("proved", "proved_goal") and event["goal"] == plan.root:
+                    proof = event["proof"]
+                    self.context._checked(proof, graph)
+                    status = "checked"
+                elif outcome in ("unresolved", "deferred"):
+                    status = outcome
+                with self.db:
+                    self.db.execute("INSERT INTO case_research_acquisition VALUES(?,?,?,?,?) "
+                                    "ON CONFLICT(project,obligation) DO UPDATE SET "
+                                    "status=excluded.status,proof=excluded.proof",
+                                    (self.project, leaf, _json(graph), status, proof))
+                return self._refinement_event(
+                    "obligation_acquired" if proof is not None else "acquisition_attempted",
+                    obligation=leaf, acquisition_status=status, discovery_status=outcome,
+                    proof=proof)
+            return self._refinement_event("unresolved", reason="no_available_acquisition")
+        except ResourceLimitError:
+            return self._refinement_event("deferred", reason="resource_limit")
+        except (ValueError, ReplayFailure):
+            return self._refinement_event("deferred", reason="acquisition_or_replay_unusable")
+
+    def retry_obligation(self, obligation):
+        """Refresh an exhausted/deferred closed-goal agenda, preserving case tree.
+
+        Discovery agendas are shared by exact closed goal in this database.
+        Refresh resets that goal's discovery search, not theorem records.
+        """
+        self._idle()
+        row = self.db.execute("SELECT graph,status FROM case_research_acquisition "
+                              "WHERE project=? AND obligation=?",
+                              (self.project, obligation)).fetchone()
+        if row is None or row[1] not in ("unresolved", "deferred"):
+            raise ValueError("only unresolved or deferred acquisitions are retryable")
+        graph = json.loads(row[0])
+        if self._obligation_key(graph) != obligation:
+            raise ValueError("invalid acquisition identity")
+        ProofDiscovery(self.memory, graph, profile=self.context.profile).refresh()
+        with self.db:
+            self.db.execute("UPDATE case_research_acquisition SET status='active',proof=NULL "
+                            "WHERE project=? AND obligation=?", (self.project, obligation))
+        return self._refinement_event("acquisition_retried", obligation=obligation)
 
     def gap_snapshot(self,path="",*,limits=None,max_replays=1000):
         """Read-only diagnostics for one exact scoped node, not proof evidence."""

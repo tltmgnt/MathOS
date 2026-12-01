@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 from mathos.memory.case_research import CaseResearch, aggregate_completion_families
 from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json
+from mathos.memory.proof_discovery import primitive
 from mathos.memory.universal_ir import obligation
 from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import eq,rule,TRUE
@@ -177,6 +178,161 @@ class CaseResearchTests(unittest.TestCase):
                 self.assertIsNone(agenda._state()["final"])
             finally:
                 mem.close()
+
+    def _shared_refinement_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory)/"shared.sqlite"
+            a, b, c = (eq(n) for n in (1, 2, 3))
+            hypotheses = [binary("or", a, b)]
+            mem = TheoremMemory(db)
+            try:
+                agenda = CaseResearch(ContextualDiscovery(mem, hypotheses, c))
+                for expected in ("split", "branch_unresolved", "branch_unresolved"):
+                    event = agenda.step_refine()
+                    self.assertEqual(event["status"], expected, event)
+                before = agenda._state()
+                snapshot = agenda.refinement_snapshot()
+                impact = snapshot["obligation_impacts"][0]
+                self.assertEqual(impact["singleton_closes"], ["L", "R"])
+                event = agenda.step_refine()
+                self.assertEqual(event["status"], "obligation_acquired", event)
+                acquired = event["proof"]
+                self.assertEqual(agenda._state(), before)
+                project = agenda.project
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                agenda = CaseResearch(ContextualDiscovery(mem, hypotheses, c))
+                self.assertEqual(agenda.project, project)
+                self.assertEqual(agenda._state(), before)
+                dump = list(mem.db.iterdump())
+                snapshot = agenda.refinement_snapshot()
+                self.assertEqual(snapshot["remaining_independent_sets"], [[]])
+                self.assertEqual(snapshot["acquired_records"], [acquired])
+                self.assertEqual(list(mem.db.iterdump()), dump)
+                for path in ("L", "R"):
+                    event = agenda.step_refine()
+                    self.assertEqual((event["status"], event["path"]),
+                                     ("branch_refined", path), event)
+                    self.assertIn(acquired, mem.replay(event["proof"])["record"]["dependencies"])
+                self.assertEqual(agenda.step_refine()["status"], "joined")
+                final = agenda.step_refine()
+                self.assertEqual(final["status"], "kernel_checked", final)
+                mem.quarantine(acquired, "withdraw shared source")
+                with self.assertRaises((ValueError, ReplayFailure)):
+                    agenda.refinement_snapshot()
+                self.assertEqual(agenda.step_refine()["status"], "deferred")
+                with self.assertRaises(ValueError):
+                    mem.replay(final["proof"])
+            finally:
+                mem.close()
+
+    def test_simulated_shared_acquisition_restart_and_quarantine(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._shared_refinement_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_shared_acquisition_restart_and_quarantine(self):
+        self._shared_refinement_lifecycle()
+
+    def test_acquisition_retry_preserves_case_checkpoint(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            mem = TheoremMemory(":memory:")
+            try:
+                a, b, c = (eq(n) for n in (1, 2, 3))
+                agenda = CaseResearch(ContextualDiscovery(mem, [binary("or", a, b)], c))
+                for _ in range(3):
+                    agenda.step_refine()
+                before = agenda._state()
+                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                           return_value={"status": "deferred"}):
+                    event = agenda.step_refine()
+                self.assertEqual(event["acquisition_status"], "deferred")
+                leaf = event["obligation"]
+                self.assertEqual(agenda._state(), before)
+                self.assertEqual(agenda.retry_obligation(leaf)["status"], "acquisition_retried")
+                self.assertEqual(agenda._state(), before)
+                self.assertEqual(agenda.refinement_snapshot()["acquisition_statuses"][leaf], "active")
+                self.assertEqual(agenda.step_refine()["status"], "obligation_acquired")
+                with self.assertRaises(ValueError):
+                    agenda.retry_obligation(leaf)
+            finally:
+                mem.close()
+
+    def _dependency_comparison(self, policy, trials=16):
+        # Controlled pre-acquired pool: two distinct branch supports and
+        # one irrelevant independent result. Not an acquisition-order benchmark.
+        mem = TheoremMemory(":memory:")
+        try:
+            p, r, c, noise = (eq(n) for n in (11, 12, 13, 99))
+            major = binary("or", binary("arrow", p, c), binary("arrow", r, c))
+            agenda = CaseResearch(ContextualDiscovery(mem, [major], c))
+            for expected in ("split", "branch_unresolved", "branch_unresolved"):
+                event = agenda.step_refine()
+                self.assertEqual(event["status"], expected, event)
+            sources = []
+            for graph in (p, r, noise):
+                term = primitive(graph, agenda.context.profile)
+                rid = mem.admit(graph, {"kind": "term", "term": term},
+                                profile=agenda.context.profile)
+                agenda.context._checked(rid, graph)
+                sources.append(rid)
+                with mem.db:
+                    mem.db.execute("INSERT INTO case_research_acquisition VALUES(?,?,?,?,?)",
+                                   (agenda.project, agenda._obligation_key(graph),
+                                    _json(graph), "checked", rid))
+            before = agenda._state()
+            events = []
+            for path in ("L", "R"):
+                event = agenda.step_refine(dependency_policy=policy,
+                                           max_dependency_trials=trials)
+                self.assertEqual((event["status"], event["path"]),
+                                 ("branch_refined", path), event)
+                self.assertEqual(event["direct_count_before"], 3)
+                self.assertEqual(event["minimality_certification"], "NOT_CERTIFIED")
+                events.append(event)
+            self.assertEqual(before["nodes"][""]["major_proof"],
+                             agenda._state()["nodes"][""]["major_proof"])
+            self.assertEqual(agenda.step_refine()["status"], "joined")
+            final = agenda.step_refine()
+            self.assertEqual(final["status"], "kernel_checked", final)
+            reduced = policy == "delete" and trials >= 3
+            if reduced:
+                self.assertEqual(events[0]["selected_records"], [sources[0]])
+                self.assertEqual(events[1]["selected_records"], [sources[1]])
+            else:
+                self.assertEqual([e["direct_count_after"] for e in events], [3, 3])
+            mem.quarantine(sources[2], "withdraw irrelevant acquired source")
+            if reduced:
+                self.assertEqual(mem.replay(final["proof"])["evidence"]["id"],
+                                 agenda.context.goal_id)
+                mem.quarantine(sources[0], "withdraw left source")
+                with self.assertRaises(ValueError):
+                    mem.replay(events[0]["proof"])
+                self.assertIsNotNone(mem.replay(events[1]["proof"])["term"])
+                with self.assertRaises(ValueError):
+                    mem.replay(final["proof"])
+            else:
+                with self.assertRaises(ValueError):
+                    mem.replay(final["proof"])
+            return (sum(e["direct_count_after"] for e in events),
+                    sum(e["dependency_trials"] for e in events))
+        finally:
+            mem.close()
+
+    def test_simulated_dependency_policy_comparison(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self.assertEqual(self._dependency_comparison("all"), (6, 0))
+            self.assertEqual(self._dependency_comparison("delete"), (2, 6))
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_minimized_branch_dependencies(self):
+        self.assertEqual(self._dependency_comparison("delete"), (2, 6))
+
+    def test_dependency_trial_limit_retains_checked_incumbent(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self.assertEqual(self._dependency_comparison("delete", trials=0), (6, 0))
 
 if __name__=="__main__":
     unittest.main()

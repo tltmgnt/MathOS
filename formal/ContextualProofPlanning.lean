@@ -462,6 +462,37 @@ theorem aggregate_case_coverage {α : Type}
     · intro all
       exact ⟨all F (by simp), fun G h => all G (List.mem_cons.mpr (Or.inr h))⟩
 
+/- A common independent acquisition assignment refines each scoped
+   family separately. This is extensional coverage, not a claim that
+   the executable discovery process succeeds or is complete. -/
+theorem aggregate_case_residual_coverage {α : Type}
+    (fs : List ((α → Prop) → Prop)) (R s : α → Prop) :
+    Covers (aggregateCaseFamily fs) (fun a => s a ∨ R a) ↔
+      ∀ F ∈ fs, Covers (ResidualFamily R F) s := by
+  rw [aggregate_case_coverage]
+  constructor
+  · intro all F h
+    exact (covers_residual R F s).mpr (all F h)
+  · intro all F h
+    exact (covers_residual R F s).mp (all F h)
+
+/- A branch-specific sufficient selection need not use the whole pool.
+   The union of such selections stays within the pool and covers every
+   branch. This does not establish the minimum size of the union. -/
+theorem selected_case_union_coverage {α ι : Type}
+    (F : ι → (α → Prop) → Prop) (T : ι → α → Prop) (R : α → Prop)
+    (inside : ∀ i, Included (T i) R)
+    (sufficient : ∀ i, Covers (F i) (T i)) :
+    Included (fun a => ∃ i, T i a) R ∧
+      ∀ i, Covers (F i) (fun a => ∃ j, T j a) := by
+  constructor
+  · intro a ha
+    rcases ha with ⟨i, hi⟩
+    exact inside i a hi
+  · intro i
+    rcases sufficient i with ⟨p, hp, hs⟩
+    exact ⟨p, hp, fun a ha => ⟨i, hs a ha⟩⟩
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -516,3 +547,7 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.case_obligation_coverage
 
 #print axioms ContextualProofPlanning.aggregate_case_coverage
+
+#print axioms ContextualProofPlanning.aggregate_case_residual_coverage
+
+#print axioms ContextualProofPlanning.selected_case_union_coverage
