@@ -19,15 +19,15 @@ def poly(*terms):
 
 OSC = vector_field(2, [poly(((0,1),1)), poly(((1,0),-1))])
 ENERGY = poly(((2,0),1), ((0,2),1))
-NONLINEAR = vector_field(2, [poly(((0,0),1)), poly(((1,0),2))])
-SHEAR_INTEGRAL = poly(((2,0),1), ((0,1),-1))
+NONLINEAR = vector_field(2, [poly(((0,0),1)), poly(((2,0),3))])
+SHEAR_INTEGRAL = poly(((3,0),1), ((0,1),-1))
 
 
 class ContinuousInvariantTests(unittest.TestCase):
     def test_exact_derivative_and_binding(self):
         self.assertEqual(lie_derivative(OSC, ENERGY), [])
         self.assertEqual(lie_derivative(OSC, poly(((1,0),1))), poly(((0,1),1)))
-        self.assertEqual(lie_derivative(NONLINEAR, SHEAR_INTEGRAL), [])
+        self.assertEqual(lie_derivative(NONLINEAR, SHEAR_INTEGRAL, 9), [])
         self.assertEqual(lie_derivative(OSC, poly(((0,0),3))), [])
         self.assertEqual(lie_derivative(OSC, []), [])
         item = candidate(OSC, ENERGY)
@@ -78,13 +78,13 @@ class ContinuousInvariantTests(unittest.TestCase):
     def test_nonlinear_rational_and_negative_controls(self):
         m = TheoremMemory(":memory:")
         try:
-            for field, expected in [
+            for field, expected, steps in [
                 (NONLINEAR, SHEAR_INTEGRAL),
                 (vector_field(2, [poly(((0,1),Fraction(1,2))), poly(((1,0),-2))]),
-                 poly(((2,0),4), ((0,2),1))),
+                 poly(((2,0),4), ((0,2),1)), 5),
             ]:
                 r = ContinuousInvariantResearch(m, field)
-                for _ in range(5):
+                for _ in range(steps):
                     result = r.step(work_cap=10000)
                 self.assertEqual(result["status"], "candidate")
                 self.assertEqual(result["candidate"]["polynomial"], expected)
