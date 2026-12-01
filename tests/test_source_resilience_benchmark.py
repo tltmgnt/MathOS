@@ -342,5 +342,26 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             transfer(dict(reference, status="incomplete"))
 
+    def test_resilience_baseline_independent_of_python_hash_seed(self):
+        import subprocess
+        import sys
+        script = """
+from unittest.mock import patch
+import json
+from mathos.memory.universal_ir import obligation
+from scripts.source_resilience_benchmark import run
+with patch("mathos.memory.general_theorem.check",
+           side_effect=lambda goal, **kwargs: {**obligation(goal), "status": "kernel_checked"}):
+    report = run(cases=("or_comm_forward", "nat_add_identities"), check_cap=1)
+print(json.dumps([c["manifest_id"] for c in report["cases"]]))
+"""
+        outputs = []
+        for seed in ("0", "42"):
+            env = dict(os.environ, PYTHONHASHSEED=seed)
+            outputs.append(json.loads(subprocess.check_output(
+                [sys.executable, "-c", script], env=env, text=True, timeout=60)))
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertNotEqual(outputs[0][0], outputs[0][1])
+
 if __name__ == "__main__":
     unittest.main()
