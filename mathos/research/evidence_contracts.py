@@ -9,7 +9,7 @@ import json
 import re
 
 from mathos.memory.theorem_memory import _contract, _digest, _json, ReplayFailure
-from mathos.proof_analysis.research_cost import limit_discovery_cost, charge_work
+from mathos.proof_analysis.research_cost import limit_discovery_cost, charge_work, charge_check
 from mathos.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import domain_router
 
@@ -73,6 +73,8 @@ def evidence(packet, candidate):
     validate_claim(packet)
     if packet["kind"]=="theorem":
         _id(candidate)
+    else:
+        candidate=domain_router._data(candidate)
     return _seal({"version":"mathos-evidence/v1","claim":packet["id"],
                   "kind":packet["kind"],"candidate":candidate})
 
@@ -130,6 +132,7 @@ def replay(packet,item,*,memory=None,work_cap,check_cap):
                              "exact theorem replay mismatch")
                     result=_result(packet,item,"proved","kernel_checked",expected["id"])
             else:
+                charge_check()
                 checked=domain_router.verify(packet["target"],item["candidate"])
                 if checked is None:
                     result=_result(packet,item,"rejected","none",None)
