@@ -1052,5 +1052,70 @@ class KernelOperatorTraceTests(unittest.TestCase):
         self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class ComposedOperatorTraceTests(unittest.TestCase):
+    def _lifecycle(self,mathlib_root):
+        from mathos.research.kernel_operator_trace import KernelTraceResearch,obligation_count
+        from mathos.research.composed_operator_trace import compose_trace,bundle_graph
+        from mathos.memory.kernel_composition import translate
+        from mathos.memory.theorem_memory import MATHLIB_PROFILE
+        from mathos.memory.mathlib_adapter import contract
+        m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
+        try:
+            p,c,op,trace=KernelOperatorTraceTests()._inputs(m)
+            research=KernelTraceResearch(m,p,c,op,trace)
+            self.assertEqual(compose_trace(research,work_cap=100000,check_cap=10)["status"],
+                             "deferred")
+            count=obligation_count(trace)
+            for _ in range(count):
+                report=research.advance(work_cap=100000,check_cap=2)
+                self.assertEqual(report["result"]["status"],"obligation_checked",report)
+            ids=research.snapshot()["records"]
+            distinct=len(set(ids))
+            graph=bundle_graph([research._goal(i)["graph"] for i in range(count)])
+            # Allow admission, but not the second full dependency replay.
+            report=compose_trace(research,work_cap=100000,check_cap=distinct+1)
+            self.assertEqual(report["status"],"deferred",report)
+            records=list(m.exact_candidates(graph,profile=MATHLIB_PROFILE))
+            self.assertEqual(len(records),1)
+            proof=compose_trace(research,work_cap=100000,check_cap=distinct+1)
+            self.assertEqual(proof["status"],"kernel_checked_bundle",proof)
+            self.assertEqual(proof["proof"],records[0])
+            self.assertEqual(proof["goal"],contract(graph)["id"])
+            item=m.replay(proof["proof"])
+            self.assertEqual(item["record"]["dependencies"],list(dict.fromkeys(ids)))
+            self.assertEqual(item["record"]["graph"],graph)
+            recipe=item["record"]["recipe"]
+            inputs=[{"id":rid,"body":m._load(rid)} for rid in dict.fromkeys(ids)]
+            rendered=translate(graph,recipe,inputs)
+            self.assertIn("And.intro",rendered)
+            wrong=bundle_graph([research._goal(i)["graph"] for i in reversed(range(count))])
+            with self.assertRaises(ValueError):
+                translate(wrong,recipe,inputs)
+            m.quarantine(ids[0],"withdraw trace dependency")
+            self.assertNotEqual(compose_trace(research,work_cap=100000,check_cap=distinct+1)
+                                ["status"],"kernel_checked_bundle")
+        finally:
+            m.close()
+
+    def test_simulated_composed_trace(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            # Exercise the real data-only composition renderer even with
+            # a simulated kernel backend.
+            if kwargs.get("composition") is not None:
+                from mathos.memory.kernel_composition import translate
+                c=kwargs["composition"]
+                translate(graph,c["recipe"],c["records"])
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_composed_trace(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
