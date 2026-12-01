@@ -525,5 +525,123 @@ class MixedInvariantResearchTests(unittest.TestCase):
         self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class OperatorAlgebraResearchTests(unittest.TestCase):
+    def _problem(self):
+        from mathos.research.operator_algebra import signed_polynomial
+        return signed_polynomial(2,[([1,0],1),([0,1],-1)])
+
+    def test_signed_relations_and_nonmonomial_dependency(self):
+        from mathos.research.operator_algebra import (
+            OperatorAlgebraResearch, signed_polynomial, verify_relation,
+        )
+        m=TheoremMemory(":memory:")
+        try:
+            problem=self._problem()
+            p=OperatorAlgebraResearch(m,problem)
+            r=p.advance(work_cap=100000,check_cap=0,mode="discover")
+            self.assertEqual(r["result"]["status"],"phase_exhausted",r)
+            self.assertEqual(r["rank"],2)
+            self.assertEqual(r["frontier"],0)
+            self.assertEqual(len(r["relations"]),2)
+            operators=[e["candidate"]["operator"] for e in r["relations"]]
+            self.assertIn([[[0,1],"1"],[[1,0],"1"]],operators)
+            self.assertIn([[[0,2],"1"]],operators)
+            for entry in r["relations"]:
+                c=entry["candidate"]
+                self.assertTrue(verify_relation(problem,c))
+                self.assertFalse(verify_relation(problem,{**c,"problem":"wrong"}))
+                self.assertFalse(verify_relation(problem,{**c,"operator":[[[1,0],"1"]]}))
+            c=r["relations"][0]["candidate"]
+            self.assertFalse(verify_relation(problem,{**c,"operator":[[[0,1],"2"],[[1,0],"2"]]}))
+            # The zero polynomial is annihilated even by the identity operator.
+            zero=signed_polynomial(2,[([1,0],7),([1,0],-7)])
+            z=OperatorAlgebraResearch(m,zero).advance(work_cap=10000,check_cap=0,mode="discover")
+            self.assertEqual(z["rank"],0)
+            self.assertEqual(z["relations"][0]["candidate"]["operator"],[[[0,0],"1"]])
+            self.assertTrue(verify_relation(zero,z["relations"][0]["candidate"]))
+            # Signed coefficient cancellation is not a support-only test.
+            quadratic=signed_polynomial(2,[([2,0],1),([0,2],-1)])
+            q=OperatorAlgebraResearch(m,quadratic).advance(work_cap=100000,check_cap=0,mode="discover")
+            self.assertEqual(q["result"]["status"],"phase_exhausted",q)
+            self.assertEqual(q["rank"],4)
+            self.assertTrue(all(verify_relation(quadratic,e["candidate"]) for e in q["relations"]))
+            self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+        finally:
+            m.close()
+
+    def _lifecycle(self,mathlib_root):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from mathos.research.operator_algebra import OperatorAlgebraResearch, relation_graph
+        from mathos.memory.mathlib_adapter import contract
+        problem=self._problem()
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/"operators.sqlite"
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                p=OperatorAlgebraResearch(m,problem)
+                r=p.advance(work_cap=1,check_cap=0,mode="discover")
+                self.assertEqual(r["steps"],0)
+                self.assertEqual(r["result"]["status"],"deferred")
+                r=p.advance(work_cap=5,check_cap=0,mode="discover")
+                self.assertEqual(r["steps"],1,r)
+                self.assertEqual(r["rank"],1)
+                self.assertEqual(r["result"]["status"],"deferred")
+                saved=p.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                p=OperatorAlgebraResearch(m,problem)
+                self.assertEqual(p.snapshot(),saved)
+                r=p.advance(work_cap=100000,check_cap=0,mode="discover")
+                self.assertEqual(len(r["relations"]),2)
+                self.assertEqual(r["verified_history"],0)
+                self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+                r=p.advance(work_cap=100000,check_cap=1,mode="verify")
+                self.assertEqual(r["result"]["status"],"deferred",r)
+                self.assertEqual(r["verified_history"],0)
+                self.assertIsNotNone(r["relations"][0]["proof"])
+                saved=p.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                p=OperatorAlgebraResearch(m,problem)
+                self.assertEqual(p.snapshot(),saved)
+                r=p.advance(work_cap=100000,check_cap=1,mode="verify")
+                self.assertEqual(r["result"]["status"],"kernel_checked",r)
+                r=p.advance(work_cap=100000,check_cap=2,mode="verify")
+                self.assertEqual(r["result"]["status"],"kernel_checked",r)
+                self.assertEqual(r["verified_history"],2)
+                for entry in r["relations"]:
+                    goal=relation_graph(problem,entry["candidate"])
+                    item=m.replay(entry["proof"])
+                    self.assertEqual(item["record"]["graph"],goal)
+                    self.assertEqual(item["evidence"]["id"],contract(goal)["id"])
+                    self.assertEqual(item["record"]["dependencies"],[])
+                    self.assertEqual(p.replay(entry["candidate"],work_cap=100000,check_cap=1)
+                                     ["status"],"kernel_checked")
+                entry=r["relations"][0]
+                m.quarantine(entry["proof"],"withdraw operator relation")
+                self.assertNotEqual(p.replay(entry["candidate"],work_cap=100000,check_cap=1)
+                                    ["status"],"kernel_checked")
+            finally:
+                m.close()
+
+    def test_simulated_operator_restart(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_operator_restart(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
