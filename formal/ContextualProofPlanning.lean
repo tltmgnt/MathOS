@@ -533,6 +533,26 @@ theorem disjoint_support_single_withdrawal {α : Type}
     subst a
     exact hw ha
 
+/- A portfolio is disabled exactly when withdrawal intersects every
+   available support. Classical extensional duality, not a claim that
+   any concrete proof enumeration is complete. -/
+theorem portfolio_withdrawal_duality {α : Type}
+    (F : (α → Prop) → Prop) (S W : α → Prop) :
+    (¬ Covers F (fun a => S a ∧ ¬ W a)) ↔
+      ∀ p, F p → Included p S → ∃ a, p a ∧ W a := by
+  classical
+  constructor
+  · intro blocked p hp hs
+    by_contra h
+    apply blocked
+    refine ⟨p, hp, ?_⟩
+    intro a ha
+    exact ⟨hs a ha, fun hw => h ⟨a, ha, hw⟩⟩
+  · intro hit covered
+    rcases covered with ⟨p, hp, hs⟩
+    obtain ⟨a, ha, hw⟩ := hit p hp (fun b hb => (hs b hb).1)
+    exact (hs a ha).2 hw
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -595,3 +615,5 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.aggregate_case_withdrawal_coverage
 
 #print axioms ContextualProofPlanning.disjoint_support_single_withdrawal
+
+#print axioms ContextualProofPlanning.portfolio_withdrawal_duality
