@@ -1945,3 +1945,96 @@ pending, no local execution claimed. Next: bounded quarantine repair
 and persistent invalidation of affected proof-tree nodes, followed
 by controlled source-derived acquisition-policy benchmarking.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 030 — Ω-REC-009b2e: bounded quarantine reconciliation
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #580 integration CI was still running. PR #578 independently
+restores the aggregate changes and adds shared acquisition; all
+13 observed workflows passed. PR #579 stacks on #578; exact head
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8 passed all eight observed
+workflows, including dedicated run 46578860776. Stack on that
+verified head; do not merge overlapping integration paths blindly.
+
+Proposition: the union of selected dependency sets meets quarantine
+iff some selected branch dependency meets quarantine. Lean candidate
+selected_case_union_quarantine is abstract set logic, not a proof of
+the concrete traversal or evidence validity.
+
+Explicit CaseResearch.repair_quarantine traverses record bodies using
+the existing validated load operation, looking for explicit quarantine
+in transitive dependencies. Freshly replay retained acquisition,
+major, branch and final pointers. Unexplained replay errors or budget
+exhaustion defer without changing checkpoint or acquisition rows.
+Immutable selected source quarantine blocks the original project;
+changing its identity is outside this operation. Reopen an affected
+checked leaf as unresolved; demote an affected join to split.
+An invalid major conservatively discards its scheduling descendants
+and reopens the split as pending; theorem records are not deleted.
+Clear stale final pointers. Invalid acquired rows become deferred
+with no proof pointer, eligible for existing explicit retry. Retain
+unaffected sibling records and final proof if still valid.
+
+Checkpoint checksum compare-and-update, acquisition pointer checks
+and repair event commit in one local single-writer transaction.
+No automatic unquarantine, theorem admission or replacement proof.
+Bound explicit dependency visits, top-level checks and modeled work;
+not a global transitive replay or kernel time/memory cap. Repair
+cannot guarantee reacquisition of a distinct valid theorem recipe
+and cannot recover from unexplained corruption. No automatic
+scheduling or new project migration.
+
+Three simulated regression methods: unused and transitive source
+withdrawal with sibling retention, restart, explicit retry, idempotence
+and atomic resource deferral; invalid major subtree collapse with
+records preserved; immutable source blocking and unexplained replay
+failure. One abstract Lean candidate. Fresh exact-head CI pending;
+no local execution claimed. Next: source-derived acquisition-policy
+benchmark and recovery evaluation under controlled withdrawal, with
+concrete refinement and shared resource accounting still open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 031 — Ω-REC-009b2f: paired case acquisition and recovery benchmark
+
+Main observed at 39b6f68080d5ed013b285584fdaece7940d242b6.
+PR #581 remains open at 9f15f0f73879ea30e5f8d9117d98b3bfdf4dfe65.
+Seven of eight observed workflows passed at branch creation; dedicated
+recursive TGA run 46579720886 remained in progress. Stack provisionally
+on that exact head, not a claim that its repair is already verified.
+PR #578 restores #577 independently; reconcile overlapping #580 before
+integrating the research stack. Main unchanged.
+
+New scripts/case_recovery_benchmark.py compares all versus delete
+dependency policies in two modes: identical initial theorem libraries
+with autonomous acquisition, and identical preacquired pools to isolate
+dependency selection. Concrete Nat.add_zero and Nat.zero_add instances
+reuse existing pinned Lean source metadata and exact kernel admission.
+The case split and target False are authored scaffolding; this is a
+single controlled source-derived fixture, not a held-out theorem corpus.
+Each arm starts on a fingerprint-checked SQLite clone. The same
+predeclared record is quarantined after the first search in each arm.
+Recovery applies explicit repair, retries invalid acquisition rows once,
+and continues bounded case refinement; no automatic unquarantine.
+
+Each arm receives equal independent phase allowances for actual checker
+invocations, instrumented Budget.tick work and refinement steps.
+Library setup is outside allowances. Final credit requires extra exact
+replay inside the phase budget. Report acquisitions, refinements, direct
+acquisition edges, deletion trials, resource denials and identical
+surviving leaf pointers after fresh repair replay. Recovery success
+requires credited success in both phases; a failed replay may reflect
+budget exhaustion. No wall-time/kernel inference or global optimality
+claim. No new proof admission path or mathematical theorem candidate.
+
+Two simulated contract regressions (paired preacquired expected direct
+edges 4 versus 2, retained right leaf after withdrawal only with deletion;
+tiny-budget library mode no credited proof) and one actual pinned-kernel
+source replay method. Separate CI job runs both modes with the pinned
+kernel, 192 checker calls and 32 steps per phase, retaining JSON
+observations. Fresh CI and measured results pending; no local execution
+or empirical superiority claim. Next: audit paired observations, expand
+fixed source-derived cases with alternative valid replacement routes
+and freeze calibration/held-out policy split before adaptive selection.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
