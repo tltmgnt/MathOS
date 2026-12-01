@@ -108,8 +108,10 @@ class LyapunovTests(unittest.TestCase):
             self.assertIsNone(result["certificate"])
             self.assertEqual(r.step(work_cap=10000)["tested"],2)
             # Explicit non-diagonal positive V is accepted independently of synthesis.
-            item=certificate(zero,poly(((2,),2)),[sq(1,poly(((1,),1)))],[])
-            self.assertEqual(verify(zero,item,work_cap=10000)["status"],"lyapunov_checked")
+            zero2=vector_field(2,[[],[]])
+            mixed=poly(((2,0),2),((0,2),2),((1,1),2))
+            item=certificate(zero2,mixed,[sq(1,poly(((1,0),1),((0,1),1)))],[])
+            self.assertEqual(verify(zero2,item,work_cap=10000)["status"],"lyapunov_checked")
         finally:
             m.close()
 
