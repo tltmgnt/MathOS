@@ -321,6 +321,24 @@
           "reference": "docs/portfolio/DIFFERENTIAL_RELATIONS.md",
           "source_sha": "61d774389c5b56b023b7f0f831c7e6c98c8d90c2",
           "scope": "Constant-coefficient operator fragment, trajectory interpretation and assurance limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lyapunov_synthesis.py",
+          "source_sha": "ef4eaa8e3a4ed43e918555f7e3f1254ec31ca7ba",
+          "scope": "General rational polynomial vector field SOS verification and bounded persistent Lyapunov synthesis."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lyapunov_synthesis.py",
+          "source_sha": "38d43f8e447a348f441f5afd648c923a0ffb27f6",
+          "scope": "Nonlinear, coupled, quartic, exhaustion, restart, tamper and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LYAPUNOV_SYNTHESIS.md",
+          "source_sha": "21b120ffe507f2e1e0f8714a83ab12747f0db8c4",
+          "scope": "Lyapunov certificate normalization, finite synthesis and analytic assurance boundaries."
         }
       ],
       "review": null
