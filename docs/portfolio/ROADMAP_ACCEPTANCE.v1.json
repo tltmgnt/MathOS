@@ -210,8 +210,33 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Measured storage scalability, verified external solver certificates, multi-worker fault and scheduling tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/indexed_scheduling.py",
+          "source_sha": "5b61da352f07fc2428e0b4a5268e19115899e707",
+          "scope": "Compatible indexed lease selection over existing queues."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_indexed_scheduling.py",
+          "source_sha": "9eb30ea17a66081e451055c6876aad1bc7eef107",
+          "scope": "Migration, concurrency and fencing regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/indexed_scheduling_benchmark.py",
+          "source_sha": "99db8550ba4fa1fe7cdce0cbde7cd3217dfee827",
+          "scope": "Local synthetic measurement protocol, not measured performance."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEXED_SCHEDULING.md",
+          "source_sha": "df325e352a5c1b98f84784f92bdc6ba7fe18f281",
+          "scope": "Scope, usage and scalability limitations."
+        }
+      ],
       "review": null
     },
     {
