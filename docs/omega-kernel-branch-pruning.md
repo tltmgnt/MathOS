@@ -1,0 +1,7 @@
+# Cycle 043 — Ω-REC-009b2r
+
+Provisional stack on exact #614 head a24d842545d7b51969be9ddf60ac0cf079c0e8b5. #599 corrected head passed 8/8, #600 9/9, #605 9/10 with dedicated passed, #610 5/8 with dedicated passed. #613 and #614 dedicated queued at audit. New Lean module imports the verified executable certificate and weighted marginal modules only. No main/parent mutation.
+
+For fixed routes A, remaining routes R and capacity k, use min(attainable union score, score(A)+(k-|A|)*max residual gain in R). Candidate branch_check_sound bounds every completion of allowed routes within residual capacity; prune_sound is the transitive inequality. Python bounded DFS partitions by including or excluding the first remaining route. It checks every discarded branch and every pending frontier bound before returning. The optional kernel wrapper requires concrete Lean proof by decide with trusted caller-provisioned imports and binary. A failure raises. Search coverage and incumbent score are maintained by Python, not formally refined; no end-to-end kernel proof of global search completeness. No persistent frontier mutation or fresh theorem replay in this isolated finite model layer.
+
+Three regression methods: 160 small exact-oracle bounded-search comparisons, redundant-route pruning and resource rejection, and pinned Lean runtime smoke. No local execution claimed. Separate stage limits, not global runtime bounds. Next: replay-bound durable branch frontier and checked partition/coverage certificate. Direct Tab 2 receipt unconfirmed.
