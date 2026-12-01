@@ -7,6 +7,8 @@ lemmas establish the abstract termination principle and list evaluation
 semantics; they do not refine the Python representation automatically.
 -/
 
+open scoped BigOperators
+
 namespace MathOS.OperatorTermination
 
 abbrev Sparse (ι : Type*) := List ((ι → ℕ) × ℚ)
@@ -58,7 +60,9 @@ theorem reaches_terminal {σ : Type*} (rank : σ → ℕ)
         intro s hs
         by_cases ht : terminal s
         · exact ⟨0, ht⟩
-        · have hd : rank (step s) < k := hs ▸ decreases s ht
+        · have hd : rank (step s) < k := by
+            rw [← hs]
+            exact decreases s ht
           obtain ⟨n, hn⟩ := ih (rank (step s)) hd (step s) rfl
           exact ⟨n+1, by simpa only [Function.iterate_succ_apply] using hn⟩
   exact aux (rank s) s rfl
