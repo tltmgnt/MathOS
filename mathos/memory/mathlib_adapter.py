@@ -53,6 +53,13 @@ MATHLIB_STRATEGIES = {**STRATEGIES,
                    "(simp only [Nat.add_eq, Nat.mul_eq, Nat.mul_add, "
                    "Nat.zero_add, Nat.add_zero, Nat.zero_mul, Nat.mul_zero, "
                    "Nat.one_mul, Nat.mul_one] at *; omega)"),
+    # Values lie in Int; the index and Finset.range remain natural.
+    "signed_sum_induction": ("intro n\n  induction n with\n"
+                             "  | zero => norm_num [Finset.range_zero] <;> ring\n"
+                             "  | succ n ih =>\n"
+                             "    rw [Finset.sum_range_succ, mul_add, ih]\n"
+                             "    simp only [Nat.cast_succ]\n"
+                             "    norm_num <;> ring"),
     "nat_sum_induction": ("intro n\n  induction n with\n"
                           "  | zero => norm_num [Finset.range_zero]\n"
                           "  | succ n ih =>\n"
@@ -111,7 +118,7 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
-        if strategy in ("normalize_numbers", "closed_numeric_refutation"):
+        if strategy in ("normalize_numbers", "closed_numeric_refutation", "signed_sum_induction"):
             return _generated_source(goal, proof)
         if strategy == "ring" and _normalize_real_zero(goal) != goal:
             return _generated_source(goal, proof)
