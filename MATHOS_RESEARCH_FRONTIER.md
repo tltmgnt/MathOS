@@ -4929,3 +4929,16 @@ claim, automatic promotion, external validation, merge or main mutation.
 Completes provisional Ω-097–102 infrastructure sequence. Next Ω-103:
 exact-head verification triage and stack compatibility fixes, prioritizing
 reproducible failures over additional speculative capability expansion.
+
+## Cycle 103 — stack compatibility and verification triage
+
+Stack on provisional #686 head 3dd29735653ec03f0a579802f12c3721a7cd418f.
+Initial workflow page: one general reproducibility success, ten queued;
+integrated/evaluation/acceptance pending. Local checkout DNS blocked.
+Source inspection fixes terminal candidate verification before agenda
+insertion and target scoring only through freshly replayed root paths.
+Adds two regression controls and exact-head polynomial workflow checkout
+with shared dependency triggers. No executed regression or kernel claim.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-104: further compatibility triage
+and exact-head regression evidence, prioritizing actual workflow outcomes.
