@@ -1,0 +1,37 @@
+name: Bounded dynamics evaluation
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/**'
+      - 'mathos/memory/**'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_bounded_dynamics_evaluation.py'
+      - '.github/workflows/bounded-dynamics-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Protocol and matched-case controls
+        run: python -m unittest discover -s tests -p 'test_bounded_dynamics_evaluation.py' -v
+      - name: Execute frozen public fixture protocol
+        run: |
+          mkdir -p dynamics-evaluation
+          python -m mathos.research.bounded_dynamics_evaluation --output dynamics-evaluation/report.json
+          git rev-parse HEAD > dynamics-evaluation/source-sha.txt
+          python --version > dynamics-evaluation/python.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bounded-dynamics-evaluation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dynamics-evaluation/
+          if-no-files-found: error
