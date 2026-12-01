@@ -48,7 +48,7 @@ def choose(report):
     return dict(min(actions, key=priority), policy_turn="topology")
 
 
-def step(plan, *, limits=None, max_replays=1000):
+def step(plan, *, limits=None, max_replays=1000, alternative_terms=False):
     """Execute one selected action through existing replay-gated methods.
 
     This is for the existing trusted single-writer agenda. It does not
@@ -68,7 +68,8 @@ def step(plan, *, limits=None, max_replays=1000):
         return {"status": "unresolved", "goal": plan.root}
     goal = action["goal"]
     if action["kind"] == "expand":
-        event = plan._expand(goal, plan._read(goal)[0])
+        event = (plan._expand(goal, plan._read(goal)[0], alternative_terms=True, limits=limits)
+                 if alternative_terms else plan._expand(goal, plan._read(goal)[0]))
     else:
         event = plan._attempt_route(action["route"], goal, action["recipe"])
         if event is None:
