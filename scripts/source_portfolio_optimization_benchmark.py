@@ -17,13 +17,13 @@ from mathos.memory.contextual_composition import prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.portfolio_branch_pruning import kernel_branch_search
 from mathos.memory.portfolio_compaction import kernel_compact_partition
-from mathos.memory.portfolio_kernel_model import compile_model, make_certificate
+from mathos.memory.portfolio_kernel_model import compile_model
 from mathos.memory.portfolio_partition import partition_report
 from mathos.memory.portfolio_selection import select_portfolio
 from mathos.memory.portfolio_topk import make_topk_certificate, kernel_check_topk
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, _digest
-from mathos.proof_analysis.tga_engine import Budget, ResourceLimitError
+from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import TRUE
 from scripts.contextual_strategy_source_evaluation import UPSTREAM, provenance, source_fixture
 
@@ -63,8 +63,7 @@ def compare(model, k, *, lean_executable, lean_path, work_cap=500000,
                 if arm == "subset":
                     best = make_topk_certificate(model, k, [])
                     upper = best
-                    budget = Budget(__import__("mathos.proof_analysis.tga_engine",
-                                      fromlist=["Limits"]).Limits())
+                    budget = Budget(Limits())
                     for size in range(min(k, len(model["routes"])) + 1):
                         for c in itertools.combinations(model["routes"], size):
                             budget.tick(1 + size)
