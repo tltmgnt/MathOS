@@ -2375,3 +2375,52 @@ changes; no shared end-to-end kernel budget beyond existing
 benchmark instrumentation. Next: compare allocation policies
 under matched budgets, verify stacked PRs and reconcile main.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 038 — Ω-REC-009b2m: matched adaptive allocation benchmark
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+Main case research still lacks selective repair, portfolio analysis,
+multistep expansion and adaptive allocation. PR #589 passed 5/5
+and #592 passed 6/6, both merged into research parents. PR #595
+exact head 2661ed1ef068ec45a748660fddb3a9d1149c819e passed 5/5
+and merged into its research parent during this audit. PR #597
+provisional head 4c0fded3d144411b3ff8b4c917102d1c88b9caf8 had
+four successful observed workflows and two queued at last audit.
+Stack separately on that exact head; no direct main mutation.
+
+Actual pinned Lean three-arm benchmark, run 46583151992,
+job 142422457935, or_comm_forward, manifest
+8e39b544b9d38e16b44676d29d1812c3d8ab966e6a0e6945b17212d7fd57dbb7.
+First-proof / one-step / multistep: checked routes 1/1/2;
+minimum withdrawal cardinality 1/1/2; surviving routes after
+first-root withdrawal 0/0/1; kernel calls 5/7/59; charged work
+372/427/1416; no evaluation failures. Multistep acquired the
+missing antecedent in three discovery steps and expanded the
+portfolio. This is a controlled authored source-derived instance,
+not a general efficiency result. Shared caps 512 calls and
+5,000,000 charged units.
+
+New opt-in allocation_comparison mode in source resilience
+benchmark (schema v3) compares sequential_allocation and
+adaptive_allocation on identical cloned baseline, with two
+distinct checked implication sources and two missing conjunctive
+antecedents (True ∧ True, and two reflexive equalities).
+Both arms share first proof, withdrawal intervention and meter.
+Manifest binds both exact missing goals and source record IDs.
+Report includes per-antecedent discovery distribution and total
+steps, alongside existing measured work, checks, survival and
+resilience. Original v1/v2 modes retained. CLI:
+python -m scripts.source_resilience_benchmark --allocation-comparison
+
+Two new regression methods: simulated logical and arithmetic cases
+and pinned Lean logical smoke. Under one expansion call and two
+discovery steps, expected sequential distribution [2] versus
+adaptive [1,1]. This tests allocation behavior, not superior
+proof success. CLI allows larger budgets; no general efficiency
+claim, no global optimality or new Lean theorem. No local
+execution claimed. CI awaits verification.
+Next: inspect actual allocation results, reconcile stacked
+research integration into main, and evaluate a resource-allocation
+case with differing objective discovery costs.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
