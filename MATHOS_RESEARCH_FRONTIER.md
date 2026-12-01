@@ -2601,3 +2601,47 @@ head; no direct main or parent mutation. Next: inspect actual
 calibration and budget-transfer receipts, resolve integrated
 verification, and assess policy regret under resource changes.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 044 — Ω-REC-009b2s: retrospective resource-robust policy regret
+
+Full pinned Lean 4.14.0 calibration PR #608 exact head
+a9b1b3fb9601399dd04937e54236659238ab877a, run 46586073052,
+job 142432164741 passed. Receipt ID
+1e5bd801b179e47736c720bd94fe3d8062fd7e472e19baf80501a93abe96bb99.
+All 20 observations complete; all survive original proof withdrawal.
+Calibration checks/work: sequential 92/1873, adaptive and all
+three cost-sensitive weights 96/1965. Separate evaluation:
+sequential 181/5258, adaptive 165/4457, cost-sensitive
+16,64,256 each 159/4383. Equal quality across arms within
+each split; calibration chose sequential, retrospective evaluation
+best tied cost-sensitive (16 selected by deterministic arm ID).
+No uniquely optimal weight or generalization claim.
+PR #612 integrated-main candidate remained mergeable with
+2/13 observed workflows passed at initial audit. PR #615
+budget stability verification queued. Main observed unchanged
+at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+
+New scripts/resilience_policy_regret.py validates reference
+calibration, digest-bound budget study, resource contract,
+case manifests and recomputed observations. For complete
+budget rows, define ordinal regret as the number of distinct
+strictly better lexicographic objective vectors. Exact ties
+share rank; no arm-ID tie break affects regret. Minimize
+worst regret, then sum, retain all tied policies. Signed
+checker/work gaps reported only against a best vector of
+equal quality. Incomplete budget rows suppress the entire
+retrospective shortlist, not interpreted as negative theorems.
+Two regressions: synthetic ties/quality priority and simulated
+bound-study recomputation, tampering and incomplete outcomes.
+Full calibration workflow now emits regret JSON with evidence.
+
+This is retrospective analysis of already evaluated cases,
+not a new held-out policy validation or deployment guarantee.
+No new Lean theorem; no local execution claimed. Stack on
+provisional #615 exact head 620038a9e28c1fd75508e8338d4863ea765c52dc.
+No direct main or parent mutation. Next: obtain actual budget
+transfer and regret evidence, verify integration, then freeze
+a robust policy using a separate calibration grid and new
+evaluation cases. Direct Tab 2 receipt unconfirmed.
+No novelty or Millennium claim.
