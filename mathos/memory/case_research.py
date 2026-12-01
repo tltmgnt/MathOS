@@ -5,6 +5,7 @@ checked records, retaining their provenance. SQLite checkpoints are trusted
 local single-writer scheduling state, not theorem evidence or authorization.
 """
 import json
+from itertools import islice
 
 from mathos.memory.context_gap_analysis import context_gaps
 from mathos.memory.contextual_composition import _forward_term, prove_with_records
@@ -95,6 +96,129 @@ def aggregate_completion_families(families, *, limits=None):
             "branch_priority": sorted(normalized, key=priority),
             "work_units": budget.work,
             "mathematical_certification": "NOT_CERTIFIED"}
+
+
+def withdrawal_cutsets(supports, *, limits=None):
+    """All inclusion-minimal hitting sets of a finite proof portfolio.
+
+    Each support is a nonempty set of record IDs, including its root.
+    No routes means the empty withdrawal already disables the portfolio.
+    This is a record-withdrawal model, not a mathematical refutation.
+    """
+    budget = Budget(Limits() if limits is None else limits)
+    if type(supports) is not list or len(supports) > budget.limits.max_nodes:
+        raise ValueError("invalid proof support collection")
+    frontier = {frozenset()}
+    universe = set()
+    edges = 0
+    for support in supports:
+        if type(support) is not list or not support:
+            raise ValueError("expected nonempty proof support")
+        for rid in support:
+            budget.tick()
+            _id(rid)
+            universe.add(rid)
+            edges += 1
+            if len(universe) > budget.limits.max_nodes or edges > budget.limits.max_edges:
+                raise ResourceLimitError("proof support collection limit exceeded")
+        joined = set()
+        for old in ordered(frontier):
+            for rid in sorted(set(support)):
+                budget.tick(1 + len(old))
+                budget.insert(joined, old | {rid})
+        if len(joined) > budget.limits.max_retained_sets:
+            raise ResourceLimitError("withdrawal cutset limit exceeded")
+        frontier = joined
+    return {"minimal_withdrawal_sets": sorted_sets(frontier),
+            "minimum_withdrawal_count": min(map(len, frontier)),
+            "work_units": budget.work}
+
+
+def proof_portfolio(context, *, limits=None, max_replays=1000, max_candidates=32):
+    """Read-only portfolio of exact exportable checked proofs of one goal.
+
+    Include each root record and every validated transitive dependency.
+    Skip confirmed quarantine; defer on other replay/identity failures.
+    The candidate bound is fail-closed, not a silent prefix. Metrics are
+    exact for this stored portfolio, not all possible mathematical proofs.
+    """
+    if not isinstance(context, ContextualDiscovery):
+        raise ValueError("expected contextual discovery")
+    if any(type(x) is not int or x < 1 for x in (max_replays, max_candidates)):
+        raise ValueError("portfolio bounds must be positive integers")
+    mem = context.memory
+    if mem.db.in_transaction:
+        raise ValueError("portfolio requires no active transaction")
+    budget = Budget(Limits() if limits is None else limits)
+    rows = list(islice(mem.exact_candidates(context.conditional_graph,
+                       profile=context.profile), min(max_candidates, max_replays) + 1))
+    if len(rows) > min(max_candidates, max_replays):
+        raise ResourceLimitError("proof candidate limit exceeded")
+    supports, excluded, loaded = {}, {}, {}
+    edges = 0
+    for rid in rows:
+        pending, seen, withdrawn = [rid], set(), False
+        while pending:
+            budget.tick()
+            current = pending.pop()
+            _id(current)
+            if current in seen:
+                continue
+            seen.add(current)
+            if len(seen) > budget.limits.max_nodes:
+                raise ResourceLimitError("proof dependency limit exceeded")
+            if mem.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?",
+                              (current,)).fetchone():
+                withdrawn = True
+                break
+            if current not in loaded:
+                if len(loaded) >= budget.limits.max_nodes:
+                    raise ResourceLimitError("portfolio record limit exceeded")
+                loaded[current] = mem._load(current)
+            deps = loaded[current]["dependencies"]
+            budget.tick(len(deps))
+            edges += len(deps)
+            if edges > budget.limits.max_edges:
+                raise ResourceLimitError("portfolio edge limit exceeded")
+            pending.extend(deps)
+        if withdrawn:
+            excluded[rid] = "quarantined_dependency"
+            continue
+        item = mem.replay(rid)
+        claim = _contract(context.profile, context.conditional_graph)
+        if (item["id"] != rid or item["record"]["profile"] != context.profile
+                or item["evidence"].get("status") != "kernel_checked"
+                or any(item["evidence"].get(k) != v for k, v in claim.items())):
+            raise ValueError("portfolio proof identity mismatch")
+        if item["term"] is None:
+            excluded[rid] = "not_exportable"
+            continue
+        supports[rid] = seen
+    ids = sorted(supports)
+    pairs = []
+    for i, left in enumerate(ids):
+        for right in ids[i+1:]:
+            budget.tick(1 + len(supports[left]) + len(supports[right]))
+            if len(pairs) >= budget.limits.max_edges:
+                raise ResourceLimitError("portfolio pair limit exceeded")
+            common = supports[left] & supports[right]
+            pairs.append({"proofs": [left, right], "shared_records": sorted(common),
+                          "overlap_count": len(common)})
+    pairs.sort(key=lambda p: (p["overlap_count"],
+                              sum(len(supports[r]) for r in p["proofs"]), p["proofs"]))
+    selected = (sorted(pairs[0]["proofs"], key=lambda r: (len(supports[r]), r))
+                if pairs else ids)
+    cuts = withdrawal_cutsets([sorted(supports[r]) for r in ids], limits=budget.limits)
+    budget.tick(cuts["work_units"])
+    common = set.intersection(*(supports[r] for r in ids)) if ids else set()
+    return {"schema": "mathos.proof-portfolio/v1", "goal": context.goal_id,
+            "supports": {r: sorted(supports[r]) for r in ids}, "excluded": excluded,
+            "pairs": pairs, "selected_pair": selected,
+            "preferred_proof": selected[0] if selected else None,
+            "common_records": sorted(common),
+            "minimal_withdrawal_sets": cuts["minimal_withdrawal_sets"],
+            "minimum_withdrawal_count": cuts["minimum_withdrawal_count"],
+            "work_units": budget.work, "mathematical_certification": "NOT_CERTIFIED"}
 
 
 def _join_term(parent, major, left, right, budget):
@@ -873,7 +997,8 @@ class CaseResearch:
         return result
 
     def step_alternative(self, path=None, *, limits=None, max_replays=1000,
-                         max_alternative_steps=16):
+                         max_alternative_steps=16, route_policy="discovery",
+                         max_candidates=32):
         """One bounded closed-goal discovery step for an unresolved scoped leaf.
 
         No local assumption is admitted as an independent theorem. The exact
@@ -885,6 +1010,8 @@ class CaseResearch:
         self._idle()
         if type(max_alternative_steps) is not int or max_alternative_steps < 1:
             raise ValueError("alternative step cap must be positive")
+        if route_policy not in ("discovery", "resilient") or type(max_candidates) is not int or max_candidates < 1:
+            raise ValueError("invalid portfolio policy or candidate limit")
         repair = self.repair_checkpoint(limits=limits, max_replays=max_replays)
         if repair["status"] != "checkpoint_clean":
             return repair
@@ -915,9 +1042,17 @@ class CaseResearch:
                 return self._refinement_event("unresolved", reason="alternative_frontier_exhausted")
             count, path = min(candidates)
             ctx, _ = contexts[path]
+            portfolio = (proof_portfolio(ctx, limits=budget.limits,
+                                         max_replays=max_replays, max_candidates=max_candidates)
+                         if route_policy == "resilient" else None)
+            preferred = portfolio["preferred_proof"] if portfolio else None
             plan = ProofDiscovery(self.memory, ctx.conditional_graph, profile=ctx.profile)
             _, pointer = plan._read(plan.root)
-            if pointer is not None and self._withdrawn(pointer, budget):
+            if preferred is not None:
+                outcome, proof = "portfolio_selected", preferred
+                ctx._checked(proof, ctx._conditional)
+                tree[path].update(status="checked", proof=proof)
+            elif pointer is not None and self._withdrawn(pointer, budget):
                 # Only confirmed withdrawal triggers automatic refresh.
                 plan.refresh()
                 outcome, proof = "withdrawn_pointer_refreshed", None
@@ -936,6 +1071,9 @@ class CaseResearch:
                      "discovery_status": outcome, "attempt": count + 1}
             if proof is not None:
                 event["proof"] = proof
+            if portfolio is not None:
+                event["portfolio_pair"] = portfolio["selected_pair"]
+                event["minimum_withdrawal_count"] = portfolio["minimum_withdrawal_count"]
             with self.db:
                 if proof is not None:
                     cur = self.db.execute("UPDATE case_research_project SET checkpoint=?,checksum=? "

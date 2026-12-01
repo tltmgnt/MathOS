@@ -2058,3 +2058,56 @@ unquarantine or cosmetic mutation of a withdrawn recipe.
 Next: quantitative proof dependency diversity and failure-resilient
 route selection across multiple checked records.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 032 — Ω-REC-009b2g: quantitative proof portfolio resilience
+
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641.
+PR #578 current head 0158ec786047c9832892730efd27649af2975cb7
+passed 13/13 observed workflows, #579 merged into research parent,
+#582 passed 8/8 observed workflows but remains open. PR #584
+provisional head 181c3e7e6691becef0f74b993ed45f333ca45be1
+had 6/8 successful workflows initially, 7/8 at subsequent audit;
+dedicated run 46580583298 was still in progress. Stack separately
+on that exact provisional head; do not change main or parents.
+
+Proposition: under availability S, withdrawal W disables a fixed
+support family iff every support included in S intersects W.
+Lean candidate portfolio_withdrawal_duality. Finite exact
+inclusion-minimal hitting sets computed by incremental antichain
+product, including the empty portfolio unit [[]]. For a portfolio
+of replayed theorem records, each route support contains the
+root record and all validated transitive dependencies. Distinct
+record IDs alone do not imply disjoint supports.
+
+Implementation: read-only proof_portfolio(context) enumerates
+bounded exact candidates, rejects silent truncation, detects positive
+quarantine reachability using validated immutable bodies, freshly
+replays surviving records and excludes nonexportable results.
+Other replay/identity failures defer rather than produce a partial
+portfolio. Computes pairwise intersections, common records,
+minimum withdrawal count and all inclusion-minimal withdrawal sets.
+Select pair by minimum overlap, then combined support size and
+lexical IDs; choose smaller support as primary. Optional
+step_alternative(route_policy="resilient", max_candidates=32)
+uses preferred checked root for unresolved leaf, otherwise existing
+discovery. Recheck selected proof and atomically checkpoint using
+existing alternative attempt metadata. Default discovery unchanged.
+One new Lean candidate and three regression methods: exhaustive
+128 support families over three record IDs against brute force;
+simulated and pinned Lean portfolio/repair lifecycle with direct
+proof and two composed alternatives sharing a bridge. Expected
+minimum withdrawal cardinality 2, then 1 after direct withdrawal,
+then 0 after common bridge withdrawal. No local test execution.
+
+Limits: exact metrics concern stored exact exportable records only,
+not semantic independence of mathematical arguments, or kernel
+and axiom failures. Root IDs included, so withdrawal of an entire
+record counts as one failure. No proof of globally optimal primary
+or portfolio search, no generation of additional routes solely
+to improve diversity, and no guarantee of recovery. The cap bounds
+top-level candidate replays and separately bounded graph and
+cutset work, not total transitive kernel work or wall time.
+Next: bounded portfolio expansion and controlled source-derived
+resilience benchmarking, followed by integration audit.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

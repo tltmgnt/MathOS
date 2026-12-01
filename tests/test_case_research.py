@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.case_research import CaseResearch, aggregate_completion_families
+from mathos.memory.case_research import (CaseResearch, aggregate_completion_families,
+                                         proof_portfolio, withdrawal_cutsets)
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
 from mathos.memory.proof_discovery import primitive
@@ -541,6 +542,82 @@ class CaseResearchTests(unittest.TestCase):
                 self.assertEqual(agenda._state(), before)
             finally:
                 mem.close()
+
+    def test_withdrawal_cutsets_exhaustive(self):
+        from itertools import combinations
+        ids = [str(i)*64 for i in (1, 2, 3)]
+        subsets = [list(s) for n in range(4) for s in combinations(ids, n)]
+        nonempty = subsets[1:]
+        for mask in range(1 << len(nonempty)):
+            supports = [s for i, s in enumerate(nonempty) if mask & (1 << i)]
+            result = withdrawal_cutsets(supports)
+            hits = [set(w) for w in subsets
+                    if all(set(w) & set(s) for s in supports)]
+            expected = {frozenset(w) for w in hits
+                        if not any(v < w for v in hits)}
+            self.assertEqual({frozenset(w) for w in result["minimal_withdrawal_sets"]},
+                             expected)
+            self.assertEqual(result["minimum_withdrawal_count"], min(map(len, expected)))
+        with self.assertRaises(ResourceLimitError):
+            withdrawal_cutsets([ids], limits=Limits(max_work=1))
+
+    def _portfolio_lifecycle(self):
+        mem = TheoremMemory(":memory:")
+        try:
+            c = eq(57)
+            ctx = ContextualDiscovery(mem, [], c)
+            direct = mem.admit(c, {"kind": "term", "term": primitive(c, ctx.profile)})
+            t1 = mem.admit(TRUE, {"kind": "term", "term": primitive(TRUE, ctx.profile)})
+            nodes = []
+            p = _append(nodes, primitive(TRUE, ctx.profile))
+            typ = _append(nodes, TRUE)
+            root = len(nodes)
+            nodes.append({"op": "ascribe", "left": p, "right": typ})
+            t2 = mem.admit(TRUE, {"kind": "term", "term": {"nodes": nodes, "root": root}})
+            bridge = rule(mem, TRUE, 57)
+            left, right = (mem.compose(c, bridge, [t]) for t in (t1, t2))
+            dump = list(mem.db.iterdump())
+            report = proof_portfolio(ctx)
+            self.assertEqual(list(mem.db.iterdump()), dump)
+            self.assertEqual(set(report["supports"]), {direct, left, right})
+            self.assertEqual(set(report["supports"][left]), {left, bridge, t1})
+            self.assertEqual(set(report["supports"][right]), {right, bridge, t2})
+            self.assertEqual(report["preferred_proof"], direct)
+            self.assertEqual(report["minimum_withdrawal_count"], 2)
+            self.assertIn(sorted([direct, bridge]), report["minimal_withdrawal_sets"])
+            self.assertEqual(report["common_records"], [])
+            with self.assertRaises(ResourceLimitError):
+                proof_portfolio(ctx, max_candidates=2)
+            agenda = CaseResearch(ctx)
+            event = agenda.step_alternative(route_policy="resilient")
+            self.assertEqual(event["status"], "branch_alternative_checked", event)
+            self.assertEqual(event["discovery_status"], "portfolio_selected")
+            self.assertEqual(event["proof"], direct)
+            self.assertEqual(agenda.step()["proof"], direct)
+            mem.quarantine(direct, "withdraw preferred route")
+            report = proof_portfolio(ctx)
+            self.assertEqual(report["minimum_withdrawal_count"], 1)
+            self.assertEqual(report["common_records"], [bridge])
+            self.assertEqual(report["excluded"][direct], "quarantined_dependency")
+            self.assertEqual(agenda.repair_checkpoint()["status"], "checkpoint_repaired")
+            event = agenda.step_alternative(route_policy="resilient")
+            self.assertIn(event["proof"], (left, right))
+            self.assertEqual(agenda.step()["proof"], event["proof"])
+            mem.quarantine(bridge, "withdraw common transitive support")
+            report = proof_portfolio(ctx)
+            self.assertEqual(report["supports"], {})
+            self.assertEqual(report["minimal_withdrawal_sets"], [[]])
+            self.assertIsNone(report["preferred_proof"])
+        finally:
+            mem.close()
+
+    def test_simulated_proof_portfolio_lifecycle(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._portfolio_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_proof_portfolio_lifecycle(self):
+        self._portfolio_lifecycle()
 
 if __name__=="__main__":
     unittest.main()
