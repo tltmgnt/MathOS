@@ -2090,3 +2090,50 @@ Next: inspect new evidence; extend to structurally distinct source-derived
 case families and independently generated proof routes; design bounded
 reacquisition with alternative proof recipes, then reconcile integration.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 033 — Ω-REC-009b2h: autonomous arithmetic alternative generation
+
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641.
+#586 remains open, exact head f751864055738299f806c144b055d2e2b414c067;
+four of five observed workflows passed at last audit, dedicated recursive
+TGA run 46581275734 still in progress. Stack provisionally on that exact
+head. #578 updated and mergeable at initial audit; no main mutation.
+
+The prior measured benchmark had four initial successes but no complete
+recovery after source withdrawal. Existing primitive equality generation
+requires identical rendered endpoints. New optional alternative term
+generation matches a closed numeral instance of Nat.add n 0 = n or
+Nat.add 0 n = n directly from the goal graph and proposes an application
+of the pinned Init Nat.add_zero or Nat.zero_add theorem. Explicitly add
+only these two constants to the existing Init allowlist. No arbitrary
+Lean source, new admission authority, or mathematical equivalence
+inference. Every candidate is admitted and replayed using existing
+kernel checks. At most two proposals, charged graph and term work;
+not a global replay, CPU or memory bound. No prior record or proof term
+is needed by the generator. This is reuse of known elementary lemma
+schemas, not autonomous discovery of new mathematics.
+
+Opt-in alternative_terms on ProofDiscovery.step_omega and
+CaseResearch.step_refine preserves default search ordering and behavior.
+Exact existing records and primitive candidates retain precedence;
+if unavailable, try structural alternatives before schema expansion.
+Quarantine remains in force. The new recipe has no stored dependencies;
+the pinned environment and named lemma remain shared trusted sources.
+No guarantee against a defect in that environment or proposition.
+
+Extend benchmark with mutually exclusive autonomous_replacement option.
+Initial proof generation is unchanged. After withdrawal, use existing
+repair, retry and opt-in discovery; no external replacement certificate
+is admitted. Freshly replay acquired replacement and require distinct
+record identity and no stored dependencies. Both arms use equal phase
+allowances. Three new regression methods: structural match and budget
+deferral; simulated paired autonomous recovery; pinned Lean paired
+recovery. CI retains autonomous benchmark JSON. Expected recovery
+assertions are not measured results until CI passes. No new formal
+Lean theorem candidate. No local execution claimed.
+
+Next: audit recovery observations and develop structurally diverse
+alternative theorem schemas and evaluation fixtures, with explicit
+provenance and bounded candidate selection; reconcile branch integration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
