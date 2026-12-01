@@ -4875,3 +4875,23 @@ R06/R19/R21 remain partial; R18 remains blocked; 17 partial, 2 blocked,
 8 unassessed, 0 accepted; README 10/27 unchanged. No merge or main
 mutation. Next preregistered bounded autonomous mathematical evaluation
 with matched baselines, negative results and cost accounting.
+
+## Cycle 100 — bounded autonomous dynamics evaluation (R16 / R17 / R24)
+
+Stack on provisional #683 head f267fe3c006ebef89dea040f75b1aed8d8488061.
+Five frozen public developer fixtures, three arms (root-only static,
+autonomous promotion, privileged manually seeded static reference),
+100 outer dispatches each: 1500 planned dispatches, shared per-dispatch
+work caps, zero checker allowance. Seven predeclared target slots per
+arm. Portable exact reproduction and developer arithmetic oracle
+gate target hits; fresh dependency replay, unresolved and negative
+outcome accounting, separate cooperative search/replay charges.
+Exact-head CI artifact with canonical protocol/results digests.
+No measured outcomes claimed, held-out evaluation, independent
+preregistration, hard resource bound or isolated causal comparison.
+Seeded input preparation not charged and information differs.
+Initial #683 eleven workflows queued, including integrated and Mathlib.
+R16/R17/R24 remain partial; R15/R18 blocked; 17 partial, 2 blocked,
+8 unassessed, 0 accepted; README 10/27 unchanged. No merge or main
+mutation. Next failure-directed diagnosis and research improvement;
+observed failures must be distinguished from designed negative controls.
