@@ -4574,3 +4574,30 @@ R14 remains partial with expanded evidence; strict register 17 partial,
 2 blocked, 8 unassessed, 0 accepted. README 10/27 unchanged. No local
 test execution, merge or main mutation. Next expand generalized type
 inference under the existing UMIR and pinned Mathlib contracts.
+
+## Cycle 085 — scoped structural type inference (R12)
+
+Stack on provisional #668 head 25b3f549d273a188efc46f9d2f4fe7cab01bdb66.
+Continue expansion without waiting for merges. At inspection #653
+10/11 observed successful workflows (critical Mathlib check pending),
+#668 0/10, no observed failures on either selected head.
+
+Adds an opt-in first-order simple-type arena with fresh polymorphic
+metavariables per rendered occurrence, structural unification, occurs
+checks, explicit type ascriptions/expected domains, scoped binder
+lookup and flat type-DAG output. Reviewed fragment covers scalar
+types, simple arrows, containers and selected polymorphic constants.
+Inferred, ambiguous, unsupported, fragment conflict, invalid and
+deferred outcomes are distinct and are not Lean proof evidence.
+Typed schema specialization screens existing structural matches
+against closed simple binder domains before native specialization
+and fresh kernel replay. No dependent type inference, implicit
+coercion/typeclass synthesis, general universe solving or formal
+decoder refinement. The existing Lean path remains the final
+authority. Work charges are renewable, not complete resource accounting.
+
+Added standalone positive/negative inference regressions, simulated
+and pinned Lean specialization controls, documentation and R12 evidence.
+R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main
+mutation. Next expand advanced symbolic invariant discovery.
