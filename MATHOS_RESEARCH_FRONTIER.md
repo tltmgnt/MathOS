@@ -2426,6 +2426,42 @@ case with differing objective discovery costs.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
 
 
+## Cycle 039 — Ω-REC-009b2n: matched three-policy allocation benchmark
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#601 became nonmergeable after its parent advanced; no workflows
+returned for its exact head. #598 dedicated Pareto workflow 46583745428
+passed, five of six observed workflows successful, curriculum queued.
+#595 verified 5/5 and merged into the research parent. #597 dedicated
+workflow still running; #602 exact head 7f1a1083e6a4960f7f03ef075b70ed3cd4aa996f
+was queued. Stack provisionally on #602 to reconcile #601's Pareto
+allocation with the parallel sequential/adaptive benchmark, without
+mutating main, the parent, or the conflicting sibling.
+
+Carry #601's pure nondomination layer helper and four regression
+methods, adapting API name to allocation_policy. Use the existing
+single discovery loop with layer index, per-call attempt count and
+deterministic structural tie-breaking. Sequential and adaptive
+policies unchanged; adaptive retains its own persisted counters.
+Pareto does not persist allocation counts across calls. Existing
+replay and checked expansion gate remain unchanged.
+
+Extend source_resilience_benchmark with opt-in v4 pareto_comparison
+using the same authored competing missing antecedents, cloned baseline
+and shared per-arm checker/work caps as #602. Record actual discovery
+distribution, replay metrics, expansion and withdrawal survival.
+Two new regression methods compare identical initial proof IDs,
+bounded two-step allocation and membership of selected antecedents
+in the highest nondominated layer; no assumed efficiency improvement.
+Existing v1-v3 modes and tests remain. Pinned Lean logical case emits
+SOURCE_RESILIENCE_PARETO JSON. Fixture has authored bridges and limited
+structural diversity; not an independent corpus. No local execution,
+new Lean theorem or measured three-policy claim. Fresh CI required.
+Reconcile #601 and this successor rather than independently merging both.
+Next: inspect actual observations, resolve failures and integrate
+verified policies before expanding research further. Direct Tab 2
+receipt unconfirmed; no novelty or Millennium claim.
+
 ## Cycle 039 — Ω-REC-009b2n: cost-sensitive discovery allocation
 
 Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
