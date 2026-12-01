@@ -154,7 +154,7 @@ class ResearchSessionLog:
         if (any(type(x) is not int or x < 0 for x in
                 (check_cap, work_cap, replay_checks, replay_work, rounds))
                 or replay_checks > check_cap or replay_work > work_cap
-                or allocation_policy not in ("sequential", "adaptive", "cost_sensitive")
+                or allocation_policy not in ("sequential", "adaptive", "cost_sensitive", "pareto")
                 or any(type(x) is not int or x < 1 for x in (checker_weight, max_discovery_steps))):
             raise ValueError("invalid session request")
         state = self.snapshot()
