@@ -440,6 +440,19 @@ existing competitive CI extended. No independent, physical two-host or
 production assurance claimed. See docs/portfolio/PROJECT_ROUNDTRIP.md.
 
 
+## Integration cycle XVIII — local operational inspection
+
+Main 5f08d7ca6e317cac52d9b98fb37e91e31003123a contains #561; final source head 12/12 reported successful CI,
+including competitive 46561855898 with integrated synthetic loopback and
+pinned Lean regression. No independent review returned. Main unprotected,
+rulesets empty. At audit exact-main TECT evidence passed, TOPO-406 running,
+Mathlib, competitive and proof-analysis absent. No gate promoted.
+New operator-only read-only operations snapshot aggregates queue/lease
+states, expiry, overdue, stale catalog and quota anomalies, per-project
+stored counts. No heartbeat, remote alerts, automatic remediation, proofs,
+external service or spending. See docs/portfolio/OPERATIONS_MONITOR.md.
+
+
 ## Integration cycle XIX — release governance observation
 
 Main 5f08d7ca6e317cac52d9b98fb37e91e31003123a unprotected, rulesets empty. #564 13/13 reported successful
@@ -453,3 +466,7 @@ acceptance or deployment authorization inferred, no original gate change.
 See docs/portfolio/RELEASE_GOVERNANCE.md for proposed protection and bounded
 operator-approved manual verification; no dispatch, broader automatic
 triggers, settings mutation, provisioning or spend authorized.
+
+Cycle XX checkpoint: #564 merged into main 543edd02a4a94a148ab07ec787a16c1d33fe2c23; preserve both
+roadmap entries. Prior #566 head had 15/16 reported successful CI runs;
+fresh reconciled-head CI required. No independent acceptance inferred.
