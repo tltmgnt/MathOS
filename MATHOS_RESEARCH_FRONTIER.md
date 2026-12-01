@@ -2627,3 +2627,38 @@ and invalid request rejection. Fresh CI required. No local execution
 or new theorem claim. Next: audit and reconcile verified branches,
 add explicit replayed progression and receipt-chain export validation.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 044 — Ω-REC-009b2s: portable research evidence chains
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#608 full calibration passed all six observed workflows; run
+46586073052 job 142432164741 reported 20/20 complete observations,
+all survived original-root withdrawal. On calibration, sequential
+92 checker calls/1873 work versus adaptive and each cost-sensitive
+arm 96/1965, all 2/2 survival. These are controlled authored cases.
+#612 integration 9/13 passed at audit; #611 6/8, #616 and #618
+queued. #603 nonmergeable against changed parent; reconcile before
+integration. Stack provisionally on exact #618 head
+44922c51680939b9ec0d3a92afd33a0bd06a3e2d.
+
+Extract shared pure session-row accounting validator, preserving
+project contract and original reservation semantics. Export canonical
+JSON-compatible project contract, session bodies/checksums, exact
+chain head and digest. Offline validation recomputes reservation
+accounting without theorem memory; optional externally retained exact
+head detects truncation/replacement relative to that anchor. No
+signature, authentication, historical execution proof or theorem
+record archive. Replaying an export checks the latest completed
+receipt against current exact portfolio using existing bounded replay;
+trailing incomplete sessions explicitly reported, no positive claim
+from pending or abandoned records. Earlier receipts are historical
+reports, not claims of current validity. The original theorem memory
+or equivalent checked record inventory is required for replay.
+Three regression methods cover JSON round trip, retained anchor
+mismatch, cumulative accounting, withdrawal staleness and pending
+tamper rejection, including pinned Lean lifecycle. Fresh CI pending;
+no local execution or new theorem claim. Next: audit integration
+and stacked verification, then resolve conflicts and consolidate
+verified results before further orchestration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
