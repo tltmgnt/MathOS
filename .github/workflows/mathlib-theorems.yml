@@ -61,6 +61,8 @@ on:
       - 'formal/OperatorDenominatorClearing.lean'
       - 'formal/OperatorSparseRepresentation.lean'
       - 'formal/OperatorIdealHypotheses.lean'
+      - 'formal/OperatorQuotientAction.lean'
+      - 'mathos/research/operator_quotient_action.py'
       - 'mathos/research/operator_ideal_hypotheses.py'
       - 'mathos/research/rational_operator_trace.py'
       - 'mathos/research/composed_operator_trace.py'
@@ -779,6 +781,12 @@ jobs:
       - name: Replay coefficient independence and coordinate spanning lemmas
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/OperatorIdealHypotheses.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay quotient word spanning and kernel equality lemmas
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/OperatorQuotientAction.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 
