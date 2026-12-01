@@ -36,7 +36,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def _get(path):
+def _get_json(path, expected_type):
     token = os.environ.get("MATHOS_GITHUB_TOKEN")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "MathOS-release-audit",
                "X-GitHub-Api-Version": "2022-11-28"}
@@ -49,11 +49,19 @@ def _get(path):
         if len(data) > MAX_REPLY:
             raise EvidenceUnavailable("GitHub response exceeded local budget")
         result = json.loads(data)
-        if type(result) is not dict:
+        if type(result) is not expected_type:
             raise EvidenceUnavailable("unexpected GitHub response")
         return result
     except (OSError, ValueError, RecursionError) as exc:
         raise EvidenceUnavailable("GitHub evidence unavailable") from exc
+
+
+def _get(path):
+    return _get_json(path, dict)
+
+
+def _get_list(path):
+    return _get_json(path, list)
 
 
 def _sha(value):

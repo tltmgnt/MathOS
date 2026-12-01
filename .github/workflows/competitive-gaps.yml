@@ -5,6 +5,8 @@ on:
       - 'mathos/research/competitive_gaps.py'
       - 'mathos/research/release_evidence.py'
       - 'tests/test_release_evidence.py'
+      - 'mathos/research/release_governance.py'
+      - 'tests/test_release_governance.py'
       - 'mathos/research/competitive_trials.py'
       - 'mathos/research/benchmark_coverage.py'
       - 'mathos/research/theorem_benchmark*.py'
@@ -43,6 +45,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_competitive_gaps.py' -v
       - name: Check release evidence boundary and rejection controls
         run: python -m unittest discover -s tests -p 'test_release_evidence.py' -v
+      - name: Check release governance rejection controls
+        run: python -m unittest discover -s tests -p 'test_release_governance.py' -v
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
