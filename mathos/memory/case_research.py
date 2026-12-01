@@ -9,6 +9,7 @@ import json
 from mathos.memory.context_gap_analysis import context_gaps
 from mathos.memory.contextual_composition import _forward_term, prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
+from mathos.memory.contextual_minimization import minimize_records
 from mathos.memory.proof_discovery import ProofDiscovery, subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _digest, _id, _json
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError, ordered, sorted_sets
@@ -539,16 +540,24 @@ class CaseResearch:
         result = self._aggregate(state, contexts, budget, max_replays, max_diagnostics, acquired)
         return {**result, "acquisition_statuses": {k: v[1] for k, v in rows.items()}}
 
-    def step_refine(self, *, limits=None, max_replays=1000, max_diagnostics=32):
+    def step_refine(self, *, limits=None, max_replays=1000, max_diagnostics=32,
+                    dependency_policy="all", max_dependency_trials=16):
         """One ordinary case action, closed-goal acquisition, or leaf refinement.
 
         First exhaust pending structural work and ready joins. Independent
         obligations are discovered without branch hypotheses. Acquisitions
         never change the original project identity or scope. Checked branch
         proofs use explicit theorem composition with replayed source IDs.
+        Optional deletion policy retains only a freshly replayed incumbent.
+        Failed deletion attempts do not establish necessity. The trial cap
+        bounds extra synthesis calls for this branch, not transitive replay.
         Per-stage bounds are not a global kernel/time budget. Single writer.
         """
         self._idle()
+        if dependency_policy not in ("all", "delete"):
+            raise ValueError("unknown case dependency policy")
+        if type(max_dependency_trials) is not int or max_dependency_trials < 0:
+            raise ValueError("dependency trial cap must be a nonnegative integer")
         if any(type(x) is not int or x < 1 for x in (max_replays, max_diagnostics)):
             raise ValueError("case diagnostic limits must be positive integers")
         limits = Limits() if limits is None else limits
@@ -580,12 +589,38 @@ class CaseResearch:
                         return self._refinement_event("deferred", path=path,
                                                      reason="modeled_leaf_not_checked")
                     rid = result["proof"]
-                    ctx._checked(rid, ctx._conditional)
+                    selected = list(acquired)
+                    optimization = {"optimization_status": "not_requested",
+                                    "trials": [], "minimality_certification": "NOT_CERTIFIED"}
+                    if dependency_policy == "delete":
+                        optimization = minimize_records(
+                            ctx, rid, limits=limits, max_trials=max_dependency_trials,
+                            max_replays=max_replays)
+                        if optimization["status"] != "kernel_checked":
+                            return self._refinement_event("deferred", path=path,
+                                                         reason="dependency_incumbent_unusable")
+                        rid = optimization["proof"]
+                        selected = optimization["selected_records"]
+                        if (optimization["original_records"] != acquired
+                                or selected != [r for r in acquired if r in selected]):
+                            raise ValueError("invalid optimized acquisition subset")
+                    item = ctx._checked(rid, ctx._conditional)
+                    recipe = item["record"]["recipe"]
+                    if selected:
+                        if recipe["kind"] != "apply" or recipe["arguments"] != selected:
+                            raise ValueError("refinement dependency mismatch")
+                    elif recipe["kind"] != "term" or item["record"]["dependencies"]:
+                        raise ValueError("empty acquisition selection must be independent")
                     previous = _digest(state)
                     tree[path].update(status="checked", proof=rid)
-                    return self._refinement_event("branch_refined", state=state,
-                                                 previous=previous, path=path, proof=rid,
-                                                 acquired_records=acquired)
+                    return self._refinement_event(
+                        "branch_refined", state=state, previous=previous, path=path,
+                        proof=rid, acquired_records=acquired, selected_records=selected,
+                        dependency_policy=dependency_policy,
+                        direct_count_before=len(acquired), direct_count_after=len(selected),
+                        optimization_status=optimization["optimization_status"],
+                        dependency_trials=len(optimization["trials"]),
+                        minimality_certification="NOT_CERTIFIED")
             # Prefer shared singleton closures, then branch occurrence count.
             # Failed agendas are skipped until an explicit retry.
             for impact in report["obligation_impacts"]:
