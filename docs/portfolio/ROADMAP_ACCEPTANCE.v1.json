@@ -500,8 +500,27 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Preregistered calibration metrics, counterexample cases, abstention and uncertainty results.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/uncertainty_calibration.py",
+          "source_sha": "85f8754673358a54336f3f6929b0919aaf8aba37",
+          "scope": "Exact natural-law counterinstances and rational confidence scoring, with missing and unknown outcomes."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_uncertainty_calibration.py",
+          "source_sha": "d4fc5b53614f90bf49083922813c2eed13ff3d84",
+          "scope": "Synthetic arithmetic controls and pinned Lean replay tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/UNCERTAINTY_CALIBRATION.md",
+          "source_sha": "cbc2aa1fc5cbf76d2e2384708e8aacf1937f3300",
+          "scope": "Draft scoring protocol and scope of scientific calibration."
+        }
+      ],
       "review": null
     },
     {
