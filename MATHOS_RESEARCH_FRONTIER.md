@@ -2514,6 +2514,83 @@ budgets and reconcile verified stack into main.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
 
 
+## Cycle 041 — Ω-REC-009b2p: scoped computational resource governance
+
+Main at audit 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#596 weighted expansion passed 6/6 observed workflows, including
+46584224426. #604 and #607 policy experiments still pending.
+Parallel #608 full calibration evidence, #609 draft integration and
+#610 certificate tightening are distinct pending tracks. Do not merge
+unreconciled branches or duplicate their changes. Stack on provisional
+#603 exact head d66bd38d7631360bdc6310f8592851475b4b8b8f
+(8/10 observed successful, dedicated 46585018875 running at audit)
+to reuse context-local instrumentation instead of monkey-patching
+the checker or creating a second admission boundary.
+
+New opt-in limit_discovery_cost scopes enforce nonnegative checker
+dispatch and charged work allowances at existing theorem-memory
+and Budget.tick hooks. All active scopes must permit a charge;
+all consume it if permitted, none consume it if denied, all count
+the denial. Nested observers retain their prior isolated accounting.
+Zero-cap and exception restoration are supported; denied dispatch
+raises ResourceLimitError before invoking checker. Ordinary theorem
+admission transaction rolls back on denial; earlier completed
+admissions remain durable. No proof admission authority changes.
+Scopes are synchronous single-writer only. Direct backend invocations,
+uninstrumented CPU work, memory, kernel inference steps and wall time
+are not governed; local Budget failures may occur after shared charge
+reservation. Not a cross-operation transaction or a sandbox.
+
+Four regression methods cover nested atomic reservation, zero caps
+and restoration, simulated and pinned Lean transitive composition
+denial and rollback followed by successful replay. Existing CI
+runs them. No local execution or fresh verification claim.
+Next: audit dedicated checks; integrate scoped allowances into
+matched allocation runs and record verified receipts, reconcile
+parallel policy and integration branches before new search features.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 042 — Ω-REC-009b2q: governed research session receipts
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#588 autonomous recovery passed 7/7 observed workflows and merged
+into its research parent. #604 three-policy allocation passed 6/6
+observed workflows. Actual pinned Lean observation from workflow
+46585256336 job 142429460504, or_comm_forward, two discovery steps:
+sequential/adaptive/Pareto checker calls 13/11/13, charged work
+589/560/590, allocation 2:0/1:1/0:2, no surviving withdrawal route
+in any arm. One short controlled fixture, no efficiency or
+generalization claim. #612 reconciled integration and #613 runtime
+certificates are separate pending tracks. No main mutation.
+
+Stack provisionally on #611 exact head
+6de05bb17c278c0e8ded9a5ee434b7fc1731c5fe; its eight observed workflows
+were queued at audit. New governed_research wrapper uses cumulative
+scopes to reserve separate final-replay checker and work allowances.
+Search, including initial snapshot, cannot borrow final reserve.
+Final replay cannot borrow unused search allowance. All charges
+also consume outer total. Capture exact goal/profile/graph, bounded
+policy parameters, initial/final replayed support maps, exclusion
+reasons, search outcome, new verified roots only when both snapshots
+exist, phase and total usage, and canonical receipt identity.
+No search event alone is proof evidence. A denied final replay
+does not undo earlier checked admissions or certify them in receipt.
+Receipt replay rechecks current entire exact portfolio, rejecting
+identity mismatch and distinguishing stale, empty, unavailable and
+matched checked portfolios. Hash is identity, not authentication of
+historical costs or execution. No separate durable session log;
+caller may retain returned receipt. Synchronous single-writer only.
+No uninstrumented CPU, wall time or direct backend bound.
+
+Three new regression methods: simulated and pinned Lean expansion,
+exact support identity, total accounting, tamper/withdrawal checks;
+simulated zero-reserve and search-deferred/final-replayed cases.
+Fresh CI pending; no local execution or new mathematical theorem.
+Next: audit receipt and resource verification, integrate verified
+allowances and receipt validation into calibration and allocation
+benchmarks, reconcile parallel research branches.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
 ## Cycle 040 — Ω-REC-009b2o: frozen empirical cost-policy selection
 
 Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
