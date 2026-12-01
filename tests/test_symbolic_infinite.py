@@ -1290,5 +1290,102 @@ class OperatorIdealHypothesisTests(unittest.TestCase):
         self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class OperatorQuotientActionTests(unittest.TestCase):
+    def _inputs(self,m,zero=False):
+        from mathos.research.operator_ideal_hypotheses import build_hypotheses
+        from mathos.research.operator_quotient_action import build_action
+        p,c=OperatorIdealHypothesisTests()._inputs(m,zero=zero)
+        h=build_hypotheses(p,c,work_cap=100000)["certificate"]
+        r=build_action(p,c,h,work_cap=100000)
+        self.assertEqual(r["status"],"symbolic_action_checked",r)
+        return p,c,h,r["certificate"]
+
+    def test_concrete_matrices_and_tampering(self):
+        import copy
+        from mathos.research.operator_quotient_action import build_action,verify_action,action_count
+        m=TheoremMemory(":memory:")
+        try:
+            p,c,h,a=self._inputs(m)
+            self.assertEqual(build_action(p,c,h,work_cap=0)["status"],"deferred")
+            self.assertEqual(c["standard"],[[0,0],[0,1]])
+            self.assertEqual(a["origin"],[["1","1"],["0","1"]])
+            self.assertEqual(a["matrices"],[
+                [[["0","1"],["0","1"]],[["-1","1"],["0","1"]]],
+                [[["0","1"],["0","1"]],[["1","1"],["0","1"]]],
+            ])
+            self.assertEqual(action_count(p,c,h),14)
+            self.assertTrue(verify_action(p,c,h,a))
+            forged=copy.deepcopy(a)
+            forged["matrices"][0][1][0]=["1","1"]
+            self.assertFalse(verify_action(p,c,h,forged))
+            forged=copy.deepcopy(a)
+            forged["origin"]=[["0","1"],["1","1"]]
+            self.assertFalse(verify_action(p,c,h,forged))
+            forged=copy.deepcopy(a)
+            forged["hypotheses"]="wrong"
+            self.assertFalse(verify_action(p,c,h,forged))
+            p,c,h,a=self._inputs(m,zero=True)
+            self.assertEqual(a["origin"],[])
+            self.assertEqual(a["matrices"],[[],[]])
+            self.assertEqual(action_count(p,c,h),3)
+            self.assertTrue(verify_action(p,c,h,a))
+        finally:
+            m.close()
+
+    def _lifecycle(self,root):
+        from mathos.research.operator_quotient_action import (
+            action_count,action_obligation,QuotientActionResearch,
+        )
+        from mathos.research.composed_operator_trace import compose_trace
+        from mathos.memory.mathlib_adapter import contract
+        m=TheoremMemory(":memory:",mathlib_root=root,timeout=60)
+        try:
+            p,c,h,a=self._inputs(m)
+            count=action_count(p,c,h)
+            jobs=[action_obligation(p,c,h,a,i) for i in range(count)]
+            self.assertEqual([j["kind"] for j in jobs],
+                ["generator_soundness"]*2+["border_spanning"]*3+
+                ["coefficient_reconstruction"]*2+["origin_image"]+
+                ["coordinate_intertwining"]*4+["coordinate_commutation"]*2)
+            with self.assertRaises(ValueError):
+                action_obligation(p,c,h,a,count)
+            r=QuotientActionResearch(m,p,c,h,a)
+            denied=r.advance(work_cap=100000,check_cap=1)
+            self.assertEqual(denied["result"]["status"],"deferred",denied)
+            self.assertIsNotNone(denied["pending_proof"])
+            reopened=QuotientActionResearch(m,p,c,h,a)
+            self.assertEqual(reopened.snapshot(),r.snapshot())
+            for i in range(count):
+                checked=reopened.advance(work_cap=100000,check_cap=1 if i==0 else 2)
+                self.assertEqual(checked["result"]["status"],"obligation_checked",checked)
+                self.assertEqual(checked["result"]["goal"],contract(jobs[i]["graph"])["id"])
+            fresh=reopened.replay_all(work_cap=100000,check_cap=count)
+            self.assertEqual(fresh["status"],"kernel_checked_trace_obligations",fresh)
+            bundle=compose_trace(reopened,work_cap=100000,check_cap=2*(count+1))
+            self.assertEqual(bundle["status"],"kernel_checked_bundle",bundle)
+            m.quarantine(fresh["obligations"][-1]["proof"],"withdraw commutation")
+            self.assertNotEqual(compose_trace(reopened,work_cap=100000,check_cap=2*(count+1))
+                                ["status"],"kernel_checked_bundle")
+        finally:
+            m.close()
+
+    def test_simulated_quotient_action(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            if kwargs.get("composition") is not None:
+                from mathos.memory.kernel_composition import translate
+                c=kwargs["composition"]
+                translate(graph,c["recipe"],c["records"])
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_quotient_action(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
