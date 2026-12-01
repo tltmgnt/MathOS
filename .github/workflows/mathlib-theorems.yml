@@ -393,6 +393,8 @@ on:
       - 'tests/test_continuous_invariants.py'
       - 'mathos/research/differential_relations.py'
       - 'tests/test_differential_relations.py'
+      - 'mathos/research/lyapunov_synthesis.py'
+      - 'tests/test_lyapunov_synthesis.py'
       - 'formal/InvariantTransport.lean'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
@@ -700,6 +702,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_continuous_invariants.py' -v
       - name: Replay differential operator relation controls
         run: python -m unittest discover -s tests -p 'test_differential_relations.py' -v
+      - name: Replay polynomial Lyapunov identity controls
+        run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
       - name: Replay discovered polynomial bridge goals
         run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
       - name: Replay autonomous invariant agenda controls
