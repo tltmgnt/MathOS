@@ -4157,3 +4157,35 @@ denial, persistent admission/replay, composed theorem replay and
 quarantine. CI triggers and formal replay registered. No local tests
 or Lean compilation; no main mutation. No new autonomous coordinator,
 distributed execution, novelty, performance or Millennium Problem claim.
+
+## Cycle 070 — roadmap acceptance register and integration triage
+
+Stack on provisional #653 head 008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a.
+Initial README audit confirms 10 of 27 objectives checked, 17 unchecked;
+no checkbox promotion in this cycle. PR #630 is open with 11/11 observed
+workflows successful; #640 is merged with 9/9 observed workflows.
+Pinned Mathlib runs on #641, #642 and #643 failed the same actual signed
+recurrence admission regression. The inspected #642 log confirms
+candidate_rejected, not a separate higher-difference defect.
+The #653 proposed repair remains unverified (0/11 at audit).
+A focused actual signed recurrence test now runs immediately after
+pinned Mathlib setup, preserving existing full regression coverage.
+No speculative new tactic change without an underlying diagnostic.
+
+ROADMAP_ACCEPTANCE.v1.json binds all 27 README objectives in order,
+assigns explicit acceptance criteria and categories, separates source
+evidence from recorded acceptance, and records selected exact PR-head
+workflow observations and blockers. The offline structural validator
+checks checklist identity, source paths, evidence metadata, review
+fields for recorded acceptance, category-specific reports and workflow
+count consistency. --require-complete fails on incomplete recorded
+acceptance or recorded integration blockers. It does not authenticate
+reviewers, verify remote evidence, establish a complete required-check
+inventory, or authorize deployment, publication or merging.
+A lightweight read-only CI workflow and regression tests are added.
+The README links to the register without changing its checklist.
+
+This is a consolidation increment, not closure of all 27 objectives.
+No main mutation, PR merge, external review or preregistered
+evaluation is claimed. Fresh CI required; earlier failed branch heads
+remain unchanged. No new mathematical discovery claim.
