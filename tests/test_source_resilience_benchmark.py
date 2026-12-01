@@ -154,5 +154,45 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         self._check_allocation(report, cases)
         print("SOURCE_RESILIENCE_ALLOCATION " + json.dumps(report, sort_keys=True), flush=True)
 
+    def _check_pareto(self, report, cases):
+        self.assertEqual(report["schema"], "mathos.source-resilience-benchmark/v4")
+        self.assertEqual(tuple(c["case"] for c in report["cases"]), cases)
+        for case in report["cases"]:
+            self.assertEqual(case["status"], "evaluated", case)
+            self.assertEqual(tuple(a["arm"] for a in case["runs"]),
+                             ("sequential_allocation", "adaptive_allocation", "pareto_allocation"))
+            first = case["runs"][0]
+            goals = {a["goal"] for a in case["competing_antecedents"]}
+            for arm in case["runs"]:
+                self.assertIsNone(arm["evaluation_failure"], arm)
+                self.assertEqual(arm["first_status"], "kernel_checked")
+                self.assertEqual(arm["baseline"], first["baseline"])
+                self.assertEqual(arm["first_proof"], first["first_proof"])
+                self.assertEqual(arm["before_expansion"], first["before_expansion"])
+                self.assertLessEqual(arm["checker_calls"], report["check_cap"])
+                self.assertLessEqual(arm["charged_work_units"], report["work_cap"])
+                self.assertEqual(arm["discovery_steps"], 2)
+                self.assertTrue(set(arm["discovery_distribution"]) <= goals)
+            event = case["runs"][2]["expansion_events"][0]
+            self.assertEqual(set(g for layer in event["antecedent_layers"] for g in layer), goals)
+            self.assertTrue(set(e["antecedent"] for e in event["antecedent_search"])
+                            <= set(event["antecedent_layers"][0]))
+
+    def test_simulated_matched_pareto(self):
+        cases = ("or_comm_forward", "nat_add_identities")
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._check_pareto(run(cases=cases, missing_antecedent=True,
+                                  allocation_comparison=True, pareto_comparison=True,
+                                  max_expansions=1, max_discovery_steps=2), cases)
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_matched_pareto(self):
+        cases = ("or_comm_forward",)
+        report = run(cases=cases, missing_antecedent=True, allocation_comparison=True,
+                     pareto_comparison=True, max_expansions=1, max_discovery_steps=2)
+        self._check_pareto(report, cases)
+        print("SOURCE_RESILIENCE_PARETO " + json.dumps(report, sort_keys=True), flush=True)
+
+
 if __name__ == "__main__":
     unittest.main()
