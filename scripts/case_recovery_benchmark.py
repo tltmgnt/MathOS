@@ -54,13 +54,13 @@ def _metered(check_cap, work_cap, action):
             "denied_work_charges": meter.denied_work}
 
 
-def _search(agenda, policy, steps, limits, max_replays):
+def _search(agenda, policy, steps, limits, max_replays, alternative_terms=False):
     events = []
     status = "step_cap"
     proof = None
     for _ in range(steps):
         event = agenda.step_refine(limits=limits, max_replays=max_replays,
-                                   dependency_policy=policy)
+                                   dependency_policy=policy, alternative_terms=alternative_terms)
         events.append(event)
         if event["status"] == "kernel_checked":
             try:
@@ -83,6 +83,7 @@ def _search(agenda, policy, steps, limits, max_replays):
 
 
 def compare(*, mode="library", case="original", replacement=False,
+            autonomous_replacement=False,
             check_cap=4096, work_cap=5_000_000,
             steps=64, max_replays=1000, timeout=30):
     """Same library, graph, withdrawal and per-phase allowance in each arm.
@@ -93,6 +94,9 @@ def compare(*, mode="library", case="original", replacement=False,
     bounded repair/retry/search phase. No success is credited without final
     exact replay inside its phase allowance. No automatic unquarantine.
     """
+    if (type(autonomous_replacement) is not bool or
+            (replacement and autonomous_replacement)):
+        raise ValueError("choose at most one replacement policy")
     if mode not in MODES or case not in CASES or type(replacement) is not bool or any(type(x) is not int or x < 1 for x in
                               (check_cap, work_cap, steps, max_replays)):
         raise ValueError("invalid benchmark mode or budget")
@@ -154,7 +158,8 @@ def compare(*, mode="library", case="original", replacement=False,
                             raise ValueError("replacement must be distinct and independent")
                     for leaf in repair["invalid_acquisitions"]:
                         agenda.retry_obligation(leaf)
-                    result = _search(agenda, arm, steps, limits, max_replays)
+                    result = _search(agenda, arm, steps, limits, max_replays,
+                                     alternative_terms=autonomous_replacement)
                     return {**result, "repair": repair, "preserved_leaf_paths": preserved,
                             "replacement_record": replacement_id}
 
@@ -169,7 +174,8 @@ def compare(*, mode="library", case="original", replacement=False,
                 raise ValueError("benchmark mutated source library")
         return {"schema": "mathos.case-recovery-benchmark/v1",
                 "profile": INIT_PROFILE, "mode": mode, "case": case,
-                "replacement": replacement, "baseline": baseline,
+                "replacement": replacement, "autonomous_replacement": autonomous_replacement,
+                "baseline": baseline,
                 "goal": ctx.goal_id, "sources": provenance("nat_add_identities"),
                 "pool": [rid for _, rid in pool], "withdrawal": withdrawal,
                 "check_cap_per_phase": check_cap, "work_cap_per_phase": work_cap,
@@ -185,12 +191,14 @@ def main():
     parser.add_argument("--mode", choices=MODES, default="library")
     parser.add_argument("--case", choices=CASES, default="original")
     parser.add_argument("--replacement", action="store_true")
+    parser.add_argument("--autonomous-replacement", action="store_true")
     parser.add_argument("--check-cap", type=int, default=4096)
     parser.add_argument("--work-cap", type=int, default=5_000_000)
     parser.add_argument("--steps", type=int, default=64)
     parser.add_argument("--timeout", type=float, default=30)
     args = parser.parse_args()
     print(json.dumps(compare(mode=args.mode, case=args.case, replacement=args.replacement,
+                             autonomous_replacement=args.autonomous_replacement,
                              check_cap=args.check_cap,
                              work_cap=args.work_cap, steps=args.steps,
                              timeout=args.timeout), sort_keys=True), flush=True)
