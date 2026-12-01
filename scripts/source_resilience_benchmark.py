@@ -21,13 +21,24 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
 from mathos.proof_analysis.tga_engine import Budget, ResourceLimitError
-from scripts.contextual_strategy_benchmark import Meter, TRUE, eq, fingerprint
+from scripts.contextual_strategy_benchmark import Meter, TRUE, eq
 from scripts.contextual_strategy_source_evaluation import CASES, PROSPECTIVE_CASES, CROSS_DOMAIN_CASES, UPSTREAM, provenance, source_fixture
 from scripts.contextual_strategy_evaluation import binary
 
 ARMS = ("first_proof", "resilience_expansion")
 THREE_ARMS = ARMS + ("multistep_expansion",)
 ALLOCATION_ARMS = ("sequential_allocation", "adaptive_allocation")
+
+
+def fingerprint(memory):
+    """Bind logical dump contents, independent of SQLite row insertion order.
+
+    Sorted complete statements preserve multiplicities, schema and values;
+    this is an identity digest, not a SQL script to restore. Historical
+    order-sensitive baseline digests must not be mixed with this contract.
+    """
+    return _digest({"schema": "mathos.resilience-baseline/v2",
+                    "statements": sorted(memory.db.iterdump())})
 
 
 def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeout=30,
