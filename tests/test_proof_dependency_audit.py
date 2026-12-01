@@ -129,6 +129,31 @@ class ProofDependencyAuditTests(unittest.TestCase):
         finally:
             m.close()
 
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_mathlib_composed_dynamics(self):
+        from fractions import Fraction
+        from mathos.research import lyapunov_synthesis as l
+        from mathos.research.continuous_invariants import vector_field
+        from mathos.research.operator_algebra import _encode
+        m=TheoremMemory(":memory:",mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"])
+        try:
+            x=_encode({(1,):Fraction(1)})
+            v=_encode({(2,):Fraction(1)})
+            f=vector_field(1,[_encode({(1,):Fraction(-1)})])
+            cert=l.certificate(f,v,[],[{"weight":"2","polynomial":x}])
+            proof=l.prove(m,f,cert,work_cap=100000,check_cap=40)
+            self.assertEqual(proof["status"],"kernel_checked_identities",proof)
+            root=proof["proof"]
+            dep=proof["component_proofs"][0]
+            result=audit(m,[root],work_cap=100000,check_cap=40)
+            self.assertEqual(result["reports"][0]["status"],"kernel_checked",result)
+            self.assertIn(dep,result["reports"][0]["reachable"])
+            m.quarantine(dep,"withdrawn")
+            result=audit(m,[root],work_cap=100000,check_cap=40)
+            self.assertEqual(result["reports"][0]["status"],"quarantine_blocked")
+        finally:
+            m.close()
+
 
 if __name__=="__main__":
     unittest.main()
