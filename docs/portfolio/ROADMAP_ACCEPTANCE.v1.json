@@ -259,6 +259,24 @@
           "reference": "docs/portfolio/PROOF_ARCHIVE.md",
           "source_sha": "682446852af2f96916f993b311d7a613e853a40a",
           "scope": "Migration procedure, storage metrics and scope limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/external_linear_certificates.py",
+          "source_sha": "e4ef65cc87fed973e8bd66aacc047444ec8e0595",
+          "scope": "Exact rational feasible point and Farkas replay, SMT-LIB export and optional Z3 candidate producer."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_external_linear_certificates.py",
+          "source_sha": "1d0ee2d5b00d9b8d0e93fccd60e5f7a2c1028879",
+          "scope": "Valid/invalid witness, real optional solver and pinned Mathlib regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXTERNAL_LINEAR_CERTIFICATES.md",
+          "source_sha": "c4f956b0fab0f963b30eea788534f0fb5261b4df",
+          "scope": "Solver exchange and independent replay procedure, exact scope and limitations."
         }
       ],
       "review": null
