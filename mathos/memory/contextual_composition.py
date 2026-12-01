@@ -80,8 +80,11 @@ def forward_term(context, *, limits=None):
     introduction and implication application. Each fact gets a witness
     only after its premises do. Incomplete search; no negative theorem.
     """
-    limits = Limits() if limits is None else limits
-    budget = Budget(limits)
+    return _forward_term(context, Budget(Limits() if limits is None else limits))
+
+
+def _forward_term(context, budget):
+    limits = budget.limits
     profile = context.profile
     formulas, rules, target, local, seeds, hypotheses, _ = _forward_model(context, budget)
 
@@ -139,9 +142,10 @@ def forward_term(context, *, limits=None):
     return term
 
 
-def prove_with_records(context, records, *, limits=None, max_replays=1000):
+def prove_with_records(context, records, *, limits=None, max_replays=1000, case_analysis=False):
     """Kernel-check a local combinator and compose with selected record proofs.
 
+    Optional case_analysis permits scoped splitting of explicit disjunctions.
     Every selected record is a conservative dependency, even if unused.
     No proof term from memory is inlined into an independent term recipe.
     Selection and replay limits count top-level inputs, not all transitive
@@ -149,6 +153,8 @@ def prove_with_records(context, records, *, limits=None, max_replays=1000):
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected ContextualDiscovery")
+    if type(case_analysis) is not bool:
+        raise ValueError("case_analysis must be boolean")
     if type(records) is not list:
         raise ValueError("records must be a list")
     if type(max_replays) is not int or max_replays < 1:
@@ -180,7 +186,11 @@ def prove_with_records(context, records, *, limits=None, max_replays=1000):
             premises.append(record["graph"])
         combined = ContextualDiscovery(mem, premises + context._hypotheses,
                                        context._conclusion, profile=profile)
-        term = forward_term(combined, limits=limits)
+        if case_analysis:
+            from mathos.memory.contextual_cases import case_term
+            term = case_term(combined, budget=budget)
+        else:
+            term = forward_term(combined, limits=limits)
         if term is None:
             return {**report, "status": "unresolved"}
         combinator = mem.admit(combined.conditional_graph, {"kind": "term", "term": term},

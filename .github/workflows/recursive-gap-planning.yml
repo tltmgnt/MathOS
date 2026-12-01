@@ -6,6 +6,8 @@ on:
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_contextual_discovery.py'
       - 'tests/test_contextual_composition.py'
+      - 'tests/test_contextual_cases.py'
+      - 'mathos/memory/contextual_cases.py'
       - 'tests/test_contextual_research.py'
       - 'tests/test_contextual_minimization.py'
       - 'tests/test_contextual_schema.py'
@@ -58,6 +60,8 @@ on:
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_contextual_discovery.py'
       - 'tests/test_contextual_composition.py'
+      - 'tests/test_contextual_cases.py'
+      - 'mathos/memory/contextual_cases.py'
       - 'tests/test_contextual_research.py'
       - 'tests/test_contextual_minimization.py'
       - 'tests/test_contextual_schema.py'
@@ -160,6 +164,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_context_gap_analysis.py' -v
           python -m unittest discover -s tests -p 'test_contextual_composition.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_cases.py' -v
           python -m unittest discover -s tests -p 'test_contextual_research.py' -v
           python -m unittest discover -s tests -p 'test_contextual_minimization.py' -v
           python -m unittest discover -s tests -p 'test_theorem_schema.py' -v

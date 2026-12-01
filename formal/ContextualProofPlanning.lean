@@ -363,6 +363,33 @@ theorem charge_trace_exact (cap used : Nat) (charges : List Nat) (final : Nat)
   | nil => rfl
   | cons _ _ _ _ _ _ ih => exact ih
 
+/- Case analysis discharges each branch assumption separately. -/
+theorem discharge_or_elim {α : Type} (P : α → Prop) (xs : List α)
+    (a b : α) (q : Prop)
+    (major : Discharge P xs (P a ∨ P b))
+    (left : Discharge P (xs ++ [a]) q)
+    (right : Discharge P (xs ++ [b]) q) :
+    Discharge P xs q := by
+  apply (discharge_iff P xs q).mpr
+  intro hs
+  have hl := (discharge_append P xs [a] q).mp left
+  have hr := (discharge_append P xs [b] q).mp right
+  exact Or.elim ((discharge_iff P xs (P a ∨ P b)).mp major hs)
+    ((discharge_iff P xs (Discharge P [a] q)).mp hl hs)
+    ((discharge_iff P xs (Discharge P [b] q)).mp hr hs)
+
+theorem discharge_or_comm_forward {α : Type} (P : α → Prop)
+    (xs : List α) (a b : α)
+    (major : Discharge P xs (P a ∨ P b)) :
+    Discharge P xs (P b ∨ P a) := by
+  apply discharge_or_elim P xs a b (P b ∨ P a) major
+  · apply (discharge_iff P (xs ++ [a]) (P b ∨ P a)).mpr
+    intro hs
+    exact Or.inr (hs a (by simp))
+  · apply (discharge_iff P (xs ++ [b]) (P b ∨ P a)).mpr
+    intro hs
+    exact Or.inl (hs b (by simp))
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -407,3 +434,6 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.charge_trace_bound
 #print axioms ContextualProofPlanning.charge_trace_exact
+
+#print axioms ContextualProofPlanning.discharge_or_elim
+#print axioms ContextualProofPlanning.discharge_or_comm_forward

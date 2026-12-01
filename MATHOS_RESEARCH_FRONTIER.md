@@ -1588,3 +1588,72 @@ selection. REC-F8c4b1 submitted; externally curated multi-domain
 benchmark, repeated budget-controlled evaluation, disjunction
 elimination and adaptive strategy learning remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 024 — Ω-REC-009a: scoped recursive disjunction elimination
+
+Main audited at 56822f7f96378b6e612e85333fd1e9eee6fe234b.
+#571 exact head ffd730439fa6024156655c1c7fd7531f95294d14 passed
+run 46567294053; job 142369359279 emitted source-derived evaluation,
+manifest 00e1961784f2b33ff19f3d53ef324bc66511a221fc783bb9a1d408999791adcd.
+Calibration selected guided, cap 128:
+arm                  successes  direct  checks  work
+full_pool            3/4        5       42      656
+guided               3/4        2       28      1500
+full_then_minimize   3/4        2       91      1275
+All three unresolved on or_comm_forward. Not a refutation;
+disjunction elimination absent. No general performance claim.
+#571 merged into research parent only; four exact verified blobs
+relative to #570 head cc1ab43973224ec9e074f0945401f9bd84aa2f50
+nonoverlapping with main, identical in merge db9848baf7040f21b74c392d7337d783815c1a4d.
+Integrated these into isolated main-based two-parent commit
+303e3cb00a67e7c058612119954e52c4fffda1fc. No main mutation.
+
+Proposition: if Γ derives A∨B, Γ,A derives C and Γ,B derives C,
+then Γ derives C. Keep both branch hypotheses scoped; discharge
+them before recombination. Two Lean candidates discharge_or_elim
+and discharge_or_comm_forward, using discharge_append, discharge_iff,
+and ordinary Or.elim. Abstract result, not proof of concrete
+Python refinement.
+
+Implementation: opt-in contextual_cases.case_term and
+prove_with_cases; existing prove_with_records accepts optional
+case_analysis=True, defaults unchanged. Added reviewed Init
+constant Or.elim, also inherited by Mathlib allowlist. Kernel
+still sole proof authority. Peel leading arrows, run existing
+forward search first, choose first explicit top-level disjunction
+not split along current path, retain original context, append
+one disjunct per branch. Iterate DFS over solve/join tasks, no
+recursive Python call stack or arbitrary branch depth ceiling.
+Each branch yields closed lambda; combine by applying branch
+proofs to original variables and respective local disjunct,
+then Or.elim and discharge all original hypotheses. If a leaf
+fails, return unresolved; no branch admitted to theorem memory.
+Existing admission/compose/replay preserves source dependencies.
+One shared charged-work budget across case tree and leaf search
+(and record selection when called through compose); bounded
+individual graph sizes and retained task/result counts, not
+complete CPU/memory/rendering or kernel cost accounting.
+Finite path because splits only explicit original or proper
+disjunct subformulas and each rendered disjunction split once
+per path. Potential exponential branch count. Not complete
+propositional reasoning; no splitting of inferred disjunctions,
+no branch-specific persistent agenda, no arbitrary implication
+introduction except leading arrows, no automatic explosion
+or general disjunction elimination search. No changes to
+baseline benchmark strategy or historical measurements.
+
+Counterexamples: A∨B does not entail A; one successful branch
+does not establish a shared conclusion; global admission of
+branch assumptions leaks context; repeated splitting of same
+disjunction can loop. Tests: simulated and actual kernel
+lifecycle on source-derived or_comm_forward, nested case split,
+leading implication goal, two-record branch proof and quarantine,
+missing branch, no local hypothesis leakage, work exhaustion
+and unchanged memory on failure. Existing source benchmark
+continues to expect unresolved for baseline policies.
+Three test methods and two Lean theorem candidates submitted;
+new CI pending, no local execution claimed. REC-F9a scoped
+case analysis submitted; inferred-disjunction selection,
+persistent case obligations, abstract completeness for a
+defined fragment and concrete refinement remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
