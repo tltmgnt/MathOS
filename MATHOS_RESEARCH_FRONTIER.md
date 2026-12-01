@@ -4355,3 +4355,30 @@ but remain blocked for genuinely external evaluation and reproduction.
 README remains 10/27; stricter register 0 accepted, 13 partial, 2 blocked,
 12 unassessed. No external reviewer, independent corpus, local tests,
 verified reproduction, merge or main mutation claimed.
+
+## Cycle 077 — exact counterinstances and uncertainty calibration (R23)
+
+Stack on provisional #660 head 425d2b5cff89630c85c6cea63f5fffd2a1c8b3d6.
+Audit #630 changed to head b9d1763efebd2a2cc02cced4cf6d8eb0ecf5c49d
+with 0/16 observed workflow successes and all pending; prior success
+counts concern the old head. #641/#643 retain signed recurrence failures.
+#653 7/11 observed successes, four pending; #655 1/10, #656 1/8,
+#657 1/8, #658 0/9, #659 0/10, #660 0/9 with remaining pending.
+No repair confirmation.
+
+Adds exact conditional Nat-law counterexample certificates, binding
+the law, universe, assignment and premise/conclusion values. Optional
+pinned Lean replay checks the negation of the closed instance. Symbolic
+polynomial equality labels and validated counterinstances give binary
+reference truth; unresolved references remain unknown. A visible six-case
+pilot and fixed exact rational Brier, ten-bin ECE and selective-risk
+metrics retain missing, abstained and unknown-label forecasts and explicit
+coverage denominators. Synthetic forecast controls are not actual
+system calibration. Draft protocol, CLI, regression tests and CI added.
+No independent preregistration or population calibration claim.
+
+R23 advances from not assessed to partial. All five scientific evaluation
+objectives now have partial implementation evidence. Strict register:
+0 accepted, 14 partial, 2 blocked, 11 unassessed; README 10/27 unchanged.
+R15/R18 still require independent participants. No local test execution,
+verified calibration, merge or main mutation.
