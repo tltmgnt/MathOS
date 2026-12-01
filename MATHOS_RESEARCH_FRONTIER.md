@@ -1657,3 +1657,59 @@ case analysis submitted; inferred-disjunction selection,
 persistent case obligations, abstract completeness for a
 defined fragment and concrete refinement remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 025 — Ω-REC-009b1: grounded inferred-disjunction case analysis
+
+Main audited at ae0c1fc2cb82c1d0d4b57c0072af0f1434c08ea0.
+#573 exact head 260b3f91e5d4133858585354d5c6d5ac80072745 passed
+run 46568549095; job 142373587482 confirms actual case lifecycle
+and axiom audit (discharge_or_elim and discharge_or_comm_forward
+depend on propext). #573 open against main at audit; stack on
+its exact verified head. No main mutation.
+
+Proposition: a grounded proof of major m under Γ with a sound
+interpretation meaning(m) -> meaning(a) ∨ meaning(b), together
+with grounded proofs of c under Γ,a and Γ,b, yields the discharged
+meaning(c) under Γ. Two Lean candidates grounded_major_or_elim
+and grounded_major_branches compose contextual_sound and
+discharge_or_elim. Abstract model, not a proof of Python refinement.
+
+Implementation: opt-in inferred=True on case_term/prove_with_cases
+and inferred_cases=True (requires case_analysis=True) on existing
+prove_with_records. Defaults unchanged. Extend existing forward
+saturation with optional split_used input: if target fails,
+choose a witnessed disjunction from reachable facts, excluding
+explicit hypotheses (handled separately), already split names,
+and disjunctions for which a disjunct is already witnessed.
+Deterministic rendered-name ordering, not a learned relevance
+ranking. Close major term under current hypotheses using the
+same witness graph. The existing case DFS prefers explicit
+disjunctions and otherwise splits this derived major. Recombine
+via Or.elim on the major applied to original local variables
+(or directly if no variables), with two separately discharged
+branch terms. Never treat the major or disjuncts as global
+facts. Only existing whole combinator admission and exact
+composition replay; conservative selected record dependencies.
+Shared measured work across saturation, branch traversal and
+recombination. Finite original subformula universe, split
+each rendered disjunction once per path; exponential possible.
+No completeness claim. No general implication introduction,
+unrestricted dependent proof search or generation of new formulas.
+No persistent branch checkpoint yet; deferred calls restart
+from original context. No change to historical benchmark modes.
+
+Counterexamples: an ungrounded implication with disjunctive
+consequent is not a proof of the major; one branch cannot
+establish shared result; mere disjunction introduction from
+known disjunct adds no information; a closed proof of a major
+under local hypotheses is not an unconditional fact. Tests
+include projection/implication-derived majors, nested branch
+inference, selected bridge provenance and withdrawal, no
+bare hypothesis admission, ungrounded/missing branch, opt-in
+validation and budget failure. Four test methods and two
+Lean candidates. New CI pending; no local execution claimed.
+REC-F9b1 inferred majors submitted. REC-F9b2 durable branch
+obligations and branch-sensitive gap planning, concrete
+refinement, completeness in a defined fragment and strategy
+evaluation remain open. Direct Tab 2 receipt unconfirmed.
+No novelty or Millennium theorem claim.
