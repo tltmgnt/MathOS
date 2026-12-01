@@ -158,7 +158,7 @@ declaration. The scalar conditions are closed arithmetic propositions. The
 decay theorem additionally requires the initial norm bound and the analytic
 continuation rule stated in its binders.
 
-To reproduce a downloaded binding against the trusted pinned Mathlib checkout:
+The [checked example](../../evidence/navier-stokes/small-data-kernel-binding.json) includes four audited declarations, including the finite Fourier norm equality. To reproduce a downloaded binding against the trusted pinned Mathlib checkout:
 
     python -m mathos.research.ns_certificate_lean receipt.json --mathlib-root /path/to/mathlib --verify
 

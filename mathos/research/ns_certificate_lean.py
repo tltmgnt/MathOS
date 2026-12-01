@@ -30,14 +30,15 @@ def render(initial, viscosity, order, radius, certificate):
     finite_norm = " + ".join(norm_terms) or "(0 : ℝ)"
     m, nu, b, k = map(lambda key: literal(bound[key]), ("initial_norm_bound", "viscosity", "radius",
                                  "integrated_smoothing_bound",))
-    return f"""import Mathlib
+    return f"""import Mathlib.Data.Complex.Exponential
+import Mathlib.Tactic.NormNum
 
 namespace MathOS.CertificateReplay
 
 -- M is the Python-replayed bound at Wiener order {order}.
 -- The caller must establish the norm bound and the analytic continuation rule.
 theorem coefficient_bound : {finite_norm} = {m} := by
-  norm_num
+  norm_num [abs_div]
 
 theorem scalar_conditions :
     {m} + (18 / {nu}) * {b}^2 ≤ {b} ∧ 2 * (18 / {nu}) * {b} < 1 := by

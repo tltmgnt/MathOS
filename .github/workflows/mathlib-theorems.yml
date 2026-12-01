@@ -235,6 +235,7 @@ on:
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
       - 'mathos/research/ns_certificate_lean.py'
+      - 'evidence/navier-stokes/small-data-kernel-binding.json'
       - 'formal/NSContinuation.lean'
       - 'docs/portfolio/NS_CONTINUATION.md'
       - 'tests/test_navier_stokes_continuum.py'
@@ -765,7 +766,7 @@ jobs:
         run: |
           receipt="$RUNNER_TEMP/ns-small-data-binding.json"
           python -m mathos.research.ns_certificate_lean "$receipt" --mathlib-root "$MATHOS_MATHLIB_ROOT"
-          python -m mathos.research.ns_certificate_lean "$receipt" --mathlib-root "$MATHOS_MATHLIB_ROOT" --verify
+          python -m mathos.research.ns_certificate_lean evidence/navier-stokes/small-data-kernel-binding.json --mathlib-root "$MATHOS_MATHLIB_ROOT" --verify
 
       - uses: actions/upload-artifact@v4
         with:

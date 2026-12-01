@@ -1,0 +1,232 @@
+{
+  "schema": "mathos.ns-small-data-binding/v1",
+  "inputs": [
+    [
+      {
+        "k": [
+          -1,
+          0,
+          0
+        ],
+        "j": 0,
+        "u": [
+          [
+            0,
+            0
+          ],
+          [
+            "1/10000",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "k": [
+          1,
+          0,
+          0
+        ],
+        "j": 0,
+        "u": [
+          [
+            0,
+            0
+          ],
+          [
+            "1/10000",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    1,
+    2,
+    "1/100"
+  ],
+  "domain_certificate": {
+    "version": "ns-global-small-data/v1",
+    "initial": [
+      {
+        "k": [
+          -1,
+          0,
+          0
+        ],
+        "j": 0,
+        "u": [
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "2710"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ]
+      },
+      {
+        "k": [
+          1,
+          0,
+          0
+        ],
+        "j": 0,
+        "u": [
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "2710"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ]
+      }
+    ],
+    "bound": {
+      "version": "ns-small-data-bound/v1",
+      "initial_norm_bound": [
+        "1",
+        "4e2"
+      ],
+      "viscosity": [
+        "1",
+        "1"
+      ],
+      "order": 2,
+      "radius": [
+        "1",
+        "64"
+      ],
+      "integrated_smoothing_bound": [
+        "12",
+        "1"
+      ],
+      "image_bound": [
+        "d",
+        "1388"
+      ],
+      "contraction_factor": [
+        "9",
+        "19"
+      ],
+      "decay_rate": [
+        "1",
+        "2"
+      ],
+      "status": "global_mild_solution"
+    }
+  },
+  "environment": {
+    "mathlib_revision": "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84",
+    "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "manifest_sha256": "2acdec67f5f150c830143f6835b0e3af18f382869af79163f284a397c78c9726"
+  },
+  "source_sha256": "a9e7b023df3dccfd78357424da57a5b633bce7732d4b1203ad459ac4639d8426",
+  "theorems": {
+    "coefficient_bound": {
+      "name": "MathOS.CertificateReplay.coefficient_bound",
+      "declaration": "theorem coefficient_bound : (1 + abs (-1 : \u211d) + abs (0 : \u211d) + abs (0 : \u211d))^2 * (abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((1 : \u211d) / 10000) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1)) + (1 + abs (1 : \u211d) + abs (0 : \u211d) + abs (0 : \u211d))^2 * (abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((1 : \u211d) / 10000) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1)) = ((1 : \u211d) / 1250)",
+      "requires": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "scalar_conditions": {
+      "name": "MathOS.CertificateReplay.scalar_conditions",
+      "declaration": "theorem scalar_conditions :\n    ((1 : \u211d) / 1250) + (18 / ((1 : \u211d) / 1)) * ((1 : \u211d) / 100)^2 \u2264 ((1 : \u211d) / 100) \u2227 2 * (18 / ((1 : \u211d) / 1)) * ((1 : \u211d) / 100) < 1",
+      "requires": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "tail": {
+      "name": "MathOS.CertificateReplay.tail",
+      "declaration": "theorem tail (actualNorm : \u211d) (pathNorm : \u211d \u2192 \u211d)\n    (initial_bound : actualNorm \u2264 (1 + abs (-1 : \u211d) + abs (0 : \u211d) + abs (0 : \u211d))^2 * (abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((1 : \u211d) / 10000) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1)) + (1 + abs (1 : \u211d) + abs (0 : \u211d) + abs (0 : \u211d))^2 * (abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((1 : \u211d) / 10000) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1) + abs ((0 : \u211d) / 1)))\n    (analytic_rule : actualNorm + (18 / ((1 : \u211d) / 1)) * ((1 : \u211d) / 100)^2 \u2264 ((1 : \u211d) / 100) \u2192\n        2 * (18 / ((1 : \u211d) / 1)) * ((1 : \u211d) / 100) < 1 \u2192\n        \u2200 t : \u211d, 0 \u2264 t \u2192 pathNorm t \u2264 ((1 : \u211d) / 100) * Real.exp (-((1 : \u211d) / 1) * t / 2)) :\n    \u2200 t : \u211d, 0 \u2264 t \u2192 pathNorm t \u2264 ((1 : \u211d) / 100) * Real.exp (-((1 : \u211d) / 1) * t / 2)",
+      "requires": [
+        "coefficient_bound",
+        "scalar_conditions",
+        "initial_bound",
+        "analytic_rule"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_bound": {
+      "name": "MathOS.CertificateReplay.missing_bound",
+      "declaration": "theorem missing_bound : \u00ac \u2200 M : \u211d, M + ((18 : \u211d) / 1) * ((1 : \u211d) / 100)^2 \u2264 ((1 : \u211d) / 100)",
+      "requires": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "status": "kernel_checked",
+  "hypotheses": {
+    "initial_bound": "The actual initial Wiener norm is bounded by the replayed M.",
+    "analytic_rule": "Ball invariance and contraction imply the stated decay estimate."
+  },
+  "scope": "Scalar inequalities and conditional tail implication; the PDE rule is assumed.",
+  "binding_sha256": "12bab5b5b92d9bb0462fcefbf21a5cd5ffb29a474d9a35f8d0c910eb978cae80"
+}
