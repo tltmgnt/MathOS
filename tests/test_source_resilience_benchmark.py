@@ -199,5 +199,26 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
                                     for e in event.get("antecedent_search", [])))
         print("SOURCE_RESILIENCE_COST_GRID " + json.dumps(report, sort_keys=True), flush=True)
 
+    def test_simulated_full_calibration_receipt(self):
+        from copy import deepcopy
+        from scripts.validate_resilience_calibration import receipt
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = calibrate_run()
+        metadata = dict(commit="a"*40, lean_version="Lean (version 4.14.0, simulated)")
+        result = receipt(report, **metadata)
+        self.assertEqual(len(result["cases"]), 4)
+        self.assertTrue(all(len(c["arms"]) == 5 for c in result["cases"]))
+        self.assertEqual(result["report_digest"], _digest(report))
+        self.assertEqual(result["receipt_id"], _digest({
+            k: v for k, v in result.items() if k != "receipt_id"}))
+        bad = deepcopy(report)
+        bad["summary"]["chosen_weight"] = 999
+        with self.assertRaises(ValueError):
+            receipt(bad, **metadata)
+        bad = deepcopy(report)
+        bad["calibration_runs"]["cases"][0]["runs"][0]["evaluation_failure"] = "deferred"
+        with self.assertRaises(ValueError):
+            receipt(bad, **metadata)
+
 if __name__ == "__main__":
     unittest.main()
