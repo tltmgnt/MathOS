@@ -108,12 +108,14 @@ def compare(*, mode="library", case="original", replacement=False,
         # Freeze the alternate certificate before either arm, but admit it
         # only after withdrawal and inside the measured recovery allowance.
         target = pool[0][0]
-        original_term = source._load(withdrawal)["recipe"]["term"]
-        alternate_nodes = []
-        left = _append(alternate_nodes, original_term)
-        right = _append(alternate_nodes, target)
-        alternate_nodes.append({"op": "ascribe", "left": left, "right": right})
-        alternate = {"nodes": alternate_nodes, "root": len(alternate_nodes)-1}
+        alternate = None
+        if replacement:
+            original_term = source._load(withdrawal)["recipe"]["term"]
+            alternate_nodes = []
+            left = _append(alternate_nodes, original_term)
+            right = _append(alternate_nodes, target)
+            alternate_nodes.append({"op": "ascribe", "left": left, "right": right})
+            alternate = {"nodes": alternate_nodes, "root": len(alternate_nodes)-1}
         limits = Limits()
         runs = []
         for arm in ARMS:
@@ -160,6 +162,16 @@ def compare(*, mode="library", case="original", replacement=False,
                         agenda.retry_obligation(leaf)
                     result = _search(agenda, arm, steps, limits, max_replays,
                                      alternative_terms=autonomous_replacement)
+                    if autonomous_replacement:
+                        row = clone.db.execute(
+                            "SELECT status,proof FROM case_research_acquisition "
+                            "WHERE project=? AND obligation=?",
+                            (agenda.project, agenda._obligation_key(target))).fetchone()
+                        if row and row[0] == "checked":
+                            replacement_id = row[1]
+                            checked = agenda.context._checked(replacement_id, target)
+                            if replacement_id == withdrawal or checked["record"]["dependencies"]:
+                                raise ValueError("replacement must be distinct and independent")
                     return {**result, "repair": repair, "preserved_leaf_paths": preserved,
                             "replacement_record": replacement_id}
 
