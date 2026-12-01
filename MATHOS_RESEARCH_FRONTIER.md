@@ -1180,3 +1180,65 @@ REC-F8b1 partial binding compatibility and multi-anchor search
 submitted. REC-F8b2 dependent/open substitution and typed
 constraint solving, REC-F8c durable schema scheduling remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 018 — Ω-REC-008b2: scoped closed substitution and dependent application
+
+Main audited at 59db4cfe323fba7ffc0b50867cb9e923743a972a.
+#550/#551 merged to main, #554/#555 merged to research parents.
+Exact #555 head a289db4d23d0d8548275e8c161f8ecade543a5a7 passed
+workflow 46412717618 (five Lean declarations and multi-anchor tests).
+Six schema paths were still absent/outdated in main: tree comparison
+against #550 merged head cabd2c9b1af49fb78b6a4af183019709620a3be4
+showed no overlap. Sync PR #560 head b7bf1e6a026d7e0c835f9181a1d1123d0c51373e
+preserves verified schema blobs from merged tip
+2c7af69a75536b06a06706762108dcd9971269f9 and latest main.
+Stack new work on #560. Fresh exact-head CI required.
+
+Proposition: lexical masking of partial substitution at a binder
+removes its binding in the body, leaves other bindings unchanged,
+and commutes for successive masks. A dependent schema
+forall x, forall y : D(x), H(x,y) -> forall z : E(x,y), C(x,y,z)
+with well-typed x,y and contextual H(x,y) yields contextual
+forall z, C(x,y,z). Four Lean candidate declarations formalize
+mask lookup and abstract dependent application. No theorem yet
+connects the full concrete UMIR DAG algorithm to Lean semantics.
+
+Implementation: opt-in scoped=True extends the existing
+specialize_contextual / prove_with_schemas path. Default remains
+binder-free. The leading telescope has distinct parameter IDs;
+the checked schema may now retain nested binders in the matrix.
+Only closed arguments are inferred, via existing alpha-aware
+matcher and optional multi-anchor unions. Never substitute open
+terms or extract anchors below binder scopes. Scope-aware matrix
+instantiation uses iterative DAG postorder, memoized by
+(node, masked parameter IDs). A binder shadows its identifier
+only in its body, not its domain. Closed arguments are copied
+once and checked for closure. Preserve nested binders and all
+conditional premises. Entire instance must be admitted and
+replayed via existing specialize recipe with source dependency.
+Lean checks argument typing including dependent domains.
+No new admission mechanism, no general dependent type inference,
+no metavariable synthesis, no higher-order or definitional
+unification. Budget charges traversal states, masks, references
+and copied nodes, bounds output nodes and memo states; it does not
+measure every matcher/render/kernel operation or all memory.
+
+Counterexamples: caching by node alone mis-substitutes shared
+nodes occurring inside and outside a shadowing binder; masking
+a binder in its domain is incorrect; accepting free variables
+in arguments risks capture; matching an argument of the wrong
+dependent type does not establish the instance. Treat kernel
+rejection as candidate failure, not a refutation. Preserve source
+quarantine and contextual hypothesis isolation.
+
+Evidence submitted: five new tests for shared-node shadowing,
+domain-before-body masking, closed nested argument and free-variable
+rejection, resource bounds, iterative depth 1500, actual kernel
+nested forall specialization and dependent proof argument
+specialization with wrong-type rejection, plus transitive
+quarantine. Existing regression suites retained. No local or
+exact-head CI pass claimed. REC-F8b2 scoped closed substitution
+and dependent application submitted. General open substitution,
+type-directed inference, formal concrete substitution refinement,
+persistent schema agenda and held-out strategy evaluation remain
+open. Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

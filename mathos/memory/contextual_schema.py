@@ -38,8 +38,8 @@ def _anchors(context, budget):
     return [seen[k] for k in sorted(seen)]
 
 
-def _matrix(schema, budget):
-    """A distinct leading forall telescope with a binder-free matrix."""
+def _matrix(schema, budget, *, scoped=False):
+    """Extract a distinct leading telescope from a validated closed schema."""
     root, nodes, params = schema["root"], schema["nodes"], []
     while nodes[root]["op"] == "forall":
         budget.tick()
@@ -52,8 +52,8 @@ def _matrix(schema, budget):
         return None
     body = subgraph(schema, root)
     budget.tick(len(body["nodes"]))
-    if any(n["op"] in _BIND or (n["op"] == "var" and n["binder"] not in params)
-           for n in body["nodes"]):
+    if not scoped and any(n["op"] in _BIND or (n["op"] == "var" and n["binder"] not in params)
+                          for n in body["nodes"]):
         return None
     return params, body
 
@@ -86,6 +86,74 @@ def _instantiate(body, params, args, profile, budget):
         mapping[i] = len(nodes)
         nodes.append(node)
     result = {"nodes": nodes, "root": mapping[body["root"]]}
+    _contract(profile, result)
+    return result
+
+
+def _instantiate_scoped(body, params, args, profile, budget):
+    """Substitute closed terms for free outer parameters, respecting scope.
+
+    The matrix comes from a validated closed schema. A binder masks its
+    own identifier only in its body, not in its domain. Copy closed
+    arguments once; they cannot acquire free variables under a binder.
+    Memoize by (node, masked parameter IDs), not node alone, since shared
+    DAG nodes can occur both inside and outside a shadowing binder.
+    """
+    if len(params) != len(args) or len(set(params)) != len(params):
+        raise ValueError("expected distinct fully assigned parameters")
+    nodes, replacements, memo = [], {}, {}
+    parameters = frozenset(params)
+
+    def room(count):
+        budget.tick(count)
+        if len(nodes) + count > budget.limits.max_nodes:
+            raise ResourceLimitError("scoped instance node limit exceeded")
+
+    for p, arg in zip(params, args):
+        room(len(arg["nodes"]))
+        _contract(profile, arg)
+        replacements[p] = _append(nodes, arg)
+
+    root = (body["root"], frozenset())
+    pending = [(root, False)]
+    while pending:
+        state, done = pending.pop()
+        budget.tick(1 + len(state[1]))
+        if state in memo:
+            continue
+        i, masked = state
+        old = body["nodes"][i]
+        if not done and len(memo) >= budget.limits.max_retained_sets:
+            raise ResourceLimitError("scoped instance state limit exceeded")
+        if old["op"] == "var" and old["binder"] in parameters - masked:
+            memo[state] = replacements[old["binder"]]
+            continue
+
+        def child(key, j):
+            scope = masked
+            if key == "body" and old["op"] in _BIND and old["binder"] in parameters:
+                scope = masked | {old["binder"]}
+            return j, scope
+
+        refs = [(k, child(k, old[k])) for k in _REFS if k in old]
+        argstates = [child("args", j) for j in old.get("args", [])]
+        budget.tick(len(refs) + len(argstates))
+        if not done:
+            pending.append((state, True))
+            pending.extend((s, False) for _, s in refs if s not in memo)
+            pending.extend((s, False) for s in argstates if s not in memo)
+            continue
+        if len(memo) >= budget.limits.max_retained_sets:
+            raise ResourceLimitError("scoped instance state limit exceeded")
+        room(1)
+        node = dict(old)
+        for k, s in refs:
+            node[k] = memo[s]
+        if "args" in old:
+            node["args"] = [memo[s] for s in argstates]
+        memo[state] = len(nodes)
+        nodes.append(node)
+    result = {"nodes": nodes, "root": memo[root]}
     _contract(profile, result)
     return result
 
@@ -199,7 +267,7 @@ def _argument_candidates(body, params, anchors, profile, budget, multi_anchor):
 
 
 def specialize_contextual(context, *, limits=None, max_candidates=1000,
-                          max_attempts=1000, multi_anchor=False):
+                          max_attempts=1000, multi_anchor=False, scoped=False):
     """Retrieve indexed schemas and construct exact checked instances.
 
     Candidate and attempt limits are configurable. The work counter charges
@@ -207,13 +275,15 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
     The frozen inventory and anchors exclude instances generated in this call.
     By default every parameter must be inferred by one anchor. Opt-in
     multi_anchor combines compatible partial substitutions across anchors.
-    No parameter absent from the combined matches is guessed.
+    No parameter absent from the combined matches is guessed. Opt-in scoped
+    substitution permits nested binders; arguments remain closed and Lean
+    checks all dependent types. No open-argument inference is performed.
     A rejected instance is not a negative mathematical result.
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected ContextualDiscovery")
-    if type(multi_anchor) is not bool:
-        raise ValueError("multi_anchor must be boolean")
+    if type(multi_anchor) is not bool or type(scoped) is not bool:
+        raise ValueError("multi_anchor and scoped must be boolean")
     _positive_int(max_candidates, "max_candidates")
     _positive_int(max_attempts, "max_attempts")
     mem, profile = context.memory, context.profile
@@ -250,13 +320,13 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
                 observations.append({"schema": rid, "status": "unusable_schema"})
                 continue
             budget.tick(len(record["graph"]["nodes"]))
-            matrix = _matrix(record["graph"], budget)
+            matrix = _matrix(record["graph"], budget, scoped=scoped)
             if matrix is None:
                 observations.append({"schema": rid, "status": "unsupported_telescope"})
                 continue
             params, body = matrix
             for args in _argument_candidates(body, params, anchors, profile, budget, multi_anchor):
-                graph = _instantiate(body, params, args, profile, budget)
+                graph = (_instantiate_scoped if scoped else _instantiate)(body, params, args, profile, budget)
                 goal_id = _contract(profile, graph)["id"]
                 key = (rid, goal_id, tuple(_contract(profile, a)["id"] for a in args))
                 if key in tried:
@@ -295,7 +365,7 @@ def specialize_contextual(context, *, limits=None, max_candidates=1000,
 
 
 def prove_with_schemas(context, *, records=None, limits=None, max_candidates=1000,
-                       max_attempts=1000, max_replays=1000, multi_anchor=False):
+                       max_attempts=1000, max_replays=1000, multi_anchor=False, scoped=False):
     """Specialize schemas, then use checked whole instances in contextual search."""
     if records is None:
         records = []
@@ -305,7 +375,7 @@ def prove_with_schemas(context, *, records=None, limits=None, max_candidates=100
     for rid in records:
         _id(rid)
     report = specialize_contextual(context, limits=limits, max_candidates=max_candidates,
-                                   max_attempts=max_attempts, multi_anchor=multi_anchor)
+                                   max_attempts=max_attempts, multi_anchor=multi_anchor, scoped=scoped)
     if report["status"] == "deferred":
         return {"status": "deferred", "reason": report["reason"], "specialization": report}
     result = prove_with_records(context, records + [i["proof"] for i in report["instances"]],
