@@ -228,5 +228,110 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
         finally:
             mem.close()
 
+
+def long_implication_chain(length=3):
+    # All intermediate edge types are absent from the original graph.
+    # forall P0 ... Pn : Prop, (P0 -> P1) -> ... ->
+    #     (P(n-1) -> Pn) -> (P0 -> Pn) and (P0 -> P0)
+    nodes = [{"op": "prop"}]
+    for i in range(length + 1):
+        nodes.append({"op": "var", "binder": i})
+    def emit(node):
+        nodes.append(node)
+        return len(nodes) - 1
+    assumptions = [emit({"op": "arrow", "left": i + 1, "right": i + 2})
+                   for i in range(length)]
+    target = emit({"op": "arrow", "left": 1, "right": length + 1})
+    identity = emit({"op": "arrow", "left": 1, "right": 1})
+    root = emit({"op": "and", "left": target, "right": identity})
+    for a in reversed(assumptions):
+        root = emit({"op": "arrow", "left": a, "right": root})
+    for i in reversed(range(length + 1)):
+        root = emit({"op": "forall", "binder": i, "domain": 0, "body": root})
+    return {"nodes": nodes, "root": root}
+
+
+class ResumableQuantifiedResearchTests(unittest.TestCase):
+    def _restart_lifecycle(self):
+        from mathos.memory.quantified_research import QuantifiedResearch
+        goal = long_implication_chain()
+        self.assertIsNone(quantified_term(goal, extended=True))
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "frontier.sqlite"
+            mem = TheoremMemory(db)
+            try:
+                research = QuantifiedResearch(mem, goal)
+                initial = research.snapshot()
+                self.assertEqual(initial["rounds"], 0)
+                first = research.advance(work_cap=1, check_cap=0, expansion_steps=1)
+                self.assertEqual(first["expanded_pairs"], 1)
+                self.assertEqual(first["usage"]["charged_work_units"], 1)
+                self.assertEqual(first["result"]["status"], "deferred")
+                saved = research.snapshot()
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = QuantifiedResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                result = research.advance(work_cap=100000, check_cap=20)
+                self.assertGreater(result["new_arrows"], 0)
+                self.assertTrue(result["closure_exhausted"])
+                self.assertEqual(result["result"]["status"], "kernel_checked", result)
+                proof = result["result"]["proof"]
+                self.assertEqual(mem.replay(proof)["evidence"]["id"], obligation(goal)["id"])
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 1)
+            finally:
+                mem.close()
+
+    def test_simulated_resume_and_expansion(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._restart_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_resume_and_expansion(self):
+        self._restart_lifecycle()
+
+    def test_many_rounds_match_one_round(self):
+        from mathos.memory.quantified_research import QuantifiedResearch
+        goal = long_implication_chain(5)
+        left, right = TheoremMemory(":memory:"), TheoremMemory(":memory:")
+        try:
+            a, b = QuantifiedResearch(left, goal), QuantifiedResearch(right, goal)
+            first = a.advance(work_cap=0, check_cap=0)
+            self.assertEqual(first["expanded_pairs"], 0)
+            self.assertFalse(first["closure_exhausted"])
+            # No theorem checker is needed for comparing candidate frontiers.
+            for _ in range(10000):
+                if a.snapshot()["closure_exhausted"]:
+                    break
+                a.advance(work_cap=1, check_cap=0, expansion_steps=1)
+            self.assertTrue(a.snapshot()["closure_exhausted"])
+            b.advance(work_cap=100000, check_cap=0, expansion_steps=100000)
+            self.assertTrue(b.snapshot()["closure_exhausted"])
+            self.assertEqual(a._load()[0]["pairs"], b._load()[0]["pairs"])
+            self.assertGreater(a.snapshot()["rounds"], 128)
+            self.assertGreater(a.snapshot()["new_arrows"], 0)
+        finally:
+            left.close()
+            right.close()
+
+    def test_unresolved_remains_non_evidence(self):
+        from mathos.memory.quantified_research import QuantifiedResearch
+        mem = TheoremMemory(":memory:")
+        try:
+            research = QuantifiedResearch(mem, missing_witness())
+            result = research.advance(work_cap=10000, check_cap=10)
+            self.assertTrue(result["closure_exhausted"])
+            self.assertEqual(result["result"]["status"], "unresolved")
+            self.assertEqual(mem.db.execute(
+                "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+        finally:
+            mem.close()
+
+
 if __name__ == "__main__":
     unittest.main()

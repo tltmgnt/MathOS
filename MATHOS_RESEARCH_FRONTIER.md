@@ -3287,3 +3287,35 @@ planning workflow already registers the modified source and test files.
 New tests are not locally executed; fresh CI required. No theorem
 novelty, Millennium progress or performance claim. Direct Tab 2 receipt
 unconfirmed.
+
+## Cycle 050 — renewable resource allowances and persistent intermediate lemma expansion
+
+PR #633 exact head d4816a867eb63a265ccbefabb28e1da0b56bea4e
+observed 6/6 successful workflows, including recursive planning.
+Stack on that provisional head; no direct main mutation.
+
+QuantifiedResearch persists a structurally interned implication-type
+frontier and fair pair cursor in theorem-memory SQLite. It adds previously
+absent intermediate arrow types by composing endpoint pairs, allowing
+arbitrarily long finite chains without a configured lifetime round or
+composition-length ceiling. Expansion persists before proof dispatch;
+each round accepts fresh caller-authorized work and checker allowances.
+Default allocation changes with frontier state and checker availability.
+Size limits scale with the problem and newly granted work. Legacy search
+defaults are unchanged. Candidate types are not proved lemmas: only the
+original closed goal may be admitted and freshly replayed by the kernel.
+
+This is finite transitive closure over the reachable endpoint vocabulary,
+not unrestricted formula discovery, general dependent substitution,
+recursive arbitrary theorem decomposition, or a complete prover.
+Proof synthesis restarts over retained candidates; its inner execution
+is not checkpointed. Checkpoint I/O, rendering and kernel runtime are
+not fully metered. Checksum is not authentication. Crash can redo an
+uncommitted expansion batch; lifetime accounting is not implemented.
+
+Regression tests exercise absent intermediate arrows, exact goal
+identity, reopen/resume, over 128 renewable rounds versus one batch,
+zero allowances and unresolved non-admission, simulated and pinned
+Lean replay. Existing CI test invocation retained; added source triggers.
+New tests not locally executed; fresh CI required. No novelty,
+performance, or Millennium claim. Direct Tab 2 receipt unconfirmed.
