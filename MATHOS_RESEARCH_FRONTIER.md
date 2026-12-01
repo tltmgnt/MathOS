@@ -4382,3 +4382,27 @@ objectives now have partial implementation evidence. Strict register:
 0 accepted, 14 partial, 2 blocked, 11 unassessed; README 10/27 unchanged.
 R15/R18 still require independent participants. No local test execution,
 verified calibration, merge or main mutation.
+
+## Cycle 078 — persistent role-specific agent dispatch (R25)
+
+Stack on provisional #661 head c354d38e64b30c6e30f7a1712f772abef540c6ac.
+Audit #630 1/16 observed successes on updated head b9d1763, #653
+9/11 with two pending; #659 0/10, #660 0/9, #661 0/10 with all
+remaining checks pending. No confirmation of signed recurrence repair.
+
+Adds a validated data-only roster for domain and theorem workers and
+their separate central verifier roles, persistent round-robin cursor,
+renewable per-dispatch instrumented resource grants, typed dispatch
+events, and restart/lease recovery through the existing unified queue.
+Scratch and central theorem memory must be distinct. Worker candidate
+staging does not authorize proof admission. Cursor advancement precedes
+dispatch; operational failures and resource denials are not mathematical
+negative results. No automatic retry of rejected candidates. One trusted
+local dispatcher; no authentication, sandbox, background execution or
+distributed network service. Existing fresh replay remains the evidence
+authority. Added mixed role, restart, lease, allowance and failure tests,
+pinned Lean replay control and documentation. Execution pending.
+
+R25 moves from not assessed to partial. Strict register 0 accepted,
+15 partial, 2 blocked, 10 not assessed. README remains 10/27.
+No local tests, external validation, main mutation or merge.
