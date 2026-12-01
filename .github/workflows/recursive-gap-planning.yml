@@ -11,6 +11,8 @@ on:
       - 'tests/test_case_research.py'
       - 'tests/test_research_allowance.py'
       - 'tests/test_governed_research.py'
+      - 'tests/test_research_session_log.py'
+      - 'mathos/memory/research_session_log.py'
       - 'mathos/memory/governed_research.py'
       - 'mathos/proof_analysis/research_cost.py'
       - 'mathos/memory/case_research.py'
@@ -74,6 +76,8 @@ on:
       - 'tests/test_case_research.py'
       - 'tests/test_research_allowance.py'
       - 'tests/test_governed_research.py'
+      - 'tests/test_research_session_log.py'
+      - 'mathos/memory/research_session_log.py'
       - 'mathos/memory/governed_research.py'
       - 'mathos/proof_analysis/research_cost.py'
       - 'mathos/memory/case_research.py'
@@ -187,6 +191,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_case_research.py' -v
           python -m unittest discover -s tests -p 'test_research_allowance.py' -v
           python -m unittest discover -s tests -p 'test_governed_research.py' -v
+          python -m unittest discover -s tests -p 'test_research_session_log.py' -v
           python -m unittest discover -s tests -p 'test_contextual_research.py' -v
           python -m unittest discover -s tests -p 'test_contextual_minimization.py' -v
           python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
