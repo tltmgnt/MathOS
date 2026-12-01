@@ -4837,3 +4837,21 @@ remain partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
 README 10/27 unchanged. No merge or main mutation.
 Next priority: obtain and inspect actual CI artifacts, fix any
 failures and audit the pinned formal proof path.
+
+## Cycle 098 — formal proof dependency integrity audit (R06 / R21 / R26)
+
+Stack on provisional #681 head e555871f362e1955f76775e77a4133db12247137.
+Read-only content-addressed recipe graph audit, iterative transitive
+traversal, profile/goal/recipe identity validation, dependency index
+comparison, quarantine propagation and scoped historical affected-root
+queries. Clean roots freshly replay through native TheoremMemory;
+checker unavailability, resource denial, structural errors and
+quarantine are distinct from successful replay and never refutation.
+Shared cooperative budget, canonical report digest, no database repair
+or blanket integrity guarantee. Simulated storage controls and
+conditional actual Lean/Mathlib composition/quarantine tests registered.
+Initial inspection: #681 integrated workflow 46717907185 queued.
+No local test or kernel execution claim. R06/R21/R26 remain partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No merge or main modification. Next independent certificate reproduction
+and evidence packet verification.
