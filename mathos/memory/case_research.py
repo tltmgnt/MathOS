@@ -8,6 +8,8 @@ import json
 from itertools import islice
 from fractions import Fraction
 
+from mathos.proof_analysis.research_cost import observe_discovery_cost
+
 from mathos.memory.context_gap_analysis import context_gaps
 from mathos.memory.contextual_composition import _forward_term, prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
@@ -352,7 +354,7 @@ def expand_proof_portfolio(context, *, limits=None, max_replays=1000,
 def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                                      max_candidates=32, max_sources=64,
                                      max_routes=64, max_discovery_steps=8,
-                                     allocation_policy="sequential"):
+                                     allocation_policy="sequential", checker_weight=64):
     """Extend a proved goal through bounded discovery of missing antecedents.
 
     First try the existing one-step expansion. If it has no improving route,
@@ -364,14 +366,17 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
     Durable closed-goal discovery state resumes across calls/restarts.
     Optional adaptive allocation takes one step per selection, using exact
     rational optimistic benefit / (1 + recorded steps), and a persistent
-    per-target/antecedent attempt count. This is a scheduling heuristic.
+    per-target/antecedent attempt count. Cost-sensitive allocation uses
+    cumulative observed Budget.tick work plus checker_weight times checker
+    dispatches. It is a deterministic cost proxy, not measured runtime.
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected contextual discovery")
     if any(type(x) is not int or x < 1 for x in (
-            max_replays, max_candidates, max_sources, max_routes, max_discovery_steps)):
+            max_replays, max_candidates, max_sources, max_routes, max_discovery_steps,
+            checker_weight)):
         raise ValueError("multistep bounds must be positive integers")
-    if allocation_policy not in ("sequential", "adaptive"):
+    if allocation_policy not in ("sequential", "adaptive", "cost_sensitive"):
         raise ValueError("unknown antecedent allocation policy")
     options = {"limits": limits, "max_replays": max_replays,
                "max_candidates": max_candidates, "max_sources": max_sources,
@@ -386,7 +391,7 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
     claim = _contract(profile, goal)
     base = {"goal": context.goal_id, "mathematical_certification": "NOT_CERTIFIED",
             "initial_expansion": first, "antecedent_search": events,
-            "allocation_policy": allocation_policy}
+            "allocation_policy": allocation_policy, "checker_weight": checker_weight}
     try:
         report = proof_portfolio(context, limits=budget.limits, max_replays=max_replays,
                                  max_candidates=max_candidates)
@@ -450,7 +455,13 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                 attempts INTEGER NOT NULL,
                 PRIMARY KEY(target, antecedent))""")
             mem.db.commit()
-        attempts = {}
+        if allocation_policy == "cost_sensitive":
+            mem.db.execute("""CREATE TABLE IF NOT EXISTS portfolio_cost_allocation(
+                target TEXT NOT NULL, antecedent TEXT NOT NULL,
+                attempts INTEGER NOT NULL, work INTEGER NOT NULL, checks INTEGER NOT NULL,
+                PRIMARY KEY(target, antecedent))""")
+            mem.db.commit()
+        attempts, costs = {}, {}
         for key in ranked:
             count = 0
             if allocation_policy == "adaptive":
@@ -461,7 +472,17 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                     count = row[0]
                 if type(count) is not int or count < 0:
                     raise ValueError("invalid allocation counter")
+            work = checks = 0
+            if allocation_policy == "cost_sensitive":
+                row = mem.db.execute(
+                    "SELECT attempts,work,checks FROM portfolio_cost_allocation "
+                    "WHERE target=? AND antecedent=?", (context.goal_id, key)).fetchone()
+                if row is not None:
+                    count, work, checks = row
+                if any(type(n) is not int or n < 0 for n in (count, work, checks)):
+                    raise ValueError("invalid persisted allocation costs")
             attempts[key] = count
+            costs[key] = (work, checks)
         exhausted = set()
         while len(events) < max_discovery_steps:
             remaining = [key for key in ranked if key not in exhausted]
@@ -473,6 +494,10 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                 if allocation_policy == "adaptive":
                     return (-Fraction(-priority[0], 1 + attempts[key]),
                             attempts[key], *priority)
+                if allocation_policy == "cost_sensitive":
+                    work, checks = costs[key]
+                    charge = work + checker_weight * checks + attempts[key]
+                    return (-Fraction(-priority[0], 1 + charge), attempts[key], *priority)
                 return priority
 
             budget.tick(len(remaining))
@@ -480,7 +505,13 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
             priority, graph = ranked[key]
             plan = ProofDiscovery(mem, graph, profile=profile)
             budget.tick()
-            event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
+            if allocation_policy == "cost_sensitive":
+                with observe_discovery_cost() as observed:
+                    event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
+                old_work, old_checks = costs[key]
+                costs[key] = (old_work + observed.work, old_checks + observed.checks)
+            else:
+                event = plan.step_omega(limits=budget.limits, max_replays=max_replays)
             attempts[key] += 1
             if allocation_policy == "adaptive":
                 with mem.db:
@@ -488,6 +519,16 @@ def expand_proof_portfolio_multistep(context, *, limits=None, max_replays=1000,
                         "INSERT INTO portfolio_allocation VALUES(?,?,?) "
                         "ON CONFLICT(target,antecedent) DO UPDATE SET attempts=excluded.attempts",
                         (context.goal_id, key, attempts[key]))
+            if allocation_policy == "cost_sensitive":
+                with mem.db:
+                    mem.db.execute(
+                        "INSERT INTO portfolio_cost_allocation VALUES(?,?,?,?,?) "
+                        "ON CONFLICT(target,antecedent) DO UPDATE SET "
+                        "attempts=excluded.attempts,work=excluded.work,checks=excluded.checks",
+                        (context.goal_id, key, attempts[key], *costs[key]))
+                event = dict(event, discovery_work=observed.work,
+                             checker_dispatches=observed.checks,
+                             cumulative_work=costs[key][0], cumulative_checks=costs[key][1])
             events.append({"antecedent": plan.root, "source": priority[2],
                            "optimistic_cuts_avoided": -priority[0],
                            "allocation_attempt": attempts[key], **event})
