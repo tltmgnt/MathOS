@@ -4061,3 +4061,49 @@ those bridges. Whole-set replay remains atomic and can require a
 larger grant; arithmetic, I/O and kernel time are not fully metered.
 No new autonomous coordinator, distributed execution, novel theorem,
 performance or Millennium Problem claim.
+
+## Cycle 068 — explicit ideal spanning and coefficient reconstruction hypotheses
+
+Stack on provisional #651 exact head dbd5e89d0dff363bdd84fdbe09163af4e72a2062.
+Initial audit #640 9/9 previously verified; #641 9/10, #642–644
+8/9 each, #645 8/9, #646 9/10, #647 7/10, #648 5/10,
+#649 0/10, #650 0/11 and #651 0/11 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+
+Operator ideal hypothesis export independently constructs the matrix A of
+standard-monomial action images in their union of coefficient supports.
+Exact rational elimination with an augmented identity exports a left
+inverse L. Independent checking multiplies L A and requires the identity;
+it also rechecks the original ideal and binds the exact support order.
+Every missing coordinate border monomial receives an explicit exact
+quotient/remainder witness; for an empty standard set the origin is the
+single border obligation. All border witnesses must match the prescribed
+monomial and independently replay. Export is synchronous and resource
+denial requires a new grant; no configured rank or degree ceiling.
+
+IdealHypothesisResearch reuses the durable obligation cursor with a
+distinct project identity and the certificate as the bound payload.
+It generates kernel obligations for each generator action identity,
+every border quotient equation, and each coordinate of L(A v)=v for
+arbitrary rational coefficient vectors v. The existing balanced theorem
+composition and fresh replay APIs apply. Historical completion is not
+fresh evidence; quarantine blocks replay of affected dependencies.
+
+formal/OperatorIdealHypotheses.lean supplies abstract proofs of
+injectivity and zero reflection from a left inverse of linear maps,
+and containment of arbitrary finite coordinate-word images in a stable
+submodule containing the initial element. These are conditional formal
+lemmas, not yet a formal specialization of the certificate to a
+polynomial ring quotient or a complete Lean theorem Ann(p)=I.
+The coefficient extraction, exact translation action, representation
+decoder and border closure still require a formally verified connection.
+The generated kernel obligations provide concrete arithmetic facts,
+not an end-to-end formal completeness proof.
+
+Tests cover explicit inverse reconstruction, missing/forged borders,
+incorrect support order, zero polynomial and empty standard basis,
+renewable allowance, admission/replay cursor, composite replay and
+quarantine, with simulated and pinned Mathlib cases. CI source triggers
+and formal replay registered. No local execution or Lean compilation.
+No main mutation, new distributed or autonomous coordinator, novelty,
+performance or Millennium Problem claim.
