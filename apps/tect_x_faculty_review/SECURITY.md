@@ -128,3 +128,7 @@ password reset or production identity provider is enabled.
 See [federation preparation](../../docs/portfolio/FEDERATION_POLICY.md).
 Offline binding records are not authenticated identities; no external login
 route or MFA enforcement is enabled.
+
+
+See [unwired OIDC core](../../docs/portfolio/OIDC_CORE.md). Only a trusted
+caller can supply an exchange transport. No public login route or session issuance.

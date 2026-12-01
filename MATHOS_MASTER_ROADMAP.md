@@ -494,3 +494,20 @@ issuance, external authentication or MFA verified. See
  docs/portfolio/FEDERATION_POLICY.md. Real provider integration, independent
 security and exact-main release acceptance remain outstanding. No gate closure,
 production credentials, network provisioning or spending.
+
+
+## Integration cycle XXII — unwired OIDC relying-party core
+
+#572 exact head 565e0b33b5277a8ded5271dc0d32988c7e0e1a44 14/14 reported CI passed, faculty 46567529144,
+no reviews; main 56822f7f96378b6e612e85333fd1e9eee6fe234b unprotected.
+Stack actual Authlib code exchange/S256 and PyJWT RS256 verifier over
+explicit trusted transport, short-lived single-use browser-bound state,
+nonce, pinned issuer/key/assurance, current local account binding. Synthetic
+adapter and real RSA negative controls; no browser routes, sessions, live
+provider or MFA claim. Optional dependencies confined to existing faculty
+CI regression. See docs/portfolio/OIDC_CORE.md. No gate closure or spend.
+
+Cycle XXII update: #572 merged by repository activity at ae0c1fc2cb82c1d0d4b57c0072af0f1434c08ea0;
+its merge tree is identical to the original federation head. Reconciled this
+candidate to current main, added response-status/content-type/size rejection
+and corresponding negative controls. No independent approval inferred.
