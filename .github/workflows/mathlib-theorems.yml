@@ -49,6 +49,7 @@ on:
       - 'mathos/research/symbolic_sequences.py'
       - 'mathos/research/algebraic_discovery.py'
       - 'mathos/research/signed_recurrence.py'
+      - 'mathos/research/higher_difference.py'
       - 'mathos/research/certified_convergence.py'
       - 'mathos/research/polynomial_analysis.py'
       - 'mathos/research/hilbert_operators.py'

@@ -306,5 +306,114 @@ class SignedRecurrenceTests(unittest.TestCase):
             m.close()
 
 
+
+class HigherDifferenceResearchTests(unittest.TestCase):
+    def _multivariate(self):
+        # p(x,y) = x^2*y
+        return universe(2,var(0),var(1),mul(0,0),mul(2,1))
+
+    def test_infer_directional_orders(self):
+        from mathos.research.higher_difference import HigherDifferenceResearch, verify_recurrence
+        u=self._multivariate()
+        m=TheoremMemory(":memory:")
+        try:
+            for direction,order in (([1,0],3),([0,1],2),([1,1],4),([2,0],3)):
+                r=HigherDifferenceResearch(m,u,3,direction).advance(work_cap=100000,check_cap=0)
+                self.assertEqual(r["result"]["status"],"conjecture",r)
+                c=r["candidate"]
+                self.assertEqual(c["order"],order)
+                self.assertTrue(verify_recurrence(u,3,direction,c))
+                for wrong in (order-1,order+1):
+                    self.assertFalse(verify_recurrence(u,3,direction,{**c,"order":wrong}))
+                self.assertFalse(verify_recurrence(u,3,[3,1],c))
+                self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+            # Positive order one for the zero or shift-invariant polynomial.
+            for z,root,direction in ((universe(1,num(0)),0,[1]),(u,1,[1,0])):
+                r=HigherDifferenceResearch(m,z,root,direction).advance(work_cap=1000,check_cap=0)
+                self.assertEqual(r["candidate"]["order"],1)
+            with self.assertRaises(ValueError):
+                HigherDifferenceResearch(m,u,3,[0,0])
+            with self.assertRaises(ValueError):
+                HigherDifferenceResearch(m,u,3,[1,-1])
+            # No fixed order cap in the supplied polynomial grammar.
+            high=universe(1,var(0),mul(0,0),mul(1,1),mul(2,2))
+            r=HigherDifferenceResearch(m,high,3,[1]).advance(work_cap=100000,check_cap=0)
+            self.assertEqual(r["candidate"]["order"],9)
+        finally:
+            m.close()
+
+    def _lifecycle(self, mathlib_root):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from mathos.research.higher_difference import (
+            HigherDifferenceResearch, recurrence_graph, verify_recurrence,
+        )
+        from mathos.memory.mathlib_adapter import contract
+        u=self._multivariate()
+        direction=[1,0]
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/"difference.sqlite"
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                project=HigherDifferenceResearch(m,u,3,direction)
+                first=project.advance(work_cap=4,check_cap=0)
+                self.assertEqual(first["difference_order"],0)
+                self.assertEqual(first["result"]["status"],"deferred")
+                second=project.advance(work_cap=7,check_cap=0)
+                self.assertEqual(second["difference_order"],1)
+                self.assertEqual(second["result"]["status"],"deferred")
+                saved=project.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                project=HigherDifferenceResearch(m,u,3,direction)
+                self.assertEqual(project.snapshot(),saved)
+                proposal=project.advance(work_cap=100000,check_cap=0)
+                self.assertEqual(proposal["result"]["status"],"conjecture",proposal)
+                candidate=proposal["candidate"]
+                self.assertEqual(candidate["order"],3)
+                self.assertTrue(verify_recurrence(u,3,direction,candidate))
+                self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+                with self.assertRaises(ValueError):
+                    recurrence_graph(u,3,direction,{**candidate,"order":2})
+                admitted=project.advance(work_cap=100000,check_cap=1)
+                self.assertEqual(admitted["result"]["status"],"deferred",admitted)
+                self.assertIsNotNone(admitted["pending_proof"])
+                saved=project.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                project=HigherDifferenceResearch(m,u,3,direction)
+                self.assertEqual(project.snapshot(),saved)
+                checked=project.advance(work_cap=100000,check_cap=1)
+                self.assertEqual(checked["result"]["status"],"kernel_checked",checked)
+                rid=checked["result"]["proof"]
+                item=m.replay(rid)
+                exact=recurrence_graph(u,3,direction,candidate)
+                self.assertEqual(item["record"]["graph"],exact)
+                self.assertEqual(item["evidence"]["id"],contract(exact)["id"])
+                self.assertEqual(item["record"]["dependencies"],[])
+                self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],1)
+                m.quarantine(rid,"withdraw directional identity")
+                self.assertNotEqual(project.advance(work_cap=100000,check_cap=1)
+                                    ["result"]["status"],"kernel_checked")
+            finally:
+                m.close()
+
+    def test_simulated_higher_difference_restart(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_higher_difference_restart(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
