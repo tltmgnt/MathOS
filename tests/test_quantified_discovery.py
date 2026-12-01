@@ -796,5 +796,102 @@ class AutonomousLemmaResearchTests(unittest.TestCase):
             graph({"op": "const", "name": "False"})))
 
 
+
+class SymbolicAbstractionTests(unittest.TestCase):
+    def _example(self, n, boolean):
+        return graph({"op": "nat", "value": n},
+                     {"op": "const", "name": "Bool." + boolean},
+                     {"op": "eq", "left": 0, "right": 0},
+                     {"op": "eq", "left": 1, "right": 1},
+                     {"op": "and", "left": 2, "right": 3})
+
+    def _operation(self):
+        return graph({"op": "const", "name": "Nat.add"},
+                     {"op": "nat", "value": 2}, {"op": "nat", "value": 7},
+                     {"op": "app", "fn": 0, "args": [1, 2]},
+                     {"op": "eq", "left": 3, "right": 3})
+
+    def test_heterogeneous_abstraction_and_compound_holes(self):
+        from mathos.memory.symbolic_abstraction import symbolic_conjecture
+        from mathos.memory.theorem_schema import match_schema
+        a, b = self._example(2, "true"), self._example(7, "false")
+        proposal = symbolic_conjecture(a, b)
+        self.assertIsNotNone(proposal)
+        nodes, root = proposal["nodes"], proposal["root"]
+        domains = set()
+        while nodes[root]["op"] == "forall":
+            domains.add(nodes[nodes[root]["domain"]]["name"])
+            root = nodes[root]["body"]
+        self.assertEqual(domains, {"Nat", "Bool"})
+        self.assertIsNotNone(match_schema(proposal, self._example(123, "false")))
+        compound = symbolic_conjecture(
+            graph({"op": "nat", "value": 5}, {"op": "eq", "left": 0, "right": 0}),
+            self._operation())
+        self.assertIsNotNone(compound)
+        self.assertIsNone(symbolic_conjecture(
+            graph({"op": "const", "name": "True"}),
+            graph({"op": "const", "name": "False"})))
+        self.assertIsNone(symbolic_conjecture(
+            graph({"op": "nat", "value": 5}, {"op": "eq", "left": 0, "right": 0}),
+            graph({"op": "const", "name": "Bool.true"}, {"op": "eq", "left": 0, "right": 0})))
+
+    def _lifecycle(self):
+        from mathos.memory.autonomous_lemma import AutonomousLemmaResearch
+        from mathos.memory.symbolic_abstraction import symbolic_conjecture, operation_invariants
+        from mathos.memory.scoped_discovery import ScopedProofResearch
+        goal = self._operation()
+        expected = list(operation_invariants(goal))
+        self.assertEqual(len(expected), 2)
+        self.assertEqual({origin["argument"] for _, origin in expected}, {0, 1})
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "symbolic.sqlite"
+            mem = TheoremMemory(db)
+            try:
+                legacy = AutonomousLemmaResearch(mem, goal)
+                project = AutonomousLemmaResearch(mem, goal, abstraction="symbolic")
+                self.assertNotEqual(legacy.project, project.project)
+                report = project.advance(work_cap=10000, check_cap=0, mode="discover")
+                self.assertEqual(report["pending"], 2)
+                self.assertEqual(report["verified_history"], 0)
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
+                saved = project.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                project = AutonomousLemmaResearch(mem, goal, abstraction="symbolic")
+                self.assertEqual(project.snapshot(), saved)
+                proved = set()
+                for _ in range(2):
+                    report = project.advance(work_cap=100000, check_cap=10, mode="verify")
+                    self.assertEqual(report["result"]["status"], "kernel_checked", report)
+                    item = mem.replay(report["result"]["proof"])
+                    self.assertEqual(item["record"]["dependencies"], [])
+                    self.assertTrue(any(n == {"op": "const", "name": "congrArg"}
+                                        for n in item["term"]["nodes"]))
+                    proved.add(item["evidence"]["id"])
+                self.assertEqual(proved, {obligation(g)["id"] for g, _ in expected})
+                self.assertEqual(project.snapshot()["verified_history"], 2)
+                # Independent heterogeneous generalization, not an assumed schema.
+                candidate = symbolic_conjecture(self._example(2, "true"),
+                                                self._example(7, "false"))
+                report = ScopedProofResearch(mem, candidate).advance(
+                    work_cap=100000, check_cap=10)
+                self.assertEqual(report["result"]["status"], "kernel_checked", report)
+                self.assertEqual(mem.replay(report["result"]["proof"])
+                                 ["evidence"]["id"], obligation(candidate)["id"])
+            finally:
+                mem.close()
+
+    def test_simulated_symbolic_invariants(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_symbolic_invariants(self):
+        self._lifecycle()
+
+
 if __name__ == "__main__":
     unittest.main()
