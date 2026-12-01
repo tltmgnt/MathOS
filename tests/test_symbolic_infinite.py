@@ -208,5 +208,103 @@ class AlgebraicDiscoveryTests(unittest.TestCase):
             m.close()
 
 
+
+class SignedRecurrenceTests(unittest.TestCase):
+    def _lifecycle(self, mathlib_root, simulated=False):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from mathos.research.signed_recurrence import (
+            SignedRecurrenceResearch, verify_candidate, signed_sum_graph,
+        )
+        from mathos.memory.mathlib_adapter import contract
+        u = universe(1,var(0))
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "signed.sqlite"
+            mem = TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                project = SignedRecurrenceResearch(mem,u,0)
+                first = project.advance(work_cap=1,check_cap=0)
+                self.assertEqual(first["remaining_power"],2)
+                self.assertEqual(first["result"]["status"],"deferred")
+                second = project.advance(work_cap=3,check_cap=0)
+                self.assertEqual(second["remaining_power"],1)
+                self.assertEqual(second["result"]["status"],"deferred")
+                saved = project.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                project = SignedRecurrenceResearch(mem,u,0)
+                self.assertEqual(project.snapshot(),saved)
+                generated = project.advance(work_cap=10000,check_cap=0)
+                self.assertEqual(generated["result"]["status"],"conjecture")
+                candidate = generated["candidate"]
+                self.assertEqual(candidate["scale"],2)
+                self.assertEqual(candidate["coefficients"],[[1,"-1"],[2,"1"]])
+                self.assertTrue(verify_candidate(u,0,candidate))
+                self.assertEqual(mem.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+                damaged = json.loads(json.dumps(candidate))
+                damaged["coefficients"][0][1]="1"
+                self.assertFalse(verify_candidate(u,0,damaged))
+                with self.assertRaises(ValueError):
+                    signed_sum_graph(u,0,damaged)
+                admitted = project.advance(work_cap=10000,check_cap=1)
+                self.assertEqual(admitted["result"]["status"],"deferred",admitted)
+                self.assertIsNotNone(admitted["pending_proof"])
+                saved = project.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                project = SignedRecurrenceResearch(mem,u,0)
+                self.assertEqual(project.snapshot(),saved)
+                result = project.advance(work_cap=10000,check_cap=1)
+                self.assertEqual(result["result"]["status"],"kernel_checked",result)
+                rid = result["result"]["proof"]
+                item = mem.replay(rid)
+                exact = signed_sum_graph(u,0,candidate)
+                self.assertEqual(item["record"]["graph"],exact)
+                self.assertEqual(item["evidence"]["id"],contract(exact)["id"])
+                self.assertEqual(item["record"]["recipe"]["strategy"],"signed_sum_induction")
+                self.assertEqual(mem.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],1)
+                mem.quarantine(rid,"withdraw signed identity")
+                self.assertNotEqual(project.advance(work_cap=10000,check_cap=1)
+                                    ["result"]["status"],"kernel_checked")
+            finally:
+                mem.close()
+
+    def test_simulated_signed_restart(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_signed_restart(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+    def test_signed_polynomial_examples_and_zero(self):
+        from mathos.research.signed_recurrence import SignedRecurrenceResearch, verify_candidate
+        m=TheoremMemory(":memory:")
+        try:
+            # 6 * sum i^2 = 2*n^3 - 3*n^2 + n
+            u=universe(1,var(0),mul(0,0))
+            result=SignedRecurrenceResearch(m,u,1).advance(work_cap=10000,check_cap=0)
+            self.assertEqual(result["result"]["status"],"conjecture")
+            c=result["candidate"]
+            self.assertEqual(c["scale"],6)
+            self.assertEqual(c["coefficients"],[[1,"1"],[2,"-3"],[3,"2"]])
+            self.assertTrue(verify_candidate(u,1,c))
+            zero=universe(1,num(0))
+            r=SignedRecurrenceResearch(m,zero,0).advance(work_cap=10000,check_cap=0)
+            self.assertEqual(r["candidate"]["coefficients"],[])
+            self.assertEqual(r["candidate"]["scale"],1)
+            self.assertTrue(verify_candidate(zero,0,r["candidate"]))
+        finally:
+            m.close()
+
+
 if __name__=="__main__":
     unittest.main()
