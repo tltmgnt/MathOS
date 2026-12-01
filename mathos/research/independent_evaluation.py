@@ -182,3 +182,64 @@ def compare_reproduction(frozen,rows,original,reproduced,*,reviewer,disclosure):
                   "elapsed_wall_ns":{arm:{"original":a["summary"][arm]["elapsed_wall_ns"],
                                          "reproduced":b["summary"][arm]["elapsed_wall_ns"]}
                                      for arm in ARMS}})
+
+
+def main(argv=None):
+    import argparse
+    from pathlib import Path
+    from mathos.memory.theorem_memory import TheoremMemory
+
+    p=argparse.ArgumentParser(description=__doc__)
+    sub=p.add_subparsers(dest="command",required=True)
+    for name in ("commit","challenges","evaluate"):
+        command=sub.add_parser(name)
+        command.add_argument("--corpus",type=Path,required=True)
+        command.add_argument("--salt-file",type=Path,required=True)
+        if name=="commit":
+            command.add_argument("--source-sha",required=True)
+            command.add_argument("--registration",required=True)
+            command.add_argument("--work-cap",type=int,required=True)
+            command.add_argument("--check-cap",type=int,required=True)
+        else:
+            command.add_argument("--commitment",type=Path,required=True)
+        if name=="evaluate":
+            command.add_argument("--submission",type=Path,required=True)
+            command.add_argument("--mathlib-root")
+            command.add_argument("--lean")
+            command.add_argument("--checker-timeout",type=int,required=True)
+    compare=sub.add_parser("compare")
+    for arg in ("frozen","corpus","original","reproduced"):
+        compare.add_argument("--"+arg,type=Path,required=True)
+    compare.add_argument("--reviewer",required=True)
+    compare.add_argument("--disclosure",required=True)
+    args=p.parse_args(argv)
+    def load(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+    if args.command=="compare":
+        result=compare_reproduction(load(args.frozen),load(args.corpus),load(args.original),
+                                    load(args.reproduced),reviewer=args.reviewer,
+                                    disclosure=args.disclosure)
+    else:
+        corpus=load(args.corpus)
+        salt=args.salt_file.read_text(encoding="utf-8").strip()
+        if args.command=="commit":
+            result=commit_corpus(corpus,salt=salt,source_sha=args.source_sha,
+                                 registration=args.registration,work_cap=args.work_cap,
+                                 check_cap=args.check_cap)
+        elif args.command=="challenges":
+            result=challenges(load(args.commitment),corpus,salt=salt)
+        else:
+            require(args.checker_timeout>0,"positive checker timeout required")
+            memory=TheoremMemory(":memory:",lean=args.lean,mathlib_root=args.mathlib_root,
+                                 timeout=args.checker_timeout)
+            try:
+                result=evaluate_packets(memory,load(args.commitment),corpus,
+                                        load(args.submission),salt=salt)
+            finally:
+                memory.close()
+    print(json.dumps(result,indent=2,sort_keys=True))
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
