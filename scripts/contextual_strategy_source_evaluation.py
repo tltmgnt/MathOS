@@ -51,6 +51,22 @@ SOURCES.update({
     ],
 })
 
+CROSS_DOMAIN_CASES = ("nat_mul_identities", "nat_mul_comm_zero")
+SOURCES.update({
+    "nat_mul_identities": [
+        ("src/Init/Data/Nat/Basic.lean", "ea2c6253c7062df2388c1dd4959bba01d7f243e1",
+         227, "Nat.mul_one", "n * 1 = n"),
+        ("src/Init/Data/Nat/Basic.lean", "ea2c6253c7062df2388c1dd4959bba01d7f243e1",
+         230, "Nat.one_mul", "1 * n = n"),
+    ],
+    "nat_mul_comm_zero": [
+        ("src/Init/Data/Nat/Basic.lean", "ea2c6253c7062df2388c1dd4959bba01d7f243e1",
+         222, "Nat.mul_comm", "n * m = m * n"),
+        ("src/Init/Data/Nat/Basic.lean", "ea2c6253c7062df2388c1dd4959bba01d7f243e1",
+         202, "Nat.mul_zero", "n * 0 = 0"),
+    ],
+})
+
 
 def provenance(name):
     return [{"repository": "leanprover/lean4", "commit": UPSTREAM,
@@ -67,6 +83,17 @@ def add_identity(mem, n, left_zero):
                    {"op": "app", "fn": 0, "args": [1, 2]},
                    {"op": "nat", "value": n}, {"op": "eq", "left": 3, "right": 4})
     term = graph({"op": "const", "name": "Eq.refl"}, {"op": "nat", "value": n},
+                 {"op": "app", "fn": 0, "args": [1]})
+    return target, mem.admit(target, {"kind": "term", "term": term})
+
+
+def mul_equality(mem, a, b, *, commuted=False):
+    nodes = [{"op": "const", "name": "Nat.mul"}, {"op": "nat", "value": a},
+             {"op": "nat", "value": b}, {"op": "app", "fn": 0, "args": [1, 2]}]
+    nodes.append({"op": "app", "fn": 0, "args": [2, 1]} if commuted else
+                 {"op": "nat", "value": a*b})
+    target = graph(*nodes, {"op": "eq", "left": 3, "right": 4})
+    term = graph({"op": "const", "name": "Eq.refl"}, {"op": "nat", "value": a*b},
                  {"op": "app", "fn": 0, "args": [1]})
     return target, mem.admit(target, {"kind": "term", "term": term})
 
@@ -99,6 +126,16 @@ def source_fixture(mem, name):
         return ContextualDiscovery(mem, [binary("and", a, binary("and", b, c))],
                                    binary("and", b, binary("and", a, c))), [
                                        rule(mem, TRUE, 86)]
+    if name == "nat_mul_identities":
+        a, ra = mul_equality(mem, 6, 1)
+        b, rb = mul_equality(mem, 1, 9)
+        return ContextualDiscovery(mem, [], binary("and", a, b)), [
+            rule(mem, TRUE, 87), ra, rb]
+    if name == "nat_mul_comm_zero":
+        a, ra = mul_equality(mem, 3, 4, commuted=True)
+        b, rb = mul_equality(mem, 8, 0)
+        return ContextualDiscovery(mem, [], binary("and", a, b)), [
+            rule(mem, TRUE, 88), ra, rb]
     raise ValueError("unknown source-derived case")
 
 
