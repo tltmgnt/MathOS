@@ -3634,3 +3634,48 @@ is an atomic step; larger allowance may be necessary. Sparse expansion,
 existing normal-form computation, large-integer arithmetic, rendering,
 SQLite I/O and Lean execution are not fully metered. No distributed
 execution, novelty, performance or Millennium Problem claim.
+
+## Cycle 059 — autonomous mixed coordinate invariant discovery
+
+Stack on provisional #642 exact head df90fdb2507691bfecd46aca602e2ebd278001c3.
+Initial audit #637 8/9, #640 7/9, #641 7/10 and #642 1/8 observed
+workflows successful, remaining running or queued. No main mutation.
+
+MixedInvariantResearch automatically seeds coordinate unit shifts and
+explores multi-indices of forward differences. For a polynomial with
+nonnegative coefficients, a mixed difference is nonzero precisely when
+some support monomial dominates the order vector componentwise.
+The algorithm expands nonzero operators and records only minimal
+positive annihilator orders, pruning all strict supersets of an
+annihilator. This finite antichain describes the coordinate-difference
+annihilator boundary within the monomial operator fragment; there is
+no configured degree, dimension, operator-order or lifetime-round cap.
+
+Each operator frontier transition and its successors are committed
+atomically in an indexed SQLite queue. Proof jobs can advance separately
+or alternate with discovery. Independent verification expands the
+full mixed binomial stencil on the original polynomial and checks all
+nonzero immediate predecessors. Exact universally quantified Nat
+equalities separate positive and negative stencil halves and require
+independent pinned Mathlib ring admission plus fresh replay. The
+symbolic minimality check is not a kernel proof of minimality.
+Persisted proof identifiers awaiting replay resume across restarts.
+Historical verification counts do not guarantee present validity;
+the explicit replay API rechecks dependencies and quarantine.
+Verified identities are available to subsequent theorem-memory clients.
+
+Tests cover x^2+y^2 (orders (3,0),(1,1),(0,3)), x^2*y, constant/zero
+polynomials, invalid and nonminimal certificates, renewable work,
+frontier and admission/replay restarts, quarantine, simulated and
+pinned Mathlib replay. Existing symbolic-infinite test suite and CI
+trigger extended. No local test execution; fresh CI required.
+
+Limits: supplied finite Nat polynomial DAG, coordinate unit shifts,
+nonnegative coefficients, mixed monomial operators only. No arbitrary
+direction optimization, linear-combination annihilator ideal discovery,
+general dynamical invariants or recursive abstraction hierarchy.
+No automated orchestration with autonomous lemma discovery beyond shared
+theorem memory. Sparse support and stencil expansion can grow rapidly;
+SQLite storage, hashing, arithmetic, rendering and kernel time are not
+fully metered. Single trusted writer; no distributed computation.
+No novelty, performance or Millennium Problem claim.
