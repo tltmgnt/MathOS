@@ -3354,3 +3354,42 @@ Rendering, structural comparison, I/O and kernel runtime are not fully
 metered. A timed-out candidate can require a larger allowance/backend
 timeout. Checksums are not authentication; crash can redo a candidate.
 No new mathematical theorem, performance or Millennium claim.
+
+## Cycle 052 — open substitution and durable scoped proof-plan frontier
+
+Stack on exact provisional #635 head b8e6c5c5235c770135476e1f7f16544c7c11de16.
+At initial audit #634 had 5/6 successful workflows, #635 had 4/6;
+remaining workflows were in progress. No direct main mutation.
+
+ScopedProofResearch stores a FIFO of partially constructed proof plans,
+including local typed witnesses, unresolved goals, construction tasks and
+partial term DAGs. Each completed expansion is checkpointed in SQLite.
+Renewable work and checker grants allow search to resume, without a
+configured proof-depth or lifetime iteration ceiling. A pending admitted
+proof is not reported as verified until fresh replay checks the exact goal.
+
+Capture-avoiding open substitution alpha-renames lexical binders with
+fresh identifiers, preserves free replacement variables and respects
+dependent binder domains. Scoped proof synthesis introduces nested
+forall/arrow lambdas, conjunction/disjunction constructors, reflexivity,
+True, existential witnesses and selected local eliminations. Dependent
+forall elimination substitutes a known local argument in the codomain
+and compares the result modulo alpha-renaming. This is syntax-directed
+candidate discovery, not general dependent type inference or definitional
+unification; Lean remains the type and proof authority. No assumption
+is independently admitted as a theorem.
+
+Tests cover open substitution under a colliding binder, nested lambda
+synthesis, dependent local application, existential witnesses, partial
+frontier restart, admission/replay checkpoint restart, zero checker
+allowance, exact goal identity and unresolved non-admission. Simulated
+and pinned Lean tests registered in existing CI suite; source triggers
+extended. No local execution; fresh CI required.
+
+Limits: finite rule vocabulary; only local typed arguments for dependent
+elimination and existential witness selection. Each expansion is atomic
+and may need a larger allowance; interrupted expansion may be recomputed.
+Checkpoint is a whole-frontier snapshot, not distributed scalable storage.
+Serialization, copying, rendering, kernel runtime and all physical
+resources are not fully metered. Checksums are not authentication.
+No novelty, performance or Millennium Problem claim.
