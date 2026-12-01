@@ -36,10 +36,22 @@ on:
       - 'scripts/resilience_cross_domain.py'
       - 'scripts/validate_resilience_calibration.py'
       - 'mathos/proof_analysis/research_cost.py'
+      - 'mathos/memory/antecedent_pareto.py'
+      - 'mathos/memory/governed_research.py'
+      - 'mathos/memory/research_session_log.py'
+      - 'mathos/memory/research_evidence_chain.py'
+      - 'tests/test_antecedent_pareto.py'
+      - 'tests/test_governed_research.py'
+      - 'tests/test_research_allowance.py'
+      - 'tests/test_research_session_log.py'
+      - 'tests/test_research_evidence_chain.py'
       - 'tests/test_source_resilience_benchmark.py'
       - 'mathos/memory/contextual_support.py'
       - 'mathos/memory/schema_research.py'
       - 'tests/test_theorem_schema.py'
+      - 'tests/test_quantified_discovery.py'
+      - 'mathos/memory/quantified_discovery.py'
+      - 'mathos/memory/quantified_research.py'
       - 'mathos/memory/contextual_schema.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/contextual_minimization.py'
@@ -106,10 +118,22 @@ on:
       - 'scripts/resilience_cross_domain.py'
       - 'scripts/validate_resilience_calibration.py'
       - 'mathos/proof_analysis/research_cost.py'
+      - 'mathos/memory/antecedent_pareto.py'
+      - 'mathos/memory/governed_research.py'
+      - 'mathos/memory/research_session_log.py'
+      - 'mathos/memory/research_evidence_chain.py'
+      - 'tests/test_antecedent_pareto.py'
+      - 'tests/test_governed_research.py'
+      - 'tests/test_research_allowance.py'
+      - 'tests/test_research_session_log.py'
+      - 'tests/test_research_evidence_chain.py'
       - 'tests/test_source_resilience_benchmark.py'
       - 'mathos/memory/contextual_support.py'
       - 'mathos/memory/schema_research.py'
       - 'tests/test_theorem_schema.py'
+      - 'tests/test_quantified_discovery.py'
+      - 'mathos/memory/quantified_discovery.py'
+      - 'mathos/memory/quantified_research.py'
       - 'mathos/memory/contextual_schema.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/contextual_minimization.py'
@@ -199,9 +223,15 @@ jobs:
           python -m unittest discover -s tests -p 'test_contextual_cases.py' -v
           python -m unittest discover -s tests -p 'test_inferred_contextual_cases.py' -v
           python -m unittest discover -s tests -p 'test_case_research.py' -v
+          python -m unittest discover -s tests -p 'test_antecedent_pareto.py' -v
+          python -m unittest discover -s tests -p 'test_governed_research.py' -v
+          python -m unittest discover -s tests -p 'test_research_allowance.py' -v
+          python -m unittest discover -s tests -p 'test_research_session_log.py' -v
+          python -m unittest discover -s tests -p 'test_research_evidence_chain.py' -v
           python -m unittest discover -s tests -p 'test_contextual_research.py' -v
           python -m unittest discover -s tests -p 'test_contextual_minimization.py' -v
           python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
+          python -m unittest discover -s tests -p 'test_quantified_discovery.py' -v
           python -m unittest discover -s tests -p 'test_contextual_schema.py' -v
           python -m unittest discover -s tests -p 'test_multi_anchor_schema.py' -v
           python -m unittest discover -s tests -p 'test_scoped_schema.py' -v
