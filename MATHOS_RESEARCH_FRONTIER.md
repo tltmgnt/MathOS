@@ -4406,3 +4406,31 @@ pinned Lean replay control and documentation. Execution pending.
 R25 moves from not assessed to partial. Strict register 0 accepted,
 15 partial, 2 blocked, 10 not assessed. README remains 10/27.
 No local tests, external validation, main mutation or merge.
+
+## Cycle 079 — local agent approval and anchored audit trail (R26)
+
+Stack on provisional #662 head 40cb7c9ba6a27cf386d803bdc60c55f553f95.
+Initial audit #630 1/16 observed successes, #653 10/11 with one
+pending, #659 0/10, #660 0/9, #661 0/10, #662 0/9, all remaining
+pending. The signed recurrence repair is not yet confirmed.
+
+Adds an opt-in ApprovalGate over the existing local dispatcher.
+Separate operator, reviewer and auditor role labels; explicit approve
+or reject; approvals bound to the exact scheduling cursor, next agent,
+lease and resource grant. The original operator consumes each approval
+once before dispatch. Stale requests fail. A hash-linked event chain
+records denials, decisions, consumption, completion and uncertain
+execution; separately retained anchors detect prefix modification or
+truncation. Candidate payloads and raw exception text are not logged.
+Regression tests and CI registration cover roles, one-use approval,
+restart, rejection, stale grants and tampering.
+
+Trust boundary: trusted caller identities, single serialized dispatcher,
+opt-in API, no identity authentication or mandatory security perimeter.
+Direct access can bypass the gate. Audit hashes alone cannot resist
+wholesale rewriting by a database writer. Consumption precedes execution
+and does not imply success; no cross-process atomic execution guarantee.
+R26 advances to partial pending verification, broader coverage and actual
+human acceptance. Strict register 0 accepted, 16 partial, 2 blocked,
+9 not assessed. README unchanged at 10/27. No local tests, external
+validation, main mutation or merge.
