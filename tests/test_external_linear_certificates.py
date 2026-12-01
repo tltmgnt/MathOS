@@ -1,11 +1,12 @@
 import copy
+import importlib.util
 import os
 import unittest
 from unittest.mock import patch
 
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.mathlib_adapter import contract
-from mathos.research.external_linear_certificates import problem,certificate,verify,prove,smtlib
+from mathos.research.external_linear_certificates import problem,certificate,verify,prove,smtlib,z3_candidate
 
 
 class ExternalLinearCertificateTests(unittest.TestCase):
@@ -53,6 +54,19 @@ class ExternalLinearCertificateTests(unittest.TestCase):
         self.assertIn("(assert (<= (+ (* (/ 1 2) x0) (* 1 x1)) 0))",s)
         self.assertIn("(assert (<= (+ (* (- 1) x0) (* (- 2) x1)) (- 1)))",s)
         self.assertTrue(s.endswith("(check-sat)\n"))
+
+    @unittest.skipUnless(importlib.util.find_spec("z3"),"optional Z3 producer")
+    def test_actual_external_producer(self):
+        for p,d in ((self.sat,"sat"),(self.unsat,"unsat"),
+                    (problem(0,[]),"sat"),(problem(0,[{"a":[],"b":"-1"}]),"unsat")):
+            candidate=z3_candidate(p,timeout_ms=10000)
+            self.assertEqual(candidate["status"],"candidate",candidate)
+            self.assertEqual(candidate["decision"],d)
+            result=verify(p,candidate["certificate"],work_cap=10000)
+            self.assertEqual(result["status"],"certificate_checked",result)
+            self.assertEqual(result["decision"],d)
+        with self.assertRaises(ValueError):
+            z3_candidate(self.sat,timeout_ms=0)
 
     def _kernel(self,root):
         m=TheoremMemory(":memory:",mathlib_root=root)
