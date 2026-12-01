@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+  "scope": "README checklist audit, not verification or release authorization",
+  "objectives": [
+    {
+      "id": "R01",
+      "title": "Add opt-in symbolic Boolean/GF(2) research without fixed numerical problem-size ceilings",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Scoped Boolean/GF(2) grammar, exact replay and regression results on selected source SHA.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R02",
+      "title": "Add resumable conjecture enumeration and arbitrary-length certified CNF transformation chains",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Restart and certified CNF chain replay with arbitrary finite chain lengths and explicit resource denials.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R03",
+      "title": "Check generalized Lean chain and gate lemmas",
+      "readme_checked": true,
+      "category": "formal",
+      "acceptance": "Pinned Lean checks for generalized chain and gate lemmas and transitive axiom report.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R04",
+      "title": "Formally refine the executable algorithms",
+      "readme_checked": false,
+      "category": "formal",
+      "acceptance": "Document supported algorithms and representation maps; kernel-check refinement and termination/correctness for each claimed algorithm.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R05",
+      "title": "Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Typed obligation validation and pinned Mathlib adapter replay on release candidate.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R06",
+      "title": "Implement indexed persistent theorem memory and checked proof-term application",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Indexed persistence, exact dependency replay, invalidation and restart tests.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R07",
+      "title": "Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Recursive proof decomposition, lemma discovery and restart tests under renewable allowances.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R08",
+      "title": "Implement initial quantified schema specialization and structural anti-unification (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Quantified specialization, capture avoidance and structural anti-unification regression.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R09",
+      "title": "Implement persistent adaptive proof-method prioritization and resumable research rounds (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Persistent adaptive ranking, resource accounting and resumed research tests.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R10",
+      "title": "Implement initial hierarchical theorem discovery and checked proof patterns (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Hierarchical discovery and exact checked proof-pattern replay.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R11",
+      "title": "Implement leased parallel research coordination and portable proof replay (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Lease expiry, fencing, recovery and portable independent proof replay under concurrent workers.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R12",
+      "title": "Extend type inference, invariant discovery and general proof-pattern synthesis",
+      "readme_checked": false,
+      "category": "formal",
+      "acceptance": "Specify supported type inference and invariant fragments; positive/negative tests and exact kernel proof-pattern replay.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R13",
+      "title": "Expand Mathlib theorem coverage and specialized domain engines",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Versioned domain capability matrix with supported theorem classes, coverage and pinned replay.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R14",
+      "title": "Expand scalable proof storage, external solver adapters and distributed research scheduling",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Measured storage scalability, verified external solver certificates, multi-worker fault and scheduling tests.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R15",
+      "title": "Evaluate on independent unseen advanced theorems across Millennium research domains",
+      "readme_checked": false,
+      "category": "external",
+      "acceptance": "Freeze independent unseen advanced cases across Millennium research domains; independent evaluator records exact goals, results and failures without implying open problem solutions.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R16",
+      "title": "Preregister a bounded lab evaluation with held-out cases and matched baselines",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Public timestamped preregistration before held-out evaluation, frozen cases, baselines, budgets, metrics and analysis rules.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R17",
+      "title": "Publish outcomes, preparation costs, uncertainty, and negative results",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Publish complete outcomes including failures, preparation cost, resources, uncertainty and exact artifact hashes for preregistered run.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R18",
+      "title": "Obtain independent external reproduction before promoting broader effectiveness claims",
+      "readme_checked": false,
+      "category": "external",
+      "acceptance": "Independent external reproduction report with source SHA, environment, artifacts, discrepancies and reviewer independence disclosure.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R19",
+      "title": "Define versioned claim/evidence/result contracts",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Versioned claim/evidence/result schemas, validation, compatibility and failure-closed tests.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R20",
+      "title": "Add unit tests for mathematical examples and deterministic calculations",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Document example coverage and run deterministic unit tests from clean selected checkout.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R21",
+      "title": "Add proof-assistant integration for suitable formal proofs",
+      "readme_checked": false,
+      "category": "formal",
+      "acceptance": "Pinned proof assistant integration with exact theorem statements, axiom audits, rejection tests and replay.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R22",
+      "title": "Add evaluation datasets for explanation quality and transfer",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Frozen explanation and transfer datasets with provenance, splits, rubric and held-out evaluation.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R23",
+      "title": "Add uncertainty calibration and counterexample tests",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Preregistered calibration metrics, counterexample cases, abstention and uncertainty results.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R24",
+      "title": "Add experiment records for interventions and observed outcomes",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Versioned intervention logs with conditions, seeds, outcomes, costs and negative findings.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R25",
+      "title": "Add agent-specific interfaces and orchestration",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Document agent interface contracts and orchestration with integration and failure tests.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R26",
+      "title": "Add audit logs, permissions, and human approval gates",
+      "readme_checked": false,
+      "category": "governance",
+      "acceptance": "Audit log integrity, permission boundaries, approval and denial tests; documented human acceptance.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    },
+    {
+      "id": "R27",
+      "title": "Document security, privacy, and model/data provenance",
+      "readme_checked": false,
+      "category": "governance",
+      "acceptance": "Security/privacy threat model, model/data provenance, licensing and human-reviewed release checklist.",
+      "acceptance_status": "not_assessed",
+      "evidence": []
+    }
+  ]
+}
