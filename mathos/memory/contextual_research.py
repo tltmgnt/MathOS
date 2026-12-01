@@ -217,6 +217,11 @@ class ContextualResearch:
                                 "progress" if cursor < size else "pool_exhausted",
                                 detail=detail, advance=True)
 
+    def case_agenda(self, *, records=None, inferred=True):
+        """Open a separate persistent scoped case tree for this context."""
+        from mathos.memory.case_research import CaseResearch
+        return CaseResearch(self.context, records=records, inferred=inferred)
+
     def schema_agenda(self, *, records=None, multi_anchor=True, scoped=True, limits=None, guided=False):
         """Open an independent persistent schema policy for this exact context."""
         from mathos.memory.schema_research import SchemaResearch

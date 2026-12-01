@@ -1713,3 +1713,71 @@ obligations and branch-sensitive gap planning, concrete
 refinement, completeness in a defined fragment and strategy
 evaluation remain open. Direct Tab 2 receipt unconfirmed.
 No novelty or Millennium theorem claim.
+
+## Cycle 026 — Ω-REC-009b2a: persistent scoped case obligations
+
+Main audited at e568ad1ebbd77f6458d542e91426537286d793d0:
+#573 merged into main after #575 merged into its research parent.
+Verified exact #575 head 464ba8651b93cdd6463867420c08b58d02b721d4
+passed run 46570698704; key inferred-case files and ledger match
+main. Build directly on latest main. No main mutation.
+
+Proposition: for a fixed case split, the major, left and right
+completion families must all be covered under the same availability
+assignment. Covers(JoinFamily M (JoinFamily L R), S) iff
+Covers(M,S) and Covers(L,S) and Covers(R,S). Lean candidate
+case_obligation_coverage follows twice from covers_join.
+It is an abstract conjunction of obligations, not a theorem that
+the concrete case planner is complete or computes global minima.
+Sound recombination already formalized by grounded_major_branches.
+
+Implementation: CaseResearch and ContextualResearch.case_agenda
+opt-in durable case tree, content-addressed exact ordered context,
+selected theorem IDs and inferred policy. Trusted local SQLite
+checkpoint checksum and compare-before-update, durable observations,
+one split/leaf/join/finalization per step. Fresh replay of selected
+records constructs a combinator context; peel leading arrows and
+verify exact rendered proposition unchanged. Reconstruct each
+branch context from parent disjunction, not arbitrary local seeds.
+Choose explicit disjunction first or grounded inferred major
+from existing forward witness. Admit exact conditional major and
+leaf proofs only; each join uses a checked combinator accepting
+three explicit closed theorem arguments (major and both branches),
+then existing compose with all three record IDs. Root finalization
+preserves normalized root dependency via checked identity bridge
+if graph identity differs, applies selected source records, and
+replays exact original goal. No branch hypothesis becomes global
+fact; even a persisted checked pointer requires fresh replay at
+join or final use. Quarantine propagates through dependency DAG.
+No new trusted admission mechanism. Deferred actions preserve
+checkpoint; independently valid theorem records may persist.
+Checksum detects accidental corruption, not hostile state tampering;
+single writer local API. No arbitrary tree depth/round ceiling;
+configurable per-action work, graph and retained tree bounds,
+top-level source replay cap, not total memory/time/kernel bound.
+
+Read-only gap_snapshot(path) reconstructs exact node scope,
+checks any branch proof pointer, and calls existing context_gaps
+with record propositions as explicit combinator hypotheses.
+Sibling assumptions are not available. Report is model diagnostic,
+not mathematical certification, and forward gap model lacks case
+elimination. This cycle does not aggregate branch gap antichains
+or implement gap-prioritized split selection; fixed depth-first
+pending ordering and deepest-ready joins. Unresolved leaves do
+not block exploring siblings; no ready obligation means unresolved
+under this search. No refresh/retry of unresolved leaf within
+same project yet; different record set creates distinct identity.
+
+Counterexamples: persisting an unchecked branch pointer cannot
+certify a parent; recombination must depend on both branches and
+major; inlining checked records without preserving dependency
+edges would defeat withdrawal; branch assumptions cannot leak
+into sibling context; incomplete branch search is not refutation.
+Four test methods for simulated/actual kernel restart, exact
+scoped snapshot, budget deferral, explicit dependencies and
+quarantine, unresolved branch, peeled goal and checksum corruption.
+One Lean candidate; fresh CI pending, no local run claimed.
+REC-F9b2a persistent case tree submitted; REC-F9b2b aggregated
+branch-sensitive gap families, retry policy and prioritization,
+formal concrete refinement and controlled evaluation remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

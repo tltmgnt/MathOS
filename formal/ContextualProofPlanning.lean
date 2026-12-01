@@ -424,6 +424,14 @@ theorem grounded_major_branches {α : Type} (seed : α → Prop)
     (contextual_sound seed rule meaning base closed (xs ++ [a]) c left)
     (contextual_sound seed rule meaning base closed (xs ++ [b]) c right)
 
+/- All three independent obligation families must be covered under one
+   availability assignment before a case join can be considered ready. -/
+theorem case_obligation_coverage {α : Type}
+    (M L R : (α → Prop) → Prop) (s : α → Prop) :
+    Covers (JoinFamily M (JoinFamily L R)) s ↔
+      Covers M s ∧ Covers L s ∧ Covers R s := by
+  rw [covers_join, covers_join]
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -474,3 +482,5 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.grounded_major_or_elim
 #print axioms ContextualProofPlanning.grounded_major_branches
+
+#print axioms ContextualProofPlanning.case_obligation_coverage

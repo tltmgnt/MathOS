@@ -8,6 +8,8 @@ on:
       - 'tests/test_contextual_composition.py'
       - 'tests/test_contextual_cases.py'
       - 'tests/test_inferred_contextual_cases.py'
+      - 'tests/test_case_research.py'
+      - 'mathos/memory/case_research.py'
       - 'mathos/memory/contextual_cases.py'
       - 'tests/test_contextual_research.py'
       - 'tests/test_contextual_minimization.py'
@@ -63,6 +65,8 @@ on:
       - 'tests/test_contextual_composition.py'
       - 'tests/test_contextual_cases.py'
       - 'tests/test_inferred_contextual_cases.py'
+      - 'tests/test_case_research.py'
+      - 'mathos/memory/case_research.py'
       - 'mathos/memory/contextual_cases.py'
       - 'tests/test_contextual_research.py'
       - 'tests/test_contextual_minimization.py'
@@ -168,6 +172,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_contextual_composition.py' -v
           python -m unittest discover -s tests -p 'test_contextual_cases.py' -v
           python -m unittest discover -s tests -p 'test_inferred_contextual_cases.py' -v
+          python -m unittest discover -s tests -p 'test_case_research.py' -v
           python -m unittest discover -s tests -p 'test_contextual_research.py' -v
           python -m unittest discover -s tests -p 'test_contextual_minimization.py' -v
           python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
