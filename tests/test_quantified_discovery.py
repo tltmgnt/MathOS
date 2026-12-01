@@ -48,6 +48,46 @@ def repeated_equality(n):
                  {"op": "and", "left": 1, "right": 1})
 
 
+
+def composed_implications():
+    # forall P Q R : Prop, (P -> Q) -> (Q -> R) -> (P -> R) and (P -> P)
+    return graph({"op": "prop"},
+                 {"op": "var", "binder": 1}, {"op": "var", "binder": 2},
+                 {"op": "var", "binder": 3},
+                 {"op": "arrow", "left": 1, "right": 2},
+                 {"op": "arrow", "left": 2, "right": 3},
+                 {"op": "arrow", "left": 1, "right": 3},
+                 {"op": "arrow", "left": 1, "right": 1},
+                 {"op": "and", "left": 6, "right": 7},
+                 {"op": "arrow", "left": 5, "right": 8},
+                 {"op": "arrow", "left": 4, "right": 9},
+                 {"op": "forall", "binder": 3, "domain": 0, "body": 10},
+                 {"op": "forall", "binder": 2, "domain": 0, "body": 11},
+                 {"op": "forall", "binder": 1, "domain": 0, "body": 12})
+
+
+def dependent_witness():
+    # forall (P : Prop) (h : P) (Q : P -> Prop) (k : Q h), Q h and P
+    return graph({"op": "prop"}, {"op": "var", "binder": 1},
+                 {"op": "arrow", "left": 1, "right": 0},
+                 {"op": "var", "binder": 3}, {"op": "var", "binder": 2},
+                 {"op": "app", "fn": 3, "args": [4]},
+                 {"op": "and", "left": 5, "right": 1},
+                 {"op": "forall", "binder": 4, "domain": 5, "body": 6},
+                 {"op": "forall", "binder": 3, "domain": 2, "body": 7},
+                 {"op": "forall", "binder": 2, "domain": 1, "body": 8},
+                 {"op": "forall", "binder": 1, "domain": 0, "body": 9})
+
+
+def missing_witness():
+    # forall (P Q : Prop) (h : P), P and Q -- not derivable here.
+    return graph({"op": "prop"}, {"op": "var", "binder": 1},
+                 {"op": "var", "binder": 2},
+                 {"op": "and", "left": 1, "right": 2},
+                 {"op": "forall", "binder": 3, "domain": 1, "body": 3},
+                 {"op": "forall", "binder": 2, "domain": 0, "body": 4},
+                 {"op": "forall", "binder": 1, "domain": 0, "body": 5})
+
 def simulated_check(goal, **kwargs):
     return {**obligation(goal), "status": "kernel_checked"}
 
@@ -130,6 +170,63 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
                      {"op": "forall", "binder": 0, "domain": 0, "body": 3})
         self.assertIsNone(quantified_term(goal))
 
+
+
+    def _extended_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "extended.sqlite"
+            mem = TheoremMemory(db)
+            saved = []
+            try:
+                for goal in (composed_implications(), dependent_witness()):
+                    self.assertIsNone(quantified_term(goal))
+                    term = quantified_term(goal, extended=True)
+                    self.assertIsNotNone(term)
+                    self.assertEqual(term, quantified_term(goal, extended=True))
+                    _contract(INIT_PROFILE, term)
+                    result = prove_quantified(mem, goal, extended=True)
+                    self.assertEqual(result["status"], "kernel_checked", result)
+                    self.assertEqual(result["goal"], obligation(goal)["id"])
+                    saved.append((goal, result["proof"]))
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 2)
+                before = list(mem.db.iterdump())
+                self.assertEqual(prove_quantified(mem, missing_witness(),
+                    extended=True)["status"], "unresolved")
+                self.assertEqual(prove_quantified(mem, composed_implications(),
+                    extended=True, limits=Limits(max_work=1))["status"], "deferred")
+                self.assertEqual(list(mem.db.iterdump()), before)
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                for goal, rid in saved:
+                    item = mem.replay(rid)
+                    self.assertEqual(item["evidence"]["id"], obligation(goal)["id"])
+                    self.assertEqual(item["record"]["dependencies"], [])
+                    self.assertIsNotNone(item["term"])
+            finally:
+                mem.close()
+
+    def test_simulated_extended_lifecycle(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._extended_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_extended_lifecycle(self):
+        self._extended_lifecycle()
+
+    def test_extended_rejection_does_not_admit(self):
+        mem = TheoremMemory(":memory:")
+        try:
+            before = list(mem.db.iterdump())
+            with patch("mathos.memory.general_theorem.check",
+                       return_value={"status": "deferred"}):
+                result = prove_quantified(mem, dependent_witness(), extended=True)
+                self.assertEqual(result["status"], "deferred")
+            self.assertEqual(list(mem.db.iterdump()), before)
+        finally:
+            mem.close()
 
 if __name__ == "__main__":
     unittest.main()
