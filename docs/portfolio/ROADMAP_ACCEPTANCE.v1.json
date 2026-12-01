@@ -337,6 +337,24 @@
           "reference": "formal/OperatorReduction.lean",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/kernel_replay_packet.py",
+          "source_sha": "01433a21ab15386971392fcb1ed2f4a3590650e2",
+          "scope": "Portable exact proof dependency closure and fresh kernel audit replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_kernel_replay_packet.py",
+          "source_sha": "ed7fd22998950fe09774b73ffd5d556a10928fa0",
+          "scope": "Simulated and actual pinned backend tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/KERNEL_REPLAY_PACKETS.md",
+          "source_sha": "111e7b439fd7c7b942faca5ef9b2b589b880f802",
+          "scope": "Reproduction procedure and trust boundary."
         }
       ],
       "review": null
