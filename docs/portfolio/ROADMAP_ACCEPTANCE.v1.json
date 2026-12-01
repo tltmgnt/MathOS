@@ -635,6 +635,30 @@
           "reference": "docs/PUBLICATION_READINESS.md",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/release_provenance.py",
+          "source_sha": "ba2db3d3c865173a26df2313443bbd288f993169",
+          "scope": "Scoped selected-commit artifact hashing, restricted entry withholding, unresolved provenance and review binding."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/RELEASE_INVENTORY.v1.json",
+          "source_sha": "83d6f112da928472f0fb636b607ad39bfee309a4",
+          "scope": "Draft selected artifact inventory; unknown licensing and model provenance remain explicit."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_release_provenance.py",
+          "source_sha": "236d7d460f940c8244291e4635097afe8561aecb",
+          "scope": "Git provenance, unsafe path, privacy and review controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/SECURITY_PRIVACY_PROVENANCE.md",
+          "source_sha": "88a385c9ec5036ba2288b74b3e10109afc2c216e",
+          "scope": "Threat model, privacy and retention requirements, provenance and human release checklist."
         }
       ],
       "review": null
