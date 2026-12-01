@@ -432,6 +432,50 @@ theorem case_obligation_coverage {α : Type}
       Covers M s ∧ Covers L s ∧ Covers R s := by
   rw [covers_join, covers_join]
 
+/- Finite case-frontier aggregation. Unit family contains only the empty
+   predicate. The theorem describes coverage, not executable refinement. -/
+def aggregateCaseFamily {α : Type} :
+    List ((α → Prop) → Prop) → (α → Prop) → Prop
+  | [], p => ∀ a, ¬ p a
+  | F :: fs, p => JoinFamily F (aggregateCaseFamily fs) p
+
+theorem aggregate_case_coverage {α : Type}
+    (fs : List ((α → Prop) → Prop)) (s : α → Prop) :
+    Covers (aggregateCaseFamily fs) s ↔ ∀ F ∈ fs, Covers F s := by
+  induction fs with
+  | nil =>
+    constructor
+    · intro _ F h
+      simp at h
+    · intro _
+      exact ⟨fun _ => False, fun _ h => h, fun _ h => False.elim h⟩
+  | cons F fs ih =>
+    change Covers (JoinFamily F (aggregateCaseFamily fs)) s ↔
+      ∀ G ∈ F :: fs, Covers G s
+    rw [covers_join, ih]
+    constructor
+    · rintro ⟨head, tail⟩ G h
+      rcases List.mem_cons.mp h with h | h
+      · subst G
+        exact head
+      · exact tail G h
+    · intro all
+      exact ⟨all F (by simp), fun G h => all G (List.mem_cons.mpr (Or.inr h))⟩
+
+/- A common independent acquisition assignment refines each scoped
+   family separately. This is extensional coverage, not a claim that
+   the executable discovery process succeeds or is complete. -/
+theorem aggregate_case_residual_coverage {α : Type}
+    (fs : List ((α → Prop) → Prop)) (R s : α → Prop) :
+    Covers (aggregateCaseFamily fs) (fun a => s a ∨ R a) ↔
+      ∀ F ∈ fs, Covers (ResidualFamily R F) s := by
+  rw [aggregate_case_coverage]
+  constructor
+  · intro all F h
+    exact (covers_residual R F s).mpr (all F h)
+  · intro all F h
+    exact (covers_residual R F s).mp (all F h)
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -484,3 +528,7 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.grounded_major_branches
 
 #print axioms ContextualProofPlanning.case_obligation_coverage
+
+#print axioms ContextualProofPlanning.aggregate_case_coverage
+
+#print axioms ContextualProofPlanning.aggregate_case_residual_coverage
