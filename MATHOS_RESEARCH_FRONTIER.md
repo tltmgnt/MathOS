@@ -2281,3 +2281,53 @@ Next: inspect actual benchmark measurements, fix any failures
 and reconcile verified stack integration; compare multi-step
 and one-step strategies under paired resource budgets.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 036 — Ω-REC-009b2k: comparative resource-bounded resilience evaluation
+
+Main observed at a5dde854717b435872732df49b2ef2cba42ebe46.
+PR #582 passed 8/8 and merged into its research parent.
+PR #587 corrected head df3c9599128bfd3d659657d72eeeb73a88de5e44
+passed 8/8, including dedicated workflow 46582074343.
+PR #589 exact head 0c5d16f7ce5b13c642f3ed54681bce799e9b00ad
+still had dedicated workflow 46582362453 in progress; no
+actual benchmark measurement available. PR #592 provisional
+head 2eed255813565ec4fd867db1c2cb9ddcbe3020dc had dedicated
+workflow 46582756583 queued. Stack separately on that head.
+No direct main or parent mutation.
+
+Extend scripts/source_resilience_benchmark.py with opt-in
+missing_antecedent=True and three matched arms: first_proof,
+resilience_expansion (one-step), multistep_expansion.
+Original paired benchmark mode remains the default. Use the
+same pinned source-derived instances and inherited provenance,
+but construct an authored checked implication with antecedent
+True ∧ True rather than supplying its proof. Confirm that
+exact antecedent has no stored proof at baseline. All arms
+receive identical cloned memory and first-proof construction;
+equal checker and measured-work budgets include search and
+post-withdrawal portfolio replay. Multi-step search has
+explicit per-call discovery cap and expansion call cap.
+The v2 manifest binds missing antecedent goal and mode; output
+includes all search events, actual first-proof record,
+before/after resilience, intervention survival, meter charges
+and denials. Setup remains outside arm budgets.
+
+New regression methods: simulated comparison for or_comm_forward
+and nat_add_identities, and actual pinned Lean or_comm_forward
+smoke. Expected first and one-step strategies cannot survive
+withdrawal of initial proof; multi-step acquires missing
+antecedent and generates a surviving route. Expected minimum
+withdrawal cardinality 2 for logical instance, 1 for arithmetic
+with shared dependencies. Assertions are not measured results.
+No new Lean theorem; no local execution claimed. Existing
+dedicated workflow already invokes this test file.
+
+Limits: authored missing-antecedent fixture tests a specific
+capability, not a representative distribution or independently
+curated benchmark. Equal caps do not imply equal expenditure.
+No speedup, global optimality, semantic independence or
+generalization claim. Next: obtain actual CI benchmark results,
+reconcile verified stack against main, and evaluate portfolio
+search allocation across multiple competing missing antecedents.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
