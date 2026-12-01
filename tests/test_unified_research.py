@@ -27,6 +27,9 @@ def examples():
         ("circuit.bounds",{"circuit":C},{"degree":2,"essential_inputs":2,"depth_lower_bound":1,"binary_gate_lower_bound":1}),
         ("zeta.enclosure",{"sigma":2,"t":0,"terms":8,"bits":32,"method":"dirichlet"},"nonzero_enclosed"),
         ("prime.count",{"n":100},25),
+        ("fluid.continuation_audit",{"initial":[],"viscosity":1,"order":2,
+                                    "radius":"1/100","data_scope":"supplied_initial"},
+         "global_mild_solution"),
         ("fluid.instantaneous",{"modes":MODES,"rows":ROWS,"viscosity":"1/3","orders":[0,1]},"instantaneous_full_rhs_retained"),
         ("elliptic.scalar",{"curve":E,"n":0,"point":[3,5]},None),
         ("elliptic.local",{"curve":E,"prime":5},0),
@@ -45,6 +48,22 @@ def examples():
 
 
 class UnifiedTests(unittest.TestCase):
+    def test_continuation_scope_and_tampering(self):
+        initial = [{"k":k,"j":0,"u":[[0,0],["1/10000",0],[0,0]]} for k in MODES]
+        args = dict(initial=initial, viscosity=1, order=2, radius="1/100")
+        for scope, gap in [("supplied_initial", None), ("arbitrary_mean_zero", "initial_norm")]:
+            body = r.request("fluid.continuation_audit", dict(args, data_scope=scope))
+            cert = r.compute(body)
+            self.assertEqual(cert["first_gap"], gap)
+            self.assertEqual(r.verify(body, cert)["resolved"], gap is None)
+            self.assertEqual(cert["arbitrary_data_global_regularity"], "open")
+            cert["steps"] = []
+            self.assertIsNone(r.verify(body, cert))
+        for radius, gap in [("1/100000", "invariant_ball"), ("1/36", "strict_contraction")]:
+            body = r.request("fluid.continuation_audit",
+                             dict(args, data_scope="supplied_initial", radius=radius))
+            self.assertEqual(r.compute(body)["first_gap"], gap)
+
     def test_all_operations_and_external_evaluation(self):
         corpus=[{"obligation":r.request(op,args),"expected":expected}
                 for op,args,expected in examples()]

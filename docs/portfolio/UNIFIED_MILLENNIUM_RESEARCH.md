@@ -2,7 +2,7 @@
 
 This layer integrates the seven initial specialized engines and the
 existing pinned Lean/Mathlib theorem queue into one local coordinator.
-It routes nineteen reviewed operations by exact, versioned JSON
+It routes reviewed operations by exact, versioned JSON
 contracts, not arbitrary natural-language theorem interpretation.
 
 ## Submit a task
@@ -33,6 +33,22 @@ The Python request(operation,arguments) helper automatically selects
 the domain and validates the exact argument keys. All argument values
 must be JSON data without floats. Mathematical input validation is
 performed by the selected engine at execution and replay.
+
+## Audit a periodic continuation route
+
+Submit this obligation through the same queue and replay workflow:
+
+```json
+{"version":"domain-obligation/v1","operation":"fluid.continuation_audit","domain":"navier_stokes","arguments":{"initial":[{"k":[-1,0,0],"j":0,"u":[[0,0],["1/10000",0],[0,0]]},{"k":[1,0,0],"j":0,"u":[[0,0],["1/10000",0],[0,0]]}],"viscosity":1,"order":2,"radius":"1/100","data_scope":"supplied_initial"}}
+```
+
+The certificate records the infinite-horizon target, exact constants, dependencies
+and first open step. Change only `data_scope` to `arbitrary_mean_zero` to
+withdraw the example-specific norm bound. Replay then leaves `initial_norm`
+open: a fixed M calculated from the example does not bound all smooth data.
+This audits the time-zero small-data route under the analytic assumptions in
+[NS_CONTINUATION.md](NS_CONTINUATION.md). Both runs leave arbitrary-data
+global regularity open.
 
 ## Assurance boundary
 
