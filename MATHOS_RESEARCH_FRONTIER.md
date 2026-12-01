@@ -1377,3 +1377,146 @@ controlled strategy comparison and instance-generation optimization,
 concrete rule projection refinement, open/dependent inference,
 and other prior obligations remain open. Direct Tab 2 receipt
 unconfirmed. No novelty or Millennium theorem claim.
+
+## Cycle 021 — Ω-REC-008c3: controlled contextual strategy benchmarking
+
+Main audited at 543edd02a4a94a148ab07ec787a16c1d33fe2c23 (#564
+merged). #565 exact head f39a2e4b8a5210931c82104b263fc0f2f096ec1c
+passed run 46564731528 including support selection, two Lean
+declarations and 32 subset comparisons. #562/#563/#565 merged
+to research parents, not main. Eleven blobs relative to #560
+b7bf1e6a026d7e0c835f9181a1d1123d0c51373e are unchanged on main
+and equal to verified #565 in merged tip ef5d3256c93a073400eb07039541327cf6723534.
+Sync PR #567 head 3ccd3b8dfa1663a04db11cbf70f657f0ddb806da
+preserves exact verified blobs and all other main files.
+Stack on #567; fresh CI required. No main mutation.
+
+Proposition: an abstract trace of accepted nonnegative additive
+charges starting inside cap and admitting each next charge only
+if the updated sum fits has final spend at most cap; the final
+spend equals the left fold of charges from the starting amount.
+Two candidate Lean declarations charge_trace_bound/exact use
+induction on ChargeTrace. No formal correspondence to Python
+instrumentation or comprehensive cost model claimed.
+
+Implementation: standalone sequential Init-profile benchmark
+scripts/contextual_strategy_benchmark.py compares full_pool,
+guided, full_then_minimize on isolated SQLite in-memory backups
+of one source. Verify logical dump fingerprints before each arm
+and source unchanged after each arm. Same record IDs, goal,
+phase limits, per-check timeout, shared checker allowance and
+shared measured Budget.tick work allowance. Process-local
+instrumentation wraps existing general_theorem.check and
+Budget.tick, delegates allowed calls unchanged, returns deferred
+when checker allowance exhausted, raises ResourceLimitError
+when a work charge would exceed allowance. Count all attempted
+delegated checks including transitive admission/replay and
+rejections, denied calls separately, status counts, elapsed and
+checker seconds, generated records, direct selected IDs count,
+and strategy observations. Additional exact final replay charged
+inside the allowance; no success if that replay fails, even if
+a prior candidate was checked. No new trust/admission mechanism.
+Patches are benchmark-only, sequential, restored after each arm;
+not safe for concurrent work in same process. Source preparation
+and SQLite cloning excluded from arm timing. Backend checker
+invocations are not internal Lean step counts; Budget.tick is
+partial work instrumentation, not wall time, total CPU, memory
+or I/O. Each phase retains its own limits, in addition to
+shared benchmark caps. No hosted use, general speedup, global
+minimality or held-out performance claim.
+
+Counterexamples: running arms in one mutable theorem store
+allows prior proofs to contaminate later comparisons; same
+per-phase limit need not mean same total allowance; a previously
+checked proof cannot count if final replay exceeds budget;
+minimum direct support need not minimize kernel cost.
+Curated elementary fixtures local_only, redundant_chain,
+alternative_chains, unresolved. Default CLI emits JSON per
+fixture with raw evidence. Actual kernel CI test emits one
+redundant-chain comparison (three records vs expected two for
+guided and minimization). Other test methods simulate the
+backend and assert isolation, shared checker/work caps, final
+replay failure, unresolved outcomes and arm-order independence.
+Four test methods, two Lean candidates. No new local or exact
+CI pass claimed, no measured performance result yet.
+Run: python -m scripts.contextual_strategy_benchmark --check-cap 512
+--work-cap 5000000 --case redundant_chain
+REC-F8c3a benchmark instrumentation submitted; REC-F8c3b
+held-out multi-domain corpus and repeated controlled evaluation,
+generation optimization and concrete refinements remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 022 — Ω-REC-008c4a: evidence-driven budget-specific strategy selection
+
+Main audited at 0699b961bfe8cdf18288e3c28bb3faa5cefec987 (#566 merged).
+#569 exact head 7dd2846c04f3b2dae8fa5cf5a60b858bb108c684 passed
+run 46565909285; job 142364660265 logs confirm charge_trace_bound
+and charge_trace_exact have no axioms, and all benchmark checks passed.
+Actual redundant_chain fixture, identical baseline
+2ed10738670055fad404f3a9da79fd6ec4989436f0fb1573314a44ffe95e9240:
+arm                  success  direct  checks  work  elapsed s
+full_pool            yes      3       19      119   2.601381261
+guided               yes      2       18      312   2.442501368
+full_then_minimize   yes      2       54      309   7.346997208
+All final replays checked, no denied charges; new records 2/2/4.
+Single synthetic fixture only, no general speedup or minimum-cost claim.
+
+#567 and #569 were open at audit. New isolated main-based integration
+candidate copies 13 exact verified research blobs (relative to
+543edd02a4a94a148ab07ec787a16c1d33fe2c23), zero overlaps or
+deletions, preserves latest main release-governance changes, both
+parents in commit 0a20b52ad52ccd5fa5134c02b613ffe40682a8f0.
+Review as an alternative combined integration candidate; do not
+duplicate merges of #567/#569. No main mutation.
+
+Proposition (finite empirical selection, not new mathematics):
+for a fixed finite calibration set and identical budget contract,
+rank each arm by lexicographic tuple (-verified successes,
+sum of direct selected IDs on successes, total checker calls,
+total charged work, fixed arm index). A finite nonempty set of
+arms has a least tuple and the index makes the choice unique.
+This is a predefined empirical preference, not an optimality
+theorem about future problems. A smaller support may increase
+planning cost; failed attempts must count in cost totals.
+No new Lean theorem is necessary for this empirical experiment.
+
+Implementation: scripts/contextual_strategy_evaluation.py reuses
+the existing isolated shared-allowance benchmark. Fixed calibration
+(local_only, redundant_chain), disjoint authored evaluation
+(alternative_chains, unresolved, boolean_bridge, logical_projection).
+Elementary arithmetic, Boolean equality and propositional composition
+fixtures, not an independent multi-domain research corpus. Each arm
+gets identical baseline, goal, checker/work caps and phase limits.
+Each budget gets a calibration-only deterministic choice; freeze
+the policy and hash its contents before evaluation. Validate paired
+reports, identical resource contract, case uniqueness and final replay
+success fields. Record selected policy's evaluation outcomes and
+retrospective best fixed evaluation arm; the latter never feeds
+selection. Exclude timing from rank; include total work and checks
+on unsuccessful attempts. No deployment, trust change, online
+adaptive learning or external theorem retrieval. CLI emits full
+raw reports for each requested cap; default 32 and 128.
+Three test methods: simulated split/freeze, budget-specific selection,
+and actual pinned kernel evaluation at cap 128. New CI pending.
+No local execution claimed. Actual benchmark is sequential Init
+only; calibrated fixture labels and all cases are authored within
+the same project, so disjoint split is not independent validation.
+No statistical inference or generalization guarantee. Failure to
+find proof remains unresolved, not a refutation.
+
+Counterexamples: selecting the fastest single timed run can be
+unstable; tuning on evaluation cases biases results; comparing
+different caps or warmed theorem stores confounds success; a
+failed replay cannot count as success. REC-F8c4a submitted;
+REC-F8c4b independently sourced domain corpus, repeated
+budget-controlled evaluation, evidence-driven online selection,
+and concrete refinement remain open. Direct Tab 2 receipt
+unconfirmed. No novelty or Millennium theorem claim.
+
+Integration update: during cycle 022, #567 merged into main and #569
+merged into its research parent. Latest main ec146cf7b4a5d6556b6dffb932be569414d2c338
+matches #567 on the three overlapping research blobs; tree comparison
+against this candidate shows only seven intended benchmark/evaluation
+paths differ, no main-only files. Merge latest main ancestry into
+this isolated candidate and retain all product files unchanged.
+Fresh exact-head CI required; no main mutation.
