@@ -2627,3 +2627,76 @@ and invalid request rejection. Fresh CI required. No local execution
 or new theorem claim. Next: audit and reconcile verified branches,
 add explicit replayed progression and receipt-chain export validation.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 044 — Ω-REC-009b2s: portable research evidence chains
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#608 full calibration passed all six observed workflows; run
+46586073052 job 142432164741 reported 20/20 complete observations,
+all survived original-root withdrawal. On calibration, sequential
+92 checker calls/1873 work versus adaptive and each cost-sensitive
+arm 96/1965, all 2/2 survival. These are controlled authored cases.
+#612 integration 9/13 passed at audit; #611 6/8, #616 and #618
+queued. #603 nonmergeable against changed parent; reconcile before
+integration. Stack provisionally on exact #618 head
+44922c51680939b9ec0d3a92afd33a0bd06a3e2d.
+
+Extract shared pure session-row accounting validator, preserving
+project contract and original reservation semantics. Export canonical
+JSON-compatible project contract, session bodies/checksums, exact
+chain head and digest. Offline validation recomputes reservation
+accounting without theorem memory; optional externally retained exact
+head detects truncation/replacement relative to that anchor. No
+signature, authentication, historical execution proof or theorem
+record archive. Replaying an export checks the latest completed
+receipt against current exact portfolio using existing bounded replay;
+trailing incomplete sessions explicitly reported, no positive claim
+from pending or abandoned records. Earlier receipts are historical
+reports, not claims of current validity. The original theorem memory
+or equivalent checked record inventory is required for replay.
+Three regression methods cover JSON round trip, retained anchor
+mismatch, cumulative accounting, withdrawal staleness and pending
+tamper rejection, including pinned Lean lifecycle. Fresh CI pending;
+no local execution or new theorem claim. Next: audit integration
+and stacked verification, then resolve conflicts and consolidate
+verified results before further orchestration.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 046 — Ω-REC-009b2u: reconciled persistent research execution
+
+Main observed at 13007b00e475835e74d4802f08c7950c823c19bf; #612
+passed 13/13 and merged into main. #622 exact head
+80fc103494c4e0af61dee1cce801f75d6a2d9ee4 passed 10/10 observed
+workflows, including scenario 46589143960, greedy 46589144131
+and recursive TGA 46589143950. No direct main mutation.
+
+#603 corrected head 6f9d8beae1661f64e997b786ead74f05583f35de
+passed 11/11, #611 corrected head a212cc9d932916bb0a60de7e79b05fac85382981
+passed 10/10, and #616 corrected head
+03fc1169c32bd80cc4503482262972ac78d8c61d passed 6/6; each merged
+into its research parent. #618 original head
+44922c51680939b9ec0d3a92afd33a0bd06a3e2d passed 6/6 but is
+nonmergeable; #620 head a64d0838524d501782b75d802516132a6459c61c
+passed 6/6 including 46588475481. Comparison identifies overlapping
+workflow and ledger changes, with four isolated session/export
+source and regression files. New successor branch from exact
+verified #616 carries those four files from #620, preserving corrected
+scheduler and cost instrumentation, and registers both test suites
+in the corrected workflow. Preserve cycles 043 and 044 here.
+
+Corrected underlying scheduler accepts four policies: sequential,
+adaptive, cost_sensitive and pareto; wrapper and persistent log
+previously accepted only three. Extend both allowlists to include
+pareto without modifying scheduler or admission. Adapt existing
+governed expansion and durable restart regression fixtures to exercise
+the Pareto contract (the expansion fixture has a ready antecedent,
+not a distinct Pareto allocation experiment). No changed budget
+semantics, new theorem, runtime claim or local execution. Combined
+fresh CI needed; use this successor instead of independently merging
+conflicting #618 and its old-base descendant #620. #622 integration
+is a separate verified candidate; do not claim these modules are
+already on main. Next: integrate verified resource/session stack
+onto current main without reverting recovery or portfolio changes.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
