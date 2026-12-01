@@ -9,9 +9,19 @@ from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _contract
 from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
-def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False):
+def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False, extra_arrows=()):
     budget = Budget(Limits() if limits is None else limits)
-    source = graph["nodes"]
+    source = list(graph["nodes"])
+    original_count = len(source)
+    if extra_arrows and not extended:
+        raise ValueError("expanded arrows require extended search")
+    for a, b in extra_arrows:
+        budget.tick()
+        if any(type(i) is not int or not 0 <= i < original_count for i in (a, b)):
+            raise ValueError("invalid expanded arrow endpoint")
+        if len(source) >= budget.limits.max_nodes:
+            raise ResourceLimitError("expanded arrow node limit exceeded")
+        source.append({"op": "arrow", "left": a, "right": b})
     if len(source) > budget.limits.max_nodes:
         raise ResourceLimitError("quantified source node limit exceeded")
     budget.tick(len(source))
@@ -90,6 +100,7 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False)
     # alone decides whether the final closed goal is a theorem.
     witnesses = telescope + assumptions if extended else assumptions
     pending = [root, *(i for _, i in witnesses)]
+    pending.extend(range(original_count, len(source)))
 
     def fact(key, term):
         facts[key] = emit({"op": "ascribe", "left": term,
@@ -197,14 +208,15 @@ def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False)
     return term
 
 
-def prove_quantified(memory, graph, *, profile=INIT_PROFILE, limits=None, extended=False):
+def prove_quantified(memory, graph, *, profile=INIT_PROFILE, limits=None, extended=False, extra_arrows=()):
     """Admit and replay only the exact closed quantified goal.
 
     A failed search is not refutation; a failed replay is not evidence.
     Limits bound instrumented search, not rendering or transitive kernel work.
     """
     try:
-        term = quantified_term(graph, profile=profile, limits=limits, extended=extended)
+        term = quantified_term(graph, profile=profile, limits=limits, extended=extended,
+                               extra_arrows=extra_arrows)
         if term is None:
             return {"status": "unresolved"}
         claim = _contract(profile, graph)
