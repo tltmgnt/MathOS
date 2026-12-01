@@ -10,7 +10,8 @@
       "category": "software",
       "acceptance": "Scoped Boolean/GF(2) grammar, exact replay and regression results on selected source SHA.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R02",
@@ -19,7 +20,8 @@
       "category": "software",
       "acceptance": "Restart and certified CNF chain replay with arbitrary finite chain lengths and explicit resource denials.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R03",
@@ -28,7 +30,8 @@
       "category": "formal",
       "acceptance": "Pinned Lean checks for generalized chain and gate lemmas and transitive axiom report.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R04",
@@ -36,8 +39,34 @@
       "readme_checked": false,
       "category": "formal",
       "acceptance": "Document supported algorithms and representation maps; kernel-check refinement and termination/correctness for each claimed algorithm.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "formal/OperatorTermination.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/OperatorSparseRepresentation.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/OperatorQuotientAction.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/operator_trace.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R05",
@@ -45,8 +74,22 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Typed obligation validation and pinned Mathlib adapter replay on release candidate.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/universal_ir.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/mathlib_adapter.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R06",
@@ -54,8 +97,16 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Indexed persistence, exact dependency replay, invalidation and restart tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/theorem_memory.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R07",
@@ -64,7 +115,8 @@
       "category": "software",
       "acceptance": "Recursive proof decomposition, lemma discovery and restart tests under renewable allowances.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R08",
@@ -73,7 +125,8 @@
       "category": "software",
       "acceptance": "Quantified specialization, capture avoidance and structural anti-unification regression.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R09",
@@ -82,7 +135,8 @@
       "category": "software",
       "acceptance": "Persistent adaptive ranking, resource accounting and resumed research tests.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R10",
@@ -91,7 +145,8 @@
       "category": "software",
       "acceptance": "Hierarchical discovery and exact checked proof-pattern replay.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R11",
@@ -100,7 +155,8 @@
       "category": "software",
       "acceptance": "Lease expiry, fencing, recovery and portable independent proof replay under concurrent workers.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R12",
@@ -108,8 +164,22 @@
       "readme_checked": false,
       "category": "formal",
       "acceptance": "Specify supported type inference and invariant fragments; positive/negative tests and exact kernel proof-pattern replay.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/mixed_invariants.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/operator_algebra.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R13",
@@ -117,8 +187,22 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Versioned domain capability matrix with supported theorem classes, coverage and pinned replay.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/mathlib_adapter.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/domain_router.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R14",
@@ -127,7 +211,8 @@
       "category": "software",
       "acceptance": "Measured storage scalability, verified external solver certificates, multi-worker fault and scheduling tests.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R15",
@@ -135,8 +220,9 @@
       "readme_checked": false,
       "category": "external",
       "acceptance": "Freeze independent unseen advanced cases across Millennium research domains; independent evaluator records exact goals, results and failures without implying open problem solutions.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "blocked",
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R16",
@@ -144,8 +230,9 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Public timestamped preregistration before held-out evaluation, frozen cases, baselines, budgets, metrics and analysis rules.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "blocked",
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R17",
@@ -153,8 +240,9 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Publish complete outcomes including failures, preparation cost, resources, uncertainty and exact artifact hashes for preregistered run.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "blocked",
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R18",
@@ -162,8 +250,9 @@
       "readme_checked": false,
       "category": "external",
       "acceptance": "Independent external reproduction report with source SHA, environment, artifacts, discrepancies and reviewer independence disclosure.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "blocked",
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R19",
@@ -172,7 +261,8 @@
       "category": "software",
       "acceptance": "Versioned claim/evidence/result schemas, validation, compatibility and failure-closed tests.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R20",
@@ -180,8 +270,16 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Document example coverage and run deterministic unit tests from clean selected checkout.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "tests/test_symbolic_infinite.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R21",
@@ -189,8 +287,22 @@
       "readme_checked": false,
       "category": "formal",
       "acceptance": "Pinned proof assistant integration with exact theorem statements, axiom audits, rejection tests and replay.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": ".github/workflows/mathlib-theorems.yml",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/OperatorReduction.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     },
     {
       "id": "R22",
@@ -199,7 +311,8 @@
       "category": "evaluation",
       "acceptance": "Frozen explanation and transfer datasets with provenance, splits, rubric and held-out evaluation.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R23",
@@ -208,7 +321,8 @@
       "category": "evaluation",
       "acceptance": "Preregistered calibration metrics, counterexample cases, abstention and uncertainty results.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R24",
@@ -217,7 +331,8 @@
       "category": "evaluation",
       "acceptance": "Versioned intervention logs with conditions, seeds, outcomes, costs and negative findings.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R25",
@@ -226,7 +341,8 @@
       "category": "software",
       "acceptance": "Document agent interface contracts and orchestration with integration and failure tests.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R26",
@@ -235,7 +351,8 @@
       "category": "governance",
       "acceptance": "Audit log integrity, permission boundaries, approval and denial tests; documented human acceptance.",
       "acceptance_status": "not_assessed",
-      "evidence": []
+      "evidence": [],
+      "review": null
     },
     {
       "id": "R27",
@@ -243,8 +360,102 @@
       "readme_checked": false,
       "category": "governance",
       "acceptance": "Security/privacy threat model, model/data provenance, licensing and human-reviewed release checklist.",
-      "acceptance_status": "not_assessed",
-      "evidence": []
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/PUBLICATION_READINESS.md",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
     }
-  ]
+  ],
+  "integration": {
+    "observed_on": "2026-12-01",
+    "scope": "Selected PR head workflow snapshots; not a complete required-check inventory or live release attestation.",
+    "observations": [
+      {
+        "pr": 630,
+        "sha": "bcc153586e559fcb70a40b491c88b053d3eae7e2",
+        "merged": false,
+        "passed": 11,
+        "total": 11,
+        "failed": [],
+        "pending": 0
+      },
+      {
+        "pr": 640,
+        "sha": "58b81d985be76df8ab0ad059f90460eef359430f",
+        "merged": true,
+        "passed": 9,
+        "total": 9,
+        "failed": [],
+        "pending": 0
+      },
+      {
+        "pr": 641,
+        "sha": "0541d6fcab2f070c93de07788380c964fc5969e8",
+        "merged": false,
+        "passed": 9,
+        "total": 10,
+        "failed": [
+          {
+            "run": 46681529000,
+            "name": "Pinned Mathlib theorem reasoning",
+            "conclusion": "failure",
+            "diagnostic": "SignedRecurrenceTests.test_actual_signed_restart: checker_rejected at admission"
+          }
+        ],
+        "pending": 0
+      },
+      {
+        "pr": 642,
+        "sha": "df90fdb2507691bfecd46aca602e2ebd278001c3",
+        "merged": false,
+        "passed": 8,
+        "total": 9,
+        "failed": [
+          {
+            "run": 46682218476,
+            "name": "Pinned Mathlib theorem reasoning",
+            "conclusion": "failure",
+            "diagnostic": "SignedRecurrenceTests.test_actual_signed_restart: checker_rejected at admission"
+          }
+        ],
+        "pending": 0
+      },
+      {
+        "pr": 643,
+        "sha": "1f9c534497c72b591fd07add33a2bca854b2ee9e",
+        "merged": false,
+        "passed": 8,
+        "total": 9,
+        "failed": [
+          {
+            "run": 46682984208,
+            "name": "Pinned Mathlib theorem reasoning",
+            "conclusion": "failure",
+            "diagnostic": "SignedRecurrenceTests.test_actual_signed_restart: checker_rejected at admission"
+          }
+        ],
+        "pending": 0
+      },
+      {
+        "pr": 653,
+        "sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+        "merged": false,
+        "passed": 0,
+        "total": 11,
+        "failed": [],
+        "pending": 11
+      }
+    ],
+    "blockers": [
+      "Signed recurrence rejection on #641–643; proposed fix in #653 remains unverified.",
+      "Integration PR #630 is open; do not infer branch-head success means main integration.",
+      "Independent evaluation and reproduction require external evidence and responsible human review."
+    ]
+  }
 }
