@@ -686,6 +686,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_polynomial_conservation.py' -v
       - name: Replay invariant transport controls
         run: python -m unittest discover -s tests -p 'test_invariant_transport.py' -v
+      - name: Check abstract invariant transport lemmas
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/InvariantTransport.lean"
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
