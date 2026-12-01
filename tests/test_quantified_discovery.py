@@ -333,5 +333,119 @@ class ResumableQuantifiedResearchTests(unittest.TestCase):
             mem.close()
 
 
+
+class PersistentSpecializationTests(unittest.TestCase):
+    def _schema(self):
+        # forall n : Nat, forall h : n = n, h = h
+        return graph({"op": "const", "name": "Nat"},
+                     {"op": "var", "binder": 0},
+                     {"op": "eq", "left": 1, "right": 1},
+                     {"op": "var", "binder": 1},
+                     {"op": "eq", "left": 3, "right": 3},
+                     {"op": "forall", "binder": 1, "domain": 2, "body": 4},
+                     {"op": "forall", "binder": 0, "domain": 0, "body": 5})
+
+    def _target(self):
+        # forall h : Nat.succ 0 = Nat.succ 0, h = h
+        return graph({"op": "const", "name": "Nat.succ"},
+                     {"op": "nat", "value": 0},
+                     {"op": "app", "fn": 0, "args": [1]},
+                     {"op": "eq", "left": 2, "right": 2},
+                     {"op": "var", "binder": 9},
+                     {"op": "eq", "left": 4, "right": 4},
+                     {"op": "forall", "binder": 9, "domain": 3, "body": 5})
+
+    def _seeds(self):
+        return [graph({"op": "nat", "value": 0}),
+                graph({"op": "const", "name": "Nat.succ"})]
+
+    def test_closed_substitution_respects_shadowing(self):
+        from mathos.memory.specialization_research import instantiate_prefix, expression_at
+        from mathos.memory.theorem_schema import alpha_equal
+        schema = graph({"op": "const", "name": "Nat"},
+                       {"op": "var", "binder": 0},
+                       {"op": "eq", "left": 1, "right": 1},
+                       {"op": "forall", "binder": 0, "domain": 0, "body": 2},
+                       {"op": "forall", "binder": 0, "domain": 0, "body": 3})
+        expected = graph({"op": "const", "name": "Nat"},
+                         {"op": "var", "binder": 7},
+                         {"op": "eq", "left": 1, "right": 1},
+                         {"op": "forall", "binder": 7, "domain": 0, "body": 2})
+        self.assertTrue(alpha_equal(instantiate_prefix(schema, self._seeds()[:1]),
+                                    expected))
+        term = expression_at(self._seeds(), 3)
+        self.assertEqual(term["nodes"][term["root"]]["op"], "app")
+        self.assertTrue(alpha_equal(instantiate_prefix(self._schema(), [term]),
+                                    self._target()))
+        # A later dependent argument may itself be a closed proof term.
+        witness = graph({"op": "const", "name": "Eq.refl"},
+                        {"op": "const", "name": "Nat.succ"},
+                        {"op": "nat", "value": 0},
+                        {"op": "app", "fn": 1, "args": [2]},
+                        {"op": "app", "fn": 0, "args": [3]})
+        expected_eq = {"nodes": witness["nodes"] +
+                       [{"op": "eq", "left": 4, "right": 4}], "root": 5}
+        self.assertTrue(alpha_equal(
+            instantiate_prefix(self._schema(), [term, witness]), expected_eq))
+        with self.assertRaises(ValueError):
+            instantiate_prefix(self._schema(), [graph({"op": "var", "binder": 9})])
+
+    def test_rank_enumeration_has_no_fixed_depth(self):
+        from mathos.memory.specialization_research import expression_at
+        # rank of app(seed 1, previous term), with two seeds.
+        rank = 0
+        for _ in range(11):
+            diagonal = 1 + rank
+            rank = 2 + diagonal * (diagonal + 1) // 2 + rank
+        term = expression_at(self._seeds(), rank)
+        self.assertEqual(sum(n["op"] == "app" for n in term["nodes"]), 11)
+
+    def _lifecycle(self):
+        from mathos.memory.specialization_research import SpecializationResearch
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "specialization.sqlite"
+            mem = TheoremMemory(db)
+            try:
+                parent = prove_quantified(mem, self._schema(), extended=True)
+                self.assertEqual(parent["status"], "kernel_checked", parent)
+                rid = parent["proof"]
+                project = SpecializationResearch(mem, self._target(), rid,
+                                                 self._seeds(), structural_only=True)
+                first = project.advance(work_cap=1, check_cap=2)
+                self.assertEqual(first["result"]["status"], "deferred")
+                self.assertEqual(first["candidate_rank_hex"], "0")
+                second = project.advance(work_cap=10000, check_cap=2)
+                self.assertEqual(second["result"]["status"], "deferred", second)
+                self.assertEqual(second["candidate_rank_hex"], "3")
+                self.assertIsNotNone(second["pending_proof"])
+                saved = project.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                project = SpecializationResearch(mem, self._target(), rid,
+                                                 self._seeds(), structural_only=True)
+                self.assertEqual(project.snapshot(), saved)
+                result = project.advance(work_cap=10000, check_cap=20)
+                self.assertEqual(result["result"]["status"], "kernel_checked", result)
+                proof = result["result"]["proof"]
+                item = mem.replay(proof)
+                self.assertEqual(item["record"]["dependencies"], [rid])
+                self.assertEqual(item["evidence"]["id"], obligation(self._target())["id"])
+                mem.quarantine(rid, "withdraw source theorem")
+                self.assertNotEqual(project.advance(work_cap=10000, check_cap=20)
+                                    ["result"]["status"], "kernel_checked")
+            finally:
+                mem.close()
+
+    def test_simulated_persistent_specialization(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_persistent_specialization(self):
+        self._lifecycle()
+
+
 if __name__ == "__main__":
     unittest.main()
