@@ -421,3 +421,20 @@ with current main before promotion. No independent acceptance inferred.
 
 After #549 merged, #552 was reconciled with main. The branch retains the
 agenda and project worker changes brought in by #553 and #556.
+
+
+## Integration cycle XVII — unified main and distributed-path rehearsal
+
+Main 59db4cfe323fba7ffc0b50867cb9e923743a972a, unprotected, rulesets empty. #546/#549/#552/#553/#556
+merge commits all ancestral to main; #556 8/8 final-head reported CI passed,
+no submitted independent review. No open PRs at audit. Eleven exact-main
+push runs passed; scheduled discovery success excluded from release gate.
+Required proof-analysis, topo406 and tect-evidence passed, Mathlib and
+competitive-gaps exact-main missing. No gate promoted.
+
+Add a single-host integrated real Lean regression joining project-bound
+managed issuance, bidirectional pinned mTLS, actual supervisor CLI, central
+exact replay, duplicate-task cross-project rejection, consumed nonce and
+quarantine. Disposable synthetic stores/certificates only; test opt-in,
+existing competitive CI extended. No independent, physical two-host or
+production assurance claimed. See docs/portfolio/PROJECT_ROUNDTRIP.md.

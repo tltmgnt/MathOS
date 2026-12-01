@@ -64,3 +64,7 @@ simulated; central rejection exercises nonce consumption. Independent
 actual two-host TLS/supervisor/central replay, recovery, production
 isolation and resource budgets remain required. No gate closed or costs
 authorized.
+
+
+See [integrated project worker assurance](PROJECT_ROUNDTRIP.md) for the
+single-host pinned Lean and bidirectional TLS regression candidate.
