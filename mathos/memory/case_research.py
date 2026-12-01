@@ -11,7 +11,89 @@ from mathos.memory.contextual_composition import _forward_term
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _digest, _id, _json
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError, ordered, sorted_sets
+
+
+def aggregate_completion_families(families, *, limits=None):
+    """Exact finite conjunction and singleton impact, not proof evidence.
+
+    Each input is an independent-obligation family after local discharge.
+    An empty list of branches has unit family [[]]; an impossible branch
+    has empty family []. Never identify local hypotheses across scopes.
+    """
+    budget = Budget(Limits() if limits is None else limits)
+    if type(families) is not dict:
+        raise ValueError("expected branch families")
+    if len(families) > budget.limits.max_nodes:
+        raise ResourceLimitError("case family count limit exceeded")
+    normalized, occurrences, singleton = {}, {}, {}
+    retained = 0
+    for path, family in sorted(families.items()):
+        if type(path) is not str or any(c not in "LR" for c in path):
+            raise ValueError("invalid branch path")
+        if type(family) is not list:
+            raise ValueError("expected completion family")
+        frontier = set()
+        for row in family:
+            budget.tick()
+            if type(row) is not list:
+                raise ValueError("expected completion set")
+            for leaf in row:
+                budget.tick()
+                if type(leaf) is not str or not leaf.startswith("independent:formula:"):
+                    raise ValueError("only independent formula obligations may be shared")
+            budget.insert(frontier, frozenset(row))
+        retained += len(frontier)
+        if retained > budget.limits.max_retained_sets:
+            raise ResourceLimitError("case retained-set limit exceeded")
+        normalized[path] = frontier
+        seen = set()
+        for row in frontier:
+            budget.tick(1 + len(row))
+            seen.update(row)
+        for leaf in sorted(seen):
+            budget.tick()
+            occurrences.setdefault(leaf, []).append(path)
+            if frozenset() not in frontier and frozenset([leaf]) in frontier:
+                singleton.setdefault(leaf, []).append(path)
+        if len(occurrences) > budget.limits.max_nodes:
+            raise ResourceLimitError("case obligation count limit exceeded")
+
+    combined = {frozenset()}
+    for frontier in normalized.values():
+        joined = set()
+        for left in ordered(combined):
+            for right in ordered(frontier):
+                budget.tick(1 + len(left) + len(right))
+                budget.insert(joined, left | right)
+        if retained + len(joined) > budget.limits.max_retained_sets:
+            raise ResourceLimitError("case retained-set limit exceeded")
+        combined = joined
+
+    impacts = [{"obligation": leaf, "branches": paths,
+                "singleton_closes": singleton.get(leaf, [])}
+               for leaf, paths in sorted(occurrences.items())]
+    impacts.sort(key=lambda x: (-len(x["singleton_closes"]),
+                               -len(x["branches"]), x["obligation"]))
+    def priority(path):
+        frontier = normalized[path]
+        if not frontier:
+            return (2, 0, 0, path)
+        if frozenset() in frontier:
+            return (0, 0, 0, path)
+        shared = 0
+        for row in frontier:
+            for leaf in row:
+                budget.tick()
+                shared = max(shared, len(occurrences[leaf]))
+        return (1, -shared, min(map(len, frontier)), path)
+
+    return {"remaining_independent_sets": sorted_sets(combined),
+            "branch_families": {p: sorted_sets(f) for p, f in normalized.items()},
+            "obligation_impacts": impacts,
+            "branch_priority": sorted(normalized, key=priority),
+            "work_units": budget.work,
+            "mathematical_certification": "NOT_CERTIFIED"}
 
 
 def _join_term(parent, major, left, right, budget):
@@ -217,11 +299,13 @@ class CaseResearch:
         self.context._checked(rid,self.context._conditional)
         return rid
 
-    def step(self,*,limits=None,max_replays=1000):
+    def step(self,*,limits=None,max_replays=1000,scheduling="lexical",max_diagnostics=32):
         """One durable split, leaf proof, join, or finalization action."""
         self._idle()
         if type(max_replays) is not int or max_replays<1:
             raise ValueError("max_replays must be positive")
+        if scheduling not in ("lexical", "gap") or type(max_diagnostics) is not int or max_diagnostics < 1:
+            raise ValueError("invalid case scheduling policy or diagnostic limit")
         budget=Budget(Limits() if limits is None else limits)
         state=self._state()
         previous=_digest(state)
@@ -281,6 +365,9 @@ class CaseResearch:
             if not pending:
                 return report("unresolved",reason="no_ready_obligation")
             path=pending[0]
+            if scheduling == "gap":
+                aggregate = self._aggregate(state, contexts, budget, max_replays, max_diagnostics)
+                path = next(p for p in aggregate["branch_priority"] if p in pending)
             ctx,used=contexts[path]
             derived=None
             if self.contract["inferred"]:
@@ -319,6 +406,75 @@ class CaseResearch:
             return report("deferred",reason="resource_limit")
         except (ValueError,ReplayFailure):
             return report("deferred",reason="case_replay_or_candidate_unusable")
+
+    def _aggregate(self, state, contexts, budget, max_replays, max_diagnostics):
+        tree = state["nodes"]
+        leaves = [p for p, n in sorted(tree.items())
+                  if n["status"] in ("pending", "unresolved")]
+        if len(leaves) > max_diagnostics:
+            raise ResourceLimitError("case diagnostic count limit exceeded")
+        # A checkpoint is not evidence. Recheck all omitted obligations,
+        # including majors and checked joins, before reporting the residual.
+        checks = len(self.records) + sum(
+            int("major" in n) + int(n["status"] == "checked")
+            for n in tree.values()) + int(state["final"] is not None)
+        if checks > max_replays:
+            raise ResourceLimitError("aggregate case replay limit exceeded")
+        for path, node in sorted(tree.items()):
+            ctx, _ = contexts[path]
+            if "major" in node:
+                budget.tick()
+                major = ContextualDiscovery(self.memory, ctx._hypotheses,
+                                            node["major"], profile=ctx.profile)
+                major._checked(node["major_proof"], major._conditional)
+            if node["status"] == "checked":
+                budget.tick()
+                ctx._checked(node["proof"], ctx._conditional)
+        if state["final"] is not None:
+            budget.tick()
+            self.context._checked(state["final"], self.context._conditional)
+        families, formulas = {}, {}
+        for path in leaves:
+            budget.tick()
+            ctx, _ = contexts[path]
+            gap = context_gaps(self.memory, ctx._hypotheses, ctx._conclusion,
+                               profile=ctx.profile, limits=budget.limits,
+                               max_replays=max_replays)
+            family = gap["remaining_independent_sets"]
+            for row in family:
+                for leaf in row:
+                    budget.tick()
+                    formula = gap["independent_obligations"][leaf]["formula"]
+                    if formulas.setdefault(leaf, formula) != formula:
+                        raise ValueError("case obligation identity collision")
+            families[path] = family
+        result = aggregate_completion_families(families, limits=budget.limits)
+        budget.tick(result["work_units"])
+        return {**result, "schema": "mathos.aggregate-case-gap/v1",
+                "project": self.project, "checkpoint": _digest(state),
+                "branch_statuses": {p: tree[p]["status"] for p in leaves},
+                "obligation_formulas": formulas,
+                "model_status": ("MODEL_CLOSED_WITH_CONTEXT"
+                                 if result["remaining_independent_sets"] == [[]]
+                                 else "MODEL_ADDITIONAL_PROOFS")}
+
+    def aggregate_gap_snapshot(self, *, limits=None, max_replays=1000,
+                               max_diagnostics=32):
+        """Read-only exact residual of the current fixed branch models.
+
+        Single-writer checkpoint contract; replay, each contextual solver
+        and aggregation have separate limits, not a global wall-time bound.
+        A stale proof or exceeded limit raises; no partial report is returned.
+        """
+        self._idle()
+        if any(type(x) is not int or x < 1 for x in
+               (max_replays, max_diagnostics)):
+            raise ValueError("case diagnostic limits must be positive integers")
+        budget = Budget(Limits() if limits is None else limits)
+        state = self._state()
+        _, root = self._root(budget, max_replays)
+        contexts = self._contexts(state, root, budget)
+        return self._aggregate(state, contexts, budget, max_replays, max_diagnostics)
 
     def gap_snapshot(self,path="",*,limits=None,max_replays=1000):
         """Read-only diagnostics for one exact scoped node, not proof evidence."""
