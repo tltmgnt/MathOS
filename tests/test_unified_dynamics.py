@@ -111,6 +111,32 @@ class UnifiedDynamicsTests(unittest.TestCase):
             finally:
                 m.close()
 
+
+    def test_terminal_checkpoint_cannot_escape_unified_template(self):
+        # A syntactically valid and mathematically sound native certificate
+        # may still be outside the unified job's declared search template.
+        from mathos.memory.theorem_memory import _json
+        m=TheoremMemory(":memory:")
+        try:
+            j=JOBS[5]
+            agenda=UnifiedDynamics(m,[j])
+            jid=_digest(j)
+            engine=agenda.engines[jid]
+            outside=l.certificate(FIELD,poly(((2,),2)),
+                                  [{"weight":"1","polynomial":X}],
+                                  [{"weight":"4","polynomial":X}])
+            state,_=engine._load()
+            state["certificate"]=outside
+            with m.db:
+                m.db.execute("UPDATE lyapunov_project SET state=?,checksum=? WHERE id=?",
+                             (_json(state),_digest(state),engine.project))
+            self.assertEqual(agenda.step(work_cap=100000)["result"]["status"],"rejected")
+            self.assertEqual(list(agenda.candidates(jid)),[])
+            self.assertEqual(agenda._state(jid)[1],0)
+        finally:
+            m.close()
+
+
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
     def test_fresh_native_proof(self):
         m=TheoremMemory(":memory:",mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"])
