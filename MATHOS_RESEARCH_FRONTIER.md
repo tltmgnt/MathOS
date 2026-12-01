@@ -4987,3 +4987,18 @@ No native discovery or Lean success, external validation, acceptance
 promotion or merge. 25 partial, 2 blocked, 0 accepted; README 10/27.
 Next Ω-107: native arithmetic and discovery regression, or actual
 focused CI failure triage when evidence is available.
+
+## Cycle 107 — native dynamics arithmetic regression
+
+Stack on provisional #690 head 9b191cdb5175a64c4c4a417760a9e9790458c9ad.
+All 12 observed workflows queued; focused replay 46724591848 no artifacts.
+Local full checkout DNS blocked. Eight tests executed successfully on
+Python 3.13.5 using 26 source-extracted native and oracle functions,
+compared with fetched snippets by length and FNV-1a checksum, with
+no-op resource accounting. Generated invariants and differential
+operators checked by separate polynomial arithmetic. Committed test
+blob matches local file; full-module CI registered but unexecuted.
+No native persistence, end-to-end discovery, Lean, or external
+validation claim. 25 partial, 2 blocked, 0 accepted; README 10/27.
+No merge or main mutation. Next Ω-108: native persistent discovery
+and budget regression or focused CI failure triage when available.
