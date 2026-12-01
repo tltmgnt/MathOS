@@ -2645,3 +2645,37 @@ transfer and regret evidence, verify integration, then freeze
 a robust policy using a separate calibration grid and new
 evaluation cases. Direct Tab 2 receipt unconfirmed.
 No novelty or Millennium claim.
+
+
+## Cycle 045 — Ω-REC-009b2t: prospective resource-robust policy validation
+
+Full calibration #608 exact head a9b1b3fb9601399dd04937e54236659238ab877a
+passed 6/6 observed workflows. Integration #612 exact head
+c084048c3d2154a8c1b73938a08bcdf1a7816d47 was mergeable with 9/13
+observed workflows passed at initial audit. #615 budget stability and
+#619 regret analysis queued. No measured budget-regret result yet.
+#603 head externally moved to 32cbed60ba2323dfacdb38ac7f8bdee95d466de4
+with no runs returned at audit; no verification claim for that head.
+
+New prospective study uses calibration-only cases and_imp_left,
+and_imp at step caps 2,4,8, with the existing five policy arms.
+Freeze the tie-aware minimax ordinal regret shortlist and choose
+a deterministic member before constructing new evaluation instances.
+Two new source-derived propositions are and_comm (pinned Lean Core
+line 849) and and_left_comm (PropLemmas line 56); declaration and blob
+checked against upstream commit 410fab7284703f41660ca2454218dcca9b2ec896.
+Historical case defaults remain unchanged. These are previously unused
+in the resilience experiments, authored concrete conjunction instances,
+not independently curated or hidden theorems. No evaluation data used
+by the new selection procedure. Validate manifests, resource contracts,
+goal disjointness and recomputed scores; incomplete calibration abstains
+before evaluation; incomplete evaluation cannot yield a retrospective
+shortlist. Separate actual pinned-Lean workflow preserves full report,
+source and toolchain metadata, with planned 60 observations
+(30 calibration and 30 evaluation) under default grid. Two simulated
+regressions cover selection and abstention. No actual new measurements
+or local execution claimed. Stack on provisional #619 exact head
+3300fece48ddcd24cd1be77a47c03937175dbc48; no direct main mutation.
+Next: verify exact heads and prospective evidence, prioritize integration
+if regressions fail, and examine broader source-derived proof diversity.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
