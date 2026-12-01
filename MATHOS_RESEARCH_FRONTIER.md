@@ -4274,3 +4274,30 @@ no local execution or CI confirmation yet. README 10/27 checked;
 strict register 0 accepted, 9 partial, 4 blocked, 14 not assessed.
 No merge, main mutation, external reproduction or full executable
 refinement claimed.
+
+## Cycle 074 — versioned explanation and transfer pilot (R22)
+
+Stack on provisional #657 head df0190e511061a3741de4a0f3f90fa9a41cf08f1.
+Audit #630 remains open with 11/11 successful observed workflows;
+#641 and #643 retain signed recurrence verification failures;
+#653 and #654 each 1/11, #655 1/10, #656 1/8, #657 0/8
+observed successes with remaining pending. No repair confirmation.
+
+Adds a frozen developer-authored public pilot with twelve items,
+six source/transfer pairs across six mathematical reasoning families.
+Three families per split; family isolation, unique prompts and exact
+parent binding checked. Candidate prompt projection omits expected
+answers and keys. Dataset identity binds the entire canonical corpus.
+Exact-answer scoring preserves missing and abstained items; transfer
+pair success requires both answers correct. Explanation quality is a
+separate four-dimension human rubric, bound to the exact submission,
+with review coverage and no automatic text-quality claim.
+Reviewer metadata is not authenticated. This is not a genuinely
+independent held-out corpus or an actual model evaluation.
+
+Regression tests, CI, data provenance and usage documentation added.
+R22 moves from not assessed to partial. README unchanged at 10/27;
+strict register 0 accepted, 10 partial, 4 blocked, 13 not assessed.
+Scientific evaluation category now 1 partial, 2 blocked, 2 not assessed.
+No local test execution, merge, main mutation or independent scientific
+validation. Held-out evaluation remains open.
