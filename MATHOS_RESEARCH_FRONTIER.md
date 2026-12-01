@@ -3319,3 +3319,38 @@ zero allowances and unresolved non-admission, simulated and pinned
 Lean replay. Existing CI test invocation retained; added source triggers.
 New tests not locally executed; fresh CI required. No novelty,
 performance, or Millennium claim. Direct Tab 2 receipt unconfirmed.
+
+## Cycle 051 — recursive expression enumeration and persistent dependent specialization
+
+Stack on provisional #634 exact head 80f222b6c387ff8c7689b76101508372822a03ab.
+At initial audit four workflows passed and two were in progress.
+No direct main mutation.
+
+SpecializationResearch enumerates finite application DAGs over a supplied
+nonempty closed seed vocabulary using a fair integer pairing rank, with
+no configured expression-depth, candidate-count or lifetime-round cap.
+The cursor and admitted proof awaiting replay persist in SQLite.
+New finite work/check grants permit resume; rejection advances a candidate,
+resource exhaustion or unavailable checking retains it. Every successful
+result freshly replays the exact target and its source dependency.
+A syntactic helper instantiates a distinct leading forall prefix with
+closed terms, preserves lexical shadowing, and substitutes into remaining
+dependent binder domains. Optional structural matching prunes candidates;
+it is not definitional equality and may exclude valid kernel applications.
+Default mode asks the kernel rather than applying that filter.
+
+Regression tests cover generated nested applications, partial and full
+dependent substitution, shadowing, free-variable rejection, deferred
+admission/replay checkpoints, reopen/resume and transitive quarantine,
+including simulated and pinned Lean lifecycle cases. Existing CI test
+invocation retained and source triggers extended. New tests not executed
+locally; fresh CI required.
+
+Limits: closed seed/application grammar, supplied source theorem and
+prefix length; no general open-term substitution, lambda invention,
+type inference or complete theorem search. A partially generated
+candidate is recomputed, not checkpointed at each inner instruction.
+Rendering, structural comparison, I/O and kernel runtime are not fully
+metered. A timed-out candidate can require a larger allowance/backend
+timeout. Checksums are not authentication; crash can redo a candidate.
+No new mathematical theorem, performance or Millennium claim.
