@@ -2591,3 +2591,80 @@ Next: audit receipt and resource verification, integrate verified
 allowances and receipt validation into calibration and allocation
 benchmarks, reconcile parallel research branches.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+## Cycle 040 — Ω-REC-009b2o: frozen empirical cost-policy selection
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 observed five successful workflows, dedicated run
+46583633594 still running. PR #602 dedicated run 46584559792
+still running. PR #603 provisional exact head
+d66bd38d7631360bdc6310f8592851475b4b8b8f had ten observed
+workflows, dedicated run 46585018875 queued. Stack separately
+on that exact head. No direct main or parent mutation.
+
+Extend source resilience allocation comparison to schema v4
+with a bounded grid of positive checker weights, each an
+independent cloned cost-sensitive policy arm alongside sequential
+and adaptive policies. Existing v1-v3 modes preserved.
+New scripts/resilience_cost_calibration.py uses fixed calibration
+instances and_imp_left, and_imp and separate evaluation instances
+or_comm_forward, nat_add_identities. Default weight grid 16,64,256.
+All per-arm resource caps and provenance retained. Predeclared
+lexicographic objective: maximize complete observed outcomes,
+withdrawal survival, and minimum withdrawal cardinality sum;
+then minimize checker calls and measured work, deterministic
+arm ID tie break. Freeze selected weight and overall chosen
+policy before constructing held-out observations; bind policy,
+scores, split and resource contract by digest. Evaluation checks
+digest, selection consistency, fixed split and equal caps.
+Retrospective best held-out arm is a comparator, not a retuned
+selection. No runtime calibration or generalization guarantee.
+
+Two new regression methods: simulated complete frozen-split
+experiment with two weights, policy tamper/changed-contract/
+wrong-split rejection; pinned Lean single-instance four-arm
+comparison at two discovery steps. Actual full calibration is
+not yet performed; CLI can run it. Setup outside per-arm caps,
+grid arms each have separate caps, no global calibration budget.
+The cases are authored concrete source-derived instances with
+authored competing implication support, not an independently
+curated theorem corpus. No new Lean theorem or local execution.
+Next: obtain actual allocation/weight comparison measurements,
+perform full calibration and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 041 — Ω-REC-009b2p: full empirical validation and integration audit
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #587 updated head 9cbbf79b0e6401f84bf37b6f842901443b5d63ac
+passed 8/8 observed workflows; #597 exact head
+4c0fded3d144411b3ff8b4c917102d1c88b9caf8 passed 6/6.
+PRs #602, #603 and #606 still verifying at initial audit.
+Main includes shared refinement but lacks selective repair,
+proof portfolio analysis and multistep/adaptive expansion.
+Comparison of verified #597 against main: 31 ahead, 23 behind,
+seven research-side files; shared ancestor
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8.
+Do not overwrite main or claim automatic integration.
+
+New dedicated Full resilience cost calibration workflow checks
+out exact PR head, installs pinned Lean 4.14.0, runs the full
+default calibration and separate evaluation (four authored
+source-derived instances, five policy arms, 20 observations),
+and preserves full JSON, source commit, Lean version and
+validated receipt as workflow artifacts. Separate 35-minute
+job timeout; existing per-arm caps and fixed selection contract
+unchanged. Validator recomputes frozen selection and evaluation,
+checks default resource contract and all completed observations,
+binds report digest and source/toolchain metadata, and emits
+compact machine-readable log. Incomplete observations cannot
+produce a successful full-calibration receipt. Digest is not
+an independent kernel certificate or authenticated signature.
+One new simulated receipt regression includes corruption and
+incomplete-observation rejection. Full actual measurements
+await dedicated workflow; no local execution claimed.
+Separate draft integration review of verified #597 baseline
+against main; no direct main or existing research parent mutation.
+Next: inspect full actual calibration evidence, resolve integration
+review and assess policy stability under different budgets.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
