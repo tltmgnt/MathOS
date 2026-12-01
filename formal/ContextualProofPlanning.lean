@@ -249,6 +249,38 @@ theorem binding_compatible_iff {α β : Type} (p q : α → Option β) :
   · rintro ⟨r, hp, hq⟩
     exact agreement_of_extension p q r hp hq
 
+/- Lexical masking models the binder boundary for closed substitutions.
+   This is an abstract lookup result, not a full UMIR substitution proof. -/
+def maskBinding {α β : Type} [DecidableEq α] (p : α → Option β) (b : α) (a : α) :
+    Option β :=
+  if a = b then none else p a
+
+theorem mask_binding_self {α β : Type} [DecidableEq α] (p : α → Option β) (b : α) :
+    maskBinding p b b = none := by
+  simp [maskBinding]
+
+theorem mask_binding_other {α β : Type} [DecidableEq α] (p : α → Option β)
+    (a b : α) (h : a ≠ b) : maskBinding p b a = p a := by
+  simp [maskBinding, h]
+
+theorem mask_binding_commute {α β : Type} [DecidableEq α] (p : α → Option β) (b c a : α) :
+    maskBinding (maskBinding p b) c a = maskBinding (maskBinding p c) b a := by
+  by_cases hb : a = b
+  · simp [maskBinding, hb]
+  · by_cases hc : a = c
+    · simp [maskBinding, hb, hc]
+    · simp [maskBinding, hb, hc]
+
+theorem specialize_nested_dependent {α β : Type} (P : α → Prop)
+    (hs : List α) (D : β → Type) (E : ∀ x, D x → Type)
+    (H : ∀ x, D x → Prop) (C : ∀ x y, E x y → Prop)
+    (schema : ∀ x y, H x y → ∀ z, C x y z) (x : β) (y : D x)
+    (premise : Discharge P hs (H x y)) :
+    Discharge P hs (∀ z, C x y z) := by
+  apply (discharge_iff P hs (∀ z, C x y z)).mpr
+  intro all
+  exact schema x y ((discharge_iff P hs (H x y)).mp premise all)
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -278,3 +310,8 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.agreement_of_extension
 #print axioms ContextualProofPlanning.merge_binding_least
 #print axioms ContextualProofPlanning.binding_compatible_iff
+
+#print axioms ContextualProofPlanning.mask_binding_self
+#print axioms ContextualProofPlanning.mask_binding_other
+#print axioms ContextualProofPlanning.mask_binding_commute
+#print axioms ContextualProofPlanning.specialize_nested_dependent
