@@ -4722,3 +4722,21 @@ fixed degree ceiling or general absence decision. R12 remains partial;
 17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
 No local test execution, merge or main mutation. Next differential algebra
 and iterated derivation relations.
+
+## Cycle 092 — differential operator relations (R12)
+
+Stack on provisional #675 head dfda764ca3238d3722eb93cdb3f6153e37d8bccb.
+Adds exact incremental elimination of iterated Lie derivatives of a
+caller-supplied nonzero polynomial observable. First dependency closes
+its cyclic span and yields a primitive positive-leading integer
+annihilator. Persistent atomic checkpoint, renewable cooperative work,
+independent coordinate-derivative certificate replay, and optional
+pinned Mathlib rational ring replay of the weighted iterates.
+Oscillator, nonlinear cubic trajectory, rational, constant, zero,
+growing space, restart, tamper and quarantine controls registered.
+Replay proves an identity, not minimality, translator correctness or a
+formal trajectory theorem. No general differential algebra, nonlinear
+or variable-coefficient differential relation discovery, or guaranteed
+finite closure. R12 remains partial; 17 partial, 2 blocked, 8 unassessed,
+0 accepted; README 10/27 unchanged. No local tests, merge or main
+mutation. Next polynomial Lyapunov certificate synthesis.
