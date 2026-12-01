@@ -375,6 +375,8 @@ on:
       - 'tests/test_agent_orchestration.py'
       - 'mathos/memory/proof_archive.py'
       - 'tests/test_proof_archive.py'
+      - 'mathos/memory/structural_type_inference.py'
+      - 'tests/test_structural_type_inference.py'
       - 'mathos/research/external_linear_certificates.py'
       - 'tests/test_external_linear_certificates.py'
       - 'mathos/memory/proof_discovery.py'
@@ -626,6 +628,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_proof_archive.py' -v
+      - name: Replay typed theorem specialization controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_structural_type_inference.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
