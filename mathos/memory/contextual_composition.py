@@ -83,7 +83,12 @@ def forward_term(context, *, limits=None):
     return _forward_term(context, Budget(Limits() if limits is None else limits))
 
 
-def _forward_term(context, budget):
+def _forward_term(context, budget, *, split_used=None):
+    """When split_used is supplied, return (target term, derived major).
+
+    A major is a closed proof of a reachable disjunction with neither
+    disjunct already known. The usual forward-only result is unchanged.
+    """
     limits = budget.limits
     profile = context.profile
     formulas, rules, target, local, seeds, hypotheses, _ = _forward_model(context, budget)
@@ -132,20 +137,46 @@ def _forward_term(context, budget):
             if name == target:
                 break
         if not changed:
-            return None
-    root = facts[target]
-    for binder in reversed(range(len(domains))):
-        root = emit({"op": "lambda", "binder": binder,
-                     "domain": domains[binder], "body": root})
-    term = {"nodes": nodes, "root": root}
-    _contract(profile, term)
-    return term
+            break
+
+    def close(name):
+        root = facts[name]
+        for binder in reversed(range(len(domains))):
+            root = emit({"op": "lambda", "binder": binder,
+                         "domain": domains[binder], "body": root})
+        term = {"nodes": nodes, "root": root}
+        _contract(profile, term)
+        return term
+
+    if target in facts:
+        term = close(target)
+        return (term, None) if split_used is not None else term
+    if split_used is None:
+        return None
+    explicit = set(local)
+    for name in sorted(facts):
+        budget.tick()
+        if name in split_used or name in explicit:
+            continue
+        graph = formulas[name]
+        top = graph["nodes"][graph["root"]]
+        if top["op"] != "or":
+            continue
+        budget.tick(len(graph["nodes"]))
+        a, b = (subgraph(graph, top[k]) for k in ("left", "right"))
+        budget.tick(len(a["nodes"]) + len(b["nodes"]))
+        if any(_contract(profile, g)["goal"] in facts for g in (a, b)):
+            continue
+        return None, (name, graph, close(name))
+    return None, None
 
 
-def prove_with_records(context, records, *, limits=None, max_replays=1000, case_analysis=False):
+def prove_with_records(context, records, *, limits=None, max_replays=1000, case_analysis=False,
+                       inferred_cases=False):
     """Kernel-check a local combinator and compose with selected record proofs.
 
-    Optional case_analysis permits scoped splitting of explicit disjunctions.
+    Optional case_analysis permits scoped splitting of explicit disjunctions;
+    inferred_cases additionally allows forward-derived disjunctions.
     Every selected record is a conservative dependency, even if unused.
     No proof term from memory is inlined into an independent term recipe.
     Selection and replay limits count top-level inputs, not all transitive
@@ -153,8 +184,10 @@ def prove_with_records(context, records, *, limits=None, max_replays=1000, case_
     """
     if not isinstance(context, ContextualDiscovery):
         raise ValueError("expected ContextualDiscovery")
-    if type(case_analysis) is not bool:
-        raise ValueError("case_analysis must be boolean")
+    if type(case_analysis) is not bool or type(inferred_cases) is not bool:
+        raise ValueError("case options must be boolean")
+    if inferred_cases and not case_analysis:
+        raise ValueError("inferred_cases requires case_analysis")
     if type(records) is not list:
         raise ValueError("records must be a list")
     if type(max_replays) is not int or max_replays < 1:
@@ -188,7 +221,7 @@ def prove_with_records(context, records, *, limits=None, max_replays=1000, case_
                                        context._conclusion, profile=profile)
         if case_analysis:
             from mathos.memory.contextual_cases import case_term
-            term = case_term(combined, budget=budget)
+            term = case_term(combined, budget=budget, inferred=inferred_cases)
         else:
             term = forward_term(combined, limits=limits)
         if term is None:

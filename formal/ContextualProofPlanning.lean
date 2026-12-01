@@ -390,6 +390,40 @@ theorem discharge_or_comm_forward {α : Type} (P : α → Prop)
     intro hs
     exact Or.inl (hs b (by simp))
 
+/- A grounded major premise can be used without making its disjuncts
+   globally established. The meaning of the major is explicitly checked
+   against the disjunction. -/
+theorem grounded_major_or_elim {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (meaning : α → Prop)
+    (base : ∀ a, seed a → meaning a)
+    (closed : ∀ ps a, rule ps a → (∀ p ∈ ps, meaning p) → meaning a)
+    (xs : List α) (m a b : α) (q : Prop)
+    (major : Closure (ContextSeed seed xs) rule m)
+    (interpret : meaning m → meaning a ∨ meaning b)
+    (left : Discharge meaning (xs ++ [a]) q)
+    (right : Discharge meaning (xs ++ [b]) q) :
+    Discharge meaning xs q := by
+  apply discharge_or_elim meaning xs a b q _ left right
+  apply (discharge_iff meaning xs (meaning a ∨ meaning b)).mpr
+  intro hs
+  exact interpret (discharge_apply meaning xs (meaning m)
+    (contextual_sound seed rule meaning base closed xs m major) hs)
+
+theorem grounded_major_branches {α : Type} (seed : α → Prop)
+    (rule : List α → α → Prop) (meaning : α → Prop)
+    (base : ∀ a, seed a → meaning a)
+    (closed : ∀ ps a, rule ps a → (∀ p ∈ ps, meaning p) → meaning a)
+    (xs : List α) (m a b c : α)
+    (major : Closure (ContextSeed seed xs) rule m)
+    (interpret : meaning m → meaning a ∨ meaning b)
+    (left : Closure (ContextSeed seed (xs ++ [a])) rule c)
+    (right : Closure (ContextSeed seed (xs ++ [b])) rule c) :
+    Discharge meaning xs (meaning c) :=
+  grounded_major_or_elim seed rule meaning base closed xs m a b (meaning c)
+    major interpret
+    (contextual_sound seed rule meaning base closed (xs ++ [a]) c left)
+    (contextual_sound seed rule meaning base closed (xs ++ [b]) c right)
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -437,3 +471,6 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_or_elim
 #print axioms ContextualProofPlanning.discharge_or_comm_forward
+
+#print axioms ContextualProofPlanning.grounded_major_or_elim
+#print axioms ContextualProofPlanning.grounded_major_branches
