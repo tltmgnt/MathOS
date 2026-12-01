@@ -4434,3 +4434,40 @@ R26 advances to partial pending verification, broader coverage and actual
 human acceptance. Strict register 0 accepted, 16 partial, 2 blocked,
 9 not assessed. README unchanged at 10/27. No local tests, external
 validation, main mutation or merge.
+
+## Cycle 080 — security/privacy threat model and release provenance (R27)
+
+Stack on provisional #663 head 22ed887608a0b5e64cffc59491b906341203f840.
+Audit #630 2/16 observed workflow successes, #653 10/11 with pinned
+Mathlib run 46693401652 still queued, #659 1/10, #660 1/9, #661
+0/10, #662 0/9, #663 0/9; remaining observed runs pending. No
+confirmation of inherited signed recurrence repair.
+
+Reviewed existing authenticated_exchange, managed worker procedures,
+worker supervision, publication readiness and opt-in agent approval.
+Adds scoped release provenance audit bound to the clean selected
+Git checkout, exact regular public Git blobs and explicit inventory
+metadata. Restricted and unknown entries are withheld (counts and
+inventory commitment only); paths, origins and hashes are omitted.
+Unknown model provenance and license/redistribution metadata remain
+blockers. Human-declared review must bind the exact fresh report and
+six checklist fields; even structural completion cannot authorize
+release or authenticate a reviewer. Tests cover wrong SHA, dirty
+checkout, unsafe paths, symlinks, withholding, tampered report and
+review binding. Dedicated CI steps inspect a clean detached worktree.
+
+Threat model and proposed privacy/retention policy document remaining
+identity, authorization, isolation, backup, key handling, leakage,
+supply-chain and legal/attribution requirements. Existing HMAC worker
+authentication is unchanged. No full repository secret scanner, SBOM,
+identity provider, deployment security perimeter or enforceable retention
+system is added. Selected inventory is illustrative and incomplete.
+No security audit, license clearance, human review, local tests, release,
+merge or main mutation.
+
+R27 remains partial with expanded source evidence. README 10/27
+checked; strict register 0 accepted, 16 partial, 2 blocked, 9
+unassessed. All five evaluation and both governance objectives have
+partial source evidence. Next prioritize R14 scalable proof storage,
+external solver adapters and distributed scheduling, then revisit
+the existing checked objectives against actual acceptance evidence.
