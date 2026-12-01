@@ -2111,3 +2111,65 @@ cutset work, not total transitive kernel work or wall time.
 Next: bounded portfolio expansion and controlled source-derived
 resilience benchmarking, followed by integration audit.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 033 — Ω-REC-009b2h: bounded proof portfolio expansion
+
+PR #584 exact head passed 8/8 observed workflows and merged
+into its research parent. PR #585 original head
+b3b21832cc70fdb7b0a68e2aca8000c642e690e4 passed 7/8;
+dedicated run 46581110875 failed at
+ContextualProofPlanning.lean:546 (unknown tactic by_contra).
+Corrected the parent proof using explicit Classical.byContradiction,
+commit 3bea80d6b583867c3ed65047fa2edaaee452eb12.
+Fresh verification run 46581499033 still running at audit.
+Stack new research on corrected provisional parent head.
+Main observed at 315a3e8e2b6eefb1a80efd3b58597731055fd641;
+no direct main mutation.
+
+Proposition: if support family F is contained in G, every
+availability assignment after arbitrary withdrawal that covers F
+also covers G. Lean candidate
+portfolio_expansion_preserves_coverage. For fixed finite record
+supports, adding a route cannot reduce the minimum cardinality
+of a withdrawal hitting set. This is abstract coverage, not
+proof discovery completeness.
+
+Implementation: expand_proof_portfolio(context) searches even
+when the exact closed goal already has a checked proof. Enumerate
+a bounded deterministic prefix of stored same-profile records,
+identify implications with matching rendered consequent, and
+enumerate exact checked exportable antecedent records. Compute
+projected support from the transitive supports of both source
+and argument plus the predicted immutable composed record ID.
+Skip already stored recipes, never unquarantine, and prefer
+increase in minimum withdrawal cardinality, then reduction in
+the number of smallest cutsets, then smaller support and ID.
+Only compose one improving candidate per call using the existing
+memory kernel admission and fresh replay. Recompute exact
+portfolio and verify predicted withdrawal cardinality. Record
+before/after metrics, scanned sources, route count and truncation.
+No candidate improvement is not a negative theorem or evidence
+of global optimum. Repeated calls resume via admitted immutable
+record recipes; no separate persistent search cursor.
+
+Two new regression methods, simulated and pinned Lean: controlled
+fixture with initial reflexive theorem and two independently
+checked implication routes and antecedents. Expected resilience
+1 -> 2 -> 3, across restart; shared-dependency overlap zero;
+withdrawal of initial route leaves resilience 2. A source
+requiring unproved False must not be used. Candidate capacity
+defers without mutation. These are test expectations, not
+verified results or source-derived benchmark. One Lean candidate.
+No local execution claimed.
+
+Limits: one-step implication composition only; no fresh
+antecedent search, exhaustive proof generation or semantic
+independence guarantee. Source and route prefixes can truncate.
+Portfolio and cutset checks have separate bounds, not a global
+kernel work/time limit. Admission can commit before post-admission
+diagnostic failure; deferred report identifies any admitted record.
+No global optimization or cross-agenda transaction claim.
+Next: source-derived resilience evaluation and integration audit,
+then multi-step novelty-of-support search.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
