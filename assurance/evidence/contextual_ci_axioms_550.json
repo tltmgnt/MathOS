@@ -1,0 +1,101 @@
+{
+  "schema": "assurance-ci-axiom-extraction/v1",
+  "scope": "Repository CI observation, not independent kernel execution",
+  "observed_main": "59db4cfe323fba7ffc0b50867cb9e923743a972a",
+  "pr_head": "cabd2c9b1af49fb78b6a4af183019709620a3be4",
+  "run_id": 46412437886,
+  "job_id": 141826500525,
+  "source_blobs": {
+    "formal/ContextualProofPlanning.lean": "9655b29a283a82cb0af4545ad5a4fe64a3626a23",
+    "formal/RecursiveGapContextGaps.lean": "439e42745b35b4489bf21020b604357793f98d9f"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_named_reports": 18,
+  "observed_distinct_reports": 18,
+  "observations": 18,
+  "missing": [],
+  "unexpected": [],
+  "conflicting_reports": [],
+  "forbidden": [],
+  "histogram": {
+    "propext": 10,
+    "none": 5,
+    "Classical.choice, Quot.sound, propext": 3
+  },
+  "reports": {
+    "ContextualProofPlanning.discharge_iff": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_weaken": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_membership": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_apply": [
+      "propext"
+    ],
+    "ContextualProofPlanning.context_grounded_mono": [],
+    "ContextualProofPlanning.contextual_sound": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_append": [],
+    "ContextualProofPlanning.discharge_mp": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_records": [
+      "propext"
+    ],
+    "ContextualProofPlanning.discharge_cut": [
+      "propext"
+    ],
+    "ContextualProofPlanning.retrieval_prefix_mono": [
+      "propext"
+    ],
+    "ContextualProofPlanning.retrieval_prefix_sound": [
+      "propext"
+    ],
+    "ContextualProofPlanning.deletion_failure_persists": [],
+    "ContextualProofPlanning.single_deletion_minimal": [],
+    "RecursiveGapContextGaps.coverage_mono": [],
+    "RecursiveGapContextGaps.context_only_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapContextGaps.context_residual_weaken": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RecursiveGapContextGaps.context_exec_residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "counts": {
+    "ContextualProofPlanning.discharge_iff": 1,
+    "ContextualProofPlanning.discharge_weaken": 1,
+    "ContextualProofPlanning.discharge_membership": 1,
+    "ContextualProofPlanning.discharge_apply": 1,
+    "ContextualProofPlanning.context_grounded_mono": 1,
+    "ContextualProofPlanning.contextual_sound": 1,
+    "ContextualProofPlanning.discharge_append": 1,
+    "ContextualProofPlanning.discharge_mp": 1,
+    "ContextualProofPlanning.discharge_records": 1,
+    "ContextualProofPlanning.discharge_cut": 1,
+    "ContextualProofPlanning.retrieval_prefix_mono": 1,
+    "ContextualProofPlanning.retrieval_prefix_sound": 1,
+    "ContextualProofPlanning.deletion_failure_persists": 1,
+    "ContextualProofPlanning.single_deletion_minimal": 1,
+    "RecursiveGapContextGaps.coverage_mono": 1,
+    "RecursiveGapContextGaps.context_only_iff": 1,
+    "RecursiveGapContextGaps.context_residual_weaken": 1,
+    "RecursiveGapContextGaps.context_exec_residual": 1
+  }
+}
