@@ -1048,3 +1048,135 @@ support optimization, automatic schema retrieval, dependent
 abstraction, concrete refinement and held-out strategy comparison
 remain open. Direct Tab 2 receipt unconfirmed. No novelty or
 Millennium theorem claim.
+
+## Cycle 016 — Ω-REC-008a: contextual quantified schema specialization
+
+Main audited at dde92b65228bb22f3f68c80b9f7c8b763ab7c9de.
+#550 remains draft with main-based dedicated CI passed (46409384658).
+#551 exact head 2f71e1378458068d6eee1ffd1b431591b01b1110
+passed run 46409764683, including Lean axiom audit, actual contextual
+dependency reduction and prior regressions. Stack on #551.
+No main mutation. Existing theorem_schema.py already implements
+alpha-aware first-order exact-target matching, anti-unification
+and replay-gated specialization; extend it, do not replace it.
+
+Proposition: from a checked schema forall x, H(x) -> C(x) and a
+contextual derivation of H(t) for a well-typed closed term t,
+derive Discharge(Gamma,C(t)) by schema specialization and modus
+ponens under Gamma. A dependent variant has y : D(x).
+Three Lean theorem candidates (specialize_discharge,
+specialize_conditional_mp, specialize_dependent_conditional).
+Proof uses discharge_iff and ordinary universal elimination.
+The dependent theorem is an abstract result, not a claim of a
+general dependent matcher or supported open terms.
+
+Implementation: contextual_schema.py uses the existing indexed
+schema_candidates, _match and TheoremMemory.specialize APIs.
+Freeze the same-profile schema inventory and closed syntactic
+anchors from context hypotheses/conclusion and AND/OR/arrow/iff/not
+subformulas. For a distinct leading forall telescope with a
+binder-free matrix, match the whole matrix or a successive arrow
+consequent against an anchor. Infer all parameters in a single
+match; no guessing missing parameters, no merging partial bindings.
+Construct the FULL matrix instance with closed arguments using
+topological graph substitution, keeping all conditional premises.
+No substitution beneath binders; reject binder-containing matrices
+and repeated telescope binder IDs. Lean checks typing, source
+proof, full target and all dependencies; replayed schema instance
+keeps the source ID. Use prove_with_records to combine whole
+instances with local context; never admit the consequent alone.
+Candidate and attempt caps configurable; Limits bounds measured
+inventory, anchor and graph-construction work. Work charges inputs
+to existing matcher, not every internal operation, rendering,
+wall time, memory or transitive kernel replay. No automatic iteration
+over newly generated anchors, open arguments, general dependent
+elaboration or completeness claim. Selected successful instances
+are conservative dependencies; prior minimization may reduce them.
+On defer, return partial successful instance records as history
+but do not compose a target proof in that call. Independent valid
+instance records may persist. No new admission mechanism.
+Explicit opt-in API; persistent schema scheduling remains open.
+
+Counterexamples: matching C(t) alone cannot establish C(t) from
+H(t)->C(t); parameters missing from anchors cannot be guessed;
+repeated occurrences must match consistently; syntactically matching
+a Prop as a Nat must fail kernel typing. Quarantine of the schema
+must invalidate all dependent instances and composed proofs.
+Tests: five new methods for simulated/actual lifecycle, repeated
+parameter mismatch, type rejection, unresolved unproved premise,
+budget/deferred outcome, unused parameter, nested binder refusal
+and transitive quarantine. Existing theorem schema suite added
+to dedicated CI. No local or new exact-head CI pass claimed.
+
+Tab 2: REC-F8a contextual specialization candidates submitted.
+REC-F8b joint anchor inference, dependent substitutions, persistent
+schema agenda and proof-guided instance selection remain open.
+REC-F7c4 direct reduction passed prior CI; exact minimality and
+transitive optimization remain open. Direct Tab 2 receipt unconfirmed.
+No novelty or Millennium theorem claim.
+
+## Cycle 017 — Ω-REC-008b1: multi-anchor contextual parameter inference
+
+Main audited at ac0c760b1cf92be44572b281a54be7403d024530.
+#550/#551/#554 remain draft, with #554 exact head
+a2ecca0a187d3c641433e9847d07861f29361b07 passing dedicated
+workflow 46411561453 (three Lean declarations, five contextual
+schema tests, existing schema and previous regressions).
+Stack on verified #554. No main mutation.
+
+Proposition: partial assignments p,q : A -> Option B agree
+iff they possess a common extension. Under agreement, the
+left-biased union extends both and is least under extension.
+If any shared parameter has unequal assigned values, no common
+extension exists. Five abstract Lean theorem candidates:
+merge_binding_left/right, agreement_of_extension,
+merge_binding_least, binding_compatible_iff. These use equality
+of values, not a proof of Python alpha matching. Proof strategy:
+case analysis on Option and equality transitivity.
+
+Implementation: opt-in multi_anchor=True in existing
+specialize_contextual/prove_with_schemas. Default single-anchor
+behavior unchanged. Freeze original closed contextual anchors and
+schema inventory, retain original whole/consequent patterns, add
+propositional antecedent and logical subpatterns. Exclude additional
+bare metavariable patterns; do not match arithmetic subterms as
+propositions. Collect partial closed matches via existing _match;
+enumerate compatible finite unions using a deduplicated frontier
+with rendered-syntax keys, alpha-equivalence on shared parameters
+and deterministic left representative. A complete mapping requires
+all telescope IDs, and is emitted once per retained rendered key;
+complete states need no further extension. No guesses for absent
+parameters. The frontier contains empty, partial and full states.
+Limits.max_frontier/max_retained_sets and measured work cap the
+potentially exponential search; resource exhaustion defers and
+previous independently valid instances may remain. Work counts
+inputs, not full matcher/render/kernel cost. Each full mapping
+instantiates the whole binder-free matrix and goes through existing
+specialize and replay, followed by contextual composition. No new
+admission path. No implication premise is made true by matching.
+General open/dependent substitution, arbitrary higher-order
+unification, semantic equality, automatic persistent schema
+scheduling and dynamic anchors remain open.
+
+Counterexamples: overwriting conflicting bindings can make a
+spurious match; greedy selection can miss compatible alternatives;
+a complete substitution does not prove the antecedent; a
+parameter absent from every anchor cannot be inferred. Compatible
+but ill-typed assignments are only proposals and must fail kernel
+typing. A left-biased representative does not establish an
+equivalence theorem about syntactic alpha matching.
+
+Evidence submitted: five test methods including an independent
+subset enumeration oracle on 64 finite input pools (all subsets
+of six partial maps, 729 subpool checks in total), conflict,
+alpha-renamed closed values, bounded frontier, and simulated/actual
+Lean lifecycle. Schema forall n m : Nat, n=0 -> m=m under local
+n=2 equality-to-zero and target 7=7 requires distinct anchors;
+single-anchor search finds no instance, joint matching proposes
+n=2,m=7 and keeps the entire implication. No assumption or bare
+conclusion admitted; withdrawing source invalidates dependent
+proof. Existing tests retained. New CI pending, no local test claim.
+REC-F8b1 partial binding compatibility and multi-anchor search
+submitted. REC-F8b2 dependent/open substitution and typed
+constraint solving, REC-F8c durable schema scheduling remain open.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

@@ -167,6 +167,88 @@ theorem single_deletion_minimal {α : Type} (feasible : (α → Prop) → Prop)
   subst x
   exact hnot hx
 
+/- Quantified schema specialization keeps conditional hypotheses
+   explicit. These are abstract logical results, not a verified matcher. -/
+theorem specialize_discharge {α β : Type} (P : α → Prop)
+    (hs : List α) (Q : β → Prop)
+    (h : ∀ x, Discharge P hs (Q x)) (x : β) :
+    Discharge P hs (Q x) :=
+  h x
+
+theorem specialize_conditional_mp {α β : Type} (P : α → Prop)
+    (hs : List α) (H C : β → Prop)
+    (schema : ∀ x, H x → C x) (x : β)
+    (premise : Discharge P hs (H x)) :
+    Discharge P hs (C x) := by
+  apply (discharge_iff P hs (C x)).mpr
+  intro all
+  exact schema x ((discharge_iff P hs (H x)).mp premise all)
+
+theorem specialize_dependent_conditional {α β : Type} (P : α → Prop)
+    (hs : List α) (D : β → Type) (H C : ∀ x, D x → Prop)
+    (schema : ∀ x y, H x y → C x y) (x : β) (y : D x)
+    (premise : Discharge P hs (H x y)) :
+    Discharge P hs (C x y) := by
+  apply (discharge_iff P hs (C x y)).mpr
+  intro all
+  exact schema x y ((discharge_iff P hs (H x y)).mp premise all)
+
+/- Partial substitutions as functions into Option. Agreement uses equality
+   of semantic values; Python's syntactic alpha comparison is not proved
+   equivalent to this abstract model here. -/
+def BindingExtends {α β : Type} (p q : α → Option β) : Prop :=
+  ∀ a b, p a = some b → q a = some b
+
+def BindingAgree {α β : Type} (p q : α → Option β) : Prop :=
+  ∀ a b c, p a = some b → q a = some c → b = c
+
+def mergeBinding {α β : Type} (p q : α → Option β) (a : α) : Option β :=
+  match p a with
+  | some b => some b
+  | none => q a
+
+theorem merge_binding_left {α β : Type} (p q : α → Option β) :
+    BindingExtends p (mergeBinding p q) := by
+  intro a b h
+  simp [mergeBinding, h]
+
+theorem merge_binding_right {α β : Type} (p q : α → Option β)
+    (agree : BindingAgree p q) :
+    BindingExtends q (mergeBinding p q) := by
+  intro a b hb
+  cases hp : p a with
+  | none => simp [mergeBinding, hp, hb]
+  | some c =>
+    have hc := agree a c b hp hb
+    simp [mergeBinding, hp, hc]
+
+theorem agreement_of_extension {α β : Type} (p q r : α → Option β)
+    (hp : BindingExtends p r) (hq : BindingExtends q r) :
+    BindingAgree p q := by
+  intro a b c hb hc
+  exact Option.some.inj ((hp a b hb).symm.trans (hq a c hc))
+
+theorem merge_binding_least {α β : Type} (p q r : α → Option β)
+    (hp : BindingExtends p r) (hq : BindingExtends q r) :
+    BindingExtends (mergeBinding p q) r := by
+  intro a b h
+  cases heq : p a with
+  | none =>
+    apply hq a b
+    simpa [mergeBinding, heq] using h
+  | some c =>
+    have hc : c = b := Option.some.inj (by simpa [mergeBinding, heq] using h)
+    subst c
+    exact hp a b heq
+
+theorem binding_compatible_iff {α β : Type} (p q : α → Option β) :
+    BindingAgree p q ↔ ∃ r, BindingExtends p r ∧ BindingExtends q r := by
+  constructor
+  · intro h
+    exact ⟨mergeBinding p q, merge_binding_left p q, merge_binding_right p q h⟩
+  · rintro ⟨r, hp, hq⟩
+    exact agreement_of_extension p q r hp hq
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -186,3 +268,13 @@ end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.deletion_failure_persists
 #print axioms ContextualProofPlanning.single_deletion_minimal
+
+#print axioms ContextualProofPlanning.specialize_discharge
+#print axioms ContextualProofPlanning.specialize_conditional_mp
+#print axioms ContextualProofPlanning.specialize_dependent_conditional
+
+#print axioms ContextualProofPlanning.merge_binding_left
+#print axioms ContextualProofPlanning.merge_binding_right
+#print axioms ContextualProofPlanning.agreement_of_extension
+#print axioms ContextualProofPlanning.merge_binding_least
+#print axioms ContextualProofPlanning.binding_compatible_iff
