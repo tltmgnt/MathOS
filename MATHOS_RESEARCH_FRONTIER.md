@@ -2461,3 +2461,210 @@ Reconcile #601 and this successor rather than independently merging both.
 Next: inspect actual observations, resolve failures and integrate
 verified policies before expanding research further. Direct Tab 2
 receipt unconfirmed; no novelty or Millennium claim.
+
+## Cycle 039 — Ω-REC-009b2n: cost-sensitive discovery allocation
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 provisional head 4c0fded3d144411b3ff8b4c917102d1c88b9caf8
+had four successful observed workflows and two pending at
+initial audit. PR #602 head 7f1a1083e6a4960f7f03ef075b70ed3cd4aa996f
+had queued dedicated run 46584559792. PR #587 externally
+updated to 9cbbf79b0e6401f84bf37b6f842901443b5d63ac;
+fresh integration verification pending. No measured allocation
+benchmark outcome available at initial audit. Stack separately
+on exact provisional #602 head; no direct main/parent mutation.
+
+New context-local research_cost observer records instrumented
+Budget.tick charges and actual theorem-memory checker dispatches
+during one ProofDiscovery.step_omega operation. ContextVar
+restores prior observer on exit, including exceptions; nested
+observers are isolated. Default unobserved behavior and proof
+admission semantics unchanged. Counts are not CPU time, Lean
+inference steps or total resource expenditure. Checker dispatch
+may include replay, failed or externally denied checks.
+Instrumentation is observational, not a new budget gate.
+
+New opt-in allocation_policy="cost_sensitive" uses priority
+optimistic cuts avoided / (1 + attempts + work + checker_weight
+* checker dispatches), with exact rational comparison, existing
+tie breaks and positive configurable checker_weight (default
+64, heuristic not calibrated). Separate durable SQLite history
+stores attempts, work and checker counts per target/antecedent.
+Raw components retained so weights may be changed on later
+calls. Existing sequential and adaptive policies unchanged.
+Only completed/returned discovery operations record history;
+exceptions restore observer and may leave durable discovery
+progress without corresponding cost entry. Other scanning,
+ranking, setup and final composition costs are not attributed
+to individual antecedents. Existing limits and replay gate
+remain unchanged; not a shared end-to-end resource budget.
+
+Three new regression methods: isolated nested observer and
+exception cleanup; simulated and pinned Lean controlled
+unequal-cost scheduling/restart fixture. Fixture controls
+discovery events and work charges while using actual memory
+replay for checker dispatch accounting in pinned Lean mode.
+Expected first objective 100 work + 2 checks, competing goal
+two operations of 1 work + 1 check each; preference for cheaper
+objective despite equal initial benefit. This establishes
+testable policy behavior, not actual discovery efficiency.
+No new Lean theorem, no local execution or measured improvement.
+Next: compare all three policies under actual matched discovery
+budgets and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 041 — Ω-REC-009b2p: scoped computational resource governance
+
+Main at audit 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#596 weighted expansion passed 6/6 observed workflows, including
+46584224426. #604 and #607 policy experiments still pending.
+Parallel #608 full calibration evidence, #609 draft integration and
+#610 certificate tightening are distinct pending tracks. Do not merge
+unreconciled branches or duplicate their changes. Stack on provisional
+#603 exact head d66bd38d7631360bdc6310f8592851475b4b8b8f
+(8/10 observed successful, dedicated 46585018875 running at audit)
+to reuse context-local instrumentation instead of monkey-patching
+the checker or creating a second admission boundary.
+
+New opt-in limit_discovery_cost scopes enforce nonnegative checker
+dispatch and charged work allowances at existing theorem-memory
+and Budget.tick hooks. All active scopes must permit a charge;
+all consume it if permitted, none consume it if denied, all count
+the denial. Nested observers retain their prior isolated accounting.
+Zero-cap and exception restoration are supported; denied dispatch
+raises ResourceLimitError before invoking checker. Ordinary theorem
+admission transaction rolls back on denial; earlier completed
+admissions remain durable. No proof admission authority changes.
+Scopes are synchronous single-writer only. Direct backend invocations,
+uninstrumented CPU work, memory, kernel inference steps and wall time
+are not governed; local Budget failures may occur after shared charge
+reservation. Not a cross-operation transaction or a sandbox.
+
+Four regression methods cover nested atomic reservation, zero caps
+and restoration, simulated and pinned Lean transitive composition
+denial and rollback followed by successful replay. Existing CI
+runs them. No local execution or fresh verification claim.
+Next: audit dedicated checks; integrate scoped allowances into
+matched allocation runs and record verified receipts, reconcile
+parallel policy and integration branches before new search features.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 042 — Ω-REC-009b2q: governed research session receipts
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#588 autonomous recovery passed 7/7 observed workflows and merged
+into its research parent. #604 three-policy allocation passed 6/6
+observed workflows. Actual pinned Lean observation from workflow
+46585256336 job 142429460504, or_comm_forward, two discovery steps:
+sequential/adaptive/Pareto checker calls 13/11/13, charged work
+589/560/590, allocation 2:0/1:1/0:2, no surviving withdrawal route
+in any arm. One short controlled fixture, no efficiency or
+generalization claim. #612 reconciled integration and #613 runtime
+certificates are separate pending tracks. No main mutation.
+
+Stack provisionally on #611 exact head
+6de05bb17c278c0e8ded9a5ee434b7fc1731c5fe; its eight observed workflows
+were queued at audit. New governed_research wrapper uses cumulative
+scopes to reserve separate final-replay checker and work allowances.
+Search, including initial snapshot, cannot borrow final reserve.
+Final replay cannot borrow unused search allowance. All charges
+also consume outer total. Capture exact goal/profile/graph, bounded
+policy parameters, initial/final replayed support maps, exclusion
+reasons, search outcome, new verified roots only when both snapshots
+exist, phase and total usage, and canonical receipt identity.
+No search event alone is proof evidence. A denied final replay
+does not undo earlier checked admissions or certify them in receipt.
+Receipt replay rechecks current entire exact portfolio, rejecting
+identity mismatch and distinguishing stale, empty, unavailable and
+matched checked portfolios. Hash is identity, not authentication of
+historical costs or execution. No separate durable session log;
+caller may retain returned receipt. Synchronous single-writer only.
+No uninstrumented CPU, wall time or direct backend bound.
+
+Three new regression methods: simulated and pinned Lean expansion,
+exact support identity, total accounting, tamper/withdrawal checks;
+simulated zero-reserve and search-deferred/final-replayed cases.
+Fresh CI pending; no local execution or new mathematical theorem.
+Next: audit receipt and resource verification, integrate verified
+allowances and receipt validation into calibration and allocation
+benchmarks, reconcile parallel research branches.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+## Cycle 040 — Ω-REC-009b2o: frozen empirical cost-policy selection
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #597 observed five successful workflows, dedicated run
+46583633594 still running. PR #602 dedicated run 46584559792
+still running. PR #603 provisional exact head
+d66bd38d7631360bdc6310f8592851475b4b8b8f had ten observed
+workflows, dedicated run 46585018875 queued. Stack separately
+on that exact head. No direct main or parent mutation.
+
+Extend source resilience allocation comparison to schema v4
+with a bounded grid of positive checker weights, each an
+independent cloned cost-sensitive policy arm alongside sequential
+and adaptive policies. Existing v1-v3 modes preserved.
+New scripts/resilience_cost_calibration.py uses fixed calibration
+instances and_imp_left, and_imp and separate evaluation instances
+or_comm_forward, nat_add_identities. Default weight grid 16,64,256.
+All per-arm resource caps and provenance retained. Predeclared
+lexicographic objective: maximize complete observed outcomes,
+withdrawal survival, and minimum withdrawal cardinality sum;
+then minimize checker calls and measured work, deterministic
+arm ID tie break. Freeze selected weight and overall chosen
+policy before constructing held-out observations; bind policy,
+scores, split and resource contract by digest. Evaluation checks
+digest, selection consistency, fixed split and equal caps.
+Retrospective best held-out arm is a comparator, not a retuned
+selection. No runtime calibration or generalization guarantee.
+
+Two new regression methods: simulated complete frozen-split
+experiment with two weights, policy tamper/changed-contract/
+wrong-split rejection; pinned Lean single-instance four-arm
+comparison at two discovery steps. Actual full calibration is
+not yet performed; CLI can run it. Setup outside per-arm caps,
+grid arms each have separate caps, no global calibration budget.
+The cases are authored concrete source-derived instances with
+authored competing implication support, not an independently
+curated theorem corpus. No new Lean theorem or local execution.
+Next: obtain actual allocation/weight comparison measurements,
+perform full calibration and reconcile verified stack into main.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+
+## Cycle 041 — Ω-REC-009b2p: full empirical validation and integration audit
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+PR #587 updated head 9cbbf79b0e6401f84bf37b6f842901443b5d63ac
+passed 8/8 observed workflows; #597 exact head
+4c0fded3d144411b3ff8b4c917102d1c88b9caf8 passed 6/6.
+PRs #602, #603 and #606 still verifying at initial audit.
+Main includes shared refinement but lacks selective repair,
+proof portfolio analysis and multistep/adaptive expansion.
+Comparison of verified #597 against main: 31 ahead, 23 behind,
+seven research-side files; shared ancestor
+bc908d5a0c2cb80c08b46f99c87ed4b7921819b8.
+Do not overwrite main or claim automatic integration.
+
+New dedicated Full resilience cost calibration workflow checks
+out exact PR head, installs pinned Lean 4.14.0, runs the full
+default calibration and separate evaluation (four authored
+source-derived instances, five policy arms, 20 observations),
+and preserves full JSON, source commit, Lean version and
+validated receipt as workflow artifacts. Separate 35-minute
+job timeout; existing per-arm caps and fixed selection contract
+unchanged. Validator recomputes frozen selection and evaluation,
+checks default resource contract and all completed observations,
+binds report digest and source/toolchain metadata, and emits
+compact machine-readable log. Incomplete observations cannot
+produce a successful full-calibration receipt. Digest is not
+an independent kernel certificate or authenticated signature.
+One new simulated receipt regression includes corruption and
+incomplete-observation rejection. Full actual measurements
+await dedicated workflow; no local execution claimed.
+Separate draft integration review of verified #597 baseline
+against main; no direct main or existing research parent mutation.
+Next: inspect full actual calibration evidence, resolve integration
+review and assess policy stability under different budgets.
+Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.

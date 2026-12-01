@@ -1,0 +1,52 @@
+name: Full resilience cost calibration
+on:
+  pull_request:
+    paths:
+      - 'scripts/resilience_cost_calibration.py'
+      - 'scripts/source_resilience_benchmark.py'
+      - 'scripts/validate_resilience_calibration.py'
+      - 'mathos/memory/case_research.py'
+      - 'mathos/memory/theorem_memory.py'
+      - 'mathos/proof_analysis/**'
+      - '.github/workflows/resilience-cost-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean 4.14.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Execute full calibration and separate evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p calibration-evidence
+          lean --version | tee calibration-evidence/lean-version.txt
+          git rev-parse HEAD > calibration-evidence/source-commit.txt
+          python -m scripts.resilience_cost_calibration > calibration-evidence/report.json
+          python -m scripts.validate_resilience_calibration calibration-evidence/report.json \
+            --commit "$(cat calibration-evidence/source-commit.txt)" \
+            --lean-version "$(cat calibration-evidence/lean-version.txt)" \
+            --output calibration-evidence/receipt.json
+      - name: Preserve measurement evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resilience-calibration-evidence
+          path: calibration-evidence/
+          if-no-files-found: warn
+          retention-days: 30

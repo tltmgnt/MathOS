@@ -11,7 +11,8 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from mathos.proof_analysis.research_cost import observe_discovery_cost
 from scripts.contextual_strategy_benchmark import eq,rule,TRUE
 from scripts.contextual_strategy_evaluation import binary
 
@@ -782,6 +783,76 @@ class CaseResearchTests(unittest.TestCase):
                 expand_proof_portfolio_multistep(ctx, allocation_policy="unknown")
         finally:
             mem.close()
+
+    def test_discovery_cost_observer_isolation(self):
+        with observe_discovery_cost() as outer:
+            Budget(Limits()).tick(3)
+            with self.assertRaises(RuntimeError):
+                with observe_discovery_cost() as inner:
+                    Budget(Limits()).tick(7)
+                    raise RuntimeError("test exceptional exit")
+            Budget(Limits()).tick(2)
+        Budget(Limits()).tick(11)
+        self.assertEqual((outer.work, outer.checks), (5, 0))
+        self.assertEqual((inner.work, inner.checks), (7, 0))
+
+    def _cost_accounting_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory)/"cost.sqlite"
+            c, a, b, d, e = (eq(n) for n in (111, 112, 113, 114, 115))
+            premises = (binary("and", a, b), binary("and", d, e))
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], c)
+                direct = mem.admit(c, {"kind": "term", "term": primitive(c, ctx.profile)})
+                for premise in premises:
+                    rule(mem, premise, 111)
+                # Exercise real replay and work accounting; control the amount
+                # of search work so that the policy comparison is deterministic.
+                def expensive(plan, **kwargs):
+                    Budget(Limits()).tick(100)
+                    mem.replay(direct)
+                    mem.replay(direct)
+                    return {"status": "expanded", "goal": plan.root}
+                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                           autospec=True, side_effect=expensive):
+                    event = expand_proof_portfolio_multistep(
+                        ctx, allocation_policy="cost_sensitive", max_discovery_steps=1)
+                self.assertEqual(event["status"], "antecedent_step_limit", event)
+                first = event["antecedent_search"][0]
+                self.assertEqual((first["discovery_work"], first["checker_dispatches"]), (100, 2))
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                ctx = ContextualDiscovery(mem, [], c)
+                def cheap(plan, **kwargs):
+                    Budget(Limits()).tick(1)
+                    mem.replay(direct)
+                    return {"status": "expanded", "goal": plan.root}
+                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                           autospec=True, side_effect=cheap):
+                    event = expand_proof_portfolio_multistep(
+                        ctx, allocation_policy="cost_sensitive", max_discovery_steps=2)
+                self.assertEqual(event["status"], "antecedent_step_limit", event)
+                second, third = event["antecedent_search"]
+                self.assertNotEqual(first["antecedent"], second["antecedent"])
+                self.assertEqual(second["antecedent"], third["antecedent"])
+                self.assertEqual((third["cumulative_work"], third["cumulative_checks"]), (2, 2))
+                rows = mem.db.execute("SELECT attempts,work,checks FROM portfolio_cost_allocation "
+                                      "WHERE target=?", (ctx.goal_id,)).fetchall()
+                self.assertEqual(sorted(rows), [(1, 100, 2), (2, 2, 2)])
+                self.assertEqual(proof_portfolio(ctx)["minimum_withdrawal_count"], 1)
+            finally:
+                mem.close()
+
+    def test_simulated_cost_sensitive_allocation(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._cost_accounting_lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_cost_sensitive_accounting(self):
+        self._cost_accounting_lifecycle()
 
 if __name__=="__main__":
     unittest.main()

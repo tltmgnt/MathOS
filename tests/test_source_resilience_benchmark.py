@@ -7,6 +7,9 @@ from mathos.memory.theorem_memory import _digest
 from mathos.memory.universal_ir import obligation
 from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance
 from scripts.source_resilience_benchmark import ARMS, THREE_ARMS, ALLOCATION_ARMS, run
+from scripts.resilience_cost_calibration import (
+    CALIBRATION, EVALUATION, evaluate, run as calibrate_run,
+)
 
 
 def simulated_check(goal, **kwargs):
@@ -153,6 +156,69 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
                      max_expansions=1, max_discovery_steps=2)
         self._check_allocation(report, cases)
         print("SOURCE_RESILIENCE_ALLOCATION " + json.dumps(report, sort_keys=True), flush=True)
+
+    def test_simulated_frozen_cost_calibration(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = calibrate_run(checker_weights=(16, 64), max_discovery_steps=4)
+        policy = report["policy"]
+        self.assertIn(policy["chosen_weight"], (16, 64))
+        self.assertEqual(policy["policy_id"], report["summary"]["policy_id"])
+        self.assertEqual(tuple(c["case"] for c in report["calibration_runs"]["cases"]),
+                         CALIBRATION)
+        self.assertEqual(tuple(c["case"] for c in report["evaluation_runs"]["cases"]),
+                         EVALUATION)
+        self.assertEqual(set(report["summary"]["all_arm_scores"]),
+                         {*ALLOCATION_ARMS, "cost_sensitive_16", "cost_sensitive_64"})
+        self.assertEqual(report["summary"]["generalization_certification"], "NOT_CERTIFIED")
+        broken = dict(policy, chosen_weight=999)
+        with self.assertRaises(ValueError):
+            evaluate(broken, report["evaluation_runs"])
+        with self.assertRaises(ValueError):
+            evaluate(policy, dict(report["evaluation_runs"], check_cap=1))
+        with self.assertRaises(ValueError):
+            evaluate(policy, report["calibration_runs"])
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_cost_weight_comparison(self):
+        report = run(cases=("or_comm_forward",), missing_antecedent=True,
+                     allocation_comparison=True, checker_weights=(16, 64),
+                     max_expansions=1, max_discovery_steps=2)
+        self.assertEqual(report["schema"], "mathos.source-resilience-benchmark/v4")
+        arms = report["cases"][0]["runs"]
+        self.assertEqual(tuple(a["arm"] for a in arms),
+                         (*ALLOCATION_ARMS, "cost_sensitive_16", "cost_sensitive_64"))
+        for arm in arms:
+            self.assertEqual(arm["first_status"], "kernel_checked", arm)
+            self.assertIsNone(arm["evaluation_failure"], arm)
+            self.assertEqual(arm["first_proof"], arms[0]["first_proof"])
+            self.assertLessEqual(arm["checker_calls"], report["check_cap"])
+            self.assertLessEqual(arm["charged_work_units"], report["work_cap"])
+            if arm["checker_weight"] is not None:
+                self.assertTrue(all("discovery_work" in e and "checker_dispatches" in e
+                                    for event in arm["expansion_events"]
+                                    for e in event.get("antecedent_search", [])))
+        print("SOURCE_RESILIENCE_COST_GRID " + json.dumps(report, sort_keys=True), flush=True)
+
+    def test_simulated_full_calibration_receipt(self):
+        from copy import deepcopy
+        from scripts.validate_resilience_calibration import receipt
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            report = calibrate_run()
+        metadata = dict(commit="a"*40, lean_version="Lean (version 4.14.0, simulated)")
+        result = receipt(report, **metadata)
+        self.assertEqual(len(result["cases"]), 4)
+        self.assertTrue(all(len(c["arms"]) == 5 for c in result["cases"]))
+        self.assertEqual(result["report_digest"], _digest(report))
+        self.assertEqual(result["receipt_id"], _digest({
+            k: v for k, v in result.items() if k != "receipt_id"}))
+        bad = deepcopy(report)
+        bad["summary"]["chosen_weight"] = 999
+        with self.assertRaises(ValueError):
+            receipt(bad, **metadata)
+        bad = deepcopy(report)
+        bad["calibration_runs"]["cases"][0]["runs"][0]["evaluation_failure"] = "deferred"
+        with self.assertRaises(ValueError):
+            receipt(bad, **metadata)
 
     def _check_pareto(self, report, cases):
         self.assertEqual(report["schema"], "mathos.source-resilience-benchmark/v4")

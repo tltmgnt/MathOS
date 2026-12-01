@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from heapq import heapify, heappop, heappush
 
+from mathos.proof_analysis.research_cost import charge_work
+
 
 class ResourceLimitError(RuntimeError):
     """No exact result was returned; never interpret as a closed proof."""
@@ -28,6 +30,7 @@ class Budget:
         self.peak_frontier = 0
 
     def tick(self, amount=1):
+        charge_work(amount)
         self.work += amount
         if self.work > self.limits.max_work:
             raise ResourceLimitError("TGA work limit exceeded")
