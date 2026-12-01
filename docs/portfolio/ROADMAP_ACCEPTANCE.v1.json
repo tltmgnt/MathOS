@@ -285,6 +285,24 @@
           "reference": "docs/portfolio/OBSERVABLE_CLOSURE.md",
           "source_sha": "017fc1f5cbe0d22403a73d98a1194d4001a05142",
           "scope": "Observable abstraction contract, limitations and verification procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/continuous_invariants.py",
+          "source_sha": "77b17b629e0548babea542592e526cd53f2e9657",
+          "scope": "Persistent exact Lie derivative elimination and independent polynomial replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_continuous_invariants.py",
+          "source_sha": "de54f05ba4f8aa255f4a33dab483617ec22e709a",
+          "scope": "Oscillator, nonlinear cubic integral, rational, negative, restart and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/CONTINUOUS_INVARIANTS.md",
+          "source_sha": "035c64c6e04e5434bf3a06422f25ac65510098e8",
+          "scope": "Continuous-time invariant scope, chain rule interpretation and verification limits."
         }
       ],
       "review": null
