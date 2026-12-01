@@ -303,6 +303,24 @@
           "reference": "docs/portfolio/CONTINUOUS_INVARIANTS.md",
           "source_sha": "035c64c6e04e5434bf3a06422f25ac65510098e8",
           "scope": "Continuous-time invariant scope, chain rule interpretation and verification limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/differential_relations.py",
+          "source_sha": "f08e60a5d185bedeee916079b98d8f9d599ffeaf",
+          "scope": "Persistent exact iterated Lie derivative relation discovery and independent replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_relations.py",
+          "source_sha": "f618fa7e254f9466b4503934237bbc5c85912baa",
+          "scope": "Finite and growing spans, rational, restart, tamper and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_RELATIONS.md",
+          "source_sha": "61d774389c5b56b023b7f0f831c7e6c98c8d90c2",
+          "scope": "Constant-coefficient operator fragment, trajectory interpretation and assurance limits."
         }
       ],
       "review": null
