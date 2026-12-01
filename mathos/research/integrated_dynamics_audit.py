@@ -201,8 +201,15 @@ def _run(p,steps,path,restart):
             charged+=usage["charged_work_units"]
             denied+=usage["denied_work_charges"]
             _need(usage["checker_calls"]==0 and usage["charged_work_units"]<=100000,"allowance mismatch")
-            status=event["result"]["status"]
-            counts[status]+=1
+            result=event["result"]
+            # Discover lanes return a unified agenda event; promotion lanes
+            # return a native theory result. Keep those event scopes distinct.
+            if result.get("version")=="unified-dynamics-event/v1":
+                status=result["result"]["status"]
+                counts["native:"+status]+=1
+            else:
+                status=result["status"]
+                counts["theory:"+status]+=1
             _need(status not in ("rejected","dependency_blocked"),"unexpected event: "+str(event))
         jobs=list(a1.jobs())
         edges=list(a1.dependencies())
