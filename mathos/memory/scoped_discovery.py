@@ -178,6 +178,40 @@ def _expand(state):
             fn = _emit(arena, {"op": "const", "name": "Eq.refl"})
             return _emit(arena, {"op": "app", "fn": fn, "args": [n["left"]]})
         literal(refl)
+    # Equality preservation through a single application argument. Use a
+    # typed local witness for the lambda domain, and an explicit local
+    # equality proof. The kernel validates the entire congrArg term.
+    if n["op"] == "eq":
+        left, right = nodes[n["left"]], nodes[n["right"]]
+        if (left["op"] == right["op"] == "app"
+                and len(left["args"]) == len(right["args"])
+                and _equal(nodes, left["fn"], right["fn"])):
+            differing = [i for i, (a, b) in enumerate(zip(left["args"], right["args"]))
+                         if not _equal(nodes, a, b)]
+            if len(differing) == 1:
+                pos = differing[0]
+                x, y = left["args"][pos], right["args"][pos]
+                for typ, eq_proof in context:
+                    equality = nodes[typ]
+                    if (equality["op"] != "eq"
+                            or not _equal(nodes, equality["left"], x)
+                            or not _equal(nodes, equality["right"], y)):
+                        continue
+                    for domain, witness in context:
+                        if not _equal(nodes, witness, x):
+                            continue
+                        def congruence(arena, domain=domain, eq_proof=eq_proof):
+                            binder = _fresh(arena)
+                            variable = _emit(arena, {"op": "var", "binder": binder})
+                            args = list(left["args"])
+                            args[pos] = variable
+                            body = _emit(arena, {"op": "app", "fn": left["fn"], "args": args})
+                            function = _emit(arena, {"op": "lambda", "binder": binder,
+                                                     "domain": domain, "body": body})
+                            fn = _emit(arena, {"op": "const", "name": "congrArg"})
+                            return _emit(arena, {"op": "app", "fn": fn,
+                                                 "args": [function, eq_proof]})
+                        literal(congruence)
     if n["op"] in ("forall", "arrow"):
         s = _branch(state)
         arena = s["nodes"]
