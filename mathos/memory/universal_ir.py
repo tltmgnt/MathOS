@@ -13,6 +13,7 @@ INIT_CONSTANTS = frozenset({
     "Nat", "Int", "Bool", "List", "Option", "Prod", "Sum", "Fin",
     "True", "False", "Eq", "And", "Or", "Not", "Iff", "Exists",
     "Nat.zero", "Nat.succ", "Nat.add", "Nat.mul", "Nat.le", "Nat.lt", "LE.le",
+    "Nat.add_zero", "Nat.zero_add",
     "Int.add", "Int.mul", "Bool.true", "Bool.false", "List.nil", "List.cons",
     "Eq.refl", "Eq.trans", "congrArg", "Sigma", "Sigma.mk", "Subtype", "Subtype.mk",
     "Prod.mk", "Fin.mk", "Nat.zero_lt_succ", "True.intro", "And.intro", "And.left", "And.right",
