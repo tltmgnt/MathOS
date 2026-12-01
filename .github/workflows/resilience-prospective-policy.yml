@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/resilience_prospective_policy.py'
+      - 'scripts/resilience_cross_domain.py'
       - 'scripts/resilience_policy_regret.py'
       - 'scripts/resilience_cost_calibration.py'
       - 'scripts/source_resilience_benchmark.py'
@@ -17,7 +18,7 @@ permissions:
 jobs:
   prospective:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -40,6 +41,13 @@ jobs:
           lean --version | tee prospective-evidence/lean-version.txt
           python -m scripts.resilience_prospective_policy > prospective-evidence/report.json
           python -c 'import json; r=json.load(open("prospective-evidence/report.json")); print("PROSPECTIVE_RESILIENCE_POLICY " + json.dumps({k:r[k] for k in ("status","policy","summary","study_id")},sort_keys=True)); assert r["status"] == "evaluated"'
+      - name: Evaluate frozen policy on arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.resilience_cross_domain \
+            --reference prospective-evidence/report.json > prospective-evidence/cross-domain.json
+          python -c 'import json; r=json.load(open("prospective-evidence/cross-domain.json")); print("CROSS_DOMAIN_RESILIENCE " + json.dumps({k:v for k,v in r.items() if k != "observations"},sort_keys=True)); assert r["status"] == "evaluated"'
       - name: Preserve observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
