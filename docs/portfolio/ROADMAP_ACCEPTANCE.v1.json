@@ -267,6 +267,24 @@
           "reference": "docs/portfolio/POLYNOMIAL_BRIDGE_DISCOVERY.md",
           "source_sha": "2cfa629ab5acc26d1b3f12af853a5b27f605647b",
           "scope": "Supported discovery fragment, verification and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/observable_closure.py",
+          "source_sha": "36b20edf8254bab0a3e2ec81f6fae1df14d1ad52",
+          "scope": "Persistent observable closure, derived linear system and independently checked coordinate certificate."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_observable_closure.py",
+          "source_sha": "7c6e26649d11b556e39c4e962591d9b248f21fa2",
+          "scope": "Nonlinear shear, growing spaces, restart, tamper and optional pinned kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/OBSERVABLE_CLOSURE.md",
+          "source_sha": "017fc1f5cbe0d22403a73d98a1194d4001a05142",
+          "scope": "Observable abstraction contract, limitations and verification procedure."
         }
       ],
       "review": null
