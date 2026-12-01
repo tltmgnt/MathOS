@@ -3593,3 +3593,44 @@ grant for an atomic step. Existing normal-form computation, big integer
 arithmetic, rendering, database operations and Lean execution are not
 fully metered. Checksums detect corruption, not malicious modification.
 No novelty, performance or Millennium Problem claim.
+
+## Cycle 058 — higher-order directional recurrence inference
+
+Stack on provisional #641 head 0541d6fcab2f070c93de07788380c964fc5969e8.
+Initial audit #637 8/9, #640 7/9, #641 0/10 observed workflows
+successful, remaining running or queued. No direct main mutation.
+
+HigherDifferenceResearch infers the least positive order k with
+(T_h - 1)^k p = 0 for a supplied multivariate natural polynomial p
+and nonzero nonnegative integer translation vector h. Each completed
+sparse exact difference step is checkpointed in SQLite; a later work
+grant can resume. No configured order, degree or lifetime-round cap.
+The independent arithmetic verifier expands the binomial stencil
+directly on the original polynomial, checking annihilation and the
+nonzero predecessor for k>1. It binds the exact universe, root and
+direction. The zero/translation-invariant case uses positive order one.
+
+The exact Mathlib proposition places positive and negative stencil
+coefficients on opposite sides of a universal Nat equality, avoiding
+truncated subtraction. The reviewed ring strategy must independently
+establish the identity, with separate persisted admission and fresh
+replay. Arithmetic minimality is checked by the symbolic verifier;
+the kernel obligation establishes the recurrence itself, not a
+minimal-order theorem. No finite-sample extrapolation is used.
+
+Regression tests cover x^2*y with coordinate and diagonal shifts,
+nonunit shifts, order nine, zero/invariant cases, invalid directions,
+tampered orders, resource denial, restart before and after admission,
+quarantine and simulated/pinned Mathlib replay. Existing symbolic
+infinite suite extended; source trigger added. No local execution;
+fresh CI required.
+
+Limits: supplied finite polynomial DAG and shift direction. This is
+constant-coefficient finite-difference recurrence discovery in the
+polynomial fragment, not arbitrary recurrence inference, automatic
+direction selection, higher-order induction proof synthesis, signed
+input grammar or general multivariate invariant discovery. A difference
+is an atomic step; larger allowance may be necessary. Sparse expansion,
+existing normal-form computation, large-integer arithmetic, rendering,
+SQLite I/O and Lean execution are not fully metered. No distributed
+execution, novelty, performance or Millennium Problem claim.
