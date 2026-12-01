@@ -4245,3 +4245,32 @@ external 0/2, governance 0/2; total 10/27. Strict acceptance register
 still 0 accepted, 9 partial, 4 blocked, 14 not assessed. No checkbox
 promotion, independent held-out evaluation, kernel verification of
 these domain cases, local test execution, merge or main mutation.
+
+## Cycle 073 — portable proof-assistant closure replay (R21)
+
+Stack on provisional #656 exact head 6c873f0dc37eab0d62c1f9dd2025c3427cdd6ac1.
+Audit #630 remains open with 11/11 successful workflows; #641–643
+retain signed recurrence failures; #653, #654 and #655 each had one
+successful observed workflow, with 10, 10 and 9 pending respectively;
+#656 had 0/8 observed successes, all pending. The repair is unverified.
+
+Adds exact content-addressed theorem closure packets carrying the
+record graph/recipe, dependency order, goal identity, generated Lean
+source digest, pinned Lean version and transitive axiom audit, with
+Mathlib revision and manifest digest for the Mathlib profile. Export
+freshly replays the closure; receiving verification regenerates source
+through reviewed recipes without importing records into the database.
+Checks exact closure, version, profiles, dependencies, allowed axioms,
+fresh audit identity and local quarantine. Separate databases do not
+share quarantine automatically. Packets and source labels are not
+authenticated attestations; replay requires trusted backend. No raw
+Lean source supplied by packet is executed. Whole closure replay is
+atomic under renewable allowances, not fully metered.
+
+Adds simulated and actual Init/Mathlib replay tests, tamper and
+allowance denial checks, pinned workflow integration and reproduction
+documentation. R21 remains partial with expanded source evidence;
+no local execution or CI confirmation yet. README 10/27 checked;
+strict register 0 accepted, 9 partial, 4 blocked, 14 not assessed.
+No merge, main mutation, external reproduction or full executable
+refinement claimed.
