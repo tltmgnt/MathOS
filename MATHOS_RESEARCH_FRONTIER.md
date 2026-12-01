@@ -2591,3 +2591,39 @@ Next: audit receipt and resource verification, integrate verified
 allowances and receipt validation into calibration and allocation
 benchmarks, reconcile parallel research branches.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 043 — Ω-REC-009b2r: persistent governed research session log
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#607 robust selection and #606 cost calibration each passed 5/5
+observed workflows; #608 dedicated full calibration run 46586073052
+passed. #612 integration still pending. Parallel #614 persistent
+portfolio interval refinement and #615 budget-transfer evaluation
+remain separate tracks. Stack provisionally on exact #616 head
+d41861f2c1b0081ca971f0710b61994d52aea5c7, six workflows queued at
+audit, with #611 scoped allowance verification still running.
+
+New ResearchSessionLog stores a goal/profile/graph-bound project
+contract and a bounded sequential checksum chain in the theorem-memory
+SQLite database. Reserve each session's maximum checker/work caps
+durably before invoking governed execution. Completed reservations
+charge actual receipt usage after identity and bound validation.
+Interrupted pending reservations block new sessions; explicit
+abandonment after the prior writer has stopped closes them at full
+reserved cost, with no fabricated receipt or inferred proof success.
+Previously committed theorem admissions survive interruption and are
+eligible for later fresh replay. The new session uses the persistent
+underlying discovery state; it does not resume the interrupted call.
+One writer only, no concurrent/nested log execution, no authentication
+or external anchor against wholesale log rewrite/truncation, no
+cross-operation atomicity. Project allowance applies only to logged
+operations, not other memory usage or external receipt replay.
+
+Three regression methods: simulated and pinned Lean restart,
+interruption, conservative abandonment, budget rejection, historical
+receipt replay and withdrawal staleness; simulated checksum corruption
+and invalid request rejection. Fresh CI required. No local execution
+or new theorem claim. Next: audit and reconcile verified branches,
+add explicit replayed progression and receipt-chain export validation.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
