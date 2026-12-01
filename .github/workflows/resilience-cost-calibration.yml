@@ -16,6 +16,9 @@ permissions:
   contents: read
 jobs:
   calibration:
+    env:
+      # Separate Python processes must construct the same ordered benchmark fixture.
+      PYTHONHASHSEED: '0'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
