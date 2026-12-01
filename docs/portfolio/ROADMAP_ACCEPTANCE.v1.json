@@ -570,8 +570,27 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Document agent interface contracts and orchestration with integration and failure tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/agent_orchestration.py",
+          "source_sha": "a9a6db5c2d89c607b406688c8988a9691892e54a",
+          "scope": "Role-specific agent contracts, persistent scheduling and renewable grants."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_agent_orchestration.py",
+          "source_sha": "5ef60fc7cd02930f2c2e02876ae60535120209cf",
+          "scope": "Integration and failure regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AGENT_ORCHESTRATION.md",
+          "source_sha": "41408a53127439ef9b18d075bb47a5fe0dc40c94",
+          "scope": "Agent usage and trust boundaries."
+        }
+      ],
       "review": null
     },
     {
