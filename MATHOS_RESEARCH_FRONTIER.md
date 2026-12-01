@@ -1445,3 +1445,70 @@ REC-F8c3a benchmark instrumentation submitted; REC-F8c3b
 held-out multi-domain corpus and repeated controlled evaluation,
 generation optimization and concrete refinements remain open.
 Direct Tab 2 receipt unconfirmed. No novelty or Millennium claim.
+
+## Cycle 022 — Ω-REC-008c4a: evidence-driven budget-specific strategy selection
+
+Main audited at 0699b961bfe8cdf18288e3c28bb3faa5cefec987 (#566 merged).
+#569 exact head 7dd2846c04f3b2dae8fa5cf5a60b858bb108c684 passed
+run 46565909285; job 142364660265 logs confirm charge_trace_bound
+and charge_trace_exact have no axioms, and all benchmark checks passed.
+Actual redundant_chain fixture, identical baseline
+2ed10738670055fad404f3a9da79fd6ec4989436f0fb1573314a44ffe95e9240:
+arm                  success  direct  checks  work  elapsed s
+full_pool            yes      3       19      119   2.601381261
+guided               yes      2       18      312   2.442501368
+full_then_minimize   yes      2       54      309   7.346997208
+All final replays checked, no denied charges; new records 2/2/4.
+Single synthetic fixture only, no general speedup or minimum-cost claim.
+
+#567 and #569 were open at audit. New isolated main-based integration
+candidate copies 13 exact verified research blobs (relative to
+543edd02a4a94a148ab07ec787a16c1d33fe2c23), zero overlaps or
+deletions, preserves latest main release-governance changes, both
+parents in commit 0a20b52ad52ccd5fa5134c02b613ffe40682a8f0.
+Review as an alternative combined integration candidate; do not
+duplicate merges of #567/#569. No main mutation.
+
+Proposition (finite empirical selection, not new mathematics):
+for a fixed finite calibration set and identical budget contract,
+rank each arm by lexicographic tuple (-verified successes,
+sum of direct selected IDs on successes, total checker calls,
+total charged work, fixed arm index). A finite nonempty set of
+arms has a least tuple and the index makes the choice unique.
+This is a predefined empirical preference, not an optimality
+theorem about future problems. A smaller support may increase
+planning cost; failed attempts must count in cost totals.
+No new Lean theorem is necessary for this empirical experiment.
+
+Implementation: scripts/contextual_strategy_evaluation.py reuses
+the existing isolated shared-allowance benchmark. Fixed calibration
+(local_only, redundant_chain), disjoint authored evaluation
+(alternative_chains, unresolved, boolean_bridge, logical_projection).
+Elementary arithmetic, Boolean equality and propositional composition
+fixtures, not an independent multi-domain research corpus. Each arm
+gets identical baseline, goal, checker/work caps and phase limits.
+Each budget gets a calibration-only deterministic choice; freeze
+the policy and hash its contents before evaluation. Validate paired
+reports, identical resource contract, case uniqueness and final replay
+success fields. Record selected policy's evaluation outcomes and
+retrospective best fixed evaluation arm; the latter never feeds
+selection. Exclude timing from rank; include total work and checks
+on unsuccessful attempts. No deployment, trust change, online
+adaptive learning or external theorem retrieval. CLI emits full
+raw reports for each requested cap; default 32 and 128.
+Three test methods: simulated split/freeze, budget-specific selection,
+and actual pinned kernel evaluation at cap 128. New CI pending.
+No local execution claimed. Actual benchmark is sequential Init
+only; calibrated fixture labels and all cases are authored within
+the same project, so disjoint split is not independent validation.
+No statistical inference or generalization guarantee. Failure to
+find proof remains unresolved, not a refutation.
+
+Counterexamples: selecting the fastest single timed run can be
+unstable; tuning on evaluation cases biases results; comparing
+different caps or warmed theorem stores confounds success; a
+failed replay cannot count as success. REC-F8c4a submitted;
+REC-F8c4b independently sourced domain corpus, repeated
+budget-controlled evaluation, evidence-driven online selection,
+and concrete refinement remain open. Direct Tab 2 receipt
+unconfirmed. No novelty or Millennium theorem claim.

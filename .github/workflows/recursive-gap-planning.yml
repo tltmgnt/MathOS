@@ -15,6 +15,8 @@ on:
       - 'tests/test_contextual_support.py'
       - 'tests/test_contextual_strategy_benchmark.py'
       - 'scripts/contextual_strategy_benchmark.py'
+      - 'scripts/contextual_strategy_evaluation.py'
+      - 'tests/test_contextual_strategy_evaluation.py'
       - 'mathos/memory/contextual_support.py'
       - 'mathos/memory/schema_research.py'
       - 'tests/test_theorem_schema.py'
@@ -63,6 +65,8 @@ on:
       - 'tests/test_contextual_support.py'
       - 'tests/test_contextual_strategy_benchmark.py'
       - 'scripts/contextual_strategy_benchmark.py'
+      - 'scripts/contextual_strategy_evaluation.py'
+      - 'tests/test_contextual_strategy_evaluation.py'
       - 'mathos/memory/contextual_support.py'
       - 'mathos/memory/schema_research.py'
       - 'tests/test_theorem_schema.py'
@@ -163,7 +167,9 @@ jobs:
       - name: Controlled contextual strategy benchmark
         env:
           MATHOS_TEST_LEAN: '1'
-        run: python -m unittest discover -s tests -p 'test_contextual_strategy_benchmark.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_contextual_strategy_benchmark.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_strategy_evaluation.py' -v
       - name: Check residual completion algebra
         run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
 
