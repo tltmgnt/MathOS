@@ -4301,3 +4301,31 @@ strict register 0 accepted, 10 partial, 4 blocked, 13 not assessed.
 Scientific evaluation category now 1 partial, 2 blocked, 2 not assessed.
 No local test execution, merge, main mutation or independent scientific
 validation. Held-out evaluation remains open.
+
+## Cycle 075 — lab protocol and complete paired reporting (R16/R17/R24)
+
+Stack on provisional #658 head 10759253bd1f234c7f7df542698f5ceeec2b037e.
+Audit #630 remains open with 11/11 observed successes; #641 and #643
+retain signed recurrence verification failures. #653/#654 1/11 each,
+#655 1/10, #656 1/8, #657 0/8, #658 0/9 observed successes, with
+remaining workflows pending. The proposed repair is unverified.
+
+Prioritize unblocking scientific infrastructure before R23. Adds a
+draft matched native-domain versus evidence-envelope replay protocol,
+frozen source/corpus/design identity, per-case subprocess wall timeout,
+shared instrumented allowances, alternating arm order, exact matched
+denominator and paired differences, all negative outcome events,
+wall-time and preparation-cost fields, and artifact hashes. Unknown
+historical preparation time is null, not zero. CI executes the visible
+24-case pilot and retains complete reports and negative outcomes.
+This compares replay wrappers, not general mathematical capability.
+No external preregistration, independent held-out evaluation, formal
+advanced theorem benchmark, public scientific publication or external
+reproduction is claimed. Source identity and registration metadata
+are declared, not authenticated; full resource accounting remains open.
+
+R16/R17 progress from blocked to partial and R24 from unassessed to
+partial. R15/R18 remain blocked pending independent participants.
+The strict register now records 0 accepted, 13 partial, 2 blocked,
+12 unassessed; README unchanged at 10/27. No tests run locally,
+no verified pilot outcomes yet, no merge or main mutation.
