@@ -1512,3 +1512,11 @@ REC-F8c4b independently sourced domain corpus, repeated
 budget-controlled evaluation, evidence-driven online selection,
 and concrete refinement remain open. Direct Tab 2 receipt
 unconfirmed. No novelty or Millennium theorem claim.
+
+Integration update: during cycle 022, #567 merged into main and #569
+merged into its research parent. Latest main ec146cf7b4a5d6556b6dffb932be569414d2c338
+matches #567 on the three overlapping research blobs; tree comparison
+against this candidate shows only seven intended benchmark/evaluation
+paths differ, no main-only files. Merge latest main ancestry into
+this isolated candidate and retain all product files unchanged.
+Fresh exact-head CI required; no main mutation.
