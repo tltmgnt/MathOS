@@ -33,11 +33,13 @@ class ResearchSessionLogTests(unittest.TestCase):
                 root = mem.admit(TRUE, {"kind": "term", "term": primitive(TRUE, ctx.profile)})
                 log = project(mem)
                 state = log.advance(check_cap=4, work_cap=2000,
-                                    replay_checks=2, replay_work=1000, rounds=0)
+                                    replay_checks=2, replay_work=1000, rounds=0,
+                                    allocation_policy="pareto")
                 self.assertEqual(state["charged_checks"], 2)
                 self.assertEqual(state["remaining_checks"], 8)
                 receipt = state["sessions"][0]["receipt"]
                 self.assertEqual(receipt["final_status"], "kernel_checked")
+                self.assertEqual(receipt["contract"]["allocation_policy"], "pareto")
                 with patch("mathos.memory.research_session_log.run_governed_session",
                            side_effect=RuntimeError("interrupted")):
                     with self.assertRaises(RuntimeError):
