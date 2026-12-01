@@ -1,0 +1,72 @@
+name: Full resilience cost calibration
+on:
+  pull_request:
+    paths:
+      - 'scripts/resilience_cost_calibration.py'
+      - 'scripts/source_resilience_benchmark.py'
+      - 'scripts/validate_resilience_calibration.py'
+      - 'scripts/resilience_budget_stability.py'
+      - 'scripts/resilience_policy_regret.py'
+      - 'mathos/memory/case_research.py'
+      - 'mathos/memory/theorem_memory.py'
+      - 'mathos/proof_analysis/**'
+      - '.github/workflows/resilience-cost-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibration:
+    env:
+      # Separate Python processes must construct the same ordered benchmark fixture.
+      PYTHONHASHSEED: '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean 4.14.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Execute full calibration and separate evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p calibration-evidence
+          lean --version | tee calibration-evidence/lean-version.txt
+          git rev-parse HEAD > calibration-evidence/source-commit.txt
+          python -m scripts.resilience_cost_calibration > calibration-evidence/report.json
+          python -m scripts.validate_resilience_calibration calibration-evidence/report.json \
+            --commit "$(cat calibration-evidence/source-commit.txt)" \
+            --lean-version "$(cat calibration-evidence/lean-version.txt)" \
+            --output calibration-evidence/receipt.json
+      - name: Transfer frozen policy to smaller discovery-step allowances
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.resilience_budget_stability \
+            --reference calibration-evidence/report.json > calibration-evidence/budget-stability.json
+          python -c 'import json; r=json.load(open("calibration-evidence/budget-stability.json")); print("RESILIENCE_BUDGET_STABILITY " + json.dumps({**r, "results": [{k:v for k,v in row.items() if k != "observations"} for row in r["results"]]}, sort_keys=True))'
+      - name: Compute retrospective resource-budget regret
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.resilience_policy_regret \
+            --reference calibration-evidence/report.json \
+            --study calibration-evidence/budget-stability.json > calibration-evidence/policy-regret.json
+          python -c 'import json; r=json.load(open("calibration-evidence/policy-regret.json")); print("RESILIENCE_POLICY_REGRET " + json.dumps(r, sort_keys=True))'
+      - name: Preserve measurement evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resilience-calibration-evidence
+          path: calibration-evidence/
+          if-no-files-found: warn
+          retention-days: 30
