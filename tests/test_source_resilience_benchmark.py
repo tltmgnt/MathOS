@@ -220,5 +220,33 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             receipt(bad, **metadata)
 
+    def test_simulated_budget_transfer_without_retuning(self):
+        from copy import deepcopy
+        from scripts.resilience_budget_stability import compare
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            reference = calibrate_run(checker_weights=(16, 64), max_discovery_steps=4)
+            result = compare(reference, step_caps=(2, 4))
+        self.assertEqual(result["reference_policy_id"], reference["policy"]["policy_id"])
+        self.assertEqual(result["reference_report_digest"], _digest(reference))
+        self.assertEqual(result["study_id"], _digest({
+            k: v for k, v in result.items() if k != "study_id"}))
+        self.assertEqual([r["max_discovery_steps"] for r in result["results"]], [2, 4])
+        for row in result["results"]:
+            self.assertEqual(row["frozen_arm"], reference["policy"]["chosen_arm"])
+            self.assertEqual(row["frozen_scores"], row["all_arm_scores"][row["frozen_arm"]])
+            self.assertEqual([c["manifest_id"] for c in row["observations"]["cases"]],
+                             result["reference_manifests"])
+        self.assertEqual(result["results"][1]["observations"], reference["evaluation_runs"])
+        with self.assertRaises(ValueError):
+            compare(reference, step_caps=(2, 2))
+        corrupted = deepcopy(reference)
+        corrupted["policy"]["chosen_weight"] = 999
+        with self.assertRaises(ValueError):
+            compare(corrupted, step_caps=(2,))
+        with patch("scripts.resilience_budget_stability.benchmark",
+                   return_value=reference["evaluation_runs"]):
+            with self.assertRaises(ValueError):
+                compare(reference, step_caps=(2,))
+
 if __name__ == "__main__":
     unittest.main()
