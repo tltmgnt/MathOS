@@ -12,6 +12,8 @@ on:
       - 'tests/test_polynomial_bridge_discovery.py'
       - 'mathos/research/observable_closure.py'
       - 'tests/test_observable_closure.py'
+      - 'mathos/research/continuous_invariants.py'
+      - 'tests/test_continuous_invariants.py'
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
       - '.github/workflows/polynomial-conservation.yml'
@@ -38,3 +40,5 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
 
       - run: python -m unittest discover -s tests -p 'test_observable_closure.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_continuous_invariants.py' -v
