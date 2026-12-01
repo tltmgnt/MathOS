@@ -125,3 +125,44 @@ model version, independently curate complete native benchmark mappings, run
 resource-isolated repeated trials, and create independent review/acceptance
 mechanisms for the remaining gates. Engineering acceptance does not substitute
 for external scientific validation.
+
+### Reproduce the release, scalar refinement and proof-review checks
+
+From a checkout of the selected release, an operator with Actions write access
+can run `python -m mathos.research.dispatch_release_checks RELEASE_SHA`.
+This requests missing workflow runs after checking the current main head.
+Admission still requires completed runs on the exact SHA via
+`python -m mathos.research.release_evidence RELEASE_SHA`.
+
+Generate the replayed Wiener certificate with
+`python -m mathos.research.ns_certificate_lean /tmp/SmallDataReplay.lean`.
+Run `lake env lean /tmp/SmallDataReplay.lean` from the pinned Mathlib checkout.
+The generated proposition binds the actual norm, ball radius, viscosity and
+decay estimate. The analytic continuation implication and the norm bound
+are explicit hypotheses. A second theorem shows that removing the bound
+invalidates universal ball invariance.
+
+Run `python -m mathos.proof_review_benchmark` to score shared open
+dependencies on five frozen, project-authored graphs against a direct-input
+comparator. Cases were authored separately from the existing analyzer and
+include alternative and closed routes. The score measures structured graph
+reasoning. Expert adjudication and a blinded human review study remain open.
+
+### Kernel binding for a small-data certificate
+
+The Mathlib workflow publishes `ns-small-data-kernel-binding`. Its JSON records
+the original arguments and canonical domain certificate, Lean version, Mathlib
+revision, manifest digest, generated source digest, exact declarations, direct
+application dependencies, and the kernel's transitive axiom report for each
+declaration. The scalar conditions are closed arithmetic propositions. The
+decay theorem additionally requires the initial norm bound and the analytic
+continuation rule stated in its binders.
+
+The [checked example](../../evidence/navier-stokes/small-data-kernel-binding.json) includes four audited declarations, including the finite Fourier norm equality. To reproduce a downloaded binding against the trusted pinned Mathlib checkout:
+
+    python -m mathos.research.ns_certificate_lean receipt.json --mathlib-root /path/to/mathlib --verify
+
+Verification regenerates the certificate and source and invokes Lean again.
+For another supported certificate, call `bind(inputs, certificate, mathlib_root)`
+in `mathos.research.ns_certificate_lean`. The binding digest identifies the
+record; successful fresh replay establishes its contents.

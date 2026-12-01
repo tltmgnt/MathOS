@@ -234,6 +234,8 @@ on:
       - 'docs/portfolio/NS_CONCENTRATION.md'
       - 'mathos/research/navier_stokes_vorticity.py'
       - 'tests/test_navier_stokes_continuation.py'
+      - 'mathos/research/ns_certificate_lean.py'
+      - 'evidence/navier-stokes/small-data-kernel-binding.json'
       - 'formal/NSContinuation.lean'
       - 'docs/portfolio/NS_CONTINUATION.md'
       - 'tests/test_navier_stokes_continuum.py'
@@ -572,6 +574,8 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_competitive_research.py' -v
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -757,6 +761,18 @@ jobs:
           CONTRACT="$GITHUB_WORKSPACE/formal/NSContinuation.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
+
+      - name: Replay a generated small-data scalar certificate
+        run: |
+          receipt="$RUNNER_TEMP/ns-small-data-binding.json"
+          python -m mathos.research.ns_certificate_lean "$receipt" --mathlib-root "$MATHOS_MATHLIB_ROOT"
+          python -m mathos.research.ns_certificate_lean evidence/navier-stokes/small-data-kernel-binding.json --mathlib-root "$MATHOS_MATHLIB_ROOT" --verify
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ns-small-data-kernel-binding
+          path: ${{ runner.temp }}/ns-small-data-binding.json
+          if-no-files-found: error
 
       - name: Replay infinite topology and invariant transport contracts
         run: |
@@ -1083,6 +1099,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1110,6 +1128,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1137,6 +1157,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1164,6 +1186,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1191,6 +1215,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1218,6 +1244,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1245,6 +1273,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1272,6 +1302,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1299,6 +1331,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1326,6 +1360,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1353,6 +1389,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1380,6 +1418,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1407,6 +1447,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1434,6 +1476,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1461,6 +1505,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1488,6 +1534,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1515,6 +1563,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
@@ -1542,6 +1592,8 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
       - name: Prepare exact Mathlib checkout and cached build dependencies
         run: |
           git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
