@@ -191,6 +191,18 @@
           "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
           "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
           "scope": "Reproduction contract and independent external validation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/replay_audit_status.py",
+          "source_sha": "28fba15981454a1ab2887ae817279828bbcfaf98",
+          "scope": "Fail-closed status gate; four isolated tests passed on matching blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FOCUSED_DYNAMICS_REPLAY.md",
+          "source_sha": "97e0297ec466bca4d2d24bfa5c0a672137807e2a",
+          "scope": "Local isolated execution evidence and focused kernel CI scope; no kernel result or acceptance promotion."
         }
       ],
       "review": null
@@ -1076,6 +1088,18 @@
           "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
           "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
           "scope": "Reproduction contract and independent external validation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/replay_audit_status.py",
+          "source_sha": "28fba15981454a1ab2887ae817279828bbcfaf98",
+          "scope": "Fail-closed status gate; four isolated tests passed on matching blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FOCUSED_DYNAMICS_REPLAY.md",
+          "source_sha": "97e0297ec466bca4d2d24bfa5c0a672137807e2a",
+          "scope": "Local isolated execution evidence and focused kernel CI scope; no kernel result or acceptance promotion."
         }
       ],
       "review": null
@@ -1543,6 +1567,15 @@
         "total": 11,
         "failed": [],
         "pending": 10
+      },
+      {
+        "pr": 687,
+        "sha": "4a4895a40259e2fab0d4e4323d40c444248a2e9a",
+        "merged": false,
+        "passed": 0,
+        "total": 13,
+        "failed": [],
+        "pending": 13
       }
     ],
     "blockers": [
