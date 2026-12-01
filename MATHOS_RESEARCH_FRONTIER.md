@@ -4689,3 +4689,20 @@ ingestion or proof of absence/completeness. R12 remains partial;
 17 partial, 2 blocked, 8 unassessed, 0 strictly accepted; README 10/27.
 No local tests, merge or main mutation. Next finite-dimensional
 linear abstraction of nonlinear polynomial systems.
+
+## Cycle 090 — finite-dimensional observable closure (R12)
+
+Stack on provisional #673 head 3c7cc4ba544e8c6e9e74b6e1118e333112210b3b.
+Continues expansion without waiting for merges. Derives an independent
+normalized polynomial basis by incremental exact pullback closure
+from supplied seed observables. Persistent seed/action rows and atomic
+checkpoint recovery; exact reconstruction, independence and closure
+certificate; derived homogeneous linear system and polynomial bridge.
+Nonlinear shear control closes on (y,x^2); growing x->x^2 prefix
+remains open. Optional existing pinned Mathlib bridge proof; seed
+independence and reconstruction remain Python checks. No fixed
+dimension/degree limit, guaranteed closure, general conjugacy,
+formal executable refinement, or automatic seed selection. Regression
+and CI controls registered; no local test execution. R12 remains partial:
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next continuous-time polynomial invariants.
