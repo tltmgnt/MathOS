@@ -824,5 +824,68 @@ class PersistentOperatorReductionTests(unittest.TestCase):
         self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class OperatorRefinementTests(unittest.TestCase):
+    def test_local_transition_conservation_and_descent(self):
+        from fractions import Fraction as F
+        from mathos.research.operator_refinement import verify_transition
+        # Generator Dx+Dy; divide Dx^2 by it once.
+        basis=[{(1,0):F(1),(0,1):F(1)}]
+        before=({(2,0):F(1)},[{}],{})
+        after=({(1,1):F(-1)},[{(1,0):F(1)}],{})
+        self.assertTrue(verify_transition(basis,before,after))
+        self.assertFalse(verify_transition(basis,before,before))
+        self.assertFalse(verify_transition(basis,before,({},[{}],{(2,0):F(1)})))
+        self.assertFalse(verify_transition(basis,before,({},[{(1,0):F(1)}],{})))
+        self.assertFalse(verify_transition(basis,before,
+                         ({(1,1):F(-1)},[{(0,1):F(1)}],{})))
+        irreducible=({(0,1):F(1)},[{}],{})
+        self.assertTrue(verify_transition(basis,irreducible,({},[{}],{(0,1):F(1)})))
+
+    def _kernel(self,mathlib_root):
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research,reduce_operator
+        from mathos.research.operator_refinement import quotient_graph,prove_quotient
+        from mathos.research.persistent_operator_reduction import PersistentOperatorReduction
+        from mathos.memory.mathlib_adapter import contract
+        m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
+        try:
+            p=signed_polynomial(2,[([1,0],1),([0,1],-1)])
+            research=OperatorAlgebraResearch(m,p)
+            research.advance(work_cap=100000,check_cap=0,mode="discover")
+            c=certificate_from_research(research)
+            # Both member and nonmember quotient equations are valid.
+            for op in ([[[2,0],"1","2"]],[[[1,0],"1","3"]]):
+                division=PersistentOperatorReduction(m,p,c,op)
+                report=division.advance(work_cap=100000,check_cap=0)
+                w=report["witness"]
+                self.assertEqual(w,reduce_operator(p,c,op))
+                goal=quotient_graph(p,c,w)
+                denied=prove_quotient(m,p,c,w,work_cap=100000,check_cap=0)
+                self.assertEqual(denied["status"],"deferred")
+                verified=prove_quotient(m,p,c,w,work_cap=100000,check_cap=2)
+                self.assertEqual(verified["status"],"kernel_checked",verified)
+                item=m.replay(verified["proof"])
+                self.assertEqual(item["record"]["graph"],goal)
+                self.assertEqual(item["evidence"]["id"],contract(goal)["id"])
+                with self.assertRaises(ValueError):
+                    quotient_graph(p,c,{**w,"quotients":[[],[]]})
+            self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],2)
+        finally:
+            m.close()
+
+    def test_simulated_quotient_equation_replay(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._kernel("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_quotient_equation_replay(self):
+        self._kernel(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
