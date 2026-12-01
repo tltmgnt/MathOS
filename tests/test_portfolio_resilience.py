@@ -9,7 +9,8 @@ from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, _append
 from mathos.memory.universal_ir import obligation
 from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
-from scripts.contextual_strategy_benchmark import TRUE
+from scripts.contextual_strategy_benchmark import TRUE, eq, rule
+from mathos.memory.case_research import expand_proof_portfolio, proof_portfolio
 
 
 def subsets(items):
@@ -93,6 +94,46 @@ class WeightedPortfolioTests(unittest.TestCase):
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
     def test_actual_replay_lifecycle(self):
         self._replay_lifecycle()
+
+
+    def _weighted_expansion(self):
+        memory = TheoremMemory(":memory:")
+        try:
+            c, a = eq(71), eq(72)
+            ctx = ContextualDiscovery(memory, [], c)
+            direct = memory.admit(c, {"kind": "term", "term": primitive(c, ctx.profile)})
+            t = memory.admit(TRUE, {"kind": "term", "term": primitive(TRUE, ctx.profile)})
+            p = memory.admit(a, {"kind": "term", "term": primitive(a, ctx.profile)})
+            cheap = rule(memory, TRUE, 71)
+            expensive = rule(memory, a, 71)
+            costs = {direct: 4, expensive: 5, p: 5}
+            event = expand_proof_portfolio(ctx, withdrawal_costs=costs)
+            self.assertEqual(event["status"], "portfolio_expanded", event)
+            self.assertEqual(event["source"], expensive)
+            self.assertEqual(event["argument"], p)
+            self.assertEqual(event["weighted_before"]["minimum_withdrawal_cost"], 4)
+            self.assertEqual(event["weighted_after"]["minimum_withdrawal_cost"], 5)
+            self.assertEqual(event["weighted_after"]["minimum_cost_withdrawal_sets"],
+                             [sorted([direct, event["proof"]])])
+            self.assertEqual(set(proof_portfolio(ctx)["supports"]), {direct, event["proof"]})
+            dump = list(memory.db.iterdump())
+            event = expand_proof_portfolio(ctx, protected_records=[direct])
+            self.assertEqual(event["status"], "no_improving_route", event)
+            self.assertFalse(event["weighted_before"]["withdrawal_feasible"])
+            self.assertEqual(list(memory.db.iterdump()), dump)
+            with self.assertRaises(ValueError):
+                expand_proof_portfolio(ctx, withdrawal_costs={"f"*64: 2})
+            self.assertEqual(list(memory.db.iterdump()), dump)
+        finally:
+            memory.close()
+
+    def test_simulated_weighted_expansion(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._weighted_expansion()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_weighted_expansion(self):
+        self._weighted_expansion()
 
 
 if __name__ == "__main__":
