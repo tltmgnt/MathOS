@@ -169,13 +169,13 @@ def _policy(row,checked,p):
     """Fixed priority policy. At most one retry per autonomous case."""
     if checked["issues"]:
         return {"classification":"integrity_review_required","retry":None}
+    events=row["events"]
+    if any(events.get(k,0) for k in ("native:rejected","theory:rejected","theory:dependency_blocked")):
+        return {"classification":"engine_or_dependency_review_required","retry":None}
     if not checked["unresolved_targets"]:
         return {"classification":"no_unresolved_declared_target","retry":None}
     if row["arm"]!="autonomous":
         return {"classification":"static_reference_unresolved","retry":None}
-    events=row["events"]
-    if any(events.get(k,0) for k in ("native:rejected","theory:rejected","theory:dependency_blocked")):
-        return {"classification":"engine_or_dependency_review_required","retry":None}
     # Aggregate events are clues, not a causal attribution to a target.
     if row["denied_work_charges"]:
         key="work_cap_per_dispatch"
