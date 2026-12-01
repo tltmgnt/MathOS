@@ -365,6 +365,8 @@ on:
       - 'mathos/memory/theorem_memory.py'
       - 'mathos/research/evidence_contracts.py'
       - 'tests/test_evidence_contracts.py'
+      - 'mathos/research/kernel_replay_packet.py'
+      - 'tests/test_kernel_replay_packet.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -594,6 +596,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_evidence_contracts.py' -v
+      - name: Replay portable Init proof closure packets
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_kernel_replay_packet.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
@@ -635,6 +641,8 @@ jobs:
       - name: Replay generated algebraic certificates in the pinned kernel
         run: python -m unittest discover -s tests -p 'test_kernel_algebraic.py' -v
 
+      - name: Replay portable Mathlib proof closure packets
+        run: python -m unittest discover -s tests -p 'test_kernel_replay_packet.py' -v
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
