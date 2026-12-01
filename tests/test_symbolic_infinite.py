@@ -887,5 +887,67 @@ class OperatorRefinementTests(unittest.TestCase):
         self._kernel(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class OperatorTraceTests(unittest.TestCase):
+    def test_rank_preserves_graded_lex(self):
+        from fractions import Fraction
+        from itertools import product
+        from mathos.research.operator_trace import leading_rank
+        from mathos.research.operator_algebra import _key
+        for dimension in (1,2,3):
+            for degree in (0,1,4):
+                monomials=sorted((m for m in product(range(degree+1),repeat=dimension)
+                                  if sum(m)<=degree),key=_key)
+                ranks=[leading_rank({m:Fraction(1)},dimension,degree) for m in monomials]
+                self.assertEqual(ranks,sorted(set(ranks)))
+                self.assertTrue(all(r>0 for r in ranks))
+                self.assertEqual(leading_rank({},dimension,degree),0)
+        with self.assertRaises(ValueError):
+            leading_rank({(3,):Fraction(1)},1,2)
+
+    def test_portable_trace_and_tampering(self):
+        import copy
+        import json
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research,reduce_operator
+        from mathos.research.operator_trace import build_trace,verify_trace
+        from mathos.research.persistent_operator_reduction import PersistentOperatorReduction
+        m=TheoremMemory(":memory:")
+        try:
+            p=signed_polynomial(2,[([1,0],1),([0,1],-1)])
+            research=OperatorAlgebraResearch(m,p)
+            research.advance(work_cap=100000,check_cap=0,mode="discover")
+            c=certificate_from_research(research)
+            for op in ([[[2,0],"1","2"]],[[[1,0],"1","3"]],[]):
+                denied=build_trace(p,c,op,work_cap=0)
+                self.assertEqual(denied["status"],"deferred")
+                report=build_trace(p,c,op,work_cap=100000)
+                self.assertEqual(report["status"],"symbolic_trace_checked",report)
+                trace=json.loads(json.dumps(report["trace"]))
+                self.assertTrue(verify_trace(p,c,op,trace))
+                self.assertEqual(trace["witness"],reduce_operator(p,c,op))
+                persistent=PersistentOperatorReduction(m,p,c,op)
+                result=persistent.advance(work_cap=100000,check_cap=0)
+                self.assertEqual(result["witness"],trace["witness"])
+                self.assertEqual(result["steps"],report["steps"])
+                self.assertLessEqual(report["steps"],int(report["initial_rank_hex"],16))
+                forged=copy.deepcopy(trace)
+                forged["states"].insert(1,copy.deepcopy(forged["states"][0]))
+                self.assertFalse(verify_trace(p,c,op,forged))
+                forged=copy.deepcopy(trace)
+                forged["witness"]["member"]=not forged["witness"]["member"]
+                self.assertFalse(verify_trace(p,c,op,forged))
+                forged=copy.deepcopy(trace)
+                forged["problem"]="other"
+                self.assertFalse(verify_trace(p,c,op,forged))
+                if len(trace["states"])>2:
+                    forged=copy.deepcopy(trace)
+                    del forged["states"][1]
+                    self.assertFalse(verify_trace(p,c,op,forged))
+            self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+        finally:
+            m.close()
+
+
 if __name__=="__main__":
     unittest.main()
