@@ -453,6 +453,24 @@ stored counts. No heartbeat, remote alerts, automatic remediation, proofs,
 external service or spending. See docs/portfolio/OPERATIONS_MONITOR.md.
 
 
+## Integration cycle XIX — release governance observation
+
+Main 5f08d7ca6e317cac52d9b98fb37e91e31003123a unprotected, rulesets empty. #564 13/13 reported successful
+CI, faculty 46562958754, no submitted reviews, draft. #563 separate.
+Exact-main six push successes; only TOPO-406 and TECT evidence of five
+required checks present. Mathlib, competitive, proof-analysis and faculty
+exact-main missing. Add separate read-only fixed-scope governance audit,
+source/merge ancestry, exact-main evidence, pre-merge separate-account
+review coverage and main stability/protection observations. No independent
+acceptance or deployment authorization inferred, no original gate change.
+See docs/portfolio/RELEASE_GOVERNANCE.md for proposed protection and bounded
+operator-approved manual verification; no dispatch, broader automatic
+triggers, settings mutation, provisioning or spend authorized.
+
+Cycle XX checkpoint: #564 merged into main 543edd02a4a94a148ab07ec787a16c1d33fe2c23; preserve both
+roadmap entries. Prior #566 head had 15/16 reported successful CI runs;
+fresh reconciled-head CI required. No independent acceptance inferred.
+
 ## Integration cycle XX — account lifecycle candidate
 
 Main 543edd02a4a94a148ab07ec787a16c1d33fe2c23 includes #564 (13/13 source CI passed). #566 had 15/16
