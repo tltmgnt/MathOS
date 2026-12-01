@@ -203,6 +203,18 @@
           "reference": "docs/portfolio/FOCUSED_DYNAMICS_REPLAY.md",
           "source_sha": "97e0297ec466bca4d2d24bfa5c0a672137807e2a",
           "scope": "Local isolated execution evidence and focused kernel CI scope; no kernel result or acceptance promotion."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_regression_receipts.py",
+          "source_sha": "0a034cd4416469621d116d04242125a03d5789bc",
+          "scope": "Required named kernel test receipt gate; six isolated regression tests passed, no actual kernel result."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_REGRESSION_RECEIPTS.md",
+          "source_sha": "ef48031eb56c7401d6e84146573092d1eb3a331e",
+          "scope": "Executed isolated controls, synthetic CLI checks and focused workflow limitations."
         }
       ],
       "review": null
@@ -1011,6 +1023,18 @@
           "reference": "docs/portfolio/DETERMINISTIC_REGRESSION.md",
           "source_sha": "c30a36a16cde808cafee7403edbca19c194e6b48",
           "scope": "Documented coverage and reproduction commands."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_regression_receipts.py",
+          "source_sha": "0a034cd4416469621d116d04242125a03d5789bc",
+          "scope": "Required named kernel test receipt gate; six isolated regression tests passed, no actual kernel result."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_REGRESSION_RECEIPTS.md",
+          "source_sha": "ef48031eb56c7401d6e84146573092d1eb3a331e",
+          "scope": "Executed isolated controls, synthetic CLI checks and focused workflow limitations."
         }
       ],
       "review": null
@@ -1100,6 +1124,18 @@
           "reference": "docs/portfolio/FOCUSED_DYNAMICS_REPLAY.md",
           "source_sha": "97e0297ec466bca4d2d24bfa5c0a672137807e2a",
           "scope": "Local isolated execution evidence and focused kernel CI scope; no kernel result or acceptance promotion."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_regression_receipts.py",
+          "source_sha": "0a034cd4416469621d116d04242125a03d5789bc",
+          "scope": "Required named kernel test receipt gate; six isolated regression tests passed, no actual kernel result."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_REGRESSION_RECEIPTS.md",
+          "source_sha": "ef48031eb56c7401d6e84146573092d1eb3a331e",
+          "scope": "Executed isolated controls, synthetic CLI checks and focused workflow limitations."
         }
       ],
       "review": null
@@ -1571,6 +1607,15 @@
       {
         "pr": 687,
         "sha": "4a4895a40259e2fab0d4e4323d40c444248a2e9a",
+        "merged": false,
+        "passed": 0,
+        "total": 13,
+        "failed": [],
+        "pending": 13
+      },
+      {
+        "pr": 688,
+        "sha": "57cf7c9d133713ac488385c99e2e9630802227e9",
         "merged": false,
         "passed": 0,
         "total": 13,
