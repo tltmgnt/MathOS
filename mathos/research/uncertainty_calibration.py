@@ -215,3 +215,26 @@ def pilot():
             ref={"kind":"unresolved"}
         rows.append({"id":ident,"universe":u,"law":c,"reference":ref})
     return freeze(rows)
+
+
+def main(argv=None):
+    import argparse
+    from pathlib import Path
+    p=argparse.ArgumentParser(description=__doc__)
+    sub=p.add_subparsers(dest="command",required=True)
+    sub.add_parser("pilot")
+    score=sub.add_parser("score")
+    score.add_argument("--corpus",type=Path,required=True)
+    score.add_argument("--submission",type=Path,required=True)
+    args=p.parse_args(argv)
+    if args.command=="pilot":
+        result=pilot()
+    else:
+        result=evaluate(json.loads(args.corpus.read_text(encoding="utf-8")),
+                        json.loads(args.submission.read_text(encoding="utf-8")))
+    print(json.dumps(result,indent=2,sort_keys=True))
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
