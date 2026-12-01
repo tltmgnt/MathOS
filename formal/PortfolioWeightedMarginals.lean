@@ -53,7 +53,9 @@ theorem weighted_marginal_union_le {R S : Type}
       induction xs with
       | nil => rfl
       | cons s xs ih =>
-        cases hb : base s <;> simp [total, gainAt, hb, ih]
+        have hz : gainAt (weight s) (base s) false = 0 := by
+          cases base s <;> rfl
+        simp only [total, hz, ih, Nat.zero_add]
     simpa [marginal, coveredBy, total] using Nat.le_of_eq (h scenarios)
   | cons r rs ih =>
     change marginal scenarios weight base
