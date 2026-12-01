@@ -177,6 +177,24 @@
           "reference": "mathos/research/operator_algebra.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/structural_type_inference.py",
+          "source_sha": "42d22305f2a377028949ebf43ac0f0b06a4fa434",
+          "scope": "Scoped simple type inference, polymorphic instantiation, occurs-check unification and typed schema specialization."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_structural_type_inference.py",
+          "source_sha": "b756416055d9401fbb08258340b152db06fce193",
+          "scope": "Positive and negative inference controls, simulated and pinned Lean specialization tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STRUCTURAL_TYPE_INFERENCE.md",
+          "source_sha": "dc580df75ed4d8e7360c5486c3b498a89bf453ca",
+          "scope": "Supported fragment, explicit unsupported cases and assurance boundary."
         }
       ],
       "review": null
