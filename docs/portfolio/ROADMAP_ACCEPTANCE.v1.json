@@ -230,8 +230,39 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Public timestamped preregistration before held-out evaluation, frozen cases, baselines, budgets, metrics and analysis rules.",
-      "acceptance_status": "blocked",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_PLAN.v1.json",
+          "source_sha": "fa168df2e514214d3e455ce90f158d973fa26eea",
+          "scope": "Draft matched pilot protocol; external preregistration not completed."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lab_evaluation.py",
+          "source_sha": "e9ecb2b41ba1f1e2533e3f8f56607c614e42afc0",
+          "scope": "Frozen design and paired experimental outcome reporting implementation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lab_evaluation.py",
+          "source_sha": "5db8fc3f7f417c06e110981fc3a61b77f745dd87",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": ".github/workflows/lab-evaluation-pilot.yml",
+          "source_sha": "a569269bf70af005c46b775d4f3cb774e881f03c",
+          "scope": "Visible pilot artifact workflow; no verified outcomes yet."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_EVALUATION.md",
+          "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
+          "scope": "Reproduction and independent evaluation handoff procedure."
+        }
+      ],
       "review": null
     },
     {
@@ -240,8 +271,39 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Publish complete outcomes including failures, preparation cost, resources, uncertainty and exact artifact hashes for preregistered run.",
-      "acceptance_status": "blocked",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_PLAN.v1.json",
+          "source_sha": "fa168df2e514214d3e455ce90f158d973fa26eea",
+          "scope": "Draft matched pilot protocol; external preregistration not completed."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lab_evaluation.py",
+          "source_sha": "e9ecb2b41ba1f1e2533e3f8f56607c614e42afc0",
+          "scope": "Frozen design and paired experimental outcome reporting implementation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lab_evaluation.py",
+          "source_sha": "5db8fc3f7f417c06e110981fc3a61b77f745dd87",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": ".github/workflows/lab-evaluation-pilot.yml",
+          "source_sha": "a569269bf70af005c46b775d4f3cb774e881f03c",
+          "scope": "Visible pilot artifact workflow; no verified outcomes yet."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_EVALUATION.md",
+          "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
+          "scope": "Reproduction and independent evaluation handoff procedure."
+        }
+      ],
       "review": null
     },
     {
@@ -410,8 +472,39 @@
       "readme_checked": false,
       "category": "evaluation",
       "acceptance": "Versioned intervention logs with conditions, seeds, outcomes, costs and negative findings.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_PLAN.v1.json",
+          "source_sha": "fa168df2e514214d3e455ce90f158d973fa26eea",
+          "scope": "Draft matched pilot protocol; external preregistration not completed."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lab_evaluation.py",
+          "source_sha": "e9ecb2b41ba1f1e2533e3f8f56607c614e42afc0",
+          "scope": "Frozen design and paired experimental outcome reporting implementation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lab_evaluation.py",
+          "source_sha": "5db8fc3f7f417c06e110981fc3a61b77f745dd87",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": ".github/workflows/lab-evaluation-pilot.yml",
+          "source_sha": "a569269bf70af005c46b775d4f3cb774e881f03c",
+          "scope": "Visible pilot artifact workflow; no verified outcomes yet."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_EVALUATION.md",
+          "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
+          "scope": "Reproduction and independent evaluation handoff procedure."
+        }
+      ],
       "review": null
     },
     {
