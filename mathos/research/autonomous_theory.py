@@ -18,7 +18,13 @@ _RULES={
     "lyapunov":"lyapunov_to_strict_stability",
     "discrete_closure":"closure_to_linear_invariant",
     "discrete_bridge":"bridge_to_source_invariant",
+    "strict_stability":"exact_decay_to_differential",
 }
+_TARGETS={"continuous_invariant":"differential_relation",
+          "lyapunov":"strict_stability","discrete_closure":"discrete_invariant",
+          "discrete_bridge":"discrete_invariant","strict_stability":"differential_relation"}
+_RANK={"continuous_invariant":0,"lyapunov":0,"discrete_closure":0,"discrete_bridge":0,
+       "strict_stability":1,"discrete_invariant":1,"differential_relation":2}
 
 
 def problem(roots,*,rates=None,powers=None,evidence="exact",max_jobs=128):
@@ -68,6 +74,11 @@ def _derive(p,j,item):
         return [u.job("discrete_invariant",native["linear_system"])]
     if kind=="discrete_bridge":
         return [u.job("discrete_invariant",inputs["source"])]
+    if kind=="strict_stability" and native["power"]==1 and not native["residual"]:
+        # Equality -Lie_F V=beta V, not just an inequality, gives an
+        # annihilator of the energy observable. Still discover/replay it
+        # through the native differential engine rather than assert it.
+        return [u.job("differential_relation",r.problem(inputs["field"],native["lyapunov"]["polynomial"]))]
     return []
 
 
@@ -159,16 +170,21 @@ class AutonomousTheory:
         return {"status":"premise_checked","policy":"exact","native_result":checked}
 
     def _edge_check(self,parent,rid,child,rule,work_cap,check_cap):
-        j,root=self._job(parent)
-        # The fixed registry only promotes root kinds to non-promoting kinds.
-        if not root or _RULES.get(j["kind"])!=rule:
+        j,_=self._job(parent)
+        target,_=self._job(child)
+        # Strictly increasing kind ranks bound recursive replay and reject cycles,
+        # even if a stored dependency is malformed.
+        if (_RULES.get(j["kind"])!=rule or _TARGETS.get(j["kind"])!=target["kind"]
+                or _RANK[j["kind"]]>=_RANK[target["kind"]]):
             raise ValueError("invalid typed dependency")
+        gate=self._gate(parent,work_cap,check_cap)
+        if gate["status"] not in ("root","premise_checked"):
+            return {"status":"dependency_blocked","premise":gate}
         item=self._candidate(j,rid)
         result=self._evidence(j,item,work_cap,check_cap)
         if result["status"]!="premise_checked":
             return result
         children=_derive(self.problem,j,item)
-        target,_=self._job(child)
         if not any(_json(c)==_json(target) for c in children):
             raise ValueError("derived job mismatch")
         return result
@@ -185,10 +201,13 @@ class AutonomousTheory:
         return self._edge_check(row[0],row[1],jid,row[2],work_cap,check_cap)
 
     def _promote(self,jid,lane,previous,turn,work_cap,check_cap):
-        j,root=self._job(jid)
+        j,_=self._job(jid)
         rule=_RULES.get(j["kind"])
-        if not root or rule is None:
+        if rule is None:
             raise ValueError("invalid promotion lane")
+        gate=self._gate(jid,work_cap,check_cap)
+        if gate["status"] not in ("root","premise_checked"):
+            return {"status":"dependency_blocked","premise":gate}
         # Ensure native tables exist even if a prior discovery was interrupted.
         self._agenda(j)
         row=self.db.execute("""SELECT seq,id,body FROM unified_dynamics_item
@@ -223,7 +242,7 @@ class AutonomousTheory:
                 (seq,self.project,lane,previous))
             if cur.rowcount!=1:
                 raise ValueError("promotion cursor changed")
-        return {"status":"promoted","candidate":rid,"rule":rule,
+        return {"status":"promoted" if children else "no_applicable_rule","candidate":rid,"rule":rule,
                 "children":sorted(ids),"new_jobs":created,"evidence":evidence["policy"]}
 
     def _turn(self):
