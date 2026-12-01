@@ -2549,3 +2549,45 @@ Next: audit dedicated checks; integrate scoped allowances into
 matched allocation runs and record verified receipts, reconcile
 parallel policy and integration branches before new search features.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 042 — Ω-REC-009b2q: governed research session receipts
+
+Main observed at 07361884ef7e9c171a90ade44fe61d1abc4de9a1.
+#588 autonomous recovery passed 7/7 observed workflows and merged
+into its research parent. #604 three-policy allocation passed 6/6
+observed workflows. Actual pinned Lean observation from workflow
+46585256336 job 142429460504, or_comm_forward, two discovery steps:
+sequential/adaptive/Pareto checker calls 13/11/13, charged work
+589/560/590, allocation 2:0/1:1/0:2, no surviving withdrawal route
+in any arm. One short controlled fixture, no efficiency or
+generalization claim. #612 reconciled integration and #613 runtime
+certificates are separate pending tracks. No main mutation.
+
+Stack provisionally on #611 exact head
+6de05bb17c278c0e8ded9a5ee434b7fc1731c5fe; its eight observed workflows
+were queued at audit. New governed_research wrapper uses cumulative
+scopes to reserve separate final-replay checker and work allowances.
+Search, including initial snapshot, cannot borrow final reserve.
+Final replay cannot borrow unused search allowance. All charges
+also consume outer total. Capture exact goal/profile/graph, bounded
+policy parameters, initial/final replayed support maps, exclusion
+reasons, search outcome, new verified roots only when both snapshots
+exist, phase and total usage, and canonical receipt identity.
+No search event alone is proof evidence. A denied final replay
+does not undo earlier checked admissions or certify them in receipt.
+Receipt replay rechecks current entire exact portfolio, rejecting
+identity mismatch and distinguishing stale, empty, unavailable and
+matched checked portfolios. Hash is identity, not authentication of
+historical costs or execution. No separate durable session log;
+caller may retain returned receipt. Synchronous single-writer only.
+No uninstrumented CPU, wall time or direct backend bound.
+
+Three new regression methods: simulated and pinned Lean expansion,
+exact support identity, total accounting, tamper/withdrawal checks;
+simulated zero-reserve and search-deferred/final-replayed cases.
+Fresh CI pending; no local execution or new mathematical theorem.
+Next: audit receipt and resource verification, integrate verified
+allowances and receipt validation into calibration and allocation
+benchmarks, reconcile parallel research branches.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
