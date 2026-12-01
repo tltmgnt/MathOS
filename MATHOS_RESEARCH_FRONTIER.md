@@ -2090,3 +2090,37 @@ Next: inspect new evidence; extend to structurally distinct source-derived
 case families and independently generated proof routes; design bounded
 reacquisition with alternative proof recipes, then reconcile integration.
 Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
+
+
+## Cycle 034 — verified recovery integration and structural-diversity audit
+
+Main a5dde854717b435872732df49b2ef2cba42ebe46 integrates #578 and
+#579 dependency reduction but lacks #581 repair and #583 benchmark.
+The five existing affected file blobs exactly match the pre-repair
+#579 head bc908d5a0c2cb80c08b46f99c87ed4b7921819b8; the benchmark
+files are absent. Restore exact verified #583 and #586 changes on
+current main, preserving all unrelated main content. #586 exact head
+f751864055738299f806c144b055d2e2b414c067 passed all five observed
+workflows, dedicated run 46581275734 and benchmark job 142416163399.
+The new integration candidate requires fresh CI. No main mutation.
+
+Measured frozen policy results from job 142416163399: supplied
+replacement certificates enabled both policies to recover on the
+calibration case and both separate evaluation instances. Calibration
+all/delete checker calls 228/286; frozen choice all. Evaluation
+all/delete recovery successes 2/2, checker calls 468/584,
+charged work 11083/11350, preserved leaves 0/2.
+Retrospective best all under the declared lexicographic ranking;
+recovery shortfall zero. These are same-scaffold instances with
+supplied alternative certificates, not autonomous recovery or
+independent corpus generalization. No speedup claim.
+
+#588 autonomous arithmetic alternatives still lacked completed
+dedicated verification at initial audit. Parallel #582 selective
+repair and #585/#587 proof portfolio and resilience work overlap
+the next frontier. Do not duplicate or blindly merge these branches;
+review exact interfaces and integrate after verification. No new
+theorem candidate or new discovery implementation in this integration
+cycle. Next: audit autonomous recovery and portfolio observations,
+then structurally diverse bounded theorem-schema alternatives.
+Direct Tab 2 receipt unconfirmed; no novelty or Millennium claim.
