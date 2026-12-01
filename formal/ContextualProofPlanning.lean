@@ -543,7 +543,8 @@ theorem portfolio_withdrawal_duality {α : Type}
   classical
   constructor
   · intro blocked p hp hs
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     apply blocked
     refine ⟨p, hp, ?_⟩
     intro a ha
