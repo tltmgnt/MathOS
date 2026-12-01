@@ -26,6 +26,10 @@ on:
       - 'tests/test_autonomous_theory.py'
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
+      - 'mathos/proof_analysis/research_cost.py'
+      - 'mathos/memory/theorem_memory.py'
+      - 'mathos/research/bounded_dynamics_evaluation.py'
+      - 'tests/test_bounded_dynamics_evaluation.py'
       - '.github/workflows/polynomial-conservation.yml'
   workflow_dispatch:
 permissions:
@@ -33,10 +37,11 @@ permissions:
 jobs:
   invariants:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -62,3 +67,8 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_unified_dynamics.py' -v
 
       - run: python -m unittest discover -s tests -p 'test_autonomous_theory.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_bounded_dynamics_evaluation.py' -v
+      - name: Record exact checkout identity
+        if: always()
+        run: git rev-parse HEAD
