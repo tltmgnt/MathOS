@@ -124,6 +124,60 @@ def smtlib(system):
     return "\n".join(lines+["(check-sat)"])+"\n"
 
 
+
+def z3_candidate(system,*,timeout_ms):
+    """Optional exact Z3 producer; its output is untrusted candidate data.
+
+    For an infeasible primal, ask a second solver for nonnegative
+    multipliers with A^T*y=0 and b^T*y<=-1. The negative bound is a
+    normalization of the Farkas certificate, not an extra primal assumption.
+    Timeout is per solver call, not a total wall-clock or memory ceiling.
+    """
+    if type(timeout_ms) is not int or timeout_ms<=0:
+        raise ValueError("positive solver timeout required")
+    n,rows=_read(system)
+    try:
+        import z3
+    except ImportError:
+        return {"status":"unavailable","decision":"unknown","reason":"z3_missing"}
+    def number(q):
+        return z3.RealVal(str(q))
+    def dot(a,x):
+        return z3.Sum([number(c)*v for c,v in zip(a,x)]) if a else z3.RealVal(0)
+    def exact(model,variables):
+        values=[]
+        for v in variables:
+            value=model.eval(v,model_completion=True)
+            if not z3.is_rational_value(value):
+                raise ValueError("nonrational external model")
+            values.append(str(Fraction(value.numerator_as_long(),value.denominator_as_long())))
+        return values
+    try:
+        primal=z3.Solver()
+        primal.set(timeout=timeout_ms)
+        x=[z3.Real(f"x{i}") for i in range(n)]
+        primal.add(*[dot(a,x)<=number(b) for a,b in rows])
+        status=primal.check()
+        if status==z3.sat:
+            item=certificate(system,"sat",exact(primal.model(),x))
+        elif status==z3.unsat:
+            dual=z3.Solver()
+            dual.set(timeout=timeout_ms)
+            y=[z3.Real(f"y{i}") for i in range(len(rows))]
+            dual.add(*[v>=0 for v in y])
+            dual.add(*[dot([a[j] for a,b in rows],y)==0 for j in range(n)])
+            dual.add(dot([b for a,b in rows],y)<=-1)
+            if dual.check()!=z3.sat:
+                return {"status":"unresolved","decision":"unknown","reason":"no_exact_dual"}
+            item=certificate(system,"unsat",exact(dual.model(),y))
+        else:
+            return {"status":"unresolved","decision":"unknown","reason":"solver_unknown"}
+        return {"status":"candidate","decision":item["decision"],"certificate":item,
+                "solver":"z3","solver_version":z3.get_version_string()}
+    except (ValueError,ArithmeticError,z3.Z3Exception) as exc:
+        return {"status":"unresolved","decision":"unknown","reason":type(exc).__name__}
+
+
 def _graph(system,item):
     from mathos.research.rational_operator_trace import _RationalGraph
     decision=_check(system,item)
@@ -189,9 +243,17 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("system",type=Path)
     p.add_argument("--certificate",type=Path)
+    p.add_argument("--z3-timeout-ms",type=int,help="produce and independently replay an exact Z3 candidate")
     p.add_argument("--work-cap",type=int,default=100000)
     args=p.parse_args(argv)
     system=json.loads(args.system.read_text(encoding="utf-8"))
+    if args.z3_timeout_ms is not None:
+        if args.certificate is not None:
+            p.error("choose certificate replay or Z3 production")
+        candidate=z3_candidate(system,timeout_ms=args.z3_timeout_ms)
+        result=verify(system,candidate["certificate"],work_cap=args.work_cap) if candidate["status"]=="candidate" else None
+        print(json.dumps({"candidate":candidate,"replay":result},indent=2,sort_keys=True))
+        return int(result is None or result["status"]!="certificate_checked")
     if args.certificate is None:
         print(smtlib(system),end="")
         return 0
