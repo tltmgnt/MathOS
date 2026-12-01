@@ -277,6 +277,24 @@
           "reference": "docs/portfolio/EXTERNAL_LINEAR_CERTIFICATES.md",
           "source_sha": "c4f956b0fab0f963b30eea788534f0fb5261b4df",
           "scope": "Solver exchange and independent replay procedure, exact scope and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/distributed_linear_discovery.py",
+          "source_sha": "9850dd5f4ad2f6f0d9bde83ea15d23b5ddd38780",
+          "scope": "Portable authenticated linear discovery leases, staging, central exact verification, restart and withdrawal."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_distributed_linear_discovery.py",
+          "source_sha": "68ba4925226a25e74fc3cb23271fc3d1157015ab",
+          "scope": "Local multi-worker lifecycle and optional real Z3 controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DISTRIBUTED_LINEAR_DISCOVERY.md",
+          "source_sha": "acb752f79855874c586b21d4231e93892c531dd3",
+          "scope": "Operational exchange procedure and explicit trust, transport and deployment limitations."
         }
       ],
       "review": null
