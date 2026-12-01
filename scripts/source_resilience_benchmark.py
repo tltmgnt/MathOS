@@ -28,11 +28,15 @@ from scripts.contextual_strategy_evaluation import binary
 ARMS = ("first_proof", "resilience_expansion")
 THREE_ARMS = ARMS + ("multistep_expansion",)
 ALLOCATION_ARMS = ("sequential_allocation", "adaptive_allocation")
+PARETO_ARMS = ALLOCATION_ARMS + ("pareto_allocation",)
 
 
 def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeout=30,
-            missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False):
+            missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False,
+            pareto_comparison=False):
     if (type(missing_antecedent) is not bool or type(allocation_comparison) is not bool
+            or type(pareto_comparison) is not bool
+            or (pareto_comparison and not allocation_comparison)
             or (allocation_comparison and not missing_antecedent) or any(type(x) is not int or x < 1 for x in
             (check_cap, work_cap, max_expansions, max_discovery_steps))):
         raise ValueError("positive benchmark bounds required")
@@ -77,7 +81,7 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
         if allocation_comparison:
             manifest["competing_antecedents"] = competing
         runs = []
-        arms = (ALLOCATION_ARMS if allocation_comparison else
+        arms = (PARETO_ARMS if pareto_comparison else ALLOCATION_ARMS if allocation_comparison else
                 THREE_ARMS if missing_antecedent else ARMS)
         for arm in arms:
             clone = TheoremMemory(":memory:", lean=mem.lean, timeout=mem.timeout)
@@ -107,9 +111,10 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
                                 for _ in range(max_expansions):
                                     event = (expand_proof_portfolio_multistep(
                                         local, max_discovery_steps=max_discovery_steps,
-                                        allocation_policy=("adaptive" if arm == "adaptive_allocation"
+                                        allocation_policy=("pareto" if arm == "pareto_allocation" else
+                                                           "adaptive" if arm == "adaptive_allocation"
                                                            else "sequential"))
-                                        if arm in ("multistep_expansion", *ALLOCATION_ARMS) else
+                                        if arm in ("multistep_expansion", *PARETO_ARMS) else
                                         expand_proof_portfolio(local))
                                     events.append(event)
                                     if event["status"] not in ("portfolio_expanded", "antecedent_step_limit"):
@@ -151,22 +156,24 @@ def measure(name, *, check_cap=512, work_cap=5_000_000, max_expansions=2, timeou
 
 
 def run(*, cases=CASES, check_cap=512, work_cap=5_000_000, max_expansions=2, timeout=30,
-        missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False):
+        missing_antecedent=False, max_discovery_steps=8, allocation_comparison=False,
+            pareto_comparison=False):
     if not cases or len(set(cases)) != len(cases) or any(c not in CASES for c in cases):
         raise ValueError("invalid benchmark cases")
     results = [measure(c, check_cap=check_cap, work_cap=work_cap,
                        max_expansions=max_expansions, timeout=timeout,
                        missing_antecedent=missing_antecedent,
                        max_discovery_steps=max_discovery_steps,
-                       allocation_comparison=allocation_comparison) for c in cases]
-    return {"schema": ("mathos.source-resilience-benchmark/v3" if allocation_comparison else
+                       allocation_comparison=allocation_comparison, pareto_comparison=pareto_comparison) for c in cases]
+    return {"schema": ("mathos.source-resilience-benchmark/v4" if pareto_comparison else
+                       "mathos.source-resilience-benchmark/v3" if allocation_comparison else
                        "mathos.source-resilience-benchmark/v2" if missing_antecedent else
                        "mathos.source-resilience-benchmark/v1"), "upstream_commit": UPSTREAM,
             "corpus": "authored_closed_instances_with_authored_implication_support",
             "check_cap": check_cap, "work_cap": work_cap, "max_expansions": max_expansions,
             "per_check_timeout": timeout, "cases": results,
             "missing_antecedent": missing_antecedent, "max_discovery_steps": max_discovery_steps,
-            "allocation_comparison": allocation_comparison,
+            "allocation_comparison": allocation_comparison, "pareto_comparison": pareto_comparison,
             "generalization_certification": "NOT_CERTIFIED"}
 
 
@@ -179,11 +186,13 @@ def main():
     parser.add_argument("--missing-antecedent", action="store_true")
     parser.add_argument("--max-discovery-steps", type=int, default=8)
     parser.add_argument("--allocation-comparison", action="store_true")
+    parser.add_argument("--pareto-comparison", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(cases=tuple(args.case or CASES), check_cap=args.check_cap,
                          work_cap=args.work_cap, max_expansions=args.max_expansions,
-                         missing_antecedent=args.missing_antecedent or args.allocation_comparison,
-                         allocation_comparison=args.allocation_comparison,
+                         missing_antecedent=args.missing_antecedent or args.allocation_comparison or args.pareto_comparison,
+                         allocation_comparison=args.allocation_comparison or args.pareto_comparison,
+                         pareto_comparison=args.pareto_comparison,
                          max_discovery_steps=args.max_discovery_steps),
                      sort_keys=True))
 
