@@ -1,0 +1,17 @@
+{
+  "schema": "assurance-ci-observation/v1",
+  "scope": "Exact PR-head repository CI observation; not independent kernel execution or attestation",
+  "pr_head": "07e0816cdc7383854c73f81eeea0274d5c7cd73c",
+  "observed_main": "543edd02a4a94a148ab07ec787a16c1d33fe2c23",
+  "run_id": 46561855898,
+  "job_id": 142351030012,
+  "test_blob": "a46d88c9a7eee0a0976740c99ca70a323de2e454",
+  "observed_lines": [
+    "2026-12-01T02:33:01.0970797Z ##[group]Run python -m unittest discover -s tests -p 'test_project_worker_roundtrip.py' -v",
+    "2026-12-01T02:33:01.0971458Z \u001b[36;1mpython -m unittest discover -s tests -p 'test_project_worker_roundtrip.py' -v\u001b[0m",
+    "2026-12-01T02:33:01.1006619Z   MATHOS_TEST_LEAN: 1",
+    "2026-12-01T02:33:05.2226769Z test_project_roundtrip_and_quarantine (test_project_worker_roundtrip.ProjectRoundTrip.test_project_roundtrip_and_quarantine) ... ok",
+    "2026-12-01T02:33:05.2259349Z Ran 1 test in 3.673s",
+    "2026-12-01T02:33:05.2259596Z OK"
+  ]
+}
