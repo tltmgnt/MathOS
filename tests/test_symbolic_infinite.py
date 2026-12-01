@@ -113,5 +113,100 @@ class SymbolicInfiniteTests(unittest.TestCase):
             m.close()
 
 
+
+class AlgebraicDiscoveryTests(unittest.TestCase):
+    def test_discover_identity_and_transport(self):
+        from mathos.research.algebraic_discovery import identity_candidates, analogy_graph, CARRIERS
+        from mathos.memory.mathlib_adapter import contract
+        self.assertIn((4, 7), list(identity_candidates(DISTRIBUTIVE)))
+        self.assertNotIn((4, 5), list(identity_candidates(DISTRIBUTIVE)))
+        goals = []
+        for carrier in CARRIERS:
+            graph = analogy_graph(DISTRIBUTIVE, 4, 7, carrier)
+            goal = contract(graph)
+            self.assertIn("«" + carrier + "»", goal["goal"])
+            goals.append(goal["id"])
+        self.assertEqual(len(set(goals)), len(CARRIERS))
+        with self.assertRaises(ValueError):
+            analogy_graph(DISTRIBUTIVE, 4, 7, "Matrix")
+
+    def test_construct_closed_form_without_candidate(self):
+        from mathos.research.algebraic_discovery import synthesize_summation
+        # Supply only the summand, not q(n).
+        odd = universe(1,var(0),num(2),num(1),mul(1,0),add(3,2))
+        triangular = universe(1,var(0),num(1),add(0,1))
+        for u,p,scale,coefficients in ((odd,4,1,[[2,"1"]]),
+                                      (triangular,2,2,[[1,"1"],[2,"1"]])):
+            proposal = synthesize_summation(u,p)
+            self.assertEqual(proposal["status"],"conjecture")
+            self.assertEqual(proposal["scale"],scale)
+            self.assertEqual(proposal["coefficients"],coefficients)
+            extended,q = proposal["universe"],proposal["closed_form"]
+            self.assertTrue(verify_summation(extended,p,q,scale,proposal["certificate"]))
+            for n in range(15):
+                self.assertEqual(nat.values(extended,[n])[q],
+                                 scale*sum(nat.values(u,[i])[p] for i in range(n)))
+        # Sum i requires a negative coefficient in the monomial basis.
+        signed = synthesize_summation(universe(1,var(0)),0)
+        self.assertEqual(signed["status"],"unsupported_signed_coefficients")
+        self.assertEqual(signed["scale"],2)
+        self.assertEqual(signed["coefficients"],[[1,"-1"],[2,"1"]])
+        from mathos.proof_analysis.research_cost import limit_discovery_cost
+        from mathos.proof_analysis.tga_engine import ResourceLimitError
+        with limit_discovery_cost(work_cap=1,check_cap=0):
+            with self.assertRaises(ResourceLimitError):
+                synthesize_summation(odd,4)
+
+    def _verification(self, memory):
+        from mathos.research.algebraic_discovery import (
+            CARRIERS, verify_analogy, synthesize_summation, verify_generated_sum,
+        )
+        self.assertEqual(verify_analogy(memory,DISTRIBUTIVE,4,5,"Nat",
+                         work_cap=10000,check_cap=10)["status"],"not_polynomial_identity")
+        self.assertEqual(verify_analogy(memory,DISTRIBUTIVE,4,7,"Nat",
+                         work_cap=1,check_cap=10)["status"],"deferred")
+        self.assertEqual(memory.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+        proofs = []
+        for carrier in CARRIERS:
+            r = verify_analogy(memory,DISTRIBUTIVE,4,7,carrier,
+                               work_cap=10000,check_cap=2)
+            self.assertEqual(r["status"],"kernel_checked",r)
+            self.assertEqual(r["usage"]["checker_calls"],2)
+            self.assertEqual(memory.replay(r["proof"])["record"]["dependencies"],[])
+            proofs.append(r["proof"])
+        self.assertEqual(len(set(proofs)),len(CARRIERS))
+        u = universe(1,var(0),num(2),num(1),mul(1,0),add(3,2))
+        candidate = synthesize_summation(u,4)
+        result = verify_generated_sum(memory,candidate,work_cap=10000,check_cap=2)
+        self.assertEqual(result["status"],"kernel_checked",result)
+        self.assertEqual(memory.replay(result["proof"])["record"]["recipe"]["strategy"],
+                         "nat_sum_induction")
+        candidate["certificate"]["base"]="1"
+        before=memory.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0]
+        with self.assertRaises(ValueError):
+            verify_generated_sum(memory,candidate,work_cap=10000,check_cap=2)
+        self.assertEqual(memory.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],before)
+
+    def test_simulated_independent_carrier_replay(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        m=TheoremMemory(":memory:",mathlib_root="/simulated")
+        try:
+            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+                self._verification(m)
+        finally:
+            m.close()
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_independent_carrier_replay(self):
+        m=TheoremMemory(":memory:",mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"],timeout=60)
+        try:
+            self._verification(m)
+        finally:
+            m.close()
+
+
 if __name__=="__main__":
     unittest.main()
