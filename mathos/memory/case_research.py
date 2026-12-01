@@ -502,7 +502,7 @@ class CaseResearch:
             graph = json.loads(raw)
             budget.tick(len(graph["nodes"]))
             if self._obligation_key(graph) != leaf or status not in (
-                    "active", "unresolved", "deferred", "checked"):
+                    "active", "unresolved", "deferred", "withdrawn", "checked"):
                 raise ValueError("invalid acquisition row")
             if status == "checked":
                 _id(proof)
@@ -659,7 +659,7 @@ class CaseResearch:
             return self._refinement_event("deferred", reason="acquisition_or_replay_unusable")
 
     def retry_obligation(self, obligation):
-        """Refresh an exhausted/deferred closed-goal agenda, preserving case tree.
+        """Refresh an exhausted/deferred/withdrawn closed-goal agenda, preserving case tree.
 
         Discovery agendas are shared by exact closed goal in this database.
         Refresh resets that goal's discovery search, not theorem records.
@@ -668,8 +668,8 @@ class CaseResearch:
         row = self.db.execute("SELECT graph,status FROM case_research_acquisition "
                               "WHERE project=? AND obligation=?",
                               (self.project, obligation)).fetchone()
-        if row is None or row[1] not in ("unresolved", "deferred"):
-            raise ValueError("only unresolved or deferred acquisitions are retryable")
+        if row is None or row[1] not in ("unresolved", "deferred", "withdrawn"):
+            raise ValueError("only unresolved, deferred or withdrawn acquisitions are retryable")
         graph = json.loads(row[0])
         if self._obligation_key(graph) != obligation:
             raise ValueError("invalid acquisition identity")
@@ -678,6 +678,183 @@ class CaseResearch:
             self.db.execute("UPDATE case_research_acquisition SET status='active',proof=NULL "
                             "WHERE project=? AND obligation=?", (self.project, obligation))
         return self._refinement_event("acquisition_retried", obligation=obligation)
+
+    def _withdrawn(self, rid, budget):
+        """Positive quarantine reachability via validated immutable recipes.
+
+        Missing/corrupt records are not evidence of withdrawal. The index is
+        not an authority; load and validate each non-quarantined record.
+        """
+        pending, seen = [rid], set()
+        while pending:
+            budget.tick()
+            current = pending.pop()
+            if current in seen:
+                continue
+            _id(current)
+            seen.add(current)
+            if len(seen) > budget.limits.max_nodes:
+                raise ResourceLimitError("repair dependency limit exceeded")
+            if self.db.execute("SELECT 1 FROM theorem_quarantine WHERE id=?",
+                               (current,)).fetchone():
+                return True
+            body = self.memory._load(current)
+            budget.tick(len(body["dependencies"]))
+            pending.extend(body["dependencies"])
+        return False
+
+    def repair_checkpoint(self, *, limits=None, max_replays=1000):
+        """Atomically reopen positively withdrawn proof obligations.
+
+        All retained proof pointers are freshly checked. Unavailable kernel,
+        malformed records, resource exhaustion and immutable input withdrawal
+        defer the entire repair; none is treated as a mathematical refutation.
+        If a major is withdrawn its dependent scoped subtree is discarded.
+        Other subtrees survive with their exact original proof pointers.
+        """
+        self._idle()
+        if type(max_replays) is not int or max_replays < 1:
+            raise ValueError("max_replays must be positive")
+        budget = Budget(Limits() if limits is None else limits)
+        state = self._state()
+        previous = _digest(state)
+        tree = state["nodes"]
+        try:
+            _, root = self._root(budget, max_replays)
+            contexts = self._contexts(state, root, budget)
+            rows = self.db.execute(
+                "SELECT obligation,graph,status,proof FROM case_research_acquisition "
+                "WHERE project=? ORDER BY obligation LIMIT ?",
+                (self.project, max_replays + 1)).fetchall()
+            checks = len(self.records) + len(rows) + sum(
+                int("major" in n) + int(n["status"] == "checked")
+                for n in tree.values()) + int(state["final"] is not None)
+            if checks > max_replays:
+                raise ResourceLimitError("repair replay limit exceeded")
+
+            def usable(ctx, graph, rid):
+                budget.tick()
+                if self._withdrawn(rid, budget):
+                    return False
+                ctx._checked(rid, graph)
+                return True
+
+            invalid_acquisitions = []
+            for leaf, raw, status, proof in rows:
+                graph = json.loads(raw)
+                budget.tick(len(graph["nodes"]))
+                if self._obligation_key(graph) != leaf or status not in (
+                        "active", "unresolved", "deferred", "withdrawn", "checked"):
+                    raise ValueError("invalid repair acquisition row")
+                if status == "checked":
+                    if not usable(self.context, graph, proof):
+                        invalid_acquisitions.append(leaf)
+                elif proof is not None:
+                    raise ValueError("unchecked acquisition has proof pointer")
+
+            invalid_majors, invalid_proofs = set(), set()
+            for path, node in sorted(tree.items()):
+                ctx, _ = contexts[path]
+                if "major" in node:
+                    major = ContextualDiscovery(self.memory, ctx._hypotheses,
+                                                node["major"], profile=ctx.profile)
+                    if not usable(major, major._conditional, node["major_proof"]):
+                        invalid_majors.add(path)
+                if node["status"] == "checked" and not usable(
+                        ctx, ctx._conditional, node["proof"]):
+                    invalid_proofs.add(path)
+
+            final_invalid = state["final"] is not None and not usable(
+                self.context, self.context._conditional, state["final"])
+            reopened, discarded = [], []
+            # Top-down: a withdrawn major changes the justified case split.
+            # Descendant scopes are not reused under a different major.
+            for path in sorted(invalid_majors, key=lambda p: (len(p), p)):
+                if path not in tree:
+                    continue
+                for child in list(tree):
+                    budget.tick()
+                    if child != path and child.startswith(path):
+                        discarded.append(child)
+                        del tree[child]
+                tree[path] = {"status": "pending"}
+                reopened.append(path)
+            # Bottom-up: remove stale joins while retaining checked siblings.
+            for path in sorted(tree, key=lambda p: (-len(p), p)):
+                budget.tick()
+                node = tree[path]
+                if node["status"] != "checked":
+                    continue
+                split = "major" in node
+                if path in invalid_proofs or (split and any(
+                        tree[path+s]["status"] != "checked" for s in ("L", "R"))):
+                    node.pop("proof")
+                    node["status"] = "split" if split else "unresolved"
+                    reopened.append(path)
+            cleared_final = state["final"] is not None and (
+                final_invalid or tree[""]["status"] != "checked")
+            if cleared_final:
+                state["final"] = None
+            event = {"project": self.project, "goal": self.context.goal_id,
+                     "status": "checkpoint_repaired", "reopened": sorted(reopened),
+                     "discarded": sorted(discarded), "withdrawn_acquisitions": invalid_acquisitions,
+                     "cleared_final": cleared_final,
+                     "preserved_checked": sorted(p for p, n in tree.items()
+                                                 if n["status"] == "checked"),
+                     "work_units": budget.work}
+            if not (reopened or discarded or invalid_acquisitions or cleared_final):
+                return {**event, "status": "checkpoint_clean"}
+            with self.db:
+                cur = self.db.execute("UPDATE case_research_project SET checkpoint=?,checksum=? "
+                                      "WHERE id=? AND checksum=?",
+                                      (_json(state), _digest(state), self.project, previous))
+                if cur.rowcount != 1:
+                    raise ValueError("case checkpoint changed concurrently")
+                for leaf in invalid_acquisitions:
+                    self.db.execute("UPDATE case_research_acquisition SET status='withdrawn',proof=NULL "
+                                    "WHERE project=? AND obligation=?", (self.project, leaf))
+                self.db.execute("INSERT INTO case_research_attempt(project,detail) VALUES(?,?)",
+                                (self.project, _json(event)))
+            return event
+        except ResourceLimitError:
+            return self._refinement_event("deferred", reason="repair_resource_limit")
+        except (ValueError, ReplayFailure):
+            return self._refinement_event("deferred", reason="repair_replay_unusable")
+
+    def step_recover(self, *, limits=None, max_replays=1000, max_diagnostics=32,
+                     dependency_policy="delete", max_dependency_trials=16):
+        """Repair first; otherwise retry one relevant withdrawn acquisition or refine.
+
+        No automatic retry of merely exhausted/deferred discovery. A directly
+        quarantined deterministic recipe may need an alternative supplied by
+        the caller. Immutable project input IDs cannot be changed in place.
+        """
+        if type(max_diagnostics) is not int or max_diagnostics < 1:
+            raise ValueError("max_diagnostics must be positive")
+        if dependency_policy not in ("all", "delete"):
+            raise ValueError("unknown case dependency policy")
+        if type(max_dependency_trials) is not int or max_dependency_trials < 0:
+            raise ValueError("dependency trial cap must be nonnegative")
+        repair = self.repair_checkpoint(limits=limits, max_replays=max_replays)
+        if repair["status"] != "checkpoint_clean":
+            return repair
+        state = self._state()
+        if state["final"] is None and state["nodes"][""]["status"] != "checked":
+            try:
+                report = self.refinement_snapshot(limits=limits, max_replays=max_replays,
+                                                  max_diagnostics=max_diagnostics)
+                for impact in report["obligation_impacts"]:
+                    leaf = impact["obligation"]
+                    if report["acquisition_statuses"].get(leaf) == "withdrawn":
+                        return self.retry_obligation(leaf)
+            except ResourceLimitError:
+                return self._refinement_event("deferred", reason="repair_snapshot_limit")
+            except (ValueError, ReplayFailure):
+                return self._refinement_event("deferred", reason="repair_snapshot_unusable")
+        return self.step_refine(limits=limits, max_replays=max_replays,
+                                max_diagnostics=max_diagnostics,
+                                dependency_policy=dependency_policy,
+                                max_dependency_trials=max_dependency_trials)
 
     def gap_snapshot(self,path="",*,limits=None,max_replays=1000):
         """Read-only diagnostics for one exact scoped node, not proof evidence."""
