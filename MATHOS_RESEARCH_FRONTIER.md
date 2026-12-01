@@ -3479,3 +3479,38 @@ the indexed engine. No distributed execution; SQLite row/serialization,
 anti-unification, rendering and kernel runtime are not fully metered.
 Checkpoint hashes are not authentication. No novelty, performance or
 Millennium Problem claim.
+
+## Cycle 055 — heterogeneous symbolic abstraction and operation congruence
+
+Stack on provisional #638 head d57c570a8c2a77dfb475a17486894412e95fc1de.
+Initial audit #637 reported 6/9 successful workflows, and #638 had
+six running or queued workflows. No direct main mutation.
+
+Opt-in abstraction="symbolic" extends AutonomousLemmaResearch with
+sort-aware anti-unification of closed binder-free expressions. Repeated
+disagreements may be compound terms and may have heterogeneous sorts.
+Reviewed syntactic signatures propose Nat, Bool, Int or Prop domains;
+unknown or incompatible sorts decline. This is not general type
+inference. Legacy numeric project identity and generation remain intact.
+
+Recognize reachable saturated Nat.succ, Nat.add, Nat.mul, Int.add and
+Int.mul applications; propose equality preservation in each argument
+with all other arguments held fixed. Scoped proof synthesis uses typed
+local witnesses, an explicit equality premise and a lambda with
+congrArg. Every generated obligation is independently checked and
+replayed; learned facts enter memory only through existing admission
+and dependency contracts. Generalizations and conjectures are not
+theorems merely because their example records were verified.
+
+Regression tests cover heterogeneous Nat/Bool holes, compound Nat
+disagreements, incompatible sorts, separate opt-in project identity,
+independent operation-congruence proof jobs, restart and exact replay.
+Simulated and pinned Lean cases added to existing suite; CI source
+triggers extended. No local execution; fresh CI required.
+
+Limits: binder-free example anti-unification, reviewed monomorphic
+signatures, congruence rather than arbitrary algebraic invariants.
+No inferred induction invariant, semantic retrieval, cross-domain
+analogy, arbitrary abstraction hierarchy or distributed computation.
+Existing finite proof rules and resource-accounting limitations remain.
+No novelty, performance or Millennium Problem claim.

@@ -77,15 +77,21 @@ class AutonomousLemmaResearch:
     may direct a grant to a particular phase. The numeric example horizon
     is frozen on creation; a new epoch includes later examples.
     """
-    def __init__(self, memory, graph, *, profile=INIT_PROFILE, epoch=0):
+    def __init__(self, memory, graph, *, profile=INIT_PROFILE, epoch=0,
+                 abstraction="numeric"):
+        if abstraction not in ("numeric", "symbolic"):
+            raise ValueError("invalid abstraction policy")
+        self.abstraction = abstraction
         if type(epoch) is not int or epoch < 0:
             raise ValueError("invalid lemma epoch")
         self.memory, self.db, self.profile = memory, memory.db, profile
         self.graph = json.loads(json.dumps(graph))
         self.claim = _contract(profile, self.graph)
-        self.project = _digest({"schema": "mathos.autonomous-lemma/v1",
-                                "goal": self.claim["id"], "profile": profile,
-                                "epoch": epoch})
+        identity = {"schema": "mathos.autonomous-lemma/v1",
+                    "goal": self.claim["id"], "profile": profile, "epoch": epoch}
+        if abstraction != "numeric":
+            identity["abstraction"] = abstraction
+        self.project = _digest(identity)
         self._idle()
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS autonomous_lemma_project(
@@ -153,6 +159,9 @@ class AutonomousLemmaResearch:
         if not state["decomposed"]:
             candidates = [(g, {"kind": "conclusion"}) for g in
                           conclusion_lemmas(self.graph, profile=self.profile)]
+            if self.abstraction == "symbolic":
+                from mathos.memory.symbolic_abstraction import operation_invariants
+                candidates.extend(operation_invariants(self.graph, profile=self.profile))
             state["decomposed"] = True
             return candidates
         if state["pairs_done"]:
@@ -172,12 +181,17 @@ class AutonomousLemmaResearch:
         a, left, b, right = row
         try:
             x, y = self.memory._load(left), self.memory._load(right)
-            candidate = numeric_conjecture(x["graph"], y["graph"], profile=self.profile)
+            if self.abstraction == "symbolic":
+                from mathos.memory.symbolic_abstraction import symbolic_conjecture
+                candidate = symbolic_conjecture(x["graph"], y["graph"], profile=self.profile)
+            else:
+                candidate = numeric_conjecture(x["graph"], y["graph"], profile=self.profile)
         except ValueError:
             candidate = None
         state["outer"], state["inner"] = a, b
         return ([] if candidate is None else
-                [(candidate, {"kind": "numeric_anti_unification", "examples": [left, right]})])
+                [(candidate, {"kind": self.abstraction + "_anti_unification",
+                              "examples": [left, right]})])
 
     def _job(self):
         row = self.db.execute(
