@@ -570,5 +570,108 @@ class ScopedProofFrontierTests(unittest.TestCase):
             mem.close()
 
 
+
+class IndexedTheoremDiscoveryTests(unittest.TestCase):
+    def _positive(self, n):
+        # 0 < Nat.succ n, with a proof the scoped rules cannot invent.
+        return graph({"op": "const", "name": "Nat.lt"},
+                     {"op": "nat", "value": 0}, {"op": "nat", "value": n},
+                     {"op": "const", "name": "Nat.succ"},
+                     {"op": "app", "fn": 3, "args": [2]},
+                     {"op": "app", "fn": 0, "args": [1, 4]})
+
+    def _admit_positive(self, memory, n):
+        proof = graph({"op": "const", "name": "Nat.zero_lt_succ"},
+                      {"op": "nat", "value": n},
+                      {"op": "app", "fn": 0, "args": [1]})
+        return memory.admit(self._positive(n), {"kind": "term", "term": proof})
+
+    def _lifecycle(self):
+        from mathos.memory.indexed_discovery import IndexedProofResearch
+        from mathos.memory.theorem_memory import _append
+        nodes = []
+        left = _append(nodes, self._positive(0))
+        right = _append(nodes, self._positive(1))
+        nodes.append({"op": "and", "left": left, "right": right})
+        goal = {"nodes": nodes, "root": len(nodes)-1}
+        with tempfile.TemporaryDirectory() as directory:
+            db = Path(directory) / "indexed.sqlite"
+            mem = TheoremMemory(db)
+            try:
+                sources = [self._admit_positive(mem, n) for n in (0, 1)]
+                unrelated = graph({"op": "const", "name": "True"})
+                mem.admit(unrelated, {"kind": "term", "term":
+                    graph({"op": "const", "name": "True.intro"})})
+                research = IndexedProofResearch(mem, goal)
+                first = research.advance(work_cap=100000, check_cap=0)
+                self.assertEqual(first["result"]["status"], "deferred", first)
+                self.assertGreater(first["steps"], 0)
+                self.assertGreater(first["frontier"], 0)
+                self.assertEqual(first["retrieved_sources"], 3)
+                self.assertTrue(first["retrieval_exhausted"])
+                self.assertEqual(first["usage"]["checker_calls"], 0)
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 3)
+                saved = research.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = IndexedProofResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                admitted = research.advance(work_cap=100000, check_cap=3)
+                self.assertEqual(admitted["result"]["status"], "deferred", admitted)
+                self.assertIsNotNone(admitted["pending_proof"])
+                saved = research.snapshot()
+            finally:
+                mem.close()
+            mem = TheoremMemory(db)
+            try:
+                research = IndexedProofResearch(mem, goal)
+                self.assertEqual(research.snapshot(), saved)
+                verified = research.advance(work_cap=100000, check_cap=20)
+                self.assertEqual(verified["result"]["status"], "kernel_checked", verified)
+                proof = verified["result"]["proof"]
+                item = mem.replay(proof)
+                self.assertEqual(item["evidence"]["id"], obligation(goal)["id"])
+                self.assertEqual(item["record"]["recipe"]["kind"], "scoped_apply")
+                self.assertEqual(set(item["record"]["dependencies"]), set(sources))
+                self.assertEqual(mem.db.execute(
+                    "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 4)
+                mem.quarantine(sources[0], "withdraw source")
+                with self.assertRaises(ValueError):
+                    mem.replay(proof)
+                self.assertNotEqual(research.advance(work_cap=100000, check_cap=20)
+                                    ["result"]["status"], "kernel_checked")
+            finally:
+                mem.close()
+
+    def test_simulated_indexed_theorem_research(self):
+        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            self._lifecycle()
+
+    @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
+    def test_actual_indexed_theorem_research(self):
+        self._lifecycle()
+
+    def test_frozen_horizon_and_new_epoch(self):
+        from mathos.memory.indexed_discovery import IndexedProofResearch
+        mem = TheoremMemory(":memory:")
+        try:
+            goal = self._positive(0)
+            first = IndexedProofResearch(mem, goal)
+            with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+                self._admit_positive(mem, 0)
+                old = first.advance(work_cap=10000, check_cap=10)
+                self.assertEqual(old["result"]["status"], "unresolved")
+                self.assertEqual(old["retrieved_sources"], 0)
+                fresh = IndexedProofResearch(mem, goal, epoch=1)
+                result = fresh.advance(work_cap=10000, check_cap=10)
+                self.assertEqual(result["result"]["status"], "kernel_checked", result)
+                self.assertEqual(result["retrieved_sources"], 1)
+        finally:
+            mem.close()
+
+
 if __name__ == "__main__":
     unittest.main()
