@@ -4547,3 +4547,30 @@ Strict register remains 17 partial, 2 blocked, 8 not assessed, 0 accepted;
 README 10/27 unchanged. No merge or main mutation. Next expand distributed
 mathematical discovery using the existing leased and authenticated worker
 interfaces.
+
+## Cycle 084 — portable distributed linear discovery (R14)
+
+Stack on provisional #667 head 05753c9cfc6eb4acdcaaa69b91c504b9e01d62a9.
+Continues expansion without waiting for merges. #653 remains 10/11
+observed successful workflows; critical Mathlib check pending. #665
+0/10, #666 0/13 and #667 0/11 observed successes at inspection.
+
+Adds a separate durable rational linear discovery queue, exact problem
+identities, HMAC-bound portable work and response packets, per-worker
+keys, expiring leases, nonce fencing, restart and explicit retry.
+Worker-signed candidate data is staged before central exact arithmetic
+replay. Resource denial preserves the staged candidate. Invalid
+certificates are rejected; verified evidence supports fresh replay
+and withdrawal tombstones. Reuses managed-worker envelope and lease
+policies without changing existing theorem or domain queue schemas.
+Dedicated local lifecycle tests and actual optional Z3 regression
+registered in the external-linear workflow. No actual two-host test,
+automatic network service, persistent key-generation registry or
+full resource accounting. Operator-managed transport, current keys,
+trusted clock and single central writer required. No kernel assurance
+from the distributed queue alone.
+
+R14 remains partial with expanded evidence; strict register 17 partial,
+2 blocked, 8 unassessed, 0 accepted. README 10/27 unchanged. No local
+test execution, merge or main mutation. Next expand generalized type
+inference under the existing UMIR and pinned Mathlib contracts.
