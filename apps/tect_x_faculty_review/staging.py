@@ -124,7 +124,11 @@ def _probe(path, statements, *, review=False):
         for sql in statements:
             db.execute(sql).fetchone()
         if review:
-            if db.execute("SELECT 1 FROM users WHERE role='admin' LIMIT 1").fetchone() is None:
+            has_lifecycle=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='account_disabled'").fetchone()
+            sql="SELECT 1 FROM users u WHERE role='admin'"
+            if has_lifecycle:
+                sql+=" AND NOT EXISTS (SELECT 1 FROM account_disabled d WHERE d.user_id=u.id)"
+            if db.execute(sql+" LIMIT 1").fetchone() is None:
                 raise ValueError("initialized administrator required")
             if db.execute("SELECT 1 FROM claims LIMIT 1").fetchone() is None:
                 raise ValueError("initialized curriculum required")

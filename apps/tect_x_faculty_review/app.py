@@ -124,6 +124,10 @@ def init_db(path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED) -> None:
             display_name TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','reviewer','editor')),
             password_hash TEXT NOT NULL, created_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS account_disabled (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id),
+            disabled_at INTEGER NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS invitations (
             id INTEGER PRIMARY KEY, email TEXT NOT NULL,
             role TEXT NOT NULL CHECK(role IN ('reviewer','editor')),
@@ -308,7 +312,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
         if (request.url.path.startswith(("/api/research/v1/", "/api/research/v2/", "/api/scholar/v1/"))
-                or request.url.path in ("/research/evidence", "/research/projects", "/scholar", "/api/me")):
+                or request.url.path in ("/research/evidence", "/research/projects", "/scholar", "/api/me",
+                                        "/api/login", "/api/logout", "/api/join")):
             response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -331,7 +336,9 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         with read_db(db_path) as con:
             row = con.execute("""SELECT u.id,u.email,u.display_name,u.role,s.csrf_token,s.expires_at
                 FROM sessions s JOIN users u ON s.user_id=u.id
-                WHERE s.token_hash=?""", (fingerprint(session_token),)).fetchone()
+                WHERE s.token_hash=? AND NOT EXISTS
+                (SELECT 1 FROM account_disabled d WHERE d.user_id=u.id)""",
+                (fingerprint(session_token),)).fetchone()
         if not row or row["expires_at"] <= now():
             if required:
                 raise HTTPException(401, "Session expired — sign in again")
@@ -654,7 +661,8 @@ def create_app(db_path: Path = DEFAULT_DB, seed_path: Path = DEFAULT_SEED,
         if len(attempts) >= 6:
             raise HTTPException(429, "Too many sign-in attempts; try again later")
         with write_db(db_path) as con:
-            user = con.execute("SELECT * FROM users WHERE email=?", (email,)).fetchone()
+            user = con.execute("""SELECT * FROM users u WHERE email=? AND NOT EXISTS
+                (SELECT 1 FROM account_disabled d WHERE d.user_id=u.id)""", (email,)).fetchone()
             if not user or not verify_password(body.password, user["password_hash"]):
                 attempts.append(now())
                 app.state.failed_logins[identifier] = attempts
