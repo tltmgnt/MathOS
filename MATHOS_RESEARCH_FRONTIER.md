@@ -3919,3 +3919,52 @@ kernel-level trace checking and full executable refinement remain open.
 Full-state traces may be large, and arithmetic, copying, hashing, I/O
 and kernel execution are not completely metered. No distributed execution,
 novel theorem, performance or Millennium Problem claim.
+
+## Cycle 065 — concrete trace obligations and radix comparison lemmas
+
+Stack on provisional #648 head 5b5058c9aedb57a92bbf71811a6f547fadc586c2.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 8/9, #644 8/9,
+#645 7/8, #646 5/10, #647 0/10, #648 0/10 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+No main mutation.
+
+The new formal/OperatorTraceCertificate.lean supplies arithmetic lemmas
+for strict radix-prefix comparison after a bounded digit append, equal
+prefix comparison, preservation across equally long suffixes, and
+conservation of an evaluated quantity along a finite transition trace.
+The proofs are registered for pinned Lean replay and axiom reporting;
+they have not been compiled locally.
+
+KernelTraceResearch takes a portable Omega-064 trace, revalidates its
+exact problem/ideal/operator binding and symbolic transition semantics,
+and generates two exact Mathlib obligations per edge: universal
+conservation of the cleared sparse-state evaluation, retaining explicit
+quotient-generator monomial products, and strict comparison of concrete
+natural ranks, retaining their Horner arithmetic expressions. The final
+two obligations are the concrete trace-length bound and the cleared
+quotient equation. The zero-step case has just the latter two obligations.
+
+Each admission and fresh replay is separately checkpointed in SQLite.
+A single obligation may resume after admission with one checker call.
+Historical completion is explicitly distinguished from current evidence:
+replay_all freshly rechecks every exact goal and reports a complete
+obligation set only if every replay succeeds. Quarantine, insufficient
+allowance, and forged traces cannot produce complete fresh evidence.
+The full replay is synchronous and restarts on exhaustion. This
+certifies individual arithmetic statements, not a single Lean theorem
+that the Python trace verifier is sound.
+
+Tests cover exact obligation order, Horner structure, zero-step traces,
+tampered or out-of-range obligations, zero allowance, restart between
+admission and replay, historical versus fresh completion, insufficient
+full-replay allowance, and quarantine, in simulated and pinned Mathlib
+cases. CI source triggers and formal replay registered.
+
+Limits: concrete rank selection, sparse representation correspondence,
+ideal completeness hypotheses and the connection between the emitted
+obligations and the abstract Lean trace theorem are not yet formally
+refined. Integer denominator clearing remains an executable translation,
+not a proved general representation theorem. Revalidating the trace is
+atomic per round, and all allocation, arithmetic, serialization and
+kernel time are not fully metered. No local execution, formal compilation,
+novel theorem, performance or Millennium Problem claim.
