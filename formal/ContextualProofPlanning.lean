@@ -281,6 +281,32 @@ theorem specialize_nested_dependent {α β : Type} (P : α → Prop)
   intro all
   exact schema x y ((discharge_iff P hs (H x y)).mp premise all)
 
+/- Inflationary schema growth under a fixed deterministic operator.
+   A no-new-instance observation is not evidence of logical completeness. -/
+def SchemaGrow {α : Type} (step : (α → Prop) → α → Prop)
+    (S : α → Prop) : α → Prop := fun a => S a ∨ step S a
+
+theorem schema_growth_extends {α : Type} (step : (α → Prop) → α → Prop)
+    (S : α → Prop) : Included S (SchemaGrow step S) := by
+  intro a ha
+  exact Or.inl ha
+
+theorem schema_growth_mono {α : Type} (step : (α → Prop) → α → Prop)
+    (mono : ∀ S T, Included S T → Included (step S) (step T))
+    (S T : α → Prop) (sub : Included S T) :
+    Included (SchemaGrow step S) (SchemaGrow step T) := by
+  intro a ha
+  rcases ha with ha | ha
+  · exact Or.inl (sub a ha)
+  · exact Or.inr (mono S T sub a ha)
+
+theorem schema_growth_stationary {α : Type} (step : (α → Prop) → α → Prop)
+    (S : α → Prop) (stable : Included (step S) S) :
+    SchemaGrow step S = S := by
+  funext a
+  apply propext
+  exact ⟨fun h => h.elim id (stable a), Or.inl⟩
+
 end ContextualProofPlanning
 
 #print axioms ContextualProofPlanning.discharge_iff
@@ -315,3 +341,7 @@ end ContextualProofPlanning
 #print axioms ContextualProofPlanning.mask_binding_other
 #print axioms ContextualProofPlanning.mask_binding_commute
 #print axioms ContextualProofPlanning.specialize_nested_dependent
+
+#print axioms ContextualProofPlanning.schema_growth_extends
+#print axioms ContextualProofPlanning.schema_growth_mono
+#print axioms ContextualProofPlanning.schema_growth_stationary
