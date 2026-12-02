@@ -112,9 +112,13 @@ def run_cases(browser, origin):
         page = ctx.new_page()
         page.set_default_timeout(5000)
         page.on("pageerror", lambda error: errors.append("uncaught-page-error"))
-        page.goto(origin + "/", wait_until="load", timeout=10000)
-        expect(page.locator("#status")).to_have_text("Ready.")
-        return ctx, page, blocked, errors
+        try:
+            page.goto(origin + "/", wait_until="load", timeout=10000)
+            expect(page.locator("#status")).to_have_text("Ready.")
+            return ctx, page, blocked, errors
+        except BaseException:
+            ctx.close()
+            raise
 
     def solve(page, equation):
         page.get_by_label("Equation", exact=True).fill(equation)
@@ -275,6 +279,38 @@ def benchmark(checkout, source, *, allow_run=False, executable=None):
             "verified_gate_count": 0, "release_disposition": "HOLD", "execution_authorized": False,
             "scope": "Deterministic workspace candidate on local Chromium; automated fixture evidence, not independent acceptance"}
     return {"body": body, "digest": ex.fingerprint(body)}
+
+
+def check_summary(packet, subject, expected_digest):
+    """Validate a retained report summary, not historical browser execution."""
+    if (type(packet) is not dict or set(packet) != {"body", "digest"}
+            or not ex.valid_sha(expected_digest) or packet["digest"] != expected_digest
+            or ex.fingerprint(packet["body"]) != expected_digest):
+        raise ValueError("Browser report identity mismatch")
+    b = packet["body"]
+    if (b.get("schema") != "mathos.atga-native-browser/1" or b.get("subject") != subject
+            or b.get("tru_commit") != planner.TRU_COMMIT or not ex.valid_sha(b.get("candidate_digest"))
+            or not ex.valid_sha(b.get("campaign_sha256")) or b.get("status") != "PASS"
+            or b.get("release_disposition") != "HOLD" or b.get("execution_authorized") is not False
+            or type(b.get("verified_gate_count")) is not int or b["verified_gate_count"] != 0):
+        raise ValueError("Browser report scope mismatch")
+    runtime = b["browser"]
+    if (runtime.get("engine") != "chromium" or runtime.get("playwright") != PLAYWRIGHT_VERSION
+            or runtime.get("sandbox_requested") is not True or type(runtime.get("version")) is not str
+            or not runtime["version"]):
+        raise ValueError("Browser runtime mismatch")
+    rows = b["cases"]
+    if type(rows) is not list or [row.get("case") for row in rows] != list(CASES):
+        raise ValueError("Missing native browser case")
+    for row in rows:
+        if (set(row) != {"case", "status", "elapsed_ms"} or row["status"] != "PASS"
+                or type(row["elapsed_ms"]) is not int or row["elapsed_ms"] < 0):
+            raise ValueError("Browser case not passed")
+    timings = b["interaction_timings"]
+    if planner.canonical(timing_summary(timings["samples_ms"])) != planner.canonical(timings):
+        raise ValueError("Inconsistent browser timing summary")
+    return {"digest": expected_digest, "cases": len(CASES), "timing_trials": TRIALS,
+            "status": "candidate-browser-summary-consistent-not-attested"}
 
 
 def main():
