@@ -210,8 +210,57 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Measured storage scalability, verified external solver certificates, multi-worker fault and scheduling tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/indexed_scheduling.py",
+          "source_sha": "5b61da352f07fc2428e0b4a5268e19115899e707",
+          "scope": "Compatible indexed lease selection over existing queues."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_indexed_scheduling.py",
+          "source_sha": "9eb30ea17a66081e451055c6876aad1bc7eef107",
+          "scope": "Migration, concurrency and fencing regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/indexed_scheduling_benchmark.py",
+          "source_sha": "99db8550ba4fa1fe7cdce0cbde7cd3217dfee827",
+          "scope": "Local synthetic measurement protocol, not measured performance."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEXED_SCHEDULING.md",
+          "source_sha": "df325e352a5c1b98f84784f92bdc6ba7fe18f281",
+          "scope": "Scope, usage and scalability limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_archive.py",
+          "source_sha": "70f8b5c559f6fd38d84e90deed23c0a78f752c41",
+          "scope": "Normalized content-addressed graph and recipe storage, paged copy and fresh dependency replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_archive.py",
+          "source_sha": "fe85b8f60212b5cfaa72b5bbf46b59e468734c65",
+          "scope": "Archive lifecycle, simulated and actual pinned replay, quarantine and tamper controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_archive_benchmark.py",
+          "source_sha": "162621e9bb923c91c24be8e8c20c828df57a3c75",
+          "scope": "Synthetic storage benchmark source; performance unmeasured."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_ARCHIVE.md",
+          "source_sha": "682446852af2f96916f993b311d7a613e853a40a",
+          "scope": "Migration procedure, storage metrics and scope limitations."
+        }
+      ],
       "review": null
     },
     {
@@ -570,8 +619,27 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Document agent interface contracts and orchestration with integration and failure tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/agent_orchestration.py",
+          "source_sha": "a9a6db5c2d89c607b406688c8988a9691892e54a",
+          "scope": "Role-specific agent contracts, persistent scheduling and renewable grants."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_agent_orchestration.py",
+          "source_sha": "5ef60fc7cd02930f2c2e02876ae60535120209cf",
+          "scope": "Integration and failure regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AGENT_ORCHESTRATION.md",
+          "source_sha": "41408a53127439ef9b18d075bb47a5fe0dc40c94",
+          "scope": "Agent usage and trust boundaries."
+        }
+      ],
       "review": null
     },
     {
@@ -580,8 +648,27 @@
       "readme_checked": false,
       "category": "governance",
       "acceptance": "Audit log integrity, permission boundaries, approval and denial tests; documented human acceptance.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/agent_approval.py",
+          "source_sha": "37f30c9141fc195ad70ff693aa765c454d9fd9da",
+          "scope": "Opt-in exact single-dispatch approval and anchored audit chain."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_agent_approval.py",
+          "source_sha": "f2ceced7ec7c3d27cbf310998a6bbb536e7110d6",
+          "scope": "Permission, denial, restart and tamper regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AGENT_APPROVAL.md",
+          "source_sha": "1a1e144e5e3110e8c928024f63120ddec18a25b2",
+          "scope": "Trusted local operator workflow and audit limits."
+        }
+      ],
       "review": null
     },
     {
@@ -597,6 +684,30 @@
           "reference": "docs/PUBLICATION_READINESS.md",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/release_provenance.py",
+          "source_sha": "ba2db3d3c865173a26df2313443bbd288f993169",
+          "scope": "Scoped selected-commit artifact hashing, restricted entry withholding, unresolved provenance and review binding."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/RELEASE_INVENTORY.v1.json",
+          "source_sha": "83d6f112da928472f0fb636b607ad39bfee309a4",
+          "scope": "Draft selected artifact inventory; unknown licensing and model provenance remain explicit."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_release_provenance.py",
+          "source_sha": "236d7d460f940c8244291e4635097afe8561aecb",
+          "scope": "Git provenance, unsafe path, privacy and review controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/SECURITY_PRIVACY_PROVENANCE.md",
+          "source_sha": "88a385c9ec5036ba2288b74b3e10109afc2c216e",
+          "scope": "Threat model, privacy and retention requirements, provenance and human release checklist."
         }
       ],
       "review": null
