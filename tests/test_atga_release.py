@@ -20,6 +20,7 @@ def packet():
                "plan_digest": "c" * 64} for k in gaps.TARGETS]
     b = {"schema": "mathos.atga-benchmark/1", "subject": SUBJECT,
          "tru_commit": planner.TRU_COMMIT, "module_pins": ex.PINS,
+         "advisory_module_pins": rel.adv.PINS,
          "sandbox_probe_passed": True, "status": "PASS", "release_disposition": "HOLD",
          "execution_authorized": False, "real_interface_gates_verified": 0,
          "expected_tests": sum(bench.SUITES.values()), "executed_tests": sum(bench.SUITES.values()),
