@@ -122,6 +122,24 @@
           "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
           "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
           "scope": "Audit contract, classification and historical impact limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
         }
       ],
       "review": null
@@ -716,6 +734,24 @@
           "reference": "docs/portfolio/EVIDENCE_CONTRACTS.md",
           "source_sha": "4f571b4e8ea9d5178bccd5b902da78b21bd58c0e",
           "scope": "Compatibility and assurance documentation."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
         }
       ],
       "review": null
@@ -810,6 +846,24 @@
           "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
           "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
           "scope": "Audit contract, classification and historical impact limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
         }
       ],
       "review": null
