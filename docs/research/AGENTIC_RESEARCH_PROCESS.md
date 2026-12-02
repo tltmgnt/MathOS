@@ -182,3 +182,8 @@ was proved by this software change.**
 ## Breakthrough-focused mode
 
 Use the [standalone breakthrough protocol](BREAKTHROUGH_PROTOCOL.md) and [editable Word version](BREAKTHROUGH_PROTOCOL.docx) to prioritize direct attempts on the canonical 14 open obligations. The queue and metadata intake do not establish mathematical truth or promote claims.
+
+
+## Optional autonomous sessions
+
+See [Autonomous Clay research sessions](AUTONOMOUS_CLAY_RESEARCH.md) for the separate opt-in scheduled workflow, bounded continuation, and draft candidate publication. The manual workflow described above retains its original restrictions; neither mode promotes unverified claims.

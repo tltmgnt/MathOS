@@ -191,6 +191,7 @@ class OpenAIResponsesBackend:
             "state its quantified scope and assumptions. For proposer output, "
             "include the exact claim_id in lemma_statement and begin "
             "clay_bridge_status with 'UNPROVEN:' followed by the exact claim_id. "
+            "If a prior_unverified_attempt is supplied, address its criticisms or try a genuinely different argument; never treat it as proof. "
             "No counterexample search or proof check is claimed as executed. "
             + ROLE_INSTRUCTIONS[role]
         )
@@ -237,6 +238,70 @@ class OpenAIResponsesBackend:
         return _validate(role, output)
 
 
+MAX_CHECKPOINT_BYTES = 512_000
+
+def read_checkpoint(path: Path) -> dict[str, Any]:
+    """Read bounded, inert JSON only; never execute prior candidate text."""
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    if len(raw) > MAX_CHECKPOINT_BYTES:
+        raise ValueError("research checkpoint exceeds byte limit")
+    report = json.loads(raw)
+    if type(report) is not dict:
+        raise ValueError("research checkpoint must be an object")
+    return report
+
+
+def _prior_candidate(report, source_hashes, track, focus):
+    """Bind continuation to the same audited source and exact open claim."""
+    if report is None:
+        return None, "not_supplied"
+    if (type(report) is not dict or report.get("schema_version") != "1.0.0"
+            or report.get("certification") != "NOT_CERTIFIED"
+            or report.get("proof_promotion") != "NONE"
+            or report.get("human_review_required") is not True
+            or report.get("automatic_merge_or_claim_promotion") is not False):
+        raise ValueError("invalid unverified research checkpoint")
+    if report.get("source_sha256") != source_hashes:
+        return None, "source_changed"
+    if report.get("selected_tracks") != [track]:
+        raise ValueError("checkpoint track mismatch")
+    packets = report.get("packets")
+    if type(packets) is not list or len(packets) != 1 or type(packets[0]) is not dict:
+        raise ValueError("invalid checkpoint packets")
+    packet = packets[0]
+    if (packet.get("model_key") != track or packet.get("certification") != "NOT_CERTIFIED"
+            or any(packet.get(k) is not False for k in (
+                "proof_completed", "promoted_to_solution", "clay_prize_eligible",
+                "formal_verification_completed", "independent_mathematical_review"))):
+        raise ValueError("invalid checkpoint proof status")
+    if (packet.get("traceable_claim_id") != focus["claim_id"]
+            or packet.get("research_focus", {}).get("route_id") != focus["route_id"]):
+        return None, "focus_changed"
+    iterations = packet.get("iterations")
+    if type(iterations) is not list or not 1 <= len(iterations) <= 3:
+        raise ValueError("invalid checkpoint iterations")
+    last = iterations[-1]
+    if type(last) is not dict or any(last.get(k) is not False for k in (
+            "model_statement_is_verified", "formal_proof_checked",
+            "falsification_plan_executed", "expert_review_performed")):
+        raise ValueError("invalid checkpoint verification flags")
+    proposal = _validate("proposer", last.get("proposal"))
+    skeptic = _validate("skeptic", last.get("skeptic"))
+    reviewer = _validate("reviewer", last.get("reviewer"))
+    if (focus["claim_id"] not in proposal["lemma_statement"]
+            or not proposal["clay_bridge_status"].startswith("UNPROVEN: " + focus["claim_id"])):
+        raise ValueError("checkpoint candidate drift")
+    # A previous reviewer verdict is not proof or permission to promote.
+    # Keep bounded excerpts for a fresh attempt, not an expanding transcript.
+    return {
+        "status": "UNVERIFIED_PRIOR_ATTEMPT",
+        "proposal": {k: v[:3000] for k, v in proposal.items()},
+        "skeptic": {k: v[:2000] for k, v in skeptic.items()},
+        "reviewer": {k: v[:2000] for k, v in reviewer.items()},
+    }, "resumed_unverified_context"
+
+
 def run_agent(
     backend: Any, *,
     track: str = "all",
@@ -249,6 +314,7 @@ def run_agent(
     external_path: Path = EXTERNAL_PATH,
     route_id: str | None = None,
     claim_id: str | None = None,
+    prior_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Coordinate four roles with immutable evidence, fixed tools and hard limits.
 
@@ -263,6 +329,8 @@ def run_agent(
         raise ValueError("explicit route/claim selection requires a single Clay track")
     if claim_id is not None and route_id is None:
         raise ValueError("--claim-id requires --route-id")
+    if prior_report is not None and track == "all":
+        raise ValueError("checkpoint continuation requires a single track")
 
     raw = {
         "clay_targets": targets_path.read_bytes(),
@@ -271,6 +339,7 @@ def run_agent(
         "routes": routes_path.read_bytes(),
         "external": external_path.read_bytes(),
     }
+    source_hashes = {name: hashlib.sha256(data).hexdigest() for name, data in raw.items()}
     # Do not skip canonical review gates, even when a model asks to.
     clay_audit = audit_clay_alignment(
         targets_path=targets_path,
@@ -407,6 +476,9 @@ def run_agent(
                 "no_claim_promotion": True,
             },
         }
+        prior, continuation = _prior_candidate(prior_report, source_hashes, key, focus)
+        if prior is not None:
+            context["prior_unverified_attempt"] = prior
         plan = ask("planner", context)
         steps = []
         last_critique: dict[str, str] | None = None
@@ -463,6 +535,7 @@ def run_agent(
             "formal_verification_completed": False,
             "independent_mathematical_review": False,
             "plan": plan,
+            "continuation": continuation,
             "iterations": steps,
             "evidence": evidence,
             "next_review_action": steps[-1]["reviewer"]["next_action"],
@@ -500,10 +573,7 @@ def run_agent(
         "proof_promotion": "NONE",
         "open_work_packages": clay_audit["open_work_packages"],
         "audit_10_of_10_means": "SPECIFICATION_FIELDS_ONLY_NOT_SOLUTION",
-        "source_sha256": {
-            name: hashlib.sha256(contents).hexdigest()
-            for name, contents in raw.items()
-        },
+        "source_sha256": source_hashes,
         "packets": packets,
         "human_review_required": True,
         "automatic_merge_or_claim_promotion": False,
@@ -584,6 +654,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--claim-id", default=None)
     parser.add_argument("--max-model-calls", type=int, default=56)
     parser.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
+    parser.add_argument("--prior-report", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/agents"))
     args = parser.parse_args(argv)
     if args.provider == "openai":
@@ -596,6 +667,7 @@ def main(argv: list[str] | None = None) -> None:
         backend, track=args.track, rounds=args.rounds,
         max_model_calls=args.max_model_calls,
         route_id=args.route_id, claim_id=args.claim_id,
+        prior_report=read_checkpoint(args.prior_report) if args.prior_report else None,
     )
     _write_packet(args.output_dir, report)
     print(json.dumps({
