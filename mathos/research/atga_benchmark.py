@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from mathos.research import atga_acceptance as ac
+from mathos.research import atga_advisory as adv
 from mathos.research import atga_execute as ex
 from mathos.research import atga_repair as planner
 from mathos.research import interface_gaps as gaps
@@ -95,6 +96,7 @@ def benchmark(checkout, *, allow_run=False):
         row["status"] == "PASS" for row in rows + routes)
     body = {"schema": "mathos.atga-benchmark/1", "subject": current,
             "tru_commit": planner.TRU_COMMIT, "module_pins": ex.PINS,
+            "advisory_module_pins": adv.PINS,
             "runtime": {"python": platform.python_version(), "system": platform.system(),
                         "machine": platform.machine()},
             "sandbox_probe_passed": probe_passed, "suites": rows, "routes": routes,
