@@ -4061,3 +4061,187 @@ those bridges. Whole-set replay remains atomic and can require a
 larger grant; arithmetic, I/O and kernel time are not fully metered.
 No new autonomous coordinator, distributed execution, novel theorem,
 performance or Millennium Problem claim.
+
+## Cycle 068 — explicit ideal spanning and coefficient reconstruction hypotheses
+
+Stack on provisional #651 exact head dbd5e89d0dff363bdd84fdbe09163af4e72a2062.
+Initial audit #640 9/9 previously verified; #641 9/10, #642–644
+8/9 each, #645 8/9, #646 9/10, #647 7/10, #648 5/10,
+#649 0/10, #650 0/11 and #651 0/11 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+
+Operator ideal hypothesis export independently constructs the matrix A of
+standard-monomial action images in their union of coefficient supports.
+Exact rational elimination with an augmented identity exports a left
+inverse L. Independent checking multiplies L A and requires the identity;
+it also rechecks the original ideal and binds the exact support order.
+Every missing coordinate border monomial receives an explicit exact
+quotient/remainder witness; for an empty standard set the origin is the
+single border obligation. All border witnesses must match the prescribed
+monomial and independently replay. Export is synchronous and resource
+denial requires a new grant; no configured rank or degree ceiling.
+
+IdealHypothesisResearch reuses the durable obligation cursor with a
+distinct project identity and the certificate as the bound payload.
+It generates kernel obligations for each generator action identity,
+every border quotient equation, and each coordinate of L(A v)=v for
+arbitrary rational coefficient vectors v. The existing balanced theorem
+composition and fresh replay APIs apply. Historical completion is not
+fresh evidence; quarantine blocks replay of affected dependencies.
+
+formal/OperatorIdealHypotheses.lean supplies abstract proofs of
+injectivity and zero reflection from a left inverse of linear maps,
+and containment of arbitrary finite coordinate-word images in a stable
+submodule containing the initial element. These are conditional formal
+lemmas, not yet a formal specialization of the certificate to a
+polynomial ring quotient or a complete Lean theorem Ann(p)=I.
+The coefficient extraction, exact translation action, representation
+decoder and border closure still require a formally verified connection.
+The generated kernel obligations provide concrete arithmetic facts,
+not an end-to-end formal completeness proof.
+
+Tests cover explicit inverse reconstruction, missing/forged borders,
+incorrect support order, zero polynomial and empty standard basis,
+renewable allowance, admission/replay cursor, composite replay and
+quarantine, with simulated and pinned Mathlib cases. CI source triggers
+and formal replay registered. No local execution or Lean compilation.
+No main mutation, new distributed or autonomous coordinator, novelty,
+performance or Millennium Problem claim.
+
+## Cycle 069 — finite quotient action and concrete intertwining certificates
+
+Stack on provisional #652 head f740a377b7c2b7b6e6455f8cc69303fac32a502f.
+Initial audit #641 9/10 and #643 8/9 with actual pinned Mathlib
+failures in the inherited signed-recurrence test. Both failed proof-replay
+jobs (142763920406 and 142769155607) reported candidate_rejected rather
+than deferred at first signed summation admission. The latter job passed
+actual higher-difference and mixed-invariant replay tests. The logs did
+not contain Lean's underlying diagnostic. The signed-sum tactic now
+explicitly rewrites the successor sum, distributes the scale and applies
+the induction hypothesis before cast normalization and ring; it uses
+the reviewed generated-source wrapper. The recurrence report preserves
+the checker diagnostic on failure. This is a proposed repair, not a
+verified fix. Earlier branch heads remain unchanged and failed checks
+remain integration blockers until repaired and replayed.
+
+The new operator_quotient_action module constructs a rational matrix C_i
+for every coordinate operator from the standard monomials and explicit
+border remainders. The unit/origin vector, matrix dimensions and entries
+are bound to the exact ideal and hypothesis certificates. Independent
+checking verifies that the origin image equals the supplied polynomial,
+each C_i column acts as the actual forward difference on the polynomial
+images, and all coordinate matrices commute. This includes the zero
+polynomial/empty standard set. No configured dimension or degree ceiling;
+export is synchronous and may need a larger renewable work grant.
+
+QuotientActionResearch reuses the durable proof cursor with a distinct
+project identity. Its obligations include the complete Omega-068
+hypothesis set plus the rational origin identity, direct translated
+polynomial intertwining identities for every coordinate and standard
+monomial, and universal rational matrix commutation equations.
+Exact goals preserve polynomial translations and matrix products.
+The existing ordered conjunction and fresh replay mechanisms apply.
+
+formal/OperatorQuotientAction.lean states word decomposition modulo a
+stable relation submodule, spanning of the sum of relation and normal
+form spaces given ambient coordinate-word spanning, and kernel equality
+given spanning, soundness and independence. These abstract hypotheses
+are explicit. They are not yet instantiated by a verified representation
+map for the concrete executable polynomial quotient. Neither the
+generated finite arithmetic goals nor the abstract source alone prove
+the full executable completeness theorem. Lean compilation is pending.
+
+Tests cover explicit matrices for p=x-y, zero-dimensional action,
+tampered origin/matrices/bindings, all exact obligation kinds, allowance
+denial, persistent admission/replay, composed theorem replay and
+quarantine. CI triggers and formal replay registered. No local tests
+or Lean compilation; no main mutation. No new autonomous coordinator,
+distributed execution, novelty, performance or Millennium Problem claim.
+
+## Cycle 070 — roadmap acceptance register and integration triage
+
+Stack on provisional #653 head 008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a.
+Initial README audit confirms 10 of 27 objectives checked, 17 unchecked;
+no checkbox promotion in this cycle. PR #630 is open with 11/11 observed
+workflows successful; #640 is merged with 9/9 observed workflows.
+Pinned Mathlib runs on #641, #642 and #643 failed the same actual signed
+recurrence admission regression. The inspected #642 log confirms
+candidate_rejected, not a separate higher-difference defect.
+The #653 proposed repair remains unverified (0/11 at audit).
+A focused actual signed recurrence test now runs immediately after
+pinned Mathlib setup, preserving existing full regression coverage.
+No speculative new tactic change without an underlying diagnostic.
+
+ROADMAP_ACCEPTANCE.v1.json binds all 27 README objectives in order,
+assigns explicit acceptance criteria and categories, separates source
+evidence from recorded acceptance, and records selected exact PR-head
+workflow observations and blockers. The offline structural validator
+checks checklist identity, source paths, evidence metadata, review
+fields for recorded acceptance, category-specific reports and workflow
+count consistency. --require-complete fails on incomplete recorded
+acceptance or recorded integration blockers. It does not authenticate
+reviewers, verify remote evidence, establish a complete required-check
+inventory, or authorize deployment, publication or merging.
+A lightweight read-only CI workflow and regression tests are added.
+The README links to the register without changing its checklist.
+
+This is a consolidation increment, not closure of all 27 objectives.
+No main mutation, PR merge, external review or preregistered
+evaluation is claimed. Fresh CI required; earlier failed branch heads
+remain unchanged. No new mathematical discovery claim.
+
+## Cycle 071 — versioned claim/evidence/result contracts (R19)
+
+Stack on provisional #654 exact head 14abffce76972aa9d9a1cb5635e75206ff9c4c72.
+Initial audit #630 11/11 observed workflows successful but open;
+#641–643 retain the signed recurrence failures; #653 and #654 each
+0/11 observed successful workflows with all pending. No new failure
+diagnostic from the proposed repair yet. No main mutation.
+
+New evidence_contracts.py provides v1 canonical content-addressed
+claim, candidate evidence and result envelopes for exact theorem-memory
+and existing domain-router obligations. Claims bind native target IDs,
+graphs or domain requests, and a declared source SHA. Evidence binds
+a candidate to its exact claim; fresh replay distinguishes kernel
+proof, resolved domain observation, inconclusive observation,
+rejected, deferred and unavailable results. Historical positive result
+metadata, including a correctly recomputed hash, is not authority.
+Fresh exact theorem dependency replay honors quarantine. Domain
+verification uses the existing checker and never claims Lean assurance.
+Renewable check allowances apply; full arithmetic and I/O metering
+remain incomplete. Source SHA is metadata, not authenticated provenance.
+Legacy native formats are unchanged; unsupported envelope versions
+are rejected rather than implicitly migrated.
+
+Added documentation, deterministic and simulated tests, pinned Lean
+replay case, and workflow triggers. No local test execution or CI
+confirmation yet. R19 is recorded partial with exact source references
+rather than prematurely accepted. Register progress changes from 8
+partial / 15 not assessed / 4 blocked / 0 accepted to 9 partial / 14
+not assessed / 4 blocked / 0 accepted. README remains 10/27 checked.
+These are register assessment counts, not verified effort percentages.
+Full system migration, external evidence authentication, release review,
+and independent evaluation remain outside this increment.
+
+## Cycle 072 — deterministic mathematical regression and category targets (R20)
+
+Stack on provisional #655 head 5293b1074582a5fccc15e758edc5b1af769e9c1f.
+At audit #630 11/11 observed workflows passed but open; #641–643 retain
+signed recurrence kernel failures; #653 1/11, #654 1/11, #655 1/10
+observed successful workflows with remaining pending. The proposed
+signed recurrence repair remains unverified.
+
+Adds a visible developer-authored catalog of 24 fixed examples across
+the 21 registered operations in all seven domain engines. Expected
+observations are explicit, derived from elementary calculations and
+existing scoped test fixtures, not generated by the engine under test.
+Each case uses v1 evidence envelopes and repeated fresh replay; reports
+preserve mismatches and errors. Coverage and deterministic repeatability
+tests, CI execution and reproduction documentation are added. R20
+remains partial with expanded source evidence. The roadmap auditor
+reports category-specific counts and remaining acceptance targets.
+Original checklist: software 9/14, formal 1/4, evaluation 0/5,
+external 0/2, governance 0/2; total 10/27. Strict acceptance register
+still 0 accepted, 9 partial, 4 blocked, 14 not assessed. No checkbox
+promotion, independent held-out evaluation, kernel verification of
+these domain cases, local test execution, merge or main mutation.
