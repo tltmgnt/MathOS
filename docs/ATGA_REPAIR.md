@@ -246,3 +246,45 @@ pinned TopoRepair, fresh authenticated fixture reviews and explicitly staged
 successor commit. Fixture evidence is not actual interface acceptance.
 Operational execution remains HOLD. A separate trust/provenance review,
 feature-specific tests, and arbitrary feature generation remain outstanding.
+
+## ATGA-R 08 — interactive offline dashboard
+
+Export a standalone HTML control center with no server, external scripts,
+network requests or browser access to reviewer keys. Open the generated file
+in a browser. A baseline view requires no TopoRepair checkout:
+
+```sh
+python -m mathos.research.atga_dashboard --output /private/atga-baseline.html
+```
+
+Import a previously generated planning or acceptance report and optional
+execution, round or cycle reports (repeat --history for additional reports):
+
+```sh
+python -m mathos.research.atga_dashboard --plan /private/replan.json --history /private/round1.json --output /private/atga-dashboard.html
+```
+
+The topology inspector highlights downstream impact and shows the acceptance
+criteria and prerequisites for each gate. The route comparison presents
+estimated cost, affected gate count and score. Acceptance, blocked reviews,
+revocation hashes, candidate gate outcomes and checkpoint links are displayed
+as reported. Imported envelopes are checked for digest consistency and
+selected structural invariants; a rehashed forged report may still pass.
+The dashboard does not authenticate reviewers or independently replay history.
+For trust decisions use the acceptance and cycle protocols above.
+
+Patch content is omitted by default. Explicitly pass --include-patches to
+include up to 128 Ki characters of the selected candidate's patch. This may
+expose sensitive source text; inspect exports before sharing. Only selected
+fields are projected; never supply trust files, credentials or raw evidence
+artifacts as input. The exporter rejects duplicate JSON keys, excessive
+report sizes, nested cycles, duplicate displayed checkpoints, invalid
+dispositions and inconsistent route scores. A CSP disables network access
+and allows the fixed script by hash; data is rendered as text, not markup.
+
+This is a read-only point-in-time export, not a live monitoring service.
+Regenerate after each approved cycle. No browser controls change costs,
+revoke reviews, run repairs, apply patches or authorize release. Tests check
+Python projection, inert embedding and actual pinned planner output; CI
+also checks the emitted JavaScript syntax. Browser compatibility, accessibility
+and independent security assessment remain pending. Release remains HOLD.
