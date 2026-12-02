@@ -4817,3 +4817,61 @@ README 10/27 unchanged. No merge or main mutation.
 Closes the implementation sequence Ω-089 through Ω-096 provisionally;
 next priority integrated regression, formal replay, dependency audit,
 and independent reproducibility before roadmap acceptance.
+
+## Cycle 097 — integrated dynamics evidence audit (R12 / R25)
+
+Stack on provisional #680 head 8f12bf0a604af42a64dd56a51c9e021086045546.
+Initial workflow snapshot: #673–679 each one success and ten queued;
+#680 eleven queued. All 24 relevant polynomial, Mathlib and roadmap
+runs queued. Local repository retrieval blocked by DNS/network.
+Adds deterministic two-fixture developer integration harness,
+800 planned outer dispatches, uninterrupted/midpoint-restart
+comparison, all seven native engine kinds and five promotion rules,
+separate exact polynomial oracle, negative binding/rule controls,
+fresh dependency replay, cooperative cost accounting and hashed
+reproducibility packet with exact-head CI artifact upload.
+No generated evidence packet or execution result claimed. No external
+reproduction, general correctness, analytic kernel proof, crash
+atomicity experiment or comparative performance claim. R12/R25
+remain partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No merge or main mutation.
+Next priority: obtain and inspect actual CI artifacts, fix any
+failures and audit the pinned formal proof path.
+
+## Cycle 098 — formal proof dependency integrity audit (R06 / R21 / R26)
+
+Stack on provisional #681 head e555871f362e1955f76775e77a4133db12247137.
+Read-only content-addressed recipe graph audit, iterative transitive
+traversal, profile/goal/recipe identity validation, dependency index
+comparison, quarantine propagation and scoped historical affected-root
+queries. Clean roots freshly replay through native TheoremMemory;
+checker unavailability, resource denial, structural errors and
+quarantine are distinct from successful replay and never refutation.
+Shared cooperative budget, canonical report digest, no database repair
+or blanket integrity guarantee. Simulated storage controls and
+conditional actual Lean/Mathlib composition/quarantine tests registered.
+Initial inspection: #681 integrated workflow 46717907185 queued.
+No local test or kernel execution claim. R06/R21/R26 remain partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No merge or main modification. Next independent certificate reproduction
+and evidence packet verification.
+
+## Cycle 099 — portable dynamics certificate reproduction (R06 / R19 / R21)
+
+Stack on provisional #682 head b59c07573911570fcb8264739bddb6bc97daab89.
+Extends existing portable theorem recipes with typed job/certificate
+binding, canonical digest, standalone native exact replay, optional
+fresh source kernel export and dependency closure validation. Reproduce
+regenerates native proof identity in one empty store and imports/replays
+the closure in a second empty store, with fresh dependency audit.
+Exact JSON roundtrip, rehashed semantic tamper, missing checker,
+incomplete/reordered closures and unrelated valid proof substitution
+controls registered. Same implementation and pinned backend; separate
+stores are not independent external reproduction. Offline packets
+cannot learn later source quarantine. No analytic kernel theorem
+or general formal refinement. Initial #682 integrated and Mathlib
+workflows queued. No local execution or successful reproduction claim.
+R06/R19/R21 remain partial; R18 remains blocked; 17 partial, 2 blocked,
+8 unassessed, 0 accepted; README 10/27 unchanged. No merge or main
+mutation. Next preregistered bounded autonomous mathematical evaluation
+with matched baselines, negative results and cost accounting.
