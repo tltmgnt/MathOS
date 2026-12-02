@@ -635,6 +635,24 @@
           "reference": "docs/portfolio/LAB_EVALUATION.md",
           "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
           "scope": "Reproduction and independent evaluation handoff procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "06e4fd34e09456786f8dfec2f6b4056c23f1c671",
+          "scope": "Frozen public developer fixture evaluation, matched budget arms, native portable exact reproduction and outcome accounting; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_bounded_dynamics_evaluation.py",
+          "source_sha": "91a420568bf59d8ff8d7ee9f10352c1dbe2e2cff",
+          "scope": "Protocol, matched nonlinear case, negative and unresolved reporting controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/BOUNDED_DYNAMICS_EVALUATION.md",
+          "source_sha": "1d68bb0f526913d9a9d4c13d90b86f2b704135fa",
+          "scope": "Public fixture protocol, endpoints, seeded-information asymmetry and evaluation limitations."
         }
       ],
       "review": null
@@ -676,6 +694,42 @@
           "reference": "docs/portfolio/LAB_EVALUATION.md",
           "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
           "scope": "Reproduction and independent evaluation handoff procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "06e4fd34e09456786f8dfec2f6b4056c23f1c671",
+          "scope": "Frozen public developer fixture evaluation, matched budget arms, native portable exact reproduction and outcome accounting; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_bounded_dynamics_evaluation.py",
+          "source_sha": "91a420568bf59d8ff8d7ee9f10352c1dbe2e2cff",
+          "scope": "Protocol, matched nonlinear case, negative and unresolved reporting controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/BOUNDED_DYNAMICS_EVALUATION.md",
+          "source_sha": "1d68bb0f526913d9a9d4c13d90b86f2b704135fa",
+          "scope": "Public fixture protocol, endpoints, seeded-information asymmetry and evaluation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
         }
       ],
       "review": null
@@ -928,6 +982,24 @@
           "reference": "docs/portfolio/UNCERTAINTY_CALIBRATION.md",
           "source_sha": "cbc2aa1fc5cbf76d2e2384708e8aacf1937f3300",
           "scope": "Draft scoring protocol and scope of scientific calibration."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
         }
       ],
       "review": null
@@ -969,6 +1041,42 @@
           "reference": "docs/portfolio/LAB_EVALUATION.md",
           "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
           "scope": "Reproduction and independent evaluation handoff procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "06e4fd34e09456786f8dfec2f6b4056c23f1c671",
+          "scope": "Frozen public developer fixture evaluation, matched budget arms, native portable exact reproduction and outcome accounting; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_bounded_dynamics_evaluation.py",
+          "source_sha": "91a420568bf59d8ff8d7ee9f10352c1dbe2e2cff",
+          "scope": "Protocol, matched nonlinear case, negative and unresolved reporting controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/BOUNDED_DYNAMICS_EVALUATION.md",
+          "source_sha": "1d68bb0f526913d9a9d4c13d90b86f2b704135fa",
+          "scope": "Public fixture protocol, endpoints, seeded-information asymmetry and evaluation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
         }
       ],
       "review": null
@@ -1052,6 +1160,24 @@
           "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
           "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
           "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
         }
       ],
       "review": null
