@@ -1,4 +1,3 @@
-import copy
 import unittest
 from unittest.mock import patch
 
@@ -36,7 +35,8 @@ def ci(kind, run_id=1):
            "status": "completed", "conclusion": "success"}
     jobs = [{"id": i + 10, "run_id": run_id, "run_attempt": 2,
              "head_sha": SUBJECT["commit"], "name": name, "status": "completed",
-             "conclusion": "success", "steps": [{"status": "completed", "conclusion": "success"}]}
+             "conclusion": "success", "steps": [{"name": step, "status": "completed", "conclusion": "success"}
+                                                for step in sorted(rel.REQUIRED_STEPS[name])]}
             for i, name in enumerate(sorted(names))]
     return run, {"jobs": jobs, "total_count": len(jobs)}
 
@@ -69,6 +69,10 @@ class ReleaseTests(unittest.TestCase):
         short = {"jobs": jobs["jobs"][:1], "total_count": 1}
         with self.assertRaises(ValueError):
             rel.check_run(run, short, SUBJECT, "execution", 1)
+        jobs["jobs"][0]["steps"][0]["conclusion"] = "skipped"
+        with self.assertRaises(ValueError):
+            rel.check_run(run, jobs, SUBJECT, "execution", 1)
+        jobs["jobs"][0]["steps"][0]["conclusion"] = "success"
         jobs["jobs"][0]["conclusion"] = "skipped"
         with self.assertRaises(ValueError):
             rel.check_run(run, jobs, SUBJECT, "execution", 1)
