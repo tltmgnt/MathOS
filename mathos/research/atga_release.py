@@ -28,8 +28,8 @@ REQUIRED_STEPS = {
                         "Review acceptance tests", "Dashboard tests", "Dashboard export and syntax",
                         "Multi-model advisory fixtures", "Workspace synthesis fixtures",
                         "Workspace JavaScript syntax", "Exact workspace candidate replay"},
-    "offline": {"Offline executor tests", "Offline cycle tests", "Offline feature execution tests", "Offline model candidate tests"},
-    "sandbox-fixture": {"Real isolation fixture", "Real recursive fixture", "Real multi-file workspace fixture", "Real isolated model candidate comparison"},
+    "offline": {"Offline executor tests", "Offline cycle tests", "Offline feature execution tests", "Offline model candidate tests", "Offline feature transition tests"},
+    "sandbox-fixture": {"Real isolation fixture", "Real recursive fixture", "Real multi-file workspace fixture", "Real isolated model candidate comparison", "Real feature-to-replan fixture"},
     "benchmark": {"Benchmark harness tests", "Release audit tests", "Required benchmark"},
 }
 EXTERNAL = {
