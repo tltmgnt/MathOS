@@ -1,4 +1,5 @@
 import copy
+import os
 from pathlib import Path
 import tempfile
 import subprocess
@@ -139,6 +140,70 @@ class CycleTests(unittest.TestCase):
         self.assertEqual(step.call_count, 1)
         self.assertEqual(body["executed_rounds"], 1)
         self.assertEqual(body["status"], "no-passing-candidate")
+
+
+@unittest.skipUnless(os.environ.get("ATGA_EXECUTION_TRU_CHECKOUT"),
+                     "requires pinned checkout and accepted sandbox")
+class RealCycleTests(unittest.TestCase):
+    def test_two_review_bound_rounds(self):
+        checkout = os.environ["ATGA_EXECUTION_TRU_CHECKOUT"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "source"
+            root.mkdir()
+            artifacts = Path(tmp) / "artifacts"
+            artifacts.mkdir()
+            evidence = artifacts / "review.txt"
+            evidence.write_text("synthetic fixture review, not real interface evidence\n")
+            trust = {"schema": "mathos.atga-trust/1", "reviewers": {
+                "technical": {"id": "fixture-tech", "key": "11" * 32},
+                "independent": {"id": "fixture-review", "key": "22" * 32}}, "revoked": []}
+            git(root, "init")
+            git(root, "config", "user.email", "fixture@example.invalid")
+            git(root, "config", "user.name", "fixture")
+            (root / "mathos").mkdir()
+            (root / PATH).write_text("VALUE = 1\n")
+            for n in (2, 3):
+                (root / f"regression{n}.py").write_text(
+                    "from pathlib import Path\nimport sys\n"
+                    + f"sys.exit(0 if Path({PATH!r}).read_text() == {('VALUE = ' + str(n) + chr(10))!r} else 42)\n")
+                (root / f"security{n}.py").write_text(
+                    "from pathlib import Path\n"
+                    + f"assert Path({PATH!r}).read_text() == {('VALUE = ' + str(n) + chr(10))!r}\n")
+                (root / f"independent{n}.py").write_text(
+                    "import ast\nfrom pathlib import Path\n"
+                    + f"assert ast.parse(Path({PATH!r}).read_text()).body[0].value.value == {n}\n")
+            git(root, "add", ".")
+            git(root, "commit", "-m", "baseline")
+            def job(gate, n, receipts):
+                planning = ac.replan(checkout, root, artifacts, receipts, trust)
+                gates = {"regression": f"regression{n}.py", "security": f"security{n}.py",
+                         "independent-check": f"independent{n}.py"}
+                return {"schema": "mathos.atga-campaign/1", "planning_digest": planning["digest"],
+                        "gate": gate, "target": PATH,
+                        "files": {p: ex.sha((root / p).read_bytes()) for p in [PATH, *gates.values()]},
+                        "old": f"VALUE = {n-1}", "replacements": [f"VALUE = {n}"], "gates": gates}
+            first = job("workspace", 2, [])
+            prior = cycle.step(checkout, root, artifacts, [], trust, first, ex.fingerprint(first), allow_run=True)
+            self.assertEqual(prior["body"]["candidate"]["sha256"], ex.sha(b"VALUE = 2\n"))
+            self.assertEqual((root / PATH).read_bytes(), b"VALUE = 1\n")
+            # This fixture explicitly models a human-reviewed external application and commit.
+            (root / PATH).write_text("VALUE = 2\n")
+            git(root, "add", PATH)
+            git(root, "commit", "-m", "reviewed synthetic candidate")
+            statement = {"schema": "mathos.atga-review/1", "subject": ac.subject(root),
+                         "gate": "workspace", "decision": "accept",
+                         "criteria": {k: ["review.txt"] for k in ac.CRITERIA["workspace"]},
+                         "artifacts": {"review.txt": ex.sha(evidence.read_bytes())}}
+            receipts = [{"statement": statement, "signatures": {
+                role: ac.mac(statement, role, row["id"], bytes.fromhex(row["key"]))
+                for role, row in trust["reviewers"].items()}}]
+            second = job("notation", 3, receipts)
+            nxt = cycle.step(checkout, root, artifacts, receipts, trust, second, ex.fingerprint(second),
+                             previous=prior, previous_digest=prior["digest"], allow_run=True)
+            self.assertEqual(nxt["body"]["candidate"]["sha256"], ex.sha(b"VALUE = 3\n"))
+            self.assertEqual(nxt["body"]["accepted_before"], ["workspace"])
+            self.assertEqual((root / PATH).read_bytes(), b"VALUE = 2\n")
+            self.assertEqual(nxt["body"]["release_disposition"], "HOLD")
 
 
 if __name__ == "__main__":
