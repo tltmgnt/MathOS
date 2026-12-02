@@ -34,7 +34,7 @@ class InvariantTransportTests(unittest.TestCase):
 
     def test_offset_normalization(self):
         s=c.polynomial_map(1,[poly(((0,),2),((1,),-1))])
-        p=c.candidate(s,poly(((2,),1),((1,),-2))
+        p=c.candidate(s,poly(((2,),1),((1,),-2)))
         h=bridge(1,1,[poly(((0,),1),((1,),1))])
         item=transport(SOURCE,s,h,p)
         self.assertEqual(item["target_integral"]["polynomial"],poly(((2,),1)))
