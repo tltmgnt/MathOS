@@ -1,0 +1,42 @@
+name: ATGA-R integration
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/atga_repair.py'
+      - 'mathos/research/interface_gaps.py'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_atga_repair.py'
+      - '.github/workflows/atga-repair.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'mathos/research/atga_repair.py'
+      - 'mathos/research/interface_gaps.py'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_atga_repair.py'
+      - '.github/workflows/atga-repair.yml'
+permissions:
+  contents: read
+jobs:
+  offline-planner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tltmgnt/TopoRepair-Universal
+          ref: 65d04ec12495374a79572614496fec4020a3a27e
+          path: reviewed-tru
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_interface_gaps.py -v
+      - run: python -m unittest discover -s tests -p test_atga_repair.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+      - run: |
+          python -m mathos.research.atga_repair reviewed-tru --target accessible_entry > atga-plan.json
+          python -m mathos.research.atga_repair reviewed-tru --target accessible_entry --verify atga-plan.json
