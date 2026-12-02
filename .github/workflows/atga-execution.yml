@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'mathos/research/atga_execute.py'
+      - 'mathos/research/atga_cycle.py'
+      - 'mathos/research/atga_acceptance.py'
+      - 'tests/test_atga_cycle.py'
       - 'mathos/research/atga_repair.py'
       - 'mathos/research/interface_gaps.py'
       - 'mathos/proof_analysis/**'
@@ -22,6 +25,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p test_atga_execute.py -v
+      - run: python -m unittest discover -s tests -p test_atga_cycle.py -v
   sandbox-fixture:
     runs-on: ubuntu-26.04
     steps:
@@ -39,5 +43,9 @@ jobs:
           sudo apt-get install -y bubblewrap
           dpkg-query -W bubblewrap
       - run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_execute.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
+
+      - run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_cycle.py -v
         env:
           ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
