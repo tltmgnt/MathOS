@@ -8,6 +8,7 @@ on:
       - 'tests/test_integrated_dynamics_audit.py'
       - 'tests/test_dynamics_polynomial_oracle.py'
       - 'tests/test_native_dynamics_arithmetic.py'
+      - 'tests/test_differential_checkpoint_regression.py'
       - '.github/workflows/integrated-dynamics-audit.yml'
   workflow_dispatch:
 permissions:
@@ -28,6 +29,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_dynamics_polynomial_oracle.py' -v
       - name: Native elimination arithmetic cross-check
         run: python -m unittest discover -s tests -p 'test_native_dynamics_arithmetic.py' -v
+      - name: Differential checkpoint and budget regression
+        run: python -m unittest discover -s tests -p 'test_differential_checkpoint_regression.py' -v
       - name: Negative oracle controls
         run: python -m unittest discover -s tests -p 'test_integrated_dynamics_audit.py' -v
       - name: Generate deterministic integrated developer evidence
