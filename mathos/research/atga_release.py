@@ -24,7 +24,8 @@ WORKFLOWS = {
 }
 REQUIRED_STEPS = {
     "offline-planner": {"Interface gap tests", "Pinned planner tests", "Plan replay",
-                        "Review acceptance tests", "Dashboard tests", "Dashboard export and syntax"},
+                        "Review acceptance tests", "Dashboard tests", "Dashboard export and syntax",
+                        "Multi-model advisory fixtures"},
     "offline": {"Offline executor tests", "Offline cycle tests"},
     "sandbox-fixture": {"Real isolation fixture", "Real recursive fixture"},
     "benchmark": {"Benchmark harness tests", "Release audit tests", "Required benchmark"},
