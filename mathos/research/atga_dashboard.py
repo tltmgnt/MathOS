@@ -6,7 +6,6 @@ No browser server, network, trust policy, receipt keys, execution or mutation.
 import argparse
 import base64
 import hashlib
-import html
 import json
 from pathlib import Path
 
@@ -161,15 +160,15 @@ def project_execution(packet, include_patches=False):
     return {"digest": packet["digest"], "status": body["status"], "attempts": rows}
 
 
-def project_history(packets, include_patches=False):
+def project_history(packets, include_patches=False, *, nested=False):
     rows = []
     for packet in packets:
         body = unpack(packet, {"mathos.atga-round/1", "mathos.atga-cycle/1", "mathos.atga-execution/1"})
         if body["schema"] == "mathos.atga-cycle/1":
             children = body["rounds"]
-            if type(children) is not list or not 1 <= len(children) <= 3:
+            if nested or type(children) is not list or not 1 <= len(children) <= 3:
                 raise ValueError("Invalid cycle")
-            rows.extend(project_history(children, include_patches))
+            rows.extend(project_history(children, include_patches, nested=True))
         elif body["schema"] == "mathos.atga-round/1":
             if body["gate"] not in gaps.GATES or body["target"] not in gaps.TARGETS:
                 raise ValueError("Unknown round gate or target")
@@ -182,7 +181,7 @@ def project_history(packets, include_patches=False):
             commit = body["subject"]["commit"]
             if type(commit) is not str or len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
                 raise ValueError("Invalid commit")
-            rows.append({"digest": packet["digest"], "previous": previous,
+            rows.append({"previous": previous,
                          "gate": body["gate"], "commit": commit, **execution,
                          "digest": packet["digest"]})
         else:
@@ -190,6 +189,8 @@ def project_history(packets, include_patches=False):
                          **project_execution(packet, include_patches)})
         if len(rows) > MAX_ROUNDS:
             raise ValueError("Too many history entries")
+    if len({r["digest"] for r in rows}) != len(rows):
+        raise ValueError("Duplicate history entry")
     return rows
 
 
