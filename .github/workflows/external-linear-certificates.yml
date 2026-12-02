@@ -1,0 +1,29 @@
+name: External linear certificate replay
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/external_linear_certificates.py'
+      - 'tests/test_external_linear_certificates.py'
+      - 'mathos/research/distributed_linear_discovery.py'
+      - 'tests/test_distributed_linear_discovery.py'
+      - 'mathos/research/authenticated_exchange.py'
+      - 'mathos/research/managed_workers.py'
+      - '.github/workflows/external-linear-certificates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install optional pinned candidate producer
+        run: python -m pip install z3-solver==4.13.3.0
+      - run: python -m unittest discover -s tests -p 'test_external_linear_certificates.py' -v
+      - run: python -m unittest discover -s tests -p 'test_distributed_linear_discovery.py' -v

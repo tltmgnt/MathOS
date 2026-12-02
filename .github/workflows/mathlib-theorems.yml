@@ -375,6 +375,29 @@ on:
       - 'tests/test_agent_orchestration.py'
       - 'mathos/memory/proof_archive.py'
       - 'tests/test_proof_archive.py'
+      - 'mathos/memory/structural_type_inference.py'
+      - 'tests/test_structural_type_inference.py'
+      - 'mathos/research/external_linear_certificates.py'
+      - 'tests/test_external_linear_certificates.py'
+      - 'mathos/research/polynomial_conservation.py'
+      - 'tests/test_polynomial_conservation.py'
+      - 'mathos/research/invariant_transport.py'
+      - 'tests/test_invariant_transport.py'
+      - 'mathos/research/invariant_agenda.py'
+      - 'tests/test_invariant_agenda.py'
+      - 'mathos/research/polynomial_bridge_discovery.py'
+      - 'tests/test_polynomial_bridge_discovery.py'
+      - 'mathos/research/observable_closure.py'
+      - 'tests/test_observable_closure.py'
+      - 'mathos/research/continuous_invariants.py'
+      - 'tests/test_continuous_invariants.py'
+      - 'mathos/research/differential_relations.py'
+      - 'tests/test_differential_relations.py'
+      - 'mathos/research/lyapunov_synthesis.py'
+      - 'tests/test_lyapunov_synthesis.py'
+      - 'mathos/research/nonlinear_stability.py'
+      - 'tests/test_nonlinear_stability.py'
+      - 'formal/InvariantTransport.lean'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -624,6 +647,10 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_proof_archive.py' -v
+      - name: Replay typed theorem specialization controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_structural_type_inference.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
@@ -667,6 +694,30 @@ jobs:
 
       - name: Replay portable Mathlib proof closure packets
         run: python -m unittest discover -s tests -p 'test_kernel_replay_packet.py' -v
+      - name: Replay rational linear solver certificate goals
+        run: python -m unittest discover -s tests -p 'test_external_linear_certificates.py' -v
+      - name: Replay polynomial conservation law controls
+        run: python -m unittest discover -s tests -p 'test_polynomial_conservation.py' -v
+      - name: Replay derived linear observable closure
+        run: python -m unittest discover -s tests -p 'test_observable_closure.py' -v
+      - name: Replay continuous-time first integral controls
+        run: python -m unittest discover -s tests -p 'test_continuous_invariants.py' -v
+      - name: Replay differential operator relation controls
+        run: python -m unittest discover -s tests -p 'test_differential_relations.py' -v
+      - name: Replay polynomial Lyapunov identity controls
+        run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
+      - name: Replay strict nonlinear dissipation identity controls
+        run: python -m unittest discover -s tests -p 'test_nonlinear_stability.py' -v
+      - name: Replay discovered polynomial bridge goals
+        run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
+      - name: Replay autonomous invariant agenda controls
+        run: python -m unittest discover -s tests -p 'test_invariant_agenda.py' -v
+      - name: Replay invariant transport controls
+        run: python -m unittest discover -s tests -p 'test_invariant_transport.py' -v
+      - name: Check abstract invariant transport lemmas
+        run: |
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$GITHUB_WORKSPACE/formal/InvariantTransport.lean"
       - name: Replay Mathlib theorem and rejection controls
         run: python -m unittest discover -s tests -p 'test_mathlib_adapter.py' -v
 
