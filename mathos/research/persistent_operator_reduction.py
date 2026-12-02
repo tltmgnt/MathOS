@@ -91,8 +91,13 @@ class PersistentOperatorReduction:
                 break
         else:
             remainder[lead] = pending.pop(lead)
-        if not verify_transition(basis, before, (pending, quotients, remainder)):
-            raise ValueError("invalid executable reduction transition")
+        from mathos.research.operator_trace import leading_rank
+        source = _decode(self.operator, self.dimension)
+        degree = max((sum(m) for m in source), default=0)
+        if (not verify_transition(basis, before, (pending, quotients, remainder))
+                or leading_rank(pending, self.dimension, degree) >=
+                    leading_rank(before[0], self.dimension, degree)):
+            raise ValueError("invalid ranked executable reduction transition")
         # No partial mutation of a persisted state on allowance denial.
         state.update(pending=_encode(pending), remainder=_encode(remainder),
                      quotients=[_encode(q) for q in quotients], steps=state["steps"]+1)

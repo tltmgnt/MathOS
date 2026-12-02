@@ -887,5 +887,235 @@ class OperatorRefinementTests(unittest.TestCase):
         self._kernel(os.environ["MATHOS_MATHLIB_ROOT"])
 
 
+
+class OperatorTraceTests(unittest.TestCase):
+    def test_rank_preserves_graded_lex(self):
+        from fractions import Fraction
+        from itertools import product
+        from mathos.research.operator_trace import leading_rank
+        from mathos.research.operator_algebra import _key
+        for dimension in (1,2,3):
+            for degree in (0,1,4):
+                monomials=sorted((m for m in product(range(degree+1),repeat=dimension)
+                                  if sum(m)<=degree),key=_key)
+                ranks=[leading_rank({m:Fraction(1)},dimension,degree) for m in monomials]
+                self.assertEqual(ranks,sorted(set(ranks)))
+                self.assertTrue(all(r>0 for r in ranks))
+                self.assertEqual(leading_rank({},dimension,degree),0)
+        with self.assertRaises(ValueError):
+            leading_rank({(3,):Fraction(1)},1,2)
+
+    def test_portable_trace_and_tampering(self):
+        import copy
+        import json
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research,reduce_operator
+        from mathos.research.operator_trace import build_trace,verify_trace
+        from mathos.research.persistent_operator_reduction import PersistentOperatorReduction
+        m=TheoremMemory(":memory:")
+        try:
+            p=signed_polynomial(2,[([1,0],1),([0,1],-1)])
+            research=OperatorAlgebraResearch(m,p)
+            research.advance(work_cap=100000,check_cap=0,mode="discover")
+            c=certificate_from_research(research)
+            for op in ([[[2,0],"1","2"]],[[[1,0],"1","3"]],[]):
+                denied=build_trace(p,c,op,work_cap=0)
+                self.assertEqual(denied["status"],"deferred")
+                report=build_trace(p,c,op,work_cap=100000)
+                self.assertEqual(report["status"],"symbolic_trace_checked",report)
+                trace=json.loads(json.dumps(report["trace"]))
+                self.assertTrue(verify_trace(p,c,op,trace))
+                self.assertEqual(trace["witness"],reduce_operator(p,c,op))
+                persistent=PersistentOperatorReduction(m,p,c,op)
+                result=persistent.advance(work_cap=100000,check_cap=0)
+                self.assertEqual(result["witness"],trace["witness"])
+                self.assertEqual(result["steps"],report["steps"])
+                self.assertLessEqual(report["steps"],int(report["initial_rank_hex"],16))
+                forged=copy.deepcopy(trace)
+                forged["states"].insert(1,copy.deepcopy(forged["states"][0]))
+                self.assertFalse(verify_trace(p,c,op,forged))
+                forged=copy.deepcopy(trace)
+                forged["witness"]["member"]=not forged["witness"]["member"]
+                self.assertFalse(verify_trace(p,c,op,forged))
+                forged=copy.deepcopy(trace)
+                forged["problem"]="other"
+                self.assertFalse(verify_trace(p,c,op,forged))
+                if len(trace["states"])>2:
+                    forged=copy.deepcopy(trace)
+                    del forged["states"][1]
+                    self.assertFalse(verify_trace(p,c,op,forged))
+            self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+        finally:
+            m.close()
+
+
+
+class KernelOperatorTraceTests(unittest.TestCase):
+    def _inputs(self,m):
+        from mathos.research.operator_algebra import OperatorAlgebraResearch,signed_polynomial
+        from mathos.research.operator_ideal import certificate_from_research
+        from mathos.research.operator_trace import build_trace
+        p=signed_polynomial(2,[([1,0],1),([0,1],-1)])
+        r=OperatorAlgebraResearch(m,p)
+        r.advance(work_cap=100000,check_cap=0,mode="discover")
+        c=certificate_from_research(r)
+        op=[[[1,0],"1","2"]]
+        report=build_trace(p,c,op,work_cap=100000)
+        self.assertEqual(report["status"],"symbolic_trace_checked")
+        return p,c,op,report["trace"]
+
+    def _lifecycle(self,mathlib_root):
+        import copy
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from mathos.memory.mathlib_adapter import contract
+        from mathos.research.kernel_operator_trace import (
+            KernelTraceResearch,obligation_count,trace_obligation,
+        )
+        with TemporaryDirectory() as directory:
+            path=Path(directory)/"trace.sqlite"
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                p,c,op,trace=self._inputs(m)
+                count=obligation_count(trace)
+                jobs=[trace_obligation(p,c,op,trace,i) for i in range(count)]
+                self.assertEqual([j["kind"] for j in jobs],
+                    ["conservation","rank_descent"]*(len(trace["states"])-1)
+                    +["length_bound","quotient_equation"])
+                self.assertEqual(jobs[0]["graph"]["nodes"][jobs[0]["graph"]["root"]]["op"],"forall")
+                rank=jobs[1]["graph"]
+                self.assertTrue(any(n.get("name")=="HMul.hMul" for n in rank["nodes"]))
+                self.assertEqual(rank["nodes"][rank["root"]]["op"],"app")
+                forged=copy.deepcopy(trace)
+                forged["states"].insert(1,copy.deepcopy(forged["states"][0]))
+                with self.assertRaises(ValueError):
+                    trace_obligation(p,c,op,forged,0)
+                with self.assertRaises(ValueError):
+                    trace_obligation(p,c,op,trace,count)
+                r=KernelTraceResearch(m,p,c,op,trace)
+                self.assertEqual(r.advance(work_cap=0,check_cap=2)["result"]["status"],"deferred")
+                denied=r.advance(work_cap=100000,check_cap=0)
+                self.assertEqual(denied["result"]["reason"],"no_checker_allowance")
+                self.assertEqual(m.db.execute("SELECT COUNT(*) FROM theorem_record").fetchone()[0],0)
+                first=r.advance(work_cap=100000,check_cap=1)
+                self.assertEqual(first["result"]["status"],"deferred",first)
+                self.assertIsNotNone(first["pending_proof"])
+                self.assertEqual(first["completed_history"],0)
+                saved=r.snapshot()
+            finally:
+                m.close()
+            m=TheoremMemory(path,mathlib_root=mathlib_root,timeout=60)
+            try:
+                r=KernelTraceResearch(m,p,c,op,trace)
+                self.assertEqual(r.snapshot(),saved)
+                for i in range(count):
+                    report=r.advance(work_cap=100000,check_cap=1 if i==0 else 2)
+                    self.assertEqual(report["result"]["status"],"obligation_checked",report)
+                    self.assertEqual(report["result"]["index"],i)
+                    self.assertEqual(report["result"]["goal"],contract(jobs[i]["graph"])["id"])
+                self.assertEqual(r.advance(work_cap=100000,check_cap=0)["result"]["status"],
+                                 "historical_completion")
+                self.assertEqual(r.replay_all(work_cap=100000,check_cap=count-1)["status"],"deferred")
+                fresh=r.replay_all(work_cap=100000,check_cap=count)
+                self.assertEqual(fresh["status"],"kernel_checked_trace_obligations",fresh)
+                self.assertEqual([x["goal"] for x in fresh["obligations"]],
+                                 [contract(j["graph"])["id"] for j in jobs])
+                m.quarantine(fresh["obligations"][0]["proof"],"withdraw trace obligation")
+                self.assertNotEqual(r.replay_all(work_cap=100000,check_cap=count)["status"],
+                                    "kernel_checked_trace_obligations")
+            finally:
+                m.close()
+
+    def test_zero_trace_plan(self):
+        from mathos.research.operator_trace import build_trace
+        from mathos.research.kernel_operator_trace import obligation_count,trace_obligation
+        m=TheoremMemory(":memory:")
+        try:
+            p,c,_,_=self._inputs(m)
+            trace=build_trace(p,c,[],work_cap=100000)["trace"]
+            self.assertEqual(obligation_count(trace),2)
+            self.assertEqual(trace_obligation(p,c,[],trace,0)["kind"],"length_bound")
+            self.assertEqual(trace_obligation(p,c,[],trace,1)["kind"],"quotient_equation")
+        finally:
+            m.close()
+
+    def test_simulated_trace_obligations(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_trace_obligations(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
+
+class ComposedOperatorTraceTests(unittest.TestCase):
+    def _lifecycle(self,mathlib_root):
+        from mathos.research.kernel_operator_trace import KernelTraceResearch,obligation_count
+        from mathos.research.composed_operator_trace import compose_trace,bundle_graph
+        from mathos.memory.kernel_composition import translate
+        from mathos.memory.theorem_memory import MATHLIB_PROFILE
+        from mathos.memory.mathlib_adapter import contract
+        m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
+        try:
+            p,c,op,trace=KernelOperatorTraceTests()._inputs(m)
+            research=KernelTraceResearch(m,p,c,op,trace)
+            self.assertEqual(compose_trace(research,work_cap=100000,check_cap=10)["status"],
+                             "deferred")
+            count=obligation_count(trace)
+            for _ in range(count):
+                report=research.advance(work_cap=100000,check_cap=2)
+                self.assertEqual(report["result"]["status"],"obligation_checked",report)
+            ids=research.snapshot()["records"]
+            distinct=len(set(ids))
+            graph=bundle_graph([research._goal(i)["graph"] for i in range(count)])
+            # Allow admission, but not the second full dependency replay.
+            report=compose_trace(research,work_cap=100000,check_cap=distinct+1)
+            self.assertEqual(report["status"],"deferred",report)
+            records=list(m.exact_candidates(graph,profile=MATHLIB_PROFILE))
+            self.assertEqual(len(records),1)
+            proof=compose_trace(research,work_cap=100000,check_cap=distinct+1)
+            self.assertEqual(proof["status"],"kernel_checked_bundle",proof)
+            self.assertEqual(proof["proof"],records[0])
+            self.assertEqual(proof["goal"],contract(graph)["id"])
+            item=m.replay(proof["proof"])
+            self.assertEqual(item["record"]["dependencies"],list(dict.fromkeys(ids)))
+            self.assertEqual(item["record"]["graph"],graph)
+            recipe=item["record"]["recipe"]
+            inputs=[{"id":rid,"body":m._load(rid)} for rid in dict.fromkeys(ids)]
+            rendered=translate(graph,recipe,inputs)
+            self.assertIn("And.intro",rendered)
+            wrong=bundle_graph([research._goal(i)["graph"] for i in reversed(range(count))])
+            with self.assertRaises(ValueError):
+                translate(wrong,recipe,inputs)
+            m.quarantine(ids[0],"withdraw trace dependency")
+            self.assertNotEqual(compose_trace(research,work_cap=100000,check_cap=distinct+1)
+                                ["status"],"kernel_checked_bundle")
+        finally:
+            m.close()
+
+    def test_simulated_composed_trace(self):
+        from unittest.mock import patch
+        from mathos.memory.mathlib_adapter import contract
+        def simulated(graph,**kwargs):
+            # Exercise the real data-only composition renderer even with
+            # a simulated kernel backend.
+            if kwargs.get("composition") is not None:
+                from mathos.memory.kernel_composition import translate
+                c=kwargs["composition"]
+                translate(graph,c["recipe"],c["records"])
+            return {**contract(graph),"status":"kernel_checked"}
+        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            self._lifecycle("/simulated")
+
+    @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
+    def test_actual_composed_trace(self):
+        self._lifecycle(os.environ["MATHOS_MATHLIB_ROOT"])
+
+
 if __name__=="__main__":
     unittest.main()
