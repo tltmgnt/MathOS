@@ -65,3 +65,37 @@ jobs:
           else
             echo "No benchmark report generated."
           fi
+  native-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: subject
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tltmgnt/TopoRepair-Universal
+          ref: 65d04ec12495374a79572614496fec4020a3a27e
+          path: reviewed-tru
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install reviewed browser version
+        run: |
+          python -m pip install 'playwright==1.57.0'
+          python -m playwright install --with-deps chromium
+      - name: Native browser harness tests
+        working-directory: subject
+        run: python -m unittest discover -s tests -p test_atga_native_browser.py -v
+      - name: Native workspace browser benchmark
+        working-directory: subject
+        run: python -m mathos.research.atga_native_browser ../reviewed-tru . --allow-reviewed-browser-run --output ../atga-native-browser.json
+      - if: always()
+        run: |
+          if test -f atga-native-browser.json; then
+            cat atga-native-browser.json
+          else
+            echo "No native browser report generated."
+          fi
