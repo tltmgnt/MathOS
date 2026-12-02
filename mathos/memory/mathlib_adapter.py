@@ -121,9 +121,7 @@ def _source(goal, proof_term, strategy):
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
         if strategy in ("normalize_numbers", "closed_numeric_refutation", "rational_ring",
-                        "signed_sum_induction", "linear_arithmetic"):
-            return _generated_source(goal, proof)
-        if strategy == "ring" and _normalize_real_zero(goal) != goal:
+                        "signed_sum_induction", "ring", "linear_arithmetic"):
             return _generated_source(goal, proof)
     else:
         proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)
