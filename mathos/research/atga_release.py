@@ -27,7 +27,7 @@ REQUIRED_STEPS = {
     "offline-planner": {"Interface gap tests", "Pinned planner tests", "Plan replay",
                         "Review acceptance tests", "Dashboard tests", "Dashboard export and syntax",
                         "Multi-model advisory fixtures", "Workspace synthesis fixtures",
-                        "Workspace JavaScript syntax"},
+                        "Workspace JavaScript syntax", "Exact workspace candidate replay"},
     "offline": {"Offline executor tests", "Offline cycle tests"},
     "sandbox-fixture": {"Real isolation fixture", "Real recursive fixture"},
     "benchmark": {"Benchmark harness tests", "Release audit tests", "Required benchmark"},
