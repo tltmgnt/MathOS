@@ -119,9 +119,7 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
-        if strategy in ("normalize_numbers", "closed_numeric_refutation", "rational_ring", "signed_sum_induction"):
-            return _generated_source(goal, proof)
-        if strategy == "ring" and _normalize_real_zero(goal) != goal:
+        if strategy in ("ring", "normalize_numbers", "closed_numeric_refutation", "rational_ring", "signed_sum_induction"):
             return _generated_source(goal, proof)
     else:
         proof = render(proof_term, allowed_constants=MATHLIB_CONSTANTS)

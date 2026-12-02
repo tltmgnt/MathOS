@@ -73,6 +73,8 @@ class MathlibTests(unittest.TestCase):
         arithmetic = _source(goal, None, "normalize_numbers")
         self.assertIn("set_option linter.unusedTactic false in", arithmetic)
         self.assertIn("#print axioms MathOSUMIR.checked", arithmetic)
+        ring = _source(contract(commutative_goal("Rat"))["goal"], None, "ring")
+        self.assertIn("set_option linter.unusedVariables false in", ring)
 
     def test_unavailable_is_not_refutation(self):
         with tempfile.TemporaryDirectory() as path:
@@ -94,6 +96,16 @@ class MathlibTests(unittest.TestCase):
         self.assertEqual(rejected["status"], "rejected", rejected)
         rejected = check(false, mathlib_root=root, strategy="normalize_numbers")
         self.assertEqual(rejected["status"], "rejected", rejected)
+        unused_binder = graph(
+            {"op": "const", "name": "Nat"},
+            {"op": "var", "binder": 0},
+            {"op": "nat", "value": 1},
+            {"op": "nat", "value": 1},
+            {"op": "eq", "left": 2, "right": 3},
+            {"op": "forall", "binder": 0, "domain": 0, "body": 4},
+        )
+        checked = check(unused_binder, mathlib_root=root, strategy="ring")
+        self.assertEqual(checked["status"], "kernel_checked", checked)
 
 
 if __name__ == "__main__":
