@@ -83,6 +83,51 @@ class PortableDynamicsTests(unittest.TestCase):
         finally:
             memory.close()
 
+
+    def test_source_audit_deferral_survives_export(self):
+        # Simulate the audit outcome after native proof dispatch; this
+        # checks control flow only, not kernel correctness.
+        from unittest.mock import patch
+        from mathos.research import portable_dynamics as pd
+        j,native=JOBS[2]
+        row={"status":"deferred","reason":"resource_limit"}
+        proof={"status":"kernel_checked","proof":"0"*64,"goal":"1"*64}
+        memory=TheoremMemory(":memory:")
+        try:
+            with patch.object(pd.u,"prove",return_value=proof), \
+                 patch.object(pd,"audit",return_value={"reports":[row]}), \
+                 patch.object(pd,"export_records") as export:
+                result=export_packet(memory,j,u.envelope(j,native),kernel=True,
+                                     work_cap=100000,check_cap=10)
+                self.assertEqual(result["status"],"deferred")
+                self.assertEqual(result["audit"],row)
+                self.assertNotIn("packet",result)
+                export.assert_not_called()
+        finally:
+            memory.close()
+
+    def test_receiving_audit_deferral_survives_reproduction(self):
+        # Mock native proof and import receipts to isolate the final gate.
+        from unittest.mock import patch
+        from mathos.research import portable_dynamics as pd
+        j,native=JOBS[2]
+        root,goal="0"*64,"1"*64
+        body={"graph":{},"profile":"fixture"}
+        proof={"status":"kernel_checked","proof":root,"goal":goal}
+        packet={"job":j,"certificate":u.envelope(j,native),
+                "proof":{"root":root,"goal":goal,"records":[]}}
+        row={"status":"deferred","reason":"resource_limit"}
+        received={"id":root,"record":body,"evidence":{"status":"kernel_checked"}}
+        with patch.object(pd,"_validate",return_value=({"status":"exact_certificate_checked"},body)), \
+             patch.object(pd.u,"prove",return_value=proof), \
+             patch.object(pd,"import_records",return_value=received), \
+             patch.object(pd,"audit",return_value={"reports":[row]}):
+            result=reproduce(packet,work_cap=100000,check_cap=10)
+            self.assertEqual(result["status"],"deferred")
+            self.assertEqual(result["audit"],row)
+            self.assertNotIn("assurance",result)
+
+
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
     def test_composed_kernel_export_and_separate_reproduction(self):
         root=os.environ["MATHOS_MATHLIB_ROOT"]
