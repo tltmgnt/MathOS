@@ -291,7 +291,7 @@ and independent security assessment remain pending. Release remains HOLD.
 
 ## ATGA-R 09 — cross-repository engineering benchmark
 
-The fixed acceptance benchmark requires all 37 test methods across six
+The fixed acceptance benchmark requires all 43 test methods across seven
 native ATGA suites, with the real pinned TopoRepair planner and actual
 sandbox fixtures enabled. No skips, missing methods, expected failures or
 unexpected successes count as a pass. A fresh isolation probe is required
@@ -334,5 +334,64 @@ acceptance register. The release auditor distinguishes benchmark summary
 consistency and transport-level GitHub observations from independent
 provenance and review. Even with all five engineering observations present,
 all seven external acceptance requirements remain open and the release
-disposition is HOLD. Multi-model advisory integration is not implemented
-by this phase.
+disposition is HOLD. The separate advisory integration is described below.
+
+## ATGA-R 04 — multi-model repair advisory
+
+The pinned TopoRepair collaboration and adapter modules now support
+advisory action panels attached to an exact freshly generated baseline
+planning context. The context must name an actionable gate and one of the
+six enumerated repair categories. Only action selection is supported:
+models do not generate or execute patches through this bridge.
+
+Generate a context (no model requests):
+
+```sh
+python -m mathos.research.atga_advisory /path/to/reviewed-tru context --gate workspace --category review-security > /private/context.json
+```
+
+For an offline panel prepare a JSON object with context (the complete
+generated context), providers (two to ten distinct supported profile names),
+and submissions (a map from provider name to a context_sha256 and response
+object). Compute the context digest with atga_execute.fingerprint on the
+complete context. Provider response shapes follow the pinned TopoRepair
+profile contracts. Missing, stale and invalid submissions cannot contribute
+to consensus. Offline fixtures are not proof of actual provider authorship.
+
+```sh
+python -m mathos.research.atga_advisory /path/to/reviewed-tru offline /private/panel.json > /private/panel-report.json
+python -m mathos.research.atga_advisory /path/to/reviewed-tru offline /private/panel.json --verify /private/panel-report.json
+```
+
+Live mode is a separate experimental path. It requires a request object
+with context and models (map of two to four distinct supported providers
+to exact reviewed model IDs), an independently reviewed request digest,
+and explicit --allow-live for hosted requests and/or --allow-local for
+a trusted loopback daemon. The request digest uses atga_execute.fingerprint.
+No API keys belong in the request or report. Only the selected provider's
+credential environment variable is forwarded to its child process; all
+other provider keys are excluded. The pinned adapters send only a fixed
+category prompt, not gate names, source, raw logs, review evidence or
+campaigns. A local daemon may still forward requests upstream; review it
+separately. Each provider is attempted once, with no retry. Live requests
+can incur charges, and availability and compatibility are not established.
+Do not use operational credentials or invoke live providers until separately
+approved under the outstanding upstream and security acceptance requirements.
+
+Offline profiles cover OpenAI, Anthropic, Google, xAI, Meta, DeepSeek,
+Mistral, Qwen, Hugging Face and local/custom. The pinned live adapter supports
+eight hosted destinations plus local loopback; Meta is offline-only.
+The bridge independently aggregates normalized advisory votes, distinguishes
+complete agreement from disagreement and incomplete panels, and never
+converts a vote into patch approval or gate acceptance. Live observations
+are not replayable provider attestations. The current context uses the
+baseline actionable frontier only; review-bound successor consultation
+is not yet supported. No automatic live requests occur inside repair cycles.
+
+Six regression methods cover pinned offline replay, disagreement, missing
+and stale evidence, model validation, explicit opt-in and simulated live
+response failure. Actual live compatibility tests require separate approval.
+The native benchmark now requires 43 tests across seven suites plus the
+existing 18 deterministic planning trials. Benchmark and release audit
+bind the advisory module pins and CI requires the named advisory fixture
+step. Release remains HOLD.
