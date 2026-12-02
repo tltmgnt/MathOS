@@ -623,6 +623,30 @@
           "reference": "docs/portfolio/EXACT_ORACLE_REGRESSION.md",
           "source_sha": "471c3d7042af7cf213dba4c530c1018f50ef3d04",
           "scope": "Actual isolated arithmetic evidence, not native discovery, integration, kernel or external validation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_native_dynamics_arithmetic.py",
+          "source_sha": "7e9182cc528202251e643f659bd6dc5eaf09c875",
+          "scope": "Eight extracted-function arithmetic regression tests passed; complete-module CI execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NATIVE_DYNAMICS_ARITHMETIC.md",
+          "source_sha": "c14a5a802db49930cbc16b18b5ccdad8cfdc639d",
+          "scope": "Scoped local arithmetic execution, source snippet comparison, no kernel or full integration result."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_checkpoint_regression.py",
+          "source_sha": "c624cf497e384918b97772a7c53e17cfa338b5dd",
+          "scope": "Six isolated SQLite checkpoint tests passed including 217 budget-denial attempts; full-module CI pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_CHECKPOINT_REGRESSION.md",
+          "source_sha": "dc5a183578a784585d50db036e3e20322b01e254",
+          "scope": "Measured cooperative resource boundaries and persistence controls; exact module hashes and isolated support harness limitations."
         }
       ],
       "review": null
@@ -936,6 +960,30 @@
           "reference": "docs/portfolio/EXACT_ORACLE_REGRESSION.md",
           "source_sha": "471c3d7042af7cf213dba4c530c1018f50ef3d04",
           "scope": "Actual isolated arithmetic evidence, not native discovery, integration, kernel or external validation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_native_dynamics_arithmetic.py",
+          "source_sha": "7e9182cc528202251e643f659bd6dc5eaf09c875",
+          "scope": "Eight extracted-function arithmetic regression tests passed; complete-module CI execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NATIVE_DYNAMICS_ARITHMETIC.md",
+          "source_sha": "c14a5a802db49930cbc16b18b5ccdad8cfdc639d",
+          "scope": "Scoped local arithmetic execution, source snippet comparison, no kernel or full integration result."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_checkpoint_regression.py",
+          "source_sha": "c624cf497e384918b97772a7c53e17cfa338b5dd",
+          "scope": "Six isolated SQLite checkpoint tests passed including 217 budget-denial attempts; full-module CI pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_CHECKPOINT_REGRESSION.md",
+          "source_sha": "dc5a183578a784585d50db036e3e20322b01e254",
+          "scope": "Measured cooperative resource boundaries and persistence controls; exact module hashes and isolated support harness limitations."
         }
       ],
       "review": null
@@ -1654,6 +1702,24 @@
         "total": 13,
         "failed": [],
         "pending": 13
+      },
+      {
+        "pr": 690,
+        "sha": "9b191cdb5175a64c4c4a417760a9e9790458c9ad",
+        "merged": false,
+        "passed": 0,
+        "total": 12,
+        "failed": [],
+        "pending": 12
+      },
+      {
+        "pr": 691,
+        "sha": "2e988a565cd7a87c310d5b243a3c180fe63c4fc6",
+        "merged": false,
+        "passed": 0,
+        "total": 7,
+        "failed": [],
+        "pending": 7
       }
     ],
     "blockers": [
