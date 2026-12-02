@@ -3968,3 +3968,50 @@ not a proved general representation theorem. Revalidating the trace is
 atomic per round, and all allocation, arithmetic, serialization and
 kernel time are not fully metered. No local execution, formal compilation,
 novel theorem, performance or Millennium Problem claim.
+
+## Cycle 066 — composed trace theorems and rational denominator clearing
+
+Stack on provisional #649 exact head f6deaab45f4416cfc60d2f44db2e2229429b4866.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 8/9, #644 8/9,
+#645 7/9, #646 7/10, #647 2/10, #648 0/10, #649 0/10 observed
+successful workflows. Pinned Mathlib verification remains outstanding.
+No main mutation.
+
+The existing data-only kernel composition engine gains an ordered
+conjunction rule. It reconstructs a balanced conjunction from the
+exact source graphs in the supplied order and a matching nested
+And.intro proof term from regenerated dependency declarations.
+Duplicate leaf proofs are permitted but dependency replay is deduplicated.
+A different target graph is rejected. No arbitrary Lean source is accepted.
+
+compose_trace independently revalidates the portable trace and binds
+each completed record to the expected obligation graph and profile.
+The combined theorem contains all 2n+2 exact obligations as leaves;
+the trace digest is returned alongside the proof identity. The
+content-addressed theorem record is the admission checkpoint. A denied
+fresh replay can resume without readmission; each successful fresh
+replay verifies the complete dependency closure, including quarantine.
+The conjunction is a formal target, not a proof of the Python trace
+verifier, the ideal completeness hypotheses, or a derivation of final
+conservation from earlier edges alone.
+
+formal/OperatorDenominatorClearing.lean supplies abstract rational
+nonzero-scale cancellation, signed-half equality equivalence, and a
+natural-half equality bridge given exact scaled rational decompositions.
+Axiom reports and pinned Lean replay registered. This does not prove
+that the executable translator supplies correct decompositions for
+every sparse polynomial.
+
+Tests cover incomplete input, exact ordered graph composition,
+admission/replay allowance exhaustion, durable record reuse, dependency
+quarantine, different conjunction rejection, actual source regeneration
+with a simulated checker and pinned Mathlib replay. Workflow source
+trigger and explicit formal replay added. No local execution or
+Lean compilation; fresh CI required.
+
+Limits: atomic bundle construction and dependency replay can require
+larger work/check allowances, and proof source size grows with the
+trace. No formal representation refinement, concrete ideal completeness
+theorem, autonomous research integration beyond theorem-memory reuse,
+or fully verified executable algorithm. No distributed execution,
+novel theorem, performance or Millennium Problem claim.
