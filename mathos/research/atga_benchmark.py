@@ -24,6 +24,7 @@ SUITES = {
     "test_atga_cycle.py": 8,
     "test_atga_dashboard.py": 6,
     "test_atga_advisory.py": 6,
+    "test_atga_synthesis.py": 4,
 }
 REPETITIONS = 3
 SCOPE = "Synthetic engineering fixtures and actual pinned planning/isolation; no live feature repair or production acceptance"
