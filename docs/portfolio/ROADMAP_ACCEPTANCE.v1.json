@@ -104,6 +104,42 @@
           "reference": "mathos/memory/theorem_memory.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_dependency_audit.py",
+          "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
+          "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_dependency_audit.py",
+          "source_sha": "860fa26a78af9050382f62ccfd76c839159763c0",
+          "scope": "Structural, quarantine, resource, checker mismatch and conditional real Lean/Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
+          "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
+          "scope": "Audit contract, classification and historical impact limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
         }
       ],
       "review": null
@@ -698,6 +734,24 @@
           "reference": "docs/portfolio/EVIDENCE_CONTRACTS.md",
           "source_sha": "4f571b4e8ea9d5178bccd5b902da78b21bd58c0e",
           "scope": "Compatibility and assurance documentation."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
         }
       ],
       "review": null
@@ -774,6 +828,42 @@
           "reference": "docs/portfolio/KERNEL_REPLAY_PACKETS.md",
           "source_sha": "111e7b439fd7c7b942faca5ef9b2b589b880f802",
           "scope": "Reproduction procedure and trust boundary."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_dependency_audit.py",
+          "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
+          "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_dependency_audit.py",
+          "source_sha": "860fa26a78af9050382f62ccfd76c839159763c0",
+          "scope": "Structural, quarantine, resource, checker mismatch and conditional real Lean/Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
+          "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
+          "scope": "Audit contract, classification and historical impact limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
         }
       ],
       "review": null
@@ -991,6 +1081,24 @@
           "reference": "docs/portfolio/AGENT_APPROVAL.md",
           "source_sha": "1a1e144e5e3110e8c928024f63120ddec18a25b2",
           "scope": "Trusted local operator workflow and audit limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_dependency_audit.py",
+          "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
+          "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_dependency_audit.py",
+          "source_sha": "860fa26a78af9050382f62ccfd76c839159763c0",
+          "scope": "Structural, quarantine, resource, checker mismatch and conditional real Lean/Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
+          "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
+          "scope": "Audit contract, classification and historical impact limitations."
         }
       ],
       "review": null
