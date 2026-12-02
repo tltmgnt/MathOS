@@ -4972,3 +4972,52 @@ skip and pass exits. No actual native/kernel execution claimed.
 25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
 No merge or main mutation. Next Ω-106: exact-head regression
 evidence triage, prioritize actual native failures and proof replay.
+
+## Cycle 106 — exact polynomial oracle regression
+
+Stack on provisional #689 head 7a181d61bad70bb14b92da6b9b2e5b4ffe94b46e.
+All 13 observed workflows queued, focused replay 46723724785 no artifacts.
+Local checkout DNS blocked. Extract independent polynomial oracle and
+reject malformed dimensions, canonical encoding, bridge/closure shape
+and invalid operator order. Eight isolated exact arithmetic tests
+passed on Python 3.13.5 with matching committed blob hashes; seven
+native identity kinds exercised by hand-built fixtures. Integrated
+audit and evaluation use the new oracle; integration not executed.
+No native discovery or Lean success, external validation, acceptance
+promotion or merge. 25 partial, 2 blocked, 0 accepted; README 10/27.
+Next Ω-107: native arithmetic and discovery regression, or actual
+focused CI failure triage when evidence is available.
+
+## Cycle 107 — native dynamics arithmetic regression
+
+Stack on provisional #690 head 9b191cdb5175a64c4c4a417760a9e9790458c9ad.
+All 12 observed workflows queued; focused replay 46724591848 no artifacts.
+Local full checkout DNS blocked. Eight tests executed successfully on
+Python 3.13.5 using 26 source-extracted native and oracle functions,
+compared with fetched snippets by length and FNV-1a checksum, with
+no-op resource accounting. Generated invariants and differential
+operators checked by separate polynomial arithmetic. Committed test
+blob matches local file; full-module CI registered but unexecuted.
+No native persistence, end-to-end discovery, Lean, or external
+validation claim. 25 partial, 2 blocked, 0 accepted; README 10/27.
+No merge or main mutation. Next Ω-108: native persistent discovery
+and budget regression or focused CI failure triage when available.
+
+## Cycle 108 — persistent differential discovery and resource regression
+
+Stack on provisional #691 head 2e988a565cd7a87c310d5b243a3c180fe63c4fc6.
+Seven returned parent workflows queued; local full checkout DNS blocked.
+Six isolated SQLite tests passed on Python 3.13.5, with the complete
+differential engine, resource accounting and independent oracle matching
+repository blob hashes. Extracted supporting polynomial helpers and
+minimal database/exception/kernel-interface harness; no full theorem
+memory or kernel execution. 217 insufficient allowances tested across
+four oscillator steps, preserving exact checkpoint bytes/checksum.
+Exact sufficient allowances reproduced uninterrupted state; nested
+budget denial, transaction abort/retry, checksum and rehashed false
+certificate rejection, interleaved projects and restart tested.
+D²+1 and D⁴ generated and oracle checked. No hard runtime bound,
+power-loss or multi-writer guarantee. Complete-module CI registered.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-109: persistent invariant discovery
+and transactional candidate stream regression or observed CI triage.
