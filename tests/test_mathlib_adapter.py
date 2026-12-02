@@ -84,6 +84,35 @@ class MathlibTests(unittest.TestCase):
         self.assertIn("set_option warningAsError true", linear)
         self.assertIn("#print axioms MathOSUMIR.checked", linear)
 
+    def test_unused_binder_source_keeps_strict_kernel_policy(self):
+        from mathos.memory.mathlib_adapter import _source
+        goal = graph(
+            {"op": "const", "name": "Nat"},
+            {"op": "nat", "value": 0},
+            {"op": "eq", "left": 1, "right": 1},
+            {"op": "forall", "binder": 0, "domain": 0, "body": 2},
+        )
+        proof = graph(
+            {"op": "const", "name": "Nat"},
+            {"op": "nat", "value": 0},
+            {"op": "const", "name": "Eq.refl"},
+            {"op": "app", "fn": 2, "args": [1]},
+            {"op": "lambda", "binder": 0, "domain": 0, "body": 3},
+        )
+        for term, strategy in ((proof, None), (None, "intro_reflexivity")):
+            source = _source(contract(goal)["goal"], term, strategy)
+            self.assertIn("set_option linter.unusedVariables false in\n"
+                          "theorem checked : " + contract(goal)["goal"], source)
+            self.assertIn("set_option warningAsError true", source)
+            self.assertIn("set_option autoImplicit false", source)
+            self.assertNotIn("linter.unusedTactic false", source)
+            self.assertIn("#print axioms MathOSUMIR.checked", source)
+            if os.getenv("MATHOS_MATHLIB_ROOT"):
+                result = check(goal, mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"],
+                               proof_term=term, strategy=strategy)
+                self.assertEqual(result["status"], "kernel_checked", result)
+                self.assertEqual(result["id"], contract(goal)["id"])
+
     def test_unavailable_is_not_refutation(self):
         with tempfile.TemporaryDirectory() as path:
             result = check(commutative_goal("Real"), mathlib_root=path, strategy="ring")

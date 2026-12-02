@@ -56,7 +56,8 @@ theorem kernel_eq_of_sup (f : M →ₗ[K] N) (A S : Submodule K M)
   intro y hy
   have hsup : y ∈ A ⊔ S := by rw [spans]; trivial
   obtain ⟨a, ha, r, hr, he⟩ := Submodule.mem_sup.mp hsup
-  have hfa : f a = 0 := LinearMap.mem_ker.mp (sound ha)
+  have hsound : ∀ ⦃z : M⦄, z ∈ A → z ∈ LinearMap.ker f := sound
+  have hfa : f a = 0 := LinearMap.mem_ker.mp (hsound ha)
   have hfy : f y = 0 := LinearMap.mem_ker.mp hy
   have hfr : f r = 0 := by
     rw [← he, map_add, hfa, zero_add] at hfy

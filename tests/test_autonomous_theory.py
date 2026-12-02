@@ -30,6 +30,13 @@ BRIDGE=u.job("discrete_bridge",{"target":MAP,"source":MAP})
 DISCRETE=u.job("discrete_invariant",MAP)
 
 
+def promotion_status(event, status):
+    # Discovery wraps a unified-dynamics event; only promotion lanes return
+    # their status directly in the theory event's result.
+    lane = event["lane"]
+    return lane is not None and lane[0] == "promote" and event["result"]["status"] == status
+
+
 def until(theory,predicate,limit=300,check_cap=0):
     for _ in range(limit):
         event=theory.step(work_cap=100000,check_cap=check_cap)
@@ -61,7 +68,7 @@ class AutonomousTheoryTests(unittest.TestCase):
             try:
                 a=AutonomousTheory(m,p)
                 self.assertEqual(a.snapshot(),before)
-                event=until(a,lambda e:e["result"]["status"]=="promoted")
+                event=until(a,lambda e:promotion_status(e,"promoted"))
                 self.assertEqual(len(event["result"]["new_jobs"]),2)
                 self.assertEqual(a.snapshot()["derived_jobs"],2)
                 jobs={j["id"]:j["job"] for j in a.jobs()}
@@ -82,8 +89,8 @@ class AutonomousTheoryTests(unittest.TestCase):
                 self.assertEqual(item["native"]["rate"],"2")
                 self.assertEqual(u.verify(jobs[child],item,work_cap=100000)["status"],
                                  "strict_dissipation_checked")
-                event=until(a,lambda e:e["result"].get("rule")=="exact_decay_to_differential"
-                            and e["result"]["status"]=="promoted")
+                event=until(a,lambda e:promotion_status(e,"promoted")
+                            and e["result"]["rule"]=="exact_decay_to_differential")
                 grandchild=event["result"]["children"][0]
                 edge=next(e for e in a.dependencies() if e["child"]==grandchild)
                 self.assertEqual(edge["parent"],child)
@@ -104,7 +111,7 @@ class AutonomousTheoryTests(unittest.TestCase):
             seen=set()
             for _ in range(180):
                 e=a.step(work_cap=100000)
-                if e["result"]["status"]=="promoted":
+                if promotion_status(e,"promoted"):
                     seen.add(e["result"]["rule"])
                 if len(seen)==3:
                     break
@@ -128,10 +135,10 @@ class AutonomousTheoryTests(unittest.TestCase):
         m=TheoremMemory(":memory:")
         try:
             a=AutonomousTheory(m,problem([LYAP],max_jobs=2,powers=[1,2]))
-            until(a,lambda e:e["result"]["status"]=="capacity_reached")
+            until(a,lambda e:promotion_status(e,"capacity_reached"))
             self.assertEqual(a.snapshot()["jobs"],1)
             self.assertEqual(list(a.dependencies()),[])
-            until(a,lambda e:e["result"]["status"]=="capacity_reached")
+            until(a,lambda e:promotion_status(e,"capacity_reached"))
             for kwargs in ({"evidence":"unverified"},{"rates":["0"]},{"powers":[0]},
                            {"max_jobs":0},{"powers":[1,1]}):
                 with self.assertRaises(ValueError):
@@ -157,7 +164,7 @@ class AutonomousTheoryTests(unittest.TestCase):
         m=TheoremMemory(":memory:",mathlib_root=os.environ["MATHOS_MATHLIB_ROOT"])
         try:
             a=AutonomousTheory(m,problem([LYAP],evidence="kernel",powers=[1]))
-            until(a,lambda e:e["result"]["status"]=="promoted",limit=12,check_cap=40)
+            until(a,lambda e:promotion_status(e,"promoted"),limit=12,check_cap=40)
             edge=next(a.dependencies())
             args=[edge["parent"],edge["candidate"],edge["child"],edge["rule"]]
             checked=a.replay_dependency(*args,work_cap=100000,check_cap=40)

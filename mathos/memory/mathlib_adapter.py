@@ -40,6 +40,7 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
 MATHLIB_STRATEGIES = {**STRATEGIES,
     "ring": "intros; ring",
     "rational_ring": "intros; norm_num <;> ring",
+    # UMIR emits explicit numeric casts; normalize them before linarith.
     "linear_arithmetic": "intros; norm_num at * <;> linarith",
     "nonlinear_arithmetic": "intros; nlinarith",
     "normalize_numbers": "intros; norm_num",
@@ -127,6 +128,9 @@ def _source(goal, proof_term, strategy):
     return ("import Mathlib\nset_option autoImplicit false\n"
             "set_option warningAsError true\n"
             "namespace MathOSUMIR\n"
+            # Generated terms and tactics may validly ignore hypotheses.
+            # Match the Init adapter; keep all other warnings and axiom checks.
+            "set_option linter.unusedVariables false in\n"
             "theorem checked : " + goal + " := " + proof + "\n"
             "end MathOSUMIR\n#print axioms " + THEOREM + "\n")
 
