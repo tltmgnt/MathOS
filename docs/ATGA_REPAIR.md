@@ -288,3 +288,40 @@ revoke reviews, run repairs, apply patches or authorize release. Tests check
 Python projection, inert embedding and actual pinned planner output; CI
 also checks the emitted JavaScript syntax. Browser compatibility, accessibility
 and independent security assessment remain pending. Release remains HOLD.
+
+## ATGA-R 09 — cross-repository engineering benchmark
+
+The fixed acceptance benchmark requires all 37 test methods across six
+native ATGA suites, with the real pinned TopoRepair planner and actual
+sandbox fixtures enabled. No skips, missing methods, expected failures or
+unexpected successes count as a pass. A fresh isolation probe is required
+before running the suites. The six planning targets are also evaluated
+three times each for exact deterministic report reproduction. Elapsed
+milliseconds are recorded for each suite and planning trial; these are
+host-specific observations, not measured end-user performance.
+
+Use a clean reviewed subject checkout and a separate pinned TopoRepair
+checkout outside that tree. On a reviewed disposable unprivileged Linux
+runner with Bubblewrap acceptance, run:
+
+```sh
+python -m mathos.research.atga_benchmark /path/to/reviewed-tru --allow-synthetic-benchmark --output /private/atga-benchmark.json
+```
+
+The report binds the observed subject commit and tree, upstream commit and
+module pins, runtime, suite counts, repeated plan digests and observations.
+A failed probe or suite cannot produce a PASS. The JSON digest is an
+integrity checksum, not authenticated CI provenance. The dedicated workflow
+runs the four benchmark harness tests first and then the required benchmark
+on a disposable Ubuntu 26.04 runner. The check has not been configured as
+required branch protection by this change. Review exact-head CI logs; the
+workflow's PR merge checkout may differ from the head SHA.
+
+The regression cases include wrong/stale receipts, candidate retries,
+tampering, source preservation, revoked prerequisites and a real two-round
+synthetic remediation fixture. The synthetic tests do not repair the actual
+MathOS interface or measure competitive superiority. No production
+credentials, live models, real interface gate closures, automatic commits,
+or release authorization occur. No independent security assessment,
+authenticated runner provenance or browser compatibility testing is claimed.
+Release disposition remains HOLD even if the benchmark passes.
