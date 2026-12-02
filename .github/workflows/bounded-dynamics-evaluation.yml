@@ -6,6 +6,7 @@ on:
       - 'mathos/memory/**'
       - 'mathos/proof_analysis/**'
       - 'tests/test_bounded_dynamics_evaluation.py'
+      - 'tests/test_failure_directed_dynamics.py'
       - '.github/workflows/bounded-dynamics-evaluation.yml'
   workflow_dispatch:
 permissions:
@@ -24,12 +25,18 @@ jobs:
           python-version: '3.11'
       - name: Protocol and matched-case controls
         run: python -m unittest discover -s tests -p 'test_bounded_dynamics_evaluation.py' -v
+      - name: Failure diagnosis and retry policy controls
+        run: python -m unittest discover -s tests -p 'test_failure_directed_dynamics.py' -v
       - name: Execute frozen public fixture protocol
         run: |
           mkdir -p dynamics-evaluation
           python -m mathos.research.bounded_dynamics_evaluation --output dynamics-evaluation/report.json
           git rev-parse HEAD > dynamics-evaluation/source-sha.txt
           python --version > dynamics-evaluation/python.txt
+      - name: Recheck outcomes and perform bounded retries
+        run: |
+          python -m mathos.research.failure_directed_dynamics --evaluation dynamics-evaluation/report.json --output dynamics-evaluation/diagnosis.json
+          python -m mathos.research.failure_directed_dynamics --evaluation dynamics-evaluation/report.json --output dynamics-evaluation/adaptation.json --retry
       - uses: actions/upload-artifact@v4
         with:
           name: bounded-dynamics-evaluation-${{ github.run_id }}-${{ github.run_attempt }}
