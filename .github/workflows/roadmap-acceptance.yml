@@ -12,6 +12,23 @@ on:
       - 'tests/test_deterministic_regression.py'
       - 'mathos/research/explanation_transfer.py'
       - 'tests/test_explanation_transfer.py'
+      - 'mathos/research/independent_evaluation.py'
+      - 'tests/test_independent_evaluation.py'
+      - 'mathos/research/uncertainty_calibration.py'
+      - 'tests/test_uncertainty_calibration.py'
+      - 'mathos/research/agent_orchestration.py'
+      - 'tests/test_agent_orchestration.py'
+      - 'mathos/research/agent_approval.py'
+      - 'tests/test_agent_approval.py'
+      - 'mathos/research/release_provenance.py'
+      - 'tests/test_release_provenance.py'
+      - 'docs/portfolio/RELEASE_INVENTORY.v1.json'
+      - 'docs/portfolio/SECURITY_PRIVACY_PROVENANCE.md'
+      - 'docs/portfolio/AGENT_APPROVAL.md'
+      - 'docs/portfolio/UNCERTAINTY_CALIBRATION.md'
+      - 'mathos/research/lab_evaluation.py'
+      - 'mathos/research/kernel_replay_packet.py'
+      - 'docs/portfolio/INDEPENDENT_EVALUATION.md'
       - 'docs/portfolio/EXPLANATION_TRANSFER.v1.json'
       - 'docs/portfolio/EXPLANATION_TRANSFER.md'
       - 'mathos/research/domain_router.py'
@@ -38,5 +55,18 @@ jobs:
       - name: Produce deterministic regression report
         run: python -m mathos.research.deterministic_regression --source-sha "$(git rev-parse HEAD)"
       - run: python -m unittest discover -s tests -p 'test_explanation_transfer.py' -v
+      - run: python -m unittest discover -s tests -p 'test_independent_evaluation.py' -v
+      - run: python -m unittest discover -s tests -p 'test_uncertainty_calibration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_agent_orchestration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_agent_approval.py' -v
+      - run: python -m unittest discover -s tests -p 'test_release_provenance.py' -v
+      - name: Inspect selected public provenance (not release approval)
+        run: |
+          # Python test imports can generate untracked bytecode; inspect a
+          # fresh isolated tracked checkout instead of cleaning user files.
+          export PYTHONDONTWRITEBYTECODE=1
+          git worktree add --detach "$RUNNER_TEMP/provenance-checkout" "$(git rev-parse HEAD)"
+          python -m mathos.research.release_provenance --root "$RUNNER_TEMP/provenance-checkout" --inventory docs/portfolio/RELEASE_INVENTORY.v1.json --source-sha "$(git rev-parse HEAD)"
+          git worktree remove "$RUNNER_TEMP/provenance-checkout"
       - name: Audit register consistency (not release authorization)
         run: python -m mathos.research.roadmap_acceptance

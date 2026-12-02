@@ -4329,3 +4329,196 @@ partial. R15/R18 remain blocked pending independent participants.
 The strict register now records 0 accepted, 13 partial, 2 blocked,
 12 unassessed; README unchanged at 10/27. No tests run locally,
 no verified pilot outcomes yet, no merge or main mutation.
+
+## Cycle 076 — evaluator-owned corpus commitment and reproduction handoff (R15/R18)
+
+Stack on provisional #659 head 0fe1417fbd64c835d06a15e832ea3391ca96bf5c.
+Audit #630 remains open with 11/11 observed successes; #641/#643 retain
+signed recurrence failures. #653 advanced to 5/11 observed successes
+with six pending, #655 1/10, #656 1/8, #657 0/8, #658 0/9 and #659 0/10;
+remaining workflows pending. No verification of the proposed repair yet.
+
+Adds salted evaluator-owned formal corpus commitments, exact challenge
+projection, frozen goal/profile/source binding, proof packet replay with
+complete missing/rejected/deferred/positive outcomes, and lab reproduction
+comparison with recomputed event aggregates and exact discrepancy reporting.
+CLI supports private local files. Independent evaluator procedure and
+synthetic regression controls are documented and registered in CI.
+The seven domain labels are declared metadata, not semantic difficulty
+or relevance checks. Formal replay does not measure autonomous proof
+discovery. Per-check timeout is not a whole-case wall-time budget.
+Content hashes and declared metadata do not authenticate identity,
+independence, registration timing, source checkout or fresh execution.
+
+R15/R18 now have implementation source evidence and handoff procedures
+but remain blocked for genuinely external evaluation and reproduction.
+README remains 10/27; stricter register 0 accepted, 13 partial, 2 blocked,
+12 unassessed. No external reviewer, independent corpus, local tests,
+verified reproduction, merge or main mutation claimed.
+
+## Cycle 077 — exact counterinstances and uncertainty calibration (R23)
+
+Stack on provisional #660 head 425d2b5cff89630c85c6cea63f5fffd2a1c8b3d6.
+Audit #630 changed to head b9d1763efebd2a2cc02cced4cf6d8eb0ecf5c49d
+with 0/16 observed workflow successes and all pending; prior success
+counts concern the old head. #641/#643 retain signed recurrence failures.
+#653 7/11 observed successes, four pending; #655 1/10, #656 1/8,
+#657 1/8, #658 0/9, #659 0/10, #660 0/9 with remaining pending.
+No repair confirmation.
+
+Adds exact conditional Nat-law counterexample certificates, binding
+the law, universe, assignment and premise/conclusion values. Optional
+pinned Lean replay checks the negation of the closed instance. Symbolic
+polynomial equality labels and validated counterinstances give binary
+reference truth; unresolved references remain unknown. A visible six-case
+pilot and fixed exact rational Brier, ten-bin ECE and selective-risk
+metrics retain missing, abstained and unknown-label forecasts and explicit
+coverage denominators. Synthetic forecast controls are not actual
+system calibration. Draft protocol, CLI, regression tests and CI added.
+No independent preregistration or population calibration claim.
+
+R23 advances from not assessed to partial. All five scientific evaluation
+objectives now have partial implementation evidence. Strict register:
+0 accepted, 14 partial, 2 blocked, 11 unassessed; README 10/27 unchanged.
+R15/R18 still require independent participants. No local test execution,
+verified calibration, merge or main mutation.
+
+## Cycle 078 — persistent role-specific agent dispatch (R25)
+
+Stack on provisional #661 head c354d38e64b30c6e30f7a1712f772abef540c6ac.
+Audit #630 1/16 observed successes on updated head b9d1763, #653
+9/11 with two pending; #659 0/10, #660 0/9, #661 0/10 with all
+remaining checks pending. No confirmation of signed recurrence repair.
+
+Adds a validated data-only roster for domain and theorem workers and
+their separate central verifier roles, persistent round-robin cursor,
+renewable per-dispatch instrumented resource grants, typed dispatch
+events, and restart/lease recovery through the existing unified queue.
+Scratch and central theorem memory must be distinct. Worker candidate
+staging does not authorize proof admission. Cursor advancement precedes
+dispatch; operational failures and resource denials are not mathematical
+negative results. No automatic retry of rejected candidates. One trusted
+local dispatcher; no authentication, sandbox, background execution or
+distributed network service. Existing fresh replay remains the evidence
+authority. Added mixed role, restart, lease, allowance and failure tests,
+pinned Lean replay control and documentation. Execution pending.
+
+R25 moves from not assessed to partial. Strict register 0 accepted,
+15 partial, 2 blocked, 10 not assessed. README remains 10/27.
+No local tests, external validation, main mutation or merge.
+
+## Cycle 079 — local agent approval and anchored audit trail (R26)
+
+Stack on provisional #662 head 40cb7c9ba6a27cf386d803bdc60c55f553f95.
+Initial audit #630 1/16 observed successes, #653 10/11 with one
+pending, #659 0/10, #660 0/9, #661 0/10, #662 0/9, all remaining
+pending. The signed recurrence repair is not yet confirmed.
+
+Adds an opt-in ApprovalGate over the existing local dispatcher.
+Separate operator, reviewer and auditor role labels; explicit approve
+or reject; approvals bound to the exact scheduling cursor, next agent,
+lease and resource grant. The original operator consumes each approval
+once before dispatch. Stale requests fail. A hash-linked event chain
+records denials, decisions, consumption, completion and uncertain
+execution; separately retained anchors detect prefix modification or
+truncation. Candidate payloads and raw exception text are not logged.
+Regression tests and CI registration cover roles, one-use approval,
+restart, rejection, stale grants and tampering.
+
+Trust boundary: trusted caller identities, single serialized dispatcher,
+opt-in API, no identity authentication or mandatory security perimeter.
+Direct access can bypass the gate. Audit hashes alone cannot resist
+wholesale rewriting by a database writer. Consumption precedes execution
+and does not imply success; no cross-process atomic execution guarantee.
+R26 advances to partial pending verification, broader coverage and actual
+human acceptance. Strict register 0 accepted, 16 partial, 2 blocked,
+9 not assessed. README unchanged at 10/27. No local tests, external
+validation, main mutation or merge.
+
+## Cycle 080 — security/privacy threat model and release provenance (R27)
+
+Stack on provisional #663 head 22ed887608a0b5e64cffc59491b906341203f840.
+Audit #630 2/16 observed workflow successes, #653 10/11 with pinned
+Mathlib run 46693401652 still queued, #659 1/10, #660 1/9, #661
+0/10, #662 0/9, #663 0/9; remaining observed runs pending. No
+confirmation of inherited signed recurrence repair.
+
+Reviewed existing authenticated_exchange, managed worker procedures,
+worker supervision, publication readiness and opt-in agent approval.
+Adds scoped release provenance audit bound to the clean selected
+Git checkout, exact regular public Git blobs and explicit inventory
+metadata. Restricted and unknown entries are withheld (counts and
+inventory commitment only); paths, origins and hashes are omitted.
+Unknown model provenance and license/redistribution metadata remain
+blockers. Human-declared review must bind the exact fresh report and
+six checklist fields; even structural completion cannot authorize
+release or authenticate a reviewer. Tests cover wrong SHA, dirty
+checkout, unsafe paths, symlinks, withholding, tampered report and
+review binding. Dedicated CI steps inspect a clean detached worktree.
+
+Threat model and proposed privacy/retention policy document remaining
+identity, authorization, isolation, backup, key handling, leakage,
+supply-chain and legal/attribution requirements. Existing HMAC worker
+authentication is unchanged. No full repository secret scanner, SBOM,
+identity provider, deployment security perimeter or enforceable retention
+system is added. Selected inventory is illustrative and incomplete.
+No security audit, license clearance, human review, local tests, release,
+merge or main mutation.
+
+R27 remains partial with expanded source evidence. README 10/27
+checked; strict register 0 accepted, 16 partial, 2 blocked, 9
+unassessed. All five evaluation and both governance objectives have
+partial source evidence. Next prioritize R14 scalable proof storage,
+external solver adapters and distributed scheduling, then revisit
+the existing checked objectives against actual acceptance evidence.
+
+## Cycle 081 — indexed compatible scheduling (R14)
+
+Stack on provisional #664 head 0f2479f36e202d33ae430141161e5255d16dfbdb.
+Continue expansion without waiting for merges, as directed by the
+maintainer. The #653 pinned Mathlib run 46693401652 is still queued;
+10/11 observed workflows successful, repair unconfirmed.
+
+Adds opt-in IndexedResearch, compatible domain/profile SQLite expression
+indexes, separate queued and expired lease selection and global sequence
+FIFO. Preserves native task identity and central replay, atomic lease
+assignment, stale token fencing and existing record formats. Tests cover
+migration, compatible FIFO, lease recovery and concurrent local workers.
+Independent lightweight workflow runs tests and a synthetic scaling
+benchmark that records identity validation counts, single-claim wall
+time and logical SQLite page bytes. No benchmark has been executed
+locally. Expired selection may sort; index creation/maintenance cost
+and full proof storage scaling are not measured. Existing external
+SAT/RUP adapters and signed worker transport are unchanged; no multi-host
+fault testing or distributed consensus claim.
+
+R14 advances from not assessed to partial. Strict register 0 accepted,
+17 partial, 2 blocked, 8 not assessed. README remains 10/27. All
+17 originally unchecked objectives now have partial source evidence or
+external handoff preparation; this is not completion or verification.
+Continue expansion toward scalable proof storage and solver integration.
+No local tests, merge or main mutation.
+
+## Cycle 082 — normalized proof archive (R14)
+
+Stack on provisional #665 head 32db197a3646945c05bf1448ee574b906d5db883.
+Continue expansion while independent CI and integration proceed. Preserves
+native theorem-memory schema and exact record IDs; adds an opt-in SQLite
+archive with content-addressed shared graphs/recipes, validated record
+reconstruction, indexed exact retrieval hints, atomic keyset copy pages
+and resource-denial recovery. Source withdrawal tombstones propagate on
+rescan. Fresh closure replay checks both archive and verifier quarantine,
+uses existing exact trusted verification, and never admits imported
+records to the verifier automatically. No deletion from native memory.
+Stable source snapshot and external cursor persistence required; a
+separate source's later quarantines must be synchronized. Replay retains
+the closure in memory. Single trusted local writer, not multi-host storage.
+
+Adds synthetic blob-payload/logical-page benchmark, lifecycle, restart,
+tamper and quarantine regression controls, standalone CI and pinned Lean
+control. No measured storage or performance improvement claimed; native
+record payload is not native physical storage and archive metadata has
+cost. R14 remains partial with expanded evidence. Strict register 17
+partial, 2 blocked, 8 not assessed, 0 accepted. README 10/27 unchanged.
+No local tests, verified benchmark, merge or main mutation. Next target
+external solver certificate integration.

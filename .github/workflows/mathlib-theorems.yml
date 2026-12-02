@@ -367,6 +367,14 @@ on:
       - 'tests/test_evidence_contracts.py'
       - 'mathos/research/kernel_replay_packet.py'
       - 'tests/test_kernel_replay_packet.py'
+      - 'mathos/research/independent_evaluation.py'
+      - 'tests/test_independent_evaluation.py'
+      - 'mathos/research/uncertainty_calibration.py'
+      - 'tests/test_uncertainty_calibration.py'
+      - 'mathos/research/agent_orchestration.py'
+      - 'tests/test_agent_orchestration.py'
+      - 'mathos/memory/proof_archive.py'
+      - 'tests/test_proof_archive.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -600,6 +608,22 @@ jobs:
         env:
           MATHOS_TEST_LEAN: '1'
         run: python -m unittest discover -s tests -p 'test_kernel_replay_packet.py' -v
+      - name: Replay formal evaluator handoff controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_independent_evaluation.py' -v
+      - name: Replay exact counterinstance controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_uncertainty_calibration.py' -v
+      - name: Replay mixed formal and domain agent dispatch controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_agent_orchestration.py' -v
+      - name: Replay normalized theorem archive controls
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_proof_archive.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
