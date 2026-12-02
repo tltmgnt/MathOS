@@ -22,7 +22,7 @@ Do not run experiments on production systems or with production secrets.
 | Misleading dashboard | Read-only projection, inert rendering, CSP, patch redaction by default | Browser/accessibility/privacy assessment and export handling |
 | CI bypass | Current main subject, exact run attempt, mandatory job and step checks | Branch protection, immutable CI dependency pins, independent runner and artifact attestation |
 | Dependency compromise | Pinned upstream commit and module Git blob IDs | SBOM, dependency and license review, trusted release provenance |
-| Untrusted model advice | No model calls by the repair loop | Explicit opt-in, data minimization, advisory-only validation if later integrated |
+| Untrusted model advice | Separate opt-in advisory bridge, fixed category prompts, per-provider credentials, no calls by repair loop | Independent live compatibility, billing, data egress, local daemon and reviewer assessment |
 
 ## Release audit
 
