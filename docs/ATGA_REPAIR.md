@@ -291,7 +291,7 @@ and independent security assessment remain pending. Release remains HOLD.
 
 ## ATGA-R 09 — cross-repository engineering benchmark
 
-The fixed acceptance benchmark requires all 47 test methods across eight
+The fixed acceptance benchmark requires all 53 test methods across nine
 native ATGA suites, with the real pinned TopoRepair planner and actual
 sandbox fixtures enabled. No skips, missing methods, expected failures or
 unexpected successes count as a pass. A fresh isolation probe is required
@@ -391,7 +391,7 @@ is not yet supported. No automatic live requests occur inside repair cycles.
 Six regression methods cover pinned offline replay, disagreement, missing
 and stale evidence, model validation, explicit opt-in and simulated live
 response failure. Actual live compatibility tests require separate approval.
-The native benchmark now requires 47 tests across eight suites plus the
+The native benchmark now requires 53 tests across nine suites plus the
 existing 18 deterministic planning trials. Benchmark and release audit
 bind the advisory module pins and CI requires the named advisory fixture
 step. Release remains HOLD.
@@ -430,9 +430,54 @@ host/origin checks, unsupported problem handling, memory-only UI contract,
 and deterministic candidate replay. CI also checks JavaScript syntax and
 exact-subject git apply --check without applying. These native fixture
 tests are not independent browser/accessibility or privacy acceptance.
-The aggregate benchmark now requires 47 tests across eight suites plus
+The aggregate benchmark now requires 53 tests across nine suites plus
 18 repeated planning trials; the release audit requires the added steps.
-The multi-file generator is not yet integrated with TopoRepair's bounded
-single-literal isolated execution or the single-file successor transition.
+The multi-file generator now has a dedicated isolated validation bridge
+(see ATGA-R 12 below); the single-file successor transition is not extended.
 No arbitrary model-generated feature, automatic application, or real
 workspace gate closure occurs. Release remains HOLD.
+
+## ATGA-R 12 — isolated multi-file candidate validation
+
+The dedicated atga_feature_execute module connects the deterministic
+workspace candidate to the pinned TopoRepair run_gate primitive. It does
+not modify TopoRepair's single-literal repair API, execute untrusted
+candidate code on the host or introduce an unsandboxed fallback.
+
+Prepare a campaign from the exact clean reviewed source:
+
+```sh
+python -m mathos.research.atga_feature_execute /path/to/reviewed-tru /path/to/clean-source > /private/feature-campaign.json
+```
+
+The campaign binds commit/tree, candidate and planning digests, six native
+source dependencies, three fixed validation scripts, the fixed host wrapper
+and the upstream module pins. Review these exact inputs and independently
+retain the campaign sha256. On a separately approved disposable unprivileged
+Linux runner, opt into experimental validation:
+
+```sh
+python -m mathos.research.atga_feature_execute /path/to/reviewed-tru /path/to/clean-source --campaign /private/feature-campaign.json --approve-sha256 REVIEWED_CAMPAIGN_DIGEST --allow-experimental-run > /private/feature-execution.json
+```
+
+A fresh exact campaign replay and successful Bubblewrap probe are mandatory.
+The executor creates separate bounded baseline and candidate snapshots.
+It runs baseline regression (expected exit 42 because the feature is
+absent), candidate regression (native solver and unsupported equation
+checks), security (request-handler boundaries without network sockets),
+and independent-check (rational substitution and markup/storage contracts).
+Every gate is staged separately by the pinned runner; later gates are
+blocked after a failure. Only a fully passing candidate is included in
+the execution report. The original source and campaign are rechecked
+before publication. Reviewable candidate evidence never establishes a
+closed acceptance gate or authorizes source mutation.
+
+Six regression tests include an actual pinned sandbox fixture and five
+offline controls. CI requires the real multi-file workspace fixture.
+The native aggregate benchmark now requires 53 tests across nine suites
+and 18 planning trials. Actual browser interactions, accessibility,
+aggregate sandbox resource containment and independent reviewer/runner
+provenance remain external requirements. A missing-feature baseline
+check is not a full legacy behavior regression suite. Multi-file successor
+commit verification, arbitrary model-generated candidates and automated
+application remain unimplemented. Release remains HOLD.
