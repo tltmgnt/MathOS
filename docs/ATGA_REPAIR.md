@@ -602,3 +602,64 @@ and do not constitute actual interface acceptance. The aggregate benchmark
 now requires 67 tests across eleven suites and 18 planning trials.
 The latest CI results must be reviewed independently. No auto-commit,
 operational release or production execution is authorized; HOLD remains.
+
+## ATGA-R 15 — native browser workspace benchmark
+
+The native-browser harness generates only the repository-authored
+deterministic workspace candidate against the exact clean source; it never
+loads external model proposals. It starts the native solver/API in a
+disposable temporary source tree on an ephemeral loopback port and launches
+a separate Chromium instance through Playwright 1.57.0. The browser
+sandbox must be enabled and the runner must be unprivileged. A failed
+launch is a failed benchmark, not permission to disable sandboxing.
+
+Seven scenarios are required:
+- Native solver results, including exact fractions and zero-coefficient cases.
+- Explicit rejection of unsupported equations.
+- Keyboard navigation, submission, labeled input, live status and reset focus.
+- Responsive layout at 320, 390 and 1280 CSS pixels.
+- Ten-entry history limit, independent browser contexts, empty persistent
+  storage and reload reset.
+- Clear while a synthetic delayed response is pending, testing the actual
+  client generation guard.
+- Twelve native solve-to-render timing trials (median, nearest-rank p95,
+  maximum and all samples).
+
+Page requests are intercepted and limited to the exact local workspace
+endpoints; service workers and downloads are disabled. This is browser
+request interception, not OS-level network isolation. The trusted
+deterministic workspace server itself runs on the host in a disposable
+directory with a minimized environment. Use a reviewed, isolated,
+nonproduction runner, not unreviewed model assets or arbitrary executable
+paths. Browser/runtime and transitive dependency provenance remains an
+independent acceptance requirement.
+
+On a separately reviewed unprivileged Linux environment with Playwright
+1.57.0 and Chromium installed:
+```sh
+python -m mathos.research.atga_native_browser /path/to/reviewed-tru /path/to/clean-source --allow-reviewed-browser-run --output /private/atga-native-browser.json
+```
+
+The benchmark report identifies the source commit/tree, candidate and
+campaign digest, browser version, case outcomes and measured samples.
+No timing target or competitive comparison is asserted. The exact-source
+candidate and campaign are reproduced after the run. Browser launch
+failure produces a nonzero exit and no passing report. A failed case
+produces FAIL and a nonzero exit.
+
+The aggregate engineering benchmark now requires 71 tests across twelve
+suites, including four browser-harness unit tests, plus 18 repeated
+planning trials. The separate native-browser job requires the seven
+actual browser scenarios and twelve interaction timing observations; they
+are not included in the unit-test denominator. The release audit now
+requires the named browser CI steps and supports a separately retained
+candidate browser report via --browser-report and
+--expected-browser-sha256. A consistent summary is not authenticated
+runner evidence or proof of actual accepted release functionality.
+
+This phase is limited to the deterministic workspace candidate, not an
+already deployed interface. Automated accessibility smoke checks are not
+WCAG conformance or independent accessibility review. Cross-browser and
+assistive technology tests, actual accepted successor functionality,
+independent privacy/security review and all remaining interface gates
+are outstanding. Release remains HOLD.
