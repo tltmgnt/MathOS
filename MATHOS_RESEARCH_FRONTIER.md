@@ -4914,3 +4914,31 @@ registered, no execution claim or external validation.
 R17/R23/R24/R25 remain partial; 17 partial, 2 blocked, 8 unassessed,
 0 accepted; README 10/27 unchanged. No merge or main mutation.
 Next evidence-based roadmap reassessment with acceptance gates.
+
+## Cycle 102 — evidence-based roadmap reassessment
+
+Stack on provisional #685 head 981a2d5053377f67a3f56cffba6dcc5b3b65c734.
+Inspected source and regression material for R01–03/R07–11, recorded
+eight partial classifications; 25 partial, 2 blocked, 0 unassessed,
+0 accepted. All 27 classified; 182 registered source entries, not
+verified results. README 10/27 unchanged. Existing acceptance criteria,
+historical baseline and prior blockers preserved. #685 selected workflow
+page: eleven queued, no passed or failed outcomes. Read-only gap report,
+digest, regression controls and CI artifact registered. No execution
+claim, automatic promotion, external validation, merge or main mutation.
+Completes provisional Ω-097–102 infrastructure sequence. Next Ω-103:
+exact-head verification triage and stack compatibility fixes, prioritizing
+reproducible failures over additional speculative capability expansion.
+
+## Cycle 103 — stack compatibility and verification triage
+
+Stack on provisional #686 head 3dd29735653ec03f0a579802f12c3721a7cd418f.
+Initial workflow page: one general reproducibility success, ten queued;
+integrated/evaluation/acceptance pending. Local checkout DNS blocked.
+Source inspection fixes terminal candidate verification before agenda
+insertion and target scoring only through freshly replayed root paths.
+Adds two regression controls and exact-head polynomial workflow checkout
+with shared dependency triggers. No executed regression or kernel claim.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-104: further compatibility triage
+and exact-head regression evidence, prioritizing actual workflow outcomes.

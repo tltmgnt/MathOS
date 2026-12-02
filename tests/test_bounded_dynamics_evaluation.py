@@ -54,5 +54,20 @@ class BoundedDynamicsEvaluationTests(unittest.TestCase):
         self.assertEqual(row["certificates"],[])
 
 
+    def test_dependency_scoring_requires_a_replayed_root_path(self):
+        jobs=[{"id":"root","root":True},{"id":"child","root":False},
+              {"id":"grandchild","root":False},{"id":"orphan","root":False}]
+        edges=[{"edge":{"parent":"child","child":"grandchild"},"status":"premise_checked"},
+               {"edge":{"parent":"root","child":"child"},"status":"deferred"},
+               {"edge":{"parent":"orphan","child":"orphan"},"status":"premise_checked"}]
+        self.assertEqual(e._eligible_jobs(jobs,edges),{"root"})
+        edges[1]["status"]="premise_checked"
+        self.assertEqual(e._eligible_jobs(jobs,edges),{"root","child","grandchild"})
+        edges.append({"edge":{"parent":"root","child":"missing"},"status":"premise_checked"})
+        with self.assertRaises(ValueError):
+            e._eligible_jobs(jobs,edges)
+
+
+
 if __name__=="__main__":
     unittest.main()

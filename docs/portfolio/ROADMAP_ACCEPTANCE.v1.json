@@ -9,8 +9,27 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Scoped Boolean/GF(2) grammar, exact replay and regression results on selected source SHA.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_affine.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -19,8 +38,27 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Restart and certified CNF chain replay with arbitrary finite chain lengths and explicit resource denials.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_agenda.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -29,8 +67,21 @@
       "readme_checked": true,
       "category": "formal",
       "acceptance": "Pinned Lean checks for generalized chain and gate lemmas and transitive axiom report.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "formal/OpenResearch.lean",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/OPEN_RESEARCH.md",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -150,8 +201,21 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Recursive proof decomposition, lemma discovery and restart tests under renewable allowances.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -160,8 +224,21 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Quantified specialization, capture avoidance and structural anti-unification regression.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/theorem_schema.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_theorem_schema.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -170,8 +247,21 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Persistent adaptive ranking, resource accounting and resumed research tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/adaptive_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_adaptive_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -180,8 +270,21 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Hierarchical discovery and exact checked proof-pattern replay.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/theory_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_theory_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -190,8 +293,27 @@
       "readme_checked": true,
       "category": "software",
       "acceptance": "Lease expiry, fencing, recovery and portable independent proof replay under concurrent workers.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/parallel_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/portable_theorems.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_parallel_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
       "review": null
     },
     {
@@ -447,6 +569,24 @@
           "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
           "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
           "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
         }
       ],
       "review": null
@@ -730,6 +870,24 @@
           "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
           "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
           "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
         }
       ],
       "review": null
@@ -1178,6 +1336,24 @@
           "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
           "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
           "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
         }
       ],
       "review": null
@@ -1349,12 +1525,32 @@
         "total": 11,
         "failed": [],
         "pending": 11
+      },
+      {
+        "pr": 685,
+        "sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+        "merged": false,
+        "passed": 0,
+        "total": 11,
+        "failed": [],
+        "pending": 11
+      },
+      {
+        "pr": 686,
+        "sha": "3dd29735653ec03f0a579802f12c3721a7cd418f",
+        "merged": false,
+        "passed": 1,
+        "total": 11,
+        "failed": [],
+        "pending": 10
       }
     ],
     "blockers": [
       "Signed recurrence rejection on #641–643; proposed fix in #653 remains unverified.",
       "Integration PR #630 is open; do not infer branch-head success means main integration.",
-      "Independent evaluation and reproduction require external evidence and responsible human review."
+      "Independent evaluation and reproduction require external evidence and responsible human review.",
+      "Ω-089–101 provisional stacked implementation is not integrated; selected #685 workflow snapshot does not establish executed or reviewed release evidence.",
+      "Ω-100/101 public developer evaluation and adaptation do not replace independent unseen evaluation or external reproduction."
     ]
   }
 }

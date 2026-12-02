@@ -111,6 +111,21 @@ def _status(event):
             else "theory:")+result["status"]
 
 
+def _eligible_jobs(jobs,edge_reports):
+    known={row["id"] for row in jobs}
+    eligible={row["id"] for row in jobs if row["root"]}
+    edges=[(row["edge"]["parent"],row["edge"]["child"]) for row in edge_reports
+           if row["status"]=="premise_checked"]
+    if any(parent not in known or child not in known for parent,child in edges):
+        raise ValueError("dependency references unknown job")
+    for _ in range(len(known)):
+        more={child for parent,child in edges if parent in eligible}-eligible
+        if not more:
+            break
+        eligible.update(more)
+    return eligible
+
+
 def _run_arm(case,arm,p):
     memory=TheoremMemory(":memory:")
     try:
@@ -139,7 +154,7 @@ def _run_arm(case,arm,p):
             edges=[]
         records=[]
         edge_reports=[]
-        hits=set()
+        verified_hits=[]
         verification_work=0
         for row in jobs:
             j=row["job"]
@@ -163,7 +178,7 @@ def _run_arm(case,arm,p):
                             status="oracle_disagreement"
                         else:
                             if label is not None:
-                                hits.add(label)
+                                verified_hits.append((row["id"],label))
                 records.append({"job":row["id"],"candidate":item["id"],"kind":j["kind"],
                                 "label":label,"status":status,"certificate":wrapped})
         for edge in edges:
@@ -171,6 +186,11 @@ def _run_arm(case,arm,p):
                 edge["rule"],work_cap=p["replay_cap_per_candidate"],check_cap=0)
             verification_work+=checked["usage"]["charged_work_units"]
             edge_reports.append({"edge":edge,"status":checked["status"]})
+        # Only a freshly replayed path from a declared root may confer
+        # eligibility on derived discoveries. Historical edge flags alone
+        # cannot credit downstream targets.
+        eligible=_eligible_jobs(jobs,edge_reports)
+        hits={label for jid,label in verified_hits if jid in eligible}
         wanted=set(case["targets"])
         negative=set(case["negative_controls"])
         return {"arm":arm,"dispatches":p["dispatches_per_arm"],"events":dict(sorted(events.items())),

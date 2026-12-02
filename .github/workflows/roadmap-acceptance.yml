@@ -6,6 +6,8 @@ on:
       - 'docs/portfolio/ROADMAP_ACCEPTANCE.v1.json'
       - 'mathos/research/roadmap_acceptance.py'
       - 'tests/test_roadmap_acceptance.py'
+      - 'mathos/research/roadmap_reassessment.py'
+      - 'tests/test_roadmap_reassessment.py'
       - 'mathos/research/evidence_contracts.py'
       - 'tests/test_evidence_contracts.py'
       - 'mathos/research/deterministic_regression.py'
@@ -70,3 +72,15 @@ jobs:
           git worktree remove "$RUNNER_TEMP/provenance-checkout"
       - name: Audit register consistency (not release authorization)
         run: python -m mathos.research.roadmap_acceptance
+
+      - name: Generate read-only objective evidence gap report
+        run: |
+          python -m unittest discover -s tests -p 'test_roadmap_reassessment.py' -v
+          mkdir -p roadmap-audit
+          python -m mathos.research.roadmap_reassessment --output roadmap-audit/gaps.json
+          git rev-parse HEAD > roadmap-audit/source-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roadmap-gap-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: roadmap-audit/
+          if-no-files-found: error
