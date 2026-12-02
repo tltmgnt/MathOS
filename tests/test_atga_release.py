@@ -6,6 +6,7 @@ from mathos.research import atga_benchmark as bench
 from mathos.research import atga_execute as ex
 from mathos.research import atga_repair as planner
 from mathos.research import interface_gaps as gaps
+from test_atga_native_browser import report as browser_report
 
 SUBJECT = {"commit": "a" * 40, "tree": "b" * 40}
 
@@ -45,7 +46,7 @@ def ci(kind, run_id=1):
 class ReleaseTests(unittest.TestCase):
     def test_benchmark_consistency_and_external_digest(self):
         value = packet()
-        self.assertEqual(rel.check_benchmark(value, SUBJECT, value["digest"])["tests"], 67)
+        self.assertEqual(rel.check_benchmark(value, SUBJECT, value["digest"])["tests"], 71)
         with self.assertRaises(ValueError):
             rel.check_benchmark(value, SUBJECT, "0" * 64)
         value["body"]["suites"][0]["skipped"] = 1
@@ -82,7 +83,7 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(rel.ac, "subject", return_value=SUBJECT), patch.object(rel, "get_json") as get:
             b = rel.audit("fixture")["body"]
         get.assert_not_called()
-        self.assertEqual(len(b["engineering_open"]), 5)
+        self.assertEqual(len(b["engineering_open"]), 6)
         self.assertEqual(b["release_disposition"], "HOLD")
 
     def test_all_engineering_observations_still_hold(self):
@@ -99,7 +100,9 @@ class ReleaseTests(unittest.TestCase):
             payloads[path] = run
             payloads[path + "/attempts/2/jobs?per_page=100"] = jobs
         with patch.object(rel.ac, "subject", return_value=SUBJECT), patch.object(rel, "get_json", side_effect=payloads.__getitem__):
-            body = rel.audit("fixture", value, value["digest"], ids, allow_live=True)["body"]
+            browser = browser_report()
+            body = rel.audit("fixture", value, value["digest"], ids, allow_live=True,
+                             browser_report=browser, expected_browser_digest=browser["digest"])["body"]
         self.assertEqual(body["engineering_open"], [])
         self.assertEqual(set(body["external_open"]), set(rel.EXTERNAL))
         self.assertFalse(body["execution_authorized"])
