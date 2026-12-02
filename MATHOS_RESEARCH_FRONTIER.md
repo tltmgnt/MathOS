@@ -4643,3 +4643,137 @@ cross-domain theorem synthesis claim.
 R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
 0 accepted. README 10/27 unchanged. No local tests, merge or main mutation.
 Next expand autonomous research scheduling of typed discovery and transfer.
+
+## Cycle 088 — autonomous polynomial invariant agenda (R12 / R25)
+
+Stack on provisional #671 head f4db97883a09086ec08625535d4f36704f249dcf.
+Continues expansion without waiting for merges. At inspection #671
+0/12 observed successful workflows, all remaining checks pending.
+
+Adds opt-in ordered multi-system agenda with persistent round-robin
+discovery, harvest, transfer and proof lanes. Existing conservation
+search commits independently; harvest cursor recovers completed
+candidates after interruptions. Exact deduplication and first-origin
+records, atomic harvest/transfer insertion and cursor progression,
+renewable nested resource grants, and deferred proof rotation by
+last-turn order. A checked polynomial bridge transfers candidates;
+the target receives its own native proof rather than relying on
+historical source proof flags. Fresh exact proof replay respects
+quarantine. The existing transfer bundle remains available for explicit
+source/bridge proof dependencies. Standalone and pinned Mathlib
+regressions cover restart, transfer, invalid bridge, deduplication,
+deferred proof scheduling and quarantine.
+
+This is an autonomous scheduler within a caller-selected polynomial
+fragment, not unrestricted mathematical discovery. No automatic bridge
+or system invention, generalized type inference integration, external
+solver orchestration, background execution, complete resource accounting
+or guaranteed termination. Single trusted local writer. R12/R25
+remain partial; strict register 17 partial, 2 blocked, 8 not assessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main
+mutation. Next expansion: discover polynomial observation bridges to
+linear systems via exact substitution equations and independent replay.
+
+## Cycle 089 — automatic polynomial bridge discovery (R12)
+
+Stack on provisional #672 head 5b21eb23882f2dbf2b84d2c3078d6ea6d0f3a7d7.
+At inspection #672 0/11 successful workflows, all pending. Adds exact
+incremental column elimination for polynomial H satisfying H(F)=G(H)
+where F is a rational polynomial map and G is supplied homogeneous
+linear. Constants included in the search; constant-only bridges omitted.
+Independent exact coordinate replay, durable checkpoints, renewable
+work grants, and optional pinned Mathlib proof bundles. Affine,
+nonlinear and vector bridge controls and transfer regression added.
+No fixed degree ceiling, nonlinear-source solver, automatic agenda
+ingestion or proof of absence/completeness. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 strictly accepted; README 10/27.
+No local tests, merge or main mutation. Next finite-dimensional
+linear abstraction of nonlinear polynomial systems.
+
+## Cycle 090 — finite-dimensional observable closure (R12)
+
+Stack on provisional #673 head 3c7cc4ba544e8c6e9e74b6e1118e333112210b3b.
+Continues expansion without waiting for merges. Derives an independent
+normalized polynomial basis by incremental exact pullback closure
+from supplied seed observables. Persistent seed/action rows and atomic
+checkpoint recovery; exact reconstruction, independence and closure
+certificate; derived homogeneous linear system and polynomial bridge.
+Nonlinear shear control closes on (y,x^2); growing x->x^2 prefix
+remains open. Optional existing pinned Mathlib bridge proof; seed
+independence and reconstruction remain Python checks. No fixed
+dimension/degree limit, guaranteed closure, general conjugacy,
+formal executable refinement, or automatic seed selection. Regression
+and CI controls registered; no local test execution. R12 remains partial:
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next continuous-time polynomial invariants.
+
+## Cycle 091 — continuous-time polynomial invariants (R12)
+
+Stack on provisional #674 head aa5b1cd116d36d95167f2b64c6cc4662ca219c03.
+Adds exact graded-lex Lie derivative column elimination for autonomous
+rational polynomial vector fields, separate schema and persistent atomic
+checkpoints. Independent coordinate-wise derivative replay validates
+nonconstant first-integral certificates; optional pinned Mathlib ring
+replay checks the unexpanded algebraic identity over Rat. Oscillator,
+quadratic vector field with cubic integral, rational and negative
+controls registered in CI. No formal trajectory theorem, verified
+derivative translator, global existence, algebraic independence,
+fixed degree ceiling or general absence decision. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No local test execution, merge or main mutation. Next differential algebra
+and iterated derivation relations.
+
+## Cycle 092 — differential operator relations (R12)
+
+Stack on provisional #675 head dfda764ca3238d3722eb93cdb3f6153e37d8bccb.
+Adds exact incremental elimination of iterated Lie derivatives of a
+caller-supplied nonzero polynomial observable. First dependency closes
+its cyclic span and yields a primitive positive-leading integer
+annihilator. Persistent atomic checkpoint, renewable cooperative work,
+independent coordinate-derivative certificate replay, and optional
+pinned Mathlib rational ring replay of the weighted iterates.
+Oscillator, nonlinear cubic trajectory, rational, constant, zero,
+growing space, restart, tamper and quarantine controls registered.
+Replay proves an identity, not minimality, translator correctness or a
+formal trajectory theorem. No general differential algebra, nonlinear
+or variable-coefficient differential relation discovery, or guaranteed
+finite closure. R12 remains partial; 17 partial, 2 blocked, 8 unassessed,
+0 accepted; README 10/27 unchanged. No local tests, merge or main
+mutation. Next polynomial Lyapunov certificate synthesis.
+
+## Cycle 093 — polynomial Lyapunov certificate synthesis (R12)
+
+Stack on provisional #676 head 954b34e99e58644a91c3eb0f389a38058288b17a.
+Complements the existing NS-specific polynomial SOS work with arbitrary
+autonomous rational polynomial vector fields at an origin equilibrium.
+Exact certificates establish V(0)=0, V >= norm(x)^2 and -Lie_F V >= 0
+via positive rational weighted squares. Bounded positive integer
+monomial-square template enumeration, deterministic Gram assignment
+and exact PSD elimination, atomic SQLite checkpoint and independent
+SOS replay. Optional pinned Mathlib ring identity conjunction replay.
+Nonlinear, coupled, quartic, explicit mixed-term, zero-field, finite
+exhaustion, tamper, restart and quarantine controls registered.
+No general SOS feasibility, complete Lyapunov search, instability
+inference from exhaustion or machine-checked analytic stability theorem.
+R12 remains partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No local tests, merge or main mutation.
+Next strict dissipation and nonlinear stability certificate replay.
+
+## Cycle 094 — nonlinear stability and strict dissipation (R12)
+
+Stack on provisional #677 head f7c6e58a4af69b425ed2938c81cc4d113157c4ca.
+Extends checked global Lyapunov certificates by positive rational
+beta and integer k >= 1 with -Lie_F V = beta V^k + weighted SOS.
+Independent exact replay, descending finite rate roster search, atomic
+checkpoints, exact rational initial energy and rational comparison
+bounds. Exponential energy (k=1) and algebraic energy (k>1);
+documented global continuation and asymptotic stability argument
+using V >= norm(x)^2. Pointwise exponential norm bounds do not imply
+uniform global exponential stability absent upper quadratic comparison.
+Optional pinned Mathlib conjunction of three ring identities, not
+kernel verification of the analytic comparison or translator.
+Nonlinear, cubic/quintic, restart, tamper, exhaustion, zero field
+and quarantine controls registered. No general stability decision,
+rate optimality or inference from search failure. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No local tests, merge or main mutation. Next unified dynamical systems.
