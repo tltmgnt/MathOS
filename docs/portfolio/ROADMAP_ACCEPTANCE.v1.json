@@ -260,8 +260,27 @@
       "readme_checked": false,
       "category": "software",
       "acceptance": "Versioned claim/evidence/result schemas, validation, compatibility and failure-closed tests.",
-      "acceptance_status": "not_assessed",
-      "evidence": [],
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/evidence_contracts.py",
+          "source_sha": "4ac3f78e47d9d812276f190166e0e55f004202e9",
+          "scope": "Versioned exact theorem and domain claim/evidence/result envelopes; fresh replay, not an acceptance report."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_evidence_contracts.py",
+          "source_sha": "265bdb7eed9291d0c861f38acd33473fe364b1de",
+          "scope": "Regression source; execution and review pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EVIDENCE_CONTRACTS.md",
+          "source_sha": "4f571b4e8ea9d5178bccd5b902da78b21bd58c0e",
+          "scope": "Compatibility and assurance documentation."
+        }
+      ],
       "review": null
     },
     {
@@ -277,6 +296,24 @@
           "reference": "tests/test_symbolic_infinite.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/deterministic_regression.py",
+          "source_sha": "48eea6aaf3516b5d2e66c20993bf1255c7712253",
+          "scope": "24 visible deterministic examples across 21 registered operations; replay results pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_deterministic_regression.py",
+          "source_sha": "c67e959d432f4b6fc1016a70dcae6483c3b38e90",
+          "scope": "Deterministic regression and mismatch retention tests, not yet run."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DETERMINISTIC_REGRESSION.md",
+          "source_sha": "c30a36a16cde808cafee7403edbca19c194e6b48",
+          "scope": "Documented coverage and reproduction commands."
         }
       ],
       "review": null

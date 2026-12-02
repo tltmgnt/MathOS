@@ -6,6 +6,13 @@ on:
       - 'docs/portfolio/ROADMAP_ACCEPTANCE.v1.json'
       - 'mathos/research/roadmap_acceptance.py'
       - 'tests/test_roadmap_acceptance.py'
+      - 'mathos/research/evidence_contracts.py'
+      - 'tests/test_evidence_contracts.py'
+      - 'mathos/research/deterministic_regression.py'
+      - 'tests/test_deterministic_regression.py'
+      - 'mathos/research/domain_router.py'
+      - 'docs/portfolio/DETERMINISTIC_REGRESSION.md'
+      - 'docs/portfolio/EVIDENCE_CONTRACTS.md'
       - '.github/workflows/roadmap-acceptance.yml'
   workflow_dispatch:
 permissions:
@@ -22,5 +29,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p 'test_roadmap_acceptance.py' -v
+      - run: python -m unittest discover -s tests -p 'test_evidence_contracts.py' -v
+      - run: python -m unittest discover -s tests -p 'test_deterministic_regression.py' -v
+      - name: Produce deterministic regression report
+        run: python -m mathos.research.deterministic_regression --source-sha "$(git rev-parse HEAD)"
       - name: Audit register consistency (not release authorization)
         run: python -m mathos.research.roadmap_acceptance
