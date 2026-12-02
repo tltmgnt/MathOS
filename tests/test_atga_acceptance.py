@@ -33,6 +33,10 @@ class AcceptanceTests(unittest.TestCase):
         git(self.root, "config", "user.email", "fixture@example.invalid")
         git(self.root, "config", "user.name", "fixture")
         (self.root / "fixture").write_text("synthetic subject\n")
+        for path in {row[2] for row in gaps.GATES.values()}:
+            file = self.root / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text("synthetic gate source\n")
         git(self.root, "add", ".")
         git(self.root, "commit", "-m", "fixture")
         self.subject = ac.subject(self.root)
