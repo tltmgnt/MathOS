@@ -1,5 +1,6 @@
 name: ATGA-R integration
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'mathos/research/atga_repair.py'
@@ -45,20 +46,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest discover -s tests -p test_interface_gaps.py -v
-      - run: python -m unittest discover -s tests -p test_atga_repair.py -v
+      - name: Interface gap tests
+        run: python -m unittest discover -s tests -p test_interface_gaps.py -v
+      - name: Pinned planner tests
+        run: python -m unittest discover -s tests -p test_atga_repair.py -v
         env:
           ATGA_TRU_CHECKOUT: reviewed-tru
-      - run: |
+      - name: Plan replay
+        run: |
           python -m mathos.research.atga_repair reviewed-tru --target accessible_entry > atga-plan.json
           python -m mathos.research.atga_repair reviewed-tru --target accessible_entry --verify atga-plan.json
-      - run: python -m unittest discover -s tests -p test_atga_acceptance.py -v
+      - name: Review acceptance tests
+        run: python -m unittest discover -s tests -p test_atga_acceptance.py -v
         env:
           ATGA_TRU_CHECKOUT: reviewed-tru
-      - run: python -m unittest discover -s tests -p test_atga_dashboard.py -v
+      - name: Dashboard tests
+        run: python -m unittest discover -s tests -p test_atga_dashboard.py -v
         env:
           ATGA_TRU_CHECKOUT: reviewed-tru
-      - run: |
+      - name: Dashboard export and syntax
+        run: |
           python -m mathos.research.atga_dashboard --plan atga-plan.json --output atga-dashboard.html
           python -c 'import re,pathlib; s=pathlib.Path("atga-dashboard.html").read_text(); pathlib.Path("atga-dashboard.js").write_text(re.search(r"""<script id="app">(.*?)</script>""",s,re.S)[1])'
           node --check atga-dashboard.js
