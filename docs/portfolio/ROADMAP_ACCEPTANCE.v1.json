@@ -213,6 +213,150 @@
           "reference": "docs/portfolio/POLYNOMIAL_CONSERVATION.md",
           "source_sha": "2eac4edd246fa0a1de5f1678b97794c2db6acac5",
           "scope": "Supported invariant fragment and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_transport.py",
+          "source_sha": "264e171398b6bd2148f26f304149396985a0f4f6",
+          "scope": "Exact dimension-changing polynomial invariant transport, bridge validation and proof bundle."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/InvariantTransport.lean",
+          "source_sha": "78fe54513996e685f3ff905dcdeb4c178068c476",
+          "scope": "Abstract pullback and bridge composition lemma source; executable refinement not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_transport.py",
+          "source_sha": "e6207fce8ba66e2c4d78857a9bb8df8fcd7b6f7d",
+          "scope": "Positive and negative transport and pinned Mathlib tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_agenda.py",
+          "source_sha": "b0a314082359454f73220f2fa9fcb715aec3d2c7",
+          "scope": "Persistent multi-system discovery, transfer and proof scheduling with renewable allowances."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_agenda.py",
+          "source_sha": "901ad1f49aead9dde031e2d1dcb42ffacd867207",
+          "scope": "Restart, deduplication, invalid bridge, proof retry rotation and pinned Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INVARIANT_AGENDA.md",
+          "source_sha": "3f2c6f082001fc877aebb7e91e53c35ded92b8bd",
+          "scope": "Agenda interface and explicit fragment, trust and verification limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/polynomial_bridge_discovery.py",
+          "source_sha": "1c45f45b02c7c3362820c0bb9091f24999f65756",
+          "scope": "Persistent polynomial bridge discovery into homogeneous linear systems with independent exact replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_polynomial_bridge_discovery.py",
+          "source_sha": "b39c8bd37c9f5e3f1d40001221ca9916bd6ccfff",
+          "scope": "Affine, nonlinear, vector, restart and optional pinned kernel regressions; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/POLYNOMIAL_BRIDGE_DISCOVERY.md",
+          "source_sha": "2cfa629ab5acc26d1b3f12af853a5b27f605647b",
+          "scope": "Supported discovery fragment, verification and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/observable_closure.py",
+          "source_sha": "36b20edf8254bab0a3e2ec81f6fae1df14d1ad52",
+          "scope": "Persistent observable closure, derived linear system and independently checked coordinate certificate."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_observable_closure.py",
+          "source_sha": "7c6e26649d11b556e39c4e962591d9b248f21fa2",
+          "scope": "Nonlinear shear, growing spaces, restart, tamper and optional pinned kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/OBSERVABLE_CLOSURE.md",
+          "source_sha": "017fc1f5cbe0d22403a73d98a1194d4001a05142",
+          "scope": "Observable abstraction contract, limitations and verification procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/continuous_invariants.py",
+          "source_sha": "77b17b629e0548babea542592e526cd53f2e9657",
+          "scope": "Persistent exact Lie derivative elimination and independent polynomial replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_continuous_invariants.py",
+          "source_sha": "de54f05ba4f8aa255f4a33dab483617ec22e709a",
+          "scope": "Oscillator, nonlinear cubic integral, rational, negative, restart and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/CONTINUOUS_INVARIANTS.md",
+          "source_sha": "035c64c6e04e5434bf3a06422f25ac65510098e8",
+          "scope": "Continuous-time invariant scope, chain rule interpretation and verification limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/differential_relations.py",
+          "source_sha": "f08e60a5d185bedeee916079b98d8f9d599ffeaf",
+          "scope": "Persistent exact iterated Lie derivative relation discovery and independent replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_relations.py",
+          "source_sha": "f618fa7e254f9466b4503934237bbc5c85912baa",
+          "scope": "Finite and growing spans, rational, restart, tamper and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_RELATIONS.md",
+          "source_sha": "61d774389c5b56b023b7f0f831c7e6c98c8d90c2",
+          "scope": "Constant-coefficient operator fragment, trajectory interpretation and assurance limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lyapunov_synthesis.py",
+          "source_sha": "ef4eaa8e3a4ed43e918555f7e3f1254ec31ca7ba",
+          "scope": "General rational polynomial vector field SOS verification and bounded persistent Lyapunov synthesis."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lyapunov_synthesis.py",
+          "source_sha": "38d43f8e447a348f441f5afd648c923a0ffb27f6",
+          "scope": "Nonlinear, coupled, quartic, exhaustion, restart, tamper and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LYAPUNOV_SYNTHESIS.md",
+          "source_sha": "21b120ffe507f2e1e0f8714a83ab12747f0db8c4",
+          "scope": "Lyapunov certificate normalization, finite synthesis and analytic assurance boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/nonlinear_stability.py",
+          "source_sha": "106f509aadaba3f299985eb452f3dc72d89a4b63",
+          "scope": "Strict SOS dissipation, persistent rate search, exact initial energy and rational comparison bounds."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_nonlinear_stability.py",
+          "source_sha": "7b8a89bad786d8db63da9fae56f4e26b414f53cd",
+          "scope": "Exponential and algebraic decay, initial energy, restart, negative and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NONLINEAR_STABILITY.md",
+          "source_sha": "01932b74e04fe7168d9e09eff4daec2316d7d742",
+          "scope": "Documented global continuation and stability comparison proof; analytic kernel proof not established."
         }
       ],
       "review": null
@@ -710,6 +854,24 @@
           "reference": "docs/portfolio/AGENT_ORCHESTRATION.md",
           "source_sha": "41408a53127439ef9b18d075bb47a5fe0dc40c94",
           "scope": "Agent usage and trust boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_agenda.py",
+          "source_sha": "b0a314082359454f73220f2fa9fcb715aec3d2c7",
+          "scope": "Persistent multi-system discovery, transfer and proof scheduling with renewable allowances."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_agenda.py",
+          "source_sha": "901ad1f49aead9dde031e2d1dcb42ffacd867207",
+          "scope": "Restart, deduplication, invalid bridge, proof retry rotation and pinned Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INVARIANT_AGENDA.md",
+          "source_sha": "3f2c6f082001fc877aebb7e91e53c35ded92b8bd",
+          "scope": "Agenda interface and explicit fragment, trust and verification limitations."
         }
       ],
       "review": null
