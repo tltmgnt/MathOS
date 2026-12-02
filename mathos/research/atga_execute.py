@@ -233,7 +233,15 @@ def execute(checkout, source, campaign, approved, *, allow_run=False):
     """
     if allow_run is not True:
         raise ValueError("Explicit experimental execution opt-in required")
-    planning = planner.plan(checkout)
+    return _execute_planned(checkout, source, campaign, approved, planner.plan(checkout))
+
+
+def _execute_planned(checkout, source, campaign, approved, planning):
+    """Internal mechanism; callers must freshly derive planning from trusted inputs.
+
+    Never expose this helper as an authorization boundary for untrusted plans.
+    The public baseline entry and review-driven cycle both recompute planning.
+    """
     validate_campaign(campaign, approved, planning)
     modules = pinned_modules(checkout)
     baseline = snapshot(source, campaign["files"])
