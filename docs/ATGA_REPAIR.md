@@ -291,7 +291,7 @@ and independent security assessment remain pending. Release remains HOLD.
 
 ## ATGA-R 09 — cross-repository engineering benchmark
 
-The fixed acceptance benchmark requires all 43 test methods across seven
+The fixed acceptance benchmark requires all 47 test methods across eight
 native ATGA suites, with the real pinned TopoRepair planner and actual
 sandbox fixtures enabled. No skips, missing methods, expected failures or
 unexpected successes count as a pass. A fresh isolation probe is required
@@ -391,7 +391,48 @@ is not yet supported. No automatic live requests occur inside repair cycles.
 Six regression methods cover pinned offline replay, disagreement, missing
 and stale evidence, model validation, explicit opt-in and simulated live
 response failure. Actual live compatibility tests require separate approval.
-The native benchmark now requires 43 tests across seven suites plus the
+The native benchmark now requires 47 tests across eight suites plus the
 existing 18 deterministic planning trials. Benchmark and release audit
 bind the advisory module pins and CI requires the named advisory fixture
 step. Release remains HOLD.
+
+## ATGA-R 11 — bounded multi-file feature synthesis
+
+The first deterministic feature generator targets the workspace gate.
+It constructs four changes against the exact clean Git source: a small
+legacy-page instruction, a new standalone workspace server, HTML and JS.
+The original solver/welfare interface remains intact. The workspace uses
+the existing MathOS deterministic solver, displays its verification status,
+supports responsive layout and keyboard form controls, and maintains up
+to ten history entries in page memory only. It clears history and ignores
+stale in-flight results after reset. The server binds only 127.0.0.1:8001,
+checks Host and POST Origin, caps request sizes, restricts paths and uses
+no-store and CSP headers. It is not a multiuser or production server.
+
+Generate and replay the candidate against the clean reviewed source:
+```sh
+python -m mathos.research.atga_synthesis /path/to/reviewed-tru /path/to/clean-source > /private/workspace-candidate.json
+python -m mathos.research.atga_synthesis /path/to/reviewed-tru /path/to/clean-source --verify /private/workspace-candidate.json
+```
+
+The candidate contains exact before/after file digests, UTF-8 contents,
+a unified diff and exact subject/plan identities. It refuses existing
+feature paths, stale source or unsupported anchors. It does not apply
+anything to source. To inspect a patch in a separately reviewed checkout,
+extract body.patch from the JSON and run git apply --check. An independent
+maintainer must review and approve any actual application. Only after
+approved application can the local preview be started with
+python -m mathos.workspace and opened at http://127.0.0.1:8001.
+
+The new tests load only reviewed repository-authored template code into
+a disposable fixture and exercise the real native solver, local HTTP
+host/origin checks, unsupported problem handling, memory-only UI contract,
+and deterministic candidate replay. CI also checks JavaScript syntax and
+exact-subject git apply --check without applying. These native fixture
+tests are not independent browser/accessibility or privacy acceptance.
+The aggregate benchmark now requires 47 tests across eight suites plus
+18 repeated planning trials; the release audit requires the added steps.
+The multi-file generator is not yet integrated with TopoRepair's bounded
+single-literal isolated execution or the single-file successor transition.
+No arbitrary model-generated feature, automatic application, or real
+workspace gate closure occurs. Release remains HOLD.
