@@ -1,8 +1,9 @@
 # ATGA-R 01–03: TopoRepair integration
 
 The bridge reuses MathOS interface TGA and the independently maintained
-TopoRepair-Universal offline impact planner. It does not vendor TopoRepair,
-call live models, run gate scripts, write target patches, or authorize release.
+TopoRepair-Universal offline impact planner. The planning module does not vendor TopoRepair, call live models, run gate
+scripts, write target patches, or authorize release. A separate experimental
+executor is described below.
 
 ## Reproduce
 
@@ -45,8 +46,10 @@ A maintainer must review task scope, create a bounded repair plan against exact
 source digests, and independently review the plan and validation scripts.
 TopoRepair's repair.py supports an explicitly approved single literal
 replacement with baseline regression and three candidate gates. It cannot
-create arbitrary features from this task list. Do not execute repairs while
-upstream release disposition is HOLD or sandbox acceptance is missing.
+create arbitrary features from this task list. Do not execute operational repairs while upstream release disposition is HOLD.
+The experimental executor permits only explicitly approved validation in
+disposable workspaces on a reviewed nonproduction runner; never run candidates
+if sandbox acceptance is missing.
 Do not bypass the isolation backend; it has no unsandboxed fallback in
 required mode. No gate may close merely because a repair report has a digest
 or because model advisers agree.
@@ -57,3 +60,67 @@ and runner provenance, evidence persistence and revocation, and a dashboard.
 Recompute the TGA model only after validated acceptance evidence can be bound
 to the exact reviewed source and scope. This bridge deliberately does not
 invent that evidence. No repository automatically edits itself or deploys.
+
+## ATGA-R 05 — bounded autonomous candidate execution
+
+The separate executor tries up to four operator-supplied literal replacements
+against the same baseline in approved order. It stops at the first passing
+candidate. A candidate is never applied to the original checkout.
+
+Use only a separately reviewed, unprivileged, disposable Linux runtime with
+the required isolation infrastructure and fresh acceptance evidence. The
+executor verifies pinned TopoRepair commit and Git blob IDs for all three
+executed modules and requires a fresh actual Bubblewrap capability probe.
+There is no fallback to trusted host gate execution. The probe is scoped;
+it is not independent security assurance or aggregate resource containment.
+
+Prepare a campaign JSON with the following exact fields:
+- schema: "mathos.atga-campaign/1"
+- planning_digest: digest from a freshly generated default unified ATGA plan
+- gate: a review-ready gate in that plan (currently workspace or privacy)
+- target: that gate's recorded source path
+- files: map of all reviewed relative source/gate paths to SHA-256 digests
+- old: exact uniquely occurring literal in the target
+- replacements: ordered list of one to four distinct replacement literals
+- gates: map of regression, security, independent-check to three distinct
+  reviewed Python scripts in files, none of which is the target
+
+The regression script must exit 42 on the baseline and 0 on an acceptable
+candidate. Security and independent-check must exit 0 on the candidate.
+Scripts and complete manifest must be independently reviewed before approval;
+the executor cannot establish that a script's assertions are sufficient.
+No target code or gate script is executed directly on the host by the bridge.
+
+Generate and inspect the exact campaign digest locally:
+```sh
+python -c 'from mathos.research.atga_execute import read_json,fingerprint; print(fingerprint(read_json("campaign.json")))'
+```
+
+After independently reviewing the campaign, source manifest, scripts, runner
+and exact digest, the operator may opt into the nonproduction experiment:
+```sh
+python -m mathos.research.atga_execute /path/to/reviewed-tru /path/to/source campaign.json --approve-sha256 REVIEWED_DIGEST --allow-experimental-run > execution-report.json
+```
+
+Do not treat a report digest as authorization or provenance. A passing
+candidate report includes a unified diff independently reconstructed by the
+bridge and exact candidate digest. Failed attempts contain no patch.
+The report remains HOLD and zero verified interface gates. The source is
+not edited and no commit, merge, publication or deployment occurs.
+
+Tests cover approval, actionable frontier, stale snapshot, failed probe,
+alternative selection, forged patch, no-passing-candidate behavior and
+source preservation. The optional real fixture is mandatory in the dedicated
+CI sandbox job and uses only a synthetic source tree with a deliberately
+failing first candidate. It is not a real MathOS interface feature repair.
+
+```sh
+python -m unittest discover -s tests -p test_atga_execute.py -v
+ATGA_EXECUTION_TRU_CHECKOUT=/path/to/reviewed-tru python -m unittest discover -s tests -p test_atga_execute.py -v
+```
+
+Remaining: multi-file/new-file feature generation, independently reviewed
+production containment and acceptance policy, actual feature-specific
+verifiers, persistent revocable evidence, recursive gate closure and
+maintainer-approved application of patches. No automated production
+execution is authorized while upstream remains HOLD.
