@@ -663,3 +663,18 @@ WCAG conformance or independent accessibility review. Cross-browser and
 assistive technology tests, actual accepted successor functionality,
 independent privacy/security review and all remaining interface gates
 are outstanding. Release remains HOLD.
+
+## ATGA-R 16 — production release assurance infrastructure
+
+See [ATGA security assurance](ATGA_SECURITY_ASSURANCE.md) for the
+asymmetric Ed25519 receipt protocol and consolidated atga_production
+assessment. The assessment combines six engineering observations, seven
+external assurance requirements and ten topology-aware interface review
+requirements. All remain independently evidenced; a complete set only
+makes the release eligible for a final human decision, never authorized
+for deployment. The aggregate benchmark now requires 77 tests across
+thirteen suites, plus 18 deterministic planning trials and the separate
+native browser benchmark. Real independent evidence, full native feature
+implementation and acceptance, fresh CI results, and release governance
+remain outstanding. The sixteen architectural stages have implementation
+foundations, not sixteen production acceptance certificates. Release HOLD.
