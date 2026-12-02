@@ -55,6 +55,9 @@ jobs:
       - name: Release audit tests
         working-directory: subject
         run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_release.py -v
+      - name: Signed production evidence tests
+        working-directory: subject
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_production.py -v
       - name: Required benchmark
         working-directory: subject
         run: /usr/bin/python3 -m mathos.research.atga_benchmark ../reviewed-tru --allow-synthetic-benchmark --output ../atga-benchmark.json
