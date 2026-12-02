@@ -11,6 +11,7 @@ import re
 import ssl
 
 from mathos.research import atga_acceptance as ac
+from mathos.research import atga_advisory as adv
 from mathos.research import atga_benchmark as bench
 from mathos.research import atga_execute as ex
 from mathos.research import atga_repair as planner
@@ -73,6 +74,7 @@ def check_benchmark(packet, subject, expected_digest):
     b = packet["body"]
     if (b.get("schema") != "mathos.atga-benchmark/1" or b.get("subject") != subject
             or b.get("tru_commit") != planner.TRU_COMMIT or b.get("module_pins") != ex.PINS
+            or b.get("advisory_module_pins") != adv.PINS
             or b.get("sandbox_probe_passed") is not True or b.get("status") != "PASS"
             or b.get("release_disposition") != "HOLD" or b.get("execution_authorized") is not False
             or type(b.get("real_interface_gates_verified")) is not int or b["real_interface_gates_verified"] != 0):
