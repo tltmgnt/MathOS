@@ -128,6 +128,9 @@ def _source(goal, proof_term, strategy):
     return ("import Mathlib\nset_option autoImplicit false\n"
             "set_option warningAsError true\n"
             "namespace MathOSUMIR\n"
+            # Generated terms and tactics may validly ignore hypotheses.
+            # Match the Init adapter; keep all other warnings and axiom checks.
+            "set_option linter.unusedVariables false in\n"
             "theorem checked : " + goal + " := " + proof + "\n"
             "end MathOSUMIR\n#print axioms " + THEOREM + "\n")
 
