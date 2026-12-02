@@ -6,6 +6,8 @@ on:
       - 'mathos/research/atga_execute.py'
       - 'mathos/research/atga_feature_execute.py'
       - 'mathos/research/atga_model_candidates.py'
+      - 'mathos/research/atga_feature_cycle.py'
+      - 'tests/test_atga_feature_cycle.py'
       - 'tests/test_atga_model_candidates.py'
       - 'mathos/research/atga_synthesis.py'
       - 'mathos/research/feature_templates/**'
@@ -44,6 +46,8 @@ jobs:
         run: python -m unittest discover -s tests -p test_atga_feature_execute.py -v
       - name: Offline model candidate tests
         run: python -m unittest discover -s tests -p test_atga_model_candidates.py -v
+      - name: Offline feature transition tests
+        run: python -m unittest discover -s tests -p test_atga_feature_cycle.py -v
   sandbox-fixture:
     runs-on: ubuntu-26.04
     steps:
@@ -77,5 +81,10 @@ jobs:
 
       - name: Real isolated model candidate comparison
         run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_model_candidates.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
+
+      - name: Real feature-to-replan fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_feature_cycle.py -v
         env:
           ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
