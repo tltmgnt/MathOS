@@ -184,9 +184,65 @@ gates (always zero in this module); release remains HOLD even when all
 modeled targets have review statements. No production execution or
 deployment authorization is produced.
 
-The existing candidate executor still accepts only its baseline planning
-schema and root frontier. This module produces a new advisory replan schema,
-not automatic execution permission for newly ready gates. Bridging
-review-bound replans into new independently approved campaigns and executing
-a complete bounded remediation cycle are remaining work. Tests use
+The baseline executor CLI still uses its original planning schema. The
+review-driven cycle below bridges fresh replans to independently approved
+campaigns for newly eligible gates. A replan never grants execution permission. Tests use
 synthetic reviews, not evidence of actual interface functionality.
+
+## ATGA-R 07 — bounded recursive remediation handoff
+
+atga_cycle connects the review-driven replan to the existing isolated
+executor. Its public step recomputes the current release's acceptance,
+requires a campaign digest approved against that exact replan, checks the
+manifest against regular committed blobs, and passes only a disposable
+snapshot to the existing executor. It rechecks source and acceptance
+after execution. The internal shared execution mechanism is not an
+authorization boundary for arbitrary Python callers.
+
+Use the same campaign schema as before, but planning_digest is now the
+digest from atga_acceptance for the current target and release. All manifest
+files, including reviewed validation scripts, must already exist in the
+committed tree. The CLI uses default costs and risk weight.
+
+```sh
+python -m mathos.research.atga_cycle /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json /private/campaign.json --approve-sha256 REVIEWED_CAMPAIGN_DIGEST --allow-experimental-run > /private/round1.json
+```
+
+On success, the checkpoint contains the selected candidate byte digest and
+patch digest plus the validated execution evidence; retain its exact digest
+outside the checkout. It does not close a gate. A maintainer must separately
+review and apply the candidate, commit it as the sole file change in a direct
+single-parent successor commit, and obtain new dual-reviewed receipts on that
+exact release for the repaired gate and all previously accepted gates. A
+failed campaign has no successor candidate; revise and explicitly approve a
+new campaign on the unchanged release instead.
+
+After regenerating the acceptance plan and independently approving the next
+campaign, resume:
+
+```sh
+python -m mathos.research.atga_cycle /path/to/reviewed-tru /path/to/source /private/artifacts /private/new-receipts.json /private/trust.json /private/next-campaign.json --approve-sha256 NEW_REVIEWED_CAMPAIGN_DIGEST --previous /private/round1.json --previous-sha256 INDEPENDENTLY_RETAINED_ROUND1_DIGEST --allow-experimental-run > /private/round2.json
+```
+
+The successor must contain the exact selected candidate bytes and preserve
+the file mode, with no unrelated changes. The target must remain the same.
+Prior checkpoints are linked by digest, not authenticated execution
+provenance. Current receipts and approval are required independently of
+the prior checkpoint. Revocation or missing re-review blocks progress.
+Once a modeled target has no remaining tasks, stop at its reviewed replan;
+no further campaign can be eligible.
+
+The Python run API supports up to three preapproved release snapshots per
+call (source, receipts, campaign, approved), with each transition checked.
+It stops after a failed candidate; invalid transitions raise rather than
+running another campaign. The CLI is deliberately one round at a time.
+No application, commit, reviewer authentication code generation, or release
+authorization is automated. A fresh human-approved successor is necessary;
+this is resumable bounded remediation, not unattended self-modification.
+
+Regression tests exercise the transition contract with mocked execution,
+and the dedicated sandbox CI adds a real two-round synthetic fixture using
+pinned TopoRepair, fresh authenticated fixture reviews and explicitly staged
+successor commit. Fixture evidence is not actual interface acceptance.
+Operational execution remains HOLD. A separate trust/provenance review,
+feature-specific tests, and arbitrary feature generation remain outstanding.
