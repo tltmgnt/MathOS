@@ -12,6 +12,8 @@ on:
       - 'mathos/proof_analysis/**'
       - 'tests/test_atga_execute.py'
       - '.github/workflows/atga-execution.yml'
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
