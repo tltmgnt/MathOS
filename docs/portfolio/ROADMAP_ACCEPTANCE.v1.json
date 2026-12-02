@@ -1,0 +1,1733 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+  "scope": "README checklist audit, not verification or release authorization",
+  "objectives": [
+    {
+      "id": "R01",
+      "title": "Add opt-in symbolic Boolean/GF(2) research without fixed numerical problem-size ceilings",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Scoped Boolean/GF(2) grammar, exact replay and regression results on selected source SHA.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_affine.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R02",
+      "title": "Add resumable conjecture enumeration and arbitrary-length certified CNF transformation chains",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Restart and certified CNF chain replay with arbitrary finite chain lengths and explicit resource denials.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/open_agenda.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_open_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R03",
+      "title": "Check generalized Lean chain and gate lemmas",
+      "readme_checked": true,
+      "category": "formal",
+      "acceptance": "Pinned Lean checks for generalized chain and gate lemmas and transitive axiom report.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "formal/OpenResearch.lean",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/OPEN_RESEARCH.md",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R04",
+      "title": "Formally refine the executable algorithms",
+      "readme_checked": false,
+      "category": "formal",
+      "acceptance": "Document supported algorithms and representation maps; kernel-check refinement and termination/correctness for each claimed algorithm.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "formal/OperatorTermination.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/OperatorSparseRepresentation.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/OperatorQuotientAction.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/operator_trace.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R05",
+      "title": "Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Typed obligation validation and pinned Mathlib adapter replay on release candidate.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/universal_ir.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/mathlib_adapter.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R06",
+      "title": "Implement indexed persistent theorem memory and checked proof-term application",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Indexed persistence, exact dependency replay, invalidation and restart tests.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/theorem_memory.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_dependency_audit.py",
+          "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
+          "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_dependency_audit.py",
+          "source_sha": "860fa26a78af9050382f62ccfd76c839159763c0",
+          "scope": "Structural, quarantine, resource, checker mismatch and conditional real Lean/Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
+          "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
+          "scope": "Audit contract, classification and historical impact limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/replay_audit_status.py",
+          "source_sha": "28fba15981454a1ab2887ae817279828bbcfaf98",
+          "scope": "Fail-closed status gate; four isolated tests passed on matching blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FOCUSED_DYNAMICS_REPLAY.md",
+          "source_sha": "97e0297ec466bca4d2d24bfa5c0a672137807e2a",
+          "scope": "Local isolated execution evidence and focused kernel CI scope; no kernel result or acceptance promotion."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_regression_receipts.py",
+          "source_sha": "0a034cd4416469621d116d04242125a03d5789bc",
+          "scope": "Required named kernel test receipt gate; six isolated regression tests passed, no actual kernel result."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_REGRESSION_RECEIPTS.md",
+          "source_sha": "ef48031eb56c7401d6e84146573092d1eb3a331e",
+          "scope": "Executed isolated controls, synthetic CLI checks and focused workflow limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R07",
+      "title": "Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Recursive proof decomposition, lemma discovery and restart tests under renewable allowances.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R08",
+      "title": "Implement initial quantified schema specialization and structural anti-unification (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Quantified specialization, capture avoidance and structural anti-unification regression.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/theorem_schema.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_theorem_schema.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R09",
+      "title": "Implement persistent adaptive proof-method prioritization and resumable research rounds (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Persistent adaptive ranking, resource accounting and resumed research tests.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/adaptive_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_adaptive_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R10",
+      "title": "Implement initial hierarchical theorem discovery and checked proof patterns (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Hierarchical discovery and exact checked proof-pattern replay.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/theory_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_theory_discovery.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R11",
+      "title": "Implement leased parallel research coordination and portable proof replay (new CI pending)",
+      "readme_checked": true,
+      "category": "software",
+      "acceptance": "Lease expiry, fencing, recovery and portable independent proof replay under concurrent workers.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/parallel_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/portable_theorems.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_parallel_research.py",
+          "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+          "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R12",
+      "title": "Extend type inference, invariant discovery and general proof-pattern synthesis",
+      "readme_checked": false,
+      "category": "formal",
+      "acceptance": "Specify supported type inference and invariant fragments; positive/negative tests and exact kernel proof-pattern replay.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/mixed_invariants.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/operator_algebra.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/structural_type_inference.py",
+          "source_sha": "42d22305f2a377028949ebf43ac0f0b06a4fa434",
+          "scope": "Scoped simple type inference, polymorphic instantiation, occurs-check unification and typed schema specialization."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_structural_type_inference.py",
+          "source_sha": "b756416055d9401fbb08258340b152db06fce193",
+          "scope": "Positive and negative inference controls, simulated and pinned Lean specialization tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STRUCTURAL_TYPE_INFERENCE.md",
+          "source_sha": "dc580df75ed4d8e7360c5486c3b498a89bf453ca",
+          "scope": "Supported fragment, explicit unsupported cases and assurance boundary."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/polynomial_conservation.py",
+          "source_sha": "6f3f23d54e7f5b4612e5b346506cc6d9a4a3ee45",
+          "scope": "Persistent rational polynomial-map conservation search and direct symbolic substitution replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_polynomial_conservation.py",
+          "source_sha": "ebb39b3e0ac01f391341e36f14fff80828fcd38b",
+          "scope": "Rotation, nonlinear shear, restart and optional pinned Lean controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/POLYNOMIAL_CONSERVATION.md",
+          "source_sha": "2eac4edd246fa0a1de5f1678b97794c2db6acac5",
+          "scope": "Supported invariant fragment and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_transport.py",
+          "source_sha": "264e171398b6bd2148f26f304149396985a0f4f6",
+          "scope": "Exact dimension-changing polynomial invariant transport, bridge validation and proof bundle."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/InvariantTransport.lean",
+          "source_sha": "78fe54513996e685f3ff905dcdeb4c178068c476",
+          "scope": "Abstract pullback and bridge composition lemma source; executable refinement not established."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_transport.py",
+          "source_sha": "e6207fce8ba66e2c4d78857a9bb8df8fcd7b6f7d",
+          "scope": "Positive and negative transport and pinned Mathlib tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_agenda.py",
+          "source_sha": "b0a314082359454f73220f2fa9fcb715aec3d2c7",
+          "scope": "Persistent multi-system discovery, transfer and proof scheduling with renewable allowances."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_agenda.py",
+          "source_sha": "901ad1f49aead9dde031e2d1dcb42ffacd867207",
+          "scope": "Restart, deduplication, invalid bridge, proof retry rotation and pinned Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INVARIANT_AGENDA.md",
+          "source_sha": "3f2c6f082001fc877aebb7e91e53c35ded92b8bd",
+          "scope": "Agenda interface and explicit fragment, trust and verification limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/polynomial_bridge_discovery.py",
+          "source_sha": "1c45f45b02c7c3362820c0bb9091f24999f65756",
+          "scope": "Persistent polynomial bridge discovery into homogeneous linear systems with independent exact replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_polynomial_bridge_discovery.py",
+          "source_sha": "b39c8bd37c9f5e3f1d40001221ca9916bd6ccfff",
+          "scope": "Affine, nonlinear, vector, restart and optional pinned kernel regressions; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/POLYNOMIAL_BRIDGE_DISCOVERY.md",
+          "source_sha": "2cfa629ab5acc26d1b3f12af853a5b27f605647b",
+          "scope": "Supported discovery fragment, verification and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/observable_closure.py",
+          "source_sha": "36b20edf8254bab0a3e2ec81f6fae1df14d1ad52",
+          "scope": "Persistent observable closure, derived linear system and independently checked coordinate certificate."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_observable_closure.py",
+          "source_sha": "7c6e26649d11b556e39c4e962591d9b248f21fa2",
+          "scope": "Nonlinear shear, growing spaces, restart, tamper and optional pinned kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/OBSERVABLE_CLOSURE.md",
+          "source_sha": "017fc1f5cbe0d22403a73d98a1194d4001a05142",
+          "scope": "Observable abstraction contract, limitations and verification procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/continuous_invariants.py",
+          "source_sha": "77b17b629e0548babea542592e526cd53f2e9657",
+          "scope": "Persistent exact Lie derivative elimination and independent polynomial replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_continuous_invariants.py",
+          "source_sha": "de54f05ba4f8aa255f4a33dab483617ec22e709a",
+          "scope": "Oscillator, nonlinear cubic integral, rational, negative, restart and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/CONTINUOUS_INVARIANTS.md",
+          "source_sha": "035c64c6e04e5434bf3a06422f25ac65510098e8",
+          "scope": "Continuous-time invariant scope, chain rule interpretation and verification limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/differential_relations.py",
+          "source_sha": "f08e60a5d185bedeee916079b98d8f9d599ffeaf",
+          "scope": "Persistent exact iterated Lie derivative relation discovery and independent replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_relations.py",
+          "source_sha": "f618fa7e254f9466b4503934237bbc5c85912baa",
+          "scope": "Finite and growing spans, rational, restart, tamper and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_RELATIONS.md",
+          "source_sha": "61d774389c5b56b023b7f0f831c7e6c98c8d90c2",
+          "scope": "Constant-coefficient operator fragment, trajectory interpretation and assurance limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lyapunov_synthesis.py",
+          "source_sha": "ef4eaa8e3a4ed43e918555f7e3f1254ec31ca7ba",
+          "scope": "General rational polynomial vector field SOS verification and bounded persistent Lyapunov synthesis."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lyapunov_synthesis.py",
+          "source_sha": "38d43f8e447a348f441f5afd648c923a0ffb27f6",
+          "scope": "Nonlinear, coupled, quartic, exhaustion, restart, tamper and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LYAPUNOV_SYNTHESIS.md",
+          "source_sha": "21b120ffe507f2e1e0f8714a83ab12747f0db8c4",
+          "scope": "Lyapunov certificate normalization, finite synthesis and analytic assurance boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/nonlinear_stability.py",
+          "source_sha": "106f509aadaba3f299985eb452f3dc72d89a4b63",
+          "scope": "Strict SOS dissipation, persistent rate search, exact initial energy and rational comparison bounds."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_nonlinear_stability.py",
+          "source_sha": "7b8a89bad786d8db63da9fae56f4e26b414f53cd",
+          "scope": "Exponential and algebraic decay, initial energy, restart, negative and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NONLINEAR_STABILITY.md",
+          "source_sha": "01932b74e04fe7168d9e09eff4daec2316d7d742",
+          "scope": "Documented global continuation and stability comparison proof; analytic kernel proof not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "14fcbd6d0ffb5ac8d2439a7b36f76a551c9eacaf",
+          "scope": "Typed polynomial map and vector-field job dispatch, persistent unified agenda and native certificate replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_unified_dynamics.py",
+          "source_sha": "fa0f610668e1a6b1b466855dd3863ace9120640c",
+          "scope": "Seven-engine roster, type and template rejection, restart, recovery and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/UNIFIED_DYNAMICS.md",
+          "source_sha": "1addb176dc6dcd7adf195b1021edcb07adc0f96a",
+          "scope": "Unified scheduling, native semantics and assurance boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/autonomous_theory.py",
+          "source_sha": "82d68c5d6606c37ae1688e24ecfbe4931cfe0f87",
+          "scope": "Typed evidence-aware dependent dynamics goal generation, persistent provenance and ancestor replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_autonomous_theory.py",
+          "source_sha": "a60f673e3d6b08a1245c8ebc8376dc8862dd2f68",
+          "scope": "Five rules, two-generation promotion, restart, deduplication, capacity and optional kernel quarantine controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AUTONOMOUS_THEORY.md",
+          "source_sha": "5fe11391081a4c50a71f8ba1734c75bb487be16e",
+          "scope": "Scoped automatic research-goal generation and native evidence boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/integrated_dynamics_audit.py",
+          "source_sha": "77356c20a787199b35f48f7c1dea3b6f3c3f782d",
+          "scope": "Integrated developer regression harness, separate polynomial oracle and deterministic restart comparison; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_integrated_dynamics_audit.py",
+          "source_sha": "7b48c2adee88aa8cacf1f88841f821bca6b3170b",
+          "scope": "Negative oracle controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
+          "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
+          "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/dynamics_polynomial_oracle.py",
+          "source_sha": "eede137bb4ec8ca3bffa0888fdfb325dfcebf7d0",
+          "scope": "Standalone exact polynomial oracle; eight isolated mathematical fixture tests passed on matching Git blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXACT_ORACLE_REGRESSION.md",
+          "source_sha": "471c3d7042af7cf213dba4c530c1018f50ef3d04",
+          "scope": "Actual isolated arithmetic evidence, not native discovery, integration, kernel or external validation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_native_dynamics_arithmetic.py",
+          "source_sha": "7e9182cc528202251e643f659bd6dc5eaf09c875",
+          "scope": "Eight extracted-function arithmetic regression tests passed; complete-module CI execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NATIVE_DYNAMICS_ARITHMETIC.md",
+          "source_sha": "c14a5a802db49930cbc16b18b5ccdad8cfdc639d",
+          "scope": "Scoped local arithmetic execution, source snippet comparison, no kernel or full integration result."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_checkpoint_regression.py",
+          "source_sha": "c624cf497e384918b97772a7c53e17cfa338b5dd",
+          "scope": "Six isolated SQLite checkpoint tests passed including 217 budget-denial attempts; full-module CI pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_CHECKPOINT_REGRESSION.md",
+          "source_sha": "dc5a183578a784585d50db036e3e20322b01e254",
+          "scope": "Measured cooperative resource boundaries and persistence controls; exact module hashes and isolated support harness limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R13",
+      "title": "Expand Mathlib theorem coverage and specialized domain engines",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Versioned domain capability matrix with supported theorem classes, coverage and pinned replay.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/memory/mathlib_adapter.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/domain_router.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R14",
+      "title": "Expand scalable proof storage, external solver adapters and distributed research scheduling",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Measured storage scalability, verified external solver certificates, multi-worker fault and scheduling tests.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/indexed_scheduling.py",
+          "source_sha": "5b61da352f07fc2428e0b4a5268e19115899e707",
+          "scope": "Compatible indexed lease selection over existing queues."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_indexed_scheduling.py",
+          "source_sha": "9eb30ea17a66081e451055c6876aad1bc7eef107",
+          "scope": "Migration, concurrency and fencing regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/indexed_scheduling_benchmark.py",
+          "source_sha": "99db8550ba4fa1fe7cdce0cbde7cd3217dfee827",
+          "scope": "Local synthetic measurement protocol, not measured performance."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEXED_SCHEDULING.md",
+          "source_sha": "df325e352a5c1b98f84784f92bdc6ba7fe18f281",
+          "scope": "Scope, usage and scalability limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_archive.py",
+          "source_sha": "70f8b5c559f6fd38d84e90deed23c0a78f752c41",
+          "scope": "Normalized content-addressed graph and recipe storage, paged copy and fresh dependency replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_archive.py",
+          "source_sha": "fe85b8f60212b5cfaa72b5bbf46b59e468734c65",
+          "scope": "Archive lifecycle, simulated and actual pinned replay, quarantine and tamper controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_archive_benchmark.py",
+          "source_sha": "162621e9bb923c91c24be8e8c20c828df57a3c75",
+          "scope": "Synthetic storage benchmark source; performance unmeasured."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_ARCHIVE.md",
+          "source_sha": "682446852af2f96916f993b311d7a613e853a40a",
+          "scope": "Migration procedure, storage metrics and scope limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/external_linear_certificates.py",
+          "source_sha": "e4ef65cc87fed973e8bd66aacc047444ec8e0595",
+          "scope": "Exact rational feasible point and Farkas replay, SMT-LIB export and optional Z3 candidate producer."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_external_linear_certificates.py",
+          "source_sha": "1d0ee2d5b00d9b8d0e93fccd60e5f7a2c1028879",
+          "scope": "Valid/invalid witness, real optional solver and pinned Mathlib regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXTERNAL_LINEAR_CERTIFICATES.md",
+          "source_sha": "c4f956b0fab0f963b30eea788534f0fb5261b4df",
+          "scope": "Solver exchange and independent replay procedure, exact scope and limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/distributed_linear_discovery.py",
+          "source_sha": "9850dd5f4ad2f6f0d9bde83ea15d23b5ddd38780",
+          "scope": "Portable authenticated linear discovery leases, staging, central exact verification, restart and withdrawal."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_distributed_linear_discovery.py",
+          "source_sha": "68ba4925226a25e74fc3cb23271fc3d1157015ab",
+          "scope": "Local multi-worker lifecycle and optional real Z3 controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DISTRIBUTED_LINEAR_DISCOVERY.md",
+          "source_sha": "acb752f79855874c586b21d4231e93892c531dd3",
+          "scope": "Operational exchange procedure and explicit trust, transport and deployment limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R15",
+      "title": "Evaluate on independent unseen advanced theorems across Millennium research domains",
+      "readme_checked": false,
+      "category": "external",
+      "acceptance": "Freeze independent unseen advanced cases across Millennium research domains; independent evaluator records exact goals, results and failures without implying open problem solutions.",
+      "acceptance_status": "blocked",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/independent_evaluation.py",
+          "source_sha": "13e6dce6ec70f865a77a1521a10fe34a9d135b55",
+          "scope": "Evaluator-owned corpus commitment, exact proof replay and lab report comparison; no independent evaluator evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_independent_evaluation.py",
+          "source_sha": "259920e9a3b7f7d3d6a8c79253fd419b4e0f9959",
+          "scope": "Synthetic controls; actual test execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEPENDENT_EVALUATION.md",
+          "source_sha": "2eb70f6de59981bf504d31e2b002e891aed65779",
+          "scope": "Handoff procedure for external participants."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R16",
+      "title": "Preregister a bounded lab evaluation with held-out cases and matched baselines",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Public timestamped preregistration before held-out evaluation, frozen cases, baselines, budgets, metrics and analysis rules.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_PLAN.v1.json",
+          "source_sha": "fa168df2e514214d3e455ce90f158d973fa26eea",
+          "scope": "Draft matched pilot protocol; external preregistration not completed."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lab_evaluation.py",
+          "source_sha": "e9ecb2b41ba1f1e2533e3f8f56607c614e42afc0",
+          "scope": "Frozen design and paired experimental outcome reporting implementation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lab_evaluation.py",
+          "source_sha": "5db8fc3f7f417c06e110981fc3a61b77f745dd87",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": ".github/workflows/lab-evaluation-pilot.yml",
+          "source_sha": "a569269bf70af005c46b775d4f3cb774e881f03c",
+          "scope": "Visible pilot artifact workflow; no verified outcomes yet."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_EVALUATION.md",
+          "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
+          "scope": "Reproduction and independent evaluation handoff procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "06e4fd34e09456786f8dfec2f6b4056c23f1c671",
+          "scope": "Frozen public developer fixture evaluation, matched budget arms, native portable exact reproduction and outcome accounting; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_bounded_dynamics_evaluation.py",
+          "source_sha": "91a420568bf59d8ff8d7ee9f10352c1dbe2e2cff",
+          "scope": "Protocol, matched nonlinear case, negative and unresolved reporting controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/BOUNDED_DYNAMICS_EVALUATION.md",
+          "source_sha": "1d68bb0f526913d9a9d4c13d90b86f2b704135fa",
+          "scope": "Public fixture protocol, endpoints, seeded-information asymmetry and evaluation limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R17",
+      "title": "Publish outcomes, preparation costs, uncertainty, and negative results",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Publish complete outcomes including failures, preparation cost, resources, uncertainty and exact artifact hashes for preregistered run.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_PLAN.v1.json",
+          "source_sha": "fa168df2e514214d3e455ce90f158d973fa26eea",
+          "scope": "Draft matched pilot protocol; external preregistration not completed."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lab_evaluation.py",
+          "source_sha": "e9ecb2b41ba1f1e2533e3f8f56607c614e42afc0",
+          "scope": "Frozen design and paired experimental outcome reporting implementation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lab_evaluation.py",
+          "source_sha": "5db8fc3f7f417c06e110981fc3a61b77f745dd87",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": ".github/workflows/lab-evaluation-pilot.yml",
+          "source_sha": "a569269bf70af005c46b775d4f3cb774e881f03c",
+          "scope": "Visible pilot artifact workflow; no verified outcomes yet."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_EVALUATION.md",
+          "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
+          "scope": "Reproduction and independent evaluation handoff procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "06e4fd34e09456786f8dfec2f6b4056c23f1c671",
+          "scope": "Frozen public developer fixture evaluation, matched budget arms, native portable exact reproduction and outcome accounting; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_bounded_dynamics_evaluation.py",
+          "source_sha": "91a420568bf59d8ff8d7ee9f10352c1dbe2e2cff",
+          "scope": "Protocol, matched nonlinear case, negative and unresolved reporting controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/BOUNDED_DYNAMICS_EVALUATION.md",
+          "source_sha": "1d68bb0f526913d9a9d4c13d90b86f2b704135fa",
+          "scope": "Public fixture protocol, endpoints, seeded-information asymmetry and evaluation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/dynamics_polynomial_oracle.py",
+          "source_sha": "eede137bb4ec8ca3bffa0888fdfb325dfcebf7d0",
+          "scope": "Standalone exact polynomial oracle; eight isolated mathematical fixture tests passed on matching Git blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXACT_ORACLE_REGRESSION.md",
+          "source_sha": "471c3d7042af7cf213dba4c530c1018f50ef3d04",
+          "scope": "Actual isolated arithmetic evidence, not native discovery, integration, kernel or external validation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_native_dynamics_arithmetic.py",
+          "source_sha": "7e9182cc528202251e643f659bd6dc5eaf09c875",
+          "scope": "Eight extracted-function arithmetic regression tests passed; complete-module CI execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/NATIVE_DYNAMICS_ARITHMETIC.md",
+          "source_sha": "c14a5a802db49930cbc16b18b5ccdad8cfdc639d",
+          "scope": "Scoped local arithmetic execution, source snippet comparison, no kernel or full integration result."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_differential_checkpoint_regression.py",
+          "source_sha": "c624cf497e384918b97772a7c53e17cfa338b5dd",
+          "scope": "Six isolated SQLite checkpoint tests passed including 217 budget-denial attempts; full-module CI pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DIFFERENTIAL_CHECKPOINT_REGRESSION.md",
+          "source_sha": "dc5a183578a784585d50db036e3e20322b01e254",
+          "scope": "Measured cooperative resource boundaries and persistence controls; exact module hashes and isolated support harness limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R18",
+      "title": "Obtain independent external reproduction before promoting broader effectiveness claims",
+      "readme_checked": false,
+      "category": "external",
+      "acceptance": "Independent external reproduction report with source SHA, environment, artifacts, discrepancies and reviewer independence disclosure.",
+      "acceptance_status": "blocked",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/independent_evaluation.py",
+          "source_sha": "13e6dce6ec70f865a77a1521a10fe34a9d135b55",
+          "scope": "Evaluator-owned corpus commitment, exact proof replay and lab report comparison; no independent evaluator evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_independent_evaluation.py",
+          "source_sha": "259920e9a3b7f7d3d6a8c79253fd419b4e0f9959",
+          "scope": "Synthetic controls; actual test execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INDEPENDENT_EVALUATION.md",
+          "source_sha": "2eb70f6de59981bf504d31e2b002e891aed65779",
+          "scope": "Handoff procedure for external participants."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R19",
+      "title": "Define versioned claim/evidence/result contracts",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Versioned claim/evidence/result schemas, validation, compatibility and failure-closed tests.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/evidence_contracts.py",
+          "source_sha": "4ac3f78e47d9d812276f190166e0e55f004202e9",
+          "scope": "Versioned exact theorem and domain claim/evidence/result envelopes; fresh replay, not an acceptance report."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_evidence_contracts.py",
+          "source_sha": "265bdb7eed9291d0c861f38acd33473fe364b1de",
+          "scope": "Regression source; execution and review pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EVIDENCE_CONTRACTS.md",
+          "source_sha": "4f571b4e8ea9d5178bccd5b902da78b21bd58c0e",
+          "scope": "Compatibility and assurance documentation."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R20",
+      "title": "Add unit tests for mathematical examples and deterministic calculations",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Document example coverage and run deterministic unit tests from clean selected checkout.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "tests/test_symbolic_infinite.py",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/deterministic_regression.py",
+          "source_sha": "48eea6aaf3516b5d2e66c20993bf1255c7712253",
+          "scope": "24 visible deterministic examples across 21 registered operations; replay results pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_deterministic_regression.py",
+          "source_sha": "c67e959d432f4b6fc1016a70dcae6483c3b38e90",
+          "scope": "Deterministic regression and mismatch retention tests, not yet run."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/DETERMINISTIC_REGRESSION.md",
+          "source_sha": "c30a36a16cde808cafee7403edbca19c194e6b48",
+          "scope": "Documented coverage and reproduction commands."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_regression_receipts.py",
+          "source_sha": "0a034cd4416469621d116d04242125a03d5789bc",
+          "scope": "Required named kernel test receipt gate; six isolated regression tests passed, no actual kernel result."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_REGRESSION_RECEIPTS.md",
+          "source_sha": "ef48031eb56c7401d6e84146573092d1eb3a331e",
+          "scope": "Executed isolated controls, synthetic CLI checks and focused workflow limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R21",
+      "title": "Add proof-assistant integration for suitable formal proofs",
+      "readme_checked": false,
+      "category": "formal",
+      "acceptance": "Pinned proof assistant integration with exact theorem statements, axiom audits, rejection tests and replay.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": ".github/workflows/mathlib-theorems.yml",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "formal/OperatorReduction.lean",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/kernel_replay_packet.py",
+          "source_sha": "01433a21ab15386971392fcb1ed2f4a3590650e2",
+          "scope": "Portable exact proof dependency closure and fresh kernel audit replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_kernel_replay_packet.py",
+          "source_sha": "ed7fd22998950fe09774b73ffd5d556a10928fa0",
+          "scope": "Simulated and actual pinned backend tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/KERNEL_REPLAY_PACKETS.md",
+          "source_sha": "111e7b439fd7c7b942faca5ef9b2b589b880f802",
+          "scope": "Reproduction procedure and trust boundary."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_dependency_audit.py",
+          "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
+          "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_dependency_audit.py",
+          "source_sha": "860fa26a78af9050382f62ccfd76c839159763c0",
+          "scope": "Structural, quarantine, resource, checker mismatch and conditional real Lean/Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
+          "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
+          "scope": "Audit contract, classification and historical impact limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/portable_dynamics.py",
+          "source_sha": "746a9ef501c32f567b5501869f1aee1bc0807b55",
+          "scope": "Typed portable certificate packets and isolated native proof reconstruction; developer reproduction infrastructure only."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_portable_dynamics.py",
+          "source_sha": "31f182a7fcbab63fdd10a24f08c8b331c6c70423",
+          "scope": "Exact roundtrip, tamper, closure ordering and conditional Mathlib separate-store controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PORTABLE_DYNAMICS.md",
+          "source_sha": "874fe80df7070e5d2b893a368bff7db6eea70cfb",
+          "scope": "Reproduction contract and independent external validation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/replay_audit_status.py",
+          "source_sha": "28fba15981454a1ab2887ae817279828bbcfaf98",
+          "scope": "Fail-closed status gate; four isolated tests passed on matching blobs."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FOCUSED_DYNAMICS_REPLAY.md",
+          "source_sha": "97e0297ec466bca4d2d24bfa5c0a672137807e2a",
+          "scope": "Local isolated execution evidence and focused kernel CI scope; no kernel result or acceptance promotion."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/proof_regression_receipts.py",
+          "source_sha": "0a034cd4416469621d116d04242125a03d5789bc",
+          "scope": "Required named kernel test receipt gate; six isolated regression tests passed, no actual kernel result."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_REGRESSION_RECEIPTS.md",
+          "source_sha": "ef48031eb56c7401d6e84146573092d1eb3a331e",
+          "scope": "Executed isolated controls, synthetic CLI checks and focused workflow limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R22",
+      "title": "Add evaluation datasets for explanation quality and transfer",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Frozen explanation and transfer datasets with provenance, splits, rubric and held-out evaluation.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXPLANATION_TRANSFER.v1.json",
+          "source_sha": "909c4fbdf5a61ee7a7bf3a45a954c66ad5c0ea3f",
+          "scope": "Public pilot with six disjoint families and explicit answer keys."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/explanation_transfer.py",
+          "source_sha": "0e17dcd4b8be0fcf3f970bc6b6e0e5a6851f32e5",
+          "scope": "Exact answer and transfer metrics, split validation, declared review binding."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_explanation_transfer.py",
+          "source_sha": "3bf3f7cbab0c7c0fb6f30c498bc5e1207bf1a434",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/EXPLANATION_TRANSFER.md",
+          "source_sha": "a31f48818a6c68e486a5b8fc4e1197a0e401191f",
+          "scope": "Scoring procedure and public fixture limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R23",
+      "title": "Add uncertainty calibration and counterexample tests",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Preregistered calibration metrics, counterexample cases, abstention and uncertainty results.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/uncertainty_calibration.py",
+          "source_sha": "85f8754673358a54336f3f6929b0919aaf8aba37",
+          "scope": "Exact natural-law counterinstances and rational confidence scoring, with missing and unknown outcomes."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_uncertainty_calibration.py",
+          "source_sha": "d4fc5b53614f90bf49083922813c2eed13ff3d84",
+          "scope": "Synthetic arithmetic controls and pinned Lean replay tests; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/UNCERTAINTY_CALIBRATION.md",
+          "source_sha": "cbc2aa1fc5cbf76d2e2384708e8aacf1937f3300",
+          "scope": "Draft scoring protocol and scope of scientific calibration."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R24",
+      "title": "Add experiment records for interventions and observed outcomes",
+      "readme_checked": false,
+      "category": "evaluation",
+      "acceptance": "Versioned intervention logs with conditions, seeds, outcomes, costs and negative findings.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_PLAN.v1.json",
+          "source_sha": "fa168df2e514214d3e455ce90f158d973fa26eea",
+          "scope": "Draft matched pilot protocol; external preregistration not completed."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/lab_evaluation.py",
+          "source_sha": "e9ecb2b41ba1f1e2533e3f8f56607c614e42afc0",
+          "scope": "Frozen design and paired experimental outcome reporting implementation."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_lab_evaluation.py",
+          "source_sha": "5db8fc3f7f417c06e110981fc3a61b77f745dd87",
+          "scope": "Regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": ".github/workflows/lab-evaluation-pilot.yml",
+          "source_sha": "a569269bf70af005c46b775d4f3cb774e881f03c",
+          "scope": "Visible pilot artifact workflow; no verified outcomes yet."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/LAB_EVALUATION.md",
+          "source_sha": "a57beadafb4fe3c00146ed4e76add9dcaff88d22",
+          "scope": "Reproduction and independent evaluation handoff procedure."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "06e4fd34e09456786f8dfec2f6b4056c23f1c671",
+          "scope": "Frozen public developer fixture evaluation, matched budget arms, native portable exact reproduction and outcome accounting; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_bounded_dynamics_evaluation.py",
+          "source_sha": "91a420568bf59d8ff8d7ee9f10352c1dbe2e2cff",
+          "scope": "Protocol, matched nonlinear case, negative and unresolved reporting controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/BOUNDED_DYNAMICS_EVALUATION.md",
+          "source_sha": "1d68bb0f526913d9a9d4c13d90b86f2b704135fa",
+          "scope": "Public fixture protocol, endpoints, seeded-information asymmetry and evaluation limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R25",
+      "title": "Add agent-specific interfaces and orchestration",
+      "readme_checked": false,
+      "category": "software",
+      "acceptance": "Document agent interface contracts and orchestration with integration and failure tests.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/agent_orchestration.py",
+          "source_sha": "a9a6db5c2d89c607b406688c8988a9691892e54a",
+          "scope": "Role-specific agent contracts, persistent scheduling and renewable grants."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_agent_orchestration.py",
+          "source_sha": "5ef60fc7cd02930f2c2e02876ae60535120209cf",
+          "scope": "Integration and failure regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AGENT_ORCHESTRATION.md",
+          "source_sha": "41408a53127439ef9b18d075bb47a5fe0dc40c94",
+          "scope": "Agent usage and trust boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/invariant_agenda.py",
+          "source_sha": "b0a314082359454f73220f2fa9fcb715aec3d2c7",
+          "scope": "Persistent multi-system discovery, transfer and proof scheduling with renewable allowances."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_invariant_agenda.py",
+          "source_sha": "901ad1f49aead9dde031e2d1dcb42ffacd867207",
+          "scope": "Restart, deduplication, invalid bridge, proof retry rotation and pinned Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INVARIANT_AGENDA.md",
+          "source_sha": "3f2c6f082001fc877aebb7e91e53c35ded92b8bd",
+          "scope": "Agenda interface and explicit fragment, trust and verification limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/autonomous_theory.py",
+          "source_sha": "82d68c5d6606c37ae1688e24ecfbe4931cfe0f87",
+          "scope": "Typed evidence-aware dependent dynamics goal generation, persistent provenance and ancestor replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_autonomous_theory.py",
+          "source_sha": "a60f673e3d6b08a1245c8ebc8376dc8862dd2f68",
+          "scope": "Five rules, two-generation promotion, restart, deduplication, capacity and optional kernel quarantine controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AUTONOMOUS_THEORY.md",
+          "source_sha": "5fe11391081a4c50a71f8ba1734c75bb487be16e",
+          "scope": "Scoped automatic research-goal generation and native evidence boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/integrated_dynamics_audit.py",
+          "source_sha": "77356c20a787199b35f48f7c1dea3b6f3c3f782d",
+          "scope": "Integrated developer regression harness, separate polynomial oracle and deterministic restart comparison; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_integrated_dynamics_audit.py",
+          "source_sha": "7b48c2adee88aa8cacf1f88841f821bca6b3170b",
+          "scope": "Negative oracle controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/INTEGRATED_DYNAMICS_AUDIT.md",
+          "source_sha": "7605109ff1c578bd5791c25ae007217bb3507021",
+          "scope": "Reproduction procedure, CI snapshot and assurance limits; no external reproduction."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/failure_directed_dynamics.py",
+          "source_sha": "93ded704eb824c8042ea77d22bd4f3de5e1a0b4d",
+          "scope": "Evaluation report rechecks, failure classification and fixed bounded resource retries; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_failure_directed_dynamics.py",
+          "source_sha": "2fd899fcbda7fa1fd1fef7a1df5b2eeb7d39172e",
+          "scope": "Synthetic policy and tamper controls, not observed improvement; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/FAILURE_DIRECTED_DYNAMICS.md",
+          "source_sha": "4609b42d5b2cd8578cb924ee102d8a56f00b93e4",
+          "scope": "Fixed adaptation contract, evidentiary limitations and no causal superiority claim."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "c830856efa00c3d2760c953f5b4ae701edf2b31d",
+          "scope": "Fresh unified verification before terminal candidate insertion; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/bounded_dynamics_evaluation.py",
+          "source_sha": "38be3ca0d21e61f5168b7d27f0282fc38dd614f9",
+          "scope": "Dependency-replayed evaluation target eligibility; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/STACK_VERIFICATION.md",
+          "source_sha": "f01a5d453ebb4418efc17390bfdd2d69e77cac9c",
+          "scope": "Source-inspection triage and observed CI metadata, not an execution report."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R26",
+      "title": "Add audit logs, permissions, and human approval gates",
+      "readme_checked": false,
+      "category": "governance",
+      "acceptance": "Audit log integrity, permission boundaries, approval and denial tests; documented human acceptance.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "mathos/research/agent_approval.py",
+          "source_sha": "37f30c9141fc195ad70ff693aa765c454d9fd9da",
+          "scope": "Opt-in exact single-dispatch approval and anchored audit chain."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_agent_approval.py",
+          "source_sha": "f2ceced7ec7c3d27cbf310998a6bbb536e7110d6",
+          "scope": "Permission, denial, restart and tamper regression source; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AGENT_APPROVAL.md",
+          "source_sha": "1a1e144e5e3110e8c928024f63120ddec18a25b2",
+          "scope": "Trusted local operator workflow and audit limits."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/memory/proof_dependency_audit.py",
+          "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
+          "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_proof_dependency_audit.py",
+          "source_sha": "860fa26a78af9050382f62ccfd76c839159763c0",
+          "scope": "Structural, quarantine, resource, checker mismatch and conditional real Lean/Mathlib controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/PROOF_DEPENDENCY_AUDIT.md",
+          "source_sha": "57debab528ef4e0c2418ead05ee97d00381444a5",
+          "scope": "Audit contract, classification and historical impact limitations."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "R27",
+      "title": "Document security, privacy, and model/data provenance",
+      "readme_checked": false,
+      "category": "governance",
+      "acceptance": "Security/privacy threat model, model/data provenance, licensing and human-reviewed release checklist.",
+      "acceptance_status": "partial",
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "docs/PUBLICATION_READINESS.md",
+          "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+          "scope": "Implementation or proof source; not acceptance evidence."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/release_provenance.py",
+          "source_sha": "ba2db3d3c865173a26df2313443bbd288f993169",
+          "scope": "Scoped selected-commit artifact hashing, restricted entry withholding, unresolved provenance and review binding."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/RELEASE_INVENTORY.v1.json",
+          "source_sha": "83d6f112da928472f0fb636b607ad39bfee309a4",
+          "scope": "Draft selected artifact inventory; unknown licensing and model provenance remain explicit."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_release_provenance.py",
+          "source_sha": "236d7d460f940c8244291e4635097afe8561aecb",
+          "scope": "Git provenance, unsafe path, privacy and review controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/SECURITY_PRIVACY_PROVENANCE.md",
+          "source_sha": "88a385c9ec5036ba2288b74b3e10109afc2c216e",
+          "scope": "Threat model, privacy and retention requirements, provenance and human release checklist."
+        }
+      ],
+      "review": null
+    }
+  ],
+  "integration": {
+    "observed_on": "2026-12-01",
+    "scope": "Selected PR head workflow snapshots; not a complete required-check inventory or live release attestation.",
+    "observations": [
+      {
+        "pr": 630,
+        "sha": "bcc153586e559fcb70a40b491c88b053d3eae7e2",
+        "merged": false,
+        "passed": 11,
+        "total": 11,
+        "failed": [],
+        "pending": 0
+      },
+      {
+        "pr": 640,
+        "sha": "58b81d985be76df8ab0ad059f90460eef359430f",
+        "merged": true,
+        "passed": 9,
+        "total": 9,
+        "failed": [],
+        "pending": 0
+      },
+      {
+        "pr": 641,
+        "sha": "0541d6fcab2f070c93de07788380c964fc5969e8",
+        "merged": false,
+        "passed": 9,
+        "total": 10,
+        "failed": [
+          {
+            "run": 46681529000,
+            "name": "Pinned Mathlib theorem reasoning",
+            "conclusion": "failure",
+            "diagnostic": "SignedRecurrenceTests.test_actual_signed_restart: checker_rejected at admission"
+          }
+        ],
+        "pending": 0
+      },
+      {
+        "pr": 642,
+        "sha": "df90fdb2507691bfecd46aca602e2ebd278001c3",
+        "merged": false,
+        "passed": 8,
+        "total": 9,
+        "failed": [
+          {
+            "run": 46682218476,
+            "name": "Pinned Mathlib theorem reasoning",
+            "conclusion": "failure",
+            "diagnostic": "SignedRecurrenceTests.test_actual_signed_restart: checker_rejected at admission"
+          }
+        ],
+        "pending": 0
+      },
+      {
+        "pr": 643,
+        "sha": "1f9c534497c72b591fd07add33a2bca854b2ee9e",
+        "merged": false,
+        "passed": 8,
+        "total": 9,
+        "failed": [
+          {
+            "run": 46682984208,
+            "name": "Pinned Mathlib theorem reasoning",
+            "conclusion": "failure",
+            "diagnostic": "SignedRecurrenceTests.test_actual_signed_restart: checker_rejected at admission"
+          }
+        ],
+        "pending": 0
+      },
+      {
+        "pr": 653,
+        "sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
+        "merged": false,
+        "passed": 0,
+        "total": 11,
+        "failed": [],
+        "pending": 11
+      },
+      {
+        "pr": 685,
+        "sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
+        "merged": false,
+        "passed": 0,
+        "total": 11,
+        "failed": [],
+        "pending": 11
+      },
+      {
+        "pr": 686,
+        "sha": "3dd29735653ec03f0a579802f12c3721a7cd418f",
+        "merged": false,
+        "passed": 1,
+        "total": 11,
+        "failed": [],
+        "pending": 10
+      },
+      {
+        "pr": 687,
+        "sha": "4a4895a40259e2fab0d4e4323d40c444248a2e9a",
+        "merged": false,
+        "passed": 0,
+        "total": 13,
+        "failed": [],
+        "pending": 13
+      },
+      {
+        "pr": 688,
+        "sha": "57cf7c9d133713ac488385c99e2e9630802227e9",
+        "merged": false,
+        "passed": 0,
+        "total": 13,
+        "failed": [],
+        "pending": 13
+      },
+      {
+        "pr": 689,
+        "sha": "7a181d61bad70bb14b92da6b9b2e5b4ffe94b46e",
+        "merged": false,
+        "passed": 0,
+        "total": 13,
+        "failed": [],
+        "pending": 13
+      },
+      {
+        "pr": 690,
+        "sha": "9b191cdb5175a64c4c4a417760a9e9790458c9ad",
+        "merged": false,
+        "passed": 0,
+        "total": 12,
+        "failed": [],
+        "pending": 12
+      },
+      {
+        "pr": 691,
+        "sha": "2e988a565cd7a87c310d5b243a3c180fe63c4fc6",
+        "merged": false,
+        "passed": 0,
+        "total": 7,
+        "failed": [],
+        "pending": 7
+      }
+    ],
+    "blockers": [
+      "Signed recurrence rejection on #641–643; proposed fix in #653 remains unverified.",
+      "Integration PR #630 is open; do not infer branch-head success means main integration.",
+      "Independent evaluation and reproduction require external evidence and responsible human review.",
+      "Ω-089–101 provisional stacked implementation is not integrated; selected #685 workflow snapshot does not establish executed or reviewed release evidence.",
+      "Ω-100/101 public developer evaluation and adaptation do not replace independent unseen evaluation or external reproduction."
+    ]
+  }
+}

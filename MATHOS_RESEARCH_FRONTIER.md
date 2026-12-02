@@ -3319,3 +3319,1705 @@ zero allowances and unresolved non-admission, simulated and pinned
 Lean replay. Existing CI test invocation retained; added source triggers.
 New tests not locally executed; fresh CI required. No novelty,
 performance, or Millennium claim. Direct Tab 2 receipt unconfirmed.
+
+## Cycle 051 — recursive expression enumeration and persistent dependent specialization
+
+Stack on provisional #634 exact head 80f222b6c387ff8c7689b76101508372822a03ab.
+At initial audit four workflows passed and two were in progress.
+No direct main mutation.
+
+SpecializationResearch enumerates finite application DAGs over a supplied
+nonempty closed seed vocabulary using a fair integer pairing rank, with
+no configured expression-depth, candidate-count or lifetime-round cap.
+The cursor and admitted proof awaiting replay persist in SQLite.
+New finite work/check grants permit resume; rejection advances a candidate,
+resource exhaustion or unavailable checking retains it. Every successful
+result freshly replays the exact target and its source dependency.
+A syntactic helper instantiates a distinct leading forall prefix with
+closed terms, preserves lexical shadowing, and substitutes into remaining
+dependent binder domains. Optional structural matching prunes candidates;
+it is not definitional equality and may exclude valid kernel applications.
+Default mode asks the kernel rather than applying that filter.
+
+Regression tests cover generated nested applications, partial and full
+dependent substitution, shadowing, free-variable rejection, deferred
+admission/replay checkpoints, reopen/resume and transitive quarantine,
+including simulated and pinned Lean lifecycle cases. Existing CI test
+invocation retained and source triggers extended. New tests not executed
+locally; fresh CI required.
+
+Limits: closed seed/application grammar, supplied source theorem and
+prefix length; no general open-term substitution, lambda invention,
+type inference or complete theorem search. A partially generated
+candidate is recomputed, not checkpointed at each inner instruction.
+Rendering, structural comparison, I/O and kernel runtime are not fully
+metered. A timed-out candidate can require a larger allowance/backend
+timeout. Checksums are not authentication; crash can redo a candidate.
+No new mathematical theorem, performance or Millennium claim.
+
+## Cycle 052 — open substitution and durable scoped proof-plan frontier
+
+Stack on exact provisional #635 head b8e6c5c5235c770135476e1f7f16544c7c11de16.
+At initial audit #634 had 5/6 successful workflows, #635 had 4/6;
+remaining workflows were in progress. No direct main mutation.
+
+ScopedProofResearch stores a FIFO of partially constructed proof plans,
+including local typed witnesses, unresolved goals, construction tasks and
+partial term DAGs. Each completed expansion is checkpointed in SQLite.
+Renewable work and checker grants allow search to resume, without a
+configured proof-depth or lifetime iteration ceiling. A pending admitted
+proof is not reported as verified until fresh replay checks the exact goal.
+
+Capture-avoiding open substitution alpha-renames lexical binders with
+fresh identifiers, preserves free replacement variables and respects
+dependent binder domains. Scoped proof synthesis introduces nested
+forall/arrow lambdas, conjunction/disjunction constructors, reflexivity,
+True, existential witnesses and selected local eliminations. Dependent
+forall elimination substitutes a known local argument in the codomain
+and compares the result modulo alpha-renaming. This is syntax-directed
+candidate discovery, not general dependent type inference or definitional
+unification; Lean remains the type and proof authority. No assumption
+is independently admitted as a theorem.
+
+Tests cover open substitution under a colliding binder, nested lambda
+synthesis, dependent local application, existential witnesses, partial
+frontier restart, admission/replay checkpoint restart, zero checker
+allowance, exact goal identity and unresolved non-admission. Simulated
+and pinned Lean tests registered in existing CI suite; source triggers
+extended. No local execution; fresh CI required.
+
+Limits: finite rule vocabulary; only local typed arguments for dependent
+elimination and existential witness selection. Each expansion is atomic
+and may need a larger allowance; interrupted expansion may be recomputed.
+Checkpoint is a whole-frontier snapshot, not distributed scalable storage.
+Serialization, copying, rendering, kernel runtime and all physical
+resources are not fully metered. Checksums are not authentication.
+No novelty, performance or Millennium Problem claim.
+
+## Cycle 053 — indexed theorem-driven proof research
+
+Stack on exact provisional #636 head c49fad7ef7aaca14a46737682a44ed396c361e38.
+Initial audit #635 had 5/6 workflows successful and #636 had 4/6;
+remaining workflows were in progress. No direct main mutation.
+
+IndexedProofResearch stores one SQL row per partial proof plan, with
+indexed FIFO and completion eligibility. Completed expansion atomically
+replaces one row by its successors and advances a durable checkpoint.
+Automatically retrieves same-profile theorem records through a keyset
+cursor over a frozen insertion horizon; caller can start a fresh epoch
+to include later records. Alternates theorem retrieval and proof-plan
+expansion, continues incomplete plans when checker allowance is exhausted.
+No configured lifetime round, queue-size or proof-depth ceiling.
+
+Theorem metadata is only a search hint. Single-source and cumulative
+source contexts expose closed theorem types as local witnesses to the
+scoped synthesizer. Before admission, compute lexical free variables,
+abstract only used source witnesses and construct a closed conditional
+proof term. The new scoped_apply recipe explicitly applies this term to
+freshly replayed, typed source proof terms. Exact target admission and
+fresh transitive replay remain mandatory; quarantine propagates to
+dependent proofs. No unsupported theorem assumptions are admitted.
+
+Tests exercise combining two stored arithmetic theorems, pruning an
+unused source, indexed restart, admission/replay separation, zero checker
+allowance, quarantine, and frozen retrieval horizon versus fresh epoch.
+Simulated and pinned Lean lifecycle tests in existing suite; source
+triggers extended. No local execution; fresh CI required.
+
+Limits: theorem retrieval scans the selected profile rather than semantic
+ranking; no general dependent unification, arbitrary new lemma invention,
+or distributed execution. Recursive subgoals are still syntax-directed.
+Cumulative source contexts, per-plan DAG copies, SQL serialization and
+kernel work have scaling costs; not all work is metered. Explicit-term
+source recipes only; other replayable recipes not automatically exported.
+New scoped_apply recipe verified by theorem memory; broader portability
+and independent evidence exporters require compatibility review. Frozen
+horizon assumes trusted single writer and no record deletion. Checkpoint
+hashes are not authentication; a crash may repeat an admission. No
+novelty, performance or Millennium claim.
+
+## Cycle 054 — autonomous conjecture and independent lemma research
+
+Stack on provisional #637 head 2fd3a96465fcedd9b63b4124508704716bd2568b.
+Initial audit #636 had 5/6 observed workflows successful and #637 had
+3/9 successful, remaining workflows running or queued. No main mutation.
+
+AutonomousLemmaResearch coordinates a durable conjecture queue,
+independent ScopedProofResearch jobs, and target proof search. Recursive
+conclusion conjunction decomposition retains all enclosing forall/arrow
+premises; no local hypothesis is promoted to a theorem. A frozen
+same-profile theorem-record horizon and monotone pair cursor propose
+numeric generalizations by anti-unification when every disagreement is
+a natural literal. Examples are proposal hints, not proof dependencies.
+Each conjecture must receive its own exact kernel-checked closed proof
+and fresh replay before it enters the verified-history queue. No
+conjecture is accepted on the basis of similarity or instance evidence.
+
+The scheduler rotates generation, independent verification and target
+research, prioritizing pending lemma jobs with the fewest prior attempts.
+Caller can select a phase and renew work/check allowances each round.
+Verified generalized lemmas are automatically matched and specialized
+to the target, preserving transitive dependency replay and quarantine.
+Per-job reuse flags handle out-of-order lemma completion. New learned
+lemmas trigger a fresh indexed retrieval horizon for target research;
+candidate generation may continue after a target is established.
+
+Regression tests cover numeric anti-unification, independent proof
+without example dependencies, conjecture/verification separation,
+premise-preserving decomposition, restart before replay, automatic
+specialization, dependency quarantine, and nonnumeric rejection.
+Simulated and pinned Lean cases added to existing suite; CI triggers
+extended. No local execution; fresh CI required.
+
+Limits: natural-literal anti-unification and conjunction decomposition,
+not arbitrary conjecture invention, semantic ranking or unrestricted
+recursive theorem discovery. Pair horizon is fixed per project epoch.
+An unresolved lemma search is not refutation; retries of terminal jobs
+require a new research epoch. Independent lemma proof uses the finite
+scoped rule vocabulary; the target may reuse learned theorems through
+the indexed engine. No distributed execution; SQLite row/serialization,
+anti-unification, rendering and kernel runtime are not fully metered.
+Checkpoint hashes are not authentication. No novelty, performance or
+Millennium Problem claim.
+
+## Cycle 055 — heterogeneous symbolic abstraction and operation congruence
+
+Stack on provisional #638 head d57c570a8c2a77dfb475a17486894412e95fc1de.
+Initial audit #637 reported 6/9 successful workflows, and #638 had
+six running or queued workflows. No direct main mutation.
+
+Opt-in abstraction="symbolic" extends AutonomousLemmaResearch with
+sort-aware anti-unification of closed binder-free expressions. Repeated
+disagreements may be compound terms and may have heterogeneous sorts.
+Reviewed syntactic signatures propose Nat, Bool, Int or Prop domains;
+unknown or incompatible sorts decline. This is not general type
+inference. Legacy numeric project identity and generation remain intact.
+
+Recognize reachable saturated Nat.succ, Nat.add, Nat.mul, Int.add and
+Int.mul applications; propose equality preservation in each argument
+with all other arguments held fixed. Scoped proof synthesis uses typed
+local witnesses, an explicit equality premise and a lambda with
+congrArg. Every generated obligation is independently checked and
+replayed; learned facts enter memory only through existing admission
+and dependency contracts. Generalizations and conjectures are not
+theorems merely because their example records were verified.
+
+Regression tests cover heterogeneous Nat/Bool holes, compound Nat
+disagreements, incompatible sorts, separate opt-in project identity,
+independent operation-congruence proof jobs, restart and exact replay.
+Simulated and pinned Lean cases added to existing suite; CI source
+triggers extended. No local execution; fresh CI required.
+
+Limits: binder-free example anti-unification, reviewed monomorphic
+signatures, congruence rather than arbitrary algebraic invariants.
+No inferred induction invariant, semantic retrieval, cross-domain
+analogy, arbitrary abstraction hierarchy or distributed computation.
+Existing finite proof rules and resource-accounting limitations remain.
+No novelty, performance or Millennium Problem claim.
+
+## Cycle 056 — constructive algebraic discovery and carrier analogies
+
+Stack on provisional #639 head c97cbc1c5789519608c77fde3937f54245645f93.
+Initial audit: #637 8/9, #638 5/6 and #639 3/6 observed workflows
+successful; the remainder were running or queued. No direct main mutation.
+
+Reuse the existing exact natural-polynomial normal-form engine rather than
+introduce a duplicate algebraic checker. Group equal normal forms in a
+supplied finite expression universe to propose a spanning set of identities.
+Translate the same addition/multiplication skeleton into Nat, Int, Rat,
+Real and Complex, with explicit carrier binders and type ascriptions.
+Each carrier is a separate conjecture requiring its own pinned Mathlib
+ring proof, exact goal admission and fresh replay. A proof from one carrier
+is not assumed to establish the corresponding statement in another.
+
+Construct scaled finite-partial-sum formulas from a supplied univariate
+natural polynomial summand, without requiring a caller-provided closed form.
+Solve the triangular coefficient equations Q(n+1)-Q(n)=p(n), Q(0)=0
+over exact rational arithmetic; clear denominators and construct the
+natural-polynomial candidate by Horner evaluation. Verify the existing
+telescoping certificate and use the reviewed Mathlib induction strategy.
+Signed coefficients unsupported by the Nat representation are reported
+explicitly, not misclassified as recurrence failure. No claim about
+convergence of analytic infinite series.
+
+Regression cases cover automatic identity proposals, distinct carrier goal
+identities, odd-number and triangular partial sums without supplied closed
+forms, signed coefficient limitations, resource denial, malformed recurrence
+certificates, independent simulated and pinned Mathlib replay. Existing
+test_symbolic_infinite.py is run in the pinned Mathlib workflow; new source
+trigger added. No local execution; fresh CI required.
+
+Limits: supplied finite expression universe, positive-coefficient Nat
+polynomial summands and reviewed concrete commutative carriers. No general
+algebraic structure inference, arbitrary induction invariant generation,
+semantic theorem retrieval, recursive abstraction hierarchy, or distributed
+computation. Discovery helpers do not independently checkpoint their
+intermediate coefficient work; scoped allowances meter instrumented
+operations only. Existing normal-form calculations, big-integer arithmetic,
+serialization and Lean execution are not fully metered. Successful
+admission before deferred replay can be durable; a fresh proof attempt
+is idempotent under existing record identity. No novel theorem or
+Millennium Problem claim, and no performance claim before measurement.
+
+## Cycle 057 — signed recurrence discovery and durable induction research
+
+Stack on provisional #640 head 58b81d985be76df8ab0ad059f90460eef359430f.
+Initial audit #637 8/9, #638 6/6, #639 5/6, #640 6/9 observed
+workflows successful, remainder running or queued. No main mutation.
+
+SignedRecurrenceResearch constructs exact rational polynomial
+antidifferences by triangular coefficient elimination, persisting each
+completed coefficient step in SQLite. Fresh work allowances resume the
+saved cursor; there is no configured degree or lifetime-round ceiling.
+Normalize to a positive integer scale and signed integer coefficients.
+The independent arithmetic verifier checks canonical coefficient data,
+exact problem binding, zero constant term and the full symbolic forward
+difference. Signed closed forms no longer require truncated Nat
+subtraction: the exact UMIR proposition uses Nat indices and Int-valued
+summands and closed forms. Reviewed signed_sum_induction uses the pinned
+Mathlib finite-sum recurrence and ring normalization. Admission and
+fresh replay are separate checkpoints, and only exact closed kernel
+evidence is reported as kernel_checked. Quarantine invalidates later replay.
+
+Tests cover the signed forms for sum i and sum i^2, zero summand, tampered
+coefficients, resource denial, coefficient restart, admission/replay
+restart, and simulated/pinned Mathlib verification. Existing symbolic
+infinite suite extended; workflow trigger registered. No local test
+execution; fresh CI required.
+
+Limits: input still a supplied univariate Nat polynomial DAG; only
+polynomial antidifferences and finite sums, not arbitrary recurrence
+inference, higher-order induction, signed input grammar, or analytic
+infinite series. Per-coefficient checkpoints may require a larger work
+grant for an atomic step. Existing normal-form computation, big integer
+arithmetic, rendering, database operations and Lean execution are not
+fully metered. Checksums detect corruption, not malicious modification.
+No novelty, performance or Millennium Problem claim.
+
+## Cycle 058 — higher-order directional recurrence inference
+
+Stack on provisional #641 head 0541d6fcab2f070c93de07788380c964fc5969e8.
+Initial audit #637 8/9, #640 7/9, #641 0/10 observed workflows
+successful, remaining running or queued. No direct main mutation.
+
+HigherDifferenceResearch infers the least positive order k with
+(T_h - 1)^k p = 0 for a supplied multivariate natural polynomial p
+and nonzero nonnegative integer translation vector h. Each completed
+sparse exact difference step is checkpointed in SQLite; a later work
+grant can resume. No configured order, degree or lifetime-round cap.
+The independent arithmetic verifier expands the binomial stencil
+directly on the original polynomial, checking annihilation and the
+nonzero predecessor for k>1. It binds the exact universe, root and
+direction. The zero/translation-invariant case uses positive order one.
+
+The exact Mathlib proposition places positive and negative stencil
+coefficients on opposite sides of a universal Nat equality, avoiding
+truncated subtraction. The reviewed ring strategy must independently
+establish the identity, with separate persisted admission and fresh
+replay. Arithmetic minimality is checked by the symbolic verifier;
+the kernel obligation establishes the recurrence itself, not a
+minimal-order theorem. No finite-sample extrapolation is used.
+
+Regression tests cover x^2*y with coordinate and diagonal shifts,
+nonunit shifts, order nine, zero/invariant cases, invalid directions,
+tampered orders, resource denial, restart before and after admission,
+quarantine and simulated/pinned Mathlib replay. Existing symbolic
+infinite suite extended; source trigger added. No local execution;
+fresh CI required.
+
+Limits: supplied finite polynomial DAG and shift direction. This is
+constant-coefficient finite-difference recurrence discovery in the
+polynomial fragment, not arbitrary recurrence inference, automatic
+direction selection, higher-order induction proof synthesis, signed
+input grammar or general multivariate invariant discovery. A difference
+is an atomic step; larger allowance may be necessary. Sparse expansion,
+existing normal-form computation, large-integer arithmetic, rendering,
+SQLite I/O and Lean execution are not fully metered. No distributed
+execution, novelty, performance or Millennium Problem claim.
+
+## Cycle 059 — autonomous mixed coordinate invariant discovery
+
+Stack on provisional #642 exact head df90fdb2507691bfecd46aca602e2ebd278001c3.
+Initial audit #637 8/9, #640 7/9, #641 7/10 and #642 1/8 observed
+workflows successful, remaining running or queued. No main mutation.
+
+MixedInvariantResearch automatically seeds coordinate unit shifts and
+explores multi-indices of forward differences. For a polynomial with
+nonnegative coefficients, a mixed difference is nonzero precisely when
+some support monomial dominates the order vector componentwise.
+The algorithm expands nonzero operators and records only minimal
+positive annihilator orders, pruning all strict supersets of an
+annihilator. This finite antichain describes the coordinate-difference
+annihilator boundary within the monomial operator fragment; there is
+no configured degree, dimension, operator-order or lifetime-round cap.
+
+Each operator frontier transition and its successors are committed
+atomically in an indexed SQLite queue. Proof jobs can advance separately
+or alternate with discovery. Independent verification expands the
+full mixed binomial stencil on the original polynomial and checks all
+nonzero immediate predecessors. Exact universally quantified Nat
+equalities separate positive and negative stencil halves and require
+independent pinned Mathlib ring admission plus fresh replay. The
+symbolic minimality check is not a kernel proof of minimality.
+Persisted proof identifiers awaiting replay resume across restarts.
+Historical verification counts do not guarantee present validity;
+the explicit replay API rechecks dependencies and quarantine.
+Verified identities are available to subsequent theorem-memory clients.
+
+Tests cover x^2+y^2 (orders (3,0),(1,1),(0,3)), x^2*y, constant/zero
+polynomials, invalid and nonminimal certificates, renewable work,
+frontier and admission/replay restarts, quarantine, simulated and
+pinned Mathlib replay. Existing symbolic-infinite test suite and CI
+trigger extended. No local test execution; fresh CI required.
+
+Limits: supplied finite Nat polynomial DAG, coordinate unit shifts,
+nonnegative coefficients, mixed monomial operators only. No arbitrary
+direction optimization, linear-combination annihilator ideal discovery,
+general dynamical invariants or recursive abstraction hierarchy.
+No automated orchestration with autonomous lemma discovery beyond shared
+theorem memory. Sparse support and stencil expansion can grow rapidly;
+SQLite storage, hashing, arithmetic, rendering and kernel time are not
+fully metered. Single trusted writer; no distributed computation.
+No novelty, performance or Millennium Problem claim.
+
+## Cycle 060 — signed polynomial operator algebra and annihilator relations
+
+Stack on provisional #643 exact head 1f9c534497c72b591fd07add33a2bca854b2ee9e.
+Initial audit #637 8/9, #640 8/9, #641 8/10, #642 7/9 and #643 1/9
+observed workflows successful; remaining workflows running or queued.
+No main mutation.
+
+OperatorAlgebraResearch accepts a canonical sparse signed integer
+polynomial and explores commuting coordinate-difference monomials in
+graded lexicographic order. Exact rational incremental elimination
+retains independent polynomial images and discovers linear dependencies.
+Primitive integer operator relations clear denominators and normalize
+the leading coefficient sign. Independent columns schedule their
+coordinate multiples; discovered leading annihilator monomials prune
+multiples. The image space is finite dimensional, with no configured
+order, degree, dimension or lifetime-round ceiling.
+
+Each completed column and relation is checkpointed in SQLite. Separate
+verification expands the operator into translations and directly checks
+the signed polynomial cancellation. Exact Mathlib goals express positive
+and negative contributions as opposite sides of a universally quantified
+Nat equality. Each relation requires independent ring admission and
+fresh replay; admission/replay checkpoints are durable and explicit
+replay honors quarantine. The image-space rank and search completeness
+are not kernel-verified claims. No general ideal-generation certificate
+is produced.
+
+Tests cover p=x-y, whose annihilator includes Delta_x+Delta_y despite
+neither single operator annihilating p, Delta_y squared, signed
+quadratic cancellation, zero, tampered relations, resource denial,
+restart, admission/replay separation and quarantine, with simulated
+and pinned Mathlib cases. Existing symbolic-infinite suite extended;
+workflow source trigger registered. No local execution; fresh CI
+required.
+
+Limits: signed sparse polynomial input and constant-coefficient
+coordinate differences only; no arbitrary operator coefficients,
+general dynamical invariants, higher-order induction synthesis, or
+recursive abstraction hierarchy. The frontier and elimination matrix
+are whole-state checkpoints. Arithmetic, normalization, serialization,
+rendering and kernel execution are not fully metered; larger grants
+may be needed for an atomic expansion. Single trusted writer; no
+distributed execution. Shared theorem memory enables subsequent reuse
+but no new autonomous cross-engine coordinator is included.
+No novelty, performance or Millennium Problem claim.
+
+## Cycle 061 — rational operator ideals and symbolic completeness certificates
+
+Stack on provisional #644 exact head 643f5df7ed94caef37a15987ea64535b5ba9df0c.
+Initial audit #637 8/9, #640 8/9, #641 9/10, #642 7/9, #643 6/9
+and #644 4/9 observed workflows successful; remaining runs queued or
+in progress. No main mutation.
+
+The new operator_ideal module exports a certificate from a completed
+Omega-060 signed polynomial operator search. Independent checking does
+not trust saved elimination rows. It verifies every generator by direct
+translation-stencil replay, checks the finite standard-monomial set is
+downward closed, disjoint from the generated leading monomial ideal,
+and covers the origin and every coordinate border modulo leading
+monomial divisibility. Finally it recomputes the polynomial images of
+the standard monomials by direct translations and checks their rational
+linear independence. Sound generators give inclusion in Ann(p); border
+closure gives spanning by the standard monomials under multivariate
+division; independence gives the reverse inclusion. This is a finite
+symbolic certificate of a Groebner basis of Ann(p) in the rational
+constant-coefficient coordinate-difference polynomial ring.
+
+Exact rational multivariate division returns a quotient for each
+generator and an irreducible standard-monomial remainder. An independent
+witness verifier reconstructs the input operator from the quotient
+equation and checks the remainder and membership flag. Nonzero remainder
+certifies nonmembership in this fragment. For a nonzero member, a
+separate exact Mathlib ring obligation verifies its primitive integer
+normalization acting on p. No previously admitted generator is trusted
+to establish the new identity. The zero operator is reported separately.
+The full ideal completeness argument, reduction equation, and Python
+arithmetic implementation are not formally kernel verified.
+
+Regression tests cover p=x-y with standard monomials 1, Delta_y;
+rational membership of one-half Delta_x squared; nonmembership of
+Delta_x; zero, quadratic and univariate cubic examples; missing
+generators, altered standard sets, forged quotient witnesses and
+membership flags; checker denial and simulated/pinned Mathlib replay.
+Existing symbolic-infinite test suite extended; CI source trigger added.
+No local test execution; fresh CI required.
+
+Limits: rational constant-coefficient commuting differences applied to
+one signed polynomial, not arbitrary operator rings, differential
+operators or dynamical invariant ideals. The underlying discovery
+frontier remains persistent; certificate checking and reduction are
+synchronous and restart on exhaustion. Existing resource-accounting
+limitations remain. No distributed execution, formal completeness
+theorem, novel result, performance or Millennium Problem claim.
+
+## Cycle 062 — abstract formal completeness and persistent operator reduction
+
+Stack on provisional #645 head 820160436a25787ebc79880182ffb38801559ef9.
+Initial audit #645 had 1/8 workflows successful; pinned Mathlib checks
+remain outstanding across #637 and #640–645. No main mutation.
+
+The new formal/OperatorReduction.lean states and supplies proofs of
+three abstract linear-algebra lemmas: zero-remainder equivalence to
+kernel membership, equality of the kernel with a sound submodule under
+spanning and remainder independence, and uniqueness of remainders.
+The intended specialization is the rational operator ring, generated
+ideal as a submodule, standard-monomial span and action on a polynomial.
+Axiom reports and pinned Lean replay are registered in existing CI.
+This is an abstract theorem conditional on soundness, spanning and
+independence, not a Lean refinement of the Python border or elimination
+checker. The concrete instantiation and executable refinement remain
+open. Formal source not locally compiled; fresh CI required.
+
+PersistentOperatorReduction validates the ideal certificate, saves
+the rational division basis, and checkpoints pending terms, quotients
+and remainder after every completed leading-term division step.
+Renewable work and optional per-round step allowances enable resume
+without a configured lifetime step ceiling. The final quotient equation
+and standard remainder are independently checked by Omega-061 verifier.
+Nonmembership is symbolic; for a nonzero member, primitive normalization
+receives a fresh exact Mathlib ring obligation. Admission and replay
+checkpoints are separate; subsequent replay honors quarantine. The
+zero operator has separate status. No trusted generator proof is needed
+for independent member verification.
+
+Regression tests cover zero allowance, one-step restart, equality to
+one-shot reduction, independent witness verification, zero/nonmember,
+admission/replay restart and quarantine, with simulated and pinned
+Mathlib cases. Source triggers and explicit Lean file replay added.
+No local test execution; fresh CI required.
+
+Limits: rational constant-coefficient commuting coordinate differences.
+The abstract formal lemma does not prove the concrete certificate
+hypotheses, algorithm termination or refinement. Basis validation and
+final verification remain atomic; checkpoints assume a trusted single
+writer. Arithmetic, hashing, rendering, database and kernel work are
+not fully metered. No general dynamical invariants, distributed
+execution, novel theorem, performance or Millennium Problem claim.
+
+## Cycle 063 — concrete forward-difference action and reduction transition contracts
+
+Stack on provisional #646 head d08a8aeaa30d654cd849be977ac5762db11e848b.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 7/9,
+#644 7/9, #645 4/8 and #646 0/10 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+No direct main mutation.
+
+The formal/OperatorRefinement.lean file defines concrete translations
+and forward differences on rational-valued functions of natural
+coordinate vectors. It supplies Lean proofs of translation composition,
+commuting differences, additivity, scalar compatibility and preservation
+of the zero function. Abstract commutative-ring transition identities
+preserve the accumulated quotient contribution plus pending polynomial
+and remainder, and a finite-trace induction lifts conservation across
+a sequence of certified transitions. Axiom reports and pinned Lean
+replay are registered. These formal proofs await compilation.
+
+The executable PersistentOperatorReduction now invokes a separate local
+transition verifier before committing each durable division step.
+It checks strict graded-lex leading-term descent, exact conservation,
+a single quotient monomial change for a reduction, or an irreducible
+leading-term move to the remainder. Resource denial leaves the earlier
+checkpoint intact. The final witness remains independently validated.
+
+A new quotient_graph translator generates the exact universal quotient
+identity F = sum_i Q_i G_i + R after clearing rational denominators and
+separating signed contributions into a Nat equality. It retains the
+individual monomial products, rather than comparing two pre-normalized
+coefficient dictionaries. prove_quotient admits and freshly replays
+that exact Mathlib ring goal for both membership and nonmembership
+witnesses. This is separate from kernel checking the annihilator action.
+It does not formalize the implication from a nonzero remainder to
+nonmembership, nor prove the ideal-completeness hypotheses.
+
+Regression tests exercise valid and forged local transitions, strict
+descent, irreducible moves, rational member and nonmember witnesses,
+tampered quotients, zero checker allowance and simulated/pinned
+Mathlib replay. Existing restart tests also exercise the new guard.
+CI triggers and a dedicated formal replay step added. No local test
+execution or Lean compilation; fresh CI required.
+
+Limits: the concrete Lean function action and abstract division
+conservation lemmas have not been connected by a verified representation
+map to the sparse Python executable state. Leading-term descent is
+checked at runtime, not a formal termination theorem for this algorithm.
+The quotient identity is a cleared universal equality, not a kernel
+certificate of the entire ideal or executable refinement. Atomic
+certificate checks and rendering still require sufficient allowances.
+No distributed execution, novel theorem, performance or Millennium
+Problem claim.
+
+## Cycle 064 — ranked reduction termination and portable sparse traces
+
+Stack on provisional #647 head 7f77cec022d2fd1a39b8439127e621e72a415220.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 8/9, #644 8/9,
+#645 6/8, #646 5/10, #647 0/10 observed successful workflows.
+Outstanding pinned Mathlib checks remain requirements. No main mutation.
+
+The new formal/OperatorTermination.lean defines a sparse list of
+rational-coefficient monomials and its evaluation on rational coordinate
+vectors, with append and singleton evaluation lemmas. It also supplies
+a natural-rank descending-trace length bound and an abstract termination
+theorem for a total transition with strict rank descent at every
+nonterminal state. The formal source and axiom reports are registered
+for pinned Lean replay, not yet compiled locally.
+
+The executable rank maps the largest graded-lex monomial to a natural
+number using the actual input degree D and radix D+1. The degree is the
+most significant block, exponents the remaining digits, with zero
+reserved for empty pending support. The persistent reducer now checks
+strict rank decrease in addition to the existing exact transition
+conservation before each committed division step. This gives a finite
+symbolic step bound depending on input degree and dimension, not a
+configured resource ceiling. The concrete rank embedding and sparse
+Python representation have not been formally refined into Lean.
+
+The new operator_trace module regenerates a portable complete ordered
+sequence of sparse reduction states from the input and verified ideal.
+The independent verifier checks exact initial state, every transition,
+rank descent, trace length bound, terminal pending state, problem and
+ideal bindings, and the complete final quotient/remainder witness.
+Export is reproducible, not an audit record of historical persisted
+transitions. Full-state trace export is synchronous and restarts on
+exhaustion; the existing reducer remains resumable. These traces are
+symbolic evidence, not themselves kernel-checked proof certificates.
+
+Regression tests cover graded-lex rank monotonicity over small finite
+domains, zero/invalid rank, exact member and nonmember traces, zero
+operator, JSON roundtrip, duplicate/skipped transitions, tampered
+witnesses, wrong binding, zero allowance and equality to one-shot and
+persistent division. Existing Mathlib suite and formal replay step
+extended. No local tests or Lean compilation; fresh CI required.
+
+Limits: rational constant-coefficient operator polynomial division.
+Abstract termination assumes strict decrease and total steps; the
+Python rank and representation map, formal concrete ideal hypotheses,
+kernel-level trace checking and full executable refinement remain open.
+Full-state traces may be large, and arithmetic, copying, hashing, I/O
+and kernel execution are not completely metered. No distributed execution,
+novel theorem, performance or Millennium Problem claim.
+
+## Cycle 065 — concrete trace obligations and radix comparison lemmas
+
+Stack on provisional #648 head 5b5058c9aedb57a92bbf71811a6f547fadc586c2.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 8/9, #644 8/9,
+#645 7/8, #646 5/10, #647 0/10, #648 0/10 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+No main mutation.
+
+The new formal/OperatorTraceCertificate.lean supplies arithmetic lemmas
+for strict radix-prefix comparison after a bounded digit append, equal
+prefix comparison, preservation across equally long suffixes, and
+conservation of an evaluated quantity along a finite transition trace.
+The proofs are registered for pinned Lean replay and axiom reporting;
+they have not been compiled locally.
+
+KernelTraceResearch takes a portable Omega-064 trace, revalidates its
+exact problem/ideal/operator binding and symbolic transition semantics,
+and generates two exact Mathlib obligations per edge: universal
+conservation of the cleared sparse-state evaluation, retaining explicit
+quotient-generator monomial products, and strict comparison of concrete
+natural ranks, retaining their Horner arithmetic expressions. The final
+two obligations are the concrete trace-length bound and the cleared
+quotient equation. The zero-step case has just the latter two obligations.
+
+Each admission and fresh replay is separately checkpointed in SQLite.
+A single obligation may resume after admission with one checker call.
+Historical completion is explicitly distinguished from current evidence:
+replay_all freshly rechecks every exact goal and reports a complete
+obligation set only if every replay succeeds. Quarantine, insufficient
+allowance, and forged traces cannot produce complete fresh evidence.
+The full replay is synchronous and restarts on exhaustion. This
+certifies individual arithmetic statements, not a single Lean theorem
+that the Python trace verifier is sound.
+
+Tests cover exact obligation order, Horner structure, zero-step traces,
+tampered or out-of-range obligations, zero allowance, restart between
+admission and replay, historical versus fresh completion, insufficient
+full-replay allowance, and quarantine, in simulated and pinned Mathlib
+cases. CI source triggers and formal replay registered.
+
+Limits: concrete rank selection, sparse representation correspondence,
+ideal completeness hypotheses and the connection between the emitted
+obligations and the abstract Lean trace theorem are not yet formally
+refined. Integer denominator clearing remains an executable translation,
+not a proved general representation theorem. Revalidating the trace is
+atomic per round, and all allocation, arithmetic, serialization and
+kernel time are not fully metered. No local execution, formal compilation,
+novel theorem, performance or Millennium Problem claim.
+
+## Cycle 066 — composed trace theorems and rational denominator clearing
+
+Stack on provisional #649 exact head f6deaab45f4416cfc60d2f44db2e2229429b4866.
+Initial audit #640 8/9, #641 9/10, #642 8/9, #643 8/9, #644 8/9,
+#645 7/9, #646 7/10, #647 2/10, #648 0/10, #649 0/10 observed
+successful workflows. Pinned Mathlib verification remains outstanding.
+No main mutation.
+
+The existing data-only kernel composition engine gains an ordered
+conjunction rule. It reconstructs a balanced conjunction from the
+exact source graphs in the supplied order and a matching nested
+And.intro proof term from regenerated dependency declarations.
+Duplicate leaf proofs are permitted but dependency replay is deduplicated.
+A different target graph is rejected. No arbitrary Lean source is accepted.
+
+compose_trace independently revalidates the portable trace and binds
+each completed record to the expected obligation graph and profile.
+The combined theorem contains all 2n+2 exact obligations as leaves;
+the trace digest is returned alongside the proof identity. The
+content-addressed theorem record is the admission checkpoint. A denied
+fresh replay can resume without readmission; each successful fresh
+replay verifies the complete dependency closure, including quarantine.
+The conjunction is a formal target, not a proof of the Python trace
+verifier, the ideal completeness hypotheses, or a derivation of final
+conservation from earlier edges alone.
+
+formal/OperatorDenominatorClearing.lean supplies abstract rational
+nonzero-scale cancellation, signed-half equality equivalence, and a
+natural-half equality bridge given exact scaled rational decompositions.
+Axiom reports and pinned Lean replay registered. This does not prove
+that the executable translator supplies correct decompositions for
+every sparse polynomial.
+
+Tests cover incomplete input, exact ordered graph composition,
+admission/replay allowance exhaustion, durable record reuse, dependency
+quarantine, different conjunction rejection, actual source regeneration
+with a simulated checker and pinned Mathlib replay. Workflow source
+trigger and explicit formal replay added. No local execution or
+Lean compilation; fresh CI required.
+
+Limits: atomic bundle construction and dependency replay can require
+larger work/check allowances, and proof source size grows with the
+trace. No formal representation refinement, concrete ideal completeness
+theorem, autonomous research integration beyond theorem-memory reuse,
+or fully verified executable algorithm. No distributed execution,
+novel theorem, performance or Millennium Problem claim.
+
+## Cycle 067 — direct rational sparse evaluation and denominator bridges
+
+Stack on provisional #650 exact head 0db95464bb77556cfb915f70743799cb1c3e97f1.
+Initial audit #640 passed 9/9 observed workflows including pinned
+Mathlib; #641 9/10, #642–644 8/9 each, #645 8/9, #646 9/10,
+#647 6/10, #648 1/10, #649 0/10, #650 0/11.
+Other pinned Mathlib verification remains outstanding. No main mutation.
+
+The new formal/OperatorSparseRepresentation.lean defines rational
+weighted-list evaluation and positive/negative cleared evaluations.
+It proves append composition, lifts exact per-coefficient clearing to
+the whole sum by induction, and proves equality of original rational
+evaluations given a nonzero common scale, exact coefficient hypotheses,
+and equality of the signed halves. The formal source is registered
+for pinned Lean replay and axiom reporting. It has not been compiled
+locally.
+
+RationalTraceResearch reuses the existing persistent trace proof cursor
+with a separate project identity. It generates a universal Rat
+denominator bridge for every state, direct rational conservation
+for every adjacent pair, and a direct rational initial/final quotient
+equation. Coefficients use explicit numerator/denominator casts and
+signs. The direct expression retains quotient-generator products;
+the scaled signed halves use independently expanded coefficient
+products. A reviewed rational normalization/ring strategy checks the
+exact graphs. The original Nat trace project and order are unchanged.
+All rational obligations support the existing composite theorem
+constructor and fresh dependency replay, including quarantine.
+
+Tests cover explicit rational syntax, forged traces, invalid indices,
+separate project identities, deferred admission/replay, exact goal
+matching, composite replay and dependency quarantine, using simulated
+and pinned Mathlib backends. No local execution or Lean compilation;
+fresh CI is required.
+
+Limits: direct rational arithmetic obligations and abstract list
+lemmas do not formally prove the Python sparse/hex decoder, the
+correctness of its generated term list, the relation between every
+old Nat graph and new Rat graph, ideal completeness or full executable
+refinement. The bridge scales can differ per state; the direct
+conservation identities are separately checked, not inferred from
+those bridges. Whole-set replay remains atomic and can require a
+larger grant; arithmetic, I/O and kernel time are not fully metered.
+No new autonomous coordinator, distributed execution, novel theorem,
+performance or Millennium Problem claim.
+
+## Cycle 068 — explicit ideal spanning and coefficient reconstruction hypotheses
+
+Stack on provisional #651 exact head dbd5e89d0dff363bdd84fdbe09163af4e72a2062.
+Initial audit #640 9/9 previously verified; #641 9/10, #642–644
+8/9 each, #645 8/9, #646 9/10, #647 7/10, #648 5/10,
+#649 0/10, #650 0/11 and #651 0/11 observed successful workflows.
+Outstanding pinned Mathlib checks remain integration requirements.
+
+Operator ideal hypothesis export independently constructs the matrix A of
+standard-monomial action images in their union of coefficient supports.
+Exact rational elimination with an augmented identity exports a left
+inverse L. Independent checking multiplies L A and requires the identity;
+it also rechecks the original ideal and binds the exact support order.
+Every missing coordinate border monomial receives an explicit exact
+quotient/remainder witness; for an empty standard set the origin is the
+single border obligation. All border witnesses must match the prescribed
+monomial and independently replay. Export is synchronous and resource
+denial requires a new grant; no configured rank or degree ceiling.
+
+IdealHypothesisResearch reuses the durable obligation cursor with a
+distinct project identity and the certificate as the bound payload.
+It generates kernel obligations for each generator action identity,
+every border quotient equation, and each coordinate of L(A v)=v for
+arbitrary rational coefficient vectors v. The existing balanced theorem
+composition and fresh replay APIs apply. Historical completion is not
+fresh evidence; quarantine blocks replay of affected dependencies.
+
+formal/OperatorIdealHypotheses.lean supplies abstract proofs of
+injectivity and zero reflection from a left inverse of linear maps,
+and containment of arbitrary finite coordinate-word images in a stable
+submodule containing the initial element. These are conditional formal
+lemmas, not yet a formal specialization of the certificate to a
+polynomial ring quotient or a complete Lean theorem Ann(p)=I.
+The coefficient extraction, exact translation action, representation
+decoder and border closure still require a formally verified connection.
+The generated kernel obligations provide concrete arithmetic facts,
+not an end-to-end formal completeness proof.
+
+Tests cover explicit inverse reconstruction, missing/forged borders,
+incorrect support order, zero polynomial and empty standard basis,
+renewable allowance, admission/replay cursor, composite replay and
+quarantine, with simulated and pinned Mathlib cases. CI source triggers
+and formal replay registered. No local execution or Lean compilation.
+No main mutation, new distributed or autonomous coordinator, novelty,
+performance or Millennium Problem claim.
+
+## Cycle 069 — finite quotient action and concrete intertwining certificates
+
+Stack on provisional #652 head f740a377b7c2b7b6e6455f8cc69303fac32a502f.
+Initial audit #641 9/10 and #643 8/9 with actual pinned Mathlib
+failures in the inherited signed-recurrence test. Both failed proof-replay
+jobs (142763920406 and 142769155607) reported candidate_rejected rather
+than deferred at first signed summation admission. The latter job passed
+actual higher-difference and mixed-invariant replay tests. The logs did
+not contain Lean's underlying diagnostic. The signed-sum tactic now
+explicitly rewrites the successor sum, distributes the scale and applies
+the induction hypothesis before cast normalization and ring; it uses
+the reviewed generated-source wrapper. The recurrence report preserves
+the checker diagnostic on failure. This is a proposed repair, not a
+verified fix. Earlier branch heads remain unchanged and failed checks
+remain integration blockers until repaired and replayed.
+
+The new operator_quotient_action module constructs a rational matrix C_i
+for every coordinate operator from the standard monomials and explicit
+border remainders. The unit/origin vector, matrix dimensions and entries
+are bound to the exact ideal and hypothesis certificates. Independent
+checking verifies that the origin image equals the supplied polynomial,
+each C_i column acts as the actual forward difference on the polynomial
+images, and all coordinate matrices commute. This includes the zero
+polynomial/empty standard set. No configured dimension or degree ceiling;
+export is synchronous and may need a larger renewable work grant.
+
+QuotientActionResearch reuses the durable proof cursor with a distinct
+project identity. Its obligations include the complete Omega-068
+hypothesis set plus the rational origin identity, direct translated
+polynomial intertwining identities for every coordinate and standard
+monomial, and universal rational matrix commutation equations.
+Exact goals preserve polynomial translations and matrix products.
+The existing ordered conjunction and fresh replay mechanisms apply.
+
+formal/OperatorQuotientAction.lean states word decomposition modulo a
+stable relation submodule, spanning of the sum of relation and normal
+form spaces given ambient coordinate-word spanning, and kernel equality
+given spanning, soundness and independence. These abstract hypotheses
+are explicit. They are not yet instantiated by a verified representation
+map for the concrete executable polynomial quotient. Neither the
+generated finite arithmetic goals nor the abstract source alone prove
+the full executable completeness theorem. Lean compilation is pending.
+
+Tests cover explicit matrices for p=x-y, zero-dimensional action,
+tampered origin/matrices/bindings, all exact obligation kinds, allowance
+denial, persistent admission/replay, composed theorem replay and
+quarantine. CI triggers and formal replay registered. No local tests
+or Lean compilation; no main mutation. No new autonomous coordinator,
+distributed execution, novelty, performance or Millennium Problem claim.
+
+## Cycle 070 — roadmap acceptance register and integration triage
+
+Stack on provisional #653 head 008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a.
+Initial README audit confirms 10 of 27 objectives checked, 17 unchecked;
+no checkbox promotion in this cycle. PR #630 is open with 11/11 observed
+workflows successful; #640 is merged with 9/9 observed workflows.
+Pinned Mathlib runs on #641, #642 and #643 failed the same actual signed
+recurrence admission regression. The inspected #642 log confirms
+candidate_rejected, not a separate higher-difference defect.
+The #653 proposed repair remains unverified (0/11 at audit).
+A focused actual signed recurrence test now runs immediately after
+pinned Mathlib setup, preserving existing full regression coverage.
+No speculative new tactic change without an underlying diagnostic.
+
+ROADMAP_ACCEPTANCE.v1.json binds all 27 README objectives in order,
+assigns explicit acceptance criteria and categories, separates source
+evidence from recorded acceptance, and records selected exact PR-head
+workflow observations and blockers. The offline structural validator
+checks checklist identity, source paths, evidence metadata, review
+fields for recorded acceptance, category-specific reports and workflow
+count consistency. --require-complete fails on incomplete recorded
+acceptance or recorded integration blockers. It does not authenticate
+reviewers, verify remote evidence, establish a complete required-check
+inventory, or authorize deployment, publication or merging.
+A lightweight read-only CI workflow and regression tests are added.
+The README links to the register without changing its checklist.
+
+This is a consolidation increment, not closure of all 27 objectives.
+No main mutation, PR merge, external review or preregistered
+evaluation is claimed. Fresh CI required; earlier failed branch heads
+remain unchanged. No new mathematical discovery claim.
+
+## Cycle 071 — versioned claim/evidence/result contracts (R19)
+
+Stack on provisional #654 exact head 14abffce76972aa9d9a1cb5635e75206ff9c4c72.
+Initial audit #630 11/11 observed workflows successful but open;
+#641–643 retain the signed recurrence failures; #653 and #654 each
+0/11 observed successful workflows with all pending. No new failure
+diagnostic from the proposed repair yet. No main mutation.
+
+New evidence_contracts.py provides v1 canonical content-addressed
+claim, candidate evidence and result envelopes for exact theorem-memory
+and existing domain-router obligations. Claims bind native target IDs,
+graphs or domain requests, and a declared source SHA. Evidence binds
+a candidate to its exact claim; fresh replay distinguishes kernel
+proof, resolved domain observation, inconclusive observation,
+rejected, deferred and unavailable results. Historical positive result
+metadata, including a correctly recomputed hash, is not authority.
+Fresh exact theorem dependency replay honors quarantine. Domain
+verification uses the existing checker and never claims Lean assurance.
+Renewable check allowances apply; full arithmetic and I/O metering
+remain incomplete. Source SHA is metadata, not authenticated provenance.
+Legacy native formats are unchanged; unsupported envelope versions
+are rejected rather than implicitly migrated.
+
+Added documentation, deterministic and simulated tests, pinned Lean
+replay case, and workflow triggers. No local test execution or CI
+confirmation yet. R19 is recorded partial with exact source references
+rather than prematurely accepted. Register progress changes from 8
+partial / 15 not assessed / 4 blocked / 0 accepted to 9 partial / 14
+not assessed / 4 blocked / 0 accepted. README remains 10/27 checked.
+These are register assessment counts, not verified effort percentages.
+Full system migration, external evidence authentication, release review,
+and independent evaluation remain outside this increment.
+
+## Cycle 072 — deterministic mathematical regression and category targets (R20)
+
+Stack on provisional #655 head 5293b1074582a5fccc15e758edc5b1af769e9c1f.
+At audit #630 11/11 observed workflows passed but open; #641–643 retain
+signed recurrence kernel failures; #653 1/11, #654 1/11, #655 1/10
+observed successful workflows with remaining pending. The proposed
+signed recurrence repair remains unverified.
+
+Adds a visible developer-authored catalog of 24 fixed examples across
+the 21 registered operations in all seven domain engines. Expected
+observations are explicit, derived from elementary calculations and
+existing scoped test fixtures, not generated by the engine under test.
+Each case uses v1 evidence envelopes and repeated fresh replay; reports
+preserve mismatches and errors. Coverage and deterministic repeatability
+tests, CI execution and reproduction documentation are added. R20
+remains partial with expanded source evidence. The roadmap auditor
+reports category-specific counts and remaining acceptance targets.
+Original checklist: software 9/14, formal 1/4, evaluation 0/5,
+external 0/2, governance 0/2; total 10/27. Strict acceptance register
+still 0 accepted, 9 partial, 4 blocked, 14 not assessed. No checkbox
+promotion, independent held-out evaluation, kernel verification of
+these domain cases, local test execution, merge or main mutation.
+
+## Cycle 073 — portable proof-assistant closure replay (R21)
+
+Stack on provisional #656 exact head 6c873f0dc37eab0d62c1f9dd2025c3427cdd6ac1.
+Audit #630 remains open with 11/11 successful workflows; #641–643
+retain signed recurrence failures; #653, #654 and #655 each had one
+successful observed workflow, with 10, 10 and 9 pending respectively;
+#656 had 0/8 observed successes, all pending. The repair is unverified.
+
+Adds exact content-addressed theorem closure packets carrying the
+record graph/recipe, dependency order, goal identity, generated Lean
+source digest, pinned Lean version and transitive axiom audit, with
+Mathlib revision and manifest digest for the Mathlib profile. Export
+freshly replays the closure; receiving verification regenerates source
+through reviewed recipes without importing records into the database.
+Checks exact closure, version, profiles, dependencies, allowed axioms,
+fresh audit identity and local quarantine. Separate databases do not
+share quarantine automatically. Packets and source labels are not
+authenticated attestations; replay requires trusted backend. No raw
+Lean source supplied by packet is executed. Whole closure replay is
+atomic under renewable allowances, not fully metered.
+
+Adds simulated and actual Init/Mathlib replay tests, tamper and
+allowance denial checks, pinned workflow integration and reproduction
+documentation. R21 remains partial with expanded source evidence;
+no local execution or CI confirmation yet. README 10/27 checked;
+strict register 0 accepted, 9 partial, 4 blocked, 14 not assessed.
+No merge, main mutation, external reproduction or full executable
+refinement claimed.
+
+## Cycle 074 — versioned explanation and transfer pilot (R22)
+
+Stack on provisional #657 head df0190e511061a3741de4a0f3f90fa9a41cf08f1.
+Audit #630 remains open with 11/11 successful observed workflows;
+#641 and #643 retain signed recurrence verification failures;
+#653 and #654 each 1/11, #655 1/10, #656 1/8, #657 0/8
+observed successes with remaining pending. No repair confirmation.
+
+Adds a frozen developer-authored public pilot with twelve items,
+six source/transfer pairs across six mathematical reasoning families.
+Three families per split; family isolation, unique prompts and exact
+parent binding checked. Candidate prompt projection omits expected
+answers and keys. Dataset identity binds the entire canonical corpus.
+Exact-answer scoring preserves missing and abstained items; transfer
+pair success requires both answers correct. Explanation quality is a
+separate four-dimension human rubric, bound to the exact submission,
+with review coverage and no automatic text-quality claim.
+Reviewer metadata is not authenticated. This is not a genuinely
+independent held-out corpus or an actual model evaluation.
+
+Regression tests, CI, data provenance and usage documentation added.
+R22 moves from not assessed to partial. README unchanged at 10/27;
+strict register 0 accepted, 10 partial, 4 blocked, 13 not assessed.
+Scientific evaluation category now 1 partial, 2 blocked, 2 not assessed.
+No local test execution, merge, main mutation or independent scientific
+validation. Held-out evaluation remains open.
+
+## Cycle 075 — lab protocol and complete paired reporting (R16/R17/R24)
+
+Stack on provisional #658 head 10759253bd1f234c7f7df542698f5ceeec2b037e.
+Audit #630 remains open with 11/11 observed successes; #641 and #643
+retain signed recurrence verification failures. #653/#654 1/11 each,
+#655 1/10, #656 1/8, #657 0/8, #658 0/9 observed successes, with
+remaining workflows pending. The proposed repair is unverified.
+
+Prioritize unblocking scientific infrastructure before R23. Adds a
+draft matched native-domain versus evidence-envelope replay protocol,
+frozen source/corpus/design identity, per-case subprocess wall timeout,
+shared instrumented allowances, alternating arm order, exact matched
+denominator and paired differences, all negative outcome events,
+wall-time and preparation-cost fields, and artifact hashes. Unknown
+historical preparation time is null, not zero. CI executes the visible
+24-case pilot and retains complete reports and negative outcomes.
+This compares replay wrappers, not general mathematical capability.
+No external preregistration, independent held-out evaluation, formal
+advanced theorem benchmark, public scientific publication or external
+reproduction is claimed. Source identity and registration metadata
+are declared, not authenticated; full resource accounting remains open.
+
+R16/R17 progress from blocked to partial and R24 from unassessed to
+partial. R15/R18 remain blocked pending independent participants.
+The strict register now records 0 accepted, 13 partial, 2 blocked,
+12 unassessed; README unchanged at 10/27. No tests run locally,
+no verified pilot outcomes yet, no merge or main mutation.
+
+## Cycle 076 — evaluator-owned corpus commitment and reproduction handoff (R15/R18)
+
+Stack on provisional #659 head 0fe1417fbd64c835d06a15e832ea3391ca96bf5c.
+Audit #630 remains open with 11/11 observed successes; #641/#643 retain
+signed recurrence failures. #653 advanced to 5/11 observed successes
+with six pending, #655 1/10, #656 1/8, #657 0/8, #658 0/9 and #659 0/10;
+remaining workflows pending. No verification of the proposed repair yet.
+
+Adds salted evaluator-owned formal corpus commitments, exact challenge
+projection, frozen goal/profile/source binding, proof packet replay with
+complete missing/rejected/deferred/positive outcomes, and lab reproduction
+comparison with recomputed event aggregates and exact discrepancy reporting.
+CLI supports private local files. Independent evaluator procedure and
+synthetic regression controls are documented and registered in CI.
+The seven domain labels are declared metadata, not semantic difficulty
+or relevance checks. Formal replay does not measure autonomous proof
+discovery. Per-check timeout is not a whole-case wall-time budget.
+Content hashes and declared metadata do not authenticate identity,
+independence, registration timing, source checkout or fresh execution.
+
+R15/R18 now have implementation source evidence and handoff procedures
+but remain blocked for genuinely external evaluation and reproduction.
+README remains 10/27; stricter register 0 accepted, 13 partial, 2 blocked,
+12 unassessed. No external reviewer, independent corpus, local tests,
+verified reproduction, merge or main mutation claimed.
+
+## Cycle 077 — exact counterinstances and uncertainty calibration (R23)
+
+Stack on provisional #660 head 425d2b5cff89630c85c6cea63f5fffd2a1c8b3d6.
+Audit #630 changed to head b9d1763efebd2a2cc02cced4cf6d8eb0ecf5c49d
+with 0/16 observed workflow successes and all pending; prior success
+counts concern the old head. #641/#643 retain signed recurrence failures.
+#653 7/11 observed successes, four pending; #655 1/10, #656 1/8,
+#657 1/8, #658 0/9, #659 0/10, #660 0/9 with remaining pending.
+No repair confirmation.
+
+Adds exact conditional Nat-law counterexample certificates, binding
+the law, universe, assignment and premise/conclusion values. Optional
+pinned Lean replay checks the negation of the closed instance. Symbolic
+polynomial equality labels and validated counterinstances give binary
+reference truth; unresolved references remain unknown. A visible six-case
+pilot and fixed exact rational Brier, ten-bin ECE and selective-risk
+metrics retain missing, abstained and unknown-label forecasts and explicit
+coverage denominators. Synthetic forecast controls are not actual
+system calibration. Draft protocol, CLI, regression tests and CI added.
+No independent preregistration or population calibration claim.
+
+R23 advances from not assessed to partial. All five scientific evaluation
+objectives now have partial implementation evidence. Strict register:
+0 accepted, 14 partial, 2 blocked, 11 unassessed; README 10/27 unchanged.
+R15/R18 still require independent participants. No local test execution,
+verified calibration, merge or main mutation.
+
+## Cycle 078 — persistent role-specific agent dispatch (R25)
+
+Stack on provisional #661 head c354d38e64b30c6e30f7a1712f772abef540c6ac.
+Audit #630 1/16 observed successes on updated head b9d1763, #653
+9/11 with two pending; #659 0/10, #660 0/9, #661 0/10 with all
+remaining checks pending. No confirmation of signed recurrence repair.
+
+Adds a validated data-only roster for domain and theorem workers and
+their separate central verifier roles, persistent round-robin cursor,
+renewable per-dispatch instrumented resource grants, typed dispatch
+events, and restart/lease recovery through the existing unified queue.
+Scratch and central theorem memory must be distinct. Worker candidate
+staging does not authorize proof admission. Cursor advancement precedes
+dispatch; operational failures and resource denials are not mathematical
+negative results. No automatic retry of rejected candidates. One trusted
+local dispatcher; no authentication, sandbox, background execution or
+distributed network service. Existing fresh replay remains the evidence
+authority. Added mixed role, restart, lease, allowance and failure tests,
+pinned Lean replay control and documentation. Execution pending.
+
+R25 moves from not assessed to partial. Strict register 0 accepted,
+15 partial, 2 blocked, 10 not assessed. README remains 10/27.
+No local tests, external validation, main mutation or merge.
+
+## Cycle 079 — local agent approval and anchored audit trail (R26)
+
+Stack on provisional #662 head 40cb7c9ba6a27cf386d803bdc60c55f553f95.
+Initial audit #630 1/16 observed successes, #653 10/11 with one
+pending, #659 0/10, #660 0/9, #661 0/10, #662 0/9, all remaining
+pending. The signed recurrence repair is not yet confirmed.
+
+Adds an opt-in ApprovalGate over the existing local dispatcher.
+Separate operator, reviewer and auditor role labels; explicit approve
+or reject; approvals bound to the exact scheduling cursor, next agent,
+lease and resource grant. The original operator consumes each approval
+once before dispatch. Stale requests fail. A hash-linked event chain
+records denials, decisions, consumption, completion and uncertain
+execution; separately retained anchors detect prefix modification or
+truncation. Candidate payloads and raw exception text are not logged.
+Regression tests and CI registration cover roles, one-use approval,
+restart, rejection, stale grants and tampering.
+
+Trust boundary: trusted caller identities, single serialized dispatcher,
+opt-in API, no identity authentication or mandatory security perimeter.
+Direct access can bypass the gate. Audit hashes alone cannot resist
+wholesale rewriting by a database writer. Consumption precedes execution
+and does not imply success; no cross-process atomic execution guarantee.
+R26 advances to partial pending verification, broader coverage and actual
+human acceptance. Strict register 0 accepted, 16 partial, 2 blocked,
+9 not assessed. README unchanged at 10/27. No local tests, external
+validation, main mutation or merge.
+
+## Cycle 080 — security/privacy threat model and release provenance (R27)
+
+Stack on provisional #663 head 22ed887608a0b5e64cffc59491b906341203f840.
+Audit #630 2/16 observed workflow successes, #653 10/11 with pinned
+Mathlib run 46693401652 still queued, #659 1/10, #660 1/9, #661
+0/10, #662 0/9, #663 0/9; remaining observed runs pending. No
+confirmation of inherited signed recurrence repair.
+
+Reviewed existing authenticated_exchange, managed worker procedures,
+worker supervision, publication readiness and opt-in agent approval.
+Adds scoped release provenance audit bound to the clean selected
+Git checkout, exact regular public Git blobs and explicit inventory
+metadata. Restricted and unknown entries are withheld (counts and
+inventory commitment only); paths, origins and hashes are omitted.
+Unknown model provenance and license/redistribution metadata remain
+blockers. Human-declared review must bind the exact fresh report and
+six checklist fields; even structural completion cannot authorize
+release or authenticate a reviewer. Tests cover wrong SHA, dirty
+checkout, unsafe paths, symlinks, withholding, tampered report and
+review binding. Dedicated CI steps inspect a clean detached worktree.
+
+Threat model and proposed privacy/retention policy document remaining
+identity, authorization, isolation, backup, key handling, leakage,
+supply-chain and legal/attribution requirements. Existing HMAC worker
+authentication is unchanged. No full repository secret scanner, SBOM,
+identity provider, deployment security perimeter or enforceable retention
+system is added. Selected inventory is illustrative and incomplete.
+No security audit, license clearance, human review, local tests, release,
+merge or main mutation.
+
+R27 remains partial with expanded source evidence. README 10/27
+checked; strict register 0 accepted, 16 partial, 2 blocked, 9
+unassessed. All five evaluation and both governance objectives have
+partial source evidence. Next prioritize R14 scalable proof storage,
+external solver adapters and distributed scheduling, then revisit
+the existing checked objectives against actual acceptance evidence.
+
+## Cycle 081 — indexed compatible scheduling (R14)
+
+Stack on provisional #664 head 0f2479f36e202d33ae430141161e5255d16dfbdb.
+Continue expansion without waiting for merges, as directed by the
+maintainer. The #653 pinned Mathlib run 46693401652 is still queued;
+10/11 observed workflows successful, repair unconfirmed.
+
+Adds opt-in IndexedResearch, compatible domain/profile SQLite expression
+indexes, separate queued and expired lease selection and global sequence
+FIFO. Preserves native task identity and central replay, atomic lease
+assignment, stale token fencing and existing record formats. Tests cover
+migration, compatible FIFO, lease recovery and concurrent local workers.
+Independent lightweight workflow runs tests and a synthetic scaling
+benchmark that records identity validation counts, single-claim wall
+time and logical SQLite page bytes. No benchmark has been executed
+locally. Expired selection may sort; index creation/maintenance cost
+and full proof storage scaling are not measured. Existing external
+SAT/RUP adapters and signed worker transport are unchanged; no multi-host
+fault testing or distributed consensus claim.
+
+R14 advances from not assessed to partial. Strict register 0 accepted,
+17 partial, 2 blocked, 8 not assessed. README remains 10/27. All
+17 originally unchecked objectives now have partial source evidence or
+external handoff preparation; this is not completion or verification.
+Continue expansion toward scalable proof storage and solver integration.
+No local tests, merge or main mutation.
+
+## Cycle 082 — normalized proof archive (R14)
+
+Stack on provisional #665 head 32db197a3646945c05bf1448ee574b906d5db883.
+Continue expansion while independent CI and integration proceed. Preserves
+native theorem-memory schema and exact record IDs; adds an opt-in SQLite
+archive with content-addressed shared graphs/recipes, validated record
+reconstruction, indexed exact retrieval hints, atomic keyset copy pages
+and resource-denial recovery. Source withdrawal tombstones propagate on
+rescan. Fresh closure replay checks both archive and verifier quarantine,
+uses existing exact trusted verification, and never admits imported
+records to the verifier automatically. No deletion from native memory.
+Stable source snapshot and external cursor persistence required; a
+separate source's later quarantines must be synchronized. Replay retains
+the closure in memory. Single trusted local writer, not multi-host storage.
+
+Adds synthetic blob-payload/logical-page benchmark, lifecycle, restart,
+tamper and quarantine regression controls, standalone CI and pinned Lean
+control. No measured storage or performance improvement claimed; native
+record payload is not native physical storage and archive metadata has
+cost. R14 remains partial with expanded evidence. Strict register 17
+partial, 2 blocked, 8 not assessed, 0 accepted. README 10/27 unchanged.
+No local tests, verified benchmark, merge or main mutation. Next target
+external solver certificate integration.
+
+## Cycle 083 — external exact rational linear certificates (R14)
+
+Stack on provisional #666 head 164839a9770bfde0e3b02b86775233c5af02b5d2.
+Continues expansion without waiting for merges. Existing external SAT/DRUP
+route unchanged. Adds exact rational Ax<=b input, solver-independent feasible
+point and Farkas infeasibility certificate replay, canonical problem-bound
+envelopes, generated QF_LRA SMT-LIB export, and optional Z3 producer.
+A primal UNSAT flag is not trusted; a second exact dual feasibility query
+produces nonnegative multipliers, independently checked for cancellation
+and strictly negative weighted bound. Unknown or rejected candidates never
+resolve a claim. Optional pinned Mathlib replay checks the exact cleared
+closed point or universally quantified infeasibility goal via reviewed
+tactics, not a formal derivation from the external multiplier vector.
+No verified Python decoder refinement. Strict/nonlinear/integer systems
+and arbitrary SMT proof parsing not supported. Work grants and per-call
+solver timeout are not full runtime/memory limits.
+
+Standalone pinned optional Z3 regression, simulated and actual Mathlib
+controls, invalid certificate cases, documentation and R14 source
+evidence added. No local execution or measured solver performance.
+Strict register remains 17 partial, 2 blocked, 8 not assessed, 0 accepted;
+README 10/27 unchanged. No merge or main mutation. Next expand distributed
+mathematical discovery using the existing leased and authenticated worker
+interfaces.
+
+## Cycle 084 — portable distributed linear discovery (R14)
+
+Stack on provisional #667 head 05753c9cfc6eb4acdcaaa69b91c504b9e01d62a9.
+Continues expansion without waiting for merges. #653 remains 10/11
+observed successful workflows; critical Mathlib check pending. #665
+0/10, #666 0/13 and #667 0/11 observed successes at inspection.
+
+Adds a separate durable rational linear discovery queue, exact problem
+identities, HMAC-bound portable work and response packets, per-worker
+keys, expiring leases, nonce fencing, restart and explicit retry.
+Worker-signed candidate data is staged before central exact arithmetic
+replay. Resource denial preserves the staged candidate. Invalid
+certificates are rejected; verified evidence supports fresh replay
+and withdrawal tombstones. Reuses managed-worker envelope and lease
+policies without changing existing theorem or domain queue schemas.
+Dedicated local lifecycle tests and actual optional Z3 regression
+registered in the external-linear workflow. No actual two-host test,
+automatic network service, persistent key-generation registry or
+full resource accounting. Operator-managed transport, current keys,
+trusted clock and single central writer required. No kernel assurance
+from the distributed queue alone.
+
+R14 remains partial with expanded evidence; strict register 17 partial,
+2 blocked, 8 unassessed, 0 accepted. README 10/27 unchanged. No local
+test execution, merge or main mutation. Next expand generalized type
+inference under the existing UMIR and pinned Mathlib contracts.
+
+## Cycle 085 — scoped structural type inference (R12)
+
+Stack on provisional #668 head 25b3f549d273a188efc46f9d2f4fe7cab01bdb66.
+Continue expansion without waiting for merges. At inspection #653
+10/11 observed successful workflows (critical Mathlib check pending),
+#668 0/10, no observed failures on either selected head.
+
+Adds an opt-in first-order simple-type arena with fresh polymorphic
+metavariables per rendered occurrence, structural unification, occurs
+checks, explicit type ascriptions/expected domains, scoped binder
+lookup and flat type-DAG output. Reviewed fragment covers scalar
+types, simple arrows, containers and selected polymorphic constants.
+Inferred, ambiguous, unsupported, fragment conflict, invalid and
+deferred outcomes are distinct and are not Lean proof evidence.
+Typed schema specialization screens existing structural matches
+against closed simple binder domains before native specialization
+and fresh kernel replay. No dependent type inference, implicit
+coercion/typeclass synthesis, general universe solving or formal
+decoder refinement. The existing Lean path remains the final
+authority. Work charges are renewable, not complete resource accounting.
+
+Added standalone positive/negative inference regressions, simulated
+and pinned Lean specialization controls, documentation and R12 evidence.
+R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main
+mutation. Next expand advanced symbolic invariant discovery.
+
+## Cycle 086 — polynomial-map conservation discovery (R12)
+
+Stack on provisional #669 head 867da5980d3cc4038ae66d2aaa6ee9fd3fc3e896.
+Continues expansion without waiting for merges. Adds an opt-in persistent
+graded-lex monomial search for polynomial first integrals P(F(x))=P(x)
+of rational discrete polynomial maps. Incremental exact elimination of
+substitution differences discovers nonconstant candidates; independent
+direct substitution validates each candidate. Atomic monomial checkpoints,
+renewable work grants and optional exact rational Mathlib ring goals
+preserve the existing native replay authority. Tests cover rotational
+energy, nonlinear shear, translation search prefix, cursor progression,
+restart, tampering and pinned replay. No fixed degree ceiling or general
+termination claim. No invariant-algebra generation completeness,
+continuous-time dynamics, stability or formally verified decoder claim.
+Standalone symbolic regression and pinned Mathlib controls registered.
+No local tests or verified CI results for this cycle yet.
+
+R12 remains partial with expanded evidence; strict register 17 partial,
+2 blocked, 8 unassessed, 0 accepted. README 10/27 unchanged. No merge or
+main mutation. Next expand cross-domain theorem synthesis using explicit
+typed translations and exact independent proof obligations.
+
+## Cycle 087 — explicit cross-system invariant transport (R12)
+
+Stack on provisional #670 head 9ce5acdcb4437c4a110309f9b9ace75764a8d31f.
+Continues expansion without waiting for merges. Adds dimension-changing
+polynomial bridges H between target F and source G. Exact symbolic replay
+checks H(F(x))=G(H(x)), the source first integral P(G(y))=P(y), and the
+normalized nonconstant pullback P(H(x)). Certificate binds all four input
+identities and the exact target invariant. Invalid bridges and constant
+pullbacks are rejected. Optional pinned Mathlib replay independently
+proves every source/bridge/target equality and combines them into a
+dependency-bound ordered conjunction. Separate abstract Lean lemmas for
+pullback and bridge composition registered in CI. The executable decoder
+is not refined and the bundle does not formally derive the target from
+the abstract lemma. No automatic bridge discovery or unrestricted
+cross-domain theorem synthesis claim.
+
+R12 remains partial; strict register 17 partial, 2 blocked, 8 unassessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main mutation.
+Next expand autonomous research scheduling of typed discovery and transfer.
+
+## Cycle 088 — autonomous polynomial invariant agenda (R12 / R25)
+
+Stack on provisional #671 head f4db97883a09086ec08625535d4f36704f249dcf.
+Continues expansion without waiting for merges. At inspection #671
+0/12 observed successful workflows, all remaining checks pending.
+
+Adds opt-in ordered multi-system agenda with persistent round-robin
+discovery, harvest, transfer and proof lanes. Existing conservation
+search commits independently; harvest cursor recovers completed
+candidates after interruptions. Exact deduplication and first-origin
+records, atomic harvest/transfer insertion and cursor progression,
+renewable nested resource grants, and deferred proof rotation by
+last-turn order. A checked polynomial bridge transfers candidates;
+the target receives its own native proof rather than relying on
+historical source proof flags. Fresh exact proof replay respects
+quarantine. The existing transfer bundle remains available for explicit
+source/bridge proof dependencies. Standalone and pinned Mathlib
+regressions cover restart, transfer, invalid bridge, deduplication,
+deferred proof scheduling and quarantine.
+
+This is an autonomous scheduler within a caller-selected polynomial
+fragment, not unrestricted mathematical discovery. No automatic bridge
+or system invention, generalized type inference integration, external
+solver orchestration, background execution, complete resource accounting
+or guaranteed termination. Single trusted local writer. R12/R25
+remain partial; strict register 17 partial, 2 blocked, 8 not assessed,
+0 accepted. README 10/27 unchanged. No local tests, merge or main
+mutation. Next expansion: discover polynomial observation bridges to
+linear systems via exact substitution equations and independent replay.
+
+## Cycle 089 — automatic polynomial bridge discovery (R12)
+
+Stack on provisional #672 head 5b21eb23882f2dbf2b84d2c3078d6ea6d0f3a7d7.
+At inspection #672 0/11 successful workflows, all pending. Adds exact
+incremental column elimination for polynomial H satisfying H(F)=G(H)
+where F is a rational polynomial map and G is supplied homogeneous
+linear. Constants included in the search; constant-only bridges omitted.
+Independent exact coordinate replay, durable checkpoints, renewable
+work grants, and optional pinned Mathlib proof bundles. Affine,
+nonlinear and vector bridge controls and transfer regression added.
+No fixed degree ceiling, nonlinear-source solver, automatic agenda
+ingestion or proof of absence/completeness. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 strictly accepted; README 10/27.
+No local tests, merge or main mutation. Next finite-dimensional
+linear abstraction of nonlinear polynomial systems.
+
+## Cycle 090 — finite-dimensional observable closure (R12)
+
+Stack on provisional #673 head 3c7cc4ba544e8c6e9e74b6e1118e333112210b3b.
+Continues expansion without waiting for merges. Derives an independent
+normalized polynomial basis by incremental exact pullback closure
+from supplied seed observables. Persistent seed/action rows and atomic
+checkpoint recovery; exact reconstruction, independence and closure
+certificate; derived homogeneous linear system and polynomial bridge.
+Nonlinear shear control closes on (y,x^2); growing x->x^2 prefix
+remains open. Optional existing pinned Mathlib bridge proof; seed
+independence and reconstruction remain Python checks. No fixed
+dimension/degree limit, guaranteed closure, general conjugacy,
+formal executable refinement, or automatic seed selection. Regression
+and CI controls registered; no local test execution. R12 remains partial:
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next continuous-time polynomial invariants.
+
+## Cycle 091 — continuous-time polynomial invariants (R12)
+
+Stack on provisional #674 head aa5b1cd116d36d95167f2b64c6cc4662ca219c03.
+Adds exact graded-lex Lie derivative column elimination for autonomous
+rational polynomial vector fields, separate schema and persistent atomic
+checkpoints. Independent coordinate-wise derivative replay validates
+nonconstant first-integral certificates; optional pinned Mathlib ring
+replay checks the unexpanded algebraic identity over Rat. Oscillator,
+quadratic vector field with cubic integral, rational and negative
+controls registered in CI. No formal trajectory theorem, verified
+derivative translator, global existence, algebraic independence,
+fixed degree ceiling or general absence decision. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No local test execution, merge or main mutation. Next differential algebra
+and iterated derivation relations.
+
+## Cycle 092 — differential operator relations (R12)
+
+Stack on provisional #675 head dfda764ca3238d3722eb93cdb3f6153e37d8bccb.
+Adds exact incremental elimination of iterated Lie derivatives of a
+caller-supplied nonzero polynomial observable. First dependency closes
+its cyclic span and yields a primitive positive-leading integer
+annihilator. Persistent atomic checkpoint, renewable cooperative work,
+independent coordinate-derivative certificate replay, and optional
+pinned Mathlib rational ring replay of the weighted iterates.
+Oscillator, nonlinear cubic trajectory, rational, constant, zero,
+growing space, restart, tamper and quarantine controls registered.
+Replay proves an identity, not minimality, translator correctness or a
+formal trajectory theorem. No general differential algebra, nonlinear
+or variable-coefficient differential relation discovery, or guaranteed
+finite closure. R12 remains partial; 17 partial, 2 blocked, 8 unassessed,
+0 accepted; README 10/27 unchanged. No local tests, merge or main
+mutation. Next polynomial Lyapunov certificate synthesis.
+
+## Cycle 093 — polynomial Lyapunov certificate synthesis (R12)
+
+Stack on provisional #676 head 954b34e99e58644a91c3eb0f389a38058288b17a.
+Complements the existing NS-specific polynomial SOS work with arbitrary
+autonomous rational polynomial vector fields at an origin equilibrium.
+Exact certificates establish V(0)=0, V >= norm(x)^2 and -Lie_F V >= 0
+via positive rational weighted squares. Bounded positive integer
+monomial-square template enumeration, deterministic Gram assignment
+and exact PSD elimination, atomic SQLite checkpoint and independent
+SOS replay. Optional pinned Mathlib ring identity conjunction replay.
+Nonlinear, coupled, quartic, explicit mixed-term, zero-field, finite
+exhaustion, tamper, restart and quarantine controls registered.
+No general SOS feasibility, complete Lyapunov search, instability
+inference from exhaustion or machine-checked analytic stability theorem.
+R12 remains partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No local tests, merge or main mutation.
+Next strict dissipation and nonlinear stability certificate replay.
+
+## Cycle 094 — nonlinear stability and strict dissipation (R12)
+
+Stack on provisional #677 head f7c6e58a4af69b425ed2938c81cc4d113157c4ca.
+Extends checked global Lyapunov certificates by positive rational
+beta and integer k >= 1 with -Lie_F V = beta V^k + weighted SOS.
+Independent exact replay, descending finite rate roster search, atomic
+checkpoints, exact rational initial energy and rational comparison
+bounds. Exponential energy (k=1) and algebraic energy (k>1);
+documented global continuation and asymptotic stability argument
+using V >= norm(x)^2. Pointwise exponential norm bounds do not imply
+uniform global exponential stability absent upper quadratic comparison.
+Optional pinned Mathlib conjunction of three ring identities, not
+kernel verification of the analytic comparison or translator.
+Nonlinear, cubic/quintic, restart, tamper, exhaustion, zero field
+and quarantine controls registered. No general stability decision,
+rate optimality or inference from search failure. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No local tests, merge or main mutation. Next unified dynamical systems.
+
+## Cycle 095 — unified polynomial dynamical systems (R12)
+
+Stack on provisional #678 head f3de01136290544e1337cb83a4862ad749a66617.
+Typed shared observable-action interface (pullback or Lie derivative)
+and seven native discovery job kinds with persistent round-robin lanes,
+recoverable stream harvest, atomic candidate insertion, deduplication
+and native proof retry rotation. Exact job-bound certificate dispatch,
+finite-template membership checking and fresh proof replay preserve
+native semantics and assurance boundaries. All-lane, restart, wrong-type,
+template, native recovery and quarantine controls registered.
+No automatic goal invention, dependency promotion, general cross-domain
+transfer, trajectory kernel proof, or guaranteed termination. Strict
+stability still requires a supplied base Lyapunov certificate. R12
+remains partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No local tests, merge or main mutation.
+Next typed autonomous theory construction and evidence-aware dependency
+promotion.
+
+## Cycle 096 — evidence-aware autonomous dynamics theory (R12 / R25)
+
+Stack on provisional #679 head 7b8a631e9ea815025795923c4fdcec7ed752323d.
+Typed fixed rule registry promotes checked continuous invariants,
+Lyapunov certificates, discrete closure/bridge results, and exact
+exponential dissipation into dependent native research jobs. Two-hop
+Lyapunov -> stability -> differential relation chain; increasing kind
+ranks prevent cyclic dependency replay. Persistent job digests, atomic
+edge/harvest insertion, deduplication, fixed capacity, least-recently
+served scheduling, exact or optional kernel evidence policy, fresh
+ancestor replay before dispatch. Historical records are not theorem
+authority. No arbitrary rule synthesis, general theory invention,
+formal orchestration refinement, analytic kernel theorem, or autonomous
+background execution. First origin gates nonroot jobs; a blocked
+premise can delay later promotions on its lane. Regression and
+quarantine controls registered; local execution remains pending.
+R12/R25 remain partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No merge or main mutation.
+Closes the implementation sequence Ω-089 through Ω-096 provisionally;
+next priority integrated regression, formal replay, dependency audit,
+and independent reproducibility before roadmap acceptance.
+
+## Cycle 097 — integrated dynamics evidence audit (R12 / R25)
+
+Stack on provisional #680 head 8f12bf0a604af42a64dd56a51c9e021086045546.
+Initial workflow snapshot: #673–679 each one success and ten queued;
+#680 eleven queued. All 24 relevant polynomial, Mathlib and roadmap
+runs queued. Local repository retrieval blocked by DNS/network.
+Adds deterministic two-fixture developer integration harness,
+800 planned outer dispatches, uninterrupted/midpoint-restart
+comparison, all seven native engine kinds and five promotion rules,
+separate exact polynomial oracle, negative binding/rule controls,
+fresh dependency replay, cooperative cost accounting and hashed
+reproducibility packet with exact-head CI artifact upload.
+No generated evidence packet or execution result claimed. No external
+reproduction, general correctness, analytic kernel proof, crash
+atomicity experiment or comparative performance claim. R12/R25
+remain partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No merge or main mutation.
+Next priority: obtain and inspect actual CI artifacts, fix any
+failures and audit the pinned formal proof path.
+
+## Cycle 098 — formal proof dependency integrity audit (R06 / R21 / R26)
+
+Stack on provisional #681 head e555871f362e1955f76775e77a4133db12247137.
+Read-only content-addressed recipe graph audit, iterative transitive
+traversal, profile/goal/recipe identity validation, dependency index
+comparison, quarantine propagation and scoped historical affected-root
+queries. Clean roots freshly replay through native TheoremMemory;
+checker unavailability, resource denial, structural errors and
+quarantine are distinct from successful replay and never refutation.
+Shared cooperative budget, canonical report digest, no database repair
+or blanket integrity guarantee. Simulated storage controls and
+conditional actual Lean/Mathlib composition/quarantine tests registered.
+Initial inspection: #681 integrated workflow 46717907185 queued.
+No local test or kernel execution claim. R06/R21/R26 remain partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No merge or main modification. Next independent certificate reproduction
+and evidence packet verification.
+
+## Cycle 099 — portable dynamics certificate reproduction (R06 / R19 / R21)
+
+Stack on provisional #682 head b59c07573911570fcb8264739bddb6bc97daab89.
+Extends existing portable theorem recipes with typed job/certificate
+binding, canonical digest, standalone native exact replay, optional
+fresh source kernel export and dependency closure validation. Reproduce
+regenerates native proof identity in one empty store and imports/replays
+the closure in a second empty store, with fresh dependency audit.
+Exact JSON roundtrip, rehashed semantic tamper, missing checker,
+incomplete/reordered closures and unrelated valid proof substitution
+controls registered. Same implementation and pinned backend; separate
+stores are not independent external reproduction. Offline packets
+cannot learn later source quarantine. No analytic kernel theorem
+or general formal refinement. Initial #682 integrated and Mathlib
+workflows queued. No local execution or successful reproduction claim.
+R06/R19/R21 remain partial; R18 remains blocked; 17 partial, 2 blocked,
+8 unassessed, 0 accepted; README 10/27 unchanged. No merge or main
+mutation. Next preregistered bounded autonomous mathematical evaluation
+with matched baselines, negative results and cost accounting.
+
+## Cycle 100 — bounded autonomous dynamics evaluation (R16 / R17 / R24)
+
+Stack on provisional #683 head f267fe3c006ebef89dea040f75b1aed8d8488061.
+Five frozen public developer fixtures, three arms (root-only static,
+autonomous promotion, privileged manually seeded static reference),
+100 outer dispatches each: 1500 planned dispatches, shared per-dispatch
+work caps, zero checker allowance. Seven predeclared target slots per
+arm. Portable exact reproduction and developer arithmetic oracle
+gate target hits; fresh dependency replay, unresolved and negative
+outcome accounting, separate cooperative search/replay charges.
+Exact-head CI artifact with canonical protocol/results digests.
+No measured outcomes claimed, held-out evaluation, independent
+preregistration, hard resource bound or isolated causal comparison.
+Seeded input preparation not charged and information differs.
+Initial #683 eleven workflows queued, including integrated and Mathlib.
+R16/R17/R24 remain partial; R15/R18 blocked; 17 partial, 2 blocked,
+8 unassessed, 0 accepted; README 10/27 unchanged. No merge or main
+mutation. Next failure-directed diagnosis and research improvement;
+observed failures must be distinguished from designed negative controls.
+
+## Cycle 101 — failure-directed bounded dynamics research (R17 / R23 / R24 / R25)
+
+Stack on provisional #684 head b4ea7499a25601215650f1b775ff956897463a3e.
+Initial evaluation run 46719806608 queued, artifact listing empty;
+no observed failure or measured improvement available. Adds fixed
+protocol/report validation, portable exact candidate rechecks and
+developer arithmetic oracle, typed dependency origin reconstruction,
+negative-control and inconsistency review, at most one fresh retry
+per unresolved autonomous case. Resource-denial clue doubles work
+cap, capacity clue doubles roster cap, otherwise doubles dispatches.
+Mathematical targets and rate/power rosters unchanged. Fresh
+rechecks gate reported gains; lost targets and costs retained.
+Historical counts not independently attested; changed-budget gains
+not causal superiority. Synthetic policy tests and CI outputs
+registered, no execution claim or external validation.
+R17/R23/R24/R25 remain partial; 17 partial, 2 blocked, 8 unassessed,
+0 accepted; README 10/27 unchanged. No merge or main mutation.
+Next evidence-based roadmap reassessment with acceptance gates.
+
+## Cycle 102 — evidence-based roadmap reassessment
+
+Stack on provisional #685 head 981a2d5053377f67a3f56cffba6dcc5b3b65c734.
+Inspected source and regression material for R01–03/R07–11, recorded
+eight partial classifications; 25 partial, 2 blocked, 0 unassessed,
+0 accepted. All 27 classified; 182 registered source entries, not
+verified results. README 10/27 unchanged. Existing acceptance criteria,
+historical baseline and prior blockers preserved. #685 selected workflow
+page: eleven queued, no passed or failed outcomes. Read-only gap report,
+digest, regression controls and CI artifact registered. No execution
+claim, automatic promotion, external validation, merge or main mutation.
+Completes provisional Ω-097–102 infrastructure sequence. Next Ω-103:
+exact-head verification triage and stack compatibility fixes, prioritizing
+reproducible failures over additional speculative capability expansion.
+
+## Cycle 103 — stack compatibility and verification triage
+
+Stack on provisional #686 head 3dd29735653ec03f0a579802f12c3721a7cd418f.
+Initial workflow page: one general reproducibility success, ten queued;
+integrated/evaluation/acceptance pending. Local checkout DNS blocked.
+Source inspection fixes terminal candidate verification before agenda
+insertion and target scoring only through freshly replayed root paths.
+Adds two regression controls and exact-head polynomial workflow checkout
+with shared dependency triggers. No executed regression or kernel claim.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-104: further compatibility triage
+and exact-head regression evidence, prioritizing actual workflow outcomes.
+
+## Cycle 104 — focused proof replay compatibility
+
+Stack on provisional #687 head 4a4895a40259e2fab0d4e4323d40c444248a2e9a.
+All 13 observed workflows queued. Local full checkout DNS blocked.
+Preserve portable source/receiving audit budget deferral with a shared
+fail-closed status gate. Four isolated gate tests executed on Python
+3.13.5, all passed; source/test blob hashes matched committed files.
+Two additional portable control-flow tests registered, unexecuted.
+Focused exact-head pinned Mathlib workflow isolates eleven native
+dynamics/dependency suites and preserves failure logs. No full-stack
+or kernel success claimed; 25 partial, 2 blocked, 0 accepted;
+README 10/27 unchanged. No merge or main modification. Next Ω-105:
+investigate focused regression outcomes and verify proof receipts,
+prioritizing observed failures and reproducible source compatibility.
+
+## Cycle 105 — fail-closed focused proof regression receipts
+
+Stack on provisional #688 head 57cf7c9d133713ac488385c99e2e9630802227e9.
+All 13 observed workflows queued; focused replay 46722965092 has
+no artifacts. Local checkout DNS blocked. Source inspection found
+skip-blind focused suite success. Require 13 named actual kernel
+tests across eleven suites to pass exactly once; nonpassing, empty
+or duplicate runs block the gate. JSON suite receipts and logs
+preserved. Six isolated tests passed on Python 3.13.5 with matching
+committed blob identities; two synthetic CLI controls verified
+skip and pass exits. No actual native/kernel execution claimed.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-106: exact-head regression
+evidence triage, prioritize actual native failures and proof replay.
+
+## Cycle 106 — exact polynomial oracle regression
+
+Stack on provisional #689 head 7a181d61bad70bb14b92da6b9b2e5b4ffe94b46e.
+All 13 observed workflows queued, focused replay 46723724785 no artifacts.
+Local checkout DNS blocked. Extract independent polynomial oracle and
+reject malformed dimensions, canonical encoding, bridge/closure shape
+and invalid operator order. Eight isolated exact arithmetic tests
+passed on Python 3.13.5 with matching committed blob hashes; seven
+native identity kinds exercised by hand-built fixtures. Integrated
+audit and evaluation use the new oracle; integration not executed.
+No native discovery or Lean success, external validation, acceptance
+promotion or merge. 25 partial, 2 blocked, 0 accepted; README 10/27.
+Next Ω-107: native arithmetic and discovery regression, or actual
+focused CI failure triage when evidence is available.
+
+## Cycle 107 — native dynamics arithmetic regression
+
+Stack on provisional #690 head 9b191cdb5175a64c4c4a417760a9e9790458c9ad.
+All 12 observed workflows queued; focused replay 46724591848 no artifacts.
+Local full checkout DNS blocked. Eight tests executed successfully on
+Python 3.13.5 using 26 source-extracted native and oracle functions,
+compared with fetched snippets by length and FNV-1a checksum, with
+no-op resource accounting. Generated invariants and differential
+operators checked by separate polynomial arithmetic. Committed test
+blob matches local file; full-module CI registered but unexecuted.
+No native persistence, end-to-end discovery, Lean, or external
+validation claim. 25 partial, 2 blocked, 0 accepted; README 10/27.
+No merge or main mutation. Next Ω-108: native persistent discovery
+and budget regression or focused CI failure triage when available.
+
+## Cycle 108 — persistent differential discovery and resource regression
+
+Stack on provisional #691 head 2e988a565cd7a87c310d5b243a3c180fe63c4fc6.
+Seven returned parent workflows queued; local full checkout DNS blocked.
+Six isolated SQLite tests passed on Python 3.13.5, with the complete
+differential engine, resource accounting and independent oracle matching
+repository blob hashes. Extracted supporting polynomial helpers and
+minimal database/exception/kernel-interface harness; no full theorem
+memory or kernel execution. 217 insufficient allowances tested across
+four oscillator steps, preserving exact checkpoint bytes/checksum.
+Exact sufficient allowances reproduced uninterrupted state; nested
+budget denial, transaction abort/retry, checksum and rehashed false
+certificate rejection, interleaved projects and restart tested.
+D²+1 and D⁴ generated and oracle checked. No hard runtime bound,
+power-loss or multi-writer guarantee. Complete-module CI registered.
+25 partial, 2 blocked, 0 accepted; README 10/27 unchanged.
+No merge or main mutation. Next Ω-109: persistent invariant discovery
+and transactional candidate stream regression or observed CI triage.

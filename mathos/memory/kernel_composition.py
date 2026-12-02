@@ -157,6 +157,10 @@ def dependencies(recipe):
         from mathos.memory.kernel_heyting_logic import abstract_goal
         abstract_goal(recipe["name"])
         ids=[]
+    elif rule=="ordered_conjunction" and set(recipe)=={"kind","rule","arguments"}:
+        ids=recipe["arguments"]
+        if type(ids) is not list or not ids:
+            raise ValueError("nonempty ordered conjunction required")
     elif rule=="construct" and set(recipe)=={"kind","rule","constructor","arguments"}:
         c=recipe["constructor"]
         args=recipe["arguments"]
@@ -332,6 +336,9 @@ def _proof(graph,recipe,names,bodies):
     if rule=="heyting_abstract":
         from mathos.memory.kernel_heyting_logic import abstract_proof
         return abstract_proof(graph,recipe["name"])
+    if rule=="ordered_conjunction":
+        from mathos.research.composed_operator_trace import bundle_proof
+        return bundle_proof(graph,recipe["arguments"],names,bodies)
     if rule=="construct":
         return "exact "+CONSTRUCTORS[recipe["constructor"]][0]+"".join(" "+names[rid] for rid in recipe["arguments"])
     if rule=="transitivity":

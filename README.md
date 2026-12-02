@@ -1756,6 +1756,8 @@ MathOS/
 
 These are development and evaluation goals, not evidence of completed validation. Existing partial implementations retain their documented scope.
 
+See the [versioned roadmap acceptance register](docs/portfolio/ROADMAP_ACCEPTANCE.v1.json) for explicit closure criteria, scoped source evidence and observed integration blockers. Run `python -m mathos.research.roadmap_acceptance` for an offline structural consistency audit; `--require-complete` checks recorded closure fields, not independent scientific validation or release authorization.
+
 - [x] Add opt-in symbolic Boolean/GF(2) research without fixed numerical problem-size ceilings
 - [x] Add resumable conjecture enumeration and arbitrary-length certified CNF transformation chains
 - [x] Check generalized Lean chain and gate lemmas

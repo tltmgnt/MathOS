@@ -1,0 +1,84 @@
+name: Focused dynamics proof replay
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/**'
+      - 'mathos/memory/**'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_*dynamics*.py'
+      - 'tests/test_*invariant*.py'
+      - 'tests/test_lyapunov_synthesis.py'
+      - 'tests/test_nonlinear_stability.py'
+      - 'tests/test_differential_relations.py'
+      - 'tests/test_polynomial_bridge_discovery.py'
+      - 'tests/test_observable_closure.py'
+      - 'tests/test_autonomous_theory.py'
+      - 'tests/test_proof_dependency_audit.py'
+      - 'tests/test_replay_audit_status.py'
+      - 'tests/test_proof_regression_receipts.py'
+      - 'scripts/install_mathlib_leantar.sh'
+      - '.github/workflows/dynamics-proof-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare evidence directory
+        run: |
+          mkdir -p dynamics-proof-evidence
+          git rev-parse HEAD > dynamics-proof-evidence/source-sha.txt
+          python --version > dynamics-proof-evidence/python.txt
+      - name: Isolated proof audit status controls
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_replay_audit_status.py' -v 2>&1 | tee dynamics-proof-evidence/status.log
+      - name: Test strict regression receipt gate
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_proof_regression_receipts.py' -v 2>&1 | tee dynamics-proof-evidence/receipt-controls.log
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install verified Mathlib archive tool
+        run: bash scripts/install_mathlib_leantar.sh
+      - name: Prepare exact Mathlib checkout and cached dependencies
+        run: |
+          git clone --depth 1 --branch v4.14.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84"
+          git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD > dynamics-proof-evidence/mathlib-sha.txt
+          cd "$RUNNER_TEMP/mathlib4"
+          lake exe cache get
+          echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Focused native dynamics and dependency proof tests
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: |
+          set -o pipefail
+          test -d "$MATHOS_MATHLIB_ROOT"
+          suites=(polynomial_conservation polynomial_bridge_discovery observable_closure continuous_invariants differential_relations lyapunov_synthesis nonlinear_stability unified_dynamics autonomous_theory proof_dependency_audit portable_dynamics)
+          failed=0
+          for suite in "${suites[@]}"; do
+            if ! python -m mathos.research.proof_regression_receipts --suite "$suite" --output "dynamics-proof-evidence/${suite}.json" 2>&1 | tee "dynamics-proof-evidence/${suite}.log"; then
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Preserve diagnostic logs even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-dynamics-proof-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dynamics-proof-evidence/
+          if-no-files-found: error
