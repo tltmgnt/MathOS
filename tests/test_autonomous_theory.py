@@ -50,7 +50,9 @@ class AutonomousTheoryTests(unittest.TestCase):
                 self.assertEqual(a.step(work_cap=0)["result"]["status"],"deferred")
                 self.assertEqual(a.snapshot(),before)
                 # Native discovery commits before the promotion lane runs.
-                a.step(work_cap=100000)
+                event=a.step(work_cap=100000)
+                self.assertEqual(event["result"]["version"],"unified-dynamics-event/v1")
+                self.assertEqual(event["result"]["status"],event["result"]["result"]["status"])
                 before=a.snapshot()
                 self.assertEqual(before["derived_jobs"],0)
             finally:

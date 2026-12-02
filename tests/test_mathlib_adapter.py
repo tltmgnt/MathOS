@@ -73,6 +73,16 @@ class MathlibTests(unittest.TestCase):
         arithmetic = _source(goal, None, "normalize_numbers")
         self.assertIn("set_option linter.unusedTactic false in", arithmetic)
         self.assertIn("#print axioms MathOSUMIR.checked", arithmetic)
+        # Operator identities can quantify unused coordinates; only the
+        # generated declaration gets the scoped style-linter exceptions.
+        ring = _source(contract(commutative_goal("Rat"))["goal"], None, "ring")
+        self.assertIn("set_option linter.unusedVariables false in", ring)
+        self.assertIn("set_option warningAsError true", ring)
+        self.assertIn("#print axioms MathOSUMIR.checked", ring)
+        linear = _source(contract(commutative_goal("Rat"))["goal"], None, "linear_arithmetic")
+        self.assertIn("norm_num at * <;> linarith", linear)
+        self.assertIn("set_option warningAsError true", linear)
+        self.assertIn("#print axioms MathOSUMIR.checked", linear)
 
     def test_unavailable_is_not_refutation(self):
         with tempfile.TemporaryDirectory() as path:
