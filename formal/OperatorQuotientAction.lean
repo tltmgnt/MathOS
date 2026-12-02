@@ -45,19 +45,20 @@ theorem sup_eq_top_of_words (T : I → M →ₗ[K] M) (A S : Submodule K M)
   obtain ⟨w, rfl⟩ := hy
   obtain ⟨a, ha, r, hr, he⟩ := word_decomposition T A S x origin stable border w
   rw [he]
-  exact (A ⊔ S).add_mem (le_sup_left ha) (le_sup_right hr)
+  exact Submodule.mem_sup.mpr ⟨a, ha, r, hr, rfl⟩
 
 /-- A sound relation space and an independent normal-form space
 whose sum spans the ambient module identify the exact kernel. -/
 theorem kernel_eq_of_sup (f : M →ₗ[K] N) (A S : Submodule K M)
-    (sound : A ≤ f.ker) (spans : A ⊔ S = ⊤)
-    (independent : ∀ r ∈ S, f r = 0 → r = 0) : f.ker = A := by
+    (sound : A ≤ LinearMap.ker f) (spans : A ⊔ S = ⊤)
+    (independent : ∀ r ∈ S, f r = 0 → r = 0) : LinearMap.ker f = A := by
   apply le_antisymm _ sound
   intro y hy
   have hsup : y ∈ A ⊔ S := by rw [spans]; trivial
   obtain ⟨a, ha, r, hr, he⟩ := Submodule.mem_sup.mp hsup
-  have hfa : f a = 0 := sound ha
-  have hfy : f y = 0 := hy
+  have hsound : ∀ ⦃z : M⦄, z ∈ A → z ∈ LinearMap.ker f := sound
+  have hfa : f a = 0 := LinearMap.mem_ker.mp (hsound ha)
+  have hfy : f y = 0 := LinearMap.mem_ker.mp hy
   have hfr : f r = 0 := by
     rw [← he, map_add, hfa, zero_add] at hfy
     exact hfy

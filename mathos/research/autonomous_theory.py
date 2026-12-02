@@ -298,7 +298,10 @@ class AutonomousTheory:
                     gate=self._gate(jid,work_cap,check_cap)
                     if gate["status"] in ("root","premise_checked"):
                         j,_=self._job(jid)
-                        result=self._agenda(j).step(work_cap=work_cap,check_cap=check_cap)
+                        native=self._agenda(j).step(work_cap=work_cap,check_cap=check_cap)
+                        # Preserve the nested agenda receipt and expose its actual
+                        # status consistently with promotion and blocked lanes.
+                        result={**native,"status":native["result"]["status"]}
                     else:
                         result={"status":"dependency_blocked","premise":gate}
                 else:
