@@ -544,3 +544,61 @@ proposals. The aggregate benchmark now requires 59 tests across ten
 suites, plus 18 repeated planning trials. Actual model invocation,
 backend code generation, multi-file successor transitions and independent
 native acceptance remain outstanding.
+
+## ATGA-R 14 — review-bound multi-file remediation handoff
+
+The feature-cycle bridge connects either a deterministic workspace feature
+execution or the selected model-asset comparison to an exact Git successor
+and the existing acceptance/replanning machinery. The two source checkouts
+must be clean; retain the original reviewed baseline separately.
+
+Supply the independently retained execution report digest and approved
+campaign digest, the corresponding exact campaign and report, and (for a
+model comparison) the original submissions via --submissions. The bridge
+reconstructs the campaign and candidate from the baseline, checks the
+reported passing gate outcomes, and independently recomputes model
+candidate ranking. It does not rerun historical execution or attest
+runner provenance. The previous report digest must come from a trusted
+external record, not from the candidate itself.
+
+A maintainer must independently review and apply the candidate outside
+the bridge. The successor must be a single-parent commit directly after
+the original baseline, with exactly the four candidate paths changed.
+Modified files preserve their mode, additions must be regular nonexecutable
+files, and all committed and working-tree bytes must match. Unrelated
+changes, missing paths and stale or revoked review evidence are rejected.
+No source modification is performed by this bridge.
+
+With freshly authenticated workspace acceptance on that successor:
+```sh
+python -m mathos.research.atga_feature_cycle /path/to/reviewed-tru /path/to/baseline /path/to/successor /private/artifacts /private/receipts.json /private/trust.json /private/feature-execution.json /private/feature-campaign.json --report-sha256 RETAINED_REPORT_DIGEST --approve-sha256 REVIEWED_CAMPAIGN_DIGEST > /private/feature-handoff.json
+```
+
+The handoff includes the exact new acceptance replan and next actionable
+frontier. For a unified target with only workspace reviewed, the expected
+frontier is notation, voice and privacy. Privacy requires actual independent
+review, not an automatically generated patch. The candidate itself does not
+establish that the workspace acceptance criteria have been satisfied.
+
+To resume an existing bounded single-literal campaign, prepare the exact
+next campaign against the handoff's replan digest, independently review
+its scripts and source manifest, and add the options
+--next-campaign /private/next-campaign.json
+--next-approve-sha256 REVIEWED_NEXT_DIGEST
+--handoff-sha256 RETAINED_HANDOFF_DIGEST
+--allow-experimental-run to the command above. This reruns the handoff
+checks and calls the existing isolated cycle step, not a live patch
+application. The report embeds the next round checkpoint, which can be
+used with the single-file cycle's existing resume mechanism. The next
+campaign remains restricted to that executor's source path and literal
+replacement contract. No notation or voice feature generator has been
+implemented by this handoff, and no arbitrary model code is executed.
+
+Eight regression methods exercise exact successor paths, content and
+mode, authenticated review and revocation, tampered reports, model
+selection reproduction, next campaign approval, and a real pinned
+feature-to-replan fixture. Fixture application and receipts are synthetic
+and do not constitute actual interface acceptance. The aggregate benchmark
+now requires 67 tests across eleven suites and 18 planning trials.
+The latest CI results must be reviewed independently. No auto-commit,
+operational release or production execution is authorized; HOLD remains.
