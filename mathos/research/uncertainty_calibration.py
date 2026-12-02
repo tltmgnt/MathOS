@@ -202,7 +202,7 @@ def pilot():
         ("commute",["eq",3,4],[],None),
         ("unit",["eq",0,6],[],None),
         ("square",["eq",0,5],[],[2]),
-        ("increase",["le",3,0],[],[0]),
+        ("increase",["le",5,0],[],[2]),
         ("guarded",["eq",0,5],[["le",2,0]],[2]),
         ("unknown",["le",0,5],[],None),
     ):
