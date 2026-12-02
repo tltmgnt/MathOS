@@ -124,3 +124,69 @@ production containment and acceptance policy, actual feature-specific
 verifiers, persistent revocable evidence, recursive gate closure and
 maintainer-approved application of patches. No automated production
 execution is authorized while upstream remains HOLD.
+
+## ATGA-R 06 and partial 07 — governed acceptance and recursive replanning
+
+The new atga_acceptance module recomputes exact TGA routes and cost-aware
+task frontiers after accepting scoped reviewer statements. It never consumes
+a passing repair report as sufficient evidence for feature acceptance.
+This is review-authenticated closure relative to the authored engineering
+model, not independent measurement. All real gates remain open until actual
+evidence is supplied. No operational review credentials are provisioned.
+
+Inputs must be kept outside the clean candidate Git checkout. Review the
+exact commit and tree (git rev-parse HEAD and git rev-parse HEAD^{tree}).
+Each statement has exactly these fields:
+- schema: "mathos.atga-review/1"
+- subject: {"commit": exact commit SHA, "tree": exact tree SHA}
+- gate: a known interface gate
+- decision: "accept"
+- criteria: map of each required criterion identifier (see CRITERIA in
+  atga_acceptance.py) to a nonempty list of relative evidence artifact paths
+- artifacts: map of those paths to exact SHA-256 byte digests
+
+Each receipt has statement and signatures. The latter maps technical and
+independent to HMAC-SHA-256 authentication codes computed with ac.mac
+(statement, role, configured reviewer ID, private key bytes). Both roles
+must inspect actual criterion evidence and independently agree on the exact
+statement before authenticating it. A symmetric MAC authenticates possession
+of a secret, not independence, authorship of tests, nonrepudiation or truth.
+The verifier can forge a MAC if it has the keys. Use independently reviewed
+public-key provenance in a production replacement.
+
+An independently controlled local trust JSON contains schema
+"mathos.atga-trust/1", reviewers (technical and independent, each with
+distinct id and distinct 32-byte random key encoded as 64 hex characters),
+and revoked (list of statement SHA-256 digests). Never commit or transmit
+these secrets in evidence or reports. Store trust with restrictive filesystem
+permissions (0600) in a trusted private directory. The CLI checks private
+mode and paths outside the candidate, but the operator is responsible for
+key custody and the integrity and freshness of the trust policy. Revocation
+is an external trusted input, not an append-only authenticated ledger.
+Use ex.fingerprint(statement) to identify a revoked statement.
+
+Run with the receipts JSON array (initially empty) and private artifact and
+trust paths:
+```sh
+python -m mathos.research.atga_acceptance /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json > /private/replan.json
+python -m mathos.research.atga_acceptance /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json --verify /private/replan.json
+```
+
+All criterion artifacts are hash-checked, and reviewed gate source paths
+must be regular committed files. Every accepted descendant requires accepted
+scheduling prerequisites. Revoking a prerequisite reopens its descendants;
+a changed release invalidates old receipts (remove stale receipts and obtain
+fresh reviews). Missing, forged, dirty or stale evidence cannot establish
+closure. Recompute after each reviewed receipt batch; exact TGA replay,
+independent impact check and ranking produce the next actionable frontier.
+The report distinguishes review-accepted gates from independently measured
+gates (always zero in this module); release remains HOLD even when all
+modeled targets have review statements. No production execution or
+deployment authorization is produced.
+
+The existing candidate executor still accepts only its baseline planning
+schema and root frontier. This module produces a new advisory replan schema,
+not automatic execution permission for newly ready gates. Bridging
+review-bound replans into new independently approved campaigns and executing
+a complete bounded remediation cycle are remaining work. Tests use
+synthetic reviews, not evidence of actual interface functionality.
