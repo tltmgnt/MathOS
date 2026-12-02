@@ -1,0 +1,49 @@
+name: OpenAI SDK compatibility
+on:
+  pull_request:
+    paths:
+      - 'requirements.txt'
+      - 'mathos/ai_engine.py'
+      - 'tools/mra_x_gap_agent.py'
+      - 'tools/mra_x_topology.py'
+      - 'tests/test_openai_sdk.py'
+      - '.github/workflows/openai-sdk.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'requirements.txt'
+      - 'mathos/ai_engine.py'
+      - 'tools/mra_x_gap_agent.py'
+      - 'tools/mra_x_topology.py'
+      - 'tests/test_openai_sdk.py'
+      - '.github/workflows/openai-sdk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.10', '3.11']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install declared SDK and check resolved dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -c "import openai; print(openai.__version__)"
+      - name: Exercise real SDK serialization and mock HTTP transport
+        env:
+          MATHOS_REQUIRE_OPENAI_SDK: '1'
+        run: python -m unittest discover -s tests -p 'test_openai_sdk.py' -v
+      - name: Replay existing reasoning-core regression
+        run: python -m unittest discover -s tests -p 'test_mathos_core.py' -v
+      - name: Record resolved environment
+        run: python -m pip freeze
