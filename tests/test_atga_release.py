@@ -1,0 +1,110 @@
+import copy
+import unittest
+from unittest.mock import patch
+
+from mathos.research import atga_release as rel
+from mathos.research import atga_benchmark as bench
+from mathos.research import atga_execute as ex
+from mathos.research import atga_repair as planner
+from mathos.research import interface_gaps as gaps
+
+SUBJECT = {"commit": "a" * 40, "tree": "b" * 40}
+
+
+def packet():
+    rows = [{"suite": k, "expected": n, "executed": n, "failures": 0,
+             "errors": 0, "skipped": 0, "expected_failures": 0,
+             "unexpected_successes": 0, "elapsed_ms": 1, "status": "PASS"}
+            for k, n in bench.SUITES.items()]
+    routes = [{"target": k, "status": "PASS", "reproduced": True,
+               "repetitions": bench.REPETITIONS, "elapsed_ms": [1] * bench.REPETITIONS,
+               "plan_digest": "c" * 64} for k in gaps.TARGETS]
+    b = {"schema": "mathos.atga-benchmark/1", "subject": SUBJECT,
+         "tru_commit": planner.TRU_COMMIT, "module_pins": ex.PINS,
+         "sandbox_probe_passed": True, "status": "PASS", "release_disposition": "HOLD",
+         "execution_authorized": False, "real_interface_gates_verified": 0,
+         "expected_tests": sum(bench.SUITES.values()), "executed_tests": sum(bench.SUITES.values()),
+         "suites": rows, "routes": routes}
+    return {"body": b, "digest": ex.fingerprint(b)}
+
+
+def ci(kind, run_id=1):
+    path, names = rel.WORKFLOWS[kind]
+    run = {"id": run_id, "run_attempt": 2, "head_sha": SUBJECT["commit"],
+           "head_branch": "main", "event": "push", "repository": {"full_name": rel.REPO},
+           "head_repository": {"full_name": rel.REPO}, "path": path,
+           "status": "completed", "conclusion": "success"}
+    jobs = [{"id": i + 10, "run_id": run_id, "run_attempt": 2,
+             "head_sha": SUBJECT["commit"], "name": name, "status": "completed",
+             "conclusion": "success", "steps": [{"status": "completed", "conclusion": "success"}]}
+            for i, name in enumerate(sorted(names))]
+    return run, {"jobs": jobs, "total_count": len(jobs)}
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_benchmark_consistency_and_external_digest(self):
+        value = packet()
+        self.assertEqual(rel.check_benchmark(value, SUBJECT, value["digest"])["tests"], 37)
+        with self.assertRaises(ValueError):
+            rel.check_benchmark(value, SUBJECT, "0" * 64)
+        value["body"]["suites"][0]["skipped"] = 1
+        value["digest"] = ex.fingerprint(value["body"])
+        with self.assertRaises(ValueError):
+            rel.check_benchmark(value, SUBJECT, value["digest"])
+
+    def test_exact_main_and_attempt(self):
+        run, jobs = ci("execution")
+        self.assertEqual(rel.check_run(run, jobs, SUBJECT, "execution", 1)["attempt"], 2)
+        for key, bad in (("event", "pull_request"), ("head_sha", "0" * 40),
+                         ("head_branch", "feature"), ("conclusion", "failure"),
+                         ("path", ".github/workflows/other.yml")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                rel.check_run(dict(run, **{key: bad}), jobs, SUBJECT, "execution", 1)
+        jobs["jobs"][0]["run_attempt"] = 1
+        with self.assertRaises(ValueError):
+            rel.check_run(run, jobs, SUBJECT, "execution", 1)
+
+    def test_missing_and_failed_job(self):
+        run, jobs = ci("execution")
+        short = {"jobs": jobs["jobs"][:1], "total_count": 1}
+        with self.assertRaises(ValueError):
+            rel.check_run(run, short, SUBJECT, "execution", 1)
+        jobs["jobs"][0]["conclusion"] = "skipped"
+        with self.assertRaises(ValueError):
+            rel.check_run(run, jobs, SUBJECT, "execution", 1)
+
+    def test_offline_no_network_and_hold(self):
+        with patch.object(rel.ac, "subject", return_value=SUBJECT), patch.object(rel, "get_json") as get:
+            b = rel.audit("fixture")["body"]
+        get.assert_not_called()
+        self.assertEqual(len(b["engineering_open"]), 5)
+        self.assertEqual(b["release_disposition"], "HOLD")
+
+    def test_all_engineering_observations_still_hold(self):
+        value = packet()
+        ids = dict(zip(rel.WORKFLOWS, (1, 2, 3)))
+        payloads = {}
+        prefix = "/repos/" + rel.REPO
+        payloads[prefix + "/git/ref/heads/main"] = {"object": {"sha": SUBJECT["commit"]}}
+        payloads[prefix + "/git/commits/" + SUBJECT["commit"]] = {
+            "sha": SUBJECT["commit"], "tree": {"sha": SUBJECT["tree"]}}
+        for kind, run_id in ids.items():
+            run, jobs = ci(kind, run_id)
+            path = prefix + "/actions/runs/" + str(run_id)
+            payloads[path] = run
+            payloads[path + "/attempts/2/jobs?per_page=100"] = jobs
+        with patch.object(rel.ac, "subject", return_value=SUBJECT), patch.object(rel, "get_json", side_effect=payloads.__getitem__):
+            body = rel.audit("fixture", value, value["digest"], ids, allow_live=True)["body"]
+        self.assertEqual(body["engineering_open"], [])
+        self.assertEqual(set(body["external_open"]), set(rel.EXTERNAL))
+        self.assertFalse(body["execution_authorized"])
+        self.assertFalse(body["publication_authorized"])
+        self.assertEqual(body["release_disposition"], "HOLD")
+
+    def test_no_arbitrary_destination(self):
+        with self.assertRaises(ValueError):
+            rel.get_json("/repos/other/project/actions/runs/1")
+
+
+if __name__ == "__main__":
+    unittest.main()
