@@ -76,6 +76,8 @@ class PersistentOperatorReduction:
         pending = _decode(state["pending"], self.dimension)
         remainder = _decode(state["remainder"], self.dimension)
         quotients = [_decode(q, self.dimension) for q in state["quotients"]]
+        from mathos.research.operator_refinement import verify_transition
+        before = (dict(pending), [dict(q) for q in quotients], dict(remainder))
         charge_work(1)
         lead = max(pending, key=_key)
         coefficient = pending[lead]
@@ -89,6 +91,13 @@ class PersistentOperatorReduction:
                 break
         else:
             remainder[lead] = pending.pop(lead)
+        from mathos.research.operator_trace import leading_rank
+        source = _decode(self.operator, self.dimension)
+        degree = max((sum(m) for m in source), default=0)
+        if (not verify_transition(basis, before, (pending, quotients, remainder))
+                or leading_rank(pending, self.dimension, degree) >=
+                    leading_rank(before[0], self.dimension, degree)):
+            raise ValueError("invalid ranked executable reduction transition")
         # No partial mutation of a persisted state on allowance denial.
         state.update(pending=_encode(pending), remainder=_encode(remainder),
                      quotients=[_encode(q) for q in quotients], steps=state["steps"]+1)
