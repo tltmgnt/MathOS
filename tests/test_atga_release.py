@@ -45,7 +45,7 @@ def ci(kind, run_id=1):
 class ReleaseTests(unittest.TestCase):
     def test_benchmark_consistency_and_external_digest(self):
         value = packet()
-        self.assertEqual(rel.check_benchmark(value, SUBJECT, value["digest"])["tests"], 47)
+        self.assertEqual(rel.check_benchmark(value, SUBJECT, value["digest"])["tests"], 53)
         with self.assertRaises(ValueError):
             rel.check_benchmark(value, SUBJECT, "0" * 64)
         value["body"]["suites"][0]["skipped"] = 1
