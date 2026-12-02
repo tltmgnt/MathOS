@@ -26,8 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest discover -s tests -p test_atga_execute.py -v
-      - run: python -m unittest discover -s tests -p test_atga_cycle.py -v
+      - name: Offline executor tests
+        run: python -m unittest discover -s tests -p test_atga_execute.py -v
+      - name: Offline cycle tests
+        run: python -m unittest discover -s tests -p test_atga_cycle.py -v
   sandbox-fixture:
     runs-on: ubuntu-26.04
     steps:
@@ -44,10 +46,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bubblewrap
           dpkg-query -W bubblewrap
-      - run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_execute.py -v
+      - name: Real isolation fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_execute.py -v
         env:
           ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
 
-      - run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_cycle.py -v
+      - name: Real recursive fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_cycle.py -v
         env:
           ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
