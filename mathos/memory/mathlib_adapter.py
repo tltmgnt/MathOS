@@ -40,7 +40,8 @@ MATHLIB_CONSTANTS = INIT_CONSTANTS | frozenset({
 MATHLIB_STRATEGIES = {**STRATEGIES,
     "ring": "intros; ring",
     "rational_ring": "intros; norm_num <;> ring",
-    "linear_arithmetic": "intros; linarith",
+    # UMIR emits explicit numeric casts; normalize them before linarith.
+    "linear_arithmetic": "intros; norm_num at * <;> linarith",
     "nonlinear_arithmetic": "intros; nlinarith",
     "normalize_numbers": "intros; norm_num",
     "closed_numeric_refutation": "norm_num",
@@ -119,7 +120,8 @@ def _source(goal, proof_term, strategy):
         if type(strategy) is not str or strategy not in MATHLIB_STRATEGIES:
             raise ValueError("unknown reviewed Mathlib strategy")
         proof = "by\n  " + MATHLIB_STRATEGIES[strategy]
-        if strategy in ("normalize_numbers", "closed_numeric_refutation", "rational_ring", "signed_sum_induction"):
+        if strategy in ("normalize_numbers", "closed_numeric_refutation", "rational_ring",
+                        "signed_sum_induction", "linear_arithmetic"):
             return _generated_source(goal, proof)
         if strategy == "ring" and _normalize_real_zero(goal) != goal:
             return _generated_source(goal, proof)
