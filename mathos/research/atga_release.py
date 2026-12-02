@@ -4,7 +4,6 @@ Live GitHub metadata is a scoped transport observation, not runner attestation.
 Independent review artifacts must be obtained outside this program.
 """
 import argparse
-import hashlib
 import http.client
 import json
 from pathlib import Path
@@ -22,6 +21,13 @@ WORKFLOWS = {
     "integration": (".github/workflows/atga-repair.yml", {"offline-planner"}),
     "execution": (".github/workflows/atga-execution.yml", {"offline", "sandbox-fixture"}),
     "benchmark": (".github/workflows/atga-benchmark.yml", {"benchmark"}),
+}
+REQUIRED_STEPS = {
+    "offline-planner": {"Interface gap tests", "Pinned planner tests", "Plan replay",
+                        "Review acceptance tests", "Dashboard tests", "Dashboard export and syntax"},
+    "offline": {"Offline executor tests", "Offline cycle tests"},
+    "sandbox-fixture": {"Real isolation fixture", "Real recursive fixture"},
+    "benchmark": {"Benchmark harness tests", "Release audit tests", "Required benchmark"},
 }
 EXTERNAL = {
     "runner_provenance": "Independent runner and artifact provenance, aggregate containment and hostile workload review",
@@ -125,6 +131,10 @@ def check_run(run, jobs, subject, kind, run_id):
                 step.get("status") != "completed" or step.get("conclusion") not in ("success", "skipped")
                 for step in steps)):
             raise ValueError("Incomplete job steps")
+        for name in REQUIRED_STEPS[row["name"]]:
+            matches = [s for s in steps if s.get("name") == name]
+            if len(matches) != 1 or matches[0]["conclusion"] != "success":
+                raise ValueError("Mandatory step missing, skipped or unsuccessful")
     return {"workflow": kind, "run_id": run_id, "attempt": run["run_attempt"],
             "jobs": sorted(row["name"] for row in rows), "status": "metadata-success"}
 
