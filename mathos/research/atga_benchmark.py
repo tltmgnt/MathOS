@@ -28,6 +28,7 @@ SUITES = {
     "test_atga_feature_execute.py": 6,
     "test_atga_model_candidates.py": 6,
     "test_atga_feature_cycle.py": 8,
+    "test_atga_native_browser.py": 4,
 }
 REPETITIONS = 3
 SCOPE = "Synthetic engineering fixtures and actual pinned planning/isolation; no live feature repair or production acceptance"
