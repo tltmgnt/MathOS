@@ -8,6 +8,18 @@ on:
       - 'tests/test_invariant_transport.py'
       - 'mathos/research/invariant_agenda.py'
       - 'tests/test_invariant_agenda.py'
+      - 'mathos/research/polynomial_bridge_discovery.py'
+      - 'tests/test_polynomial_bridge_discovery.py'
+      - 'mathos/research/observable_closure.py'
+      - 'tests/test_observable_closure.py'
+      - 'mathos/research/continuous_invariants.py'
+      - 'tests/test_continuous_invariants.py'
+      - 'mathos/research/differential_relations.py'
+      - 'tests/test_differential_relations.py'
+      - 'mathos/research/lyapunov_synthesis.py'
+      - 'tests/test_lyapunov_synthesis.py'
+      - 'mathos/research/nonlinear_stability.py'
+      - 'tests/test_nonlinear_stability.py'
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
       - '.github/workflows/polynomial-conservation.yml'
@@ -30,3 +42,15 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_invariant_transport.py' -v
 
       - run: python -m unittest discover -s tests -p 'test_invariant_agenda.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_observable_closure.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_continuous_invariants.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_differential_relations.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_nonlinear_stability.py' -v
