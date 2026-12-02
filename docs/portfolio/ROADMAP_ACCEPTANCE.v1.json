@@ -357,6 +357,42 @@
           "reference": "docs/portfolio/NONLINEAR_STABILITY.md",
           "source_sha": "01932b74e04fe7168d9e09eff4daec2316d7d742",
           "scope": "Documented global continuation and stability comparison proof; analytic kernel proof not established."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/unified_dynamics.py",
+          "source_sha": "14fcbd6d0ffb5ac8d2439a7b36f76a551c9eacaf",
+          "scope": "Typed polynomial map and vector-field job dispatch, persistent unified agenda and native certificate replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_unified_dynamics.py",
+          "source_sha": "fa0f610668e1a6b1b466855dd3863ace9120640c",
+          "scope": "Seven-engine roster, type and template rejection, restart, recovery and optional kernel controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/UNIFIED_DYNAMICS.md",
+          "source_sha": "1addb176dc6dcd7adf195b1021edcb07adc0f96a",
+          "scope": "Unified scheduling, native semantics and assurance boundaries."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/autonomous_theory.py",
+          "source_sha": "82d68c5d6606c37ae1688e24ecfbe4931cfe0f87",
+          "scope": "Typed evidence-aware dependent dynamics goal generation, persistent provenance and ancestor replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_autonomous_theory.py",
+          "source_sha": "a60f673e3d6b08a1245c8ebc8376dc8862dd2f68",
+          "scope": "Five rules, two-generation promotion, restart, deduplication, capacity and optional kernel quarantine controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AUTONOMOUS_THEORY.md",
+          "source_sha": "5fe11391081a4c50a71f8ba1734c75bb487be16e",
+          "scope": "Scoped automatic research-goal generation and native evidence boundaries."
         }
       ],
       "review": null
@@ -872,6 +908,24 @@
           "reference": "docs/portfolio/INVARIANT_AGENDA.md",
           "source_sha": "3f2c6f082001fc877aebb7e91e53c35ded92b8bd",
           "scope": "Agenda interface and explicit fragment, trust and verification limitations."
+        },
+        {
+          "kind": "source",
+          "reference": "mathos/research/autonomous_theory.py",
+          "source_sha": "82d68c5d6606c37ae1688e24ecfbe4931cfe0f87",
+          "scope": "Typed evidence-aware dependent dynamics goal generation, persistent provenance and ancestor replay."
+        },
+        {
+          "kind": "source",
+          "reference": "tests/test_autonomous_theory.py",
+          "source_sha": "a60f673e3d6b08a1245c8ebc8376dc8862dd2f68",
+          "scope": "Five rules, two-generation promotion, restart, deduplication, capacity and optional kernel quarantine controls; execution pending."
+        },
+        {
+          "kind": "source",
+          "reference": "docs/portfolio/AUTONOMOUS_THEORY.md",
+          "source_sha": "5fe11391081a4c50a71f8ba1734c75bb487be16e",
+          "scope": "Scoped automatic research-goal generation and native evidence boundaries."
         }
       ],
       "review": null

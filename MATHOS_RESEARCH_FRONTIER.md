@@ -4777,3 +4777,43 @@ and quarantine controls registered. No general stability decision,
 rate optimality or inference from search failure. R12 remains partial;
 17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
 No local tests, merge or main mutation. Next unified dynamical systems.
+
+## Cycle 095 — unified polynomial dynamical systems (R12)
+
+Stack on provisional #678 head f3de01136290544e1337cb83a4862ad749a66617.
+Typed shared observable-action interface (pullback or Lie derivative)
+and seven native discovery job kinds with persistent round-robin lanes,
+recoverable stream harvest, atomic candidate insertion, deduplication
+and native proof retry rotation. Exact job-bound certificate dispatch,
+finite-template membership checking and fresh proof replay preserve
+native semantics and assurance boundaries. All-lane, restart, wrong-type,
+template, native recovery and quarantine controls registered.
+No automatic goal invention, dependency promotion, general cross-domain
+transfer, trajectory kernel proof, or guaranteed termination. Strict
+stability still requires a supplied base Lyapunov certificate. R12
+remains partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No local tests, merge or main mutation.
+Next typed autonomous theory construction and evidence-aware dependency
+promotion.
+
+## Cycle 096 — evidence-aware autonomous dynamics theory (R12 / R25)
+
+Stack on provisional #679 head 7b8a631e9ea815025795923c4fdcec7ed752323d.
+Typed fixed rule registry promotes checked continuous invariants,
+Lyapunov certificates, discrete closure/bridge results, and exact
+exponential dissipation into dependent native research jobs. Two-hop
+Lyapunov -> stability -> differential relation chain; increasing kind
+ranks prevent cyclic dependency replay. Persistent job digests, atomic
+edge/harvest insertion, deduplication, fixed capacity, least-recently
+served scheduling, exact or optional kernel evidence policy, fresh
+ancestor replay before dispatch. Historical records are not theorem
+authority. No arbitrary rule synthesis, general theory invention,
+formal orchestration refinement, analytic kernel theorem, or autonomous
+background execution. First origin gates nonroot jobs; a blocked
+premise can delay later promotions on its lane. Regression and
+quarantine controls registered; local execution remains pending.
+R12/R25 remain partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No merge or main mutation.
+Closes the implementation sequence Ω-089 through Ω-096 provisionally;
+next priority integrated regression, formal replay, dependency audit,
+and independent reproducibility before roadmap acceptance.

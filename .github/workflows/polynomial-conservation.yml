@@ -20,6 +20,10 @@ on:
       - 'tests/test_lyapunov_synthesis.py'
       - 'mathos/research/nonlinear_stability.py'
       - 'tests/test_nonlinear_stability.py'
+      - 'mathos/research/unified_dynamics.py'
+      - 'tests/test_unified_dynamics.py'
+      - 'mathos/research/autonomous_theory.py'
+      - 'tests/test_autonomous_theory.py'
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
       - '.github/workflows/polynomial-conservation.yml'
@@ -54,3 +58,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
 
       - run: python -m unittest discover -s tests -p 'test_nonlinear_stability.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_unified_dynamics.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_autonomous_theory.py' -v

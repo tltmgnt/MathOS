@@ -397,6 +397,10 @@ on:
       - 'tests/test_lyapunov_synthesis.py'
       - 'mathos/research/nonlinear_stability.py'
       - 'tests/test_nonlinear_stability.py'
+      - 'mathos/research/unified_dynamics.py'
+      - 'tests/test_unified_dynamics.py'
+      - 'mathos/research/autonomous_theory.py'
+      - 'tests/test_autonomous_theory.py'
       - 'formal/InvariantTransport.lean'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
@@ -708,6 +712,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
       - name: Replay strict nonlinear dissipation identity controls
         run: python -m unittest discover -s tests -p 'test_nonlinear_stability.py' -v
+      - name: Replay unified dynamics agenda controls
+        run: python -m unittest discover -s tests -p 'test_unified_dynamics.py' -v
+      - name: Replay autonomous theory dependency controls
+        run: python -m unittest discover -s tests -p 'test_autonomous_theory.py' -v
       - name: Replay discovered polynomial bridge goals
         run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
       - name: Replay autonomous invariant agenda controls
