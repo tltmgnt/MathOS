@@ -13,6 +13,7 @@ import ssl
 from mathos.research import atga_acceptance as ac
 from mathos.research import atga_advisory as adv
 from mathos.research import atga_benchmark as bench
+from mathos.research import atga_native_browser as native
 from mathos.research import atga_execute as ex
 from mathos.research import atga_repair as planner
 from mathos.research import interface_gaps as gaps
@@ -21,7 +22,7 @@ REPO = "tltmgnt/REMETHEON-AI"
 WORKFLOWS = {
     "integration": (".github/workflows/atga-repair.yml", {"offline-planner"}),
     "execution": (".github/workflows/atga-execution.yml", {"offline", "sandbox-fixture"}),
-    "benchmark": (".github/workflows/atga-benchmark.yml", {"benchmark"}),
+    "benchmark": (".github/workflows/atga-benchmark.yml", {"benchmark", "native-browser"}),
 }
 REQUIRED_STEPS = {
     "offline-planner": {"Interface gap tests", "Pinned planner tests", "Plan replay",
@@ -31,6 +32,7 @@ REQUIRED_STEPS = {
     "offline": {"Offline executor tests", "Offline cycle tests", "Offline feature execution tests", "Offline model candidate tests", "Offline feature transition tests"},
     "sandbox-fixture": {"Real isolation fixture", "Real recursive fixture", "Real multi-file workspace fixture", "Real isolated model candidate comparison", "Real feature-to-replan fixture"},
     "benchmark": {"Benchmark harness tests", "Release audit tests", "Required benchmark"},
+    "native-browser": {"Install reviewed browser version", "Native browser harness tests", "Native workspace browser benchmark"},
 }
 EXTERNAL = {
     "runner_provenance": "Independent runner and artifact provenance, aggregate containment and hostile workload review",
@@ -143,7 +145,7 @@ def check_run(run, jobs, subject, kind, run_id):
             "jobs": sorted(row["name"] for row in rows), "status": "metadata-success"}
 
 
-def audit(source, benchmark=None, expected_digest=None, runs=None, *, allow_live=False):
+def audit(source, benchmark=None, expected_digest=None, runs=None, *, allow_live=False, browser_report=None, expected_browser_digest=None):
     """Require a clean subject; missing or invalid evidence leaves explicit open gates."""
     current = ac.subject(source)
     checks, failures = {}, {}
@@ -152,6 +154,11 @@ def audit(source, benchmark=None, expected_digest=None, runs=None, *, allow_live
             checks["benchmark_summary"] = check_benchmark(benchmark, current, expected_digest)
         except (ValueError, TypeError, KeyError, AttributeError):
             failures["benchmark_summary"] = "rejected"
+    if browser_report is not None:
+        try:
+            checks["native_browser_summary"] = native.check_summary(browser_report, current, expected_browser_digest)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            failures["native_browser_summary"] = "rejected"
     if allow_live is True:
         if type(runs) is not dict or set(runs) != set(WORKFLOWS) or any(not positive_int(v) for v in runs.values()) or len(set(runs.values())) != len(runs):
             raise ValueError("Provide distinct exact run IDs for all workflows")
@@ -185,14 +192,14 @@ def audit(source, benchmark=None, expected_digest=None, runs=None, *, allow_live
                 failures["remote_subject"] = "changed-or-unavailable"
     if ac.subject(source) != current:
         raise ValueError("Local subject changed during audit")
-    required = {"benchmark_summary", "remote_subject", *WORKFLOWS}
+    required = {"benchmark_summary", "native_browser_summary", "remote_subject", *WORKFLOWS}
     body = {"schema": "mathos.atga-release-audit/1", "repository": REPO, "subject": current,
             "tru_commit": planner.TRU_COMMIT, "observations": checks, "failures": failures,
             "engineering_open": sorted(required - set(checks)),
             "external_open": EXTERNAL, "independent_security_certified": False,
             "release_disposition": "HOLD", "execution_authorized": False,
             "publication_authorized": False,
-            "scope": "Benchmark summary consistency and public CI metadata only; external gates cannot self-close"}
+            "scope": "Benchmark and candidate browser summary consistency and public CI metadata only; external gates cannot self-close"}
     return {"body": body, "digest": ex.fingerprint(body)}
 
 
@@ -202,13 +209,17 @@ def main():
     p.add_argument("--benchmark", type=Path)
     p.add_argument("--expected-benchmark-sha256")
     p.add_argument("--runs", type=Path)
+    p.add_argument("--browser-report", type=Path)
+    p.add_argument("--expected-browser-sha256")
     p.add_argument("--allow-live-public-ci", action="store_true")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     try:
         result = audit(args.source, ex.read_json(args.benchmark) if args.benchmark else None,
                        args.expected_benchmark_sha256, ex.read_json(args.runs) if args.runs else None,
-                       allow_live=args.allow_live_public_ci)
+                       allow_live=args.allow_live_public_ci,
+                       browser_report=ex.read_json(args.browser_report) if args.browser_report else None,
+                       expected_browser_digest=args.expected_browser_sha256)
         with args.output.open("x", encoding="utf-8") as stream:
             json.dump(result, stream, indent=2, sort_keys=True)
             stream.write("\n")
