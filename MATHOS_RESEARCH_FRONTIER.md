@@ -3634,3 +3634,94 @@ is an atomic step; larger allowance may be necessary. Sparse expansion,
 existing normal-form computation, large-integer arithmetic, rendering,
 SQLite I/O and Lean execution are not fully metered. No distributed
 execution, novelty, performance or Millennium Problem claim.
+
+## Cycle 059 — autonomous mixed coordinate invariant discovery
+
+Stack on provisional #642 exact head df90fdb2507691bfecd46aca602e2ebd278001c3.
+Initial audit #637 8/9, #640 7/9, #641 7/10 and #642 1/8 observed
+workflows successful, remaining running or queued. No main mutation.
+
+MixedInvariantResearch automatically seeds coordinate unit shifts and
+explores multi-indices of forward differences. For a polynomial with
+nonnegative coefficients, a mixed difference is nonzero precisely when
+some support monomial dominates the order vector componentwise.
+The algorithm expands nonzero operators and records only minimal
+positive annihilator orders, pruning all strict supersets of an
+annihilator. This finite antichain describes the coordinate-difference
+annihilator boundary within the monomial operator fragment; there is
+no configured degree, dimension, operator-order or lifetime-round cap.
+
+Each operator frontier transition and its successors are committed
+atomically in an indexed SQLite queue. Proof jobs can advance separately
+or alternate with discovery. Independent verification expands the
+full mixed binomial stencil on the original polynomial and checks all
+nonzero immediate predecessors. Exact universally quantified Nat
+equalities separate positive and negative stencil halves and require
+independent pinned Mathlib ring admission plus fresh replay. The
+symbolic minimality check is not a kernel proof of minimality.
+Persisted proof identifiers awaiting replay resume across restarts.
+Historical verification counts do not guarantee present validity;
+the explicit replay API rechecks dependencies and quarantine.
+Verified identities are available to subsequent theorem-memory clients.
+
+Tests cover x^2+y^2 (orders (3,0),(1,1),(0,3)), x^2*y, constant/zero
+polynomials, invalid and nonminimal certificates, renewable work,
+frontier and admission/replay restarts, quarantine, simulated and
+pinned Mathlib replay. Existing symbolic-infinite test suite and CI
+trigger extended. No local test execution; fresh CI required.
+
+Limits: supplied finite Nat polynomial DAG, coordinate unit shifts,
+nonnegative coefficients, mixed monomial operators only. No arbitrary
+direction optimization, linear-combination annihilator ideal discovery,
+general dynamical invariants or recursive abstraction hierarchy.
+No automated orchestration with autonomous lemma discovery beyond shared
+theorem memory. Sparse support and stencil expansion can grow rapidly;
+SQLite storage, hashing, arithmetic, rendering and kernel time are not
+fully metered. Single trusted writer; no distributed computation.
+No novelty, performance or Millennium Problem claim.
+
+## Cycle 060 — signed polynomial operator algebra and annihilator relations
+
+Stack on provisional #643 exact head 1f9c534497c72b591fd07add33a2bca854b2ee9e.
+Initial audit #637 8/9, #640 8/9, #641 8/10, #642 7/9 and #643 1/9
+observed workflows successful; remaining workflows running or queued.
+No main mutation.
+
+OperatorAlgebraResearch accepts a canonical sparse signed integer
+polynomial and explores commuting coordinate-difference monomials in
+graded lexicographic order. Exact rational incremental elimination
+retains independent polynomial images and discovers linear dependencies.
+Primitive integer operator relations clear denominators and normalize
+the leading coefficient sign. Independent columns schedule their
+coordinate multiples; discovered leading annihilator monomials prune
+multiples. The image space is finite dimensional, with no configured
+order, degree, dimension or lifetime-round ceiling.
+
+Each completed column and relation is checkpointed in SQLite. Separate
+verification expands the operator into translations and directly checks
+the signed polynomial cancellation. Exact Mathlib goals express positive
+and negative contributions as opposite sides of a universally quantified
+Nat equality. Each relation requires independent ring admission and
+fresh replay; admission/replay checkpoints are durable and explicit
+replay honors quarantine. The image-space rank and search completeness
+are not kernel-verified claims. No general ideal-generation certificate
+is produced.
+
+Tests cover p=x-y, whose annihilator includes Delta_x+Delta_y despite
+neither single operator annihilating p, Delta_y squared, signed
+quadratic cancellation, zero, tampered relations, resource denial,
+restart, admission/replay separation and quarantine, with simulated
+and pinned Mathlib cases. Existing symbolic-infinite suite extended;
+workflow source trigger registered. No local execution; fresh CI
+required.
+
+Limits: signed sparse polynomial input and constant-coefficient
+coordinate differences only; no arbitrary operator coefficients,
+general dynamical invariants, higher-order induction synthesis, or
+recursive abstraction hierarchy. The frontier and elimination matrix
+are whole-state checkpoints. Arithmetic, normalization, serialization,
+rendering and kernel execution are not fully metered; larger grants
+may be needed for an atomic expansion. Single trusted writer; no
+distributed execution. Shared theorem memory enables subsequent reuse
+but no new autonomous cross-engine coordinator is included.
+No novelty, performance or Millennium Problem claim.
