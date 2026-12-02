@@ -2,6 +2,7 @@ import base64
 import copy
 import hashlib
 import json
+import os
 import re
 import tempfile
 import unittest
@@ -89,6 +90,12 @@ class DashboardTests(unittest.TestCase):
         value["digest"] = ex.fingerprint(value["body"])
         with self.assertRaises(ValueError):
             dash.model(value)
+
+    @unittest.skipUnless(os.environ.get("ATGA_TRU_CHECKOUT"), "pinned planner required")
+    def test_actual_planner_report(self):
+        view = dash.model(planner.plan(os.environ["ATGA_TRU_CHECKOUT"], "accessible_entry"))
+        self.assertEqual(len(view["plan"]["routes"]), 2)
+        self.assertEqual(set(view["plan"]["frontier"]), {"workspace", "privacy"})
 
     def test_duplicate_json_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
