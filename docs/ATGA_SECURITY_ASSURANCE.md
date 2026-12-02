@@ -73,3 +73,16 @@ independent approval process:
 No synthetic fixture, self-issued receipt, benchmark result or successful
 GitHub job alone can establish any of these. No operational permission or
 publication authorization is ever returned by this module.
+
+## Native browser evidence
+
+The engineering register additionally requires a separately retained
+native-browser report digest for the exact source subject. Use
+--browser-report and --expected-browser-sha256 alongside the benchmark
+and exact-main CI inputs. The benchmark workflow must also have a
+successful native-browser job with the named installation, harness and
+browser benchmark steps. This checks report consistency and public CI
+metadata only. Automated Chromium checks of a synthesized deterministic
+workspace candidate do not close independent browser, accessibility,
+security or native acceptance requirements. All seven external
+requirements remain open; release remains HOLD.
