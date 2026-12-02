@@ -159,6 +159,11 @@ def replan(checkout, source, artifacts, receipts, trust, *, target="unified", co
     current = subject(source)
     pinned = planner.pinned_source(checkout)
     closed, blocked_reviews = accepted_reviews(current, artifacts, receipts, trust)
+    for gate in set(closed) | set(blocked_reviews):
+        path = gaps.GATES[gate][2]
+        entry = git(source, "ls-tree", "HEAD", "--", path).decode().strip()
+        if not entry.startswith(("100644 blob ", "100755 blob ")) or not entry.endswith("\t" + path):
+            raise ValueError("Reviewed gate source is not a regular tracked file")
     nodes = gaps.graph()
     for gate, identity in closed.items():
         nodes[gate] = Claim(gaps.GATES[gate][0], "established_external",
