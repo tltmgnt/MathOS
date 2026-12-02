@@ -237,6 +237,18 @@ class UnifiedDynamics:
         kind=self.jobs[jid]["kind"]
         if kind not in _STREAMS and result["status"] in ("closed","found","exhausted"):
             item=result.get("certificate")
+            if result["status"]=="exhausted":
+                if item is not None:
+                    return {"status":"rejected","reason":"exhaustion returned a certificate"}
+            else:
+                if item is None:
+                    return {"status":"rejected","reason":"terminal discovery missing certificate"}
+                wrapped=envelope(self.jobs[jid],item)
+                checked=verify(self.jobs[jid],wrapped,work_cap=work_cap)
+                if checked["status"]!=_KINDS[kind][3]:
+                    # Do not mark done: the native terminal checkpoint can
+                    # be replayed on the next discovery lane after deferral.
+                    return checked
             with self.db:
                 if item is not None:
                     rid,_=self._insert(jid,item,turn)
