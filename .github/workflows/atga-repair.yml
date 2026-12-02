@@ -4,6 +4,13 @@ on:
   pull_request:
     paths:
       - 'mathos/research/atga_repair.py'
+      - 'mathos/research/atga_synthesis.py'
+      - 'mathos/research/feature_templates/**'
+      - 'tests/test_atga_synthesis.py'
+      - 'mathos/web.py'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/math_engine.py'
       - 'mathos/research/atga_advisory.py'
       - 'tests/test_atga_advisory.py'
       - 'mathos/research/atga_dashboard.py'
@@ -20,6 +27,13 @@ on:
     branches: [main]
     paths:
       - 'mathos/research/atga_repair.py'
+      - 'mathos/research/atga_synthesis.py'
+      - 'mathos/research/feature_templates/**'
+      - 'tests/test_atga_synthesis.py'
+      - 'mathos/web.py'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/math_engine.py'
       - 'mathos/research/atga_advisory.py'
       - 'tests/test_atga_advisory.py'
       - 'mathos/research/atga_dashboard.py'
@@ -78,3 +92,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_atga_advisory.py -v
         env:
           ATGA_TRU_CHECKOUT: reviewed-tru
+
+      - name: Workspace synthesis fixtures
+        run: python -m unittest discover -s tests -p test_atga_synthesis.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+      - name: Workspace JavaScript syntax
+        run: node --check < mathos/research/feature_templates/workspace.js.txt
