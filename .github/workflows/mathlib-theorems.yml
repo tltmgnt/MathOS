@@ -61,6 +61,8 @@ on:
       - 'formal/OperatorDenominatorClearing.lean'
       - 'formal/OperatorSparseRepresentation.lean'
       - 'formal/OperatorIdealHypotheses.lean'
+      - 'formal/OperatorQuotientAction.lean'
+      - 'mathos/research/operator_quotient_action.py'
       - 'mathos/research/operator_ideal_hypotheses.py'
       - 'mathos/research/rational_operator_trace.py'
       - 'mathos/research/composed_operator_trace.py'
@@ -361,6 +363,8 @@ on:
       - 'formal/AnalyticNumberTheory.lean'
       - 'docs/portfolio/ANALYTIC_NUMBER_THEORY.md'
       - 'mathos/memory/theorem_memory.py'
+      - 'mathos/research/evidence_contracts.py'
+      - 'tests/test_evidence_contracts.py'
       - 'mathos/memory/proof_discovery.py'
       - 'mathos/memory/theorem_schema.py'
       - 'mathos/memory/adaptive_research.py'
@@ -586,6 +590,10 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay versioned theorem evidence contracts
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_evidence_contracts.py' -v
       - name: Replay core theorem contracts
         env:
           MATHOS_TEST_LEAN: '1'
@@ -603,6 +611,8 @@ jobs:
           cd "$RUNNER_TEMP/mathlib4"
           lake exe cache get
           echo "MATHOS_MATHLIB_ROOT=$RUNNER_TEMP/mathlib4" >> "$GITHUB_ENV"
+      - name: Focused signed recurrence admission and replay regression
+        run: PYTHONPATH=tests python -m unittest test_symbolic_infinite.SignedRecurrenceTests.test_actual_signed_restart -v
       - name: Replay integrated research acceleration contracts
         env:
           MATHOS_TEST_LEAN: '1'
@@ -779,6 +789,12 @@ jobs:
       - name: Replay coefficient independence and coordinate spanning lemmas
         run: |
           CONTRACT="$GITHUB_WORKSPACE/formal/OperatorIdealHypotheses.lean"
+          cd "$MATHOS_MATHLIB_ROOT"
+          lake env lean "$CONTRACT"
+
+      - name: Replay quotient word spanning and kernel equality lemmas
+        run: |
+          CONTRACT="$GITHUB_WORKSPACE/formal/OperatorQuotientAction.lean"
           cd "$MATHOS_MATHLIB_ROOT"
           lake env lean "$CONTRACT"
 
