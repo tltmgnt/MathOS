@@ -291,7 +291,7 @@ and independent security assessment remain pending. Release remains HOLD.
 
 ## ATGA-R 09 — cross-repository engineering benchmark
 
-The fixed acceptance benchmark requires all 53 test methods across nine
+The fixed acceptance benchmark requires all 59 test methods across ten
 native ATGA suites, with the real pinned TopoRepair planner and actual
 sandbox fixtures enabled. No skips, missing methods, expected failures or
 unexpected successes count as a pass. A fresh isolation probe is required
@@ -391,7 +391,7 @@ is not yet supported. No automatic live requests occur inside repair cycles.
 Six regression methods cover pinned offline replay, disagreement, missing
 and stale evidence, model validation, explicit opt-in and simulated live
 response failure. Actual live compatibility tests require separate approval.
-The native benchmark now requires 53 tests across nine suites plus the
+The native benchmark now requires 59 tests across ten suites plus the
 existing 18 deterministic planning trials. Benchmark and release audit
 bind the advisory module pins and CI requires the named advisory fixture
 step. Release remains HOLD.
@@ -430,7 +430,7 @@ host/origin checks, unsupported problem handling, memory-only UI contract,
 and deterministic candidate replay. CI also checks JavaScript syntax and
 exact-subject git apply --check without applying. These native fixture
 tests are not independent browser/accessibility or privacy acceptance.
-The aggregate benchmark now requires 53 tests across nine suites plus
+The aggregate benchmark now requires 59 tests across ten suites plus
 18 repeated planning trials; the release audit requires the added steps.
 The multi-file generator now has a dedicated isolated validation bridge
 (see ATGA-R 12 below); the single-file successor transition is not extended.
@@ -474,10 +474,73 @@ closed acceptance gate or authorizes source mutation.
 
 Six regression tests include an actual pinned sandbox fixture and five
 offline controls. CI requires the real multi-file workspace fixture.
-The native aggregate benchmark now requires 53 tests across nine suites
+The native aggregate benchmark now requires 59 tests across ten suites
 and 18 planning trials. Actual browser interactions, accessibility,
 aggregate sandbox resource containment and independent reviewer/runner
 provenance remain external requirements. A missing-feature baseline
 check is not a full legacy behavior regression suite. Multi-file successor
 commit verification, arbitrary model-generated candidates and automated
 application remain unimplemented. Release remains HOLD.
+
+## ATGA-R 13 — external model candidate intake and comparison
+
+The model candidate bridge exports a bounded feature contract and reference
+assets for an external coding agent. It does not call an API or execute
+a coding agent; obtain proposals separately with appropriate consent.
+The current scope is the workspace HTML and JavaScript only. The Python
+server, native solver, legacy-page change and reviewed validation scripts
+remain fixed. Provider/model identifiers are reported labels, not proof
+of model authorship.
+
+Generate the context:
+```sh
+python -m mathos.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source > /private/model-context.json
+```
+
+Prepare a JSON array of one to four proposals, each containing exactly
+provider (known advisory profile), model (valid model identifier),
+context_sha256 (the exported context digest), and assets (a map with
+exactly mathos/workspace_assets/index.html and
+mathos/workspace_assets/workspace.js as keys, and complete UTF-8 LF-
+terminated asset text as values). Each asset must be at most 64 KiB.
+Do not supply private code, credentials, commands or raw logs to models.
+Review the context before any external transmission.
+
+Prepare a digest-bound comparison campaign:
+```sh
+python -m mathos.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source --submissions /private/proposals.json > /private/model-campaign.json
+```
+
+After separately reviewing all proposal bytes and retaining the exact
+campaign digest, a reviewed disposable unprivileged Linux runner may
+perform experimental isolated comparison:
+```sh
+python -m mathos.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source --submissions /private/proposals.json --campaign /private/model-campaign.json --approve-sha256 REVIEWED_DIGEST --allow-experimental-run > /private/model-comparison.json
+```
+
+All proposals must bind the same fresh context; duplicate provider/model
+identities and duplicate or unchanged candidates are rejected. The engine
+reconstructs the diff and exact after-file hashes rather than trusting a
+model's patch. Every candidate is evaluated with the same pinned
+TopoRepair isolation runner and fixed four gates; failures block later
+gates. The smallest passing combined asset byte count wins, with the
+candidate digest as deterministic tie-break. This is a size heuristic,
+not quality, usability, safety or competitive performance measurement.
+
+The isolated fixtures run the fixed Python server and inspect the
+proposed assets as inert text/markup. They do not execute untrusted
+JavaScript or render HTML. They cannot establish absence of malicious
+browser behavior or validate actual UI functionality. Never open
+unreviewed assets in a normal browser or apply them to a live repository.
+An independent security review and dedicated isolated browser tests
+are required before application. Only the selected fixture-passing
+candidate is included in the report; all results remain HOLD and zero
+verified interface gates. No automatic patch application, agent calls,
+publication or release authority occurs.
+
+Six new tests include scope/replay, applicability, approval, failure
+blocking, ranking and real pinned sandbox comparison with synthetic
+proposals. The aggregate benchmark now requires 59 tests across ten
+suites, plus 18 repeated planning trials. Actual model invocation,
+backend code generation, multi-file successor transitions and independent
+native acceptance remain outstanding.
