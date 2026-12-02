@@ -4498,3 +4498,27 @@ R14 advances from not assessed to partial. Strict register 0 accepted,
 external handoff preparation; this is not completion or verification.
 Continue expansion toward scalable proof storage and solver integration.
 No local tests, merge or main mutation.
+
+## Cycle 082 — normalized proof archive (R14)
+
+Stack on provisional #665 head 32db197a3646945c05bf1448ee574b906d5db883.
+Continue expansion while independent CI and integration proceed. Preserves
+native theorem-memory schema and exact record IDs; adds an opt-in SQLite
+archive with content-addressed shared graphs/recipes, validated record
+reconstruction, indexed exact retrieval hints, atomic keyset copy pages
+and resource-denial recovery. Source withdrawal tombstones propagate on
+rescan. Fresh closure replay checks both archive and verifier quarantine,
+uses existing exact trusted verification, and never admits imported
+records to the verifier automatically. No deletion from native memory.
+Stable source snapshot and external cursor persistence required; a
+separate source's later quarantines must be synchronized. Replay retains
+the closure in memory. Single trusted local writer, not multi-host storage.
+
+Adds synthetic blob-payload/logical-page benchmark, lifecycle, restart,
+tamper and quarantine regression controls, standalone CI and pinned Lean
+control. No measured storage or performance improvement claimed; native
+record payload is not native physical storage and archive metadata has
+cost. R14 remains partial with expanded evidence. Strict register 17
+partial, 2 blocked, 8 not assessed, 0 accepted. README 10/27 unchanged.
+No local tests, verified benchmark, merge or main mutation. Next target
+external solver certificate integration.
