@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'mathos/research/atga_repair.py'
+      - 'mathos/research/atga_advisory.py'
+      - 'tests/test_atga_advisory.py'
       - 'mathos/research/atga_dashboard.py'
       - 'mathos/research/atga_dashboard.html'
       - 'tests/test_atga_dashboard.py'
@@ -18,6 +20,8 @@ on:
     branches: [main]
     paths:
       - 'mathos/research/atga_repair.py'
+      - 'mathos/research/atga_advisory.py'
+      - 'tests/test_atga_advisory.py'
       - 'mathos/research/atga_dashboard.py'
       - 'mathos/research/atga_dashboard.html'
       - 'tests/test_atga_dashboard.py'
@@ -69,3 +73,8 @@ jobs:
           python -m mathos.research.atga_dashboard --plan atga-plan.json --output atga-dashboard.html
           python -c 'import re,pathlib; s=pathlib.Path("atga-dashboard.html").read_text(); pathlib.Path("atga-dashboard.js").write_text(re.search(r"""<script id="app">(.*?)</script>""",s,re.S)[1])'
           node --check atga-dashboard.js
+
+      - name: Multi-model advisory fixtures
+        run: python -m unittest discover -s tests -p test_atga_advisory.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
