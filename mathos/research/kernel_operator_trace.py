@@ -164,11 +164,13 @@ class KernelTraceResearch:
     Historical completions are not current evidence. replay_all checks the
     exact entire obligation set again, including quarantined records.
     """
+    _schema="kernel-trace/v1"
+
     def __init__(self,memory,problem,certificate,operator,trace):
         self.memory,self.db=memory,memory.db
         self.problem,self.certificate,self.operator,self.trace=json.loads(
             json.dumps([problem,certificate,operator,trace]))
-        self.project=_digest({"schema":"kernel-trace/v1","problem":self.problem,
+        self.project=_digest({"schema":self._schema,"problem":self.problem,
                               "ideal":self.certificate,"operator":self.operator,"trace":self.trace})
         self._idle()
         self.db.execute("""CREATE TABLE IF NOT EXISTS kernel_operator_trace(
