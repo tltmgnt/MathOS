@@ -16,6 +16,10 @@ on:
       - 'tests/test_continuous_invariants.py'
       - 'mathos/research/differential_relations.py'
       - 'tests/test_differential_relations.py'
+      - 'mathos/research/lyapunov_synthesis.py'
+      - 'tests/test_lyapunov_synthesis.py'
+      - 'mathos/research/nonlinear_stability.py'
+      - 'tests/test_nonlinear_stability.py'
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
       - '.github/workflows/polynomial-conservation.yml'
@@ -46,3 +50,7 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_continuous_invariants.py' -v
 
       - run: python -m unittest discover -s tests -p 'test_differential_relations.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_nonlinear_stability.py' -v

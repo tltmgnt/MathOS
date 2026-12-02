@@ -4740,3 +4740,40 @@ or variable-coefficient differential relation discovery, or guaranteed
 finite closure. R12 remains partial; 17 partial, 2 blocked, 8 unassessed,
 0 accepted; README 10/27 unchanged. No local tests, merge or main
 mutation. Next polynomial Lyapunov certificate synthesis.
+
+## Cycle 093 — polynomial Lyapunov certificate synthesis (R12)
+
+Stack on provisional #676 head 954b34e99e58644a91c3eb0f389a38058288b17a.
+Complements the existing NS-specific polynomial SOS work with arbitrary
+autonomous rational polynomial vector fields at an origin equilibrium.
+Exact certificates establish V(0)=0, V >= norm(x)^2 and -Lie_F V >= 0
+via positive rational weighted squares. Bounded positive integer
+monomial-square template enumeration, deterministic Gram assignment
+and exact PSD elimination, atomic SQLite checkpoint and independent
+SOS replay. Optional pinned Mathlib ring identity conjunction replay.
+Nonlinear, coupled, quartic, explicit mixed-term, zero-field, finite
+exhaustion, tamper, restart and quarantine controls registered.
+No general SOS feasibility, complete Lyapunov search, instability
+inference from exhaustion or machine-checked analytic stability theorem.
+R12 remains partial; 17 partial, 2 blocked, 8 unassessed, 0 accepted;
+README 10/27 unchanged. No local tests, merge or main mutation.
+Next strict dissipation and nonlinear stability certificate replay.
+
+## Cycle 094 — nonlinear stability and strict dissipation (R12)
+
+Stack on provisional #677 head f7c6e58a4af69b425ed2938c81cc4d113157c4ca.
+Extends checked global Lyapunov certificates by positive rational
+beta and integer k >= 1 with -Lie_F V = beta V^k + weighted SOS.
+Independent exact replay, descending finite rate roster search, atomic
+checkpoints, exact rational initial energy and rational comparison
+bounds. Exponential energy (k=1) and algebraic energy (k>1);
+documented global continuation and asymptotic stability argument
+using V >= norm(x)^2. Pointwise exponential norm bounds do not imply
+uniform global exponential stability absent upper quadratic comparison.
+Optional pinned Mathlib conjunction of three ring identities, not
+kernel verification of the analytic comparison or translator.
+Nonlinear, cubic/quintic, restart, tamper, exhaustion, zero field
+and quarantine controls registered. No general stability decision,
+rate optimality or inference from search failure. R12 remains partial;
+17 partial, 2 blocked, 8 unassessed, 0 accepted; README 10/27 unchanged.
+No local tests, merge or main mutation. Next unified dynamical systems.
