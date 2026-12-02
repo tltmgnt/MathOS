@@ -8,7 +8,7 @@ from mathos.research import atga_benchmark as bench
 
 class BenchmarkTests(unittest.TestCase):
     def test_required_denominator(self):
-        self.assertEqual(sum(bench.SUITES.values()), 67)
+        self.assertEqual(sum(bench.SUITES.values()), 71)
 
     def test_skip_and_count_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
