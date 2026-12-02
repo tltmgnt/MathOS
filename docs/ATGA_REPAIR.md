@@ -325,3 +325,14 @@ credentials, live models, real interface gate closures, automatic commits,
 or release authorization occur. No independent security assessment,
 authenticated runner provenance or browser compatibility testing is claimed.
 Release disposition remains HOLD even if the benchmark passes.
+
+## ATGA-R 10 — release assurance
+
+See [ATGA security assurance](ATGA_SECURITY_ASSURANCE.md) for the threat
+model, release audit CLI, exact-main CI metadata checks and independent
+acceptance register. The release auditor distinguishes benchmark summary
+consistency and transport-level GitHub observations from independent
+provenance and review. Even with all five engineering observations present,
+all seven external acceptance requirements remain open and the release
+disposition is HOLD. Multi-model advisory integration is not implemented
+by this phase.
