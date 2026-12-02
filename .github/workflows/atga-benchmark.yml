@@ -39,11 +39,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bubblewrap
           dpkg-query -W bubblewrap
-      - working-directory: subject
+      - name: Benchmark harness tests
+        working-directory: subject
         run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_benchmark.py -v
-      - working-directory: subject
+      - name: Release audit tests
+        working-directory: subject
         run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_release.py -v
-      - working-directory: subject
+      - name: Required benchmark
+        working-directory: subject
         run: /usr/bin/python3 -m mathos.research.atga_benchmark ../reviewed-tru --allow-synthetic-benchmark --output ../atga-benchmark.json
       - if: always()
         run: |
