@@ -96,6 +96,23 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Destination collision"):
             bm.plan(self.root)
 
+    def test_research_alias_is_retained_for_manual_review(self):
+        old = bm.OLD + "/research/pnp_algebra_frontier.py"
+        alias = ('"""Transitional module alias for canonical research."""\n'
+                 'import sys\nfrom remetheon.research import pnp_algebra_frontier as _implementation\n'
+                 'sys.modules[__name__] = _implementation\n')
+        self.write(old, alias)
+        self.write("remetheon/research/pnp_algebra_frontier.py", "x=2\n")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertNotIn(old, changes)
+        self.assertIn({"path": old, "reason": "transitional-research-import-review"},
+                      packet["body"]["manual_review"])
+        self.write(old, alias + "x=1\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Destination collision"):
+            bm.plan(self.root)
+
     def test_dirty_source_rejected(self):
         self.write("README.md", "original")
         self.commit()

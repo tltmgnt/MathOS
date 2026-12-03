@@ -129,7 +129,7 @@ class TestOmegaWelfareAPI(unittest.TestCase):
         ) as response:
             page = response.read().decode("utf-8")
             self.assertEqual(response.status, 200)
-            self.assertIn("MathOS", page)
+            self.assertIn("REMETHEON AI", page)
             self.assertIn("Solve & Verify", page)
 
 

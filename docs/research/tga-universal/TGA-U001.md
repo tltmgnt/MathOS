@@ -76,7 +76,7 @@ The companion code builds a second graph with these explicit derived implication
 
 ## References and reproducibility
 
-Repository: docs/research/CLAY_PROOF_TOPOLOGY.md; CLAY_PROOF_ROUTES.v1.json; remetheon/proof_analysis/gap_analysis.py; previous NS-B002/003, RH-B001/002/003, PNP-B006, BSD-B004/006. Pinned base: 345e8d6578e38d04f94d08d49aaeb826ea20a00a.
+Repository: docs/research/CLAY_PROOF_TOPOLOGY.md; CLAY_PROOF_ROUTES.v1.json; mathos/proof_analysis/gap_analysis.py; previous NS-B002/003, RH-B001/002/003, PNP-B006, BSD-B004/006. Pinned base: 345e8d6578e38d04f94d08d49aaeb826ea20a00a.
 
 Stieltjes moment theorem: K. Schmüdgen, The Moment Problem, Springer (2017), Theorem 3.12; https://link.springer.com/article/10.1007/s00013-021-01599-9 . Classical xi function: https://encyclopediaofmath.org/index.php?title=Riemann_xi-function .
 

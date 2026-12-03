@@ -83,6 +83,38 @@ The canonical mathematical memory package is `remetheon.memory`, including verif
 
 Remetheon TGA and Remetheon Kernel are scoped research prototypes. Remetheon Chronicle, Remetheon Research and Remetheon Scholar are planned product experiences, not shipped hosted services. The draft local workspace and existing research memory modules do not establish a deployed persistent-memory service or general conversational AI tutor.
 
+## Roadmap
+
+Historical development checklist retained for the [versioned acceptance register](docs/portfolio/ROADMAP_ACCEPTANCE.v1.json). Checkmarks record the original implementation milestones, not current independent validation, theorem certification or release approval.
+
+- [x] Add opt-in symbolic Boolean/GF(2) research without fixed numerical problem-size ceilings
+- [x] Add resumable conjecture enumeration and arbitrary-length certified CNF transformation chains
+- [x] Check generalized Lean chain and gate lemmas
+- [ ] Formally refine the executable algorithms
+- [x] Implement general typed mathematical obligations and a pinned Mathlib adapter (new CI pending)
+- [x] Implement indexed persistent theorem memory and checked proof-term application
+- [x] Implement resumable recursive logical proof decomposition and lemma discovery (new CI pending)
+- [x] Implement initial quantified schema specialization and structural anti-unification (new CI pending)
+- [x] Implement persistent adaptive proof-method prioritization and resumable research rounds (new CI pending)
+- [x] Implement initial hierarchical theorem discovery and checked proof patterns (new CI pending)
+- [x] Implement leased parallel research coordination and portable proof replay (new CI pending)
+- [ ] Extend type inference, invariant discovery and general proof-pattern synthesis
+- [ ] Expand Mathlib theorem coverage and specialized domain engines
+- [ ] Expand scalable proof storage, external solver adapters and distributed research scheduling
+- [ ] Evaluate on independent unseen advanced theorems across Millennium research domains
+- [ ] Preregister a bounded lab evaluation with held-out cases and matched baselines
+- [ ] Publish outcomes, preparation costs, uncertainty, and negative results
+- [ ] Obtain independent external reproduction before promoting broader effectiveness claims
+- [ ] Define versioned claim/evidence/result contracts
+- [ ] Add unit tests for mathematical examples and deterministic calculations
+- [ ] Add proof-assistant integration for suitable formal proofs
+- [ ] Add evaluation datasets for explanation quality and transfer
+- [ ] Add uncertainty calibration and counterexample tests
+- [ ] Add experiment records for interventions and observed outcomes
+- [ ] Add agent-specific interfaces and orchestration
+- [ ] Add audit logs, permissions, and human approval gates
+- [ ] Document security, privacy, and model/data provenance
+
 ## Validation and contributions
 
 Run the review commands in the [workspace guide](docs/WORKSPACE_NATIVE_REVIEW.md) and [ATGA-R guide](docs/ATGA_REPAIR.md). Inspect actual CI outcomes, exact subject identities and limitations rather than inferring passing tests from planned test counts.
