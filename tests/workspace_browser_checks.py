@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,8 +29,8 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"),
-                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor")})
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"), ("GET", "/verify.js"),
+                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor"), ("POST", "/api/verify-steps")})
     except ValueError:
         return False
 
@@ -316,7 +316,26 @@ def run_cases(browser, origin):
         page.locator("#clear").click()
         expect(page.locator("#tutor-answer")).to_have_value("")
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor)
+    def proof(page):
+        page.locator("#problem").fill("2x+5=13")
+        page.locator("#proof-steps").fill("subtract 5: 2x=9\ndivide 2: x=4")
+        page.locator("#proof-check").click()
+        expect(page.locator("#proof-status")).to_contain_text("First unverified step: 1")
+        expect(page.locator("#proof-output li").nth(1)).to_contain_text("blocked")
+        page.locator("#proof-steps").fill("subtract 5: 2x=8")
+        page.locator("#proof-check").click()
+        expect(page.locator("#proof-status")).to_contain_text("not yet isolated")
+        page.locator("#proof-steps").fill("subtract 5: 2x=8\ndivide 2: x=4")
+        page.locator("#proof-check").click()
+        expect(page.locator("#proof-status")).to_contain_text("Complete proof verified")
+        expect(page.locator("#proof-output li")).to_have_count(2)
+        expect(page.locator("#proof-output details")).to_have_count(2)
+        expect(page.locator("#history li")).to_have_count(0)
+        page.locator("#problem").fill("x=7")
+        expect(page.locator("#proof-steps")).to_have_value("")
+        expect(page.locator("#proof-output")).to_be_empty()
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
