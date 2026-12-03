@@ -83,7 +83,7 @@ def audit_batch(files,batch,selected,rows,plan,binding,source_hashes):
         stem=f"case-{i:02d}"
         data={"case":key[0],"variant":key[1],"clauses":cnf,"n":n,"refutation":packet}
         require(load(files,stem+".json")==data,"concrete formula/packet mismatch")
-        source=k.translate(cnf,n,packet).encode("utf-8")
+        source=k.translate(cnf,n,packet,deferred_case=key[0] if batch in k.DEFERRED_BATCHES else None).encode("utf-8")
         require(files[stem+".lean"]==source,"generated source mismatch")
         ax=k.audit.parse(files[stem+"-stdout.txt"].decode("utf-8"),
                          "ConcreteTGA",("certificate_unsat",))
@@ -108,7 +108,7 @@ def audit_batch(files,batch,selected,rows,plan,binding,source_hashes):
             "case_keys":[list(key) for key in selected]}
 
 
-def run(input_dir,output):
+def run(input_dir,output,*,full=False):
     current=k.agent.subject()
     output=output.resolve()
     require(output.is_relative_to(ROOT/"artifacts"),"output path")
@@ -120,6 +120,10 @@ def run(input_dir,output):
                 and campaign["sha256"]==k.c.digest(b),"current campaign incomplete")
         rows=k.catalog(b["results"])
         batches,plan=k.partition(rows)
+        names=k.BATCHES
+        if full:
+            batches.update(k.deferred_batches(rows,plan))
+            names+=k.DEFERRED_BATCHES
         binding={"subject":current,"campaign_sha256":campaign["sha256"],
                  "encoding_task_sha256":k.c.digest(b["results"]["encoding"]),
                  "refutation_task_sha256":k.c.digest(b["results"]["refutation"])}
@@ -127,16 +131,16 @@ def run(input_dir,output):
                        ("TGACoverageEncoding.lean","TGAConcreteRefutation.lean")}
         require(input_dir.is_dir() and not input_dir.is_symlink(),"input root")
         require({p.name for p in input_dir.iterdir()}==
-                {"tga-concrete-kernel-"+name for name in k.BATCHES},"batch set mismatch")
+                {"tga-concrete-kernel-"+name for name in names},"batch set mismatch")
         reports=[]
-        for name in k.BATCHES:
+        for name in names:
             report=audit_batch(read_members(input_dir/("tga-concrete-kernel-"+name)),
                                name,batches[name],rows,plan,binding,source_hashes)
             reports.append(report)
             k.write(output/"progress.json",{"subject":current,"batches":reports})
         keys=[tuple(key) for report in reports for key in report["case_keys"]]
-        require(len(keys)==len(set(keys))==407 and set(keys)=={
-            (r["case"],r["variant"]) for r in plan["cases"] if r["batch"]!="deferred"},
+        require(len(keys)==len(set(keys))==(417 if full else 407) and set(keys)=={
+            (r["case"],r["variant"]) for r in plan["cases"] if full or r["batch"]!="deferred"},
             "aggregate case coverage")
         require(len({r["lean_version"] for r in reports})==1,"toolchain drift")
         require(k.agent.subject()==current,"source changed")
@@ -146,10 +150,10 @@ def run(input_dir,output):
             "source_sha256":source_hashes,"batches":reports,"batch_count":len(reports),
             "reported_kernel_accepted_cases":len(keys),
             "reported_steps":sum(r["steps"] for r in reports),
-            "deferred":[r for r in plan["cases"] if r["batch"]=="deferred"],
+            "deferred":[r for r in plan["cases"] if not full and r["batch"]=="deferred"],
             "scope":"aggregate current-subject kernel job reports and exact generated sources; no fresh kernel execution",
             "python_refinement_verified":False,"perfect_rating_earned":False,"release_disposition":"HOLD"})
-        print("Verified nine batch reports covering 407 cases; ten remain deferred.")
+        print(f"Verified {len(reports)} batch reports covering {len(keys)} cases.")
     except Exception as exc:
         k.write(output/"incomplete.json",{"subject":current,"error_type":type(exc).__name__,
                 "diagnostic":str(exc)[:1000],"release_disposition":"HOLD"})
@@ -163,5 +167,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--full",action="store_true")
     args=p.parse_args()
-    run(args.input,args.output)
+    run(args.input,args.output,full=args.full)

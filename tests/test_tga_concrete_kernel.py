@@ -79,6 +79,36 @@ class ConcreteKernelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"binding"):
             k.translate(cnf,1,packet)
 
+    def test_deferred_profile_and_shared_source(self):
+        n=128
+        cnf=[list(range(-1,-n-1,-1))]+[[i] for i in range(1,n+1)]
+        cert,_=r.search.produce(cnf,n)
+        packet=r.checked(cnf,n,cert)["refutation"]
+        self.assertEqual(len(packet["steps"]),129)
+        with self.assertRaisesRegex(ValueError,"formula budget"):
+            k.translate(cnf,n,packet)
+        with self.assertRaisesRegex(ValueError,"dimensions changed"):
+            k.translate(cnf,n,packet,deferred_case="and-256")
+        source=k.translate(cnf,n,packet,deferred_case="and-128")
+        self.assertIn("private def state0 : Clause 128 := []",source)
+        self.assertIn("private def row128 : Clause 128",source)
+        self.assertIn("root_refutation_unsat cnf node0",source)
+        self.assertEqual(source.count("private theorem node"),129)
+        self.assertLess(len(source.encode()),k.MAX_EXTENDED_SOURCE)
+        self.assertNotIn("native_decide",source)
+        self.assertNotIn("sorry",source)
+
+    def test_deferred_partition_exact(self):
+        rows={}
+        for name,(n,nclauses,nsteps) in k.DEFERRED.items():
+            key=(name,"large" if name.startswith(("and-","or-")) else "stress")
+            rows[key]=([[]]*nclauses,n,{"steps":[["conflict",0]]*nsteps})
+        plan={"cases":[{"case":key[0],"variant":key[1],"batch":"deferred"} for key in rows]}
+        self.assertEqual(len(k.deferred_batches(rows,plan)),10)
+        plan["cases"].pop()
+        with self.assertRaisesRegex(ValueError,"partition mismatch"):
+            k.deferred_batches(rows,plan)
+
     def test_empty_clause_zero_variables(self):
         cnf=[[]]
         cert,_=r.search.produce(cnf,0)

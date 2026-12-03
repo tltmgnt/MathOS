@@ -22,6 +22,16 @@ MAX_STEPS = 128
 MAX_CLAUSES = 128
 MAX_VARIABLES = 32
 BATCHES = ("smoke",) + tuple(f"batch-{i:02d}" for i in range(1,9))
+# Exact reviewed dimensions, not caller-supplied arbitrary budget increases.
+DEFERRED = {
+    "and-128": (128,129,129), "and-256": (256,257,257),
+    "and-512": (512,513,513), "or-128": (128,129,129),
+    "or-256": (256,257,257), "or-512": (512,513,513),
+    "full-7": (7,128,191), "pairs-6": (12,70,158),
+    "pairs-7": (14,135,318), "pairs-8": (16,264,638),
+}
+DEFERRED_BATCHES = tuple("deferred-"+name for name in DEFERRED)
+MAX_EXTENDED_SOURCE = 1024*1024
 HELPERS = ("all_at", "checked_conflict", "checked_unit")
 EXPECTED_CASES = ("dag-006", "dag-087", "dag-111", "dag-112",
                   "grounded-cycle", "ungrounded-cycle",
@@ -50,16 +60,24 @@ def clause(row,n):
     return "[" + ", ".join(literal(x,n) for x in row) + "]"
 
 
-def translate(clauses,n,packet):
+def translate(clauses,n,packet,*,deferred_case=None):
     """Check syntax and tree shape only. Lean must check local rule premises."""
     search.validate(clauses,n)
-    require(n<=MAX_VARIABLES and len(clauses)<=MAX_CLAUSES,"kernel formula budget")
+    if deferred_case is None:
+        require(n<=MAX_VARIABLES and len(clauses)<=MAX_CLAUSES,"kernel formula budget")
+    else:
+        require(deferred_case in DEFERRED,"unknown deferred profile")
     require(type(packet) is dict and set(packet)=={"schema","cnf_sha256","n","steps"}
             and packet["schema"]=="remetheon.tga.explicit-refutation/1"
             and type(packet["n"]) is int and packet["n"]==n
             and packet["cnf_sha256"]==c.digest(clauses),"refutation binding")
     steps=packet["steps"]
-    require(type(steps) is list and 1<=len(steps)<=MAX_STEPS,"kernel step budget")
+    require(type(steps) is list and bool(steps),"kernel step shape")
+    if deferred_case is None:
+        require(len(steps)<=MAX_STEPS,"kernel step budget")
+    else:
+        require((n,len(clauses),len(steps))==DEFERRED[deferred_case],
+                "deferred profile dimensions changed")
     nodes=[]
     pending=[([],None,0)]
     for step in steps:
@@ -68,7 +86,7 @@ def translate(clauses,n,packet):
         require(type(step) is list and len(step)>=2 and type(step[0]) is str
                 and type(step[1]) is int,"step shape")
         op,idx=step[:2]
-        node={"p":p,"step":step,"children":[]}
+        node={"p":p,"step":step,"children":[],"parent":parent}
         k=len(nodes)
         nodes.append(node)
         if parent is not None:
@@ -94,15 +112,30 @@ def translate(clauses,n,packet):
            "namespace ConcreteTGA", "set_option maxHeartbeats 4000000",
            "set_option maxRecDepth 4096",
            f"def cnf : List (Clause {n}) := ["+",\n  ".join(clause(row,n) for row in clauses)+"]"]
+    if deferred_case is not None:
+        # Preserve exact clause order and signed values. Reuse definitions rather
+        # than emit a full literal list at every node of a long unit chain.
+        lines=lines[:3]+["set_option maxHeartbeats 12000000",
+                         "set_option maxRecDepth 16384"]
+        lines.extend(f"private def row{i} : Clause {n} := {clause(row,n)}"
+                     for i,row in enumerate(clauses))
+        lines.append(f"def cnf : List (Clause {n}) := ["+
+                     ", ".join(f"row{i}" for i in range(len(clauses)))+"]")
+        for k,node in enumerate(nodes):
+            parent=node["parent"]
+            rhs="[]" if parent is None else f"{literal(node['p'][0],n)} :: state{parent}"
+            lines.append(f"private def state{k} : Clause {n} := {rhs}")
     for k in reversed(range(len(nodes))):
         node=nodes[k]
         op,idx,*rest=node["step"]
-        p=clause(node["p"],n)
+        p=clause(node["p"],n) if deferred_case is None else f"state{k}"
         children=node["children"]
+        if op in ("conflict","unit"):
+            row=clause(clauses[idx],n) if deferred_case is None else f"row{idx}"
         if op=="conflict":
-            rhs=f"checked_conflict cnf {p} {clause(clauses[idx],n)} (by decide) (by decide)"
+            rhs=f"checked_conflict cnf {p} {row} (by decide) (by decide)"
         elif op=="unit":
-            rhs=(f"checked_unit cnf {p} {clause(clauses[idx],n)} {literal(rest[0],n)} "
+            rhs=(f"checked_unit cnf {p} {row} {literal(rest[0],n)} "
                  f"(by decide) (by decide) node{children[0]}")
         else:
             rhs=f"Refutation.split (x := ({idx-1} : Fin {n})) node{children[1]} node{children[0]}"
@@ -110,7 +143,10 @@ def translate(clauses,n,packet):
     lines.extend([f"theorem certificate_unsat : ¬ ∃ s : Fin {n} → Bool, SatCNF s cnf :=",
                   "  root_refutation_unsat cnf node0","end ConcreteTGA",
                   "#print axioms ConcreteTGA.certificate_unsat",""])
-    return "\n".join(lines)
+    source="\n".join(lines)
+    if deferred_case is not None:
+        require(len(source.encode("utf-8"))<=MAX_EXTENDED_SOURCE,"extended source byte limit")
+    return source
 
 
 def catalog(results):
@@ -184,6 +220,21 @@ def partition(rows):
                     "cases":records}
 
 
+def deferred_batches(rows,plan):
+    expected={(r["case"],r["variant"]) for r in plan["cases"] if r["batch"]=="deferred"}
+    batches={}
+    for name,dimensions in DEFERRED.items():
+        key=(name,"large" if name.startswith(("and-","or-")) else "stress")
+        require(key in rows,"missing deferred case")
+        cnf,n,packet=rows[key]
+        require((n,len(cnf),len(packet["steps"]))==dimensions,
+                "deferred inventory changed")
+        batches["deferred-"+name]=[key]
+    require({key for group in batches.values() for key in group}==expected,
+            "deferred partition mismatch")
+    return batches
+
+
 def compile_lean(args,env,timeout=120):
     return subprocess.run(["lean","-DwarningAsError=true",*map(str,args)],
                           env=env,capture_output=True,text=True,timeout=timeout)
@@ -199,6 +250,9 @@ def run_batch(output,current,batch):
     rows=catalog(body["results"])
     batches,plan=partition(rows)
     write(output/"batch-plan.json",plan)
+    extended=batch in DEFERRED_BATCHES
+    if extended:
+        batches.update(deferred_batches(rows,plan))
     selected=batches[batch]
     write(output/"campaign-binding.json",{"subject":current,"campaign_sha256":campaign["sha256"],
           "refutation_task_sha256":c.digest(body["results"]["refutation"]),
@@ -224,10 +278,10 @@ def run_batch(output,current,batch):
             name,variant=key
             cnf,n,packet=rows[key]
             stem=f"case-{idx:02d}"
-            source=translate(cnf,n,packet)
+            source=translate(cnf,n,packet,deferred_case=name if extended else None)
             (output/(stem+".lean")).write_text(source,encoding="utf-8")
             write(output/(stem+".json"),{"case":name,"variant":variant,"clauses":cnf,"n":n,"refutation":packet})
-            proc=compile_lean([output/(stem+".lean")],env)
+            proc=compile_lean([output/(stem+".lean")],env,timeout=240 if extended else 120)
             (output/(stem+"-stdout.txt")).write_text(proc.stdout,encoding="utf-8")
             (output/(stem+"-stderr.txt")).write_text(proc.stderr,encoding="utf-8")
             require(proc.returncode==0,"concrete kernel rejection: "+name)
@@ -265,7 +319,7 @@ def run_batch(output,current,batch):
 
 
 def run(output,batch="smoke"):
-    require(batch in BATCHES,"unknown kernel batch")
+    require(batch in BATCHES+DEFERRED_BATCHES,"unknown kernel batch")
     current=agent.subject()
     output=output.resolve()
     require(output.is_relative_to(ROOT/"artifacts"),"output path")
@@ -287,6 +341,6 @@ def run(output,batch="smoke"):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--batch",choices=BATCHES,default="smoke")
+    p.add_argument("--batch",choices=BATCHES+DEFERRED_BATCHES,default="smoke")
     args=p.parse_args()
     run(args.output,args.batch)
