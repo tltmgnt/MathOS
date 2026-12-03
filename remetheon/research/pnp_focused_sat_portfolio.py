@@ -4,7 +4,7 @@ from . import pnp_focused_sat as focused
 from . import pnp_domain_first_portfolio as baseline
 from remetheon.research.pnp_xor_subsystem import eligible as xor_eligible
 from remetheon.research.pnp_structural_kernel import validate
-from mathos.research.pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 from mathos.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-focused-sat-portfolio/1"

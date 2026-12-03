@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mathos.research.pnp_unified_portfolio import run,verify_report,DEFAULT_PLANS
+from remetheon.research.pnp_unified_portfolio import run,verify_report,DEFAULT_PLANS
 from mathos.research.pnp_general_frontier import run as frontier,controls
 from mathos.research.pnp_structural_kernel import Budget,brute
 

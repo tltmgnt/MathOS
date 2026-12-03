@@ -201,6 +201,14 @@ class ResearchNamespaceTests(unittest.TestCase):
                     failures.append(f"{path}:{node.lineno}")
         self.assertEqual(failures, [], "Canonical consumers must use the canonical structural kernel")
 
+    def test_unified_portfolio_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_unified_portfolio")
+        legacy = importlib.import_module("math" + "os.research.pnp_unified_portfolio")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.Slice, canonical.Slice)
+        self.assertIs(legacy.DEFAULT_PLANS, canonical.DEFAULT_PLANS)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

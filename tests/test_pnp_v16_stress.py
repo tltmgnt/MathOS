@@ -7,7 +7,7 @@ import unittest
 from mathos.research import pnp_adaptive_decision as adaptive
 from mathos.research.pnp_v16_stress import bitset_reference, manifest, reference, chain, limits
 from mathos.research.pnp_structural_kernel import Budget, Exhausted
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 from mathos.research.pnp_certified_learning import verify_lemma
 
 

@@ -7,7 +7,7 @@ import unittest
 from mathos.research.pnp_adaptive_decision import search, verify_search, quota, solve, verify_report
 from mathos.research.pnp_structural_kernel import Budget, Exhausted
 from mathos.research.pnp_evidence_scheduler import _fit
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 
 
 def budget(steps=100_000):

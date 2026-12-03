@@ -5,7 +5,7 @@ from remetheon.research import pnp_domain_first_portfolio as p
 from remetheon.research import pnp_color_domain as domain
 from remetheon.research.pnp_domain_first_controls import controls
 from remetheon.research.pnp_domain_first_external import manifest
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 
 
 class DomainFirstTests(unittest.TestCase):

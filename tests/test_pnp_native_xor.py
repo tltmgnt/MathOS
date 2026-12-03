@@ -10,7 +10,7 @@ from remetheon.research.pnp_xor_frontier import encode
 from remetheon.research.pnp_xor_subsystem import extract
 from remetheon.research.pnp_conflict_frontier import bitset20
 from remetheon.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 
 
 def budget():

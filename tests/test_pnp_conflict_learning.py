@@ -7,7 +7,7 @@ from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_conflict_portfolio as portfolio
 from remetheon.research.pnp_conflict_frontier import manifest, reference, bitset20, parity_cycle
 from mathos.research.pnp_v16_stress import chain, bitset_reference, pigeon
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 from remetheon.research.pnp_structural_kernel import Budget
 
 

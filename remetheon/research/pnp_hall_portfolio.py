@@ -4,7 +4,7 @@ from mathos.research import pnp_adaptive_decision as adaptive
 from remetheon.research import pnp_hall_certificate as hall
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_evidence_scheduler import _limits
-from mathos.research.pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 SCHEMA = "mathos-pnp-hall-portfolio/1"
 
