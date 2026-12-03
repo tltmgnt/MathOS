@@ -2,6 +2,8 @@ name: PNP certified analogy
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_analogy.py'
+      - 'remetheon/research/pnp_analogy_frontier.py'
       - 'remetheon/research/pnp_knowledge_library.py'
       - 'remetheon/research/pnp_knowledge_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
@@ -12,6 +14,8 @@ on:
       - '.github/workflows/pnp-analogy.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_analogy.py'
+      - 'remetheon/research/pnp_analogy_frontier.py'
       - 'remetheon/research/pnp_knowledge_library.py'
       - 'remetheon/research/pnp_knowledge_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
@@ -36,14 +40,16 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_analogy.py' -v
+          python -m remetheon.research.pnp_analogy_frontier --help > /dev/null
+          python -m mathos.research.pnp_analogy_frontier --help > /dev/null
           mkdir -p artifacts/pnp-analogy
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-analogy/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-analogy/source.json --checkpoint artifacts/pnp-analogy/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --checkpoint artifacts/pnp-analogy/failures.json > /dev/null
           python -m remetheon.research.pnp_abstraction_frontier --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --failures artifacts/pnp-analogy/failures.json --checkpoint artifacts/pnp-analogy/abstraction.json > /dev/null
           python -m remetheon.research.pnp_knowledge_frontier --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --failures artifacts/pnp-analogy/failures.json --abstraction artifacts/pnp-analogy/abstraction.json --checkpoint artifacts/pnp-analogy/knowledge.json > /dev/null
-          python -m mathos.research.pnp_analogy_frontier --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --failures artifacts/pnp-analogy/failures.json --abstraction artifacts/pnp-analogy/abstraction.json --knowledge artifacts/pnp-analogy/knowledge.json --checkpoint artifacts/pnp-analogy/report.json > /dev/null
-          python -m mathos.research.pnp_analogy_frontier --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --failures artifacts/pnp-analogy/failures.json --abstraction artifacts/pnp-analogy/abstraction.json --knowledge artifacts/pnp-analogy/knowledge.json --audit artifacts/pnp-analogy/report.json > artifacts/pnp-analogy/audit.json
+          python -m remetheon.research.pnp_analogy_frontier --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --failures artifacts/pnp-analogy/failures.json --abstraction artifacts/pnp-analogy/abstraction.json --knowledge artifacts/pnp-analogy/knowledge.json --checkpoint artifacts/pnp-analogy/report.json > /dev/null
+          python -m remetheon.research.pnp_analogy_frontier --benchmark artifacts/pnp-analogy/source.json --scheduler artifacts/pnp-analogy/scheduler.json --failures artifacts/pnp-analogy/failures.json --abstraction artifacts/pnp-analogy/abstraction.json --knowledge artifacts/pnp-analogy/knowledge.json --audit artifacts/pnp-analogy/report.json > artifacts/pnp-analogy/audit.json
           python -c "import json; r=json.load(open('artifacts/pnp-analogy/report.json')); print(json.dumps(r['summary'],indent=2)); assert r['completion']=='completed' and r['summary']['fresh_cases']==24 and r['control']['match']['status']=='matched'"
       - uses: actions/upload-artifact@v4
         if: always()

@@ -12,7 +12,7 @@ from remetheon.research.pnp_evidence_scheduler import evaluate
 from remetheon.research.pnp_failure_synthesis import run as failures
 from remetheon.research.pnp_abstraction_frontier import run as abstraction
 from remetheon.research.pnp_knowledge_frontier import run as knowledge
-from mathos.research.pnp_analogy_frontier import run as analogy
+from remetheon.research.pnp_analogy_frontier import run as analogy
 
 
 class TestImplication(unittest.TestCase):

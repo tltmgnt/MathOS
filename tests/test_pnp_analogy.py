@@ -4,14 +4,14 @@ import json
 import random
 import unittest
 
-from mathos.research.pnp_analogy import find_strengthening,query_strengthened,verify_query_strengthened
+from remetheon.research.pnp_analogy import find_strengthening,query_strengthened,verify_query_strengthened
 from remetheon.research.pnp_knowledge_library import build,budget,verify_strengthening
 from remetheon.research.pnp_knowledge_frontier import strengthening_control,run as knowledge
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate
 from remetheon.research.pnp_failure_synthesis import run as failures
 from remetheon.research.pnp_abstraction_frontier import run as abstraction
-from mathos.research.pnp_analogy_frontier import run,audit
+from remetheon.research.pnp_analogy_frontier import run,audit
 from mathos.research.pnp_structural_kernel import brute
 
 
