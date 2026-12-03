@@ -15,6 +15,7 @@
 <script src="/canvas.js" defer></script>
 <script src="/voice.js" defer></script>
 <script src="/tutor.js" defer></script>
+<script src="/verify.js" defer></script>
 </head>
 <body>
 <main>
@@ -47,6 +48,12 @@
 <button type="button" id="tutor-why">Explain</button>
 <p id="tutor-status" role="status" aria-live="polite">Choose a hint or check your own answer.</p><div id="tutor-output" aria-label="Tutor guidance"></div>
 </fieldset>
+<fieldset id="proof-panel"><legend>Step-level mathematical verification</legend>
+<p class="notation-note">Use the original equation above. Enter one declared operation and resulting equation per line. Supports rational affine expressions in x; nonlinear terms and variable denominators are outside scope. Use explicit parentheses for division and multiplication.</p>
+<label for="proof-steps">Your algebraic steps</label><textarea id="proof-steps" rows="5" maxlength="3000" placeholder="subtract 5: 2x = 8&#10;divide 2: x = 4"></textarea>
+<p class="notation-note">Rules: simplify, swap, add NUMBER, subtract NUMBER, multiply NUMBER, divide NUMBER, classify: all or none. Nonzero multipliers and divisors only.</p>
+<button type="button" id="proof-check">Verify each step</button><p id="proof-status" role="status" aria-live="polite">Enter steps with a rule and resulting equation.</p>
+<div id="proof-output" aria-label="Per-step verification evidence"></div></fieldset>
 <fieldset id="capture-panel"><legend>Import printed equation from image</legend>
 <p class="notation-note">Optional local OCR. PNG or JPEG, up to 2 MiB. Use a tightly cropped printed equation. Recognition may be wrong; handwriting and structured mathematical OCR are not supported.</p>
 <label for="capture-file">Image file</label><input type="file" id="capture-file" accept="image/png,image/jpeg">
