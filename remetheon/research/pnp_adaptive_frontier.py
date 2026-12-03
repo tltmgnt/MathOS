@@ -7,8 +7,8 @@ import time
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train, execute, replay
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13, fresh_cases
-from mathos.research.pnp_learning_frontier import reference
-from mathos.research.pnp_certified_learning import solve as hybrid, verify_hybrid
+from remetheon.research.pnp_learning_frontier import reference
+from remetheon.research.pnp_certified_learning import solve as hybrid, verify_hybrid
 from remetheon.research.pnp_adaptive_decision import solve, verify_report
 from remetheon.research.pnp_outcome_engine import checkpoint
 

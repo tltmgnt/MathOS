@@ -4,7 +4,7 @@ import time
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
 from remetheon.research.pnp_evidence_scheduler import execute, replay, _limits
-from mathos.research.pnp_certified_learning import candidates, verify_lemma, _options, RECORDS
+from remetheon.research.pnp_certified_learning import candidates, verify_lemma, _options, RECORDS
 from remetheon.research import pnp_resolution_refutation as resolution
 from mathos.research import pnp_proof_abstraction as abstraction
 

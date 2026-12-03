@@ -421,6 +421,32 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(satlib.v16, engine)
         self.assertIs(satlib.certificate_bytes, frontier.certificate_bytes)
 
+    def test_certified_learning_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_certified_learning")
+        frontier = importlib.import_module("remetheon.research.pnp_learning_frontier")
+        for name, canonical in (("pnp_certified_learning", engine),
+                                ("pnp_learning_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        scheduler = importlib.import_module("remetheon.research.pnp_evidence_scheduler")
+        resolution = importlib.import_module("remetheon.research.pnp_resolution_refutation")
+        adaptive = importlib.import_module("remetheon.research.pnp_adaptive_decision")
+        adaptive_frontier = importlib.import_module("remetheon.research.pnp_adaptive_frontier")
+        unified = importlib.import_module("remetheon.research.pnp_unified_discovery_frontier_v18")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.propose, resolution.propose)
+        self.assertIs(engine.verify, resolution.verify)
+        self.assertIs(engine.execute, scheduler.execute)
+        self.assertIs(engine.replay, scheduler.replay)
+        self.assertIs(frontier.solve, engine.solve)
+        self.assertIs(frontier.verify_hybrid, engine.verify_hybrid)
+        self.assertIs(adaptive.verify_lemma, engine.verify_lemma)
+        self.assertIs(adaptive_frontier.reference, frontier.reference)
+        self.assertIs(adaptive_frontier.hybrid, engine.solve)
+        self.assertIs(unified.hybrid, engine.solve)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
