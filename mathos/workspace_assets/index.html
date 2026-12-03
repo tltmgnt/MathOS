@@ -14,6 +14,7 @@
 <script src="/capture.js" defer></script>
 <script src="/canvas.js" defer></script>
 <script src="/voice.js" defer></script>
+<script src="/tutor.js" defer></script>
 </head>
 <body>
 <main>
@@ -37,6 +38,15 @@
 <h2>Notation preview</h2><div id="notation-preview" class="notation-preview" aria-label="Mathematical notation preview">No expression yet.</div>
 <p id="notation-status" class="notation-note" role="status" aria-live="polite">Enter an expression to preview.</p>
 </form>
+<fieldset id="tutor-panel"><legend>Contextual mathematical tutor</legend>
+<p class="notation-note">Guidance uses the equation currently in the editor. Supports integer-coefficient linear equations only; no external AI or stored conversation.</p>
+<button type="button" id="tutor-hint">Next hint</button><button type="button" id="tutor-derive">Show derivation</button><button type="button" id="tutor-alternative">Alternative method</button>
+<label for="tutor-answer">Your answer (integer, fraction or solution-set description)</label><input id="tutor-answer" type="text" maxlength="64" autocomplete="off" style="width:100%;font:inherit">
+<button type="button" id="tutor-check">Check my answer</button>
+<label for="tutor-topic">Follow-up question</label><select id="tutor-topic"><option value="subtract">Why subtract from both sides?</option><option value="divide">Why divide by the coefficient?</option><option value="verify">How does substitution verify?</option><option value="zero">What if the coefficient is zero?</option></select>
+<button type="button" id="tutor-why">Explain</button>
+<p id="tutor-status" role="status" aria-live="polite">Choose a hint or check your own answer.</p><div id="tutor-output" aria-label="Tutor guidance"></div>
+</fieldset>
 <fieldset id="capture-panel"><legend>Import printed equation from image</legend>
 <p class="notation-note">Optional local OCR. PNG or JPEG, up to 2 MiB. Use a tightly cropped printed equation. Recognition may be wrong; handwriting and structured mathematical OCR are not supported.</p>
 <label for="capture-file">Image file</label><input type="file" id="capture-file" accept="image/png,image/jpeg">
