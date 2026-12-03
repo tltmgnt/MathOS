@@ -6,7 +6,9 @@ on:
       - 'remetheon/research/pnp_hall_library_router.py'
       - 'remetheon/research/pnp_hall_witness_memory.py'
       - 'remetheon/research/pnp_bounded_matching.py'
-      - 'mathos/research/pnp_signed_hall_subsystem.py'
+      - 'remetheon/research/pnp_signed_hall_subsystem.py'
+      - 'remetheon/research/pnp_hall_embedding_search.py'
+      - 'remetheon/research/pnp_hall_rectangular_embedding.py'
       - 'tests/independent_pnp_v18_*.py'
       - '.github/workflows/pnp-v18-bounded-hall-library.yml'
   workflow_dispatch:

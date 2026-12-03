@@ -3,7 +3,7 @@ import random
 import json
 from itertools import combinations, product
 from collections import Counter
-from mathos.research.pnp_signed_hall_subsystem import solve, replay
+from remetheon.research.pnp_signed_hall_subsystem import solve, replay
 from remetheon.research.pnp_bounded_matching import solve as strict
 
 

@@ -266,6 +266,8 @@ def run_cases(browser, origin):
         expect(start).to_be_enabled()
         start.click()
         expect(page.locator("#voice-stop")).to_be_enabled()
+        require(page.evaluate("typeof window.voiceFixture?.onresult === 'function'"),
+                "Speech recognition fixture was not installed")
         page.evaluate("window.voiceFixture.onresult({results:[[{transcript:'two x equals eight'}]]})")
         expect(page.locator("#voice-text")).to_have_value("2 x = 8")
         expect(page.locator("#problem")).to_have_value("")
@@ -283,7 +285,8 @@ def run_cases(browser, origin):
         expect(start).to_be_disabled()
         expect(page.locator("#voice-insert")).to_be_disabled()
 
-    voice_init = """() => {
+    # add_init_script executes source text; invoke the fixture initializer explicitly.
+    voice_init = """(() => {
         window.SpeechRecognition = class {
             start(){window.voiceFixture=this;}
             abort(){}
@@ -293,7 +296,7 @@ def run_cases(browser, origin):
             cancel:()=>{},speak:u=>{window.readbackFixture=u.text;}
         }});
         window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
-    }"""
+    })();"""
     def tutor(page):
         page.locator("#problem").fill("3x=1")
         for n in range(1,4):
