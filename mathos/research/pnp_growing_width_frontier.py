@@ -6,7 +6,7 @@ from .pnp_growing_width import family,certificate,verify,balanced_cut
 from remetheon.research.pnp_constraint_algebra import propose as affine,verify as verify_affine
 from remetheon.research.pnp_guided_inference import derive,replay
 from .pnp_inference_complexity import budget
-from .pnp_structural_kernel import Exhausted
+from remetheon.research.pnp_structural_kernel import Exhausted
 from .pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_evidence_benchmark import digest

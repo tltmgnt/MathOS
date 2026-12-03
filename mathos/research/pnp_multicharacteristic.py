@@ -9,7 +9,7 @@ from collections import Counter
 from .pnp_growing_width import torus,family as torus_family,certificate as torus_cert,verify as verify_torus
 from .pnp_expander_size import edges as expander_edges,family as expander_family,certify as expander_cert,verify as verify_expander
 from .pnp_field_portfolio import binary_proof,budget,IPS
-from .pnp_structural_kernel import validate
+from remetheon.research.pnp_structural_kernel import validate
 from .pnp_unified_portfolio import fingerprint
 
 SCHEMA="mathos-pnp-multicharacteristic/1"

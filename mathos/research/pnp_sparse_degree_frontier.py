@@ -9,7 +9,7 @@ from .pnp_sparse_degree import derive,evaluation,verify,coordinates
 from .pnp_degree_closure import derive as dense,verify as verify_dense
 from .pnp_cross_model import prism
 from .pnp_component_parity import propose as parity,verify as verify_parity
-from .pnp_structural_kernel import normalize,brute,Exhausted,Budget
+from remetheon.research.pnp_structural_kernel import normalize,brute,Exhausted,Budget
 from .pnp_inference_complexity import budget
 from .pnp_outcome_engine import checkpoint
 

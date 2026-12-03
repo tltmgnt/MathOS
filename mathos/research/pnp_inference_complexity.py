@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .pnp_structural_kernel import Budget, Exhausted
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 from remetheon.research.pnp_guided_inference import derive, replay
 from remetheon.research.pnp_resolution_refutation import propose, verify
 from remetheon.research.pnp_certificate_routes import propose as semantic, verify as verify_semantic

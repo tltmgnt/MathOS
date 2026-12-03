@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from .pnp_unified_portfolio import run as portfolio, verify_report, DEFAULT_PLANS
 from remetheon.research.pnp_recursive_separators import scope_obstruction
 from remetheon.research.pnp_recursive_frontier import family

@@ -6,7 +6,7 @@ from .pnp_characteristic import certify,verify,FIELDS
 from .pnp_growing_width import family,balanced_cut
 from .pnp_growing_width_frontier import balanced_strip
 from .pnp_inference_complexity import budget
-from .pnp_structural_kernel import Exhausted
+from remetheon.research.pnp_structural_kernel import Exhausted
 from .pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-characteristic-frontier/1"

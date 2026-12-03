@@ -4,7 +4,7 @@ The depth bound concerns binary resolution DAGs using original clauses as
 axioms, not all proof systems or SAT algorithms. The width bound concerns
 derived clauses, including when wider input axioms are permitted.
 """
-from .pnp_structural_kernel import normalize, validate
+from remetheon.research.pnp_structural_kernel import normalize, validate
 from remetheon.research.pnp_resolution_refutation import verify as verify_resolution
 from .pnp_unified_portfolio import fingerprint
 

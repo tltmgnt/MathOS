@@ -13,7 +13,7 @@ from remetheon.research.pnp_certificate_routes import ROUTES, propose, verify, e
 from .pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_reduction_arena import family
-from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
 
 ROUTE_SCOPE = {
     "constant": "all-true or all-false witness",

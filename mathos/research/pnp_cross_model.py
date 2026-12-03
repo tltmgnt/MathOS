@@ -5,7 +5,7 @@ axioms without extra inference rules, extension axioms or preprocessing.
 """
 from collections import Counter
 from itertools import combinations, product
-from .pnp_structural_kernel import validate, normalize
+from remetheon.research.pnp_structural_kernel import validate, normalize
 from remetheon.research.pnp_algebra_frontier import xor_block
 from .pnp_unified_portfolio import fingerprint
 

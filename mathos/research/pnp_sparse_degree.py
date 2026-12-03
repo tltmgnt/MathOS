@@ -6,7 +6,7 @@ preimage among degree <= D monomials for a fixed multiplier variable.
 """
 from itertools import combinations
 from math import comb
-from .pnp_structural_kernel import normalize,Exhausted
+from remetheon.research.pnp_structural_kernel import normalize,Exhausted
 from .pnp_boolean_lift import polynomial
 from .pnp_unified_portfolio import fingerprint
 

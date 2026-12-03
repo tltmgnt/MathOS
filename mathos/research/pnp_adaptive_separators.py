@@ -6,7 +6,7 @@ from itertools import combinations
 from .pnp_generalized_escape import (
     LEAF_CAP, _components, _condition, _vars, propose, verify,
 )
-from .pnp_structural_kernel import Budget, Exhausted
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 
 
 def _residual_profile(f, budget):

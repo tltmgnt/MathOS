@@ -48,5 +48,36 @@ class ConsumerAuditTests(unittest.TestCase):
                          [(1, "literal-reference", "alpha"), (2, "literal-reference", "beta")])
 
 
+    def test_migrated_structural_kernel_consumers(self):
+        names = """
+        pnp_adaptive_separators pnp_asymptotic_frontier
+        pnp_boolean_lift pnp_boolean_lift_frontier pnp_characteristic
+        pnp_characteristic_frontier pnp_component_parity pnp_compositional_frontier
+        pnp_conjecture_frontier pnp_convergence pnp_cross_model
+        pnp_cross_model_frontier pnp_degree_closure pnp_degree_frontier
+        pnp_dual_bounds pnp_dual_degree_frontier pnp_expander_frontier
+        pnp_expander_size pnp_field_frontier pnp_field_portfolio
+        pnp_general_frontier pnp_generalized_escape pnp_growing_width
+        pnp_growing_width_frontier pnp_hypothesis_obligations pnp_hypothesis_synthesis
+        pnp_inference_complexity pnp_inference_obstructions pnp_multicharacteristic
+        pnp_multicharacteristic_frontier pnp_proof_simulation
+        pnp_proof_simulation_frontier pnp_reduction_arena pnp_resolution_algebra
+        pnp_semantic_escape pnp_sparse_degree pnp_sparse_degree_frontier
+        pnp_symbolic_frontier pnp_transformation_agent pnp_v16_stress
+        """.split()
+        self.assertEqual(len(set(names)), 40)
+        alias = "pnp_structural_kernel"
+        for name in names:
+            path = audit.LEGACY_PATH + name + ".py"
+            with self.subTest(path=path):
+                tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"))
+                self.assertEqual(audit.scan_python(tree, path, {alias}), [])
+                imports = [node for node in ast.walk(tree)
+                           if isinstance(node, ast.ImportFrom)
+                           and node.level == 0
+                           and node.module == "remetheon.research." + alias]
+                self.assertEqual(len(imports), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

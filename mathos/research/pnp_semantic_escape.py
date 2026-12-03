@@ -4,7 +4,7 @@ The recognizer only tries constant assignments or a bounded five-variable
 contradictory core. It does not decide general SAT.
 """
 from itertools import combinations
-from .pnp_structural_kernel import normalize, brute, truth
+from remetheon.research.pnp_structural_kernel import normalize, brute, truth
 
 
 def propose(n, clauses, budget):

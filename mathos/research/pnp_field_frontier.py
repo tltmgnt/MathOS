@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from .pnp_field_portfolio import graph_case,verify_graph,cycle_case,verify_cycle
-from .pnp_structural_kernel import Exhausted
+from remetheon.research.pnp_structural_kernel import Exhausted
 from .pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-field-frontier/1"

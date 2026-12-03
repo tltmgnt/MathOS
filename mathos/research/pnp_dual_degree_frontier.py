@@ -11,7 +11,7 @@ from .pnp_resolution_algebra import lift,verify as verify_lift
 from remetheon.research.pnp_resolution_refutation import propose as resolution
 from .pnp_cross_model import propose as first_step,verify as verify_first_step
 from remetheon.research.pnp_algebra_frontier import xor_block
-from .pnp_structural_kernel import normalize,brute,Exhausted
+from remetheon.research.pnp_structural_kernel import normalize,brute,Exhausted
 from .pnp_inference_complexity import budget
 from .pnp_outcome_engine import checkpoint
 

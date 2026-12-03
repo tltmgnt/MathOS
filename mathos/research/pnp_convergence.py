@@ -4,7 +4,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from .pnp_structural_kernel import Budget, Exhausted, brute, normalize, primal, two_sat
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize, primal, two_sat
 from .pnp_dual_bounds import converge, verify_bounds, EXACT_LIMIT
 from .pnp_transformation_agent import unit_transform, verify_transform
 from remetheon.research.pnp_outcome_registry import decompose
