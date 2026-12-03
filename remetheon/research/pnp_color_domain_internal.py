@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from . import pnp_color_domain_portfolio as candidate
-from mathos.research import pnp_bucket_cdcl_portfolio as baseline
+from remetheon.research import pnp_bucket_cdcl_portfolio as baseline
 from mathos.research.pnp_native_xor_frontier import manifest,reference
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
 from mathos.research.pnp_evidence_benchmark import digest

@@ -1,12 +1,12 @@
 """Explicit two-factor ablation: indexed search and probe quota."""
 import time
-from . import pnp_indexed_rup as indexed
-from . import pnp_bucket_cdcl as optimized
+from mathos.research import pnp_indexed_rup as indexed
+from mathos.research import pnp_bucket_cdcl as optimized
 from remetheon.research import pnp_coloring_portfolio as fallback
 from remetheon.research.pnp_indexed_rup_portfolio import eligible
-from .pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_scheduler import _limits
+from mathos.research.pnp_structural_kernel import validate
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-bucket-cdcl-portfolio/1"
 MODES=("optimized_half","frozen_extended","candidate")

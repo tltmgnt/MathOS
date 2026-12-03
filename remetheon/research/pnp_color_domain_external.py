@@ -18,8 +18,8 @@ from mathos.research import pnp_indexed_rup as indexed
 from mathos.research import pnp_bucket_cdcl as optimized
 from . import pnp_color_domain as domain
 from . import pnp_color_domain_portfolio as candidate
-from mathos.research import pnp_bucket_cdcl_portfolio as baseline
-from mathos.research.pnp_bucket_cdcl_external import manifest as old_manifest
+from remetheon.research import pnp_bucket_cdcl_portfolio as baseline
+from remetheon.research.pnp_bucket_cdcl_external import manifest as old_manifest
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
 from mathos.research.pnp_evidence_benchmark import digest

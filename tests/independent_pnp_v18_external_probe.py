@@ -6,7 +6,7 @@ from mathos.research import pnp_external_satlib as corpus
 from mathos.research import pnp_v18_near_hall_portfolio as candidate
 from mathos.research import pnp_v18_general_fallback as previous
 from mathos.research import pnp_bucket_cdcl as bucket
-from mathos.research import pnp_bucket_cdcl_portfolio as main_portfolio
+from remetheon.research import pnp_bucket_cdcl_portfolio as main_portfolio
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
 from mathos.research.pnp_structural_kernel import Budget,Exhausted
