@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from .pnp_cross_model import prism,propose,verify
-from .pnp_constraint_algebra import propose as affine, verify as verify_affine
+from remetheon.research.pnp_constraint_algebra import propose as affine, verify as verify_affine
 from .pnp_guided_inference import derive,replay
 from .pnp_inference_complexity import budget
 from .pnp_structural_kernel import Exhausted

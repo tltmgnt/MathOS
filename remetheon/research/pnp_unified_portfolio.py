@@ -11,7 +11,7 @@ import json
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate, normalize
 from remetheon.research import pnp_certificate_routes as semantic
 from remetheon.research import pnp_triple_parity as parity
-from mathos.research import pnp_constraint_algebra as algebra
+from remetheon.research import pnp_constraint_algebra as algebra
 from mathos.research import pnp_compositional as components
 from mathos.research import pnp_recursive_separators as recursive
 from mathos.research import pnp_reduction_portfolio as reduction

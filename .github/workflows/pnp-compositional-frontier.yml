@@ -2,12 +2,14 @@ name: PNP compositional proof frontier
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_constraint_algebra.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_compositional.py'
       - 'formal/PnpComposition.lean'
       - '.github/workflows/pnp-compositional-frontier.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_constraint_algebra.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_compositional.py'
       - 'formal/PnpComposition.lean'

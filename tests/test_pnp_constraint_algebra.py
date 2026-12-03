@@ -5,12 +5,39 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mathos.research.pnp_constraint_algebra import MODES, propose, verify, solve, verify_solution
+from remetheon.research.pnp_constraint_algebra import (
+    ARITY, CONDITION_LIMIT, MODES, propose, verify, solve, verify_solution,
+)
 from mathos.research.pnp_algebra_frontier import xor_block, controls, run
-from mathos.research.pnp_structural_kernel import Budget, brute
+from remetheon.research.pnp_structural_kernel import Budget, brute
 
 
 class TestAlgebra(unittest.TestCase):
+    def test_historical_algebra_certificate_contract(self):
+        self.assertEqual(MODES, ("bijunctive", "affine"))
+        self.assertEqual((ARITY, CONDITION_LIMIT), (4, 8))
+        f = [[1]]
+        affine = {
+            "schema": "mathos-pnp-relation-algebra/1",
+            "mode": "affine", "normalized_n": 1, "new_to_old": [1],
+            "blocks": [{"scope": [1], "constraints": [[[1], 1]]}],
+            "constraints": [[[1], 1]],
+            "decision_certificate": {"kind": "sat_witness", "assignment": [True]},
+            "n": 0, "clauses": [],
+        }
+        self.assertTrue(verify(1, f, affine, Budget()))
+        self.assertEqual(json.loads(json.dumps(propose(1, f, "affine", Budget()))), affine)
+        mixed = {"schema": "mathos-pnp-mixed-algebra/1", "kind": "direct",
+                 "proof": affine, "n": 0, "clauses": []}
+        self.assertTrue(verify_solution(1, f, mixed, Budget()))
+        with self.assertRaises(ValueError):
+            verify(1, f, {**affine, "decision_certificate":
+                          {"kind": "sat_witness", "assignment": [False]}}, Budget())
+        with self.assertRaises(ValueError):
+            verify_solution(1, f, {**mixed, "clauses": [[]]}, Budget())
+        with self.assertRaises(ValueError):
+            solve(1, f, Budget(), condition_limit=9)
+
     def test_every_ternary_relation(self):
         bits=list(itertools.product((False,True),repeat=3))
         for mask in range(256):

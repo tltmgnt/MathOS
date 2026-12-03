@@ -4,7 +4,7 @@ import json
 from itertools import product
 from pathlib import Path
 
-from .pnp_constraint_algebra import MODES, propose, verify, solve, verify_solution
+from remetheon.research.pnp_constraint_algebra import MODES, propose, verify, solve, verify_solution
 from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from .pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose

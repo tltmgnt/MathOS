@@ -7,7 +7,7 @@ different modes. No universal SAT or algorithm-independent lower bound.
 from itertools import combinations, product
 
 from .pnp_structural_kernel import normalize
-from .pnp_constraint_algebra import MODES, propose, verify
+from remetheon.research.pnp_constraint_algebra import MODES, propose, verify
 
 MAX_K = 3
 MAX_CANDIDATES = 256
