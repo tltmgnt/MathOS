@@ -9,7 +9,7 @@ from .pnp_proof_simulation_frontier import run as simulation_run
 from .pnp_barrier_frontier import run as barrier_run
 from .pnp_evidence_benchmark import digest
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_structural_kernel import Exhausted
 
 SCHEMA="mathos-pnp-conjecture-refinement/1"

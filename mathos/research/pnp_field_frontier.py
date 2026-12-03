@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from .pnp_field_portfolio import graph_case,verify_graph,cycle_case,verify_cycle
 from remetheon.research.pnp_structural_kernel import Exhausted
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-field-frontier/1"
 GRAPH_CASES=tuple((k,s,o) for k,sizes in (("torus",(5,8,16)),("expander",(6,8,9,10)))

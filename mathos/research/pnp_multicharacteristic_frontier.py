@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from .pnp_multicharacteristic import certify,verify,SIZES
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_structural_kernel import Exhausted
 
 SCHEMA="mathos-pnp-multicharacteristic-frontier/1"

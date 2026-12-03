@@ -6,7 +6,7 @@ from pathlib import Path
 
 from remetheon.research.pnp_certificate_routes import ROUTES, propose as old_propose
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, normalize, brute
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from remetheon.research.pnp_triple_parity import signed_family, propose, verify
 

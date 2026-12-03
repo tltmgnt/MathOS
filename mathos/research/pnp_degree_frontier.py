@@ -9,7 +9,7 @@ from .pnp_boolean_lift_frontier import audit as audit_v29,attempt as lift_attemp
 from .pnp_evidence_benchmark import digest
 from .pnp_inference_complexity import budget
 from remetheon.research.pnp_structural_kernel import normalize,brute,Exhausted
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 
 SCHEMA="mathos-pnp-degree-frontier/1"

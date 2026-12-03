@@ -7,7 +7,7 @@ from .pnp_expander_size import family,certify,verify as verify_expander
 from .pnp_inference_obstructions import chain,balanced_proof
 from .pnp_inference_complexity import budget
 from remetheon.research.pnp_structural_kernel import Exhausted,normalize
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_unified_portfolio import fingerprint
 from .pnp_evidence_benchmark import digest

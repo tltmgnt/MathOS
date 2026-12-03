@@ -8,7 +8,7 @@ from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, n
 from .pnp_dual_bounds import converge, verify_bounds, EXACT_LIMIT
 from .pnp_transformation_agent import unit_transform, verify_transform
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 
 SHARED_LEMMAS = (

@@ -79,5 +79,32 @@ class ConsumerAuditTests(unittest.TestCase):
                 self.assertEqual(len(imports), 1)
 
 
+    def test_migrated_outcome_engine_consumers(self):
+        names = """
+        pnp_asymptotic_frontier pnp_barrier_frontier pnp_boolean_lift_frontier
+        pnp_characteristic_frontier pnp_compositional_frontier pnp_conjecture_frontier
+        pnp_convergence pnp_cross_model_frontier pnp_degree_frontier
+        pnp_dual_degree_frontier pnp_expander_frontier pnp_field_frontier
+        pnp_general_frontier pnp_growing_width_frontier pnp_hypothesis_obligations
+        pnp_hypothesis_synthesis pnp_inference_complexity pnp_multicharacteristic_frontier
+        pnp_proof_simulation_frontier pnp_reduction_arena pnp_sparse_degree_frontier
+        pnp_symbolic_frontier pnp_v16_stress
+        """.split()
+        self.assertEqual(len(set(names)), 23)
+        alias = "pnp_outcome_engine"
+        for name in names:
+            path = audit.LEGACY_PATH + name + ".py"
+            with self.subTest(path=path):
+                tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"))
+                self.assertEqual(audit.scan_python(tree, path, {alias}), [])
+                imports = [node for node in ast.walk(tree)
+                           if isinstance(node, ast.ImportFrom)
+                           and node.level == 0
+                           and node.module == "remetheon.research." + alias]
+                self.assertEqual(len(imports), 1)
+                self.assertEqual([(item.name, item.asname) for item in imports[0].names],
+                                 [("checkpoint", None)])
+
+
 if __name__ == "__main__":
     unittest.main()

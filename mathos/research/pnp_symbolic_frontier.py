@@ -11,7 +11,7 @@ from .pnp_expander_size import family as expander
 from .pnp_conjecture_frontier import audit as audit_v27
 from .pnp_evidence_benchmark import digest
 from .pnp_inference_complexity import budget
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from remetheon.research.pnp_structural_kernel import Exhausted
 

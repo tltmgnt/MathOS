@@ -5,7 +5,7 @@ from pathlib import Path
 from .pnp_expander_size import family,certify,verify
 from .pnp_inference_complexity import budget
 from remetheon.research.pnp_structural_kernel import Exhausted
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_evidence_benchmark import digest
 

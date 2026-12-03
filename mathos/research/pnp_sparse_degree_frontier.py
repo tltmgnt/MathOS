@@ -11,7 +11,7 @@ from .pnp_cross_model import prism
 from .pnp_component_parity import propose as parity,verify as verify_parity
 from remetheon.research.pnp_structural_kernel import normalize,brute,Exhausted,Budget
 from .pnp_inference_complexity import budget
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-sparse-degree-frontier/1"
 SEED=32032
