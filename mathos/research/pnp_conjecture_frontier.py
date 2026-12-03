@@ -7,7 +7,7 @@ from .pnp_conjecture_refinement import (grammar,refine,verify_refinement,
 from .pnp_hypothesis_obligations import run as hypotheses_run,audit as hypotheses_audit
 from .pnp_proof_simulation_frontier import run as simulation_run
 from .pnp_barrier_frontier import run as barrier_run
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_outcome_registry import decompose
 from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_structural_kernel import Exhausted

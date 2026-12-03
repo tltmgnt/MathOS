@@ -138,5 +138,43 @@ class ConsumerAuditTests(unittest.TestCase):
         self.assertEqual(total, 17)
 
 
+    def test_migrated_evidence_consumers(self):
+        names = """
+        pnp_barrier_frontier pnp_boolean_lift_frontier pnp_complexity_barriers
+        pnp_conjecture_frontier pnp_conjecture_refinement pnp_cross_model_frontier
+        pnp_degree_frontier pnp_expander_frontier pnp_growing_width_frontier
+        pnp_hypothesis_obligations pnp_inference_complexity
+        pnp_proof_simulation_frontier pnp_symbolic_frontier pnp_symbolic_parity
+        pnp_v16_stress
+        """.split()
+        self.assertEqual(len(set(names)), 15)
+        aliases = {"pnp_evidence_benchmark", "pnp_evidence_scheduler",
+                   "pnp_failure_synthesis"}
+        total = 0
+        for name in names:
+            path = audit.LEGACY_PATH + name + ".py"
+            with self.subTest(path=path):
+                tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"))
+                self.assertEqual(audit.scan_python(tree, path, aliases), [])
+                imports = [node for node in ast.walk(tree)
+                           if isinstance(node, ast.ImportFrom)
+                           and node.level == 0
+                           and node.module in {"remetheon.research." + a for a in aliases}]
+                expected = {"pnp_evidence_benchmark": [("digest", None)]}
+                if name == "pnp_v16_stress":
+                    expected.update({
+                        "pnp_evidence_scheduler": [("train", None), ("execute", None),
+                                                   ("replay", None)],
+                        "pnp_failure_synthesis": [("audit", "audit_v13"), ("fresh_cases", None)],
+                    })
+                self.assertEqual(len(imports), len(expected))
+                actual = {node.module.rsplit(".", 1)[-1]:
+                          [(item.name, item.asname) for item in node.names]
+                          for node in imports}
+                self.assertEqual(actual, expected)
+                total += len(imports)
+        self.assertEqual(total, 17)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,7 +6,7 @@ from .pnp_complexity_barriers import (transcript,verify_transcript,algebraic_con
     verify_algebraic,natural_control,verify_natural,dossier,verify_dossier)
 from remetheon.research.pnp_outcome_registry import decompose
 from remetheon.research.pnp_outcome_engine import checkpoint
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 
 SIZES=(1,2,3,4,6,8,10,12)
 SCHEMA="mathos-pnp-barrier-frontier/1"

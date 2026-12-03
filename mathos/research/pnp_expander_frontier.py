@@ -7,7 +7,7 @@ from .pnp_inference_complexity import budget
 from remetheon.research.pnp_structural_kernel import Exhausted
 from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 
 SIDES=(2,3,4,6,8,10)
 SCHEMA="mathos-pnp-expander-frontier/1"

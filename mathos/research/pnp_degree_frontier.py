@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .pnp_degree_closure import adaptive,verify_adaptive
 from .pnp_boolean_lift_frontier import audit as audit_v29,attempt as lift_attempt,verify_attempt
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from .pnp_inference_complexity import budget
 from remetheon.research.pnp_structural_kernel import normalize,brute,Exhausted
 from remetheon.research.pnp_outcome_engine import checkpoint
