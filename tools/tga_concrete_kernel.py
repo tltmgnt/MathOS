@@ -1,0 +1,215 @@
+"""Translate bounded actual TGA refutations to concrete Lean proof terms.
+
+The generated proof supplies no assumptions about UNSAT. Clause membership
+and each local inference premise are discharged by kernel-reduced decide.
+The translator is not itself formally verified. No native_decide or model calls.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+from tools import tga_dual_certificate as c
+from tools import tga_dual_formal_audit as audit
+from tools import tga_improvement_agent as agent
+from tools import tga_search_certificate as search
+
+ROOT = agent.ROOT
+MAX_STEPS = 128
+MAX_CLAUSES = 128
+MAX_VARIABLES = 32
+HELPERS = ("all_at", "checked_conflict", "checked_unit")
+EXPECTED_CASES = ("dag-006", "dag-087", "dag-111", "dag-112",
+                  "grounded-cycle", "ungrounded-cycle",
+                  "modeled-Birch-Swinnerton-Dyer", "modeled-Hodge",
+                  "modeled-Navier-Stokes", "modeled-P-versus-NP",
+                  "modeled-Poincare", "modeled-Riemann", "modeled-Yang-Mills",
+                  "full-5", "pairs-5")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n",
+                    encoding="utf-8")
+
+
+def literal(lit, n):
+    require(type(lit) is int and 1 <= abs(lit) <= n, "literal range")
+    return f"(({abs(lit)-1} : Fin {n}), {'true' if lit>0 else 'false'})"
+
+
+def clause(row,n):
+    return "[" + ", ".join(literal(x,n) for x in row) + "]"
+
+
+def translate(clauses,n,packet):
+    """Check syntax and tree shape only. Lean must check local rule premises."""
+    search.validate(clauses,n)
+    require(n<=MAX_VARIABLES and len(clauses)<=MAX_CLAUSES,"kernel formula budget")
+    require(type(packet) is dict and set(packet)=={"schema","cnf_sha256","n","steps"}
+            and packet["schema"]=="remetheon.tga.explicit-refutation/1"
+            and type(packet["n"]) is int and packet["n"]==n
+            and packet["cnf_sha256"]==c.digest(clauses),"refutation binding")
+    steps=packet["steps"]
+    require(type(steps) is list and 1<=len(steps)<=MAX_STEPS,"kernel step budget")
+    nodes=[]
+    pending=[([],None,0)]
+    for step in steps:
+        require(bool(pending),"extra tree step")
+        p,parent,slot=pending.pop()
+        require(type(step) is list and len(step)>=2 and type(step[0]) is str
+                and type(step[1]) is int,"step shape")
+        op,idx=step[:2]
+        node={"p":p,"step":step,"children":[]}
+        k=len(nodes)
+        nodes.append(node)
+        if parent is not None:
+            nodes[parent]["children"][slot]=k
+        if op=="split":
+            require(len(step)==2 and 1<=idx<=n,"split range")
+            node["children"]=[None,None]  # true, false in transcript order
+            pending.extend([([-idx]+p,k,1),([idx]+p,k,0)])
+        elif op=="unit":
+            require(len(step)==3 and 0<=idx<len(clauses),"unit shape")
+            lit=step[2]
+            literal(lit,n)
+            node["children"]=[None]
+            pending.append(([lit]+p,k,0))
+        elif op=="conflict":
+            require(len(step)==2 and 0<=idx<len(clauses),"conflict shape")
+        else:
+            raise ValueError("unknown proof step")
+    require(not pending,"incomplete proof tree")
+    # Only validated integers and fixed source syntax enter generated Lean.
+    # Explicit clause values avoid partial indexing or hidden default clauses.
+    lines=["import TGAConcreteRefutation","open TGACoverage TGAKernel",
+           "namespace ConcreteTGA", "set_option maxHeartbeats 4000000",
+           "set_option maxRecDepth 4096",
+           f"def cnf : List (Clause {n}) := ["+",\n  ".join(clause(row,n) for row in clauses)+"]"]
+    for k in reversed(range(len(nodes))):
+        node=nodes[k]
+        op,idx,*rest=node["step"]
+        p=clause(node["p"],n)
+        children=node["children"]
+        if op=="conflict":
+            rhs=f"checked_conflict cnf {p} {clause(clauses[idx],n)} (by decide) (by decide)"
+        elif op=="unit":
+            rhs=(f"checked_unit cnf {p} {clause(clauses[idx],n)} {literal(rest[0],n)} "
+                 f"(by decide) (by decide) node{children[0]}")
+        else:
+            rhs=f"Refutation.split (x := ({idx-1} : Fin {n})) node{children[1]} node{children[0]}"
+        lines.append(f"private theorem node{k} : Refutation cnf {p} :=\n  {rhs}")
+    lines.extend([f"theorem certificate_unsat : ¬ ∃ s : Fin {n} → Bool, SatCNF s cnf :=",
+                  "  root_refutation_unsat cnf node0","end ConcreteTGA",
+                  "#print axioms ConcreteTGA.certificate_unsat",""])
+    return "\n".join(lines)
+
+
+def cases(results):
+    formulas={(r["case"],r["variant"]):(r["clauses"],len(r["leaves"]))
+              for r in results["encoding"]["cases"]}
+    rows={}
+    for r in results["refutation"]["prior_refutations"]:
+        if r["case"] not in EXPECTED_CASES or r["variant"]!="original":
+            continue
+        cnf,n=formulas[(r["case"],r["variant"])]
+        require(r["case"] not in rows,"duplicate concrete case")
+        rows[r["case"]]=(cnf,n,r["refutation"])
+    for r in results["refutation"]["stress_cases"]:
+        if r["case"] in ("full-5","pairs-5"):
+            require(r["case"] not in rows,"duplicate stress case")
+            rows[r["case"]]=(r["clauses"],r["n"],r["refutation"])
+    require(set(rows)==set(EXPECTED_CASES),"concrete case coverage")
+    return rows
+
+
+def compile_lean(args,env,timeout=120):
+    return subprocess.run(["lean","-DwarningAsError=true",*map(str,args)],
+                          env=env,capture_output=True,text=True,timeout=timeout)
+
+
+def run(output):
+    current=agent.subject()
+    output=output.resolve()
+    require(output.is_relative_to(ROOT/"artifacts"),"output path")
+    output.mkdir(parents=True,exist_ok=False)
+    ver=subprocess.run(["lean","--version"],capture_output=True,text=True,timeout=15)
+    require(ver.returncode==0 and ver.stdout.startswith("Lean (version 4.14.0"),"Lean version")
+    campaign=agent.campaign(current)
+    body=campaign["body"]
+    require(body["status"]=="AUTOMATED_PROFILE_COMPLETE" and
+            campaign["sha256"]==c.digest(body),"source campaign incomplete")
+    rows=cases(body["results"])
+    write(output/"campaign-binding.json",{"subject":current,"campaign_sha256":campaign["sha256"],
+          "refutation_task_sha256":c.digest(body["results"]["refutation"]),
+          "encoding_task_sha256":c.digest(body["results"]["encoding"])})
+    source_paths=[ROOT/"formal/TGACoverageEncoding.lean",ROOT/"formal/TGAConcreteRefutation.lean"]
+    sources={p.name:p.read_bytes() for p in source_paths}
+    records=[]
+    with tempfile.TemporaryDirectory(prefix="tga-kernel-") as tmp:
+        root=Path(tmp)
+        env={**os.environ,"LEAN_PATH":str(root)}
+        for path in source_paths:
+            # Stage exact source beside the corresponding .olean.
+            (root/path.name).write_bytes(sources[path.name])
+        for path in source_paths:
+            proc=compile_lean(["--root="+str(root),"-o",root/(path.stem+".olean"),root/path.name],env)
+            (output/(path.stem+"-stdout.txt")).write_text(proc.stdout,encoding="utf-8")
+            (output/(path.stem+"-stderr.txt")).write_text(proc.stderr,encoding="utf-8")
+            require(proc.returncode==0,"Lean helper compilation failed: "+path.name)
+        helper_axioms=audit.parse((output/"TGAConcreteRefutation-stdout.txt").read_text(),
+                                  "TGAKernel",HELPERS)
+        for idx,name in enumerate(EXPECTED_CASES):
+            cnf,n,packet=rows[name]
+            stem=f"case-{idx:02d}"
+            source=translate(cnf,n,packet)
+            (output/(stem+".lean")).write_text(source,encoding="utf-8")
+            write(output/(stem+".json"),{"case":name,"clauses":cnf,"n":n,"refutation":packet})
+            proc=compile_lean([output/(stem+".lean")],env)
+            (output/(stem+"-stdout.txt")).write_text(proc.stdout,encoding="utf-8")
+            (output/(stem+"-stderr.txt")).write_text(proc.stderr,encoding="utf-8")
+            require(proc.returncode==0,"concrete kernel rejection: "+name)
+            axioms=audit.parse(proc.stdout,"ConcreteTGA",("certificate_unsat",))
+            records.append({"case":name,"stem":stem,"n":n,"clauses":len(cnf),
+                            "steps":len(packet["steps"]),"cnf_sha256":c.digest(cnf),
+                            "refutation_sha256":c.digest(packet),
+                            "source_sha256":c.digest(source),"axioms":axioms})
+        # Well-formed but false local conflict premise, in a satisfiable formula.
+        # The translator deliberately permits it; Lean must reject the proof.
+        cnf=[[1]]
+        invalid={"schema":"remetheon.tga.explicit-refutation/1","cnf_sha256":c.digest(cnf),
+                 "n":1,"steps":[["conflict",0]]}
+        negative=output/"negative.lean"
+        negative.write_text(translate(cnf,1,invalid),encoding="utf-8")
+        write(output/"negative.json",{"clauses":cnf,"n":1,"refutation":invalid})
+        proc=compile_lean([negative],env)
+        (output/"negative-stdout.txt").write_text(proc.stdout,encoding="utf-8")
+        (output/"negative-stderr.txt").write_text(proc.stderr,encoding="utf-8")
+        require(proc.returncode!=0 and "decide" in (proc.stdout+proc.stderr),
+                "invalid concrete proof was not rejected at decidable premise")
+    require(agent.subject()==current and all(p.read_bytes()==sources[p.name] for p in source_paths),
+            "source changed during kernel campaign")
+    import hashlib
+    summary={"schema":"remetheon.tga.concrete-kernel/1","subject":current,
+             "lean_version":ver.stdout.strip(),"campaign_sha256":campaign["sha256"],
+             "source_sha256":{k:hashlib.sha256(v).hexdigest() for k,v in sources.items()},
+             "helper_axioms":helper_axioms,"cases":records,"case_count":len(records),
+             "steps_checked":sum(r["steps"] for r in records),"false_premise_rejected":True,
+             "scope":"concrete encoded CNF unsatisfiability; not full Python refinement or mathematical theorem proof",
+             "python_refinement_verified":False,"perfect_rating_earned":False,"release_disposition":"HOLD"}
+    write(output/"summary.json",summary)
+    (output/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n"
+                                        for p in sorted(output.iterdir())),encoding="ascii")
+    print(json.dumps({k:v for k,v in summary.items() if k!="cases"},sort_keys=True))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output",type=Path,required=True)
+    run(p.parse_args().output)
