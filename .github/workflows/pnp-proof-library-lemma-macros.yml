@@ -2,6 +2,7 @@ name: PNP hierarchical guarded lemma macros v17.15
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_lemma_macros*.py'
       - 'remetheon/research/pnp_library_orbit_split*.py'
       - 'remetheon/research/pnp_library_canonical*.py'
       - 'remetheon/research/pnp_library_admission*.py'
@@ -28,13 +29,15 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_library_lemma_macros.py' -v
+          python -m remetheon.research.pnp_library_lemma_macros_frontier --help > /dev/null
+          python -m mathos.research.pnp_library_lemma_macros_frontier --help > /dev/null
           mkdir -p artifacts/pnp-lemma-macros
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-lemma-macros/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-lemma-macros/source.json --checkpoint artifacts/pnp-lemma-macros/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-lemma-macros/source.json --scheduler artifacts/pnp-lemma-macros/scheduler.json --checkpoint artifacts/pnp-lemma-macros/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-lemma-macros/source.json --scheduler artifacts/pnp-lemma-macros/scheduler.json --failures artifacts/pnp-lemma-macros/failures.json --checkpoint artifacts/pnp-lemma-macros/v17.json > /dev/null
-          python -m mathos.research.pnp_library_lemma_macros_frontier --benchmark artifacts/pnp-lemma-macros/source.json --scheduler artifacts/pnp-lemma-macros/scheduler.json --failures artifacts/pnp-lemma-macros/failures.json --v17 artifacts/pnp-lemma-macros/v17.json --checkpoint artifacts/pnp-lemma-macros/report.json
-          python -m mathos.research.pnp_library_lemma_macros_frontier --benchmark artifacts/pnp-lemma-macros/source.json --scheduler artifacts/pnp-lemma-macros/scheduler.json --failures artifacts/pnp-lemma-macros/failures.json --v17 artifacts/pnp-lemma-macros/v17.json --audit artifacts/pnp-lemma-macros/report.json > artifacts/pnp-lemma-macros/audit.json
+          python -m remetheon.research.pnp_library_lemma_macros_frontier --benchmark artifacts/pnp-lemma-macros/source.json --scheduler artifacts/pnp-lemma-macros/scheduler.json --failures artifacts/pnp-lemma-macros/failures.json --v17 artifacts/pnp-lemma-macros/v17.json --checkpoint artifacts/pnp-lemma-macros/report.json
+          python -m remetheon.research.pnp_library_lemma_macros_frontier --benchmark artifacts/pnp-lemma-macros/source.json --scheduler artifacts/pnp-lemma-macros/scheduler.json --failures artifacts/pnp-lemma-macros/failures.json --v17 artifacts/pnp-lemma-macros/v17.json --audit artifacts/pnp-lemma-macros/report.json > artifacts/pnp-lemma-macros/audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
