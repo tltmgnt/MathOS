@@ -806,6 +806,31 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(failure.audit_prior, frontier.audit)
         self.assertIs(failure.snapshots, frontier.snapshots)
 
+    def test_library_incidence_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_incidence")
+        frontier = importlib.import_module("remetheon.research.pnp_library_incidence_frontier")
+        for name, canonical in (("pnp_library_incidence", engine),
+                                ("pnp_library_incidence_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        admission = importlib.import_module("remetheon.research.pnp_library_admission")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine._original_clauses, abstraction._original_clauses)
+        for name in ("find", "mapped", "reconstruct", "verify_certificate"):
+            self.assertIs(getattr(engine, name), getattr(proof, name))
+        self.assertIs(frontier.Index, proof.Index)
+        self.assertIs(frontier.indexed_reuse, engine.indexed_reuse)
+        self.assertIs(frontier.admit, admission.admit)
+        self.assertIs(frontier.digest, benchmark.digest)
+        self.assertEqual(engine.PAIR_CAP, 4096)
+        self.assertEqual(frontier.SEED, 171003)
+        self.assertEqual(frontier.ARMS, ("base_plain", "base_indexed",
+                                         "expanded_plain", "expanded_indexed"))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
