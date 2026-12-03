@@ -6,16 +6,33 @@
 <title>MathOS Learner Workspace</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101827;color:#f2f5fa;font:16px/1.55 system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:24px}h1,h2{line-height:1.2}section{background:#1e293b;padding:20px;border-radius:12px;margin:16px 0}label{display:block;font-weight:600}textarea,button{font:inherit;padding:12px;border-radius:6px}textarea{width:100%;background:#0f172a;color:white;border:1px solid #94a3b8}button{background:#b8dcff;color:#10233b;border:0;margin:8px 8px 8px 0;cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #facc15;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#b8dcff}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding:12px}}
+ .notation-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.notation-tools button{margin:0;padding:8px 12px;background:#dbeafe}.notation-preview{background:#0f172a;border:1px solid #64748b;padding:12px;border-radius:8px;overflow:auto;max-width:100%;min-height:64px}.notation-preview math{font-size:1.25em}.notation-note{font-size:.9rem;color:#cbd5e1;overflow-wrap:anywhere}.layout section{min-width:0}#history{overflow-wrap:anywhere}
 </style>
+<script src="/notation.js" defer></script>
 <script src="/workspace.js" defer></script>
 </head>
 <body>
 <main>
-<header><h1>MathOS learner workspace</h1><p>Local mathematical reasoning and verification. Supported linear equations only.</p></header>
+<header><h1>MathOS learner workspace</h1><p>Edit mathematical notation and preview it locally. Verification supports integer-coefficient linear equations only.</p></header>
 <div class="layout">
 <section aria-labelledby="solve-heading"><h2 id="solve-heading">Solve a problem</h2>
-<form id="solve-form"><label for="problem">Equation</label><textarea id="problem" rows="3" maxlength="512" required placeholder="2x + 5 = 13"></textarea>
-<button type="submit" id="solve">Solve and verify</button><button type="button" id="clear">Clear workspace</button></form>
+<form id="solve-form"><label for="problem">Equation</label><textarea id="problem" aria-describedby="notation-help" rows="3" maxlength="512" required placeholder="2x + 5 = 13"></textarea>
+<button type="submit" id="solve">Solve and verify</button><button type="button" id="clear">Clear workspace</button>
+<fieldset><legend>Insert mathematical notation</legend>
+<div class="notation-tools">
+<button type="button" data-insert="fraction" aria-label="Insert fraction">a/b</button>
+<button type="button" data-insert="power" aria-label="Insert exponent">x²</button>
+<button type="button" data-insert="root" aria-label="Insert square root">√</button>
+<button type="button" data-insert="matrix" aria-label="Insert matrix">[matrix]</button>
+<button type="button" data-insert="π" aria-label="Insert pi">π</button>
+<button type="button" data-insert="θ" aria-label="Insert theta">θ</button>
+<button type="button" data-insert="×" aria-label="Insert multiplication">×</button>
+<button type="button" data-insert="÷" aria-label="Insert division">÷</button>
+</div><p class="notation-note" id="notation-help">Type fractions as a/b, powers as x^2, roots as sqrt(x), and matrices as [1,2;3,4]. Use parentheses to group operations. Select text before inserting a fraction, exponent or root.</p>
+</fieldset>
+<h2>Notation preview</h2><div id="notation-preview" class="notation-preview" aria-label="Mathematical notation preview">No expression yet.</div>
+<p id="notation-status" class="notation-note" role="status" aria-live="polite">Enter an expression to preview.</p>
+</form>
 <p id="status" role="status" aria-live="polite">Ready.</p>
 <h2>Result</h2><pre id="result" aria-live="polite">No result yet.</pre></section>
 <section aria-labelledby="history-heading"><h2 id="history-heading">This page's history</h2><p>Only held in this page's memory; reload or clear to discard.</p><ol id="history"></ol></section>
