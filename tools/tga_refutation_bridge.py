@@ -98,6 +98,25 @@ def truth_count(clauses,n):
                for bits in product((False,True),repeat=n))
 
 
+def omission_counts(clauses,n,first_blocker):
+    """Direct bit-mask truth table for original and both one-clause omissions."""
+    require(0 <= n <= 16 and 0 < first_blocker < len(clauses),"pair oracle bound")
+    masks=[(sum(1<<(x-1) for x in row if x>0),
+            sum(1<<(-x-1) for x in row if x<0)) for row in clauses]
+    counts=[0,0,0]
+    for assignment in range(1<<n):
+        failures=[]
+        for i,(pos,neg) in enumerate(masks):
+            if assignment & pos == 0 and assignment & neg == neg:
+                failures.append(i)
+                if len(failures)>1:
+                    break
+        counts[0] += not failures
+        counts[1] += not failures or failures==[0]
+        counts[2] += not failures or failures==[first_blocker]
+    return counts
+
+
 def stress():
     rows=[]
     def exercise(name,clauses,n,expected_count,expected_splits=None,scope="general CNF"):
@@ -123,18 +142,17 @@ def stress():
         pairs=[tuple(leaves[i:i+2]) for i in range(0,2*m,2)]
         cs=[list(v) for v in product(*pairs)]
         bs=[list(v) for v in pairs]
-        counts=[0,0,0]
-        for bits in product((False,True),repeat=2*m):
-            hits=[bits[i] or bits[i+1] for i in range(0,2*m,2)]
-            # Direct pair semantics, independent of integer-literal encoding.
-            counts[0] += not all(hits) and all(hits)
-            counts[1] += all(hits) and all(bits[i] and not bits[i+1] for i in range(0,2*m,2))
-            counts[2] += not hits[0] and all(hits[1:])
+        original=c.coverage_clauses(leaves,cs,bs)
+        omit_c=c.coverage_clauses(leaves,cs[1:],bs)
+        omit_b=c.coverage_clauses(leaves,cs,bs[1:])
+        require(omit_c==original[1:] and omit_b==original[:len(cs)]+original[len(cs)+1:],
+                "omission encoding differs")
+        counts=omission_counts(original,2*m,len(cs))
         require(counts==[0,1,3**(m-1)],"pair oracle counts")
         scope="exact TGA pair-product coverage"
-        exercise(f"pairs-{m}",c.coverage_clauses(leaves,cs,bs),2*m,counts[0],2**(m-1)-1,scope)
-        exercise(f"pairs-{m}-omit-c",c.coverage_clauses(leaves,cs[1:],bs),2*m,counts[1],scope=scope)
-        exercise(f"pairs-{m}-omit-b",c.coverage_clauses(leaves,cs,bs[1:]),2*m,counts[2],scope=scope)
+        exercise(f"pairs-{m}",original,2*m,counts[0],2**(m-1)-1,scope)
+        exercise(f"pairs-{m}-omit-c",omit_c,2*m,counts[1],scope=scope)
+        exercise(f"pairs-{m}-omit-b",omit_b,2*m,counts[2],scope=scope)
     require(len(rows)==33,"stress case count")
     return rows
 

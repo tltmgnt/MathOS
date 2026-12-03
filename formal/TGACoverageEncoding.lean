@@ -175,9 +175,10 @@ theorem refutation_sound {n : Nat} (cnf : List (Clause n)) (p : Clause n)
 theorem root_refutation_unsat {n : Nat} (cnf : List (Clause n))
     (h : Refutation cnf []) : ¬ ∃ s, SatCNF s cnf := by
   intro ⟨s, hs⟩
-  apply refutation_sound cnf [] h s _ hs
-  intro lit hm
-  simp at hm
+  have ha : Agrees s ([] : Clause n) := by
+    intro lit hm
+    simp at hm
+  exact refutation_sound cnf [] h s ha hs
 
 theorem root_refutation_no_uncovered {n : Nat} (C B : List (List (Fin n)))
     (h : Refutation (encode C B) []) :
