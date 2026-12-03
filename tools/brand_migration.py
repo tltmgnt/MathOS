@@ -89,7 +89,8 @@ def plan(root):
     destinations = {}
     for name in sorted(tracked):
         file = root / name
-        if file.is_symlink() or not file.is_file() or file.stat().st_size > MAX_FILE:
+        if (file.is_symlink() or any(p.is_symlink() for p in file.parents if p != root and p.is_relative_to(root))
+                or not file.is_file() or file.stat().st_size > MAX_FILE):
             blocked.append({"path": name, "reason": "unsupported-file"})
             continue
         raw = file.read_bytes()
@@ -128,7 +129,9 @@ def plan(root):
             rows.append({"path": name, "destination": target, "before": digest(raw), "after": digest(updated)})
             changes[name] = (target, updated)
     for name, (target, _) in changes.items():
-        if target != name and (root / target).exists():
+        if any(p.is_symlink() for p in (root / target).parents if p != root and p.is_relative_to(root)):
+            raise ValueError("Destination symlink ancestor")
+        if target != name and ((root / target).exists() or (root / target).is_symlink()):
             raise ValueError("Existing destination: " + target)
     body = {"schema": "remetheon.brand-migration/1", "subject": head,
             "tracked_files": len(tracked), "changes": rows, "manual_review": blocked,
@@ -141,15 +144,21 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("--apply", action="store_true")
     p.add_argument("--approve-sha256")
+    p.add_argument("--allow-reviewed-residuals", action="store_true")
     args = p.parse_args()
     root = args.root.resolve(strict=True)
     packet, changes = plan(root)
     if args.apply:
         if packet["digest"] != args.approve_sha256:
             p.error("Exact reviewed migration digest required")
+        if packet["body"]["manual_review"] and not args.allow_reviewed_residuals:
+            p.error("Manual review entries remain; no files modified")
         branch = git(root, "branch", "--show-current").decode().strip()
         if not branch or branch in ("main", "master"):
             p.error("Use a separate named review branch")
+        # This is a working-tree migration, not an atomic transaction. Review in a disposable branch.
+        if git(root, "status", "--porcelain", "--untracked-files=all") or git(root, "rev-parse", "HEAD").decode().strip() != packet["body"]["subject"]:
+            p.error("Subject changed before application")
         for name, (target, data) in changes.items():
             old, new = root / name, root / target
             new.parent.mkdir(parents=True, exist_ok=True)
