@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification", "adaptive-practice", "privacy-accessibility")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification", "adaptive-practice", "privacy-accessibility", "research-evidence")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,8 +29,8 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"), ("GET", "/verify.js"), ("GET", "/practice.js"),
-                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor"), ("POST", "/api/verify-steps"), ("POST", "/api/practice")})
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"), ("GET", "/verify.js"), ("GET", "/practice.js"), ("GET", "/evidence.js"),
+                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor"), ("POST", "/api/verify-steps"), ("POST", "/api/practice"), ("POST", "/api/evidence")})
     except ValueError:
         return False
 
@@ -393,7 +393,27 @@ def run_cases(browser, origin):
             page.set_viewport_size({"width":width,"height":800})
             require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"Privacy navigation overflow")
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof, practice, privacy)
+    def evidence(page):
+        page.locator("#problem").fill("2x+5=13")
+        page.locator("#proof-steps").fill("subtract 5: 2x=8\ndivide 2: x=4")
+        page.locator("#evidence-create").click()
+        expect(page.locator("#evidence-status")).to_contain_text("Replay matched")
+        original = page.locator("#evidence-packet").input_value()
+        packet = json.loads(original)
+        expect(page.locator("#evidence-output")).to_contain_text("provenance unattested")
+        page.locator("#evidence-replay").click()
+        expect(page.locator("#evidence-status")).to_contain_text("Replay matched")
+        packet["body"]["status"] = "invalid"
+        page.locator("#evidence-packet").fill(json.dumps(packet))
+        page.locator("#evidence-replay").click()
+        expect(page.locator("#evidence-status")).to_contain_text("Evidence rejected")
+        expect(page.locator("#evidence-output")).to_be_empty()
+        page.locator("#evidence-packet").fill(original)
+        page.locator("#privacy-clear").click()
+        expect(page.locator("#evidence-packet")).to_have_value("")
+        expect(page.locator("#evidence-output")).to_be_empty()
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof, practice, privacy, evidence)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
