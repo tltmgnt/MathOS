@@ -313,6 +313,22 @@ class ResearchNamespaceTests(unittest.TestCase):
         for name in ("MODES", "propose", "verify"):
             self.assertIs(getattr(canonical, name), getattr(algebra, name))
 
+    def test_recursive_separators_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_recursive_separators")
+        legacy = importlib.import_module("math" + "os.research.pnp_recursive_separators")
+        self.assertIs(legacy, canonical)
+        for name in ("search", "verify_certificate", "scope_obstruction", "verify_obstruction"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        algebra = importlib.import_module("remetheon.research.pnp_constraint_algebra")
+        compositional = importlib.import_module("remetheon.research.pnp_compositional")
+        self.assertIs(canonical.normalize, kernel.normalize)
+        self.assertIs(canonical.Exhausted, kernel.Exhausted)
+        self.assertIs(canonical.components, compositional.components)
+        for name in ("MODES", "propose", "verify"):
+            self.assertIs(getattr(canonical, name), getattr(algebra, name))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

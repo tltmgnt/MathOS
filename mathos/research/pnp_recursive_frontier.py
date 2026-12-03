@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .pnp_recursive_separators import search, scope_obstruction, MAX_DEPTH, MAX_NODES
+from remetheon.research.pnp_recursive_separators import search, scope_obstruction, MAX_DEPTH, MAX_NODES
 from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from .pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose

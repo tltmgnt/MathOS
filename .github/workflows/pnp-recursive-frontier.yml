@@ -2,6 +2,7 @@ name: PNP recursive separator frontier
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_recursive_separators.py'
       - 'remetheon/research/pnp_compositional.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
       - 'mathos/research/pnp_*.py'
@@ -10,6 +11,7 @@ on:
       - '.github/workflows/pnp-recursive-frontier.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_recursive_separators.py'
       - 'remetheon/research/pnp_compositional.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
       - 'mathos/research/pnp_*.py'
