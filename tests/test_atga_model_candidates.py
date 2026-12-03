@@ -19,7 +19,11 @@ class Fixture(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "source"
-        ex.stage(self.root, {p: (SOURCE / p).read_bytes() for p in fx.DEPENDENCIES})
+        # Exact pre-feature fixture; do not synthesize over installed workspace code.
+        files = {p: subprocess.run(["git", "-C", str(SOURCE), "show",
+                    "70ed2945a47a79d0eb441f801058d867db210553:" + p],
+                    check=True, capture_output=True).stdout for p in fx.DEPENDENCIES}
+        ex.stage(self.root, files)
         for args in (("init",), ("config", "user.email", "fixture@example.invalid"),
                      ("config", "user.name", "fixture"), ("add", "."), ("commit", "-m", "fixture")):
             subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True)

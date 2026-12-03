@@ -4,7 +4,7 @@
 
 *Every insight remembered. Every proof advanced.*
 
-REMETHEON is the selected public-facing brand identity for mathematical research and learning tools built on the existing **MathOS** repository and **TECT-X** mathematical assurance toolkit. The name combines *remembrance* with *theorem*: its long-term promise is that mathematical reasoning should preserve context, provenance and unresolved questions across time.
+REMETHEON AI is the mathematical research and learning platform, including the **TECT-X** mathematical assurance toolkit. The name combines *remembrance* with *theorem*: its long-term promise is that mathematical reasoning should preserve context, provenance and unresolved questions across time.
 
 **Brand adoption is not a claim that all planned product capabilities already exist.** The current repository contains research prototypes for TECT-X Topological Gap Analysis, evidence provenance and scoped Lean formal certificates. Persistent temporal mathematical memory, an autonomous AI tutor, and a finished unified researcher/student app are **roadmap features**, not shipped services.
 
@@ -31,10 +31,10 @@ REMETHEON is the selected public-facing brand identity for mathematical research
 | **Remetheon TGA** | Map proof dependencies, structural holes, evidence-scope errors | Implemented **research prototype**; see [TGA gap analysis](../research/TECT_X_INTELLIGENT_PROOF_VERIFIER.md) |
 | **Remetheon Kernel** | Formal certificates for exact typed propositions, finite topology and bounded graphs | Implemented **scoped research tooling**, with pinned Lean checks; see [formal verification](../research/TECT_X_FORMAL_VERIFICATION.md) and [typed arguments](../research/TECT_X_TYPED_ARGUMENT_VERIFICATION.md) |
 | **Remetheon Chronicle** | Temporal reasoning memory: attempts, dependencies, revision history and provenance | **Planned**; no persistent mathematical memory service added by this rebrand |
-| **Remetheon Research** | Researcher-facing exploration, candidate bridges, chronological evidence review | **Planned integrated product experience**; individual MathOS research modules exist |
+| **Remetheon Research** | Researcher-facing exploration, candidate bridges, chronological evidence review | **Planned integrated product experience**; individual research modules exist |
 | **Remetheon Scholar** | Adaptive student instruction with a history of mathematical understanding | **Planned**; no completed learning assistant or long-term learner memory is claimed |
 
-TECT-X remains a technical/research subsystem identifier. MathOS remains the GitHub repository, existing import/package namespace, CLI and historical identifier. Neither is silently renamed or removed.
+TECT-X remains a technical/research subsystem identifier. The repository is REMETHEON-AI; a reviewed migration is required for legacy Python namespaces, CLI contracts and historical identifiers.
 
 ## Temporal remembrance: proposed semantics
 
@@ -54,12 +54,12 @@ This paragraph defines a **future product requirement**, not a deployed database
 
 Suggested announcement copy:
 
-> Introducing REMETHEON, the mathematical memory intelligence identity for MathOS and TECT-X research software. The current research tooling traces proof obligations and checks selected formal propositions. Temporal remembrance and unified student/researcher experiences are part of the roadmap, not claims of an already-deployed system.
+> Introducing REMETHEON AI, the mathematical memory intelligence platform with TECT-X research software. The current research tooling traces proof obligations and checks selected formal propositions. Temporal remembrance and unified student/researcher experiences are part of the roadmap, not claims of an already-deployed system.
 
 ## Compatibility and adoption
 
-1. Keep the upstream repository at `tltmgnt/MathOS` and preserve the `mathos`, `mathosx` and TECT-X code paths, public links, published evidence records, workflows and imports.
-2. Use REMETHEON for public-facing README, product/design language, and future interfaces. When clarifying lineage use “REMETHEON, built on MathOS and TECT-X.”
+1. Use `tltmgnt/REMETHEON-AI` as the canonical repository. Migrate active source identifiers and paths coherently; preserve independently authenticated historical evidence pending review.
+2. Use REMETHEON AI consistently for public-facing documentation, product language and interfaces.
 3. Maintain the machine-readable [brand manifest](remetheon.brand.json) as the source of truth for product names and maturity statuses.
 4. Keep existing proof results and research limitations unchanged; a new name adds **no** independent mathematical validation or mathematical theorem.
 5. Do not claim exclusive rights: trademark clearance, conflicting-name assessment, trademark applications, domain registration, and copyright/brand ownership verification are separate tasks that have **not** been performed as part of this commit.

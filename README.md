@@ -1,10 +1,10 @@
-# REMETHEON
+# REMETHEON AI
 
 [Accessibility and effective communication](ACCESSIBILITY.md) — scoped engineering commitment and evidence register; conformance is not yet established.
 
 **Mathematical Memory Intelligence** · *Every insight remembered. Every proof advanced.*
 
-REMETHEON is the public-facing mathematical research and learning brand built on the **MathOS** codebase and its **TECT-X** proof-assurance toolkit. The existing GitHub repository, Python imports, research filenames, workflows and legacy project identifiers remain **MathOS / TECT-X** for compatibility.
+REMETHEON AI is the mathematical research and learning platform, including the **TECT-X** proof-assurance toolkit. Repository-wide legacy identifier migration is staged for review; existing Python imports, evidence identifiers and historical research records remain compatible until that migration is validated.
 
 The current implementation includes TECT-X proof-gap analysis, evidence audits and **scoped** Lean verification. Temporal mathematical memory (`Remetheon Chronicle`), a unified researcher experience (`Remetheon Research`) and a student learning assistant (`Remetheon Scholar`) are **planned product experiences**, not shipped hosted product services or AI tutoring services. Repository-local mathematical memory and the opt-in v2 research agenda are separate implemented backend components. The brand does not imply proof of open conjectures or formalization fidelity for arbitrary informal mathematical arguments.
 
