@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation")
 TRIALS = 12
 
 def require(condition, message):
@@ -23,13 +23,13 @@ def require(condition, message):
 
 
 def allowed_request(url, method, origin):
-    """Only permit the three exact local workspace requests."""
+    """Only permit the exact local workspace requests."""
     try:
         parts = urlsplit(url)
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"),
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"),
                                              ("POST", "/api/solve")})
     except ValueError:
         return False
@@ -166,7 +166,33 @@ def run_cases(browser, origin):
             samples.append(elapsed)
         timings.update(timing_summary(samples))
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure)
+    def notation(page):
+        input = page.get_by_label("Equation", exact=True)
+        input.fill("[x^2,1/3;sqrt(2),π]")
+        preview = page.locator("#notation-preview")
+        expect(preview.locator("math mtable mtr")).to_have_count(2)
+        expect(preview.locator("mtd")).to_have_count(4)
+        for tag in ("msup", "mfrac", "msqrt"):
+            expect(preview.locator(tag)).to_have_count(1)
+        expect(page.locator("#notation-status")).to_contain_text("Preview only")
+        page.get_by_role("button", name="Solve and verify").click()
+        expect(page.locator("#result")).to_contain_text("not a verified solution")
+        expect(page.locator("#history li")).to_have_count(0)
+        input.fill("x+1")
+        input.select_text()
+        page.get_by_role("button", name="Insert fraction").click()
+        expect(input).to_have_value("(x+1)/(b)")
+        expect(input).to_be_focused()
+        expect(preview.locator("mfrac")).to_have_count(1)
+        input.fill("x^")
+        expect(page.locator("#notation-status")).to_contain_text("Incomplete")
+        expect(preview.locator("math")).to_have_count(0)
+        require(solve(page,"2x+5=13")[0]=="4","Linear solver regression")
+        expect(page.locator("#notation-status")).to_contain_text("Native linear solver available")
+        page.get_by_role("button", name="Clear workspace").click()
+        expect(preview).to_have_text("No expression yet.")
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
