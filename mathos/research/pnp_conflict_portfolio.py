@@ -1,8 +1,8 @@
 """Experimental CDCL route before the unchanged Hall/v16 fallback."""
 import time
 from . import pnp_conflict_learning as cdcl
-from . import pnp_hall_portfolio as baseline
-from .pnp_hall_certificate import eligible as hall_eligible
+from remetheon.research import pnp_hall_portfolio as baseline
+from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
 from .pnp_structural_kernel import validate
 from .pnp_unified_portfolio import fingerprint
 from .pnp_evidence_scheduler import _limits

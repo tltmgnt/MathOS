@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/pnp_conflict_*.py'
+      - 'remetheon/research/pnp_hall_*.py'
       - 'tests/test_pnp_conflict_learning.py'
       - 'formal/PnpConflictLearning.lean'
       - '.github/workflows/pnp-conflict-learning.yml'

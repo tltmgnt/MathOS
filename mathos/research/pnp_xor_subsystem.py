@@ -2,7 +2,7 @@
 from collections import defaultdict
 from itertools import product
 from .pnp_structural_kernel import Budget, Exhausted, validate
-from .pnp_hall_certificate import verify as verify_model
+from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 MAX_WIDTH = 4
 MAX_FREE = 12

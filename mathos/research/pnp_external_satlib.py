@@ -5,7 +5,7 @@ from pathlib import Path
 from .pnp_structural_kernel import validate, Budget, Exhausted
 from .pnp_proof_library import rup
 from .pnp_proof_abstraction import _original_clauses
-from .pnp_hall_certificate import verify as verify_model
+from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 MANIFEST = Path(__file__).with_name("pnp_external_satlib_manifest.json")
 MAX_BYTES=4_000_000

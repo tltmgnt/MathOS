@@ -8,8 +8,8 @@ from itertools import product
 
 from . import pnp_conflict_learning as cdcl
 from . import pnp_conflict_portfolio as candidate
-from . import pnp_hall_portfolio as baseline
-from .pnp_hall_frontier import manifest as prior_manifest, reference as prior_reference
+from remetheon.research import pnp_hall_portfolio as baseline
+from remetheon.research.pnp_hall_frontier import manifest as prior_manifest, reference as prior_reference
 from .pnp_adaptive_frontier import certificate_bytes
 from .pnp_failure_synthesis import audit as audit_v13, fresh_cases
 from .pnp_evidence_benchmark import digest

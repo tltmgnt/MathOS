@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from .pnp_structural_kernel import Budget, Exhausted, validate
 from .pnp_proof_library import MAX_ADDITIONS, verify_certificate
-from .pnp_hall_certificate import verify as verify_model
+from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 
 def verify(n, clauses, result, budget):

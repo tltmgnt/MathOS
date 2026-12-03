@@ -18,7 +18,7 @@ from mathos.research.pnp_library_frontier import audit as audit_library, case_ke
 from mathos.research.pnp_unified_discovery_frontier_v18 import (
     isolated, run_arm, replay_arm, cases as development_cases, WALL, MEMORY)
 from mathos.research.pnp_structural_kernel import Exhausted
-from mathos.research.pnp_matching_certificates import solve, verify
+from remetheon.research.pnp_matching_certificates import solve, verify
 
 SEED=184729
 MANIFEST="8fd7cf8eb5f2a24e814c62179d2dee71e8278d7cd3d9c153d7e3e7a28ca9692e"

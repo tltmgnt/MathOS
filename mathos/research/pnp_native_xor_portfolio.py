@@ -3,7 +3,7 @@ import time
 from . import pnp_native_xor_conflict as native
 from .pnp_affine_projected import eligible as mixed_eligible
 from . import pnp_affine_projected_portfolio as baseline
-from .pnp_hall_certificate import eligible as hall_eligible
+from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
 from .pnp_structural_kernel import validate
 from .pnp_unified_portfolio import fingerprint
 from .pnp_evidence_scheduler import _limits

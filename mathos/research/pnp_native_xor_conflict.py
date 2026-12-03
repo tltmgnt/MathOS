@@ -8,7 +8,7 @@ from collections import defaultdict
 from .pnp_structural_kernel import Budget, Exhausted, validate
 from .pnp_proof_library import MAX_ADDITIONS, rup
 from .pnp_proof_abstraction import _original_clauses
-from .pnp_hall_certificate import verify as verify_model
+from remetheon.research.pnp_hall_certificate import verify as verify_model
 from .pnp_affine_projected import _row_witness, MAX_ROWS
 from .pnp_xor_subsystem import extract
 
