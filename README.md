@@ -12,6 +12,42 @@ REMETHEON AI is a research and learning platform for traceable mathematical reas
 
 The consolidated implementation is an unmerged review candidate in [PR #702](https://github.com/tltmgnt/REMETHEON-AI/pull/702). Its ten interface categories have scoped draft foundations, and ATGA-R has sixteen architectural stages. These are implementation milestones, not independent acceptance certificates. Full CI, independent review, the complete technical namespace migration and release approval remain outstanding. Release disposition: **HOLD**.
 
+## Mathematical intelligence capability inventory
+
+The following research and development capability inventory records the named areas of work, including scoped implementations, prototypes and research directions. Inclusion is not an independent verification of implementation, general mathematical correctness, benchmark performance or release readiness; see [development status](#development-status) and the [research catalog](RESEARCH_CATALOG.md).
+
+| Capability | Capability |
+| --- | --- |
+| Mathematical intelligence | Exact verification |
+| Topological gap analysis | Adaptive learning |
+| Research discovery | Evidence replay |
+| External SATLIB verification | Adaptive decision v16 |
+| Certified mathematical learning | Independent lemma verification |
+| Proof abstraction | Structural proof compression |
+| Mathematical proof library | Indexed certificate retrieval |
+| Verified knowledge library | Premise strengthening |
+| Certified mathematical analogy | Structural knowledge transfer |
+| Semantic implication transfer | Logical entailment verification |
+| Guided multi-wave inference | Compact mathematical representations |
+| Guarded implication paths | Guarded certificate verification |
+| Guarded library portfolio | Cooperative proof scheduling |
+| Adaptive budget scheduler | Protected resource reserves |
+| Evidence-trained fallback gate | Learned mathematical routing |
+| Adaptive proof reuse | Adaptive structural matching |
+| Offline knowledge admission | Certified fragment expansion |
+| Signed orbit compaction | Canonical mathematical representations |
+| Orbit-disjoint proof transfer | Structural evaluation separation |
+| Signed incidence retrieval | Structural incidence indexing |
+| Failure-directed resolution cones | Failure-guided knowledge discovery |
+| Hierarchical lemma macros | Compositional mathematical certificates |
+| Counterexample guard refinement | Guarded entailment repair |
+| Memoized proof retrieval | Bounded mathematical memory |
+| Mathematical library ablation | Independent reference oracle |
+| Parameterized proof paths | Signed implication certificates |
+| Signed Horn proof schemas | Certified Horn propagation |
+| Composite proof schemas | Certified residual reductions |
+| Unified proof schema portfolio | — |
+
 ## Native learner workspace
 
 The local workspace combines editable mathematical notation and deterministic mathematical reasoning.
