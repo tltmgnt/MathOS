@@ -1,5 +1,5 @@
 """
-MathOS Command-Line Interface.
+REMETHEON AI Command-Line Interface.
 
 Run supported mathematical problems without
 an API key or internet connection.
@@ -13,7 +13,7 @@ from mathos.core import MathOS
 
 def main():
     parser = argparse.ArgumentParser(
-        description="MathOS mathematical reasoning interface"
+        description="REMETHEON AI mathematical reasoning interface"
     )
 
     parser.add_argument(

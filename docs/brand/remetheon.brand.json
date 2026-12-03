@@ -5,8 +5,7 @@
   "descriptor": "Mathematical Memory Intelligence",
   "tagline": "Every insight remembered. Every proof advanced.",
   "purpose": "A long-term identity for a mathematical research and learning platform combining provenance-aware reasoning, topological proof-gap analysis, and scoped formal checking.",
-  "former_project_name": "MathOS",
-  "repository": "tltmgnt/MathOS",
+  "repository": "tltmgnt/REMETHEON-AI",
   "research_technology": "TECT-X",
   "audiences": [
     "research mathematicians",
@@ -51,16 +50,16 @@
     "Provide research- and student-facing explanations without changing the underlying truth or certification status."
   ],
   "scope_notes": {
-    "current": "Branding overlays existing MathOS and TECT-X code; this change does not introduce persistent memory, autonomous tutoring or new mathematical proofs.",
+    "current": "Branding overlays existing research and TECT-X code; this change does not introduce persistent memory, autonomous tutoring or new mathematical proofs.",
     "temporal_memory": "A proposed future capability; no running memory agent, persistence service, cross-session recollection or automatic versioned mathematical history is implied.",
     "certification": "Kernel checks establish only exact supported formal propositions, not faithful translation of arbitrary prose or an open conjecture.",
     "trademark": "No trademark registration, domain ownership, exclusivity or independent legal clearance is claimed."
   },
   "migration_policy": {
-    "github_repo_rename": false,
+    "github_repo_rename": true,
     "rename_imports_or_files": false,
     "preserve_legacy_identifiers": true,
     "public_facing_name": "REMETHEON",
-    "attribution": "Built on MathOS research infrastructure and the TECT-X verification toolkit."
+    "attribution": "Built on REMETHEON research infrastructure and the TECT-X verification toolkit."
   }
 }

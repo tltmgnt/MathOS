@@ -1,5 +1,5 @@
 """
-MathOS — Local Web Interface.
+REMETHEON AI — Local Web Interface.
 
 Provides a browser interface for solving supported
 linear equations without paid AI services.
@@ -20,7 +20,7 @@ PAGE = """
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathOS</title>
+<title>REMETHEON AI</title>
 <style>
 body {
     font-family: system-ui, sans-serif;
@@ -56,7 +56,7 @@ pre {
 </style>
 </head>
 <body>
-<h1>MathOS</h1>
+<h1>REMETHEON AI</h1>
 <p>Mathematical Reasoning & Verification</p>
 <section style="background:#1e293b;padding:20px;border-radius:10px;margin:20px 0;">
   <h2 style="color:#69b7ff;">Ω Welfare Optimization</h2>
@@ -114,6 +114,7 @@ pre {
 <pre>{result}</pre>
 
 <p>Offline mathematical engine — no API key required.</p>
+<p>Optional local learner workspace: start <code>python -m mathos.workspace</code> and visit http://127.0.0.1:8001.</p>
 <hr>
 <section id="omega-calculator">
   <h2>Ω Welfare Calculator</h2>
@@ -317,7 +318,7 @@ def main():
         MathOSHandler,
     )
 
-    print(f"MathOS running on {host}:{port}")
+    print(f"REMETHEON AI running on {host}:{port}")
     server.serve_forever()
 
 

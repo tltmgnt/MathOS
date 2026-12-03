@@ -54,6 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -102,8 +103,9 @@ jobs:
       - name: Exact workspace candidate replay
         run: |
           temp=$(mktemp -d)
-          git worktree add --detach "$temp/subject" HEAD
+          git worktree add --detach "$temp/subject" 70ed2945a47a79d0eb441f801058d867db210553
           trap 'git worktree remove --force "$temp/subject"; rm -rf "$temp"' EXIT
+          # Historical pre-feature synthesis, not installed-workspace evidence.
           python -m mathos.research.atga_synthesis reviewed-tru "$temp/subject" > "$temp/candidate.json"
           python -m mathos.research.atga_synthesis reviewed-tru "$temp/subject" --verify "$temp/candidate.json"
           python -c 'import json,sys; sys.stdout.write(json.load(open(sys.argv[1]))["body"]["patch"])' "$temp/candidate.json" > "$temp/candidate.patch"

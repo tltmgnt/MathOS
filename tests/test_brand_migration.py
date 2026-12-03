@@ -1,0 +1,69 @@
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+from tools import brand_migration as bm
+
+
+class MigrationTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init")
+        self.git("config", "user.name", "fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", str(self.root), *args], check=True,
+                              capture_output=True).stdout
+
+    def write(self, name, content):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("commit", "-m", "fixture")
+
+    def test_case_and_repository_identity(self):
+        old = bm.OLD
+        self.assertEqual(bm.rename(old + ".core"), "remetheon.core")
+        self.assertEqual(bm.rename(old.upper() + "_HOST"), "REMETHEON_HOST")
+        self.assertEqual(bm.rename("https://github.com/tltmgnt/" + old + "/pull/1"),
+                         "https://github.com/tltmgnt/REMETHEON-AI/pull/1")
+
+    def test_read_only_plan_and_protection(self):
+        old = bm.OLD
+        self.write(old + "/core.py", "import " + old + "\n")
+        self.write("README.md", old.title())
+        self.write("evidence/receipt.json", json.dumps({"name": old, "digest": "a" * 64}))
+        self.write("LICENSE", old)
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(set(changes), {old + "/core.py", "README.md"})
+        self.assertEqual(changes[old + "/core.py"], ("remetheon/core.py", b"import remetheon\n"))
+        self.assertEqual(len(packet["body"]["manual_review"]), 2)
+        self.assertEqual(bm.plan(self.root)[0], packet)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_destination_collision(self):
+        self.write(bm.OLD + "/core.py", "x=1")
+        self.write("remetheon/core.py", "x=2")
+        self.commit()
+        with self.assertRaises(ValueError):
+            bm.plan(self.root)
+
+    def test_dirty_source_rejected(self):
+        self.write("README.md", "original")
+        self.commit()
+        self.write("README.md", "changed")
+        with self.assertRaises(ValueError):
+            bm.plan(self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()

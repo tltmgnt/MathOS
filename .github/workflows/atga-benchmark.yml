@@ -38,6 +38,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: subject
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -76,6 +77,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: subject
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -93,13 +95,27 @@ jobs:
       - name: Native browser harness tests
         working-directory: subject
         run: python -m unittest discover -s tests -p test_atga_native_browser.py -v
+      - name: Require usable unprivileged user namespaces
+        run: unshare --user --map-root-user true
+      - name: Historical candidate browser fixture
+        working-directory: subject
+        run: |
+          temp=$(mktemp -d)
+          git worktree add --detach "$temp/subject" 70ed2945a47a79d0eb441f801058d867db210553
+          trap 'git worktree remove --force "$temp/subject"; rm -rf "$temp"' EXIT
+          python -m mathos.research.atga_native_browser ../reviewed-tru "$temp/subject" --allow-reviewed-browser-run --output ../atga-historical-browser.json
       - name: Native workspace browser benchmark
         working-directory: subject
-        run: python -m mathos.research.atga_native_browser ../reviewed-tru . --allow-reviewed-browser-run --output ../atga-native-browser.json
+        run: PYTHONPATH=. python tests/workspace_browser_checks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atga-historical-browser-observations
+          path: atga-historical-browser.json
       - if: always()
         run: |
-          if test -f atga-native-browser.json; then
-            cat atga-native-browser.json
+          if test -f atga-historical-browser.json; then
+            cat atga-historical-browser.json
           else
-            echo "No native browser report generated."
+            echo "No historical browser report generated."
           fi

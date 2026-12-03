@@ -1,0 +1,173 @@
+"""Plan a repository-wide identity migration without rewriting history.
+
+The default is read-only. Apply only in a clean, separately reviewed branch.
+Historical evidence and legal notices require explicit separate decisions.
+"""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+OLD = "math" + "os"
+PATTERN = re.compile(OLD, re.IGNORECASE)
+MAX_FILE = 16 * 1024 * 1024
+
+
+def rename(value, *, path=False):
+    def replacement(match):
+        token = match.group()
+        if token.isupper():
+            return "REMETHEON"
+        if token.islower():
+            return "remetheon"
+        return "Remetheon"
+    if not path:
+        value = re.sub(r"(?i)(github\.com/tltmgnt/)" + OLD + r"(?=/|[\s#?)]|$)",
+                       r"\g<1>REMETHEON-AI", value)
+    return PATTERN.sub(replacement, value)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], check=True,
+                          capture_output=True, timeout=60).stdout
+
+
+def protected(path, text):
+    name = Path(path).name.lower()
+    if name.startswith(("license", "notice", "copyright")):
+        return "legal-notice"
+    if path.startswith(("evidence/", "evidence_tect/")):
+        return "historical-evidence"
+    if path.endswith(".json") and re.search(r'"[^"]*(?:sha256|digest|signature|fingerprint)[^"]*"\s*:', text, re.I):
+        return "digest-or-signature-bearing-record"
+    return None
+
+
+def rewrite_docx(data):
+    """Replace contiguous XML strings; flag possible split-run references."""
+    output = io.BytesIO()
+    residual = False
+    with zipfile.ZipFile(io.BytesIO(data)) as source:
+        if sum(item.file_size for item in source.infolist()) > 64 * 1024 * 1024:
+            raise ValueError("Expanded document too large")
+        with zipfile.ZipFile(output, "w") as dest:
+            for item in source.infolist():
+                raw = source.read(item)
+                if item.filename.endswith((".xml", ".rels")):
+                    text = raw.decode("utf-8")
+                    updated = rename(text)
+                    # A word split across runs may survive a literal replacement.
+                    from xml.etree import ElementTree as ET
+                    root = ET.fromstring(updated)
+                    combined = "".join(root.itertext())
+                    if PATTERN.search(combined):
+                        residual = True
+                    raw = updated.encode("utf-8")
+                elif PATTERN.search(item.filename):
+                    residual = True
+                dest.writestr(item, raw)
+    return output.getvalue(), residual
+
+
+def plan(root):
+    root = Path(root).resolve(strict=True)
+    if Path(git(root, "rev-parse", "--show-toplevel").decode().strip()) != root:
+        raise ValueError("Use repository root")
+    if git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("Clean checkout required")
+    head = git(root, "rev-parse", "HEAD").decode().strip()
+    tracked = git(root, "ls-files", "-z").decode().split("\0")[:-1]
+    rows, blocked, changes = [], [], {}
+    destinations = {}
+    for name in sorted(tracked):
+        file = root / name
+        if (file.is_symlink() or any(p.is_symlink() for p in file.parents if p != root and p.is_relative_to(root))
+                or not file.is_file() or file.stat().st_size > MAX_FILE):
+            blocked.append({"path": name, "reason": "unsupported-file"})
+            continue
+        raw = file.read_bytes()
+        target = rename(name, path=True)
+        if target in destinations and destinations[target] != name:
+            raise ValueError("Destination collision: " + target)
+        destinations[target] = name
+        try:
+            if name.lower().endswith(".docx"):
+                updated, residual = rewrite_docx(raw)
+                # Do not repack documents whose relevant XML did not change.
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    has_old = any(PATTERN.search(z.read(i).decode("utf-8"))
+                                  for i in z.namelist() if i.endswith((".xml", ".rels")))
+                if not has_old:
+                    updated = raw
+                if residual:
+                    blocked.append({"path": name, "reason": "split-run-document-review"})
+                    continue
+                if updated != raw:
+                    blocked.append({"path": name, "reason": "document-layout-and-provenance-review"})
+                    continue
+            else:
+                text = raw.decode("utf-8")
+                if "\0" in text:
+                    raise UnicodeError("Binary content")
+                updated = rename(text).encode("utf-8")
+                reason = protected(name, text)
+                if reason and (updated != raw or target != name):
+                    blocked.append({"path": name, "reason": reason})
+                    continue
+        except (UnicodeError, zipfile.BadZipFile, ValueError):
+            blocked.append({"path": name, "reason": "manual-binary-or-format-review"})
+            continue
+        if updated != raw or target != name:
+            rows.append({"path": name, "destination": target, "before": digest(raw), "after": digest(updated)})
+            changes[name] = (target, updated)
+    for name, (target, _) in changes.items():
+        if any(p.is_symlink() for p in (root / target).parents if p != root and p.is_relative_to(root)):
+            raise ValueError("Destination symlink ancestor")
+        if target != name and ((root / target).exists() or (root / target).is_symlink()):
+            raise ValueError("Existing destination: " + target)
+    body = {"schema": "remetheon.brand-migration/1", "subject": head,
+            "tracked_files": len(tracked), "changes": rows, "manual_review": blocked,
+            "release_disposition": "HOLD", "scope": "Working-tree candidate only; historical commits retained"}
+    return {"body": body, "digest": digest(json.dumps(body, sort_keys=True, separators=(",", ":")).encode())}, changes
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("root", type=Path)
+    p.add_argument("--apply", action="store_true")
+    p.add_argument("--approve-sha256")
+    p.add_argument("--allow-reviewed-residuals", action="store_true")
+    args = p.parse_args()
+    root = args.root.resolve(strict=True)
+    packet, changes = plan(root)
+    if args.apply:
+        if packet["digest"] != args.approve_sha256:
+            p.error("Exact reviewed migration digest required")
+        if packet["body"]["manual_review"] and not args.allow_reviewed_residuals:
+            p.error("Manual review entries remain; no files modified")
+        branch = git(root, "branch", "--show-current").decode().strip()
+        if not branch or branch in ("main", "master"):
+            p.error("Use a separate named review branch")
+        # This is a working-tree migration, not an atomic transaction. Review in a disposable branch.
+        if git(root, "status", "--porcelain", "--untracked-files=all") or git(root, "rev-parse", "HEAD").decode().strip() != packet["body"]["subject"]:
+            p.error("Subject changed before application")
+        for name, (target, data) in changes.items():
+            old, new = root / name, root / target
+            new.parent.mkdir(parents=True, exist_ok=True)
+            if old != new:
+                old.rename(new)
+            new.write_bytes(data)
+        # Empty obsolete directories are not tracked by Git.
+    print(json.dumps(packet, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
