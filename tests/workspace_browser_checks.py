@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,7 +29,7 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"),
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"),
                                              ("POST", "/api/solve"), ("POST", "/api/ocr")})
     except ValueError:
         return False
@@ -253,13 +253,48 @@ def run_cases(browser, origin):
         expect(page.locator("#scratch-ocr")).to_be_disabled()
         expect(page.locator("#capture-confirm")).to_be_disabled()
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad)
+    def voice(page):
+        start = page.locator("#voice-start")
+        expect(start).to_be_disabled()
+        page.locator("#voice-consent").check()
+        expect(start).to_be_enabled()
+        start.click()
+        expect(page.locator("#voice-stop")).to_be_enabled()
+        page.evaluate("window.voiceFixture.onresult({results:[[{transcript:'two x equals eight'}]]})")
+        expect(page.locator("#voice-text")).to_have_value("2 x = 8")
+        expect(page.locator("#problem")).to_have_value("")
+        page.locator("#voice-insert").click()
+        expect(page.locator("#problem")).to_have_value("2 x = 8")
+        expect(page.locator("#history li")).to_have_count(0)
+        require(solve(page,"2x=8")[0]=="4","Voice confirmation solve failed")
+        page.locator("#voice-speak").click()
+        require(page.evaluate("window.readbackFixture")=="Answer: 4. Verification status: verified.",
+                "Verification-aware readback mismatch")
+        start.click()
+        page.locator("#clear").click()
+        page.evaluate("window.voiceFixture.onresult({results:[[{transcript:'x equals nine'}]]})")
+        expect(page.locator("#voice-text")).to_have_value("")
+        expect(start).to_be_disabled()
+        expect(page.locator("#voice-insert")).to_be_disabled()
+
+    voice_init = """() => {
+        window.SpeechRecognition = class {
+            start(){window.voiceFixture=this;}
+            abort(){}
+        };
+        Object.defineProperty(window,'speechSynthesis',{value:{
+            getVoices:()=>[{localService:true,lang:'en-US'}],
+            cancel:()=>{},speak:u=>{window.readbackFixture=u.text;}
+        }});
+        window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
+    }"""
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
         start = time.perf_counter_ns()
         try:
-            ctx, page, blocked, errors = session()
+            ctx, page, blocked, errors = session(init=voice_init if name == "voice-confirmation" else None)
             fn(page)
             require(not blocked and not errors, "Unexpected page request or script error")
             row = {"case": name, "status": "PASS"}
