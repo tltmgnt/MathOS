@@ -12,6 +12,9 @@ on:
       - 'formal/PnpSignedHorn.lean'
       - 'tests/test_pnp_signed_horn.py'
       - '.github/workflows/pnp-proof-library-signed-horn.yml'
+      - 'remetheon/research/pnp_evidence_benchmark.py'
+      - 'remetheon/research/pnp_evidence_scheduler.py'
+      - 'remetheon/research/pnp_failure_synthesis.py'
   workflow_dispatch:
 permissions:
   contents: read

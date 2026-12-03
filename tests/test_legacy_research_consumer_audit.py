@@ -248,5 +248,58 @@ class ConsumerAuditTests(unittest.TestCase):
                 self.assertEqual(results[0], results[1])
 
 
+    def test_canonical_workflow_trigger_coverage(self):
+        broad = """
+        adaptive-decision-v16 analogy certified-learning guided-inference
+        knowledge-library proof-abstraction semantic-implication
+        constraint-algebra recursive-frontier
+        """.split()
+        narrow = """
+        proof-library-ablation proof-library-adaptive proof-library-admission
+        proof-library-budget-scheduler proof-library-canonical proof-library-composite
+        proof-library-failure-cones proof-library-guard-refinement
+        proof-library-guarded-paths proof-library-guarded-portfolio
+        proof-library-incidence proof-library-learned-gate proof-library-lemma-macros
+        proof-library-memo proof-library-orbit-split proof-library-parameterized
+        proof-library-portfolio proof-library-signed-horn proof-library v16-stress
+        """.split()
+        self.assertEqual(len(set(broad + narrow)), 29)
+        canonical = "remetheon/research/"
+        direct = {canonical + m + ".py" for m in (
+            "pnp_evidence_benchmark", "pnp_evidence_scheduler", "pnp_failure_synthesis")}
+        events_checked = 0
+        for name in broad + narrow:
+            with self.subTest(workflow=name):
+                path = audit.ROOT / ".github" / "workflows" / ("pnp-" + name + ".yml")
+                # These workflows use the same simple, positive quoted paths lists.
+                lines = path.read_text(encoding="utf-8").split("permissions:", 1)[0].splitlines()
+                events = {}
+                for i, line in enumerate(lines):
+                    if line not in ("  push:", "  pull_request:"):
+                        continue
+                    self.assertEqual(lines[i + 1], "    paths:")
+                    patterns = []
+                    for item in lines[i + 2:]:
+                        if not item.startswith("      - '"):
+                            break
+                        self.assertTrue(item.endswith("'"))
+                        patterns.append(item[9:-1])
+                    self.assertTrue(patterns)
+                    self.assertFalse(any(p.startswith("!") for p in patterns))
+                    events[line.strip()[:-1]] = set(patterns)
+                expected_events = {"pull_request"}
+                if name in broad and name != "adaptive-decision-v16":
+                    expected_events.add("push")
+                self.assertEqual(set(events), expected_events)
+                for patterns in events.values():
+                    events_checked += 1
+                    if name in broad:
+                        self.assertIn(audit.LEGACY_PATH + "pnp_*.py", patterns)
+                        self.assertIn(canonical + "pnp_*.py", patterns)
+                    else:
+                        self.assertTrue(direct <= patterns, direct - patterns)
+        self.assertEqual(events_checked, 37)
+
+
 if __name__ == "__main__":
     unittest.main()

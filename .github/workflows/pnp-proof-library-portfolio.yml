@@ -14,6 +14,9 @@ on:
       - 'mathos/research/pnp_schema_portfolio*.py'
       - 'tests/test_pnp_schema_portfolio.py'
       - '.github/workflows/pnp-proof-library-portfolio.yml'
+      - 'remetheon/research/pnp_evidence_benchmark.py'
+      - 'remetheon/research/pnp_evidence_scheduler.py'
+      - 'remetheon/research/pnp_failure_synthesis.py'
   workflow_dispatch:
 permissions:
   contents: read

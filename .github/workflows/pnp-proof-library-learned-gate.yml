@@ -24,6 +24,9 @@ on:
       - 'mathos/research/pnp_budget_scheduler.py'
       - 'tests/test_pnp_learned_gate.py'
       - '.github/workflows/pnp-proof-library-learned-gate.yml'
+      - 'remetheon/research/pnp_evidence_benchmark.py'
+      - 'remetheon/research/pnp_evidence_scheduler.py'
+      - 'remetheon/research/pnp_failure_synthesis.py'
   workflow_dispatch:
 permissions:
   contents: read
