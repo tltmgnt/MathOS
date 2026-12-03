@@ -101,3 +101,42 @@ Repository identity migration is separate: run the read-only
 tools/brand_migration.py against a clean checkout to inventory proposed
 renames and protected records. Review and regenerate evidence rather than
 silently rewriting authenticated research history.
+
+## Repository identity migration procedure
+
+The public identity is REMETHEON AI and the canonical GitHub repository is
+tltmgnt/REMETHEON-AI. The legacy package imports and filenames still need
+a coordinated migration; this draft does not claim they are removed.
+
+From a clean checkout, generate a read-only inventory outside the tree:
+
+```sh
+python tools/brand_migration.py . > /tmp/rebrand-inventory.json
+```
+
+The inventory identifies case-insensitive old-name occurrences, proposed
+destination paths, original and revised content SHA-256 values, and manual
+review entries. The CI workflow uploads this report as rebrand-inventory.
+The planner uses Remetheon for mixed-case code identifiers, remetheon for
+lowercase namespaces and REMETHEON for uppercase identifiers. Public
+branding remains REMETHEON AI. The public repository URL is mapped
+separately. Word documents, protected legal notices and authenticated or
+historical records require explicit review; a generic replacement cannot
+re-sign evidence or establish its provenance.
+
+On a disposable named review branch, review the exact inventory digest,
+then use --apply --approve-sha256 REVIEWED_DIGEST. By default the command
+refuses application when manual review items remain; a separately reviewed
+partial migration requires --allow-reviewed-residuals. Application is
+a local, non-atomic working-tree operation, not a commit or push. Do not
+run it in a production checkout. Review the resulting diff, resolve
+protected residuals and validate imports, workflows, external contracts,
+schemas, reference paths and signed evidence before committing. Preserve
+Git history and do not rewrite legal attribution. A full residual audit
+and compatibility run are required before declaring the rename complete.
+
+The new capture tests use simulated OCR output to exercise the user
+confirmation contract; actual recognition accuracy and the native engine
+integration remain to be measured. CI requires nine browser scenarios,
+three OCR contract tests and four migration planner tests in addition to
+the existing native Python and notation suites. Release remains HOLD.
