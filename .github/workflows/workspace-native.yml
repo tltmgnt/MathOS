@@ -11,6 +11,7 @@ on:
       - 'mathos/math_engine.py'
       - 'mathos/web.py'
       - 'tests/test_workspace_native.py'
+      - 'tests/test_workspace_notation.cjs'
       - 'tests/workspace_browser_checks.py'
       - '.github/workflows/workspace-native.yml'
   push:
@@ -24,6 +25,7 @@ on:
       - 'mathos/math_engine.py'
       - 'mathos/web.py'
       - 'tests/test_workspace_native.py'
+      - 'tests/test_workspace_notation.cjs'
       - 'tests/workspace_browser_checks.py'
       - '.github/workflows/workspace-native.yml'
 permissions:
@@ -45,7 +47,11 @@ jobs:
       - name: Actual workspace HTTP tests
         run: python -m unittest discover -s tests -p test_workspace_native.py -v
       - name: Workspace JavaScript syntax
-        run: node --check mathos/workspace_assets/workspace.js
+        run: |
+          node --check mathos/workspace_assets/workspace.js
+          node --check mathos/workspace_assets/notation.js
+      - name: Structured notation parser and renderer tests
+        run: node --test tests/test_workspace_notation.cjs
   native-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
