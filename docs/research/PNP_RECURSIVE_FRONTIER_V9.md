@@ -5,9 +5,9 @@ AND/OR decomposition on connected formulas. No unrestricted SAT claim.
 
 ## Run
 
-    python -m mathos.research.pnp_recursive_frontier --checkpoint artifacts/pnp-v9.json
-    python -m mathos.research.pnp_recursive_frontier --input cnf.json --depth 6
-    python -m mathos.research.pnp_recursive_frontier --resume artifacts/pnp-v9.json
+    python -m remetheon.research.pnp_recursive_frontier --checkpoint artifacts/pnp-v9.json
+    python -m remetheon.research.pnp_recursive_frontier --input cnf.json --depth 6
+    python -m remetheon.research.pnp_recursive_frontier --resume artifacts/pnp-v9.json
     python -m unittest discover -s tests -p 'test_pnp_recursive_separators.py' -v
 
 Input is JSON n and signed integer clauses; normalized labels are used in

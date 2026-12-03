@@ -233,7 +233,13 @@ class ConsumerAuditTests(unittest.TestCase):
         import sys
 
         for name in ("pnp_evidence_benchmark", "pnp_evidence_scheduler",
-                     "pnp_failure_synthesis"):
+                     "pnp_failure_synthesis", "pnp_adaptive_frontier",
+                     "pnp_analogy_frontier", "pnp_learning_frontier",
+                     "pnp_algebra_frontier", "pnp_guided_frontier",
+                     "pnp_knowledge_frontier", "pnp_outcome_engine",
+                     "pnp_abstraction_frontier", "pnp_library_frontier",
+                     "pnp_implication_paths_frontier", "pnp_recursive_frontier",
+                     "pnp_semantic_frontier"):
             with self.subTest(module=name):
                 results = []
                 for prefix in ("remetheon.research", audit.LEGACY):
@@ -299,6 +305,39 @@ class ConsumerAuditTests(unittest.TestCase):
                     else:
                         self.assertTrue(direct <= patterns, direct - patterns)
         self.assertEqual(events_checked, 37)
+
+
+    def test_canonical_documented_cli_examples(self):
+        examples = {
+            "ADAPTIVE_DECISION_V16": ["adaptive_frontier"] * 2,
+            "ANALOGY_V17": ["analogy_frontier"] * 2,
+            "CERTIFIED_LEARNING_V14": ["learning_frontier"] * 2,
+            "CONSTRAINT_ALGEBRA_V7": ["algebra_frontier"] * 3,
+            "EVIDENCE_BENCHMARK_V11": ["evidence_benchmark"] * 2,
+            "EVIDENCE_SCHEDULER_V12": ["evidence_benchmark", "evidence_scheduler",
+                                       "evidence_scheduler"],
+            "FAILURE_SYNTHESIS_V13": ["evidence_benchmark", "evidence_scheduler",
+                                     "failure_synthesis", "failure_synthesis"],
+            "GUIDED_INFERENCE_V19": ["guided_frontier"],
+            "KNOWLEDGE_LIBRARY_V16": ["knowledge_frontier"] * 2,
+            "OUTCOME_ENGINE_V2": ["outcome_engine"] * 3,
+            "PROOF_ABSTRACTION_V15": ["abstraction_frontier"] * 2,
+            "PROOF_LIBRARY_V17": ["library_frontier"],
+            "PROOF_LIBRARY_V17_PARAMETERIZED": ["implication_paths_frontier"],
+            "RECURSIVE_FRONTIER_V9": ["recursive_frontier"] * 3,
+            "SEMANTIC_IMPLICATION_V18": ["semantic_frontier"],
+        }
+        total = 0
+        for name, modules in examples.items():
+            with self.subTest(document=name):
+                path = audit.ROOT / "docs" / "research" / ("PNP_" + name + ".md")
+                commands = [line.strip().split()[2] for line in
+                            path.read_text(encoding="utf-8").splitlines()
+                            if line.startswith("    python -m ")
+                            and ".research.pnp_" in line.strip().split()[2]]
+                self.assertEqual(commands, ["remetheon.research.pnp_" + m for m in modules])
+                total += len(commands)
+        self.assertEqual(total, 32)
 
 
 if __name__ == "__main__":

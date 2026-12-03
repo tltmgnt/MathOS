@@ -9,9 +9,9 @@ This is a restricted certificate compiler, not a general SAT solver.
 
 ## Run
 
-    python -m mathos.research.pnp_algebra_frontier --checkpoint artifacts/pnp-v7.json
-    python -m mathos.research.pnp_algebra_frontier --input cnf.json
-    python -m mathos.research.pnp_algebra_frontier --resume artifacts/pnp-v7.json
+    python -m remetheon.research.pnp_algebra_frontier --checkpoint artifacts/pnp-v7.json
+    python -m remetheon.research.pnp_algebra_frontier --input cnf.json
+    python -m remetheon.research.pnp_algebra_frontier --resume artifacts/pnp-v7.json
     python -m unittest discover -s tests -p 'test_pnp_constraint_algebra.py' -v
 
 Input is JSON with n and clauses (signed nonzero integers 1..n).

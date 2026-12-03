@@ -75,7 +75,7 @@ short clauses after normalization; no new inference grammar is added.
 Run:
     python -m unittest discover -s tests -p 'test_pnp_implication_paths.py' -v
     lean -DwarningAsError=true formal/PnpImplicationPaths.lean
-    python -m mathos.research.pnp_implication_paths_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --v17 artifacts/pnp-v17.json --checkpoint artifacts/pnp-v17.3.json
+    python -m remetheon.research.pnp_implication_paths_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --v17 artifacts/pnp-v17.json --checkpoint artifacts/pnp-v17.3.json
 
 Use --audit with the same upstream inputs to replay positive evidence,
 references and summaries. Negative search and timing observations are

@@ -9,10 +9,10 @@ now development evidence, not an independent evaluation set.
 
 ## Run
 
-    python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v11.json
-    python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v11.json --checkpoint artifacts/pnp-v12.json
-    python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --checkpoint artifacts/pnp-v13.json
-    python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --audit artifacts/pnp-v13.json
+    python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v11.json
+    python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v11.json --checkpoint artifacts/pnp-v12.json
+    python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --checkpoint artifacts/pnp-v13.json
+    python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --audit artifacts/pnp-v13.json
 
 ## New refutation route
 

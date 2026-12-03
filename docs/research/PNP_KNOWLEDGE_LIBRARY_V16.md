@@ -34,8 +34,8 @@ implemented.
 
 ## Run
 
-    python -m mathos.research.pnp_knowledge_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --checkpoint artifacts/pnp-v16.json
-    python -m mathos.research.pnp_knowledge_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --audit artifacts/pnp-v16.json
+    python -m remetheon.research.pnp_knowledge_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --checkpoint artifacts/pnp-v16.json
+    python -m remetheon.research.pnp_knowledge_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --audit artifacts/pnp-v16.json
 
 Generate upstream reports using their existing CLIs. Default experiment:
 historical v15 templates, four synthetic templates, one deliberate
