@@ -777,6 +777,35 @@ class ResearchNamespaceTests(unittest.TestCase):
         for name in ("canonical", "signature", "witness", "verify_equivalence"):
             self.assertIs(getattr(orbit, name), getattr(engine, name))
 
+    def test_library_orbit_split_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_orbit_split")
+        frontier = importlib.import_module("remetheon.research.pnp_library_orbit_split_frontier")
+        for name, canonical in (("pnp_library_orbit_split", engine),
+                                ("pnp_library_orbit_split_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        compaction = importlib.import_module("remetheon.research.pnp_library_canonical")
+        self.assertIs(engine.normalize, kernel.normalize)
+        self.assertIs(engine.digest, benchmark.digest)
+        for name in ("canonical", "signature", "witness", "verify_equivalence"):
+            self.assertIs(getattr(engine, name), getattr(compaction, name))
+        self.assertIs(frontier.Registry, engine.Registry)
+        self.assertIs(frontier.select, engine.select)
+        self.assertIs(frontier.compact, compaction.compact)
+        self.assertEqual(frontier.SEED, 171203)
+        self.assertEqual(frontier.ARMS, ("base", "base_compact", "expanded",
+                                         "expanded_compact", "base_memo", "expanded_compact_memo"))
+        for name in ("pnp_learned_gate_frontier", "pnp_guarded_paths_frontier",
+                     "pnp_budget_scheduler_frontier", "pnp_guarded_library_portfolio_frontier"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.Registry, engine.Registry)
+            self.assertIs(consumer.select, engine.select)
+        failure = importlib.import_module("math" + "os.research.pnp_library_failure_cones_frontier")
+        self.assertIs(failure.audit_prior, frontier.audit)
+        self.assertIs(failure.snapshots, frontier.snapshots)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

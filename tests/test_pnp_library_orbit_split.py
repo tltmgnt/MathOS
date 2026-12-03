@@ -1,5 +1,5 @@
 import unittest
-from mathos.research.pnp_library_orbit_split import Registry,select
+from remetheon.research.pnp_library_orbit_split import Registry,select
 from mathos.research.pnp_structural_kernel import Budget
 
 def case(n,f,family="random2"):

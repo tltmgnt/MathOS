@@ -16,7 +16,7 @@ from remetheon.research.pnp_library_admission import admit
 from .pnp_library_ablation import independent_replay, oracle
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from remetheon.research.pnp_library_canonical import compact
-from .pnp_library_orbit_split import Registry, select
+from remetheon.research.pnp_library_orbit_split import Registry, select
 from .pnp_library_guard_refinement import refine_library
 from .pnp_implication_paths_frontier import controls as path_controls
 from .pnp_composite_paths_frontier import controls as composite_controls

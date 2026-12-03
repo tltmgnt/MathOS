@@ -11,8 +11,8 @@ from .pnp_schema_portfolio_frontier import splits as prior_portfolio
 from .pnp_implication_paths_frontier import fresh_cases as prior_paths,controls as path_controls
 from .pnp_signed_horn_frontier import fresh as prior_horn
 from .pnp_composite_paths_frontier import controls as composite_controls
-from .pnp_library_orbit_split import Registry,select
-from .pnp_library_orbit_split_frontier import audit as audit_prior,snapshots
+from remetheon.research.pnp_library_orbit_split import Registry,select
+from remetheon.research.pnp_library_orbit_split_frontier import audit as audit_prior,snapshots
 from remetheon.research.pnp_library_admission import admit
 from .pnp_library_failure_cones import discover,source_cones,matched_snapshots
 from .pnp_library_ablation import independent_replay,oracle
