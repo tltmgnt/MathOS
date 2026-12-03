@@ -1,4 +1,4 @@
-# MathOS native workspace review
+# REMETHEON AI native workspace review
 
 This branch stages the deterministic workspace candidate as ordinary application code, separately from ATGA-R orchestration PR #700. The first feature commit changes exactly four application files; subsequent commits add tests and review documentation. It is a draft review, not a release or an accepted interface gate.
 
@@ -81,3 +81,23 @@ browser scenarios, plus twelve interaction timing samples. These are
 required counts, not evidence of passed CI. The notation gate remains
 open pending actual browser validation, accessibility evaluation,
 solver coverage review and independent acceptance. Release HOLD.
+
+## Local printed equation recognition
+
+The capture panel accepts PNG and JPEG files up to 2 MiB, with a 4 million
+pixel and 3000-pixel-per-axis limit. It uses optional local Pillow and
+Tesseract dependencies (English printed single-line mode). It does not
+call an external recognition service, does not persist uploads in the
+application, and uses a temporary re-encoded grayscale image during
+recognition. OS-level temporary storage and subprocess isolation still
+require independent security review. Install trusted Pillow and system
+Tesseract separately. Without those dependencies, the existing typed
+workspace still works. Handwriting, spatial mathematical OCR, camera
+permission handling and reliable fraction recognition are not implemented.
+Recognition is unverified; correct the text and explicitly confirm
+insertion, then separately submit the equation. No automatic solution.
+
+Repository identity migration is separate: run the read-only
+tools/brand_migration.py against a clean checkout to inventory proposed
+renames and protected records. Review and regenerate evidence rather than
+silently rewriting authenticated research history.
