@@ -1,7 +1,7 @@
 """Paired development comparison of specialized routing, bucket CDCL, and hybrid."""
 import hashlib,json,random,sys,time,os,signal,resource,multiprocessing as mp
 from collections import Counter
-from mathos.research.pnp_v18_multifamily import solve as multi
+from remetheon.research.pnp_v18_multifamily import solve as multi
 from remetheon.research.pnp_bucket_cdcl import attempt as bucket
 from remetheon.research.pnp_v18_general_fallback import solve as hybrid
 from independent_pnp_v18_multifamily_probe import truth

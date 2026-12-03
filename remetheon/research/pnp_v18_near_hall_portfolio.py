@@ -2,11 +2,11 @@
 import time
 from collections import Counter
 from mathos.research.pnp_bounded_matching import Meter, Limit
-from mathos.research.pnp_v18_multifamily import quick, propagation, _attempt
-from mathos.research.pnp_hall_shared_index import solve as hall
+from remetheon.research.pnp_v18_multifamily import quick, propagation, _attempt
+from remetheon.research.pnp_hall_shared_index import solve as hall
 from mathos.research.pnp_xor_subsystem import attempt as affine
 from remetheon.research.pnp_bucket_cdcl import attempt as bucket
-from mathos.research.pnp_near_hall_model import solve as near
+from remetheon.research.pnp_near_hall_model import solve as near
 
 
 def gate(f,records,b):

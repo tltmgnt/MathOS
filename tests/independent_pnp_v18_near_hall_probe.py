@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import combinations
 from remetheon.research.pnp_v18_near_hall_portfolio import solve as candidate
 from remetheon.research.pnp_v18_general_fallback import solve as baseline
-from mathos.research.pnp_near_hall_model import solve as near
+from remetheon.research.pnp_near_hall_model import solve as near
 from independent_pnp_v18_multifamily_probe import truth
 
 STEPS=25000

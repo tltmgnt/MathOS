@@ -2,8 +2,8 @@
 import json, random, sys, time, os, signal, resource, multiprocessing as mp
 from collections import Counter
 from itertools import product
-from mathos.research.pnp_hall_shared_index import solve as hall
-from mathos.research.pnp_v18_multifamily import solve, _attempt, propagation
+from remetheon.research.pnp_hall_shared_index import solve as hall
+from remetheon.research.pnp_v18_multifamily import solve, _attempt, propagation
 
 STEPS=25000
 SECONDS=1.25

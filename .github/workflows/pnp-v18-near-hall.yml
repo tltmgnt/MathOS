@@ -3,11 +3,12 @@ on:
   pull_request:
     paths:
       - 'mathos/research/pnp_hall_*.py'
+      - 'remetheon/research/pnp_hall_shared_index.py'
       - 'mathos/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_signed_hall_subsystem.py'
-      - 'mathos/research/pnp_v18_multifamily.py'
+      - 'remetheon/research/pnp_v18_multifamily.py'
       - 'remetheon/research/pnp_v18_general_fallback.py'
-      - 'mathos/research/pnp_near_hall_model.py'
+      - 'remetheon/research/pnp_near_hall_model.py'
       - 'remetheon/research/pnp_v18_near_hall_portfolio.py'
       - 'remetheon/research/pnp_bucket_cdcl.py'
       - 'remetheon/research/pnp_indexed_rup.py'

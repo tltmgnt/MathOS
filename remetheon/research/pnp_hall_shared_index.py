@@ -1,10 +1,10 @@
 """Shared per-query target index for bounded rectangular Hall library search."""
 from collections import defaultdict
 import time
-from .pnp_hall_library_router import profile
-from .pnp_signed_hall_subsystem import solve as cold
-from .pnp_bounded_matching import Meter, Limit, normalize, order, check
-from .pnp_hall_witness_memory import guards, transport
+from mathos.research.pnp_hall_library_router import profile
+from mathos.research.pnp_signed_hall_subsystem import solve as cold
+from mathos.research.pnp_bounded_matching import Meter, Limit, normalize, order, check
+from mathos.research.pnp_hall_witness_memory import guards, transport
 
 
 def _attempt(n, f, record, index, b):

@@ -1,7 +1,7 @@
 """SAT-only model construction for disjoint choice groups with near-clique conflicts."""
 from collections import deque
 from itertools import combinations
-from .pnp_bounded_matching import normalize, order, check, Meter, Limit
+from mathos.research.pnp_bounded_matching import normalize, order, check, Meter, Limit
 
 
 def propose(n,f,b):
