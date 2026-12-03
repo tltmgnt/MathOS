@@ -24,7 +24,7 @@ from mathos.research.pnp_failure_synthesis import audit as audit_v13
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
-from mathos.research.pnp_structural_kernel import Budget, Exhausted
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 
 SCHEMA="mathos-pnp-bucket-cdcl-external/1"
 ARMS=("baseline","optimized_half","frozen_extended","candidate","indexed_full","optimized_full","glucose4")

@@ -1,7 +1,7 @@
 """Bounded first-UIP CDCL proposer; independent v17 RUP replay is mandatory."""
 from collections import defaultdict
 
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_proof_library import MAX_ADDITIONS, verify_certificate
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 

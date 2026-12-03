@@ -1,6 +1,6 @@
 """Experimental v18 portfolio; frozen library, checked decisions, no universal claim."""
 import time
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_unified_portfolio import fingerprint
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report

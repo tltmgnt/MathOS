@@ -4,7 +4,7 @@ Occurrence counts are literal-occurrence counts (including duplicate
 and complementary literals); break score is a heuristic only.
 Every credited SAT model is checked against the original CNF.
 """
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 SEEDS=(7,192914,1,42)

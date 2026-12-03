@@ -5,7 +5,7 @@ XOR explanation clauses and ordinary RUP additions in chronological order.
 The watched search is adapted from the frozen pnp_conflict_learning module.
 """
 from collections import defaultdict
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_proof_library import MAX_ADDITIONS, rup
 from mathos.research.pnp_proof_abstraction import _original_clauses
 from remetheon.research.pnp_hall_certificate import verify as verify_model

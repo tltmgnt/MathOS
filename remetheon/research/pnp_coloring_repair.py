@@ -1,6 +1,6 @@
 """Strict three-color CNF recognition and bounded SAT-only tabu repair."""
 from itertools import combinations
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 

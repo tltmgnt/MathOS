@@ -1,7 +1,7 @@
 """Certified matching reduction for disjoint positive choice clauses."""
 from collections import deque
 from itertools import combinations
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 
 
 def eligible(f):

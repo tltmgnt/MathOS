@@ -3,7 +3,7 @@ import time
 from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_hall_portfolio as baseline
 from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
-from mathos.research.pnp_structural_kernel import validate
+from remetheon.research.pnp_structural_kernel import validate
 from mathos.research.pnp_unified_portfolio import fingerprint
 from mathos.research.pnp_evidence_scheduler import _limits
 

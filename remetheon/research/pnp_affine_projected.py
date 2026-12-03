@@ -1,6 +1,6 @@
 """Bounded affine substitution and residual CDCL with checked lifting."""
 from itertools import product
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research import pnp_xor_subsystem as xor
 from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research.pnp_hall_certificate import verify as verify_model

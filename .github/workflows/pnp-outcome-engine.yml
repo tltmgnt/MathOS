@@ -2,6 +2,7 @@ name: PNP outcome engine scoped regression
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_structural_kernel.py'
       - 'mathos/research/pnp_structural_kernel.py'
       - 'mathos/research/pnp_outcome_registry.py'
       - 'mathos/research/pnp_outcome_engine.py'
@@ -9,6 +10,7 @@ on:
       - '.github/workflows/pnp-outcome-engine.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_structural_kernel.py'
       - 'mathos/research/pnp_structural_kernel.py'
       - 'mathos/research/pnp_outcome_registry.py'
       - 'mathos/research/pnp_outcome_engine.py'

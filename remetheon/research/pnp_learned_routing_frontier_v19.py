@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-from mathos.research.pnp_structural_kernel import Exhausted
+from remetheon.research.pnp_structural_kernel import Exhausted
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_library_frontier import suite, case_key

@@ -4,7 +4,7 @@ from remetheon.research import pnp_indexed_rup as indexed
 from remetheon.research import pnp_bucket_cdcl as optimized
 from remetheon.research import pnp_coloring_portfolio as fallback
 from remetheon.research.pnp_indexed_rup_portfolio import eligible
-from mathos.research.pnp_structural_kernel import validate
+from remetheon.research.pnp_structural_kernel import validate
 from mathos.research.pnp_unified_portfolio import fingerprint
 from mathos.research.pnp_evidence_scheduler import _limits
 

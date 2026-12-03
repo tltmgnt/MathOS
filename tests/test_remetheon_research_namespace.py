@@ -182,6 +182,25 @@ class ResearchNamespaceTests(unittest.TestCase):
                     failures.append(f"{path}:{node.lineno}")
         self.assertEqual(failures, [], "Unmigrated PNP research imports or commands")
 
+    def test_structural_kernel_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        legacy = importlib.import_module("math" + "os.research.pnp_structural_kernel")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.Budget, canonical.Budget)
+        self.assertIs(legacy.Exhausted, canonical.Exhausted)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        old = "math" + "os"
+        failures = []
+        for path in (ROOT / "remetheon" / "research").glob("pnp_*.py"):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"), filename=str(path))):
+                if isinstance(node, ast.ImportFrom) and not node.level:
+                    name = node.module or ""
+                    if name == old + ".research.pnp_structural_kernel" or (name == old + ".research" and any(a.name == "pnp_structural_kernel" for a in node.names)):
+                        failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Import) and any(a.name == old + ".research.pnp_structural_kernel" for a in node.names):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Canonical consumers must use the canonical structural kernel")
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

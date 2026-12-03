@@ -1,7 +1,7 @@
 """Partial affine CNF extraction with independently checked original-clause witnesses."""
 from collections import defaultdict
 from itertools import product
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 MAX_WIDTH = 4

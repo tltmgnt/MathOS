@@ -6,7 +6,7 @@ from itertools import combinations
 from remetheon.research import pnp_color_domain as domain
 from remetheon.research import pnp_color_domain_portfolio as portfolio
 from remetheon.research.pnp_coloring_repair import recognize
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_conflict_frontier import bitset20
 from remetheon.research.pnp_color_domain_external import manifest
 from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS

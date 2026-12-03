@@ -8,7 +8,7 @@ from remetheon.research.pnp_native_xor_frontier import control
 from remetheon.research.pnp_xor_subsystem import extract
 from remetheon.research.pnp_xor_frontier import encode
 from remetheon.research.pnp_conflict_frontier import bitset20
-from mathos.research.pnp_structural_kernel import Budget, Exhausted
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 
 
 def budget(steps=4_000_000):

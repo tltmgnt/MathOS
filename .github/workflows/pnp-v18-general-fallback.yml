@@ -2,6 +2,7 @@ name: PNP v18 general certified fallback
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_structural_kernel.py'
       - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_hall_*.py'

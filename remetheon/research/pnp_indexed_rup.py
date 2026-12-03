@@ -5,7 +5,7 @@ query; watch positions may survive because unassignment relaxes clauses.
 No implication graph or search state is imported from the proposer.
 """
 from collections import defaultdict
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_proof_abstraction import _original_clauses
 from mathos.research.pnp_proof_library import MAX_ADDITIONS
 from remetheon.research import pnp_conflict_learning as cdcl

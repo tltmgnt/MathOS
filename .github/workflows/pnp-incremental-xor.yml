@@ -2,6 +2,7 @@ name: PNP incremental XOR rollback and pruning
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_structural_kernel.py'
       - 'remetheon/research/pnp_affine_projected*.py'
       - 'remetheon/research/pnp_incremental_xor*.py'
       - 'remetheon/research/pnp_native_xor*.py'

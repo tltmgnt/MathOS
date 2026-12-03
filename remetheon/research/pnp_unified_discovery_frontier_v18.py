@@ -10,7 +10,7 @@ import time
 from itertools import product
 from pathlib import Path
 
-from mathos.research.pnp_structural_kernel import Budget, Exhausted
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train, execute, replay
 from mathos.research.pnp_certified_learning import solve as hybrid, verify_hybrid

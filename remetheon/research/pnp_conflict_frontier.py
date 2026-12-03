@@ -15,7 +15,7 @@ from mathos.research.pnp_failure_synthesis import audit as audit_v13, fresh_case
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
-from mathos.research.pnp_structural_kernel import validate
+from remetheon.research.pnp_structural_kernel import validate
 
 SCHEMA = "mathos-pnp-conflict-frontier/1"
 SEED = 191903

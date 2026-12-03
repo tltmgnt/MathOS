@@ -2,6 +2,7 @@ name: PNP affine projected conflict learning
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_structural_kernel.py'
       - 'remetheon/research/pnp_affine_projected*.py'
       - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'

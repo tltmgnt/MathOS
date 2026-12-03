@@ -3,7 +3,7 @@
 This module selects a producer; it introduces no new inference rule.
 A gate prediction, retrieval miss, or exhaustion is never a proof.
 """
-from mathos.research.pnp_structural_kernel import validate
+from remetheon.research.pnp_structural_kernel import validate
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_unified_portfolio import fingerprint
 from mathos.research.pnp_evidence_scheduler import _limits
