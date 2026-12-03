@@ -2,6 +2,7 @@ name: PNP coloring repair external follow-up
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_coloring*'
       - 'remetheon/research/pnp_coloring*'
       - 'tests/test_pnp_coloring_repair.py'

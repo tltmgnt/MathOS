@@ -2,6 +2,7 @@ name: PNP reversible color domain search
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_color_domain*'
       - 'remetheon/research/pnp_color_domain*'
       - 'remetheon/research/pnp_bucket_cdcl*'

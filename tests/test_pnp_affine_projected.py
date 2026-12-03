@@ -7,7 +7,7 @@ from mathos.research import pnp_affine_projected_portfolio as portfolio
 from mathos.research import pnp_xor_subsystem as xor
 from mathos.research.pnp_affine_projected_frontier import manifest,reference,lifted
 from mathos.research.pnp_xor_frontier import encode,graph_case
-from mathos.research.pnp_conflict_frontier import bitset20
+from remetheon.research.pnp_conflict_frontier import bitset20
 from mathos.research.pnp_structural_kernel import Budget
 from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
 

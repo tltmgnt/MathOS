@@ -6,7 +6,7 @@ from remetheon.research import pnp_focused_sat as focused
 from remetheon.research import pnp_focused_sat_portfolio as portfolio
 from remetheon.research.pnp_focused_sat_controls import controls
 from remetheon.research.pnp_focused_sat_external import manifest
-from mathos.research.pnp_conflict_frontier import bitset20
+from remetheon.research.pnp_conflict_frontier import bitset20
 from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
 
 

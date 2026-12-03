@@ -2,7 +2,7 @@
 from itertools import product
 from .pnp_structural_kernel import Budget, Exhausted, validate
 from . import pnp_xor_subsystem as xor
-from . import pnp_conflict_learning as cdcl
+from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 MAX_ROWS = 1024

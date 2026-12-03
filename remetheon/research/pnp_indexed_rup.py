@@ -8,7 +8,7 @@ from collections import defaultdict
 from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_proof_abstraction import _original_clauses
 from mathos.research.pnp_proof_library import MAX_ADDITIONS
-from mathos.research import pnp_conflict_learning as cdcl
+from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 

@@ -7,8 +7,8 @@ from itertools import product
 from pathlib import Path
 from . import pnp_xor_subsystem as xor
 from . import pnp_xor_portfolio as candidate
-from . import pnp_conflict_portfolio as baseline
-from .pnp_conflict_frontier import manifest as old_manifest, reference as old_reference, bitset20, GROUPS as OLD_GROUPS
+from remetheon.research import pnp_conflict_portfolio as baseline
+from remetheon.research.pnp_conflict_frontier import manifest as old_manifest, reference as old_reference, bitset20, GROUPS as OLD_GROUPS
 from .pnp_adaptive_frontier import certificate_bytes
 from .pnp_failure_synthesis import audit as audit_v13
 from .pnp_evidence_benchmark import digest

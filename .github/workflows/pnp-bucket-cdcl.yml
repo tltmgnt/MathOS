@@ -2,6 +2,7 @@ name: PNP indexed CDCL search and quota ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_conflict_*.py'
       - 'remetheon/research/pnp_coloring*'
       - 'remetheon/research/pnp_indexed_rup*'
       - 'mathos/research/pnp_bucket_cdcl*'

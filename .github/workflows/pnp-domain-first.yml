@@ -2,6 +2,7 @@ name: PNP domain-first route allocation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_domain_first*'
       - 'remetheon/research/pnp_domain_first*'
       - 'remetheon/research/pnp_bucket_cdcl*'

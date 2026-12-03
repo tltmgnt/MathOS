@@ -169,3 +169,7 @@ The budgeted structural portfolio, unified discovery solver and unified discover
 ### Learned mathematical routing v19 migration
 
 The learned routing engine and development frontier now reside in `remetheon/research`. Source changes are restricted to dependency imports and the frontier subprocess worker namespace. Calibration selection, frozen gate validation, verification, reporting schemas and evidence replay are unchanged. The learned routing unit test imports, workflow commands and namespace regression coverage are updated; the existing canonical workflow path filter is retained. The historical frozen external evaluation gate remains unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive runtime validation. Release HOLD.
+
+### Certified conflict learning namespace migration
+
+The conflict-learning engine, portfolio and frontier now reside in `remetheon/research`. Source changes are limited to dependency imports; mathematical search, certificate replay, schemas and resource limits are unchanged. Thirteen research consumers, ten existing test suites, namespace regression coverage and fourteen workflow definitions are updated. The preceding head's repository identity migration candidate passed. Historical manifests and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.

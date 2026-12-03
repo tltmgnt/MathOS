@@ -6,16 +6,16 @@ import random
 import time
 from itertools import product
 
-from . import pnp_conflict_learning as cdcl
-from . import pnp_conflict_portfolio as candidate
+from remetheon.research import pnp_conflict_learning as cdcl
+from remetheon.research import pnp_conflict_portfolio as candidate
 from remetheon.research import pnp_hall_portfolio as baseline
 from remetheon.research.pnp_hall_frontier import manifest as prior_manifest, reference as prior_reference
-from .pnp_adaptive_frontier import certificate_bytes
-from .pnp_failure_synthesis import audit as audit_v13, fresh_cases
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_outcome_engine import checkpoint
-from .pnp_structural_kernel import validate
+from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from mathos.research.pnp_failure_synthesis import audit as audit_v13, fresh_cases
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_outcome_engine import checkpoint
+from mathos.research.pnp_structural_kernel import validate
 
 SCHEMA = "mathos-pnp-conflict-frontier/1"
 SEED = 191903

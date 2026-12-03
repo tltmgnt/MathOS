@@ -2,6 +2,7 @@ name: PNP v18 general certified fallback
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_hall_*.py'
       - 'remetheon/research/pnp_hall_library_router.py'
       - 'remetheon/research/pnp_hall_witness_memory.py'
@@ -14,7 +15,7 @@ on:
       - 'remetheon/research/pnp_v18_general_fallback.py'
       - 'remetheon/research/pnp_bucket_cdcl.py'
       - 'remetheon/research/pnp_indexed_rup.py'
-      - 'mathos/research/pnp_conflict_learning.py'
+      - 'remetheon/research/pnp_conflict_learning.py'
       - 'mathos/research/pnp_proof_library.py'
       - 'mathos/research/pnp_proof_abstraction.py'
       - 'formal/PnpConflictLearning.lean'

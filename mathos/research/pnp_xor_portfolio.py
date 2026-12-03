@@ -1,7 +1,7 @@
 """Budgeted partial XOR probe, preserving unchanged conflict/Hall/v16 fallback."""
 import time
 from . import pnp_xor_subsystem as xor
-from . import pnp_conflict_portfolio as baseline
+from remetheon.research import pnp_conflict_portfolio as baseline
 from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
 from .pnp_structural_kernel import validate
 from .pnp_unified_portfolio import fingerprint
