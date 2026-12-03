@@ -37,17 +37,22 @@ def recognize(raw, content_type):
                         or w * h > MAX_PIXELS):
                     raise ValueError("Image dimensions or format outside limits")
                 image.load()
-                cleaned = ImageOps.exif_transpose(image).convert("L")
+                oriented = ImageOps.exif_transpose(image).convert("L")
+                # Copy pixels only; discard EXIF, ICC and other metadata.
+                cleaned = Image.new("L", oriented.size)
+                cleaned.paste(oriented)
     except (OSError, SyntaxError, Image.DecompressionBombError, Image.DecompressionBombWarning) as error:
         raise ValueError("Invalid image") from error
     with tempfile.TemporaryDirectory(prefix="remetheon-ocr-") as tmp:
-        path = Path(tmp) / "image.png"
-        cleaned.save(path, format="PNG")
+        encoded = BytesIO()
+        cleaned.save(encoded, format="PNG")
+        pixels = encoded.getvalue()
+        cleaned.close()
         try:
-            result = subprocess.run([TESSERACT, str(path), "stdout", "-l", "eng", "--psm", "7"],
+            result = subprocess.run([TESSERACT, "stdin", "stdout", "-l", "eng", "--psm", "7"],
                                     cwd=tmp, env={"PATH": "/usr/bin:/bin", "HOME": tmp,
                                                   "TMPDIR": tmp, "OMP_THREAD_LIMIT": "1"},
-                                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                    input=pixels, stdout=subprocess.PIPE,
                                     stderr=subprocess.DEVNULL, timeout=12, check=True)
         except (OSError, subprocess.SubprocessError) as error:
             raise RuntimeError("Local OCR failed") from error
