@@ -1,11 +1,17 @@
 """Regression contracts for relocated research subpackages."""
 import ast
 import importlib
+import inspect
 import subprocess
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def legacy_memory_reference(value):
+    old = "math" + "os"
+    return old + ".memory" in value or old + "/memory" in value
 
 
 class ResearchNamespaceTests(unittest.TestCase):
@@ -49,11 +55,42 @@ class ResearchNamespaceTests(unittest.TestCase):
                     names = [node.module or ""]
                     if node.module == old and any(a.name == "memory" for a in node.names):
                         names.append(prefix)
+                elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    # Dynamic imports, mock patch targets and executable command strings.
+                    if legacy_memory_reference(node.value):
+                        failures.append(f"{path}:{node.lineno}")
+                    continue
                 else:
                     continue
                 if any(n == prefix or n.startswith(prefix + ".") for n in names):
                     failures.append(f"{path}:{node.lineno}")
         self.assertEqual(failures, [], "Unmigrated active memory imports")
+
+    def test_workflows_use_canonical_memory_paths(self):
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", ".github/workflows"], cwd=ROOT
+        ).decode().split("\0")
+        failures = []
+        for path in filter(None, paths):
+            if not path.endswith((".yml", ".yaml")):
+                continue
+            for line, source in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
+                if legacy_memory_reference(source):
+                    failures.append(f"{path}:{line}")
+        self.assertEqual(failures, [], "Unmigrated workflow memory references")
+
+    def test_reference_detection_and_legacy_storage_contract(self):
+        old = "math" + "os"
+        for text in (old + ".memory.general_theorem.check",
+                     "python -m " + old + ".memory.research_cli",
+                     old + "/memory/**"):
+            self.assertTrue(legacy_memory_reference(text))
+        for text in ("remetheon.memory.store", old + "_memory.db",
+                     old + ".research-evidence-chain/v1"):
+            self.assertFalse(legacy_memory_reference(text))
+        from remetheon.memory.store import MathMemory
+        self.assertEqual(inspect.signature(MathMemory).parameters["path"].default,
+                         old + "_memory.db")
 
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
