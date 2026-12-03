@@ -5,8 +5,8 @@ from pathlib import Path
 
 from .pnp_evidence_benchmark import digest
 from .pnp_analogy_frontier import audit as audit_v17
-from .pnp_knowledge_frontier import ref, strengthening_control
-from .pnp_knowledge_library import build
+from remetheon.research.pnp_knowledge_frontier import ref, strengthening_control
+from remetheon.research.pnp_knowledge_library import build
 from .pnp_analogy import query_strengthened, verify_query_strengthened
 from .pnp_semantic_implication import transfer, verify_transfer, MAX_WIDTH, MAX_DERIVED, MAX_PAIRS
 from .pnp_failure_synthesis import fresh_cases

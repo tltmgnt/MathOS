@@ -6,7 +6,7 @@ bounded inference layer is deliberately not a complete SAT solver.
 from .pnp_structural_kernel import normalize, Exhausted
 from .pnp_unified_portfolio import fingerprint
 from .pnp_analogy import query_strengthened, verify_query_strengthened
-from .pnp_knowledge_library import budget
+from remetheon.research.pnp_knowledge_library import budget
 from .pnp_evidence_benchmark import digest
 
 MAX_WIDTH=4

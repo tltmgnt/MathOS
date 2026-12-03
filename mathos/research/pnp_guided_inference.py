@@ -8,7 +8,7 @@ from collections import defaultdict
 from .pnp_semantic_implication import _base
 from .pnp_structural_kernel import Exhausted
 from .pnp_unified_portfolio import fingerprint
-from .pnp_knowledge_library import budget
+from remetheon.research.pnp_knowledge_library import budget
 from .pnp_analogy import query_strengthened, verify_query_strengthened
 
 MAX_ROUNDS=4

@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 from .pnp_evidence_benchmark import digest
-from .pnp_knowledge_frontier import audit as audit_v16, ref, strengthening_control
-from .pnp_knowledge_library import query, verify_query, budget
+from remetheon.research.pnp_knowledge_frontier import audit as audit_v16, ref, strengthening_control
+from remetheon.research.pnp_knowledge_library import query, verify_query, budget
 from .pnp_analogy import query_strengthened, verify_query_strengthened, find_strengthening
 from .pnp_failure_synthesis import fresh_cases
 from remetheon.research.pnp_abstraction_frontier import variants

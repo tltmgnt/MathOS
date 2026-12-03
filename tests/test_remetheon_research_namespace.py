@@ -488,6 +488,29 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(satlib.rup, engine.rup)
         self.assertIs(native.rup, engine.rup)
 
+    def test_knowledge_library_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_knowledge_library")
+        frontier = importlib.import_module("remetheon.research.pnp_knowledge_frontier")
+        for name, canonical in (("pnp_knowledge_library", engine),
+                                ("pnp_knowledge_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.digest, benchmark.digest)
+        for name in ("verify_template", "verify_embedding", "find_embedding"):
+            self.assertIs(getattr(engine, name), getattr(abstraction, name))
+        for name in ("build", "verify_library", "query", "verify_query",
+                     "strengthen", "verify_strengthening", "budget"):
+            self.assertIs(getattr(frontier, name), getattr(engine, name))
+        analogy = importlib.import_module("math" + "os.research.pnp_analogy")
+        semantic = importlib.import_module("math" + "os.research.pnp_semantic_implication")
+        self.assertIs(analogy.verify_strengthening, engine.verify_strengthening)
+        self.assertIs(semantic.budget, engine.budget)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

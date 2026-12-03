@@ -2,10 +2,10 @@ import copy
 import json
 import unittest
 
-from mathos.research.pnp_knowledge_library import build,verify_library,query,verify_query,strengthen,verify_strengthening,budget
+from remetheon.research.pnp_knowledge_library import build,verify_library,query,verify_query,strengthen,verify_strengthening,budget
 from remetheon.research.pnp_resolution_refutation import propose
 from remetheon.research.pnp_proof_abstraction import compress
-from mathos.research.pnp_knowledge_frontier import templates,strengthening_control,run,audit
+from remetheon.research.pnp_knowledge_frontier import templates,strengthening_control,run,audit
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate
 from remetheon.research.pnp_failure_synthesis import run as failures

@@ -2,6 +2,8 @@ name: PNP semantic implication transfer
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_knowledge_library.py'
+      - 'remetheon/research/pnp_knowledge_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
       - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_*.py'
@@ -10,6 +12,8 @@ on:
       - '.github/workflows/pnp-semantic-implication.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_knowledge_library.py'
+      - 'remetheon/research/pnp_knowledge_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
       - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_*.py'
@@ -39,7 +43,7 @@ jobs:
           python -m mathos.research.pnp_evidence_scheduler --benchmark source.json --checkpoint scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark source.json --scheduler scheduler.json --checkpoint failures.json > /dev/null
           python -m remetheon.research.pnp_abstraction_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --checkpoint abstraction.json > /dev/null
-          python -m mathos.research.pnp_knowledge_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --checkpoint knowledge.json > /dev/null
+          python -m remetheon.research.pnp_knowledge_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --checkpoint knowledge.json > /dev/null
           python -m mathos.research.pnp_analogy_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --checkpoint analogy.json > /dev/null
           python -m mathos.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --checkpoint report.json > /dev/null
           python -m mathos.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --audit report.json > audit.json
