@@ -8,7 +8,7 @@ establish SAT unless the projected assignment satisfies the original CNF.
 """
 from itertools import product
 from remetheon.research.pnp_structural_kernel import normalize,Exhausted
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 from .pnp_symbolic_parity import (MAX_ROWS,MAX_COLS,synthesize,decide,
                                  verify_decision)
 

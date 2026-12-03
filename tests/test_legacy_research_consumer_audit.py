@@ -106,5 +106,37 @@ class ConsumerAuditTests(unittest.TestCase):
                                  [("checkpoint", None)])
 
 
+    def test_migrated_unified_portfolio_consumers(self):
+        names = """
+        pnp_boolean_lift pnp_characteristic pnp_component_parity
+        pnp_cross_model pnp_degree_closure pnp_dual_degree
+        pnp_expander_size pnp_field_portfolio pnp_general_frontier
+        pnp_growing_width pnp_inference_obstructions pnp_multicharacteristic
+        pnp_proof_simulation pnp_proof_simulation_frontier
+        pnp_resolution_algebra pnp_sparse_degree
+        """.split()
+        self.assertEqual(len(set(names)), 16)
+        alias = "pnp_unified_portfolio"
+        total = 0
+        for name in names:
+            path = audit.LEGACY_PATH + name + ".py"
+            with self.subTest(path=path):
+                tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"))
+                self.assertEqual(audit.scan_python(tree, path, {alias}), [])
+                imports = [node for node in ast.walk(tree)
+                           if isinstance(node, ast.ImportFrom)
+                           and node.level == 0
+                           and node.module == "remetheon.research." + alias]
+                expected = ([("run", "portfolio"), ("verify_report", None),
+                             ("DEFAULT_PLANS", None), ("Slice", None)]
+                            if name == "pnp_general_frontier"
+                            else [("fingerprint", None)])
+                self.assertEqual(len(imports), 2 if name == "pnp_general_frontier" else 1)
+                self.assertCountEqual([(item.name, item.asname) for node in imports
+                                       for item in node.names], expected)
+                total += len(imports)
+        self.assertEqual(total, 17)
+
+
 if __name__ == "__main__":
     unittest.main()

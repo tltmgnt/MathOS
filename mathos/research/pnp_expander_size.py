@@ -6,7 +6,7 @@ and Ben-Sasson–Wigderson width–size theorem; neither is a Python test.
 from collections import Counter
 from itertools import product
 from remetheon.research.pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 MAX_SIDE=10
 

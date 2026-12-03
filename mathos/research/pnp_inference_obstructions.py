@@ -6,7 +6,7 @@ derived clauses, including when wider input axioms are permitted.
 """
 from remetheon.research.pnp_structural_kernel import normalize, validate
 from remetheon.research.pnp_resolution_refutation import verify as verify_resolution
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 MAX_CHAIN=256
 MAX_CUBE=9

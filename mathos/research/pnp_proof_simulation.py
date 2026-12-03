@@ -6,7 +6,7 @@ and translated proofs; no assumption about search optimality is made.
 """
 from remetheon.research.pnp_structural_kernel import validate,normalize,Exhausted
 from remetheon.research.pnp_resolution_refutation import verify,MAX_WIDTH,MAX_RECORDS
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 
 def _original(n,f):

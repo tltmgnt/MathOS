@@ -5,7 +5,7 @@ Verification needs no primal derivation, search history or rank claim.
 """
 from .pnp_boolean_lift import _expected_polynomial,polynomial
 from .pnp_degree_closure import _input,_mask,verify as verify_closure
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 SCHEMA="mathos-pnp-dual-degree/1"
 

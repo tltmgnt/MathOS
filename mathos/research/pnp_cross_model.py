@@ -7,7 +7,7 @@ from collections import Counter
 from itertools import combinations, product
 from remetheon.research.pnp_structural_kernel import validate, normalize
 from remetheon.research.pnp_algebra_frontier import xor_block
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 MAX_RINGS=64
 

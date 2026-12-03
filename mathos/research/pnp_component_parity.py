@@ -2,7 +2,7 @@
 from collections import defaultdict
 from itertools import product
 from remetheon.research.pnp_structural_kernel import normalize
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 ARITY=8
 
