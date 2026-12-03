@@ -20,7 +20,7 @@ PAGE = """
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathOS</title>
+<title>REMETHEON AI</title>
 <style>
 body {
     font-family: system-ui, sans-serif;
@@ -56,7 +56,7 @@ pre {
 </style>
 </head>
 <body>
-<h1>MathOS</h1>
+<h1>REMETHEON AI</h1>
 <p>Mathematical Reasoning & Verification</p>
 <section style="background:#1e293b;padding:20px;border-radius:10px;margin:20px 0;">
   <h2 style="color:#69b7ff;">Ω Welfare Optimization</h2>
