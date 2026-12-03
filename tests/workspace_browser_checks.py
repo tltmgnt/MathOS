@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification", "adaptive-practice")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification", "adaptive-practice", "privacy-accessibility")
 TRIALS = 12
 
 def require(condition, message):
@@ -96,6 +96,8 @@ def run_cases(browser, origin):
 
     def keyboard(page):
         page.keyboard.press("Tab")
+        expect(page.get_by_role("link",name="Skip to equation editor")).to_be_focused()
+        page.keyboard.press("Enter")
         expect(page.get_by_label("Equation", exact=True)).to_be_focused()
         page.keyboard.type("2x = 6")
         page.keyboard.press("Tab")
@@ -362,7 +364,36 @@ def run_cases(browser, origin):
         expect(page.locator("#practice-summary li").first).to_contain_text("0/0 correct")
         expect(page.locator("#practice-grade")).to_be_disabled()
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof, practice)
+    def privacy(page):
+        require(solve(page,"2x=8")[0]=="4","Native solver failed")
+        page.locator("#tutor-answer").fill("private fixture")
+        page.locator("#proof-steps").fill("private fixture")
+        page.locator("#practice-next").click()
+        expect(page.locator("#practice-grade")).to_be_enabled()
+        page.locator("#practice-answer").fill("private fixture")
+        page.locator("#voice-text").fill("private fixture")
+        page.locator("#scratch-x").fill("55")
+        page.get_by_role("button", name="Clear all workspace data").click()
+        for selector in ("#problem","#tutor-answer","#proof-steps","#practice-answer","#voice-text","#capture-text"):
+            expect(page.locator(selector)).to_have_value("")
+        expect(page.locator("#scratch-x")).to_have_value("0")
+        expect(page.locator("#history li")).to_have_count(0)
+        expect(page.locator("#result")).to_have_text("No result yet.")
+        expect(page.locator("#practice-grade")).to_be_disabled()
+        expect(page.locator("#voice-consent")).not_to_be_checked()
+        expect(page.locator("#privacy-status")).to_contain_text("Workspace data cleared")
+        require(page.evaluate("localStorage.length === 0 && sessionStorage.length === 0 && document.cookie === ''"),
+                "Unexpected persistent storage")
+        page.locator("#problem").fill("x=123")
+        page.evaluate("dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))")
+        expect(page.locator("#problem")).to_have_value("")
+        require(page.evaluate("""() => [...document.querySelectorAll('input,textarea,select')].every(e=>e.labels && e.labels.length > 0)"""),"Unlabeled input")
+        expect(page.get_by_role("navigation",name="Workspace sections")).to_be_visible()
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":800})
+            require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"),"Privacy navigation overflow")
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof, practice, privacy)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
