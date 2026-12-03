@@ -3,6 +3,44 @@ const byId=id=>document.getElementById(id);
 const history=[];
 let generation=0;
 let controller=null;
+const input=byId("problem");
+function previewNotation(){
+ const preview=byId("notation-preview"), status=byId("notation-status");
+ preview.replaceChildren();
+ if(!input.value.trim()){
+  preview.textContent="No expression yet.";status.textContent="Enter an expression to preview.";return;
+ }
+ try{
+  const ast=MathNotation.parse(input.value);
+  preview.append(MathNotation.render(ast,document));
+  status.textContent=MathNotation.solverSupported(input.value)
+   ?"Notation valid. Native linear solver available."
+   :"Notation valid. Preview only — this expression is outside the native solver's scope.";
+ }catch(error){
+  preview.textContent="Preview unavailable.";status.textContent="Incomplete or unsupported notation: "+error.message;
+ }
+}
+input.addEventListener("input",()=>{
+ generation++;if(controller)controller.abort();controller=null;
+ byId("solve").disabled=false;byId("result").textContent="No result yet.";
+ byId("status").textContent="Ready.";previewNotation();
+});
+for(const button of document.querySelectorAll("[data-insert]")){
+ button.addEventListener("click",()=>{
+  const start=input.selectionStart,end=input.selectionEnd,selected=input.value.slice(start,end);
+  const kind=button.dataset.insert;
+  const forms={fraction:["("+(selected||"a")+")/(b)",selected?selected.length+4:1],
+   power:["("+(selected||"x")+")^(2)",selected?selected.length+4:1],
+   root:["sqrt("+(selected||"x")+")",5],matrix:["[1,2;3,4]",1]};
+  const [value,offset]=forms[kind]||[kind,kind.length];
+  if(input.value.length-(end-start)+value.length>512)return;
+  input.setRangeText(value,start,end,"end");
+  input.focus();
+  if(forms[kind])input.setSelectionRange(start+offset,start+offset+1);
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+ });
+}
+previewNotation();
 function showHistory(){
  const list=byId("history");list.replaceChildren();
  for(const entry of history){
@@ -13,7 +51,7 @@ function showHistory(){
 }
 byId("clear").addEventListener("click",()=>{
  generation++;if(controller)controller.abort();controller=null;
- history.length=0;showHistory();byId("problem").value="";
+ history.length=0;showHistory();byId("problem").value="";previewNotation();
  byId("result").textContent="No result yet.";byId("status").textContent="Workspace cleared.";
  byId("solve").disabled=false;byId("problem").focus();
 });
@@ -21,6 +59,9 @@ byId("solve-form").addEventListener("submit",async event=>{
  event.preventDefault();
  const problem=byId("problem").value.trim();
  if(!problem)return;
+ if(!MathNotation.solverSupported(problem)){
+  byId("status").textContent="Unable to solve.";byId("result").textContent="Unsupported problem — notation preview is not a verified solution.";return;
+ }
  const current=++generation;controller=new AbortController();
  byId("solve").disabled=true;byId("status").textContent="Solving…";
  byId("result").textContent="Waiting for local solver.";
