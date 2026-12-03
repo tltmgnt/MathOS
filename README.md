@@ -6,6 +6,8 @@ REMETHEON AI is a research and learning platform for traceable mathematical reas
 
 [Research catalog](RESEARCH_CATALOG.md) · [Brand guide](docs/brand/REMETHEON.md) · [Versioned brand identity](docs/brand/remetheon.brand.json) · [Consolidated development review](docs/CONSOLIDATED_REVIEW.md)
 
+[Accessibility and effective communication](ACCESSIBILITY.md) — scoped engineering commitment and evidence register; conformance is not yet established.
+
 ## Development status
 
 The consolidated implementation is an unmerged review candidate in [PR #702](https://github.com/tltmgnt/REMETHEON-AI/pull/702). Its ten interface categories have scoped draft foundations, and ATGA-R has sixteen architectural stages. These are implementation milestones, not independent acceptance certificates. Full CI, independent review, the complete technical namespace migration and release approval remain outstanding. Release disposition: **HOLD**.
