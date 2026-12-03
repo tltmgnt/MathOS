@@ -8,6 +8,7 @@ on:
       - 'LICENSE'
       - 'requirements*.txt'
       - 'tools/distribution_contract_probe.py'
+      - 'evidence/distribution/absolute-import-review.json'
       - 'tests/test_distribution_contract_probe.py'
       - '.github/workflows/distribution-contract-rehearsal.yml'
   workflow_dispatch:

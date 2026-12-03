@@ -1,4 +1,6 @@
 import argparse
+import hashlib
+import json
 import unittest
 import tomllib
 from tools import distribution_contract_probe as p
@@ -39,6 +41,28 @@ class ContractTests(unittest.TestCase):
         self.assertNotEqual(a, p.normalized_help(raw[1].replace("Evidence benchmark", "Other text"), names[1]))
         with self.assertRaises(ValueError):
             p.normalized_help(raw[1], "wrong-program")
+
+    def test_source_pinned_dependency_review_covers_inventory(self):
+        ledger = json.loads((p.ROOT / "evidence/distribution/absolute-import-review.json").read_text())
+        self.assertEqual(ledger["schema"], "remetheon.distribution-dependency-review/1")
+        self.assertIs(ledger["production_metadata_approved"], False)
+        data = p.tracked_payload()
+        inventory = p.import_inventory(data, {x.name for x in p.ROOT.iterdir() if x.is_dir()})
+        groups = ledger["groups"]
+        self.assertEqual(set(groups), set(inventory))
+        self.assertEqual(sum(len(g["sites"]) for g in groups.values()), 24)
+        classes = {"optional_runtime", "validation_only", "research_only", "checkout_only_blocker"}
+        for name, group in groups.items():
+            self.assertIn(group["classification"], classes)
+            checkout = inventory[name]["classification"] == "other_checkout_root"
+            self.assertEqual(group["classification"] == "checkout_only_blocker", checkout)
+            expected = []
+            for site in group["sites"]:
+                raw = data[site["file"]]
+                blob = hashlib.sha1(("blob %d\0" % len(raw)).encode("ascii") + raw).hexdigest()
+                self.assertEqual(blob, site["source_blob"], site["file"])
+                expected.append({k: site[k] for k in ("file", "line", "import")})
+            self.assertEqual(expected, inventory[name]["sites"], name)
 
     def test_absolute_import_inventory(self):
         data = {"remetheon/__init__.py":
