@@ -6,7 +6,7 @@ No persistent target learning or generic solver fallback.
 from remetheon.research.pnp_structural_kernel import Exhausted
 from remetheon.research.pnp_proof_abstraction import _original_clauses
 from remetheon.research.pnp_guarded_paths import guarded_prefix,verify_prefix
-from mathos.research.pnp_composite_paths import propose as composite,verify_recipe as verify_composite
+from remetheon.research.pnp_composite_paths import propose as composite,verify_recipe as verify_composite
 from remetheon.research.pnp_proof_library import reuse,reconstruct,verify_certificate
 
 SCHEMA="mathos-pnp-budget-scheduler/1"

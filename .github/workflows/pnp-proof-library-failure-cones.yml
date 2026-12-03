@@ -2,6 +2,7 @@ name: PNP failure-directed resolution cones v17.13
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_composite_paths*.py'
       - 'remetheon/research/pnp_signed_horn*.py'
       - 'remetheon/research/pnp_implication_paths*.py'
       - 'remetheon/research/pnp_library_ablation.py'

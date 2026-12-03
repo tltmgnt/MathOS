@@ -21,7 +21,7 @@ from remetheon.research.pnp_library_guard_refinement import refine_library
 from remetheon.research.pnp_guarded_paths import solve,verify_recipe,GUARD_CAP
 from remetheon.research.pnp_structural_kernel import Budget,two_sat
 from remetheon.research.pnp_implication_paths_frontier import controls as path_controls
-from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
+from remetheon.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize
 

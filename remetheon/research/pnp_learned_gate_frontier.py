@@ -25,7 +25,7 @@ from remetheon.research.pnp_learned_gate import learn,validate as validate_gate
 from remetheon.research.pnp_guarded_paths_frontier import splits as previous_splits,controls as guarded_controls
 from remetheon.research.pnp_structural_kernel import Budget,two_sat
 from remetheon.research.pnp_implication_paths_frontier import controls as path_controls
-from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
+from remetheon.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize
 

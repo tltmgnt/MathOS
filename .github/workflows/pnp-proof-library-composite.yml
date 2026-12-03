@@ -2,6 +2,7 @@ name: PNP composite proof schemas v17.5
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_composite_paths*.py'
       - 'remetheon/research/pnp_implication_paths*.py'
       - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_proof_library.py'
@@ -28,13 +29,15 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_composite_paths.py' -v
+          python -m remetheon.research.pnp_composite_paths_frontier --help > /dev/null
+          python -m mathos.research.pnp_composite_paths_frontier --help > /dev/null
           mkdir -p artifacts/pnp-composite
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-composite/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-composite/source.json --checkpoint artifacts/pnp-composite/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-composite/source.json --scheduler artifacts/pnp-composite/scheduler.json --checkpoint artifacts/pnp-composite/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-composite/source.json --scheduler artifacts/pnp-composite/scheduler.json --failures artifacts/pnp-composite/failures.json --checkpoint artifacts/pnp-composite/v17.json > /dev/null
-          python -m mathos.research.pnp_composite_paths_frontier --benchmark artifacts/pnp-composite/source.json --scheduler artifacts/pnp-composite/scheduler.json --failures artifacts/pnp-composite/failures.json --v17 artifacts/pnp-composite/v17.json --checkpoint artifacts/pnp-composite/report.json
-          python -m mathos.research.pnp_composite_paths_frontier --benchmark artifacts/pnp-composite/source.json --scheduler artifacts/pnp-composite/scheduler.json --failures artifacts/pnp-composite/failures.json --v17 artifacts/pnp-composite/v17.json --audit artifacts/pnp-composite/report.json > artifacts/pnp-composite/audit.json
+          python -m remetheon.research.pnp_composite_paths_frontier --benchmark artifacts/pnp-composite/source.json --scheduler artifacts/pnp-composite/scheduler.json --failures artifacts/pnp-composite/failures.json --v17 artifacts/pnp-composite/v17.json --checkpoint artifacts/pnp-composite/report.json
+          python -m remetheon.research.pnp_composite_paths_frontier --benchmark artifacts/pnp-composite/source.json --scheduler artifacts/pnp-composite/scheduler.json --failures artifacts/pnp-composite/failures.json --v17 artifacts/pnp-composite/v17.json --audit artifacts/pnp-composite/report.json > artifacts/pnp-composite/audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

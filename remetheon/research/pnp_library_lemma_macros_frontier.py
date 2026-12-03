@@ -20,7 +20,7 @@ from remetheon.research.pnp_library_orbit_split import Registry, select
 from remetheon.research.pnp_library_guard_refinement import refine_library
 from remetheon.research.pnp_library_lemma_macros import build
 from remetheon.research.pnp_implication_paths_frontier import controls as path_controls
-from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
+from remetheon.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize
 

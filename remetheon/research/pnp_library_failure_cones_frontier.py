@@ -10,7 +10,7 @@ from remetheon.research.pnp_library_admission_frontier import generate,splits as
 from mathos.research.pnp_schema_portfolio_frontier import splits as prior_portfolio
 from remetheon.research.pnp_implication_paths_frontier import fresh_cases as prior_paths,controls as path_controls
 from remetheon.research.pnp_signed_horn_frontier import fresh as prior_horn
-from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
+from remetheon.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_library_orbit_split import Registry,select
 from remetheon.research.pnp_library_orbit_split_frontier import audit as audit_prior,snapshots
 from remetheon.research.pnp_library_admission import admit
