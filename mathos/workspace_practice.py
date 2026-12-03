@@ -42,7 +42,7 @@ def practice(payload):
     if action=="exercise":
         return base
     if action=="hint":
-        result = tutor({"problem":problem,"action":"hint","level":2})
+        result = tutor({"problem":problem,"action":"hint","level":3 if skill == "divide" else 2})
         return {**base,"message":result["message"]}
     result = tutor({"problem":problem,"action":"check-answer","answer":payload["answer"]})
     pattern = "none"
