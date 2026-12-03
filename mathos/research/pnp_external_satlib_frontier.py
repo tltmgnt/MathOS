@@ -11,7 +11,7 @@ from . import pnp_external_satlib as corpus
 from . import pnp_adaptive_decision as v16
 from remetheon.research import pnp_conflict_learning as cdcl
 from . import pnp_affine_projected_portfolio as projected
-from . import pnp_native_xor_portfolio as native
+from remetheon.research import pnp_native_xor_portfolio as native
 from . import pnp_incremental_xor_state as incremental
 from . import pnp_external_satlib_reference as refs
 from .pnp_adaptive_frontier import certificate_bytes

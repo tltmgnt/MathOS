@@ -2,9 +2,9 @@ import copy
 import json
 import random
 import unittest
-from mathos.research import pnp_native_xor_conflict as native
+from remetheon.research import pnp_native_xor_conflict as native
 from mathos.research import pnp_incremental_xor_state as inc
-from mathos.research.pnp_native_xor_frontier import control
+from remetheon.research.pnp_native_xor_frontier import control
 from remetheon.research.pnp_xor_subsystem import extract
 from remetheon.research.pnp_xor_frontier import encode
 from remetheon.research.pnp_conflict_frontier import bitset20

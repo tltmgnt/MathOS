@@ -1,12 +1,12 @@
 """Native Gaussian CDCL probe, preserving affine-projected fallback."""
 import time
-from . import pnp_native_xor_conflict as native
-from .pnp_affine_projected import eligible as mixed_eligible
-from . import pnp_affine_projected_portfolio as baseline
+from remetheon.research import pnp_native_xor_conflict as native
+from mathos.research.pnp_affine_projected import eligible as mixed_eligible
+from mathos.research import pnp_affine_projected_portfolio as baseline
 from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
-from .pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_scheduler import _limits
+from mathos.research.pnp_structural_kernel import validate
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-native-xor-portfolio/1"
 

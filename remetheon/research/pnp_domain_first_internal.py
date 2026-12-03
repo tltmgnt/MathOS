@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from . import pnp_domain_first_portfolio as candidate
 from . import pnp_color_domain_portfolio as baseline
-from mathos.research.pnp_native_xor_frontier import manifest as archived_manifest,reference
+from remetheon.research.pnp_native_xor_frontier import manifest as archived_manifest,reference
 from .pnp_domain_first_controls import controls
 
 

@@ -11,7 +11,7 @@ from mathos.research import pnp_external_satlib as corpus
 from mathos.research import pnp_adaptive_decision as v16
 from remetheon.research import pnp_conflict_learning as cdcl
 from mathos.research import pnp_affine_projected_portfolio as projected
-from mathos.research import pnp_native_xor_portfolio as native
+from remetheon.research import pnp_native_xor_portfolio as native
 from mathos.research import pnp_incremental_xor_state as incremental
 from mathos.research import pnp_external_satlib_reference as refs
 from remetheon.research import pnp_indexed_rup as indexed

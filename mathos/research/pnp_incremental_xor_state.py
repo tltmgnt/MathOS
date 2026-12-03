@@ -1,6 +1,6 @@
 """Rollback Gaussian state with checked native explanations."""
 from collections import defaultdict
-from . import pnp_native_xor_conflict as native
+from remetheon.research import pnp_native_xor_conflict as native
 
 
 def indices(mask):

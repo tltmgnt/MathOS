@@ -2,6 +2,7 @@ name: PNP native XOR conflict explanations
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_native_xor*.py'
       - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_native_xor*.py'
@@ -33,9 +34,9 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-native-xor/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-native-xor/source.json --checkpoint artifacts/pnp-native-xor/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-native-xor/source.json --scheduler artifacts/pnp-native-xor/scheduler.json --checkpoint artifacts/pnp-native-xor/failures.json > /dev/null
-          python -m mathos.research.pnp_native_xor_frontier --benchmark artifacts/pnp-native-xor/source.json --scheduler artifacts/pnp-native-xor/scheduler.json --failures artifacts/pnp-native-xor/failures.json --checkpoint artifacts/pnp-native-xor/report.json | tee artifacts/pnp-native-xor/summary.json
+          python -m remetheon.research.pnp_native_xor_frontier --benchmark artifacts/pnp-native-xor/source.json --scheduler artifacts/pnp-native-xor/scheduler.json --failures artifacts/pnp-native-xor/failures.json --checkpoint artifacts/pnp-native-xor/report.json | tee artifacts/pnp-native-xor/summary.json
       - run: |
-          python -m mathos.research.pnp_native_xor_frontier --benchmark artifacts/pnp-native-xor/source.json --scheduler artifacts/pnp-native-xor/scheduler.json --failures artifacts/pnp-native-xor/failures.json --audit artifacts/pnp-native-xor/report.json --gate
+          python -m remetheon.research.pnp_native_xor_frontier --benchmark artifacts/pnp-native-xor/source.json --scheduler artifacts/pnp-native-xor/scheduler.json --failures artifacts/pnp-native-xor/failures.json --audit artifacts/pnp-native-xor/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

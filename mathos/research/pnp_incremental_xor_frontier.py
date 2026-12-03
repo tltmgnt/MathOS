@@ -3,10 +3,10 @@ import argparse
 import json
 import time
 from pathlib import Path
-from . import pnp_native_xor_conflict as native
-from . import pnp_native_xor_portfolio as portfolio
+from remetheon.research import pnp_native_xor_conflict as native
+from remetheon.research import pnp_native_xor_portfolio as portfolio
 from . import pnp_incremental_xor_state as inc
-from .pnp_native_xor_frontier import manifest,reference,GROUPS
+from remetheon.research.pnp_native_xor_frontier import manifest,reference,GROUPS
 from .pnp_adaptive_frontier import certificate_bytes
 from .pnp_failure_synthesis import audit as audit_v13
 from .pnp_evidence_benchmark import digest
