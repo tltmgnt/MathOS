@@ -4,7 +4,7 @@ Each conflicting decision prefix is emitted as a RUP blocking clause.
 Completed child clauses justify the parent. The independent reference
 checker, not this search implementation, decides certificate validity.
 """
-from mathos.verify.rup import check_refutation, CheckError
+from remetheon.verify.rup import check_refutation, CheckError
 
 MAX_VISITS = 2_000_000
 MAX_ADDITIONS = 2048

@@ -1,7 +1,7 @@
 """CLI for bounded Millennium Ω evidence generation (never proof promotion).
 
-python -m mathos.millennium_omega --output artifacts/millennium-omega/report.json
-python -m mathos.millennium_omega --engine riemann
+python -m remetheon.millennium_omega --output artifacts/millennium-omega/report.json
+python -m remetheon.millennium_omega --engine riemann
 """
 from __future__ import annotations
 

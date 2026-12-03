@@ -33,6 +33,9 @@ on:
       - 'mathos/web.py'
       - 'tests/test_workspace_native.py'
       - 'tests/test_remetheon_core.py'
+      - 'tests/test_remetheon_research_namespace.py'
+      - 'remetheon/verify/**'
+      - 'remetheon/millennium_omega/**'
       - 'tests/test_workspace_privacy.py'
       - 'tests/test_workspace_notation.cjs'
       - 'tests/test_workspace_canvas.cjs'
@@ -72,6 +75,9 @@ on:
       - 'mathos/web.py'
       - 'tests/test_workspace_native.py'
       - 'tests/test_remetheon_core.py'
+      - 'tests/test_remetheon_research_namespace.py'
+      - 'remetheon/verify/**'
+      - 'remetheon/millennium_omega/**'
       - 'tests/test_workspace_privacy.py'
       - 'tests/test_workspace_notation.cjs'
       - 'tests/test_workspace_canvas.cjs'
@@ -96,6 +102,8 @@ jobs:
           python-version: '3.11'
       - name: Canonical core import and CLI tests
         run: python -m unittest discover -s tests -p test_remetheon_core.py -v
+      - name: Research namespace and retained evidence contract
+        run: python -m unittest discover -s tests -p test_remetheon_research_namespace.py -v
       - name: Actual workspace HTTP tests
         run: python -m unittest discover -s tests -p test_workspace_native.py -v
       - name: Local privacy and HTTP hardening tests

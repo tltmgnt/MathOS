@@ -8,7 +8,7 @@ claim in README, releases or marketing without linked acceptance evidence.
 |---|---|---|
 | Persistent mathematical memory | Scoped prototype implemented | `mathos/memory/store.py` |
 | General autonomous theorem discovery | Partial, finite registered systems | `mathosx/autonomy.py` |
-| Independent scientific validation | Outstanding; internal reference checker exists | `mathos/verify/rup.py` |
+| Independent scientific validation | Outstanding; internal reference checker exists | `remetheon/verify/rup.py` |
 | P versus NP resolution | Unresolved; not claimed | This register |
 | Production readiness | Not established | `tests/test_memory_verify.py` |
 

@@ -64,6 +64,10 @@
     "status": "partial_workspace_namespace_migration",
     "installed_workspace": "remetheon.workspace",
     "remaining": "Transitional core imports, remaining research modules, historical protocol identities and evidence, documents, and repository-wide references require coordinated review.",
-    "canonical_core": "remetheon.core.Remetheon"
+    "canonical_core": "remetheon.core.Remetheon",
+    "migrated_subpackages": [
+      "remetheon.verify",
+      "remetheon.millennium_omega"
+    ]
   }
 }

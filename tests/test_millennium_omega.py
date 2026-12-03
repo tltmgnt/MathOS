@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.millennium_omega import (
+from remetheon.millennium_omega import (
     ENGINES, STAGES, AssuranceError, audit_packet, run_engine, run_framework,
 )
 from mathos.research.hypothesis_pipeline import HYPOTHESES, OBLIGATIONS
@@ -56,7 +56,7 @@ class MillenniumOmegaTests(unittest.TestCase):
             audit_packet(packet)
 
     def test_forged_proof_promotion_rejected_even_with_recomputed_digest(self):
-        from mathos.millennium_omega.framework import _digest
+        from remetheon.millennium_omega.framework import _digest
         for field, value in (
             ("certification", "CERTIFIED"),
             ("proof_promotion", "ALLOW"),

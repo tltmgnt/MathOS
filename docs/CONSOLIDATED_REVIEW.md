@@ -48,3 +48,30 @@ The installed workspace now resides in `remetheon/workspace.py` and adjacent ass
 The canonical implementation of the six core modules now lives in `remetheon`: mathematical engine, agents, AI engine, core, CLI and web entry point. Transitional imports preserve existing research consumers and legacy model configuration while they migrate. The historical candidate fixtures read their original source bytes from the pinned pre-feature commit, not the new compatibility imports. The full-tree migration planner flags these bridges for manual review, retaining its ordinary collision rejection.
 
 The previous exact-subject migration run generated 1,876 proposed changes, zero residual legacy filenames and 55 manual-review records. The patch has not been applied to the branch. Native HTTP and candidate execution passed on that earlier subject; the Chromium job failed before executing any scenarios because of runner sandbox availability. Browser jobs now request an Ubuntu 22.04 runner and explicitly test unprivileged user namespaces; sandboxing remains required. New-subject tests remain pending.
+
+### Formal verification and Millennium Ω migration
+
+The six files comprising the bounded SAT/RUP verification package and
+Millennium Ω framework are now relocated to `remetheon.verify` and
+`remetheon.millennium_omega`. Their active Python consumers, tests,
+workflow filters and documented launch paths have been updated; no
+duplicate implementation or compatibility shim is retained for these
+two subpackages. Existing serialized research packet schema identifiers
+and proof-status fields are intentionally preserved as historical
+protocol identities. No prior evidence is re-signed, and no proof is
+promoted.
+
+The downloaded identity migration archive for subject
+`7f5c6a394d59cd19d7debfdfc7a3ffc9188a119c` was inspected directly.
+Its ZIP SHA-256 matches the workflow artifact metadata
+(`184d1242433d1ad2c2f150ad12c60bd3a09f29c02361ee4f58c9b67f66789cc3`);
+the inventory digest was recomputed and the applied plan is identical.
+The 55 manual review entries consist of 40 documents, ten historical
+evidence files and five digest/signature-bearing records. This older
+patch must not be applied blindly to a different subject. The selected
+migration was reconstructed against the current committed tree instead.
+
+The remaining proof-analysis, memory and research packages still need
+coordinated consumer migration. Existing historical identifiers are not
+a claim of complete branding removal. Validation of this commit is
+required; HOLD.

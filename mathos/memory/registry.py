@@ -1,6 +1,6 @@
 """Versioned, statement-bound checkers for the scoped knowledge layer."""
 import json
-from mathos.verify.rup import check_refutation, check_model
+from remetheon.verify.rup import check_refutation, check_model
 from mathos.research.pnp_bounded_matching import Limit, Meter, check, normalize
 from mathos.research.pnp_hall_witness_memory import guards
 from mathosx import autonomy

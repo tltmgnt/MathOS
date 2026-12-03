@@ -16,7 +16,7 @@
     },
     "independent_scientific_validation": {
       "state": "outstanding",
-      "evidence": ["mathos/verify/rup.py", "mathos/research/pnp_indexed_rup.py"],
+      "evidence": ["remetheon/verify/rup.py", "mathos/research/pnp_indexed_rup.py"],
       "external_independent_reproduction_completed": false,
       "not_established": ["external replication of headline claims", "independent expert acceptance"]
     },

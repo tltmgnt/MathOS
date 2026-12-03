@@ -18,7 +18,7 @@ from mathos.research.hypothesis_pipeline import (
 )
 
 # Stable public engine names; all seven are distinct even when their bounded
-# experiments are delegated to MathOS's existing hypothesis pipeline.
+# experiments are delegated to REMETHEON AI's existing hypothesis pipeline.
 ENGINES = {
     "bsd": "Birch-Swinnerton-Dyer",
     "hodge": "Hodge",

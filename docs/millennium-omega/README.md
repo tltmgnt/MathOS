@@ -1,20 +1,20 @@
 # Millennium Ω — research-only implementation
 
-Millennium Ω is a **new orchestration and assurance layer** over MathOS's
+Millennium Ω is a **new orchestration and assurance layer** over REMETHEON AI's
 existing seven-track hypothesis pipeline, proof graph and bounded experiments.
 It does **not** constitute solutions to the Clay Millennium Prize Problems.
 
 The framework exposes seven stable engine IDs:
 bsd, hodge, navier_stokes, p_vs_np, poincare, riemann and yang_mills.
-Each delegates bounded experiments to the existing audited MathOS probes,
+Each delegates bounded experiments to the existing audited REMETHEON AI probes,
 rather than silently substituting a new conjecture for the official target.
 
 ## Run
 
 From the repository root with Python 3.10+:
 
-    python -m mathos.millennium_omega --output artifacts/millennium-omega/report.json
-    python -m mathos.millennium_omega --engine bsd
+    python -m remetheon.millennium_omega --output artifacts/millennium-omega/report.json
+    python -m remetheon.millennium_omega --engine bsd
     python -m unittest discover -s tests -p 'test_millennium_omega.py' -v
     python scripts/millennium_omega_audit.py
     python scripts/millennium_omega_benchmark.py --runs 3
@@ -30,7 +30,7 @@ Their compilation does not discharge any Clay mathematical obligation.
 
 ## Hard boundaries
 
-- Poincare is **externally solved**; MathOS's independent proof replay is still
+- Poincare is **externally solved**; REMETHEON AI's independent proof replay is still
   **blocked**, as recorded in the existing canonical register.
 - The six other problem tracks remain open, without implied acceptance.
 - Successful finite/numerical/conditional probes produce research evidence only.

@@ -11,7 +11,7 @@ from pathlib import Path
 # Also support direct execution from the repository root without installation.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mathos.millennium_omega import audit_packet, run_framework
+from remetheon.millennium_omega import audit_packet, run_framework
 
 
 def benchmark(runs: int = 3) -> dict:

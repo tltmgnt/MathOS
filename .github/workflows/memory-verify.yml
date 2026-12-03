@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/memory/**'
-      - 'mathos/verify/**'
+      - 'remetheon/verify/**'
       - 'mathos/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_*hall*.py'
       - 'mathosx/autonomy.py'

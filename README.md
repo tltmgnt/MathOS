@@ -61,7 +61,7 @@ The [complete research catalog](RESEARCH_CATALOG.md) preserves detailed historic
 
 ## Millennium Ω research assurance
 
-Research into the Millennium Prize problems is exploratory and scoped. Finite experiments, conditional arguments, exact formal propositions and open conjectures remain distinct. No solution to an open problem or universal proof capability is asserted.
+Research into the Millennium Prize problems is exploratory and scoped. Finite experiments, conditional arguments, exact formal propositions and open conjectures remain distinct. No solution to an open problem or universal proof capability is asserted. The bounded research entry point is `python -m remetheon.millennium_omega --engine riemann`. The reference SAT/RUP checker now lives in `remetheon.verify`.
 
 ## TECT-X: source-scoped thematic research assurance
 

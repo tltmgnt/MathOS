@@ -8,7 +8,7 @@ from mathos.memory.wide_xor import (
     KIND, PROVED, COUNTER, INCONSISTENT, normalize, solve, WideSession,
     compile_cnf, extend_model, verify_result,
 )
-from mathos.verify.bounded_dpll import bounded_rup, MAX_VISITS, MAX_ADDITIONS, MAX_DEPTH
+from remetheon.verify.bounded_dpll import bounded_rup, MAX_VISITS, MAX_ADDITIONS, MAX_DEPTH
 
 MAX_QUERIES = 64
 
