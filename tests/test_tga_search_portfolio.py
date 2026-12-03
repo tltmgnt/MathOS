@@ -18,6 +18,14 @@ class PortfolioTests(unittest.TestCase):
             self.assertEqual(row["final"]["decision"],expected)
             self.assertTrue(row["final"]["verified"])
 
+    def test_second_unsat_replay_required(self):
+        from tools import tga_independent_rup_audit as rup
+        result=p.portfolio(1,[[1],[-1]],limits=p.c.Limits(max_work=1))
+        self.assertTrue(result["independent_rup_replay"]["verified"])
+        with patch.object(p.rup,"replay",side_effect=rup.ReplayLimit("audit limit")):
+            with self.assertRaises(rup.ReplayLimit):
+                p.portfolio(1,[[1],[-1]],limits=p.c.Limits(max_work=1))
+
     def test_invalid_certificate_is_not_resource_failure(self):
         with patch.object(p.b,"candidate",side_effect=ValueError("invalid proof")), \
              patch.object(p.b,"comparator",side_effect=AssertionError("must not fallback")):

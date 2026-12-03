@@ -6,6 +6,8 @@ on:
       - 'tests/test_tga_comparative_benchmark.py'
       - 'tools/tga_family_comparison.py'
       - 'tools/tga_search_portfolio.py'
+      - 'tools/tga_independent_rup_audit.py'
+      - 'tests/test_tga_independent_rup_audit.py'
       - 'tools/tga_external_validation.py'
       - 'tests/test_tga_external_validation.py'
       - 'evidence/research/tga-external-validation.json'
@@ -125,6 +127,7 @@ jobs:
         with:
           name: tga-comparative-benchmark
           path: artifacts/tga-comparison-baseline
+      - run: python -m unittest discover -s tests -p 'test_tga_independent_rup_audit.py' -v
       - run: python -m unittest discover -s tests -p 'test_tga_search_portfolio.py' -v
       - run: python -m tools.tga_search_portfolio --corpus external-satlib --baseline artifacts/tga-comparison-baseline --output artifacts/tga-search-portfolio
       - if: always()

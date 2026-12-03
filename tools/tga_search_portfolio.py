@@ -13,6 +13,7 @@ import time
 from tools import tga_comparative_benchmark as b
 from tools import tga_improvement_agent as agent
 from tools import tga_dual_certificate as c
+from tools import tga_independent_rup_audit as rup
 
 ROOT=agent.ROOT
 FIRST_LIMITS=c.Limits(max_work=250_000)
@@ -64,7 +65,13 @@ def portfolio(n,clauses,*,limits=FIRST_LIMITS):
             "unclassified first-stage failure")
     second=b.comparator(n,clauses)
     require(type(second["verified"]) is bool,"invalid fallback status")
-    return {"stage":"GLUCOSE4","first":first,"final":second}
+    result={"stage":"GLUCOSE4","first":first,"final":second}
+    if second["verified"] and second["decision"]=="UNSAT":
+        # Second independent, bounded proof replay is mandatory for UNSAT
+        # fallback credit. Invalid proofs and replay exhaustion fail the run.
+        result["independent_rup_replay"]=rup.replay(n,[list(row) for row in clauses],
+                                                  second["certificate"]["certificate"])
+    return result
 
 
 def evaluate(fixture,prior):
