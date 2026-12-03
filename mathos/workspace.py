@@ -59,9 +59,12 @@ def solve_problem(payload, solver=None):
             or not 1 <= len(payload["problem"].strip()) <= 512):
         raise ValueError("Enter a problem of 1–512 characters.")
     if solver is None:
+        # Reject unsupported or oversized syntax consistently with the tutor.
+        from mathos.workspace_tutor import coefficients, canonical_equation
+        problem = canonical_equation(*coefficients(payload["problem"].strip()))
         # Do not even construct the external-model adapter on this local path.
         from mathos.agents import MultiAgentMathOS
-        native = MultiAgentMathOS().solve(payload["problem"].strip())
+        native = MultiAgentMathOS().solve(problem)
         result = {"answer": native["answer"],
                   "explanation": "A deterministic solver calculated the answer; the critic checked metadata and the verifier recomputed it.",
                   "verification_status": native["status"],

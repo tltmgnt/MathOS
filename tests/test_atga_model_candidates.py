@@ -19,7 +19,9 @@ class Fixture(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "source"
-        ex.stage(self.root, {p: (SOURCE / p).read_bytes() for p in fx.DEPENDENCIES})
+        files = {p: (SOURCE / p).read_bytes() for p in fx.DEPENDENCIES}
+        files[syn.WEB] = files[syn.WEB].replace(syn.LINK.encode(), syn.ANCHOR.encode(), 1)
+        ex.stage(self.root, files)
         for args in (("init",), ("config", "user.email", "fixture@example.invalid"),
                      ("config", "user.name", "fixture"), ("add", "."), ("commit", "-m", "fixture")):
             subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True)
