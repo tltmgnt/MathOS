@@ -51,7 +51,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
         assets = {"/": ("index.html", "text/html; charset=utf-8"),
                   "/workspace.js": ("workspace.js", "text/javascript; charset=utf-8"),
                   "/notation.js": ("notation.js", "text/javascript; charset=utf-8"),
-                  "/capture.js": ("capture.js", "text/javascript; charset=utf-8")}
+                  "/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
+                  "/canvas.js": ("canvas.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self.json_response(404, {"error": "Not found"})
             return
@@ -103,7 +104,7 @@ class LocalServer(HTTPServer):
 
 def main():
     with LocalServer(("127.0.0.1", 8001), WorkspaceHandler) as server:
-        print("MathOS workspace: http://127.0.0.1:8001")
+        print("REMETHEON AI workspace: http://127.0.0.1:8001")
         server.serve_forever()
 
 
