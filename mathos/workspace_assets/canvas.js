@@ -57,6 +57,7 @@ const WorkspaceCanvas=(()=>{
   function reset(){
    generation++;loading=false;cancel();m.clear();background=null;select(null);by("scratch-file").value="";redraw();
    doc.dispatchEvent(new Event("workspace-crop-discard"));
+   for(const [k,v] of Object.entries({x:0,y:0,w:W,h:H}))by("scratch-"+k).value=v;
    status.textContent="Scratchpad cleared.";
   }
   for(const id of ["draw","select"]){by("scratch-"+id).addEventListener("click",()=>{
