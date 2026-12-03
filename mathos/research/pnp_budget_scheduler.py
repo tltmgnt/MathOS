@@ -7,7 +7,7 @@ from .pnp_structural_kernel import Exhausted
 from remetheon.research.pnp_proof_abstraction import _original_clauses
 from .pnp_guarded_paths import guarded_prefix,verify_prefix
 from .pnp_composite_paths import propose as composite,verify_recipe as verify_composite
-from .pnp_proof_library import reuse,reconstruct,verify_certificate
+from remetheon.research.pnp_proof_library import reuse,reconstruct,verify_certificate
 
 SCHEMA="mathos-pnp-budget-scheduler/1"
 POLICIES=("raw_first","augmented_first","adaptive")

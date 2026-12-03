@@ -2,6 +2,8 @@ name: PNP v18 matching certificate frontier
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_unified_discovery_v18.py'
       - 'remetheon/research/pnp_unified_discovery_frontier_v18.py'
       - 'remetheon/research/pnp_matching_certificates.py'
@@ -28,7 +30,7 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v18-matching/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v18-matching/source.json --checkpoint artifacts/pnp-v18-matching/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-v18-matching/source.json --scheduler artifacts/pnp-v18-matching/scheduler.json --checkpoint artifacts/pnp-v18-matching/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-v18-matching/source.json --scheduler artifacts/pnp-v18-matching/scheduler.json --failures artifacts/pnp-v18-matching/failures.json --checkpoint artifacts/pnp-v18-matching/library.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-v18-matching/source.json --scheduler artifacts/pnp-v18-matching/scheduler.json --failures artifacts/pnp-v18-matching/failures.json --checkpoint artifacts/pnp-v18-matching/library.json > /dev/null
           PYTHONPATH=. python tests/independent_pnp_v18_matching_frontier.py --benchmark artifacts/pnp-v18-matching/source.json --scheduler artifacts/pnp-v18-matching/scheduler.json --failures artifacts/pnp-v18-matching/failures.json --library artifacts/pnp-v18-matching/library.json --checkpoint artifacts/pnp-v18-matching/report.json
           PYTHONPATH=. python tests/independent_pnp_v18_matching_frontier.py --benchmark artifacts/pnp-v18-matching/source.json --scheduler artifacts/pnp-v18-matching/scheduler.json --failures artifacts/pnp-v18-matching/failures.json --library artifacts/pnp-v18-matching/library.json --audit artifacts/pnp-v18-matching/report.json > artifacts/pnp-v18-matching/audit.json
           (cd artifacts/pnp-v18-matching && sha256sum *.json > SHA256SUMS && sha256sum --check SHA256SUMS)

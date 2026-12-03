@@ -1,5 +1,5 @@
 """Counterexample-guided guard weakening with bounded proof repair."""
-from .pnp_proof_library import counterexample,verify_certificate,clause,mapped
+from remetheon.research.pnp_proof_library import counterexample,verify_certificate,clause,mapped
 from .pnp_library_ablation import independent_replay
 from remetheon.research.pnp_resolution_refutation import propose,verify
 from .pnp_structural_kernel import Budget,Exhausted

@@ -1,7 +1,7 @@
 import random
 import unittest
 from mathos.research.pnp_library_memo import memo_find,memo_reuse
-from mathos.research.pnp_proof_library import find,Index,mapped
+from remetheon.research.pnp_proof_library import find,Index,mapped
 from mathos.research.pnp_structural_kernel import Budget
 from mathos.research.pnp_library_ablation import independent_replay
 

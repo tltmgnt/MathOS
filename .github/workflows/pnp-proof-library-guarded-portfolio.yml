@@ -2,6 +2,8 @@ name: PNP guarded library portfolio v17.17
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
       - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_guarded_library_portfolio*.py'
@@ -27,7 +29,7 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guarded-portfolio/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guarded-portfolio/source.json --checkpoint artifacts/pnp-guarded-portfolio/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --checkpoint artifacts/pnp-guarded-portfolio/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --checkpoint artifacts/pnp-guarded-portfolio/v17.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --checkpoint artifacts/pnp-guarded-portfolio/v17.json > /dev/null
           python -m mathos.research.pnp_guarded_library_portfolio_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --v17 artifacts/pnp-guarded-portfolio/v17.json --checkpoint artifacts/pnp-guarded-portfolio/report.json
           python -m mathos.research.pnp_guarded_library_portfolio_frontier --benchmark artifacts/pnp-guarded-portfolio/source.json --scheduler artifacts/pnp-guarded-portfolio/scheduler.json --failures artifacts/pnp-guarded-portfolio/failures.json --v17 artifacts/pnp-guarded-portfolio/v17.json --audit artifacts/pnp-guarded-portfolio/report.json > artifacts/pnp-guarded-portfolio/audit.json
       - uses: actions/upload-artifact@v4

@@ -2,6 +2,8 @@ name: PNP protected reserve adaptive scheduler v17.18
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
       - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_budget_scheduler*.py'
@@ -27,7 +29,7 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-budget-scheduler/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-budget-scheduler/source.json --checkpoint artifacts/pnp-budget-scheduler/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --checkpoint artifacts/pnp-budget-scheduler/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --checkpoint artifacts/pnp-budget-scheduler/v17.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --checkpoint artifacts/pnp-budget-scheduler/v17.json > /dev/null
           python -m mathos.research.pnp_budget_scheduler_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --v17 artifacts/pnp-budget-scheduler/v17.json --checkpoint artifacts/pnp-budget-scheduler/report.json
           python -m mathos.research.pnp_budget_scheduler_frontier --benchmark artifacts/pnp-budget-scheduler/source.json --scheduler artifacts/pnp-budget-scheduler/scheduler.json --failures artifacts/pnp-budget-scheduler/failures.json --v17 artifacts/pnp-budget-scheduler/v17.json --audit artifacts/pnp-budget-scheduler/report.json > artifacts/pnp-budget-scheduler/audit.json
       - uses: actions/upload-artifact@v4

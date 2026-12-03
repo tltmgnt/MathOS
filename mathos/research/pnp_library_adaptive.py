@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from itertools import permutations
 
-from .pnp_proof_library import mapped, variables, reconstruct, verify_certificate
+from remetheon.research.pnp_proof_library import mapped, variables, reconstruct, verify_certificate
 from remetheon.research.pnp_proof_abstraction import _original_clauses
 from .pnp_structural_kernel import Exhausted
 

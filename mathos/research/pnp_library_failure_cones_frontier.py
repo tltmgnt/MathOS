@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from .pnp_library_frontier import suite,case_key
+from remetheon.research.pnp_library_frontier import suite,case_key
 from .pnp_library_admission_frontier import generate,splits as prior_admission,budget,offline_budget,STEPS
 from .pnp_schema_portfolio_frontier import splits as prior_portfolio
 from .pnp_implication_paths_frontier import fresh_cases as prior_paths,controls as path_controls
@@ -16,7 +16,7 @@ from .pnp_library_orbit_split_frontier import audit as audit_prior,snapshots
 from .pnp_library_admission import admit
 from .pnp_library_failure_cones import discover,source_cones,matched_snapshots
 from .pnp_library_ablation import independent_replay,oracle
-from .pnp_proof_library import Index,reuse,reconstruct
+from remetheon.research.pnp_proof_library import Index,reuse,reconstruct
 from .pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize
 

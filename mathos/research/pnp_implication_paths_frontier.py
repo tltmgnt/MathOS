@@ -6,9 +6,9 @@ from pathlib import Path
 import random
 from time import perf_counter
 
-from .pnp_library_frontier import audit as audit_v17, suite, case_key
+from remetheon.research.pnp_library_frontier import audit as audit_v17, suite, case_key
 from .pnp_library_ablation import independent_replay, oracle
-from .pnp_proof_library import Index, reuse, reconstruct
+from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from .pnp_implication_paths import propose, verify_paths, binary_clauses
 from .pnp_structural_kernel import Budget, two_sat, Exhausted
 from .pnp_evidence_benchmark import digest

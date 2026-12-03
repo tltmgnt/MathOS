@@ -4,7 +4,7 @@ A known 2-SAT argument, not a discovered novel theorem. No SAT claim on miss.
 """
 from collections import deque
 from .pnp_structural_kernel import validate, Exhausted
-from .pnp_proof_library import verify_certificate
+from remetheon.research.pnp_proof_library import verify_certificate
 
 
 def binary_clauses(n, formula, budget):

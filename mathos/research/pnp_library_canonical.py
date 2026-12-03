@@ -6,7 +6,7 @@ or all logically equivalent guards. Unknown canonicalizations are kept.
 from collections import defaultdict, Counter
 from itertools import permutations, product
 
-from .pnp_proof_library import mapped, verify_certificate
+from remetheon.research.pnp_proof_library import mapped, verify_certificate
 from .pnp_evidence_benchmark import digest
 
 ORBIT_CAP=8192

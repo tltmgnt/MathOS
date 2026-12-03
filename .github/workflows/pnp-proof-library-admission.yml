@@ -2,6 +2,8 @@ name: PNP offline knowledge admission v17.7
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
       - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_library_admission*.py'
@@ -27,7 +29,7 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-admission/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-admission/source.json --checkpoint artifacts/pnp-admission/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-admission/source.json --scheduler artifacts/pnp-admission/scheduler.json --checkpoint artifacts/pnp-admission/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-admission/source.json --scheduler artifacts/pnp-admission/scheduler.json --failures artifacts/pnp-admission/failures.json --checkpoint artifacts/pnp-admission/v17.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-admission/source.json --scheduler artifacts/pnp-admission/scheduler.json --failures artifacts/pnp-admission/failures.json --checkpoint artifacts/pnp-admission/v17.json > /dev/null
           python -m mathos.research.pnp_library_admission_frontier --benchmark artifacts/pnp-admission/source.json --scheduler artifacts/pnp-admission/scheduler.json --failures artifacts/pnp-admission/failures.json --v17 artifacts/pnp-admission/v17.json --checkpoint artifacts/pnp-admission/report.json
           python -m mathos.research.pnp_library_admission_frontier --benchmark artifacts/pnp-admission/source.json --scheduler artifacts/pnp-admission/scheduler.json --failures artifacts/pnp-admission/failures.json --v17 artifacts/pnp-admission/v17.json --audit artifacts/pnp-admission/report.json > artifacts/pnp-admission/audit.json
       - uses: actions/upload-artifact@v4

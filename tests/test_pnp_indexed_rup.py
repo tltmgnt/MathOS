@@ -6,7 +6,7 @@ from itertools import product
 from remetheon.research import pnp_indexed_rup as indexed
 from remetheon.research import pnp_indexed_rup_portfolio as portfolio
 from remetheon.research import pnp_conflict_learning as cdcl
-from mathos.research.pnp_proof_library import rup
+from remetheon.research.pnp_proof_library import rup
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 from remetheon.research.pnp_conflict_frontier import bitset20
 from remetheon.research.pnp_indexed_rup_external import manifest

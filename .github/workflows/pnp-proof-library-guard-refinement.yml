@@ -2,6 +2,8 @@ name: PNP counterexample guard refinement v17.14
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
       - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
@@ -28,7 +30,7 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guard-refinement/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guard-refinement/source.json --checkpoint artifacts/pnp-guard-refinement/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --checkpoint artifacts/pnp-guard-refinement/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --checkpoint artifacts/pnp-guard-refinement/v17.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --checkpoint artifacts/pnp-guard-refinement/v17.json > /dev/null
           python -m mathos.research.pnp_library_guard_refinement_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --v17 artifacts/pnp-guard-refinement/v17.json --checkpoint artifacts/pnp-guard-refinement/report.json
           python -m mathos.research.pnp_library_guard_refinement_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --v17 artifacts/pnp-guard-refinement/v17.json --audit artifacts/pnp-guard-refinement/report.json > artifacts/pnp-guard-refinement/audit.json
       - uses: actions/upload-artifact@v4

@@ -1,6 +1,6 @@
 """Offline admission of checked portfolio consequences; immutable library snapshots."""
 from remetheon.research.pnp_proof_abstraction import _original_clauses
-from .pnp_proof_library import (Index, mapped, variables, verify_certificate,
+from remetheon.research.pnp_proof_library import (Index, mapped, variables, verify_certificate,
                                 canonical_structure)
 from .pnp_schema_portfolio import verify as verify_portfolio
 from .pnp_library_ablation import independent_replay

@@ -1,7 +1,7 @@
 """Offline resolution-cone abstraction from observed retrieval failures."""
 from remetheon.research.pnp_resolution_refutation import propose, verify
 from remetheon.research.pnp_proof_abstraction import compress, verify_embedding
-from .pnp_proof_library import fragments, canonical_structure, verify_certificate
+from remetheon.research.pnp_proof_library import fragments, canonical_structure, verify_certificate
 from .pnp_library_canonical import canonical
 from .pnp_library_ablation import independent_replay
 from .pnp_structural_kernel import Exhausted, Budget

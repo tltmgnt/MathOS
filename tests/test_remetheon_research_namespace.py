@@ -466,6 +466,28 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(adaptive.abstraction, engine)
         self.assertIs(satlib._original_clauses, engine._original_clauses)
 
+    def test_proof_library_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_proof_library")
+        frontier = importlib.import_module("remetheon.research.pnp_library_frontier")
+        for name, canonical in (("pnp_proof_library", engine),
+                                ("pnp_library_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        satlib = importlib.import_module("remetheon.research.pnp_external_satlib")
+        native = importlib.import_module("remetheon.research.pnp_native_xor_conflict")
+        unified = importlib.import_module("remetheon.research.pnp_unified_discovery_v18")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.verify_template, abstraction.verify_template)
+        self.assertIs(engine._original_clauses, abstraction._original_clauses)
+        for name in ("Index", "reuse", "reconstruct", "verify_certificate"):
+            self.assertIs(getattr(frontier, name), getattr(engine, name))
+            self.assertIs(getattr(unified, name), getattr(engine, name))
+        self.assertIs(satlib.rup, engine.rup)
+        self.assertIs(native.rup, engine.rup)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

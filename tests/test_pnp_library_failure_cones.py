@@ -1,7 +1,7 @@
 import unittest
 from mathos.research.pnp_library_failure_cones import discover,source_cones,matched_snapshots
 from mathos.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_proof_library import Index,reuse
+from remetheon.research.pnp_proof_library import Index,reuse
 from mathos.research.pnp_library_ablation import independent_replay
 
 class TestFailureCones(unittest.TestCase):

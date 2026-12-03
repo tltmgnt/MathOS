@@ -2,7 +2,7 @@ import unittest
 from itertools import product
 from mathos.research.pnp_budget_scheduler import Slice,plan,solve,verify,POLICIES
 from mathos.research.pnp_structural_kernel import Budget,Exhausted
-from mathos.research.pnp_proof_library import Index
+from remetheon.research.pnp_proof_library import Index
 from mathos.research.pnp_library_ablation import independent_replay,oracle
 
 class TestBudgetScheduler(unittest.TestCase):

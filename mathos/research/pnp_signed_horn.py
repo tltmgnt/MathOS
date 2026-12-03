@@ -3,7 +3,7 @@ from collections import defaultdict, deque
 from itertools import combinations
 
 from .pnp_structural_kernel import validate, Exhausted
-from .pnp_proof_library import verify_certificate
+from remetheon.research.pnp_proof_library import verify_certificate
 
 
 def normalized(n, formula, budget):

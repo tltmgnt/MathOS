@@ -14,7 +14,7 @@ from pathlib import Path
 from independent_pnp_v18_frozen_frontier import exhaustive, manifest as previous_manifest
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
-from mathos.research.pnp_library_frontier import audit as audit_library, case_key
+from remetheon.research.pnp_library_frontier import audit as audit_library, case_key
 from remetheon.research.pnp_unified_discovery_frontier_v18 import (
     isolated, run_arm, replay_arm, cases as development_cases, WALL, MEMORY)
 from mathos.research.pnp_structural_kernel import Exhausted

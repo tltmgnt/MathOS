@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from .pnp_library_frontier import audit as audit_v17, suite, case_key
+from remetheon.research.pnp_library_frontier import audit as audit_v17, suite, case_key
 from .pnp_library_admission_frontier import (generate, splits as prior_admission,
                                             train, budget, offline_budget, STEPS)
 from .pnp_schema_portfolio_frontier import splits as prior_portfolio
@@ -14,7 +14,7 @@ from .pnp_signed_horn_frontier import fresh as prior_horn
 from .pnp_schema_portfolio import verify
 from .pnp_library_admission import admit
 from .pnp_library_ablation import independent_replay, oracle
-from .pnp_proof_library import Index, reuse, reconstruct
+from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from .pnp_library_memo import memo_reuse
 from .pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize

@@ -8,7 +8,7 @@ from collections import Counter
 from itertools import combinations
 
 from remetheon.research.pnp_proof_abstraction import _original_clauses
-from .pnp_proof_library import find, mapped, reconstruct, verify_certificate
+from remetheon.research.pnp_proof_library import find, mapped, reconstruct, verify_certificate
 from .pnp_structural_kernel import Exhausted
 
 PAIR_CAP=4096

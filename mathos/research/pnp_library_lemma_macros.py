@@ -4,7 +4,7 @@ Replace a narrow consumer premise by a wide-guard producer's conclusion.
 The macro is ordinary RUP, not a new inference rule.
 """
 from itertools import permutations, product
-from .pnp_proof_library import clause, mapped, verify_certificate, canonical_structure
+from remetheon.research.pnp_proof_library import clause, mapped, verify_certificate, canonical_structure
 from .pnp_library_canonical import canonical
 from .pnp_library_ablation import independent_replay
 from .pnp_evidence_benchmark import digest
