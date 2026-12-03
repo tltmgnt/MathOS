@@ -6,7 +6,7 @@ on:
     paths:
       - 'formal/**'
       - 'mathos/research/**'
-      - 'mathos/validation.py'
+      - 'remetheon/validation.py'
       - 'benchmarks/lean/**'
       - 'docs/research/**'
       - 'docs/portfolio/STATUS.json'
@@ -17,7 +17,7 @@ on:
     paths:
       - 'formal/**'
       - 'mathos/research/**'
-      - 'mathos/validation.py'
+      - 'remetheon/validation.py'
       - 'benchmarks/lean/**'
       - 'docs/research/**'
       - 'docs/portfolio/STATUS.json'

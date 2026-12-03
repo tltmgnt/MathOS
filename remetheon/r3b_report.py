@@ -1,4 +1,4 @@
-"""Verify and analyze an Ω-R3B record: python -m mathos.r3b_report --help."""
+"""Verify and analyze an Ω-R3B record: python -m remetheon.r3b_report --help."""
 import argparse
 import hashlib
 import hmac

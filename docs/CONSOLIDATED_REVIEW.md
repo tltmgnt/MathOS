@@ -95,3 +95,25 @@ The exact committed memory-migration subject `b802a4d33db35d63aba84385356b03d942
 ### Resumed validation corrections
 
 The memory relocation and namespace regression tests are present. At subject 462c8c88c019519d018e624a80f7ab9422e8dd09 the native HTTP and logic suites passed before the rename inventory failed on a core test filename collision. The concurrent test rename resolves that collision without dropping either suite. Chromium started with sandboxing enabled but interaction assertions failed. The capture script's undefined document alias is corrected. Browser failure reports retain fixture line/function and blocked-request/page-error counts without learner payloads. The ATGA benchmark executed 77 tests with one dashboard failure; the patch-privacy fixture now tests a unique sentinel rather than the public word private, and benchmark errors identify failing tests without traceback text. These fixes require fresh CI; HOLD.
+
+### Standalone verification and reasoning migration
+
+The memory migration was already committed on the resumed branch at subject
+`3e00454da382213bac0d3cc5f51fac2dd0e4a9c9`: all 102 memory files reside in
+the canonical namespace. Its completed identity migration artifact
+(15674049562) has ZIP SHA-256
+`220750443f75f75a3975da6999ce098494544262ebfb9b9b24c9069a8c2b55e4`.
+The inventory digest was independently recomputed. The candidate records
+1,710 proposed changes, 62 manual-review entries, seven residual name paths
+and 18 residual text files; this full candidate remains unapplied.
+
+Ten additional standalone modules (EFO and its integration, evidence gap,
+proof review and benchmark, R3B and report, TGA Lean bridge and finite theorem
+prover, and external validation) have been relocated to `remetheon/`.
+Direct imports and active command/path references identified in the current
+inventory were updated; the new finite theorem module resolves its relative
+proof-analysis imports in the canonical package. Historical protocol/version
+strings and proof records have not been deliberately rewritten. Namespace
+regression checks cover imports and tracked-source references. Full runtime
+validation and the remaining research package migration are still required.
+No merge or release authorization. HOLD.

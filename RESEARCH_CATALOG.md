@@ -1627,7 +1627,7 @@ The [proof review evaluation guide](docs/PROOF_REVIEW_EVALUATION.md) provides co
 The [external validation guide](docs/EXTERNAL_VALIDATION.md) defines independent-operator handoff, evidence gates, and separate evaluation contracts for mathematics, computational research, experiments, and operations. The new offline package auditor checks required study records and artifact digests; it does not establish scientific truth or operator independence. Start with the [study manifest template](validation/manifest.template.json). Real external observations and reviewed replication reports are still required.
 
 ```sh
-python -m mathos.validation /path/to/study
+python -m remetheon.validation /path/to/study
 ```
 
 ## Why MathOS?

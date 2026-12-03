@@ -2,6 +2,7 @@
 import ast
 import importlib
 import inspect
+import re
 import subprocess
 from pathlib import Path
 import unittest
@@ -91,6 +92,46 @@ class ResearchNamespaceTests(unittest.TestCase):
         from remetheon.memory.store import MathMemory
         self.assertEqual(inspect.signature(MathMemory).parameters["path"].default,
                          old + "_memory.db")
+
+    def test_standalone_verification_namespace(self):
+        names = ("efo", "efo_integration", "evidence_gap", "proof_review",
+                 "proof_review_benchmark", "r3b", "r3b_report", "tga_lean_bridge",
+                 "tga_theorem", "validation")
+        old = "math" + "os"
+        for name in names:
+            with self.subTest(name=name):
+                self.assertFalse((ROOT / old / (name + ".py")).exists())
+                self.assertEqual(importlib.import_module("remetheon." + name).__package__,
+                                 "remetheon")
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "*.py", ".github/workflows"], cwd=ROOT
+        ).decode().split("\0")
+        modules = set(names)
+        reference = re.compile(r"\b" + old + r"[./](" +
+                               "|".join(re.escape(n) for n in names) +
+                               r")\b(?!/)")
+        failures = []
+        for path in filter(None, paths):
+            source = (ROOT / path).read_text(encoding="utf-8")
+            if path.startswith(".github/workflows/"):
+                for line, value in enumerate(source.splitlines(), 1):
+                    if reference.search(value):
+                        failures.append(f"{path}:{line}")
+                continue
+            if path.split("/")[0] not in (old, "remetheon", "remetheonx", "tests", "scripts", "apps"):
+                continue
+            for node in ast.walk(ast.parse(source, filename=path)):
+                if isinstance(node, ast.ImportFrom) and not node.level:
+                    name = node.module or ""
+                    if name == old and any(a.name in modules for a in node.names):
+                        failures.append(f"{path}:{node.lineno}")
+                    elif reference.search(name):
+                        failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Import) and any(reference.search(a.name) for a in node.names):
+                    failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Constant) and isinstance(node.value, str) and reference.search(node.value):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Unmigrated standalone module references")
 
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())

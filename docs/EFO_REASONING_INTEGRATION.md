@@ -4,7 +4,7 @@ MathOS now accepts an optional EFO evidence bundle while preserving independent 
 
 ```python
 from mathos.core import MathOS
-from mathos.efo import record, export_chain
+from remetheon.efo import record, export_chain
 
 obs = record("observation", "2026-11-01T00:00:00Z", "2026-11-01T01:00:00Z",
              "fixture:experiment", "Observed latency", {"latency_ms": 10})

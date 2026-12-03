@@ -2,7 +2,7 @@ import random
 import unittest
 from copy import deepcopy
 
-from mathos.proof_review import (benchmark, completion_sets, dependency_metrics,
+from remetheon.proof_review import (benchmark, completion_sets, dependency_metrics,
                                 exhaustive_sets, graph_digest, review_comparison,
                                 review_packet, validate)
 

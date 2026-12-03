@@ -3,7 +3,7 @@ import copy
 from dataclasses import replace
 import unittest
 
-from mathos.efo import (record, register_test, evaluate_test, export_chain,
+from remetheon.efo import (record, register_test, evaluate_test, export_chain,
                         verify_export, verify_chain, digest, FalsificationTest)
 
 T0 = "2026-11-01T00:00:00Z"

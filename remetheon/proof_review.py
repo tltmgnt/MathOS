@@ -1,6 +1,6 @@
 """Bounded proof-route analysis and comparative evaluation; no truth oracle.
 
-Run: python -m mathos.proof_review graph.json --repeats 5
+Run: python -m remetheon.proof_review graph.json --repeats 5
 Graph edges are authored sufficient routes, not verified mathematical inference.
 """
 from __future__ import annotations

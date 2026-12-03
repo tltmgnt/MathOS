@@ -7,7 +7,7 @@ on:
       - 'remetheon/proof_analysis/**'
       - 'tests/test_proof_*.py'
       - 'benchmarks/proof_review/**'
-      - 'mathos/proof_review*.py'
+      - 'remetheon/proof_review*.py'
       - 'result-contract.json'
       - '.github/workflows/proof-analysis-tests.yml'
   pull_request:
@@ -31,7 +31,7 @@ jobs:
       - name: Run tests and produce scoped evidence
         run: python -m remetheon.proof_analysis --run-tests --output-dir artifacts/proof-analysis
       - name: Score frozen proof-review graphs
-        run: python -m mathos.proof_review_benchmark > artifacts/proof-analysis/frozen-review.json
+        run: python -m remetheon.proof_review_benchmark > artifacts/proof-analysis/frozen-review.json
       - uses: actions/upload-artifact@v4
         with:
           name: proof-analysis-${{ matrix.python-version }}

@@ -71,6 +71,18 @@
       "remetheonx",
       "remetheon.proof_analysis",
       "remetheon.memory"
+    ],
+    "migrated_standalone_modules": [
+      "remetheon.efo",
+      "remetheon.efo_integration",
+      "remetheon.evidence_gap",
+      "remetheon.proof_review",
+      "remetheon.proof_review_benchmark",
+      "remetheon.r3b",
+      "remetheon.r3b_report",
+      "remetheon.tga_lean_bridge",
+      "remetheon.tga_theorem",
+      "remetheon.validation"
     ]
   }
 }

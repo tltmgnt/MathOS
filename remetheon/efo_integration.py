@@ -1,5 +1,5 @@
 """Read-only EFO bridge. Valid integrity does not establish answer correctness."""
-from mathos.efo import verify_export
+from remetheon.efo import verify_export
 
 def summarize_evidence_bundle(bundle):
     if not verify_export(bundle):

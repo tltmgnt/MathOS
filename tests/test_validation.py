@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from mathos.validation import audit
+from remetheon.validation import audit
 
 
 class PackageAuditTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 """EFO reasoning integration regression tests."""
 import unittest
 from remetheon.core import Remetheon
-from mathos.efo import record, register_test, evaluate_test, export_chain, digest
+from remetheon.efo import record, register_test, evaluate_test, export_chain, digest
 
 A="2026-11-01T00:00:00Z"
 B="2026-11-02T00:00:00Z"

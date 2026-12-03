@@ -2,14 +2,14 @@ name: TGA finite theorem prover
 on:
   pull_request:
     paths:
-      - 'mathos/tga_theorem.py'
+      - 'remetheon/tga_theorem.py'
       - 'tests/test_tga_theorem.py'
       - 'docs/implementation/TGA_FINITE_THEOREM_PROVER.md'
       - '.github/workflows/tga-theorem.yml'
   push:
     branches: [main]
     paths:
-      - 'mathos/tga_theorem.py'
+      - 'remetheon/tga_theorem.py'
       - 'tests/test_tga_theorem.py'
       - 'docs/implementation/TGA_FINITE_THEOREM_PROVER.md'
       - '.github/workflows/tga-theorem.yml'
@@ -30,4 +30,4 @@ jobs:
       - name: Run finite theorem prover and adversarial certificate tests
         run: python -m unittest discover -s tests -p 'test_tga_theorem.py' -v
       - name: Check Python syntax
-        run: python -m py_compile mathos/tga_theorem.py
+        run: python -m py_compile remetheon/tga_theorem.py

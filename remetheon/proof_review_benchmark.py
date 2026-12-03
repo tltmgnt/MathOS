@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from mathos.proof_review import review_packet
+from remetheon.proof_review import review_packet
 
 CORPUS = Path(__file__).resolve().parents[1] / "benchmarks/proof_review/frozen_graphs_v1.json"
 DIGEST = "fac0597cbc944842e063c2e00147e7cecc29406b26b2ef7f414543d7860defb3"

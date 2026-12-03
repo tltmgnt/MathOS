@@ -16,7 +16,7 @@ missing information, and document differentiation without presuming it exists.
 ## 2. Architecture and adapter contracts
 
 All four layers implement `IntelligenceLayer.evaluate(task, shared_state) -> LayerResult`
-in `mathos.r3b`. Representations are domain-specific mappings; claims and propagated
+in `remetheon.r3b`. Representations are domain-specific mappings; claims and propagated
 constraints are explicit. A disposition is accept, reject, defer, or revise. Generated
 results do not automatically enter accepted knowledge. ResearchOS supplies a separate evidence-state prototype; MathOS adapters must
 explicitly connect any acceptance policy to their verification workflow; its caller-provided verification flags are not
@@ -194,8 +194,8 @@ reference result or synthetic superiority demonstration is shipped with this inf
 ### Analyze an exported record
 
 ```bash
-python -m mathos.r3b_report run.json --metric task_success --output report.json
-python -m mathos.r3b_report run.json --metric regret --lower-is-better --output regret.json
+python -m remetheon.r3b_report run.json --metric task_success --output report.json
+python -m remetheon.r3b_report run.json --metric regret --lower-is-better --output regret.json
 ```
 
 The CLI verifies the canonical record digest, validates observations, rejects mismatched

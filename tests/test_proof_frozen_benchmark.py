@@ -1,6 +1,6 @@
 import unittest
 
-from mathos.proof_review_benchmark import evaluate
+from remetheon.proof_review_benchmark import evaluate
 
 
 class FrozenBenchmarkTests(unittest.TestCase):

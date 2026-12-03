@@ -58,7 +58,7 @@ class Remetheon:
         problem = problem.strip()
         empirical = {}
         if evidence_bundle is not None:
-            from mathos.efo_integration import summarize_evidence_bundle
+            from remetheon.efo_integration import summarize_evidence_bundle
             empirical = summarize_evidence_bundle(evidence_bundle)
 
         if domain == "mathematics":
