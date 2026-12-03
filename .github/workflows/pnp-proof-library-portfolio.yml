@@ -2,6 +2,7 @@ name: PNP unified proof schema portfolio v17.6
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_schema_portfolio*.py'
       - 'remetheon/research/pnp_composite_paths*.py'
       - 'remetheon/research/pnp_signed_horn*.py'
       - 'remetheon/research/pnp_implication_paths*.py'
@@ -30,13 +31,15 @@ jobs:
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_schema_portfolio.py' -v
           python -m unittest discover -s tests -p 'test_pnp_composite_paths.py' -v
+          python -m remetheon.research.pnp_schema_portfolio_frontier --help > /dev/null
+          python -m mathos.research.pnp_schema_portfolio_frontier --help > /dev/null
           mkdir -p artifacts/pnp-schema-portfolio
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-schema-portfolio/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-schema-portfolio/source.json --checkpoint artifacts/pnp-schema-portfolio/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-schema-portfolio/source.json --scheduler artifacts/pnp-schema-portfolio/scheduler.json --checkpoint artifacts/pnp-schema-portfolio/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-schema-portfolio/source.json --scheduler artifacts/pnp-schema-portfolio/scheduler.json --failures artifacts/pnp-schema-portfolio/failures.json --checkpoint artifacts/pnp-schema-portfolio/v17.json > /dev/null
-          python -m mathos.research.pnp_schema_portfolio_frontier --benchmark artifacts/pnp-schema-portfolio/source.json --scheduler artifacts/pnp-schema-portfolio/scheduler.json --failures artifacts/pnp-schema-portfolio/failures.json --v17 artifacts/pnp-schema-portfolio/v17.json --checkpoint artifacts/pnp-schema-portfolio/report.json
-          python -m mathos.research.pnp_schema_portfolio_frontier --benchmark artifacts/pnp-schema-portfolio/source.json --scheduler artifacts/pnp-schema-portfolio/scheduler.json --failures artifacts/pnp-schema-portfolio/failures.json --v17 artifacts/pnp-schema-portfolio/v17.json --audit artifacts/pnp-schema-portfolio/report.json > artifacts/pnp-schema-portfolio/audit.json
+          python -m remetheon.research.pnp_schema_portfolio_frontier --benchmark artifacts/pnp-schema-portfolio/source.json --scheduler artifacts/pnp-schema-portfolio/scheduler.json --failures artifacts/pnp-schema-portfolio/failures.json --v17 artifacts/pnp-schema-portfolio/v17.json --checkpoint artifacts/pnp-schema-portfolio/report.json
+          python -m remetheon.research.pnp_schema_portfolio_frontier --benchmark artifacts/pnp-schema-portfolio/source.json --scheduler artifacts/pnp-schema-portfolio/scheduler.json --failures artifacts/pnp-schema-portfolio/failures.json --v17 artifacts/pnp-schema-portfolio/v17.json --audit artifacts/pnp-schema-portfolio/report.json > artifacts/pnp-schema-portfolio/audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

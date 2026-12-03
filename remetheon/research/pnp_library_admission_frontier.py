@@ -6,8 +6,8 @@ from pathlib import Path
 from time import perf_counter
 
 from remetheon.research.pnp_library_frontier import audit as audit_v17, suite, case_key
-from mathos.research.pnp_schema_portfolio_frontier import splits as previous_splits
-from mathos.research.pnp_schema_portfolio import solve, verify
+from remetheon.research.pnp_schema_portfolio_frontier import splits as previous_splits
+from remetheon.research.pnp_schema_portfolio import solve, verify
 from remetheon.research.pnp_library_admission import admit
 from remetheon.research.pnp_library_ablation import independent_replay, oracle
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
