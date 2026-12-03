@@ -6,7 +6,7 @@ from pathlib import Path
 from time import perf_counter
 
 from remetheon.research.pnp_library_frontier import audit as audit_v17, case_key
-from .pnp_library_ablation import independent_replay, oracle
+from remetheon.research.pnp_library_ablation import independent_replay, oracle
 from .pnp_composite_paths_frontier import splits as prior_splits
 from .pnp_signed_horn_frontier import fresh as prior_horn
 from remetheon.research.pnp_library_frontier import suite

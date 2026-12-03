@@ -1,5 +1,5 @@
 import unittest
-from mathos.research.pnp_library_ablation import independent_replay, oracle, summary, ARMS, name
+from remetheon.research.pnp_library_ablation import independent_replay, oracle, summary, ARMS, name
 
 
 class TestAblation(unittest.TestCase):

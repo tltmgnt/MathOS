@@ -2,6 +2,7 @@ name: PNP orbit-disjoint proof transfer v17.12
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_library_memo*.py'
       - 'remetheon/research/pnp_library_orbit_split*.py'
       - 'remetheon/research/pnp_library_canonical*.py'

@@ -3,7 +3,7 @@ from remetheon.research.pnp_resolution_refutation import propose, verify
 from remetheon.research.pnp_proof_abstraction import compress, verify_embedding
 from remetheon.research.pnp_proof_library import fragments, canonical_structure, verify_certificate
 from remetheon.research.pnp_library_canonical import canonical
-from mathos.research.pnp_library_ablation import independent_replay
+from remetheon.research.pnp_library_ablation import independent_replay
 from remetheon.research.pnp_structural_kernel import Exhausted, Budget
 from remetheon.research.pnp_evidence_benchmark import digest
 

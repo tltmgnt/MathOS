@@ -711,7 +711,7 @@ class ResearchNamespaceTests(unittest.TestCase):
         proof = importlib.import_module("remetheon.research.pnp_proof_library")
         abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
         library_frontier = importlib.import_module("remetheon.research.pnp_library_frontier")
-        ablation = importlib.import_module("math" + "os.research.pnp_library_ablation")
+        ablation = importlib.import_module("remetheon.research.pnp_library_ablation")
         self.assertIs(engine.Exhausted, kernel.Exhausted)
         self.assertIs(engine._original_clauses, abstraction._original_clauses)
         for name in ("mapped", "variables", "reconstruct", "verify_certificate"):
@@ -735,7 +735,7 @@ class ResearchNamespaceTests(unittest.TestCase):
         abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
         benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
         kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
-        ablation = importlib.import_module("math" + "os.research.pnp_library_ablation")
+        ablation = importlib.import_module("remetheon.research.pnp_library_ablation")
         self.assertIs(engine._original_clauses, abstraction._original_clauses)
         self.assertIs(engine.verify_certificate, proof.verify_certificate)
         self.assertIs(engine.Index, proof.Index)
@@ -900,7 +900,7 @@ class ResearchNamespaceTests(unittest.TestCase):
         kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
         resolution = importlib.import_module("remetheon.research.pnp_resolution_refutation")
         benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
-        ablation = importlib.import_module("math" + "os.research.pnp_library_ablation")
+        ablation = importlib.import_module("remetheon.research.pnp_library_ablation")
         for name in ("counterexample", "verify_certificate", "clause", "mapped"):
             self.assertIs(getattr(engine, name), getattr(proof, name))
         self.assertIs(engine.Budget, kernel.Budget)
@@ -945,6 +945,43 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(frontier.SEED, 17903)
         self.assertEqual(frontier.ARMS, ("base_plain", "base_memo",
                                          "expanded_plain", "expanded_memo"))
+
+    def test_library_ablation_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_ablation")
+        self.assertIs(importlib.import_module("math" + "os.research.pnp_library_ablation"), engine)
+        self.assertEqual(engine.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        frontier = importlib.import_module("remetheon.research.pnp_library_frontier")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.Index, proof.Index)
+        self.assertIs(engine.reuse, proof.reuse)
+        self.assertIs(engine.digest, benchmark.digest)
+        self.assertIs(engine.audit_v17, frontier.audit)
+        self.assertEqual(engine.NEW_SEED, 17103)
+        self.assertEqual(engine.STEPS, 4_000_000)
+        self.assertEqual(len(engine.ARMS), 8)
+        for name in ("pnp_library_failure_cones",
+                     "pnp_library_admission",
+                     "pnp_library_guard_refinement",
+                     "pnp_library_lemma_macros",
+                     "pnp_library_memo_frontier",
+                     "pnp_library_adaptive_frontier",
+                     "pnp_learned_gate_frontier",
+                     "pnp_guarded_paths_frontier",
+                     "pnp_library_canonical_frontier",
+                     "pnp_library_admission_frontier",
+                     "pnp_library_incidence_frontier",
+                     "pnp_budget_scheduler_frontier",
+                     "pnp_library_orbit_split_frontier",
+                     "pnp_library_lemma_macros_frontier",
+                     "pnp_library_failure_cones_frontier",
+                     "pnp_library_guard_refinement_frontier",
+                     "pnp_guarded_library_portfolio_frontier"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.independent_replay, engine.independent_replay)
 
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())

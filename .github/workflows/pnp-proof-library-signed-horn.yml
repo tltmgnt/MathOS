@@ -2,6 +2,7 @@ name: PNP signed Horn proof schemas v17.4
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_proof_library.py'
       - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'

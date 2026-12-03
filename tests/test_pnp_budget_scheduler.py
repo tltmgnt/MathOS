@@ -3,7 +3,7 @@ from itertools import product
 from remetheon.research.pnp_budget_scheduler import Slice,plan,solve,verify,POLICIES
 from mathos.research.pnp_structural_kernel import Budget,Exhausted
 from remetheon.research.pnp_proof_library import Index
-from mathos.research.pnp_library_ablation import independent_replay,oracle
+from remetheon.research.pnp_library_ablation import independent_replay,oracle
 
 class TestBudgetScheduler(unittest.TestCase):
     def test_slice_accounting(self):

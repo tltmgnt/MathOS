@@ -2,6 +2,7 @@ name: PNP proof library v17 ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_proof_library.py'
       - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'
@@ -27,12 +28,14 @@ jobs:
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_library_ablation.py' -v
           python -m unittest discover -s tests -p 'test_pnp_proof_library.py' -v
+          python -m remetheon.research.pnp_library_ablation --help > /dev/null
+          python -m mathos.research.pnp_library_ablation --help > /dev/null
           mkdir -p artifacts/pnp-ablation
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-ablation/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-ablation/source.json --checkpoint artifacts/pnp-ablation/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-ablation/source.json --scheduler artifacts/pnp-ablation/scheduler.json --checkpoint artifacts/pnp-ablation/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-ablation/source.json --scheduler artifacts/pnp-ablation/scheduler.json --failures artifacts/pnp-ablation/failures.json --checkpoint artifacts/pnp-ablation/v17.json > /dev/null
-          python -m mathos.research.pnp_library_ablation --benchmark artifacts/pnp-ablation/source.json --scheduler artifacts/pnp-ablation/scheduler.json --failures artifacts/pnp-ablation/failures.json --v17 artifacts/pnp-ablation/v17.json --checkpoint artifacts/pnp-ablation/report.json
+          python -m remetheon.research.pnp_library_ablation --benchmark artifacts/pnp-ablation/source.json --scheduler artifacts/pnp-ablation/scheduler.json --failures artifacts/pnp-ablation/failures.json --v17 artifacts/pnp-ablation/v17.json --checkpoint artifacts/pnp-ablation/report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

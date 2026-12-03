@@ -7,7 +7,7 @@ import random
 from time import perf_counter
 
 from remetheon.research.pnp_library_frontier import audit as audit_v17, suite, case_key
-from .pnp_library_ablation import independent_replay, oracle
+from remetheon.research.pnp_library_ablation import independent_replay, oracle
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from .pnp_signed_horn import propose, verify_trace
 from .pnp_structural_kernel import Budget

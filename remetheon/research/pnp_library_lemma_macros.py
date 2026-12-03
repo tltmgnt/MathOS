@@ -6,7 +6,7 @@ The macro is ordinary RUP, not a new inference rule.
 from itertools import permutations, product
 from remetheon.research.pnp_proof_library import clause, mapped, verify_certificate, canonical_structure
 from remetheon.research.pnp_library_canonical import canonical
-from mathos.research.pnp_library_ablation import independent_replay
+from remetheon.research.pnp_library_ablation import independent_replay
 from remetheon.research.pnp_evidence_benchmark import digest
 
 PER_LEVEL=6

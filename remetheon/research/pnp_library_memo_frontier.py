@@ -13,7 +13,7 @@ from mathos.research.pnp_implication_paths_frontier import fresh_cases as prior_
 from mathos.research.pnp_signed_horn_frontier import fresh as prior_horn
 from mathos.research.pnp_schema_portfolio import verify
 from remetheon.research.pnp_library_admission import admit
-from mathos.research.pnp_library_ablation import independent_replay, oracle
+from remetheon.research.pnp_library_ablation import independent_replay, oracle
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from remetheon.research.pnp_library_memo import memo_reuse
 from remetheon.research.pnp_evidence_benchmark import digest

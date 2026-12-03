@@ -3,7 +3,7 @@ from remetheon.research.pnp_proof_abstraction import _original_clauses
 from remetheon.research.pnp_proof_library import (Index, mapped, variables, verify_certificate,
                                 canonical_structure)
 from mathos.research.pnp_schema_portfolio import verify as verify_portfolio
-from mathos.research.pnp_library_ablation import independent_replay
+from remetheon.research.pnp_library_ablation import independent_replay
 from remetheon.research.pnp_evidence_benchmark import digest
 
 MAX_NEW=24

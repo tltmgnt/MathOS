@@ -2,6 +2,7 @@ name: PNP hierarchical guarded lemma macros v17.15
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_library_guard_refinement*.py'
       - 'remetheon/research/pnp_library_lemma_macros*.py'
       - 'remetheon/research/pnp_library_orbit_split*.py'

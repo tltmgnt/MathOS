@@ -15,7 +15,7 @@ from remetheon.research.pnp_library_orbit_split import Registry,select
 from remetheon.research.pnp_library_orbit_split_frontier import audit as audit_prior,snapshots
 from remetheon.research.pnp_library_admission import admit
 from remetheon.research.pnp_library_failure_cones import discover,source_cones,matched_snapshots
-from mathos.research.pnp_library_ablation import independent_replay,oracle
+from remetheon.research.pnp_library_ablation import independent_replay,oracle
 from remetheon.research.pnp_proof_library import Index,reuse,reconstruct
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize

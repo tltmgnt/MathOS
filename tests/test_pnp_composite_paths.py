@@ -2,7 +2,7 @@ import random
 import unittest
 from mathos.research.pnp_composite_paths import propose, verify_recipe
 from mathos.research.pnp_implication_paths import propose as raw_paths
-from mathos.research.pnp_library_ablation import independent_replay, oracle
+from remetheon.research.pnp_library_ablation import independent_replay, oracle
 from mathos.research.pnp_structural_kernel import Budget
 
 
