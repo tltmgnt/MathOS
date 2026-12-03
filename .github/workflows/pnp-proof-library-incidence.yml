@@ -34,9 +34,9 @@ jobs:
           python -m remetheon.research.pnp_library_incidence_frontier --help > /dev/null
           python -m mathos.research.pnp_library_incidence_frontier --help > /dev/null
           mkdir -p artifacts/pnp-incidence
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-incidence/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-incidence/source.json --checkpoint artifacts/pnp-incidence/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-incidence/source.json --scheduler artifacts/pnp-incidence/scheduler.json --checkpoint artifacts/pnp-incidence/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-incidence/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-incidence/source.json --checkpoint artifacts/pnp-incidence/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-incidence/source.json --scheduler artifacts/pnp-incidence/scheduler.json --checkpoint artifacts/pnp-incidence/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-incidence/source.json --scheduler artifacts/pnp-incidence/scheduler.json --failures artifacts/pnp-incidence/failures.json --checkpoint artifacts/pnp-incidence/v17.json > /dev/null
           python -m remetheon.research.pnp_library_incidence_frontier --benchmark artifacts/pnp-incidence/source.json --scheduler artifacts/pnp-incidence/scheduler.json --failures artifacts/pnp-incidence/failures.json --v17 artifacts/pnp-incidence/v17.json --checkpoint artifacts/pnp-incidence/report.json
           python -m remetheon.research.pnp_library_incidence_frontier --benchmark artifacts/pnp-incidence/source.json --scheduler artifacts/pnp-incidence/scheduler.json --failures artifacts/pnp-incidence/failures.json --v17 artifacts/pnp-incidence/v17.json --audit artifacts/pnp-incidence/report.json > artifacts/pnp-incidence/audit.json

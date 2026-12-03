@@ -44,9 +44,9 @@ jobs:
           python -m remetheon.research.pnp_learned_gate_frontier --help > /dev/null
           python -m mathos.research.pnp_learned_gate_frontier --help > /dev/null
           mkdir -p artifacts/pnp-learned-gate
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-learned-gate/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-learned-gate/source.json --checkpoint artifacts/pnp-learned-gate/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-learned-gate/source.json --scheduler artifacts/pnp-learned-gate/scheduler.json --checkpoint artifacts/pnp-learned-gate/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-learned-gate/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-learned-gate/source.json --checkpoint artifacts/pnp-learned-gate/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-learned-gate/source.json --scheduler artifacts/pnp-learned-gate/scheduler.json --checkpoint artifacts/pnp-learned-gate/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-learned-gate/source.json --scheduler artifacts/pnp-learned-gate/scheduler.json --failures artifacts/pnp-learned-gate/failures.json --checkpoint artifacts/pnp-learned-gate/v17.json > /dev/null
           python -m remetheon.research.pnp_budget_scheduler_frontier --benchmark artifacts/pnp-learned-gate/source.json --scheduler artifacts/pnp-learned-gate/scheduler.json --failures artifacts/pnp-learned-gate/failures.json --v17 artifacts/pnp-learned-gate/v17.json --checkpoint artifacts/pnp-learned-gate/prior.json
           python -m remetheon.research.pnp_budget_scheduler_frontier --benchmark artifacts/pnp-learned-gate/source.json --scheduler artifacts/pnp-learned-gate/scheduler.json --failures artifacts/pnp-learned-gate/failures.json --v17 artifacts/pnp-learned-gate/v17.json --audit artifacts/pnp-learned-gate/prior.json > artifacts/pnp-learned-gate/audit.json

@@ -31,9 +31,9 @@ jobs:
           python -m remetheon.research.pnp_signed_horn_frontier --help > /dev/null
           python -m mathos.research.pnp_signed_horn_frontier --help > /dev/null
           mkdir -p artifacts/pnp-signed-horn
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-signed-horn/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-signed-horn/source.json --checkpoint artifacts/pnp-signed-horn/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-signed-horn/source.json --scheduler artifacts/pnp-signed-horn/scheduler.json --checkpoint artifacts/pnp-signed-horn/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-signed-horn/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-signed-horn/source.json --checkpoint artifacts/pnp-signed-horn/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-signed-horn/source.json --scheduler artifacts/pnp-signed-horn/scheduler.json --checkpoint artifacts/pnp-signed-horn/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-signed-horn/source.json --scheduler artifacts/pnp-signed-horn/scheduler.json --failures artifacts/pnp-signed-horn/failures.json --checkpoint artifacts/pnp-signed-horn/v17.json > /dev/null
           python -m remetheon.research.pnp_signed_horn_frontier --benchmark artifacts/pnp-signed-horn/source.json --scheduler artifacts/pnp-signed-horn/scheduler.json --failures artifacts/pnp-signed-horn/failures.json --v17 artifacts/pnp-signed-horn/v17.json --checkpoint artifacts/pnp-signed-horn/report.json
           python -m remetheon.research.pnp_signed_horn_frontier --benchmark artifacts/pnp-signed-horn/source.json --scheduler artifacts/pnp-signed-horn/scheduler.json --failures artifacts/pnp-signed-horn/failures.json --v17 artifacts/pnp-signed-horn/v17.json --audit artifacts/pnp-signed-horn/report.json > artifacts/pnp-signed-horn/audit.json

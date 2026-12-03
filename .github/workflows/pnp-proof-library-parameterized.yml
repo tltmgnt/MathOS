@@ -29,9 +29,9 @@ jobs:
           python -m remetheon.research.pnp_implication_paths_frontier --help > /dev/null
           python -m mathos.research.pnp_implication_paths_frontier --help > /dev/null
           mkdir -p artifacts/pnp-parameterized
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-parameterized/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-parameterized/source.json --checkpoint artifacts/pnp-parameterized/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-parameterized/source.json --scheduler artifacts/pnp-parameterized/scheduler.json --checkpoint artifacts/pnp-parameterized/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-parameterized/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-parameterized/source.json --checkpoint artifacts/pnp-parameterized/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-parameterized/source.json --scheduler artifacts/pnp-parameterized/scheduler.json --checkpoint artifacts/pnp-parameterized/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-parameterized/source.json --scheduler artifacts/pnp-parameterized/scheduler.json --failures artifacts/pnp-parameterized/failures.json --checkpoint artifacts/pnp-parameterized/v17.json > /dev/null
           python -m remetheon.research.pnp_implication_paths_frontier --benchmark artifacts/pnp-parameterized/source.json --scheduler artifacts/pnp-parameterized/scheduler.json --failures artifacts/pnp-parameterized/failures.json --v17 artifacts/pnp-parameterized/v17.json --checkpoint artifacts/pnp-parameterized/report.json
           python -m remetheon.research.pnp_implication_paths_frontier --benchmark artifacts/pnp-parameterized/source.json --scheduler artifacts/pnp-parameterized/scheduler.json --failures artifacts/pnp-parameterized/failures.json --v17 artifacts/pnp-parameterized/v17.json --audit artifacts/pnp-parameterized/report.json > artifacts/pnp-parameterized/audit.json

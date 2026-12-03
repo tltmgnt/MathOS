@@ -34,9 +34,9 @@ jobs:
           python -m remetheon.research.pnp_library_adaptive_frontier --help > /dev/null
           python -m mathos.research.pnp_library_adaptive_frontier --help > /dev/null
           mkdir -p artifacts/pnp-adaptive-reuse
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-adaptive-reuse/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-adaptive-reuse/source.json --checkpoint artifacts/pnp-adaptive-reuse/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-adaptive-reuse/source.json --scheduler artifacts/pnp-adaptive-reuse/scheduler.json --checkpoint artifacts/pnp-adaptive-reuse/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-adaptive-reuse/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-adaptive-reuse/source.json --checkpoint artifacts/pnp-adaptive-reuse/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-adaptive-reuse/source.json --scheduler artifacts/pnp-adaptive-reuse/scheduler.json --checkpoint artifacts/pnp-adaptive-reuse/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-adaptive-reuse/source.json --scheduler artifacts/pnp-adaptive-reuse/scheduler.json --failures artifacts/pnp-adaptive-reuse/failures.json --checkpoint artifacts/pnp-adaptive-reuse/v17.json > /dev/null
           python -m remetheon.research.pnp_library_adaptive_frontier --benchmark artifacts/pnp-adaptive-reuse/source.json --scheduler artifacts/pnp-adaptive-reuse/scheduler.json --failures artifacts/pnp-adaptive-reuse/failures.json --v17 artifacts/pnp-adaptive-reuse/v17.json --checkpoint artifacts/pnp-adaptive-reuse/report.json
           python -m remetheon.research.pnp_library_adaptive_frontier --benchmark artifacts/pnp-adaptive-reuse/source.json --scheduler artifacts/pnp-adaptive-reuse/scheduler.json --failures artifacts/pnp-adaptive-reuse/failures.json --v17 artifacts/pnp-adaptive-reuse/v17.json --audit artifacts/pnp-adaptive-reuse/report.json > artifacts/pnp-adaptive-reuse/audit.json

@@ -29,7 +29,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_adaptive_decision.py' -v
           python -m unittest discover -s tests -p 'test_pnp_v16_stress.py' -v
           mkdir -p artifacts/pnp-v16-stress
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v16-stress/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v16-stress/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v16-stress/source.json --checkpoint artifacts/pnp-v16-stress/scheduler.json > /dev/null
           python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-v16-stress/source.json --scheduler artifacts/pnp-v16-stress/scheduler.json --checkpoint artifacts/pnp-v16-stress/failures.json > /dev/null
           python -m mathos.research.pnp_v16_stress --benchmark artifacts/pnp-v16-stress/source.json --scheduler artifacts/pnp-v16-stress/scheduler.json --failures artifacts/pnp-v16-stress/failures.json --checkpoint artifacts/pnp-v16-stress/report.json | tee artifacts/pnp-v16-stress/summary.json

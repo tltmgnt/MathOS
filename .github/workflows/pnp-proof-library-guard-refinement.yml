@@ -38,9 +38,9 @@ jobs:
           python -m remetheon.research.pnp_library_guard_refinement_frontier --help > /dev/null
           python -m mathos.research.pnp_library_guard_refinement_frontier --help > /dev/null
           mkdir -p artifacts/pnp-guard-refinement
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guard-refinement/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guard-refinement/source.json --checkpoint artifacts/pnp-guard-refinement/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --checkpoint artifacts/pnp-guard-refinement/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guard-refinement/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guard-refinement/source.json --checkpoint artifacts/pnp-guard-refinement/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --checkpoint artifacts/pnp-guard-refinement/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --checkpoint artifacts/pnp-guard-refinement/v17.json > /dev/null
           python -m remetheon.research.pnp_library_guard_refinement_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --v17 artifacts/pnp-guard-refinement/v17.json --checkpoint artifacts/pnp-guard-refinement/report.json
           python -m remetheon.research.pnp_library_guard_refinement_frontier --benchmark artifacts/pnp-guard-refinement/source.json --scheduler artifacts/pnp-guard-refinement/scheduler.json --failures artifacts/pnp-guard-refinement/failures.json --v17 artifacts/pnp-guard-refinement/v17.json --audit artifacts/pnp-guard-refinement/report.json > artifacts/pnp-guard-refinement/audit.json

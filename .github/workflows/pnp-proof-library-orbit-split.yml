@@ -37,9 +37,9 @@ jobs:
           python -m remetheon.research.pnp_library_orbit_split_frontier --help > /dev/null
           python -m mathos.research.pnp_library_orbit_split_frontier --help > /dev/null
           mkdir -p artifacts/pnp-orbit
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-orbit/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-orbit/source.json --checkpoint artifacts/pnp-orbit/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-orbit/source.json --scheduler artifacts/pnp-orbit/scheduler.json --checkpoint artifacts/pnp-orbit/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-orbit/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-orbit/source.json --checkpoint artifacts/pnp-orbit/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-orbit/source.json --scheduler artifacts/pnp-orbit/scheduler.json --checkpoint artifacts/pnp-orbit/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-orbit/source.json --scheduler artifacts/pnp-orbit/scheduler.json --failures artifacts/pnp-orbit/failures.json --checkpoint artifacts/pnp-orbit/v17.json > /dev/null
           python -m remetheon.research.pnp_library_orbit_split_frontier --benchmark artifacts/pnp-orbit/source.json --scheduler artifacts/pnp-orbit/scheduler.json --failures artifacts/pnp-orbit/failures.json --v17 artifacts/pnp-orbit/v17.json --checkpoint artifacts/pnp-orbit/report.json
           python -m remetheon.research.pnp_library_orbit_split_frontier --benchmark artifacts/pnp-orbit/source.json --scheduler artifacts/pnp-orbit/scheduler.json --failures artifacts/pnp-orbit/failures.json --v17 artifacts/pnp-orbit/v17.json --audit artifacts/pnp-orbit/report.json > artifacts/pnp-orbit/audit.json

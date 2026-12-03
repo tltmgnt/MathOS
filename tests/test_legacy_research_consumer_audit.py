@@ -203,5 +203,50 @@ class ConsumerAuditTests(unittest.TestCase):
                 self.assertEqual(len(imports), 1)
 
 
+    def test_canonical_evidence_workflow_commands(self):
+        names = """
+        adaptive-decision-v16 analogy certified-learning guided-inference
+        knowledge-library proof-abstraction proof-library-ablation
+        proof-library-adaptive proof-library-admission proof-library-budget-scheduler
+        proof-library-canonical proof-library-composite proof-library-failure-cones
+        proof-library-guard-refinement proof-library-guarded-paths
+        proof-library-guarded-portfolio proof-library-incidence
+        proof-library-learned-gate proof-library-lemma-macros proof-library-memo
+        proof-library-orbit-split proof-library-parameterized proof-library-portfolio
+        proof-library-signed-horn proof-library semantic-implication v16-stress
+        """.split()
+        self.assertEqual(len(set(names)), 27)
+        modules = ("pnp_evidence_benchmark", "pnp_evidence_scheduler",
+                   "pnp_failure_synthesis")
+        for name in names:
+            with self.subTest(workflow=name):
+                path = audit.ROOT / ".github" / "workflows" / ("pnp-" + name + ".yml")
+                lines = path.read_text(encoding="utf-8").splitlines()
+                commands = [line.strip().split()[2] for line in lines
+                            if line.strip().startswith("python -m ")
+                            and "--checkpoint " in line
+                            and line.strip().split()[2].rsplit(".", 1)[-1] in modules]
+                self.assertEqual(commands, ["remetheon.research." + m for m in modules])
+
+    def test_evidence_cli_help_compatibility(self):
+        import subprocess
+        import sys
+
+        for name in ("pnp_evidence_benchmark", "pnp_evidence_scheduler",
+                     "pnp_failure_synthesis"):
+            with self.subTest(module=name):
+                results = []
+                for prefix in ("remetheon.research", audit.LEGACY):
+                    result = subprocess.run(
+                        [sys.executable, "-m", prefix + "." + name, "--help"],
+                        cwd=audit.ROOT, capture_output=True, text=True, timeout=30,
+                        check=False,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("--checkpoint", result.stdout)
+                    results.append(result.stdout.replace(prefix + ".", ""))
+                self.assertEqual(results[0], results[1])
+
+
 if __name__ == "__main__":
     unittest.main()

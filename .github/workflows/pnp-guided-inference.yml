@@ -53,9 +53,9 @@ jobs:
           mkdir -p artifacts/pnp-guided
           cd artifacts/pnp-guided
           export PYTHONPATH="$GITHUB_WORKSPACE"
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark source.json --checkpoint scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark source.json --scheduler scheduler.json --checkpoint failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark source.json --checkpoint scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark source.json --scheduler scheduler.json --checkpoint failures.json > /dev/null
           python -m remetheon.research.pnp_abstraction_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --checkpoint abstraction.json > /dev/null
           python -m remetheon.research.pnp_knowledge_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --checkpoint knowledge.json > /dev/null
           python -m remetheon.research.pnp_analogy_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --checkpoint analogy.json > /dev/null

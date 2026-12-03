@@ -37,9 +37,9 @@ jobs:
           python -m remetheon.research.pnp_abstraction_frontier --help > /dev/null
           python -m mathos.research.pnp_abstraction_frontier --help > /dev/null
           mkdir -p artifacts/pnp-abstraction
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-abstraction/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-abstraction/source.json --checkpoint artifacts/pnp-abstraction/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-abstraction/source.json --scheduler artifacts/pnp-abstraction/scheduler.json --checkpoint artifacts/pnp-abstraction/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-abstraction/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-abstraction/source.json --checkpoint artifacts/pnp-abstraction/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-abstraction/source.json --scheduler artifacts/pnp-abstraction/scheduler.json --checkpoint artifacts/pnp-abstraction/failures.json > /dev/null
           python -m remetheon.research.pnp_abstraction_frontier --benchmark artifacts/pnp-abstraction/source.json --scheduler artifacts/pnp-abstraction/scheduler.json --failures artifacts/pnp-abstraction/failures.json --checkpoint artifacts/pnp-abstraction/report.json > /dev/null
           python -m remetheon.research.pnp_abstraction_frontier --benchmark artifacts/pnp-abstraction/source.json --scheduler artifacts/pnp-abstraction/scheduler.json --failures artifacts/pnp-abstraction/failures.json --audit artifacts/pnp-abstraction/report.json > artifacts/pnp-abstraction/audit.json
           python -c "import json; r=json.load(open('artifacts/pnp-abstraction/report.json')); print(json.dumps(r['summary'],indent=2)); assert r['completion']=='completed' and r['summary']['fresh_cases']==16"

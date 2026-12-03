@@ -34,9 +34,9 @@ jobs:
           python -m remetheon.research.pnp_library_canonical_frontier --help > /dev/null
           python -m mathos.research.pnp_library_canonical_frontier --help > /dev/null
           mkdir -p artifacts/pnp-canonical
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-canonical/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-canonical/source.json --checkpoint artifacts/pnp-canonical/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-canonical/source.json --scheduler artifacts/pnp-canonical/scheduler.json --checkpoint artifacts/pnp-canonical/failures.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-canonical/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-canonical/source.json --checkpoint artifacts/pnp-canonical/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-canonical/source.json --scheduler artifacts/pnp-canonical/scheduler.json --checkpoint artifacts/pnp-canonical/failures.json > /dev/null
           python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-canonical/source.json --scheduler artifacts/pnp-canonical/scheduler.json --failures artifacts/pnp-canonical/failures.json --checkpoint artifacts/pnp-canonical/v17.json > /dev/null
           python -m remetheon.research.pnp_library_canonical_frontier --benchmark artifacts/pnp-canonical/source.json --scheduler artifacts/pnp-canonical/scheduler.json --failures artifacts/pnp-canonical/failures.json --v17 artifacts/pnp-canonical/v17.json --checkpoint artifacts/pnp-canonical/report.json
           python -m remetheon.research.pnp_library_canonical_frontier --benchmark artifacts/pnp-canonical/source.json --scheduler artifacts/pnp-canonical/scheduler.json --failures artifacts/pnp-canonical/failures.json --v17 artifacts/pnp-canonical/v17.json --audit artifacts/pnp-canonical/report.json > artifacts/pnp-canonical/audit.json
