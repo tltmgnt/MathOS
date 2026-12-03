@@ -1,0 +1,106 @@
+{
+  "schema": "remetheon.retained-evidence/1",
+  "repository": "tltmgnt/REMETHEON-AI",
+  "artifacts": [
+    {
+      "artifact_id": 15746154354,
+      "run_id": 47146610425,
+      "workflow_head_sha": "b5270d44210b07b48741dd288657be228ac803a2",
+      "purpose": "historical frozen external baseline",
+      "size_bytes": 203204,
+      "archive_sha256": "85603ca3f5cec2e4c0c3d40ba048166216650ab3d4141a53644b7635f867c11b",
+      "inner_manifest_sha256": "4588767b5d4470770bcbd952050d90bbda976f8c18eda19b12a2a3282ab671d9",
+      "member_count": 8
+    },
+    {
+      "artifact_id": 15747983515,
+      "run_id": 47150025180,
+      "workflow_head_sha": "3090a79cf46f793bdb956326bb189270764dcf51",
+      "purpose": "external migration regression",
+      "size_bytes": 95492,
+      "archive_sha256": "108e27c36fd0cae491765d211d41e3312fc12d6704f02dd4963f22766b544dfa",
+      "inner_manifest_sha256": "55c450cf60dbe4b937a293c33db7cf962e5eaec5da6487aa70ce308093a5e6b8",
+      "member_count": 10
+    },
+    {
+      "artifact_id": 15745569089,
+      "run_id": 47145129214,
+      "workflow_head_sha": "87a289969d868048d75ea0fdb0dd7eeaf63e1649",
+      "purpose": "installed rehearsal",
+      "size_bytes": 38903,
+      "archive_sha256": "f62b679de1d4e2694685ce5f0fb1d8976ee8364bc531c555b803be53466a40ad",
+      "inner_manifest_sha256": "5cc85b8c7ca1dc656d38b7e3b45481827fabf938d062f1d7b1a1cf5a2a40b253",
+      "member_count": 5
+    },
+    {
+      "artifact_id": 15746700224,
+      "run_id": 47143819848,
+      "workflow_head_sha": "73d978d8f34af435fa5f86b99f386279fd5fd7a8",
+      "purpose": "source checkout equivalence",
+      "size_bytes": 320634,
+      "archive_sha256": "f3f0f3440861c0fd82944c5da311c0e278ecae04041639a0fc89277f5fdc272c",
+      "inner_manifest_sha256": "993d382321efc9b95e30ba1b6bcd5dcfc1056ff99b5f725cc3a3b7079b0157d7",
+      "member_count": 9
+    },
+    {
+      "artifact_id": 15747214757,
+      "run_id": 47150028471,
+      "workflow_head_sha": "3090a79cf46f793bdb956326bb189270764dcf51",
+      "purpose": "migration inventory",
+      "size_bytes": 10632,
+      "archive_sha256": "ebbc3624c927e9d8ec6003c41eb4c7e67c4ea926903138d25148695c72078f43",
+      "inner_manifest_sha256": null,
+      "member_count": 1
+    },
+    {
+      "artifact_id": 15748687510,
+      "run_id": 47149092905,
+      "workflow_head_sha": "98ceec5afa1a71edb4298121bfbcb497208c1215",
+      "purpose": "historical external repeat",
+      "size_bytes": 202913,
+      "archive_sha256": "03f965b8860aa969336304c79b794990ee326d429666fce98d390bec4b79d24b",
+      "inner_manifest_sha256": "b982c99b2daeec70e85b2f9088b8d75b511519ec540dbc5609dd26491eddafd2",
+      "member_count": 8
+    },
+    {
+      "artifact_id": 15751306795,
+      "run_id": 47153625590,
+      "workflow_head_sha": "94f3279aea5cbd5657a001107649a761db8775ca",
+      "purpose": "trigger PR budgeted",
+      "size_bytes": 221119,
+      "archive_sha256": "24eb2abb2cd7ff2509484fe97c69b4083dcd16bc4b108971d252b71aa5290c23",
+      "inner_manifest_sha256": "8ddb9fbf15b8bca0f33063612b3136dff67c3841a0a1a2b9806c1a6d1d59b84c",
+      "member_count": 8
+    },
+    {
+      "artifact_id": 15751355506,
+      "run_id": 47153625565,
+      "workflow_head_sha": "94f3279aea5cbd5657a001107649a761db8775ca",
+      "purpose": "trigger PR synthetic",
+      "size_bytes": 524630,
+      "archive_sha256": "8fff5c80690e36f1ed54ecae983eec61a5df755c4621f3c7c1081c09ab019a06",
+      "inner_manifest_sha256": "f0e26613ddd0dfb1aac95431386ac582cf21029cb94a46caf1ea4c20fe79cc3b",
+      "member_count": 9
+    },
+    {
+      "artifact_id": 15749724039,
+      "run_id": 47153625303,
+      "workflow_head_sha": "94f3279aea5cbd5657a001107649a761db8775ca",
+      "purpose": "trigger PR matching",
+      "size_bytes": 218870,
+      "archive_sha256": "92956734048d6a663e5337117ab360f9bf3dda0429d20d1af08db798c7f7e62f",
+      "inner_manifest_sha256": "45d56cbd9f9832324730fa44eccc4a094acbf3db53a42f3d30bea04f6d11a099",
+      "member_count": 8
+    },
+    {
+      "artifact_id": 15749184243,
+      "run_id": 47153625376,
+      "workflow_head_sha": "94f3279aea5cbd5657a001107649a761db8775ca",
+      "purpose": "trigger PR inventory",
+      "size_bytes": 10637,
+      "archive_sha256": "7131168584c83261082bd7408740d9415f35e509de8ceebe5565a98a5d0c42ec",
+      "inner_manifest_sha256": null,
+      "member_count": 1
+    }
+  ]
+}
