@@ -1,3 +1,4 @@
+import argparse
 import unittest
 import tomllib
 from tools import distribution_contract_probe as p
@@ -20,6 +21,24 @@ class ContractTests(unittest.TestCase):
     def test_unowned_python_rejected(self):
         with self.assertRaisesRegex(ValueError, "outside explicit package"):
             p.package_layout({"remetheon/__init__.py": b"", "remetheon/loose/file.py": b""})
+
+    def test_usage_wrapping_preserves_help_body_and_option_tokens(self):
+        names = ["probe-remetheon-benchmark", "probe-legacy-benchmark"]
+        raw = []
+        for name in names:
+            parser = argparse.ArgumentParser(prog=name, description="Evidence benchmark",
+                formatter_class=lambda prog: argparse.HelpFormatter(prog, width=78))
+            for opt in ("seed", "random-count", "steps", "seconds", "checkpoint", "audit"):
+                parser.add_argument("--" + opt)
+            raw.append(parser.format_help())
+        self.assertNotEqual(raw[0].replace(names[0], "probe-benchmark"),
+                            raw[1].replace(names[1], "probe-benchmark"))
+        a, b = [p.normalized_help(r, n) for r, n in zip(raw, names)]
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, p.normalized_help(raw[1].replace("--seed", "--other", 1), names[1]))
+        self.assertNotEqual(a, p.normalized_help(raw[1].replace("Evidence benchmark", "Other text"), names[1]))
+        with self.assertRaises(ValueError):
+            p.normalized_help(raw[1], "wrong-program")
 
     def test_absolute_import_inventory(self):
         data = {"remetheon/__init__.py":

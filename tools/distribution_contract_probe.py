@@ -37,7 +37,8 @@ def sha(raw):
 def command(args, cwd, timeout=180):
     env = dict(os.environ, PYTHONPATH="", PIP_NO_INDEX="1",
                PIP_DISABLE_PIP_VERSION_CHECK="1", PIP_CONFIG_FILE=os.devnull)
-    env.pop("PYTHONHOME", None)
+    for key in ("PYTHONHOME", "PYTHONOPTIMIZE", "PYTHONPATH"):
+        env.pop(key, None)
     p = subprocess.run([str(a) for a in args], cwd=cwd, env=env,
                        capture_output=True, text=True, timeout=timeout)
     require(p.returncode == 0, f"command failed: {args}\n{p.stdout[-2000:]}\n{p.stderr[-4000:]}")
@@ -178,7 +179,16 @@ def backend(stage, out, kind):
     return matches[0]
 
 
-def installed_smoke(wheel, work, expected):
+def normalized_help(raw, program):
+    """Normalize argparse's program-specific usage wrapping, not the help body."""
+    usage, separator, body = raw.partition("\n\n")
+    words = usage.split()
+    require(separator and body.strip() and words[:2] == ["usage:", program],
+            "unexpected console-script help format")
+    return ["usage:", "probe-benchmark", *words[2:]], body
+
+
+def installed_smoke(wheel, work, expected, output):
     env = work / "venv"
     command([sys.executable, "-m", "venv", str(env)], work)
     python = env / "bin/python"
@@ -207,14 +217,16 @@ print(json.dumps(files, sort_keys=True))
 """
     actual = json.loads(command([python, "-I", "-c", worker], work))
     require(actual == expected, "installed payload differs")
-    scripts = []
+    raw_help = {}
     for name in SCRIPTS:
         path = env / "bin" / name
         require(path.is_file() and os.access(path, os.X_OK), "missing console script")
         if name.endswith("-benchmark"):
-            scripts.append(command([path, "--help"], work).replace(name, "probe-benchmark"))
-    require(len(scripts) == 2 and scripts[0] == scripts[1] and scripts[0].strip(),
-            "console-script help mismatch")
+            raw_help[name] = command([path, "--help"], work)
+    (output / "console-help.json").write_text(json.dumps(raw_help, indent=2, sort_keys=True) + "\n")
+    scripts = [normalized_help(raw, name) for name, raw in raw_help.items()]
+    require(len(scripts) == 2 and scripts[0] == scripts[1],
+            "console-script help mismatch after usage-only normalization")
     return {"payload_files": len(actual), "console_scripts_present": len(SCRIPTS),
             "benchmark_help_pairs": 1, "local_workspace_equation": "verified",
             "workspace_server_launched": False}
@@ -232,6 +244,11 @@ def run(output):
     output = output.resolve()
     require(output.is_relative_to(ROOT / "artifacts"), "use artifacts output directory")
     output.mkdir(parents=True, exist_ok=False)
+    # Preserve the exact static inventory and configuration even if a build fails.
+    for name, obj in (("payload-sha256.json", expected),
+                      ("absolute-import-inventory.json", inventory)):
+        (output / name).write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+    (output / "probe-pyproject.toml").write_text(config)
     with tempfile.TemporaryDirectory(prefix="remetheon-distribution-probe-") as tmp:
         work = Path(tmp).resolve()
         require(not work.is_relative_to(ROOT), "stage in checkout")
@@ -252,7 +269,7 @@ def run(output):
         sdist_report = unpack_sdist(sdist, extracted, expected)
         rebuilt = backend(extracted, work / "rebuilt", "wheel")
         rebuild_report = wheel_payload(rebuilt, expected)
-        install = installed_smoke(rebuilt, work, expected)
+        install = installed_smoke(rebuilt, work, expected, output)
     require(not git("status", "--porcelain", "--untracked-files=no"), "tracked checkout changed")
     report = {"schema": "remetheon.distribution-contract-probe/1",
               "subject": git("rev-parse", "HEAD").decode().strip(),
@@ -264,10 +281,7 @@ def run(output):
               "wheel_from_sdist": rebuild_report, "installation": install,
               "absolute_import_inventory_groups": len(inventory),
               "production_metadata_approved": False, "release_disposition": "HOLD"}
-    for name, obj in (("summary.json", report), ("payload-sha256.json", expected),
-                      ("absolute-import-inventory.json", inventory)):
-        (output / name).write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
-    (output / "probe-pyproject.toml").write_text(config)
+    (output / "summary.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     (output / "SHA256SUMS").write_text("".join(sha(p.read_bytes()) + "  " + p.name + "\n"
                                             for p in sorted(output.iterdir())))
     print(json.dumps(report, sort_keys=True))
