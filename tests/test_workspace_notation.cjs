@@ -27,14 +27,14 @@ test("operation precedence is explicit", () => {
   assert.equal(notation.parse("1/2x").left.kind,"fraction");
 });
 test("invalid, oversized and deeply nested input rejected", () => {
-  for (const input of ["", "x^", "x=1=2", "[1,2;3]", "[1,2,3,4,5,6,7]", "sqrt()",
+  for (const input of ["", "x^", "2 3", "2..3", "x=1=2", "[1,2;3]", "[1,2,3,4,5,6,7]", "sqrt()",
     "<img src=x>", "x\u0000", "(".repeat(25)+"x"+")".repeat(25), "x".repeat(513),
     "x+".repeat(129)+"x"]) assert.throws(()=>notation.parse(input), Error, input.slice(0,32));
 });
 test("native solve scope stays separate", () => {
   for (const input of ["2x + 5 = 13","-3x + 4 = 2","0x = 0","x = 3"])
     assert.equal(notation.solverSupported(input),true);
-  for (const input of ["x^2=4","x=1/2","sqrt(x)=2","[1,2;3,4]","θ=2","2×x=4"])
+  for (const input of ["*x=2","x^2=4","x=1/2","sqrt(x)=2","[1,2;3,4]","θ=2","2×x=4"])
     assert.equal(notation.solverSupported(input),false);
 });
 test("renderer constructs only MathML nodes and text", () => {
