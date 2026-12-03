@@ -1,0 +1,20 @@
+# Optional-feature execution boundary — non-release profiles
+
+Reviewed main dab38539c2369682f1eb747a18369a64852c6b7a. Separate follow-up to draft PR #708. Its strict snapshot run [47160166992](https://github.com/tltmgnt/REMETHEON-AI/actions/runs/47160166992), job 144445116854, passed at c7a75c2834adfac57aafeb5469058069336ab754. Artifact 15752527822 (52,107 bytes) ZIP SHA-256 c0995c6cc644c4b285d98446c3ebad75851f87f90452f26d79e9e5b396e4adee, CRC and all three internal hashes independently verified. Module-results hash e079de23d7b22761ba08ef1dd47f1a73014a75fadea4d04833556c4eb9d92893 and payload ledger hash d3b0a0e6fcc79b81b4d0f758ae8162d9a66d203890ce8510fec4ed9cbdc17c75 exactly match the reviewed snapshot. 709 of 723 imports succeed, 14 known missing-dependency results, no review errors; all required profile/resource checks pass. This does not approve those 709 modules as a public API.
+
+## Proposed finite feature tests
+
+Each job builds the same temporary standard-backend wheel from all 747 tracked package files, verifies payload and license, installs it into a fresh venv, installs only its profile dependencies offline from a staged wheelhouse, validates exact top-level pins and other-profile absence, and runs pip check. Network access is used for CI dependency acquisition and, for OCR, OS package setup; the feature worker runs outside checkout in an isolated interpreter with no inherited keys, proxy variables or PYTHONPATH. A Python audit hook denies attempted socket connection/name resolution and unexpected subprocesses; this is a guard for reviewed code, not a network sandbox. Native libraries are intentionally allowed for finite numerical/reference solver checks. Linux CPU/address-space/file-size and parent timeout limits apply. No real learner data, paid API call or remote model request is used.
+
+| Profile | Existing direct test pin | Required finite behavior |
+| --- | --- | --- |
+| baseline | none | Nine import groups absent; missing-key, missing SDK/Pillow/PySAT and Z3 unavailable behavior |
+| ai | openai==2.51.0 | Real SDK with HTTPX MockTransport; synthetic answer unverified, empty response rejected, exactly two mock requests |
+| ocr | Pillow==12.0.0 | Real local Tesseract, synthetic printed digits, sanitized grayscale pixels with metadata removed, two invalid images rejected |
+| sat | python-sat==1.8.dev24 | Three small CNFs, independent exhaustive truth-table labels, repository model/DRUP replay, two false certificate controls rejected |
+| linear | z3-solver==4.13.3.0 | Feasible point and Farkas infeasibility witness, exact repository replay plus direct Fraction checks, two tampered witnesses rejected |
+| numerical | numpy==2.3.5 scipy==1.17.0 | Four eight-row feature families, three square Rips controls and invalid radius rejection |
+
+Pillow pin follows workspace-native CI; AI, SAT, linear and numerical pins follow existing reviewed requirements/workflows. No new production dependency declarations are made. Transitive wheels are resolved during staging, hashed and recorded with installed distribution versions; the snapshot is not yet a complete dependency lock or vulnerability/license review. OCR OS packages are runner-selected, with Tesseract version and font hash recorded, not pinned system dependencies. Only the reviewed Tesseract executable and exact OCR/version argument lists are permitted in the worker. No browser execution, external SAT corpus, Lean, autonomous research, million-row numerical run or theorem promotion is part of these tests. Browser validation and the two excluded checkout roots remain separately unresolved. All six profiles must complete, without changing the baseline or accepting a false witness. Diagnostic evidence is retained on failure. Wheel is discarded, no registry upload.
+
+The initial profile implementation and three unit tests are pending CI. This is an additive experiment; no production metadata, mathematical source, frozen evaluation, alias or existing workflow is changed. Permanent archive storage, dependency locking and independent release acceptance remain pending. Production release HOLD.
