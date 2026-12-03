@@ -11,7 +11,7 @@ from remetheon.research.pnp_evidence_benchmark import audit as audit_source, dig
 from remetheon.research.pnp_evidence_scheduler import audit as audit_scheduler
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, normalize, brute
 from mathos.research.pnp_resolution_refutation import STRATEGIES, propose, verify
-from mathos.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 GRAMMAR=tuple((s,w) for w in (3,5,8) for s in STRATEGIES)
 EVAL_SEED=13013

@@ -13,7 +13,7 @@ import time
 from remetheon.research.pnp_evidence_benchmark import audit as audit_benchmark, benchmark, canonical, digest, CONFIG
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS, Slice, run, verify_report
-from mathos.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 VERSION = "mathos-pnp-evidence-scheduler/1"
 MAX_TOTAL = 2_000_000

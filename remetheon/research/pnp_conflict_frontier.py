@@ -14,7 +14,7 @@ from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13, fresh_cases
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
-from mathos.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_structural_kernel import validate
 
 SCHEMA = "mathos-pnp-conflict-frontier/1"

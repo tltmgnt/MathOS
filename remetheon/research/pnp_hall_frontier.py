@@ -13,7 +13,7 @@ from mathos.research.pnp_v16_stress import manifest as stress, reference as stre
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
-from mathos.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 SCHEMA = "mathos-pnp-hall-frontier/1"
 SEED = 181902

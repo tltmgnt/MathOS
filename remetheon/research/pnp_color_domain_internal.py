@@ -8,7 +8,7 @@ from remetheon.research.pnp_native_xor_frontier import manifest,reference
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
-from mathos.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 TOTAL,SECONDS=100_000,5
 

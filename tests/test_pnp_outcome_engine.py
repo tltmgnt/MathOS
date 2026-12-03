@@ -5,12 +5,12 @@ import random
 import tempfile
 import unittest
 
-from mathos.research.pnp_structural_kernel import (
+from remetheon.research.pnp_structural_kernel import (
     Budget, Exhausted, analyze, brute, decide, duplication_example, eliminate,
     horn_sat, normalize, primal, truth, two_sat, verify_order,
 )
 from mathos.research.pnp_outcome_registry import OBJECTIVES, decompose
-from mathos.research.pnp_outcome_engine import MathOSResearchEngine, main
+from remetheon.research.pnp_outcome_engine import MathOSResearchEngine, main
 
 
 class TestOutcomeEngine(unittest.TestCase):

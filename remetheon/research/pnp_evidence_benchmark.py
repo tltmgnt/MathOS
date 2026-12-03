@@ -8,7 +8,7 @@ import time
 
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS, run, verify_report
-from mathos.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from mathos.research.pnp_recursive_frontier import family as hub_family
 from mathos.research.pnp_triple_parity import signed_family
 from mathos.research.pnp_algebra_frontier import xor_block
