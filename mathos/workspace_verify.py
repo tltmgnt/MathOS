@@ -198,6 +198,7 @@ def verify(payload):
                         expected = tuple(scale(p,k if rule=="multiply" else ONE/k) for p in before)
                 after = equation(step["equation"])
                 if after != expected:
+                    row["evidence"] = {"before":normalized(before),"expected":normalized(expected),"actual":normalized(after)}
                     raise ArithmeticError("Declared operation does not produce both displayed sides")
                 if solution_set(after) != solution:
                     raise ArithmeticError("Solution set changed")
@@ -216,7 +217,7 @@ def verify(payload):
         (solution["kind"]=="unique" and before[0]==(ONE,ZERO) and before[1][0]==ZERO))
     result = {"schema":"remetheon.affine-proof/1","steps":rows,"first_unverified_step":failed,
               "status":"verified-complete" if complete else "verified-incomplete" if failed is None else rows[failed-1]["status"],
-              "scope":"Declared reversible affine transformations over exact rationals; not general proof certification"}
+              "scope":"Declared reversible affine transformations over exact rationals; completion uses normalized sides; not general proof certification"}
     # Do not reveal the answer after an incomplete or invalid learner attempt.
     if complete:
         result["solution_set"] = solution
