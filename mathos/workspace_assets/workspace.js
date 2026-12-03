@@ -53,8 +53,12 @@ byId("clear").addEventListener("click",()=>{
  generation++;if(controller)controller.abort();controller=null;
  history.length=0;showHistory();byId("problem").value="";previewNotation();
  byId("result").textContent="No result yet.";byId("status").textContent="Workspace cleared.";
- byId("solve").disabled=false;byId("problem").focus();
+ byId("solve").disabled=false;if(!document.hidden)byId("problem").focus();
+ byId("privacy-status").textContent="Workspace data cleared. Already submitted processing may finish.";
 });
+byId("privacy-clear").addEventListener("click",()=>byId("clear").click());
+window.addEventListener("pagehide",()=>byId("clear").click());
+window.addEventListener("pageshow",event=>{if(event.persisted)byId("clear").click();});
 byId("solve-form").addEventListener("submit",async event=>{
  event.preventDefault();
  const problem=byId("problem").value.trim();
@@ -62,6 +66,7 @@ byId("solve-form").addEventListener("submit",async event=>{
  if(!MathNotation.solverSupported(problem)){
   byId("status").textContent="Unable to solve.";byId("result").textContent="Unsupported problem — notation preview is not a verified solution.";return;
  }
+ if(controller)controller.abort();
  const current=++generation;controller=new AbortController();
  byId("solve").disabled=true;byId("status").textContent="Solving…";
  byId("result").textContent="Waiting for local solver.";
