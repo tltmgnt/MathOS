@@ -455,7 +455,7 @@ class DynamicResolutionTests(unittest.TestCase):
         self.assertEqual(audit.dynamic.reviewed_intent(path, blob, 35), "unreviewed")
 
     def test_source_pinned_review_ledger(self):
-        """Cross-check all source candidates against the independent review."""
+        """Replay the historical ledger plus the reviewed canonical migration delta."""
         import re
         from collections import Counter
 
@@ -478,6 +478,31 @@ class DynamicResolutionTests(unittest.TestCase):
                 expected[(path, int(number))] = (
                     labels[label], sorted({prefix + "." + n for n in re.findall(r"\x60([^\x60]+)\x60", names)}))
         self.assertEqual(len(expected), 84)
+        # The original ledger is historical evidence, not a mutable expectation.
+        # Apply exactly the reviewed cross-consumer migration, retaining all
+        # bridge identity and legacy-only sites at their original destinations.
+        namespace_path = "tests/test_remetheon_research_namespace.py"
+        migrated = {509,510,533,555,556,557,611,616,669,670,776,805,1009,1053,1098,1101}
+        loop_sites = {533,611,616}
+        self.assertEqual({key for key, (label, _) in expected.items()
+                          if label == "bridged-consumer-test"},
+                         {(namespace_path, n) for n in migrated})
+        literals = {}
+        for line in sorted(migrated):
+            key = namespace_path, line
+            label, targets = expected[key]
+            self.assertEqual(label, "bridged-consumer-test")
+            self.assertTrue(all(t.startswith(audit.LEGACY + ".") for t in targets))
+            canonical = ["remetheon.research." + t[len(audit.LEGACY) + 1:]
+                         for t in targets]
+            if line in loop_sites:
+                expected[key] = "canonical-consumer-test", canonical
+            else:
+                self.assertEqual(len(canonical), 1)
+                literals[line] = canonical[0]
+                del expected[key]
+        self.assertEqual(len(literals), 13)
+        self.assertEqual(len(expected), 71)
         paths = set(audit.bm.git(audit.ROOT, "ls-files", "-z").decode().split("\0")[:-1])
         actual = {}
         for path, (blob, _) in audit.dynamic.REVIEWED.items():
@@ -487,6 +512,24 @@ class DynamicResolutionTests(unittest.TestCase):
             self.assertEqual(current, blob, path)
             tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"), filename=path)
             raw = audit.scan_python(tree, path, audit.bm.RESEARCH_BRIDGES)
+            if path == namespace_path:
+                # Canonical literal imports leave the unresolved signal set.
+                # Verify the actual call expressions independently of the resolver.
+                for line, module in literals.items():
+                    calls = [node for node in ast.walk(tree)
+                             if isinstance(node, ast.Call) and node.lineno == line
+                             and isinstance(node.func, ast.Attribute)
+                             and node.func.attr == "import_module"
+                             and isinstance(node.func.value, ast.Name)
+                             and node.func.value.id == "importlib"]
+                    self.assertEqual(len(calls), 1, line)
+                    self.assertEqual(len(calls[0].args), 1, line)
+                    self.assertFalse(calls[0].keywords, line)
+                    self.assertIsInstance(calls[0].args[0], ast.Constant)
+                    self.assertEqual(calls[0].args[0].value, module, line)
+                    self.assertIn(module.replace(".", "/") + ".py", paths)
+                    self.assertFalse(any(n == line and kind in audit.dynamic.SIGNALS
+                                         for n, kind, _ in raw), line)
             rows = audit.dynamic.classify(tree, raw, path, current, paths)
             for row in rows:
                 self.assertEqual(row["status"], "source-candidates", row)
@@ -495,7 +538,7 @@ class DynamicResolutionTests(unittest.TestCase):
         self.assertEqual(actual, expected)
         self.assertEqual(Counter(label for label, _ in actual.values()),
                          {"canonical-test": 22, "bridge-identity-test": 44,
-                          "bridged-consumer-test": 16, "legacy-only-test": 1,
+                          "canonical-consumer-test": 3, "legacy-only-test": 1,
                           "canonical-runtime-dispatch": 1})
 
 

@@ -506,8 +506,8 @@ class ResearchNamespaceTests(unittest.TestCase):
         for name in ("build", "verify_library", "query", "verify_query",
                      "strengthen", "verify_strengthening", "budget"):
             self.assertIs(getattr(frontier, name), getattr(engine, name))
-        analogy = importlib.import_module("math" + "os.research.pnp_analogy")
-        semantic = importlib.import_module("math" + "os.research.pnp_semantic_implication")
+        analogy = importlib.import_module("remetheon.research.pnp_analogy")
+        semantic = importlib.import_module("remetheon.research.pnp_semantic_implication")
         self.assertIs(analogy.verify_strengthening, engine.verify_strengthening)
         self.assertIs(semantic.budget, engine.budget)
 
@@ -530,7 +530,7 @@ class ResearchNamespaceTests(unittest.TestCase):
         for name in ("query_strengthened", "verify_query_strengthened", "find_strengthening"):
             self.assertIs(getattr(frontier, name), getattr(engine, name))
         for name in ("pnp_semantic_implication", "pnp_guided_inference", "pnp_semantic_frontier"):
-            consumer = importlib.import_module("math" + "os.research." + name)
+            consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.query_strengthened, engine.query_strengthened)
             self.assertIs(consumer.verify_query_strengthened, engine.verify_query_strengthened)
 
@@ -552,9 +552,9 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(frontier.audit_v17, analogy_frontier.audit)
         for name in ("transfer", "verify_transfer"):
             self.assertIs(getattr(frontier, name), getattr(engine, name))
-        guarded = importlib.import_module("math" + "os.research.pnp_guarded_paths")
-        guided = importlib.import_module("math" + "os.research.pnp_guided_inference")
-        guided_frontier = importlib.import_module("math" + "os.research.pnp_guided_frontier")
+        guarded = importlib.import_module("remetheon.research.pnp_guarded_paths")
+        guided = importlib.import_module("remetheon.research.pnp_guided_inference")
+        guided_frontier = importlib.import_module("remetheon.research.pnp_guided_frontier")
         self.assertIs(guarded.closure, engine.closure)
         self.assertIs(guarded.replay_closure, engine.replay_closure)
         self.assertIs(guided._base, engine._base)
@@ -608,12 +608,12 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(engine.SCHEMA, "mathos-pnp-guarded-paths/1")
         self.assertEqual(engine.GUARD_CAP, 64)
         for name in ("pnp_guarded_library_portfolio", "pnp_budget_scheduler"):
-            consumer = importlib.import_module("math" + "os.research." + name)
+            consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.guarded_prefix, engine.guarded_prefix)
             self.assertIs(consumer.verify_prefix, engine.verify_prefix)
         for name in ("pnp_learned_gate_frontier", "pnp_budget_scheduler_frontier",
                      "pnp_guarded_library_portfolio_frontier"):
-            consumer = importlib.import_module("math" + "os.research." + name)
+            consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.guarded, engine.solve)
             self.assertIs(consumer.verify_guarded, engine.verify_recipe)
             self.assertIs(consumer.previous_splits, frontier.splits)
@@ -666,8 +666,8 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(frontier.POLICIES, engine.POLICIES)
         self.assertEqual(engine.SCHEMA, "mathos-pnp-budget-scheduler/1")
         self.assertEqual(engine.POLICIES, ("raw_first", "augmented_first", "adaptive"))
-        gate = importlib.import_module("math" + "os.research.pnp_learned_gate")
-        gate_frontier = importlib.import_module("math" + "os.research.pnp_learned_gate_frontier")
+        gate = importlib.import_module("remetheon.research.pnp_learned_gate")
+        gate_frontier = importlib.import_module("remetheon.research.pnp_learned_gate_frontier")
         self.assertIs(gate.gate_bucket, engine.gate_bucket)
         self.assertIs(gate_frontier.solve, engine.solve)
         self.assertIs(gate_frontier.verify_schedule, engine.verify)
@@ -773,7 +773,7 @@ class ResearchNamespaceTests(unittest.TestCase):
                      "pnp_budget_scheduler_frontier", "pnp_guarded_library_portfolio_frontier"):
             consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.compact, engine.compact)
-        orbit = importlib.import_module("math" + "os.research.pnp_library_orbit_split")
+        orbit = importlib.import_module("remetheon.research.pnp_library_orbit_split")
         for name in ("canonical", "signature", "witness", "verify_equivalence"):
             self.assertIs(getattr(orbit, name), getattr(engine, name))
 
@@ -802,7 +802,7 @@ class ResearchNamespaceTests(unittest.TestCase):
             consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.Registry, engine.Registry)
             self.assertIs(consumer.select, engine.select)
-        failure = importlib.import_module("math" + "os.research.pnp_library_failure_cones_frontier")
+        failure = importlib.import_module("remetheon.research.pnp_library_failure_cones_frontier")
         self.assertIs(failure.audit_prior, frontier.audit)
         self.assertIs(failure.snapshots, frontier.snapshots)
 
@@ -1006,7 +1006,7 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(frontier.STEPS, 4_000_000)
         self.assertEqual(frontier.ARMS, ("exact", "subsumption", "paths"))
         guarded = importlib.import_module("remetheon.research.pnp_guarded_paths")
-        composite = importlib.import_module("math" + "os.research.pnp_composite_paths")
+        composite = importlib.import_module("remetheon.research.pnp_composite_paths")
         for consumer in (guarded, composite):
             self.assertIs(consumer.paths, engine.propose)
             self.assertIs(consumer.verify_paths, engine.verify_paths)
@@ -1050,7 +1050,7 @@ class ResearchNamespaceTests(unittest.TestCase):
                      "pnp_guarded_library_portfolio_frontier"):
             consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.prior_horn, frontier.fresh)
-        portfolio = importlib.import_module("math" + "os.research.pnp_schema_portfolio_frontier")
+        portfolio = importlib.import_module("remetheon.research.pnp_schema_portfolio_frontier")
         self.assertIs(portfolio.prior_horn, frontier.fresh)
 
     def test_composite_paths_canonical_identity(self):
@@ -1095,10 +1095,10 @@ class ResearchNamespaceTests(unittest.TestCase):
                      "pnp_guarded_library_portfolio_frontier"):
             consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.composite_controls, frontier.controls)
-        portfolio = importlib.import_module("math" + "os.research.pnp_schema_portfolio")
+        portfolio = importlib.import_module("remetheon.research.pnp_schema_portfolio")
         self.assertIs(portfolio.composite, engine.propose)
         self.assertIs(portfolio.verify_recipe, engine.verify_recipe)
-        portfolio_frontier = importlib.import_module("math" + "os.research.pnp_schema_portfolio_frontier")
+        portfolio_frontier = importlib.import_module("remetheon.research.pnp_schema_portfolio_frontier")
         self.assertIs(portfolio_frontier.prior_splits, frontier.splits)
 
     def test_schema_portfolio_canonical_identity(self):

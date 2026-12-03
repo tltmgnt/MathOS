@@ -21,11 +21,11 @@ MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*\Z
 # A different source blob invalidates the intent annotation even at the same line.
 REVIEWED = {
     "tests/test_remetheon_research_namespace.py": (
-        "f4a57e5ab5cb39dff50e5a4404cd457a7e614512",
+        "4844c82c23e86f34553905f3a029d6a27563134d",
         {
             "canonical-test": (26,31,36,44,112,150,352,364,378,399,750,774,802,919,983,1015,1051,1085,1096,1146),
             "bridge-identity-test": (187,206,214,222,230,238,246,254,265,276,290,304,318,334,365,382,408,429,455,474,496,519,542,570,597,627,652,683,708,732,760,785,814,839,871,897,927,951,991,1024,1061,1109),
-            "bridged-consumer-test": (509,510,533,555,556,557,611,616,669,670,776,805,1009,1053,1098,1101),
+            "canonical-consumer-test": (533,611,616),
             "legacy-only-test": (588,),
         },
     ),
