@@ -17,8 +17,8 @@ from . import pnp_external_satlib_reference as refs
 from . import pnp_indexed_rup as indexed
 from . import pnp_bucket_cdcl as optimized
 from . import pnp_bucket_cdcl_portfolio as candidate
-from . import pnp_indexed_rup_portfolio as baseline
-from .pnp_indexed_rup_external import manifest as old_manifest
+from remetheon.research import pnp_indexed_rup_portfolio as baseline
+from remetheon.research.pnp_indexed_rup_external import manifest as old_manifest
 from .pnp_adaptive_frontier import certificate_bytes
 from .pnp_failure_synthesis import audit as audit_v13
 from .pnp_evidence_benchmark import digest

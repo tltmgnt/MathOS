@@ -7,23 +7,23 @@ import subprocess
 import sys
 import time
 
-from . import pnp_external_satlib as corpus
-from . import pnp_adaptive_decision as v16
-from . import pnp_conflict_learning as cdcl
-from . import pnp_affine_projected_portfolio as projected
-from . import pnp_native_xor_portfolio as native
-from . import pnp_incremental_xor_state as incremental
-from . import pnp_external_satlib_reference as refs
-from . import pnp_indexed_rup as indexed
-from . import pnp_indexed_rup_portfolio as candidate
+from mathos.research import pnp_external_satlib as corpus
+from mathos.research import pnp_adaptive_decision as v16
+from mathos.research import pnp_conflict_learning as cdcl
+from mathos.research import pnp_affine_projected_portfolio as projected
+from mathos.research import pnp_native_xor_portfolio as native
+from mathos.research import pnp_incremental_xor_state as incremental
+from mathos.research import pnp_external_satlib_reference as refs
+from mathos.research import pnp_indexed_rup as indexed
+from remetheon.research import pnp_indexed_rup_portfolio as candidate
 from remetheon.research import pnp_coloring_portfolio as baseline
 from remetheon.research.pnp_coloring_external import manifest as old_manifest
-from .pnp_adaptive_frontier import certificate_bytes
-from .pnp_failure_synthesis import audit as audit_v13
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_outcome_engine import checkpoint
-from .pnp_structural_kernel import Budget, Exhausted
+from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_outcome_engine import checkpoint
+from mathos.research.pnp_structural_kernel import Budget, Exhausted
 
 SCHEMA="mathos-pnp-indexed-rup-external/1"
 ARMS=("baseline","cdcl","indexed_full","candidate","glucose4")
@@ -34,7 +34,7 @@ MAX_REPORT_BYTES=128_000_000
 
 def manifest():
     m=old_manifest()
-    extra=json.loads(Path(__file__).with_name("pnp_indexed_rup_heldout.json").read_text(encoding="utf-8"))
+    extra=json.loads(Path(corpus.__file__).with_name("pnp_indexed_rup_heldout.json").read_text(encoding="utf-8"))
     return dict(m,cases=m["cases"]+extra,indexed_selection="next eight uuf50 blob IDs after original eight")
 
 
@@ -82,7 +82,7 @@ def measure(n,f,arm,policy,plan):
     start=time.perf_counter_ns()
     try:
         proc=subprocess.run([sys.executable,"-m",__name__ if __name__!="__main__" else
-                             "mathos.research.pnp_indexed_rup_external","--worker"],
+                             "remetheon.research.pnp_indexed_rup_external","--worker"],
                             input=data,text=True,capture_output=True,timeout=SECONDS)
     except subprocess.TimeoutExpired:
         return {"status":"wall_timeout","decision":"unknown","claimed":"unknown",

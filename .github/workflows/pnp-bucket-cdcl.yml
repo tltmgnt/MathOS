@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'remetheon/research/pnp_coloring*'
+      - 'remetheon/research/pnp_indexed_rup*'
       - 'mathos/research/pnp_bucket_cdcl*'
       - 'tests/test_pnp_bucket_cdcl.py'
       - '.github/workflows/pnp-bucket-cdcl.yml'

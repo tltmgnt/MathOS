@@ -142,7 +142,7 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(failures, [], "Unmigrated standalone module references")
 
     def test_relocated_pnp_research_batch(self):
-        names = ("pnp_color_domain","pnp_color_domain_external","pnp_color_domain_internal","pnp_color_domain_portfolio","pnp_coloring_external","pnp_coloring_internal","pnp_coloring_portfolio","pnp_coloring_repair","pnp_domain_first_controls","pnp_domain_first_external","pnp_domain_first_internal","pnp_domain_first_portfolio","pnp_focused_sat","pnp_focused_sat_controls","pnp_focused_sat_external","pnp_focused_sat_internal","pnp_focused_sat_portfolio")
+        names = ("pnp_color_domain","pnp_color_domain_external","pnp_color_domain_internal","pnp_color_domain_portfolio","pnp_coloring_external","pnp_coloring_internal","pnp_coloring_portfolio","pnp_coloring_repair","pnp_domain_first_controls","pnp_domain_first_external","pnp_domain_first_internal","pnp_domain_first_portfolio","pnp_focused_sat","pnp_focused_sat_controls","pnp_focused_sat_external","pnp_focused_sat_internal","pnp_focused_sat_portfolio", "pnp_indexed_rup_internal", "pnp_indexed_rup_external", "pnp_indexed_rup_portfolio")
         old = "math" + "os"
         for name in names:
             with self.subTest(name=name):

@@ -4,12 +4,12 @@ import random
 import unittest
 from itertools import product
 from mathos.research import pnp_indexed_rup as indexed
-from mathos.research import pnp_indexed_rup_portfolio as portfolio
+from remetheon.research import pnp_indexed_rup_portfolio as portfolio
 from mathos.research import pnp_conflict_learning as cdcl
 from mathos.research.pnp_proof_library import rup
 from mathos.research.pnp_structural_kernel import Budget, Exhausted
 from mathos.research.pnp_conflict_frontier import bitset20
-from mathos.research.pnp_indexed_rup_external import manifest
+from remetheon.research.pnp_indexed_rup_external import manifest
 
 
 def budget():
