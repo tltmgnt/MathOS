@@ -2,14 +2,14 @@ name: Interface TGA
 on:
   pull_request:
     paths:
-      - 'mathos/research/interface_gaps.py'
+      - 'remetheon/research/interface_gaps.py'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_interface_gaps.py'
       - '.github/workflows/interface-gaps.yml'
   push:
     branches: [main]
     paths:
-      - 'mathos/research/interface_gaps.py'
+      - 'remetheon/research/interface_gaps.py'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_interface_gaps.py'
       - '.github/workflows/interface-gaps.yml'
@@ -25,5 +25,5 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p test_interface_gaps.py -v
       - run: |
-          python -m mathos.research.interface_gaps > interface-report.json
-          python -m mathos.research.interface_gaps --verify interface-report.json
+          python -m remetheon.research.interface_gaps > interface-report.json
+          python -m remetheon.research.interface_gaps --verify interface-report.json

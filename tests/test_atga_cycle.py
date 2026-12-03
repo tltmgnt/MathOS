@@ -6,10 +6,10 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_cycle as cycle
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_cycle as cycle
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
 
 PATH = "mathos/web.py"
 

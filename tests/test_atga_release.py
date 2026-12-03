@@ -1,13 +1,13 @@
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_release as rel
-from mathos.research import atga_benchmark as bench
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import interface_gaps as gaps
-from mathos.research import atga_installed_browser as installed
-from mathos.research import atga_native_browser as native
+from remetheon.research import atga_release as rel
+from remetheon.research import atga_benchmark as bench
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import interface_gaps as gaps
+from remetheon.research import atga_installed_browser as installed
+from remetheon.research import atga_native_browser as native
 
 
 def browser_report():

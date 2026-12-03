@@ -9,13 +9,13 @@ import json
 from pathlib import Path
 import subprocess
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_cycle as cycle
-from mathos.research import atga_execute as ex
-from mathos.research import atga_feature_execute as fx
-from mathos.research import atga_model_candidates as mc
-from mathos.research import atga_repair as planner
-from mathos.research import atga_synthesis as syn
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_cycle as cycle
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_feature_execute as fx
+from remetheon.research import atga_model_candidates as mc
+from remetheon.research import atga_repair as planner
+from remetheon.research import atga_synthesis as syn
 
 
 def passing(results):

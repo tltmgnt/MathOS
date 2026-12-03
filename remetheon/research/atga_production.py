@@ -12,10 +12,10 @@ import re
 import subprocess
 import tempfile
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_execute as ex
-from mathos.research import atga_release as rel
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_release as rel
+from remetheon.research import atga_repair as planner
 
 DOMAIN = b"mathos.atga-production-review/1\0"
 ROLES = tuple(sorted(rel.EXTERNAL))

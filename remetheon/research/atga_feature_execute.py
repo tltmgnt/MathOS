@@ -10,11 +10,11 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_cycle as cycle
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import atga_synthesis as syn
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_cycle as cycle
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import atga_synthesis as syn
 
 DEPENDENCIES = ("mathos/__init__.py", "mathos/core.py", "mathos/agents.py",
                 "mathos/ai_engine.py", "mathos/math_engine.py", syn.WEB)

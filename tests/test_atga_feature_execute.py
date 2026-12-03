@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_feature_execute as feature
-from mathos.research import atga_execute as ex
-from mathos.research import atga_synthesis as syn
+from remetheon.research import atga_feature_execute as feature
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_synthesis as syn
 
 SOURCE = Path(__file__).resolve().parents[1]
 

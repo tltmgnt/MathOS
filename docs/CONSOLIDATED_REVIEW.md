@@ -117,3 +117,7 @@ strings and proof records have not been deliberately rewritten. Namespace
 regression checks cover imports and tracked-source references. Full runtime
 validation and the remaining research package migration are still required.
 No merge or release authorization. HOLD.
+
+### ATGA-R namespace migration
+
+The 20 ATGA-R/interface-gap files, including static assets and the historical pre-feature workspace templates, now reside in `remetheon/research`. The corresponding tests, installed-workspace browser harness, workflow filters and module commands use the canonical namespace. Historical baseline source paths and serialized evidence schemas remain unchanged. The broader research package is still partially migrated; fresh validation and independent acceptance remain required. Release HOLD.

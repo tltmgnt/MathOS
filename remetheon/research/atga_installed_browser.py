@@ -1,7 +1,7 @@
 """Installed workspace browser observations, distinct from historical synthesis."""
-from mathos.research import atga_execute as ex
-from mathos.research import atga_native_browser as native
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_native_browser as native
+from remetheon.research import atga_repair as planner
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
          "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation",

@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
 
 PROBE = {"backend": "bubblewrap-required", "probe_passed": True,
          "probe_status": "passed", "execution_authorized": False}

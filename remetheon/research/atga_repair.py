@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from mathos.research import interface_gaps as gaps
+from remetheon.research import interface_gaps as gaps
 from remetheon.proof_analysis.tga_level6 import digest
 
 TRU_COMMIT = "65d04ec12495374a79572614496fec4020a3a27e"

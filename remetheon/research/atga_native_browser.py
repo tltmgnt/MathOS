@@ -16,10 +16,10 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_execute as ex
-from mathos.research import atga_feature_execute as fx
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_feature_execute as fx
+from remetheon.research import atga_repair as planner
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
          "page-history-isolation", "clear-inflight", "interaction-timing")

@@ -41,6 +41,8 @@ Additional dependency instructions are maintained in the [native workspace guide
 
 ## ATGA-R and Topological Gap Analysis
 
+The repair and release-assurance modules now live under `remetheon.research`; the planner entry point is `python -m remetheon.research.atga_repair`. See the repair guide for pinned upstream checkout and review requirements.
+
 The [ATGA-R repair architecture](docs/ATGA_REPAIR.md) connects dependency-gap discovery, cost-aware planning, multi-model advisory, deterministic candidate synthesis, isolated validation, recursive review-bound remediation and signed release evidence. It integrates [TopoRepair-Universal](https://github.com/tltmgnt/TopoRepair-Universal) at a reviewed pinned revision.
 
 Historical pre-feature candidate checks and installed-workspace observations are separate. Matching evidence hashes do not prove provenance; even a complete review set only makes a release eligible for human decision. See the [security assurance protocol](docs/ATGA_SECURITY_ASSURANCE.md).

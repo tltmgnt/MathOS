@@ -11,12 +11,12 @@ from pathlib import Path
 import re
 import subprocess
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_advisory as advisory
-from mathos.research import atga_execute as ex
-from mathos.research import atga_feature_execute as fx
-from mathos.research import atga_repair as planner
-from mathos.research import atga_synthesis as syn
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_advisory as advisory
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_feature_execute as fx
+from remetheon.research import atga_repair as planner
+from remetheon.research import atga_synthesis as syn
 
 ASSETS = ("mathos/workspace_assets/index.html", "mathos/workspace_assets/workspace.js")
 MAX_ASSET = 64 * 1024

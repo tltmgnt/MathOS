@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'mathos/research/atga_*'
-      - 'mathos/research/feature_templates/**'
+      - 'remetheon/research/atga_*'
+      - 'remetheon/research/feature_templates/**'
       - 'mathos/web.py'
       - 'mathos/core.py'
       - 'remetheon/core.py'
@@ -15,7 +15,7 @@ on:
       - 'remetheon/web.py'
       - 'mathos/agents.py'
       - 'mathos/math_engine.py'
-      - 'mathos/research/interface_gaps.py'
+      - 'remetheon/research/interface_gaps.py'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_atga_*'
       - 'tests/test_interface_gaps.py'
@@ -26,8 +26,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mathos/research/atga_*'
-      - 'mathos/research/feature_templates/**'
+      - 'remetheon/research/atga_*'
+      - 'remetheon/research/feature_templates/**'
       - 'mathos/web.py'
       - 'mathos/core.py'
       - 'remetheon/core.py'
@@ -38,7 +38,7 @@ on:
       - 'remetheon/web.py'
       - 'mathos/agents.py'
       - 'mathos/math_engine.py'
-      - 'mathos/research/interface_gaps.py'
+      - 'remetheon/research/interface_gaps.py'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_atga_*'
       - 'tests/test_interface_gaps.py'
@@ -79,7 +79,7 @@ jobs:
         run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_production.py -v
       - name: Required benchmark
         working-directory: subject
-        run: /usr/bin/python3 -m mathos.research.atga_benchmark ../reviewed-tru --allow-synthetic-benchmark --output ../atga-benchmark.json
+        run: /usr/bin/python3 -m remetheon.research.atga_benchmark ../reviewed-tru --allow-synthetic-benchmark --output ../atga-benchmark.json
       - if: always()
         run: |
           if test -f atga-benchmark.json; then
@@ -121,7 +121,7 @@ jobs:
           temp=$(mktemp -d)
           git worktree add --detach "$temp/subject" 70ed2945a47a79d0eb441f801058d867db210553
           trap 'git worktree remove --force "$temp/subject"; rm -rf "$temp"' EXIT
-          python -m mathos.research.atga_native_browser ../reviewed-tru "$temp/subject" --allow-reviewed-browser-run --output ../atga-historical-browser.json
+          python -m remetheon.research.atga_native_browser ../reviewed-tru "$temp/subject" --allow-reviewed-browser-run --output ../atga-historical-browser.json
       - name: Native workspace browser benchmark
         working-directory: subject
         run: PYTHONPATH=. python tests/workspace_browser_checks.py --output ../atga-native-browser.json

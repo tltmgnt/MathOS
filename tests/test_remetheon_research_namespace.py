@@ -31,6 +31,14 @@ class ResearchNamespaceTests(unittest.TestCase):
             mod = importlib.import_module("remetheon.proof_analysis." + name)
             self.assertEqual(mod.__package__, "remetheon.proof_analysis")
 
+    def test_canonical_atga_imports(self):
+        for name in ("atga_repair", "atga_execute", "atga_release", "interface_gaps"):
+            mod = importlib.import_module("remetheon.research." + name)
+            self.assertEqual(mod.__package__, "remetheon.research")
+        old = ROOT / ("math" + "os") / "research"
+        self.assertFalse(list(old.glob("atga_*")))
+        self.assertFalse((old / "interface_gaps.py").exists())
+
     def test_canonical_memory_imports(self):
         for name in ("store", "registry", "theorem_memory", "research_cli"):
             mod = importlib.import_module("remetheon.memory." + name)

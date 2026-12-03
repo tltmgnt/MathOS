@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_production as prod
-from mathos.research import atga_execute as ex
+from remetheon.research import atga_production as prod
+from remetheon.research import atga_execute as ex
 
 SUBJECT = {"commit": "a" * 40, "tree": "b" * 40}
 AUDIT = "c" * 64

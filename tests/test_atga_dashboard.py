@@ -8,10 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.research import atga_dashboard as dash
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import interface_gaps as gaps
+from remetheon.research import atga_dashboard as dash
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import interface_gaps as gaps
 
 
 def packet(body):

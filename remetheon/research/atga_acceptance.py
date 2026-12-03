@@ -14,9 +14,9 @@ import subprocess
 
 from remetheon.proof_analysis.gap_analysis import Claim
 from remetheon.proof_analysis.tga_level6 import report, replay
-from mathos.research import atga_repair as planner
-from mathos.research import atga_execute as ex
-from mathos.research import interface_gaps as gaps
+from remetheon.research import atga_repair as planner
+from remetheon.research import atga_execute as ex
+from remetheon.research import interface_gaps as gaps
 
 DOMAIN = b"mathos.atga-acceptance/1\0"
 ROLES = ("technical", "independent")

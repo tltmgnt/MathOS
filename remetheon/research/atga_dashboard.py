@@ -9,9 +9,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from mathos.research import interface_gaps as gaps
-from mathos.research import atga_repair as planner
-from mathos.research import atga_execute as ex
+from remetheon.research import interface_gaps as gaps
+from remetheon.research import atga_repair as planner
+from remetheon.research import atga_execute as ex
 
 MAX_REPORT = 16 * 1024 * 1024
 MAX_ROUNDS = 20

@@ -13,9 +13,9 @@ import subprocess
 import sys
 import tempfile
 
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import interface_gaps as gaps
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import interface_gaps as gaps
 
 PINS = {"toporepair.py": planner.TRU_BLOB,
         "collaboration.py": "7deaf1eb302f164b5d9924d8b81feb4aa724af05",

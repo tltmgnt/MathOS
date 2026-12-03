@@ -10,8 +10,8 @@ import unittest
 from http.client import HTTPConnection
 from unittest.mock import patch
 
-from mathos.research import atga_synthesis as syn
-from mathos.research import atga_execute as ex
+from remetheon.research import atga_synthesis as syn
+from remetheon.research import atga_execute as ex
 
 
 class SynthesisTests(unittest.TestCase):

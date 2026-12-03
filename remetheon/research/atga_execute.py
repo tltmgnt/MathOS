@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_repair as planner
 
 PINS = {"toporepair.py": planner.TRU_BLOB,
         "repair.py": "ef303f8df32fa09c05b21ac4c03dc5ef70c8a31e",

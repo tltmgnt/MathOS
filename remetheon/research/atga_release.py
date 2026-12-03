@@ -10,13 +10,13 @@ from pathlib import Path
 import re
 import ssl
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_advisory as adv
-from mathos.research import atga_benchmark as bench
-from mathos.research import atga_installed_browser as installed
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import interface_gaps as gaps
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_advisory as adv
+from remetheon.research import atga_benchmark as bench
+from remetheon.research import atga_installed_browser as installed
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import interface_gaps as gaps
 
 REPO = "tltmgnt/REMETHEON-AI"
 WORKFLOWS = {

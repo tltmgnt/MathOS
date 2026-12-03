@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from mathos.research import interface_gaps as gaps
+from remetheon.research import interface_gaps as gaps
 from remetheon.proof_analysis.tga_level6 import digest
 
 

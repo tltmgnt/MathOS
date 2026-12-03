@@ -70,7 +70,8 @@
       "remetheon.millennium_omega",
       "remetheonx",
       "remetheon.proof_analysis",
-      "remetheon.memory"
+      "remetheon.memory",
+      "remetheon.research (ATGA-R and interface gaps only)"
     ],
     "migrated_standalone_modules": [
       "remetheon.efo",

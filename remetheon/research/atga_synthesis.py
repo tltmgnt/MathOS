@@ -8,9 +8,9 @@ import difflib
 import json
 from pathlib import Path
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
 
 TEMPLATES = Path(__file__).with_name("feature_templates")
 FILES = {

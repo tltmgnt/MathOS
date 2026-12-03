@@ -4,8 +4,8 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_advisory as adv
-from mathos.research import atga_execute as ex
+from remetheon.research import atga_advisory as adv
+from remetheon.research import atga_execute as ex
 
 
 def chat(action):

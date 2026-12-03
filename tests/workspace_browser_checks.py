@@ -15,8 +15,8 @@ import time
 from urllib.parse import urlsplit
 
 from remetheon.workspace import LocalServer, WorkspaceHandler
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_installed_browser as installed
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_installed_browser as installed
 
 CASES = installed.CASES
 TRIALS = 12
