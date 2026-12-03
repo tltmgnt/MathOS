@@ -68,3 +68,17 @@ Source inspection of the external probe confirms a pinned historical corpus revi
 - No general SAT completeness, polynomial-time result, P=NP result, solver promotion, alias retirement, merge or deployment is authorized.
 
 Production release: HOLD.
+
+
+## Supplemental evidence — same reviewed subject
+
+The matching and budgeted workflows subsequently completed successfully (budgeted formal job also passed). Both evidence logs confirm checkout of the same merge commit and the archived SHA-256 values.
+
+| Reviewed-subject archive | ZIP SHA-256 | Inner files checked |
+| --- | --- | ---: |
+| [15745192649 — matching](https://github.com/tltmgnt/REMETHEON-AI/actions/runs/47141643614/artifacts/15745192649) | `8750cd630965af6a9f214c0ef82ac4e87d30e8db401509a0a07ea1fe997c549d` | 7 |
+| [15743113095 — budgeted](https://github.com/tltmgnt/REMETHEON-AI/actions/runs/47141643550/artifacts/15743113095) | `a2379c8868b8645c1c47ad8c6ade112c3cc67d72d9b68af011d399977ff8e904` | 7 |
+
+Recomputed both ZIP digests and all 14 manifest-member hashes; recomputed all upstream links, final case manifests and library hashes using canonical JSON. Both audits report positive_claims_replayed. In both complete JSON comparisons against the corresponding comparison-subject archives, audit and self-test files were byte-identical and all remaining differences were confined to observed timing, RSS or recomputed upstream digest-link fields. Each matching-first arm decided 24/24 (12 SAT, 12 UNSAT); each V18 comparator decided 14/24 (7 SAT, 7 UNSAT, 10 unknown). Budgeted reported work remains 223,458 candidate versus 1,124,302 comparator; the protocol explicitly states counter units are not CPU-equivalent.
+
+Cumulative verification for this assessment: nine ZIPs, eight mathematical evidence archives, 72 inner-file hashes, four paired repeatability comparisons. The frozen external evaluation and actual canonical-versus-compatibility paired experiment are still outstanding. Production release remains HOLD.
