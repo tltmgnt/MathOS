@@ -287,3 +287,40 @@ one browser scenario. The five progression tests passed using the V8
 smoke adapter. Full native Python, Node and browser validation remains
 unconfirmed. The full repository namespace migration remains pending;
 release HOLD.
+
+## Privacy, security and accessibility hardening
+
+The local API now enforces loopback binding, strict JSON with duplicate
+key, nonfinite value and structural-limit rejection, additional response
+isolation headers, generic errors, and Fetch Metadata validation when
+present. Local mathematics invokes the deterministic agents without
+constructing the external model adapter. OCR strips metadata and feeds
+pixel-only PNG bytes through stdin rather than creating an image file.
+The browser includes a privacy summary, all-panel reset, navigation
+cleanup, keyboard skip link, section navigation, additional focus styles
+and reduced-motion support. These are implemented controls, not a
+security or accessibility certification. See
+[the independent review protocol](WORKSPACE_SECURITY_REVIEW.md).
+
+## Local research evidence inspector
+
+Create a canonical SHA-256 packet from the current affine proof, or
+paste a retained JSON packet for replay. The packet contains original
+equations and steps, the result fingerprint, status and step count.
+Replay validates the envelope and recomputes the result using the
+current bounded affine verifier; rehashed false result claims are
+rejected. Internally consistent invalid proofs remain invalid.
+The packet is portable via explicit copy/paste, not stored by the
+application. It contains learner input, so share it only intentionally.
+There is no filesystem, database or external network access exposed by
+this endpoint. The separate authenticated faculty evidence inspector
+remains independent. Same-engine replay is not authenticated provenance,
+independent theorem checking or release approval.
+
+Four new privacy tests, four evidence tests, one additional native
+HTTP test and two browser scenarios are required. All nine workspace
+JavaScript assets passed V8 syntax checks. Full Python/Node/Chromium
+runs and actual OCR/speech behavior remain unconfirmed. The ten original
+interface categories now have scoped draft implementation or hardening
+work, not ten accepted gates. Repository-wide namespace migration and
+the combined PR #700/#701 integration remain outstanding. Release HOLD.
