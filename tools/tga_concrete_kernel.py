@@ -21,6 +21,7 @@ ROOT = agent.ROOT
 MAX_STEPS = 128
 MAX_CLAUSES = 128
 MAX_VARIABLES = 32
+BATCHES = ("smoke",) + tuple(f"batch-{i:02d}" for i in range(1,9))
 HELPERS = ("all_at", "checked_conflict", "checked_unit")
 EXPECTED_CASES = ("dag-006", "dag-087", "dag-111", "dag-112",
                   "grounded-cycle", "ungrounded-cycle",
@@ -112,22 +113,75 @@ def translate(clauses,n,packet):
     return "\n".join(lines)
 
 
-def cases(results):
-    formulas={(r["case"],r["variant"]):(r["clauses"],len(r["leaves"]))
-              for r in results["encoding"]["cases"]}
+def catalog(results):
+    """Bind every explicit UNSAT packet to its exact campaign formula."""
+    formulas={}
+    for r in results["encoding"]["cases"]:
+        key=(r["case"],r["variant"])
+        require(key not in formulas,"duplicate encoding key")
+        formulas[key]=(r["clauses"],len(r["leaves"]))
+    for r in results["search"]["cases"]:
+        if r["variant"]=="large":
+            key=(r["case"],r["variant"])
+            require(key not in formulas,"duplicate large formula")
+            formulas[key]=(r["clauses"],r["certificate"]["n"])
     rows={}
+    def add(key,cnf,n,packet):
+        require(key not in rows,"duplicate concrete key")
+        search.validate(cnf,n)
+        require(packet["schema"]=="remetheon.tga.explicit-refutation/1"
+                and type(packet["n"]) is int and packet["n"]==n
+                and packet["cnf_sha256"]==c.digest(cnf),"catalog formula binding")
+        require(type(packet["steps"]) is list and 1<=len(packet["steps"])<=search.MAX_EVENTS,
+                "catalog step count")
+        rows[key]=(cnf,n,packet)
     for r in results["refutation"]["prior_refutations"]:
-        if r["case"] not in EXPECTED_CASES or r["variant"]!="original":
-            continue
-        cnf,n=formulas[(r["case"],r["variant"])]
-        require(r["case"] not in rows,"duplicate concrete case")
-        rows[r["case"]]=(cnf,n,r["refutation"])
+        key=(r["case"],r["variant"])
+        cnf,n=formulas[key]
+        add(key,cnf,n,r["refutation"])
     for r in results["refutation"]["stress_cases"]:
-        if r["case"] in ("full-5","pairs-5"):
-            require(r["case"] not in rows,"duplicate stress case")
-            rows[r["case"]]=(r["clauses"],r["n"],r["refutation"])
-    require(set(rows)==set(EXPECTED_CASES),"concrete case coverage")
+        if "refutation" in r:
+            add((r["case"],"stress"),r["clauses"],r["n"],r["refutation"])
+    require(len(rows)==results["refutation"]["refutation_count"]==417,"catalog coverage")
     return rows
+
+
+def partition(rows):
+    """Deterministic nonoverlapping smoke/batch/deferred partition."""
+    smoke=[(name,"stress" if name in ("full-5","pairs-5") else "original")
+           for name in EXPECTED_CASES]
+    eligible=[]
+    deferred=[]
+    records=[]
+    for key,(cnf,n,packet) in sorted(rows.items()):
+        limits=[]
+        if n>MAX_VARIABLES:
+            limits.append("variables")
+        if len(cnf)>MAX_CLAUSES:
+            limits.append("clauses")
+        if len(packet["steps"])>MAX_STEPS:
+            limits.append("steps")
+        (deferred if limits else eligible).append(key)
+        records.append({"case":key[0],"variant":key[1],"n":n,"clauses":len(cnf),
+                        "steps":len(packet["steps"]),"cnf_sha256":c.digest(cnf),
+                        "refutation_sha256":c.digest(packet),"exceeds":limits})
+    require(len(rows)==417 and len(eligible)==407 and len(deferred)==10,
+            "catalog limit partition changed")
+    require(len(smoke)==len(set(smoke))==15 and set(smoke)<=set(eligible),"smoke coverage")
+    remaining=sorted(set(eligible)-set(smoke))
+    require(len(remaining)==392,"batch coverage")
+    batches={"smoke":smoke}
+    batches.update({name:remaining[i*49:(i+1)*49] for i,name in enumerate(BATCHES[1:])})
+    flat=[key for group in batches.values() for key in group]
+    require(len(flat)==len(set(flat))==407 and set(flat)==set(eligible)
+            and set(flat).isdisjoint(deferred),"batch partition overlap")
+    membership={key:name for name,group in batches.items() for key in group}
+    for row in records:
+        row["batch"]=membership.get((row["case"],row["variant"]),"deferred")
+    return batches,{"schema":"remetheon.tga.kernel-batch-plan/1","total":417,
+                    "eligible":407,"deferred":10,"batches":{k:len(v) for k,v in batches.items()},
+                    "limits":{"variables":MAX_VARIABLES,"clauses":MAX_CLAUSES,"steps":MAX_STEPS},
+                    "cases":records}
 
 
 def compile_lean(args,env,timeout=120):
@@ -135,24 +189,24 @@ def compile_lean(args,env,timeout=120):
                           env=env,capture_output=True,text=True,timeout=timeout)
 
 
-def run(output):
-    current=agent.subject()
-    output=output.resolve()
-    require(output.is_relative_to(ROOT/"artifacts"),"output path")
-    output.mkdir(parents=True,exist_ok=False)
+def run_batch(output,current,batch):
     ver=subprocess.run(["lean","--version"],capture_output=True,text=True,timeout=15)
     require(ver.returncode==0 and ver.stdout.startswith("Lean (version 4.14.0"),"Lean version")
     campaign=agent.campaign(current)
     body=campaign["body"]
     require(body["status"]=="AUTOMATED_PROFILE_COMPLETE" and
             campaign["sha256"]==c.digest(body),"source campaign incomplete")
-    rows=cases(body["results"])
+    rows=catalog(body["results"])
+    batches,plan=partition(rows)
+    write(output/"batch-plan.json",plan)
+    selected=batches[batch]
     write(output/"campaign-binding.json",{"subject":current,"campaign_sha256":campaign["sha256"],
           "refutation_task_sha256":c.digest(body["results"]["refutation"]),
           "encoding_task_sha256":c.digest(body["results"]["encoding"])})
     source_paths=[ROOT/"formal/TGACoverageEncoding.lean",ROOT/"formal/TGAConcreteRefutation.lean"]
     sources={p.name:p.read_bytes() for p in source_paths}
     records=[]
+    write(output/"case-progress.json",{"batch":batch,"expected":len(selected),"completed":records})
     with tempfile.TemporaryDirectory(prefix="tga-kernel-") as tmp:
         root=Path(tmp)
         env={**os.environ,"LEAN_PATH":str(root)}
@@ -166,21 +220,23 @@ def run(output):
             require(proc.returncode==0,"Lean helper compilation failed: "+path.name)
         helper_axioms=audit.parse((output/"TGAConcreteRefutation-stdout.txt").read_text(),
                                   "TGAKernel",HELPERS)
-        for idx,name in enumerate(EXPECTED_CASES):
-            cnf,n,packet=rows[name]
+        for idx,key in enumerate(selected):
+            name,variant=key
+            cnf,n,packet=rows[key]
             stem=f"case-{idx:02d}"
             source=translate(cnf,n,packet)
             (output/(stem+".lean")).write_text(source,encoding="utf-8")
-            write(output/(stem+".json"),{"case":name,"clauses":cnf,"n":n,"refutation":packet})
+            write(output/(stem+".json"),{"case":name,"variant":variant,"clauses":cnf,"n":n,"refutation":packet})
             proc=compile_lean([output/(stem+".lean")],env)
             (output/(stem+"-stdout.txt")).write_text(proc.stdout,encoding="utf-8")
             (output/(stem+"-stderr.txt")).write_text(proc.stderr,encoding="utf-8")
             require(proc.returncode==0,"concrete kernel rejection: "+name)
             axioms=audit.parse(proc.stdout,"ConcreteTGA",("certificate_unsat",))
-            records.append({"case":name,"stem":stem,"n":n,"clauses":len(cnf),
+            records.append({"case":name,"variant":variant,"stem":stem,"n":n,"clauses":len(cnf),
                             "steps":len(packet["steps"]),"cnf_sha256":c.digest(cnf),
                             "refutation_sha256":c.digest(packet),
                             "source_sha256":hashlib.sha256(source.encode("utf-8")).hexdigest(),"axioms":axioms})
+            write(output/"case-progress.json",{"batch":batch,"expected":len(selected),"completed":records})
         # Well-formed but false local conflict premise, in a satisfiable formula.
         # The translator deliberately permits it; Lean must reject the proof.
         cnf=[[1]]
@@ -199,17 +255,38 @@ def run(output):
     summary={"schema":"remetheon.tga.concrete-kernel/1","subject":current,
              "lean_version":ver.stdout.strip(),"campaign_sha256":campaign["sha256"],
              "source_sha256":{k:hashlib.sha256(v).hexdigest() for k,v in sources.items()},
-             "helper_axioms":helper_axioms,"cases":records,"case_count":len(records),
+             "helper_axioms":helper_axioms,"batch":batch,"batch_plan_sha256":c.digest(plan),
+             "cases":records,"case_count":len(records),
              "steps_checked":sum(r["steps"] for r in records),"false_premise_rejected":True,
              "scope":"concrete encoded CNF unsatisfiability; not full Python refinement or mathematical theorem proof",
              "python_refinement_verified":False,"perfect_rating_earned":False,"release_disposition":"HOLD"}
     write(output/"summary.json",summary)
-    (output/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n"
-                                        for p in sorted(output.iterdir())),encoding="ascii")
     print(json.dumps({k:v for k,v in summary.items() if k!="cases"},sort_keys=True))
+
+
+def run(output,batch="smoke"):
+    require(batch in BATCHES,"unknown kernel batch")
+    current=agent.subject()
+    output=output.resolve()
+    require(output.is_relative_to(ROOT/"artifacts"),"output path")
+    output.mkdir(parents=True,exist_ok=False)
+    try:
+        run_batch(output,current,batch)
+    except Exception as exc:
+        write(output/"incomplete.json",{"subject":current,"batch":batch,
+              "status":"INCOMPLETE","error_type":type(exc).__name__,
+              "diagnostic":str(exc)[:1000],"perfect_rating_earned":False,
+              "release_disposition":"HOLD"})
+        raise
+    finally:
+        (output/"SHA256SUMS").write_text("".join(
+            hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n"
+            for p in sorted(output.iterdir()) if p.name!="SHA256SUMS"),encoding="ascii")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
-    run(p.parse_args().output)
+    p.add_argument("--batch",choices=BATCHES,default="smoke")
+    args=p.parse_args()
+    run(args.output,args.batch)

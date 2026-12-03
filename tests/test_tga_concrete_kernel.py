@@ -1,10 +1,51 @@
 import copy
 import unittest
+from unittest.mock import patch
+from pathlib import Path
+import tempfile
 from tools import tga_concrete_kernel as k
 from tools import tga_refutation_bridge as r
 
 
 class ConcreteKernelTests(unittest.TestCase):
+    def test_lean_import_precedes_module_doc(self):
+        source=(k.ROOT/"formal/TGAConcreteRefutation.lean").read_text(encoding="utf-8")
+        self.assertEqual(source.splitlines()[0],"import TGACoverageEncoding")
+
+    def test_partition_is_complete_and_disjoint(self):
+        rows={}
+        for name in k.EXPECTED_CASES:
+            key=(name,"stress" if name in ("full-5","pairs-5") else "original")
+            rows[key]=([[]],0,{"steps":[["conflict",0]]})
+        for i in range(392):
+            rows[(f"fixture-{i:03d}","original")]=([[]],0,{"steps":[["conflict",0]]})
+        for i in range(10):
+            rows[(f"large-{i:02d}","large")]=([[]],128,{"steps":[["conflict",0]]})
+        batches,plan=k.partition(rows)
+        self.assertEqual(list(map(len,batches.values())),[15]+[49]*8)
+        self.assertEqual(plan["deferred"],10)
+        self.assertEqual(len({x for b in batches.values() for x in b}),407)
+        self.assertEqual(len(plan["cases"]),417)
+        self.assertEqual(k.partition(dict(reversed(list(rows.items())))),(batches,plan))
+        rows.pop(("large-00","large"))
+        with self.assertRaisesRegex(ValueError,"partition changed"):
+            k.partition(rows)
+
+    def test_failed_run_retains_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with patch.object(k,"ROOT",root), patch.object(k.agent,"subject",return_value={"commit":"fixture"}):
+                output=root/"artifacts"/"failed"
+                def fail(out,current,batch):
+                    (out/"diagnostic.txt").write_text("fixture")
+                    raise ValueError("expected failure")
+                with patch.object(k,"run_batch",side_effect=fail):
+                    with self.assertRaisesRegex(ValueError,"expected failure"):
+                        k.run(output)
+                self.assertTrue((output/"incomplete.json").is_file())
+                self.assertFalse((output/"summary.json").exists())
+                self.assertEqual(len((output/"SHA256SUMS").read_text().splitlines()),2)
+
     def test_exact_branch_order(self):
         cnf=[(1,2),(1,-2),(-1,2),(-1,-2)]
         cert,_=r.search.produce(cnf,2)

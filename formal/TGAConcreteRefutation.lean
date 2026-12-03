@@ -1,8 +1,9 @@
+import TGACoverageEncoding
+
 /-!
 Concrete local-premise adapters for finite refutation certificates.
 Only kernel reduction of decidable propositions is required.
 -/
-import TGACoverageEncoding
 
 namespace TGAKernel
 open TGACoverage
