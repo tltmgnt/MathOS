@@ -1,0 +1,39 @@
+name: TGA dual acceptance Lean kernel (read-only)
+on:
+  pull_request:
+    paths:
+      - 'formal/TGADualAcceptance.lean'
+      - 'tools/tga_dual_formal_audit.py'
+      - 'tests/test_tga_dual_formal_audit.py'
+      - '.github/workflows/tga-dual-formal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_tga_dual_formal_audit.py' -v
+      - name: Install Lean 4.14.0 (existing repository toolchain)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: python -m tools.tga_dual_formal_audit --output artifacts/tga-dual-formal
+      - run: |
+          cd artifacts/tga-dual-formal
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tga-dual-formal
+          path: artifacts/tga-dual-formal/
+          if-no-files-found: warn
