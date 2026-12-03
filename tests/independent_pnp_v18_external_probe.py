@@ -3,8 +3,8 @@ import argparse,hashlib,json,os,resource,signal,statistics,subprocess,sys,time
 from collections import Counter
 from pathlib import Path
 from mathos.research import pnp_external_satlib as corpus
-from mathos.research import pnp_v18_near_hall_portfolio as candidate
-from mathos.research import pnp_v18_general_fallback as previous
+from remetheon.research import pnp_v18_near_hall_portfolio as candidate
+from remetheon.research import pnp_v18_general_fallback as previous
 from remetheon.research import pnp_bucket_cdcl as bucket
 from remetheon.research import pnp_bucket_cdcl_portfolio as main_portfolio
 from mathos.research.pnp_evidence_scheduler import train

@@ -1,11 +1,12 @@
 """Experimental certificate portfolio: cheap screening, specialized probes, then bucket CDCL."""
 import time
 from collections import Counter
-from .pnp_bounded_matching import Meter, Limit
-from .pnp_v18_multifamily import quick, propagation, _attempt
-from .pnp_hall_shared_index import solve as hall
-from .pnp_xor_subsystem import attempt as affine
+from mathos.research.pnp_bounded_matching import Meter, Limit
+from mathos.research.pnp_v18_multifamily import quick, propagation, _attempt
+from mathos.research.pnp_hall_shared_index import solve as hall
+from mathos.research.pnp_xor_subsystem import attempt as affine
 from remetheon.research.pnp_bucket_cdcl import attempt as bucket
+from mathos.research.pnp_near_hall_model import solve as near
 
 
 def gate(f,records,b):
@@ -27,11 +28,11 @@ def solve(n,f,records,*,steps=25000,seconds=1.25):
         raise ValueError('portfolio envelope')
     deadline=time.monotonic()+seconds;used=0;attempts=[];decision='unknown';cert=None
     screened=True
-    for route in ('quick','gate','hall','propagation','affine','bucket'):
-        if route=='hall' and not screened:continue
+    for route in ('quick','gate','hall','near','propagation','affine','bucket'):
+        if route in ('hall','near') and not screened:continue
         left=deadline-time.monotonic();remaining=steps-used
         if remaining<5 or left<=0:break
-        q=min(remaining,max(1,steps//10)) if route in ('quick','gate') else max(1,remaining//4) if route in ('propagation','affine') else remaining
+        q=min(remaining,max(1,steps//10)) if route in ('quick','gate') else max(1,remaining*4//5) if route=='near' else max(1,remaining//4) if route in ('propagation','affine') else remaining
         t=left*q/remaining
         if route=='gate':
             b=Meter(q,t)
@@ -41,6 +42,7 @@ def solve(n,f,records,*,steps=25000,seconds=1.25):
                 screened=True;w=q;status='resource_exhausted'
             r={'decision':'unknown','certificate':None,'work_steps':w,'status':status,'eligible':screened}
         elif route=='hall':r=hall(n,f,records,steps=q,seconds=t)
+        elif route=='near':r=near(n,f,steps=q,seconds=t)
         elif route in ('affine','bucket'):
             raw=(affine if route=='affine' else bucket)(n,f,q,t)
             r={'decision':raw['decision'],'certificate':raw['proof'],'status':raw['status'],'work_steps':raw['work_steps']}
