@@ -13,6 +13,7 @@
 <script src="/workspace.js" defer></script>
 <script src="/capture.js" defer></script>
 <script src="/canvas.js" defer></script>
+<script src="/voice.js" defer></script>
 </head>
 <body>
 <main>
@@ -45,6 +46,14 @@
 <button type="button" id="capture-confirm" disabled>Confirm and insert equation</button>
 <button type="button" id="capture-clear">Discard image and text</button>
 </fieldset>
+<fieldset id="voice-panel"><legend>Voice interaction</legend>
+<p class="notation-note">Optional speech recognition is provided by your browser and may send audio to its own service. It is not guaranteed offline. Nothing is recorded by this application. Typed input remains available. Spoken results use only a browser voice marked local.</p>
+<label><input type="checkbox" id="voice-consent"> I consent to browser speech processing for this session.</label>
+<button type="button" id="voice-start" disabled>Start listening</button><button type="button" id="voice-stop" disabled>Stop listening</button>
+<label for="voice-text">Review spoken equation</label><textarea id="voice-text" rows="2" maxlength="512"></textarea>
+<button type="button" id="voice-insert" disabled>Confirm and insert spoken equation</button>
+<button type="button" id="voice-speak">Read answer aloud</button><button type="button" id="voice-silence">Stop readback</button>
+<p id="voice-status" role="status" aria-live="polite">Voice input is off.</p></fieldset>
 <fieldset id="scratch-panel"><legend>Mathematical scratchpad</legend>
 <p class="notation-note">Draw or annotate locally. Import a printed equation image, select a rectangle, and stage only that region for recognition. Drawings are not verified mathematics.</p>
 <div class="scratch-tools"><button type="button" id="scratch-draw" aria-pressed="true">Draw</button><button type="button" id="scratch-select" aria-pressed="false">Select region</button>
