@@ -8,6 +8,7 @@ on:
       - 'tools/tga_encoding_bridge.py'
       - 'tools/tga_closure_bridge.py'
       - 'tools/tga_search_certificate.py'
+      - 'tools/tga_refutation_bridge.py'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_tga_improvement_agent.py'
       - '.github/workflows/tga-improvement-agent.yml'

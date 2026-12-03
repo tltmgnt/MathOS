@@ -12,12 +12,14 @@ from tools import tga_dual_suite as suite
 from tools import tga_encoding_bridge as encoding
 from tools import tga_closure_bridge as closure
 from tools import tga_search_certificate as search
+from tools import tga_refutation_bridge as refutation
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ("baseline", "adversarial", "scale", "cost", "encoding", "closure", "search")
+ORDER = ("baseline", "adversarial", "scale", "cost", "encoding", "closure", "search", "refutation")
 PREREQUISITES = {"baseline": (), "adversarial": ("baseline",),
                  "scale": ("baseline",), "cost": ("baseline",), "encoding": ("baseline",),
-                 "closure": ("baseline",), "search": ("encoding",)}
+                 "closure": ("baseline",), "search": ("encoding",),
+                 "refutation": ("search", "encoding")}
 MANUAL = {
     "formal": "Audit Lean semantics and mechanize remaining implementation refinement.",
     "external": "Obtain independently curated held-out models and equal-budget comparisons.",
@@ -32,6 +34,7 @@ DESCRIPTIONS = {
     "encoding": "Check actual coverage clauses and search against finite assignment semantics.",
     "closure": "Check actual queue derivations and saturated sets against least closure.",
     "search": "Check SAT witnesses and complete UNSAT partitions independently.",
+    "refutation": "Replay explicit conflict, unit and split rules; stress deeper partitions.",
 }
 
 
@@ -61,7 +64,7 @@ def model_advice(model):
     """Explicit opt-in only; no source, logs, credentials, or private input sent."""
     from openai import OpenAI
     request = {"tasks": DESCRIPTIONS, "prerequisites": PREREQUISITES,
-               "instruction": "Return only JSON {\"priority\": [all seven task IDs exactly once]}. "
+               "instruction": "Return only JSON {\"priority\": [all eight task IDs exactly once]}. "
                               "Recommend an order. Do not output commands or judgments."}
     with OpenAI(timeout=30, max_retries=0) as client:
         answer = client.responses.create(model=model, input=json.dumps(request, sort_keys=True),
@@ -188,7 +191,8 @@ def cost(results):
 TASKS = {"baseline": baseline, "adversarial": adversarial, "scale": scale, "cost": cost,
          "encoding": lambda results: encoding.run(results["baseline"]["cases"]),
          "closure": lambda results: closure.run(results["baseline"]["cases"]),
-         "search": lambda results: search.run(results["encoding"])}
+         "search": lambda results: search.run(results["encoding"]),
+         "refutation": lambda results: refutation.run(results["search"], results["encoding"])}
 
 
 def campaign(current, max_tasks=len(ORDER), advice=None):

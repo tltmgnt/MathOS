@@ -13,7 +13,7 @@ class AgentTests(unittest.TestCase):
                 return {"name": name}
             return task
         with patch.object(a, "TASKS", {k: run(k) for k in a.ORDER}):
-            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding", "closure", "search"])
+            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding", "closure", "search", "refutation"])
             self.assertEqual(calls, ["baseline", "scale"])
             self.assertEqual(result["body"]["status"], "TASK_BUDGET_REACHED")
             self.assertFalse(result["body"]["perfect_rating_earned"])
@@ -95,6 +95,18 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(s.produce([()],0)[0]["verdict"],"UNSAT")
         with self.assertRaises(ValueError):
             s.produce([(0,)],1)
+
+    def test_explicit_refutation_replay(self):
+        from tools import tga_refutation_bridge as r
+        cnf = r.full_assignment_cnf(3)
+        cert,_ = r.search.produce(cnf,3)
+        checked = r.checked(cnf,3,cert)
+        self.assertEqual(checked["verification"]["splits"],3)
+        self.assertEqual(checked["verification"]["conflicts"],4)
+        with patch.object(r.search,"check_certificate",side_effect=AssertionError):
+            self.assertEqual(r.replay(cnf,3,checked["refutation"]),checked["verification"])
+        self.assertEqual(len(r.negative_controls()),8)
+        self.assertEqual(r.truth_count(cnf[1:],3),1)
 
     def test_scale_and_cost_are_finite(self):
         # Real sparse and high-output controls, not mocked verification.

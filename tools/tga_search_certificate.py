@@ -38,7 +38,7 @@ def validate(clauses, n):
         require(len(set(clause)) == len(clause), "duplicate literal")
 
 
-def check_certificate(clauses, n, packet, *, max_work=MAX_WORK):
+def check_certificate(clauses, n, packet, *, max_work=MAX_WORK, explicit=False):
     validate(clauses,n)
     require(type(max_work) is int and 1 <= max_work <= MAX_WORK, "local checker budget")
     work = 0
@@ -54,6 +54,14 @@ def check_certificate(clauses, n, packet, *, max_work=MAX_WORK):
             and packet["cnf_sha256"] == producer.digest(clauses), "certificate binding")
     data = packet["evidence"]
     require(type(data) is list, "evidence shape")
+    require(type(explicit) is bool and (not explicit or packet["verdict"] == "UNSAT"),
+            "explicit refutation requires UNSAT")
+    proof = []
+    def emit(step):
+        if explicit:
+            if len(proof) >= MAX_EVENTS:
+                raise CertificateLimit("explicit event limit")
+            proof.append(step)
     if packet["verdict"] == "SAT":
         require(len(data) <= n and all(type(x) is int and 1 <= x <= n for x in data),
                 "invalid witness")
@@ -72,18 +80,21 @@ def check_certificate(clauses, n, packet, *, max_work=MAX_WORK):
     def propagate(fixed):
         while True:
             unit = None
-            for clause in clauses:
+            for ci, clause in enumerate(clauses):
                 charge(1+len(clause))
                 if any(abs(x) in fixed and fixed[abs(x)] == (x>0) for x in clause):
                     continue
                 residual = [x for x in clause if abs(x) not in fixed]
                 if not residual:
+                    emit(["conflict", ci])
                     return False
                 if len(residual)==1 and unit is None:
-                    unit = residual[0]
+                    unit = (ci, residual[0])
             if unit is None:
                 return True
-            fixed[abs(unit)] = unit>0
+            ci, lit = unit
+            emit(["unit", ci, lit])
+            fixed[abs(lit)] = lit>0
     pending = [{}]
     splits = conflicts = 0
     for event in data:
@@ -100,13 +111,18 @@ def check_certificate(clauses, n, packet, *, max_work=MAX_WORK):
             var = event[1]
             require(consistent and 1 <= var <= n and var not in fixed, "invalid split")
             charge(2*len(fixed)+2)
+            emit(["split", var])
             left,right = dict(fixed),dict(fixed)
             left[var],right[var] = True,False
             pending.extend((right,left))
             splits += 1
     require(not pending,"incomplete search tree")
     require(conflicts == splits+1,"partition cardinality")
-    return {"verdict":"UNSAT","work":work,"conflicts":conflicts,"splits":splits}
+    result = {"verdict":"UNSAT","work":work,"conflicts":conflicts,"splits":splits}
+    if explicit:
+        result["refutation"] = {"schema":"remetheon.tga.explicit-refutation/1",
+                                "cnf_sha256":producer.digest(clauses),"n":n,"steps":proof}
+    return result
 
 
 def produce(clauses,n):

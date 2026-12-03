@@ -16,7 +16,7 @@ class FormalAuditTests(unittest.TestCase):
     def test_encoding_reports(self):
         raw = "\n".join(f"'TGACoverage.{n}' does not depend on any axioms"
                         for n in a.ENCODING_NAMES)
-        self.assertEqual(len(a.parse(raw, "TGACoverage", a.ENCODING_NAMES)), 8)
+        self.assertEqual(len(a.parse(raw, "TGACoverage", a.ENCODING_NAMES)), 11)
         with self.assertRaises(ValueError):
             a.parse(raw, "TGADual", a.ENCODING_NAMES)
 

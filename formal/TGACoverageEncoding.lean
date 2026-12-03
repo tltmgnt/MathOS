@@ -149,6 +149,45 @@ theorem split_unsat {n : Nat} (cnf : List (Clause n)) (p : Clause n)
   · exact hf s (extend false he) hs
   · exact ht s (extend true he) hs
 
+-- Finite refutations are proof trees built from the checked local rules.
+-- The type carries the exact formula and partial-assignment index.
+inductive Refutation {n : Nat} (cnf : List (Clause n)) : Clause n → Prop where
+  | conflict {p clause : Clause n} :
+      clause ∈ cnf → (∀ lit, lit ∈ clause → Falsified p lit) →
+      Refutation cnf p
+  | unit {p clause : Clause n} {lit : Literal n} :
+      clause ∈ cnf → (∀ x, x ∈ clause → x ≠ lit → Falsified p x) →
+      Refutation cnf (lit :: p) → Refutation cnf p
+  | split {p : Clause n} {x : Fin n} :
+      Refutation cnf ((x,false) :: p) →
+      Refutation cnf ((x,true) :: p) → Refutation cnf p
+
+theorem refutation_sound {n : Nat} (cnf : List (Clause n)) (p : Clause n)
+    (h : Refutation cnf p) : UnsatUnder cnf p := by
+  induction h with
+  | @conflict p clause hc hf =>
+    exact conflict_unsat cnf p clause hc hf
+  | @unit p clause lit hc hf _ ih =>
+    exact unit_unsat cnf p clause lit hc hf ih
+  | @split p x _ _ ihFalse ihTrue =>
+    exact split_unsat cnf p x ihFalse ihTrue
+
+theorem root_refutation_unsat {n : Nat} (cnf : List (Clause n))
+    (h : Refutation cnf []) : ¬ ∃ s, SatCNF s cnf := by
+  intro ⟨s, hs⟩
+  apply refutation_sound cnf [] h s _ hs
+  intro lit hm
+  simp at hm
+
+theorem root_refutation_no_uncovered {n : Nat} (C B : List (List (Fin n)))
+    (h : Refutation (encode C B) []) :
+    ¬ ∃ s : Fin n → Bool,
+      (∀ c, c ∈ C → ¬ (∀ x, x ∈ c → s x = true)) ∧
+      (∀ b, b ∈ B → ¬ (∀ x, x ∈ b → s x = false)) := by
+  intro ⟨s, hs⟩
+  exact root_refutation_unsat (encode C B) h
+    ⟨s, (coverage_encoding_iff s C B).mpr hs⟩
+
 end TGACoverage
 
 #print axioms TGACoverage.mapped_clause_iff
@@ -160,3 +199,7 @@ end TGACoverage
 #print axioms TGACoverage.conflict_unsat
 #print axioms TGACoverage.unit_unsat
 #print axioms TGACoverage.split_unsat
+
+#print axioms TGACoverage.refutation_sound
+#print axioms TGACoverage.root_refutation_unsat
+#print axioms TGACoverage.root_refutation_no_uncovered
