@@ -17,7 +17,7 @@
  });
  clear.addEventListener("click",()=>discard("Image and text discarded."));
  document.getElementById("clear").addEventListener("click",()=>discard("Image and text discarded."));
- doc.addEventListener("workspace-crop-discard",()=>{if(fromCrop)discard("Canvas region discarded.");});
+ document.addEventListener("workspace-crop-discard",()=>{if(fromCrop)discard("Canvas region discarded.");});
  read.addEventListener("click",async()=>{
   const image=staged||file.files[0];
   if(!image||!["image/png","image/jpeg"].includes(image.type)||image.size<1||image.size>2*1024*1024){

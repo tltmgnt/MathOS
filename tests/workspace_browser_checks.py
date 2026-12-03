@@ -10,6 +10,7 @@ import math
 import os
 import statistics
 import threading
+import traceback
 import time
 from urllib.parse import urlsplit
 
@@ -427,8 +428,17 @@ def run_cases(browser, origin):
             require(not blocked and not errors, "Unexpected page request or script error")
             row = {"case": name, "status": "PASS"}
         except Exception as error:
-            # Avoid copying potentially sensitive browser diagnostic text into reports.
+            # Retain fixture source location, not potentially sensitive browser content.
+            frames = [f for f in traceback.extract_tb(error.__traceback__)
+                      if f.filename == __file__ or Path(f.filename).resolve() == Path(__file__).resolve()]
             row = {"case": name, "status": "FAIL", "error_type": type(error).__name__}
+            if frames:
+                row["fixture_line"] = frames[-1].lineno
+                row["fixture_function"] = frames[-1].name
+            if ctx is not None:
+                row["blocked_requests"] = len(blocked)
+                row["uncaught_page_errors"] = len(errors)
+            print("Browser fixture failed: " + json.dumps(row, sort_keys=True), flush=True)
         finally:
             if ctx is not None:
                 ctx.close()

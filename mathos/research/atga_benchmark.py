@@ -44,6 +44,9 @@ def suite_result(directory, name, expected):
     # Discover with a new loader; no test selection from an external report.
     suite = unittest.TestLoader().discover(str(directory), pattern=name)
     result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
+    # Report fixture identifiers, not traceback text or private payloads.
+    for test, _ in result.failures + result.errors:
+        print(f"Benchmark fixture failed: {test.id()}", file=sys.stderr)
     unexpected = len(result.unexpectedSuccesses)
     passed = (result.testsRun == expected and result.wasSuccessful()
               and not result.skipped and not result.expectedFailures and not unexpected)

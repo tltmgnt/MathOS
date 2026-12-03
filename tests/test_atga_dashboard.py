@@ -62,11 +62,11 @@ class DashboardTests(unittest.TestCase):
             dash.model(value)
 
     def test_patch_opt_in_and_inert_embedding(self):
-        text = "</script><img src=x onerror=alert(1)> & private"
+        text = "</script><img src=x onerror=alert(1)> & unique-patch-secret-fixture"
         value = execution(text)
         private = dash.model(history=[value])
         self.assertIsNone(private["history"][0]["attempts"][0]["patch"])
-        self.assertNotIn("private", json.dumps(private))
+        self.assertNotIn("unique-patch-secret-fixture", json.dumps(private))
         public = dash.model(history=[value], include_patches=True)
         html = dash.render(public)
         self.assertNotIn(text, html)
