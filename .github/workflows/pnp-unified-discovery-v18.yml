@@ -27,7 +27,7 @@ jobs:
           python tests/independent_pnp_v18_baseline_probe.py
           mkdir -p artifacts/pnp-v18
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v18/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v18/source.json --checkpoint artifacts/pnp-v18/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v18/source.json --checkpoint artifacts/pnp-v18/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --checkpoint artifacts/pnp-v18/failures.json > /dev/null
           python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --checkpoint artifacts/pnp-v18/adaptive.json --gate > artifacts/pnp-v18/adaptive-summary.json
           python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --audit artifacts/pnp-v18/adaptive.json --gate

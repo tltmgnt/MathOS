@@ -47,7 +47,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
           mkdir -p artifacts/pnp-color-domain
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-color-domain/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-color-domain/source.json --checkpoint artifacts/pnp-color-domain/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-color-domain/source.json --checkpoint artifacts/pnp-color-domain/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --checkpoint artifacts/pnp-color-domain/failures.json > /dev/null
           python -m remetheon.research.pnp_color_domain_external --corpus external-satlib --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --checkpoint artifacts/pnp-color-domain/report.json | tee artifacts/pnp-color-domain/summary.json
           python -m remetheon.research.pnp_color_domain_internal --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --checkpoint artifacts/pnp-color-domain/archived.json

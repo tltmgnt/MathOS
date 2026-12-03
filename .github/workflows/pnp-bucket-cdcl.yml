@@ -46,7 +46,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
           mkdir -p artifacts/pnp-bucket-cdcl
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-bucket-cdcl/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-bucket-cdcl/source.json --checkpoint artifacts/pnp-bucket-cdcl/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-bucket-cdcl/source.json --checkpoint artifacts/pnp-bucket-cdcl/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-bucket-cdcl/source.json --scheduler artifacts/pnp-bucket-cdcl/scheduler.json --checkpoint artifacts/pnp-bucket-cdcl/failures.json > /dev/null
           python -m remetheon.research.pnp_bucket_cdcl_external --corpus external-satlib --benchmark artifacts/pnp-bucket-cdcl/source.json --scheduler artifacts/pnp-bucket-cdcl/scheduler.json --failures artifacts/pnp-bucket-cdcl/failures.json --checkpoint artifacts/pnp-bucket-cdcl/report.json | tee artifacts/pnp-bucket-cdcl/summary.json
           python -m remetheon.research.pnp_bucket_cdcl_internal --benchmark artifacts/pnp-bucket-cdcl/source.json --scheduler artifacts/pnp-bucket-cdcl/scheduler.json --failures artifacts/pnp-bucket-cdcl/failures.json --checkpoint artifacts/pnp-bucket-cdcl/archived.json

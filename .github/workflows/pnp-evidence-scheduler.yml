@@ -31,8 +31,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_evidence_benchmark.py' -v
           mkdir -p artifacts/pnp-scheduler
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-scheduler/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-scheduler/source.json --checkpoint artifacts/pnp-scheduler/report.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-scheduler/source.json --audit artifacts/pnp-scheduler/report.json > artifacts/pnp-scheduler/audit.json
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-scheduler/source.json --checkpoint artifacts/pnp-scheduler/report.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-scheduler/source.json --audit artifacts/pnp-scheduler/report.json > artifacts/pnp-scheduler/audit.json
           python -c "import json; r=json.load(open('artifacts/pnp-scheduler/report.json')); print(json.dumps({'policy':r['policy'],'summary':r['summary']},indent=2,sort_keys=True)); assert r['completion']=='completed' and r['summary']['holdout_cases']==12 and r['universal_obligation']=='unresolved'"
       - uses: actions/upload-artifact@v4
         if: always()

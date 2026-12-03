@@ -30,7 +30,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_certified_learning.py' -v
           mkdir -p artifacts/pnp-learning
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-learning/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-learning/source.json --checkpoint artifacts/pnp-learning/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-learning/source.json --checkpoint artifacts/pnp-learning/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-learning/source.json --scheduler artifacts/pnp-learning/scheduler.json --checkpoint artifacts/pnp-learning/failures.json > /dev/null
           python -m mathos.research.pnp_learning_frontier --benchmark artifacts/pnp-learning/source.json --scheduler artifacts/pnp-learning/scheduler.json --failures artifacts/pnp-learning/failures.json --checkpoint artifacts/pnp-learning/report.json > /dev/null
           python -m mathos.research.pnp_learning_frontier --benchmark artifacts/pnp-learning/source.json --scheduler artifacts/pnp-learning/scheduler.json --failures artifacts/pnp-learning/failures.json --audit artifacts/pnp-learning/report.json > artifacts/pnp-learning/audit.json

@@ -7,7 +7,7 @@ from mathos.research.pnp_resolution_refutation import propose
 from mathos.research.pnp_proof_abstraction import compress
 from mathos.research.pnp_knowledge_frontier import templates,strengthening_control,run,audit
 from remetheon.research.pnp_evidence_benchmark import benchmark
-from mathos.research.pnp_evidence_scheduler import evaluate
+from remetheon.research.pnp_evidence_scheduler import evaluate
 from mathos.research.pnp_failure_synthesis import run as failures
 from mathos.research.pnp_abstraction_frontier import run as abstraction
 

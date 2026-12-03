@@ -217,6 +217,14 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(legacy.audit, canonical.audit)
         self.assertEqual(canonical.__package__, "remetheon.research")
 
+    def test_evidence_scheduler_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_evidence_scheduler")
+        legacy = importlib.import_module("math" + "os.research.pnp_evidence_scheduler")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.train, canonical.train)
+        self.assertIs(legacy.audit, canonical.audit)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

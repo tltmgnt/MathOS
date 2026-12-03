@@ -12,7 +12,7 @@ from pathlib import Path
 
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 from remetheon.research.pnp_evidence_benchmark import digest
-from mathos.research.pnp_evidence_scheduler import train, execute, replay
+from remetheon.research.pnp_evidence_scheduler import train, execute, replay
 from mathos.research.pnp_certified_learning import solve as hybrid, verify_hybrid
 from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
 from mathos.research.pnp_library_frontier import audit as audit_library, baseline, suite, case_key

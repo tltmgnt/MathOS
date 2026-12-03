@@ -10,7 +10,7 @@ from remetheon.research.pnp_native_xor_frontier import manifest,reference,GROUPS
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
-from mathos.research.pnp_evidence_scheduler import train
+from remetheon.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-incremental-xor-frontier/1"

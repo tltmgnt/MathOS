@@ -11,7 +11,7 @@ from remetheon.research import pnp_hall_portfolio as candidate
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_v16_stress import manifest as stress, reference as stress_reference, pigeon, bitset_reference
 from remetheon.research.pnp_evidence_benchmark import digest
-from mathos.research.pnp_evidence_scheduler import train
+from remetheon.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
 from mathos.research.pnp_outcome_engine import checkpoint
 

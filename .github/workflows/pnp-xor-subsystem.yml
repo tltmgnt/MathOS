@@ -30,7 +30,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_xor_subsystem.py' -v
           mkdir -p artifacts/pnp-xor
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-xor/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-xor/source.json --checkpoint artifacts/pnp-xor/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-xor/source.json --checkpoint artifacts/pnp-xor/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --checkpoint artifacts/pnp-xor/failures.json > /dev/null
           python -m remetheon.research.pnp_xor_frontier --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --failures artifacts/pnp-xor/failures.json --checkpoint artifacts/pnp-xor/report.json | tee artifacts/pnp-xor/summary.json
       - run: |

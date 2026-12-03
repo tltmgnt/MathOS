@@ -32,7 +32,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_affine_projected.py' -v
           mkdir -p artifacts/pnp-affine-projected
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-affine-projected/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-affine-projected/source.json --checkpoint artifacts/pnp-affine-projected/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-affine-projected/source.json --checkpoint artifacts/pnp-affine-projected/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --checkpoint artifacts/pnp-affine-projected/failures.json > /dev/null
           python -m remetheon.research.pnp_affine_projected_frontier --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --failures artifacts/pnp-affine-projected/failures.json --checkpoint artifacts/pnp-affine-projected/report.json | tee artifacts/pnp-affine-projected/summary.json
       - run: |

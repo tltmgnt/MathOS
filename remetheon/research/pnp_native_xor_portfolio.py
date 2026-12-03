@@ -6,7 +6,7 @@ from remetheon.research import pnp_affine_projected_portfolio as baseline
 from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
 from remetheon.research.pnp_structural_kernel import validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
-from mathos.research.pnp_evidence_scheduler import _limits
+from remetheon.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-native-xor-portfolio/1"
 

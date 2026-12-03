@@ -5,7 +5,7 @@ from remetheon.research.pnp_xor_subsystem import eligible as xor_eligible
 from remetheon.research import pnp_coloring_portfolio as baseline
 from remetheon.research.pnp_structural_kernel import validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
-from mathos.research.pnp_evidence_scheduler import _limits
+from remetheon.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-indexed-rup-portfolio/1"
 

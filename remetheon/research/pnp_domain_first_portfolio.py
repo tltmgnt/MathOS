@@ -5,7 +5,7 @@ from . import pnp_color_domain_portfolio as baseline
 from remetheon.research import pnp_bucket_cdcl_portfolio as fallback
 from remetheon.research.pnp_structural_kernel import validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
-from mathos.research.pnp_evidence_scheduler import _limits
+from remetheon.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-domain-first/1"
 MODES=("domain_first_45","candidate")

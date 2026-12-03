@@ -5,7 +5,7 @@ from remetheon.research.pnp_unified_portfolio import fingerprint
 from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
 from mathos.research.pnp_proof_library import Index, reuse, reconstruct, verify_certificate
-from mathos.research.pnp_evidence_scheduler import _limits
+from remetheon.research.pnp_evidence_scheduler import _limits
 
 SCHEMA = "mathos-pnp-unified-discovery/1"
 

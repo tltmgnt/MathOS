@@ -7,7 +7,7 @@ import unittest
 from mathos.research.pnp_resolution_refutation import propose,verify,STRATEGIES
 from mathos.research.pnp_failure_synthesis import run,audit,minimize_unsat,fresh_cases
 from remetheon.research.pnp_evidence_benchmark import benchmark
-from mathos.research.pnp_evidence_scheduler import evaluate
+from remetheon.research.pnp_evidence_scheduler import evaluate
 from mathos.research.pnp_structural_kernel import Budget,brute,Exhausted
 
 
