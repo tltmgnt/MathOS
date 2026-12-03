@@ -2,6 +2,8 @@ name: PNP guided multi-wave inference
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_guided_inference.py'
+      - 'remetheon/research/pnp_guided_frontier.py'
       - 'remetheon/research/pnp_semantic_implication.py'
       - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_analogy.py'
@@ -16,6 +18,8 @@ on:
       - '.github/workflows/pnp-guided-inference.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_guided_inference.py'
+      - 'remetheon/research/pnp_guided_frontier.py'
       - 'remetheon/research/pnp_semantic_implication.py'
       - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_analogy.py'
@@ -44,6 +48,8 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_guided_inference.py' -v
+          python -m remetheon.research.pnp_guided_frontier --help > /dev/null
+          python -m mathos.research.pnp_guided_frontier --help > /dev/null
           mkdir -p artifacts/pnp-guided
           cd artifacts/pnp-guided
           export PYTHONPATH="$GITHUB_WORKSPACE"
@@ -54,8 +60,8 @@ jobs:
           python -m remetheon.research.pnp_knowledge_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --checkpoint knowledge.json > /dev/null
           python -m remetheon.research.pnp_analogy_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --checkpoint analogy.json > /dev/null
           python -m remetheon.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --checkpoint semantic.json > /dev/null
-          python -m mathos.research.pnp_guided_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --semantic semantic.json --checkpoint report.json > /dev/null
-          python -m mathos.research.pnp_guided_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --semantic semantic.json --audit report.json > audit.json
+          python -m remetheon.research.pnp_guided_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --semantic semantic.json --checkpoint report.json > /dev/null
+          python -m remetheon.research.pnp_guided_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --semantic semantic.json --audit report.json > audit.json
           python -c "import json; r=json.load(open('report.json')); print(json.dumps(r['summary'],indent=2)); assert r['completion']=='completed' and r['summary']['cases']==24 and len(r['controls'])==2"
       - uses: actions/upload-artifact@v4
         if: always()

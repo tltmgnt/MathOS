@@ -4,8 +4,8 @@ import json
 import random
 import unittest
 
-from mathos.research.pnp_guided_inference import derive,replay,compact_view,verify_view,investigate,verify_investigation
-from mathos.research.pnp_guided_frontier import control_results,run,audit
+from remetheon.research.pnp_guided_inference import derive,replay,compact_view,verify_view,investigate,verify_investigation
+from remetheon.research.pnp_guided_frontier import control_results,run,audit
 from remetheon.research.pnp_knowledge_library import budget
 from mathos.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_evidence_benchmark import benchmark
