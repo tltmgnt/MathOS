@@ -1,4 +1,4 @@
-# [![REMETHEON AI — Mathematical Memory Intelligence. Every insight remembered. Every proof advanced. Mathematical intelligence; exact verification; topological gap analysis; adaptive learning; research discovery; evidence replay. View updated README.](docs/brand/readme-hero.svg)](#development-status)
+# [![REMETHEON AI — Mathematical Memory Intelligence. Every insight remembered. Every proof advanced. 57 research and development capabilities, listed in the accessible capability inventory below. Independent verification and release readiness are not implied. View updated README.](docs/brand/readme-hero.svg)](#development-status)
 
 REMETHEON AI is a research and learning platform for traceable mathematical reasoning, exact verification, proof-gap analysis and evidence-aware discovery. It integrates the **TECT-X** mathematical assurance toolkit and the ATGA-R governed repair architecture.
 
