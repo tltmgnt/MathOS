@@ -113,6 +113,45 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Destination collision"):
             bm.plan(self.root)
 
+    def test_new_pnp_scope_aliases_retained_for_manual_review(self):
+        from tools import pnp_namespace_audit as audit
+        self.assertEqual(len(audit.SCOPE), 54)
+        self.assertTrue(audit.SCOPE <= bm.RESEARCH_BRIDGES)
+        for name in sorted(audit.SCOPE):
+            old = bm.OLD + "/research/" + name + ".py"
+            self.write(old, audit.expected_alias(name, name.endswith("_frontier") or name == "pnp_library_ablation"))
+            self.write("remetheon/research/" + name + ".py", "x = 2\n")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(changes, {})
+        self.assertEqual(
+            {row["path"] for row in packet["body"]["manual_review"]
+             if row["reason"] == "transitional-research-import-review"},
+            {bm.OLD + "/research/" + name + ".py" for name in audit.SCOPE})
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_new_pnp_alias_collision_still_fails_closed(self):
+        from tools import pnp_namespace_audit as audit
+        name = "pnp_abstraction_frontier"
+        old = bm.OLD + "/research/" + name + ".py"
+        target = "remetheon/research/" + name + ".py"
+        self.write(target, "x = 2\n")
+        self.write(old, audit.expected_alias(name, True) + "x = 1\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Destination collision"):
+            bm.plan(self.root)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_unknown_research_alias_collision_still_fails_closed(self):
+        from tools import pnp_namespace_audit as audit
+        name = "pnp_unreviewed_fixture"
+        self.assertNotIn(name, bm.RESEARCH_BRIDGES)
+        self.write(bm.OLD + "/research/" + name + ".py", audit.expected_alias(name, False))
+        self.write("remetheon/research/" + name + ".py", "x = 2\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Destination collision"):
+            bm.plan(self.root)
+
     def test_dirty_source_rejected(self):
         self.write("README.md", "original")
         self.commit()
