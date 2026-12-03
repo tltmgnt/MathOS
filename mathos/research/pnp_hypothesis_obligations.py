@@ -8,7 +8,7 @@ from .pnp_component_parity import propose,verify
 from .pnp_cross_model import prism
 from .pnp_proof_simulation_frontier import run as simulation_run,audit as simulation_audit
 from .pnp_barrier_frontier import run as barrier_run,audit as barrier_audit
-from .pnp_certificate_routes import propose as semantic,verify as verify_semantic
+from remetheon.research.pnp_certificate_routes import propose as semantic,verify as verify_semantic
 from .pnp_dual_bounds import converge,verify_bounds
 from .pnp_structural_kernel import primal,normalize,brute,Exhausted
 from .pnp_inference_complexity import budget

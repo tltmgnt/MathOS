@@ -2,12 +2,14 @@ name: PNP asymptotic family convergence
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_certificate_routes.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_triple_parity.py'
       - 'formal/PnpTripleParity.lean'
       - '.github/workflows/pnp-asymptotic-frontier.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_certificate_routes.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_triple_parity.py'
       - 'formal/PnpTripleParity.lean'

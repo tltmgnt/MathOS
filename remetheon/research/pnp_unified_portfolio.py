@@ -9,7 +9,7 @@ import hashlib
 import json
 
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate, normalize
-from mathos.research import pnp_certificate_routes as semantic
+from remetheon.research import pnp_certificate_routes as semantic
 from mathos.research import pnp_triple_parity as parity
 from mathos.research import pnp_constraint_algebra as algebra
 from mathos.research import pnp_compositional as components

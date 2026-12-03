@@ -5,7 +5,7 @@ one-variable conditioning extension. Not an unrestricted SAT algorithm.
 """
 from itertools import combinations, product
 from .pnp_structural_kernel import normalize, truth, Exhausted
-from .pnp_certificate_routes import propose as binary_propose, verify as binary_verify
+from remetheon.research.pnp_certificate_routes import propose as binary_propose, verify as binary_verify
 
 ARITY = 4
 MODES = ("bijunctive", "affine")

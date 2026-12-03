@@ -6,7 +6,7 @@ overlapping supported blocks are allowed. This is not unrestricted 3-SAT.
 """
 from itertools import product
 from .pnp_structural_kernel import normalize, truth
-from .pnp_certificate_routes import propose as propose_route, verify as verify_route
+from remetheon.research.pnp_certificate_routes import propose as propose_route, verify as verify_route
 
 BITS = tuple(product((False, True), repeat=3))
 

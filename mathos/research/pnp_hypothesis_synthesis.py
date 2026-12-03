@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import random
 
-from .pnp_certificate_routes import ROUTES, propose, verify, execute
+from remetheon.research.pnp_certificate_routes import ROUTES, propose, verify, execute
 from .pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_reduction_arena import family

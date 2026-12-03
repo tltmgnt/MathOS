@@ -2,6 +2,7 @@ name: PNP hypothesis synthesis and certificate replay
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_certificate_routes.py'
       - 'remetheon/research/pnp_structural_kernel.py'
       - 'mathos/research/pnp_certificate_routes.py'
       - 'mathos/research/pnp_hypothesis_synthesis.py'
@@ -12,6 +13,7 @@ on:
       - '.github/workflows/pnp-hypothesis-synthesis.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_certificate_routes.py'
       - 'remetheon/research/pnp_structural_kernel.py'
       - 'mathos/research/pnp_certificate_routes.py'
       - 'mathos/research/pnp_hypothesis_synthesis.py'
