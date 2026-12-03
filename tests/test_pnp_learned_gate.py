@@ -1,5 +1,5 @@
 import unittest
-from mathos.research.pnp_learned_gate import learn,validate
+from remetheon.research.pnp_learned_gate import learn,validate
 from remetheon.research.pnp_budget_scheduler import solve
 from remetheon.research.pnp_proof_library import Index
 from mathos.research.pnp_structural_kernel import Budget

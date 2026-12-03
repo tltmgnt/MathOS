@@ -675,6 +675,31 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(gate_frontier.audit_prior, frontier.audit)
         self.assertIs(gate_frontier.snapshot, frontier.snapshot)
 
+    def test_learned_gate_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_learned_gate")
+        frontier = importlib.import_module("remetheon.research.pnp_learned_gate_frontier")
+        for name, canonical in (("pnp_learned_gate", engine),
+                                ("pnp_learned_gate_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        scheduler = importlib.import_module("remetheon.research.pnp_budget_scheduler")
+        scheduler_frontier = importlib.import_module("remetheon.research.pnp_budget_scheduler_frontier")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        self.assertIs(engine.gate_bucket, scheduler.gate_bucket)
+        self.assertIs(frontier.gate_bucket, scheduler.gate_bucket)
+        self.assertIs(frontier.solve, scheduler.solve)
+        self.assertIs(frontier.verify_schedule, scheduler.verify)
+        self.assertIs(frontier.audit_prior, scheduler_frontier.audit)
+        self.assertIs(frontier.snapshot, scheduler_frontier.snapshot)
+        self.assertIs(frontier.Budget, kernel.Budget)
+        self.assertIs(frontier.Index, proof.Index)
+        self.assertIs(frontier.learn, engine.learn)
+        self.assertIs(frontier.validate_gate, engine.validate)
+        self.assertEqual(engine.TRAIN_MIN, 6)
+        self.assertEqual(engine.DISCOVERY_MIN, 3)
+        self.assertEqual(frontier.ARMS, ("guarded", "ungated", "gated"))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
