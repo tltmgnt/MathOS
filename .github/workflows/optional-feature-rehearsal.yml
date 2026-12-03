@@ -9,6 +9,7 @@ on:
       - 'requirements*.txt'
       - 'tools/distribution_contract_probe.py'
       - 'tools/optional_feature_*.py'
+      - 'evidence/distribution/optional-wheel-lock.json'
       - 'tests/test_optional_feature_rehearsal.py'
       - '.github/workflows/optional-feature-rehearsal.yml'
   workflow_dispatch:
@@ -53,8 +54,8 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/optional-wheelhouse"
           if [ -n "$PROFILE_PINS" ]; then
-            read -r -a pins <<< "$PROFILE_PINS"
-            python -m pip --isolated download --only-binary=:all: --dest "$RUNNER_TEMP/optional-wheelhouse" "${pins[@]}"
+            python -c 'from pathlib import Path; import sys; from tools.optional_feature_rehearsal import locked_wheels, locked_requirements; Path(sys.argv[2]).write_text(locked_requirements(locked_wheels(sys.argv[1]))[1], encoding="ascii")' "${{ matrix.profile }}" "$RUNNER_TEMP/optional-lock.txt"
+            python -m pip --isolated download --only-binary=:all: --require-hashes --dest "$RUNNER_TEMP/optional-wheelhouse" -r "$RUNNER_TEMP/optional-lock.txt"
           fi
       - run: python -m unittest discover -s tests -p 'test_optional_feature_rehearsal.py' -v
       - run: |

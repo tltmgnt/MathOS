@@ -3,6 +3,8 @@ import argparse
 import importlib.metadata
 import json
 import os
+import re
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +14,7 @@ import tempfile
 from tools import distribution_contract_probe as build
 
 ROOT = build.ROOT
+LOCK = ROOT / "evidence/distribution/optional-wheel-lock.json"
 PINS = {
     "baseline": (),
     "ai": ("openai==2.51.0",),
@@ -52,6 +55,45 @@ def check_pins(profile, installed):
     require(not other.intersection(names), "unexpected other-profile dependency")
 
 
+def locked_wheels(profile):
+    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    require(lock["schema"] == "remetheon.optional-rehearsal-wheel-lock/1"
+            and lock["production_dependencies_approved"] is False
+            and set(lock["profiles"]) == set(PINS), "wheel lock schema")
+    require(sys.version_info[:2] == (3, 11) and sys.platform == "linux"
+            and platform.machine() == "x86_64", "wheel lock platform")
+    return lock["profiles"][profile]["wheelhouse"]
+
+
+def locked_requirements(wheels):
+    versions = {}
+    lines = []
+    for filename, row in sorted(wheels.items()):
+        require(re.fullmatch(r"[A-Za-z0-9_.+-]+\.whl", filename) is not None,
+                "invalid locked wheel filename")
+        fields = filename.split("-")
+        require(len(fields) >= 5 and re.fullmatch(r"[A-Za-z0-9_]+", fields[0])
+                and re.fullmatch(r"[A-Za-z0-9_.+]+", fields[1]), "invalid wheel name/version")
+        name, version = fields[0].lower().replace("_", "-"), fields[1]
+        require(name not in versions and re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+                and type(row["bytes"]) is int and row["bytes"] > 0, "invalid wheel pin")
+        versions[name] = version
+        lines.append(f'{name}=={version} --hash=sha256:{row["sha256"]}')
+    return versions, "".join(line + "\n" for line in lines)
+
+
+def check_locked_install(installed, expected):
+    actual = {r["name"].lower().replace("_", "-"): r["version"] for r in installed}
+    require(len(actual) == len(installed), "duplicate distributions")
+    for name in ("pip", "setuptools", "remetheon-distribution-contract-probe"):
+        require(name in actual, "missing bootstrap/probe distribution")
+    require(actual.pop("remetheon-distribution-contract-probe") == "0.0.0", "probe version")
+    # Bootstrap versions are recorded, not locked by this feature-wheel catalog.
+    actual.pop("pip")
+    actual.pop("setuptools")
+    require(actual == expected, "installed feature distribution closure differs")
+
+
 def run(profile, wheelhouse, output):
     for name, version in build.BUILD_TOOLS.items():
         require(importlib.metadata.version(name) == version, "build backend pin")
@@ -59,6 +101,8 @@ def run(profile, wheelhouse, output):
     expected = {k: build.sha(v) for k, v in sorted(files.items())}
     wheels = wheelhouse_manifest(wheelhouse)
     require(bool(wheels) == bool(PINS[profile]), "wheelhouse/profile mismatch")
+    require(wheels == locked_wheels(profile), "wheelhouse differs from observed lock")
+    expected_versions, requirements = locked_requirements(wheels)
     output = output.resolve()
     require(output.is_relative_to(ROOT / "artifacts"), "output path")
     output.mkdir(parents=True, exist_ok=False)
@@ -86,12 +130,15 @@ def run(profile, wheelhouse, output):
             build.command([python, "-I", "-m", "pip", "install", "--no-index", "--no-deps",
                            "--no-compile", wheel], work)
             if PINS[profile]:
+                req = work / "requirements-locked.txt"
+                req.write_text(requirements, encoding="ascii")
                 build.command([python, "-I", "-m", "pip", "install", "--no-index",
-                               "--find-links", wheelhouse, "--no-compile", *PINS[profile]],
-                              work, timeout=300)
+                               "--find-links", wheelhouse, "--no-compile", "--require-hashes",
+                               "-r", req], work, timeout=300)
             installed = json.loads(build.command([python, "-I", "-m", "pip", "list",
                                                   "--format=json"], work))
             check_pins(profile, installed)
+            check_locked_install(installed, expected_versions)
             write(output / "installed-distributions.json", installed)
             pip_check = build.command([python, "-I", "-m", "pip", "check"], work)
             isolated = work / "isolated"
@@ -135,7 +182,8 @@ def run(profile, wheelhouse, output):
                 "tree": build.git("rev-parse", "HEAD^{tree}").decode().strip(),
                 "profile": profile, "status": status, "pins": PINS[profile],
                 "wheel": wheel_report, "payload_files": len(actual),
-                "wheelhouse_files": len(wheels), "pip_check": pip_check.strip(),
+                "wheelhouse_files": len(wheels), "wheel_lock_sha256": build.sha(LOCK.read_bytes()),
+                "pip_check": pip_check.strip(),
                 "worker_sha256": build.sha(script.read_bytes()),
                 "production_dependencies_approved": False, "release_disposition": "HOLD"})
     finally:

@@ -25,6 +25,23 @@ class OptionalFeatureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.wheelhouse_manifest(root)
 
+    def test_locked_wheels_and_exact_install_closure(self):
+        wheels = {"demo_pkg-1.2.3-py3-none-any.whl": {"sha256": "a"*64, "bytes": 9}}
+        versions, req = p.locked_requirements(wheels)
+        self.assertEqual(versions, {"demo-pkg": "1.2.3"})
+        self.assertEqual(req, "demo-pkg==1.2.3 --hash=sha256:" + "a"*64 + "\n")
+        installed = [{"name": "pip", "version": "24.0"},
+                     {"name": "setuptools", "version": "79.0.1"},
+                     {"name": "remetheon-distribution-contract-probe", "version": "0.0.0"},
+                     {"name": "demo_pkg", "version": "1.2.3"}]
+        p.check_locked_install(installed, versions)
+        with self.assertRaises(ValueError):
+            p.check_locked_install(installed[:-1], versions)
+        with self.assertRaises(ValueError):
+            p.check_locked_install(installed + [{"name": "unexpected", "version": "1"}], versions)
+        with self.assertRaises(ValueError):
+            p.locked_requirements({"../bad-1-py3-none-any.whl": {"sha256": "a"*64, "bytes": 9}})
+
     def test_worker_profile_contract(self):
         from tools.optional_feature_worker import PROFILES
         self.assertEqual(set(PROFILES), set(p.PINS))

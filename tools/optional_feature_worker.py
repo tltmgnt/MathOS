@@ -15,6 +15,7 @@ import resource
 import subprocess
 import sys
 import sysconfig
+import traceback
 from unittest.mock import patch
 
 OLD = "math" + "os"
@@ -81,9 +82,11 @@ def ai():
                                 "text": answer, "annotations": []}]}],
                 "parallel_tool_calls": False, "tool_choice": "none",
                 "tools": [], "temperature": 1.0, "top_p": 1.0})
-        with openai.OpenAI(api_key="synthetic-offline-key", base_url="https://sdk-test.invalid/v1",
-                           max_retries=0, http_client=httpx.Client(
-                               transport=httpx.MockTransport(handler), trust_env=False)) as client:
+        # Isolate host-discovery metadata, not SDK request/response handling.
+        with patch("openai._base_client.get_platform", return_value="Linux"), \
+                openai.OpenAI(api_key="synthetic-offline-key", base_url="https://sdk-test.invalid/v1",
+                             max_retries=0, http_client=httpx.Client(
+                                 transport=httpx.MockTransport(handler), trust_env=False)) as client:
             with patch.dict(os.environ, {"OPENAI_API_KEY": "synthetic-offline-key"}):
                 with patch("openai.OpenAI", return_value=client):
                     return AIEngine(model="offline-test-model").solve("2+2")
@@ -94,7 +97,8 @@ def ai():
     require(len(requests) == 2, "mock transport coverage")
     require("OPENAI_API_KEY" not in os.environ, "key retained")
     return {"mock_transport_requests": requests, "result": result,
-            "empty_response_rejected": True, "remote_requests": 0}
+            "empty_response_rejected": True, "remote_requests": 0,
+            "sdk_host_platform_metadata": "synthetic Linux fixture"}
 
 
 def ocr():
@@ -233,21 +237,26 @@ def main():
     resource.setrlimit(resource.RLIMIT_AS, (2*1024**3,)*2)
     resource.setrlimit(resource.RLIMIT_FSIZE, (4*1024**2,)*2)
     blocked = []
+    def record_block(event):
+        # Record names and stack locations only, not arguments or environment values.
+        blocked.append({"event": event, "stack": [
+            {"file": Path(f.filename).name, "line": f.lineno, "function": f.name}
+            for f in traceback.extract_stack(limit=10)[:-1]]})
     def guard(event, args):
         if event in {"socket.connect", "socket.bind", "socket.sendto", "socket.getaddrinfo",
                      "socket.gethostbyname", "socket.gethostbyaddr", "socket.getnameinfo",
                      "os.system", "os.exec", "os.fork", "os.posix_spawn"}:
-            blocked.append(event)
+            record_block(event)
             raise RuntimeError("blocked operation")
         if event == "subprocess.Popen":
             executable, argv, _, _ = args
             if (a.profile != "ocr" or executable != TESSERACT
                     or argv not in (OCR_COMMAND, [TESSERACT, "--version"])):
-                blocked.append(event)
+                record_block(event)
                 raise RuntimeError("unexpected subprocess")
     sys.addaudithook(guard)
     result = PROFILES[a.profile]()
-    require(not blocked, "blocked operation attempted")
+    require(not blocked, "blocked operation attempted: " + json.dumps(blocked, sort_keys=True))
     loaded = {}
     for name, mod in sorted(sys.modules.items()):
         if name.split(".")[0] not in ROOTS:
