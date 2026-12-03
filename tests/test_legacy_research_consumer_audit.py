@@ -340,5 +340,164 @@ class ConsumerAuditTests(unittest.TestCase):
         self.assertEqual(total, 32)
 
 
+class DynamicResolutionTests(unittest.TestCase):
+    def classify(self, source, path="tests/example.py", blob="fixture", tracked=()):
+        tree = ast.parse(source)
+        raw = audit.scan_python(tree, path, {"alpha"})
+        return audit.dynamic.classify(tree, raw, path, blob, set(tracked))
+
+    def test_concat_and_scope(self):
+        rows = self.classify(
+            "import importlib\n"
+            "def probe():\n"
+            "    prefix = 'remetheon.'\n"
+            "    importlib.import_module(prefix + 'alpha')\n",
+            tracked=("remetheon/alpha.py",))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["targets"], ["remetheon.alpha"])
+        self.assertEqual(rows[0]["tracked_targets"], {"remetheon.alpha": True})
+        self.assertEqual(rows[0]["reviewed_intent"], "unreviewed")
+
+    def test_finite_tuple_destructuring_zip_and_comprehension(self):
+        rows = self.classify(
+            "import importlib\n"
+            "def probe():\n"
+            "    names = ('alpha', 'beta')\n"
+            "    modules = [importlib.import_module('remetheon.' + n) for n in names]\n"
+            "    for n, obj in zip(names, (x, y)):\n"
+            "        importlib.import_module('remetheon.' + n)\n"
+            "    for n, obj in (('gamma', x), ('delta', y)):\n"
+            "        importlib.import_module('remetheon.' + n)\n")
+        self.assertEqual([r["targets"] for r in rows], [
+            ["remetheon.alpha", "remetheon.beta"],
+            ["remetheon.alpha", "remetheon.beta"],
+            ["remetheon.delta", "remetheon.gamma"],
+        ])
+
+    def test_guarded_source_mapping(self):
+        rows = self.classify(
+            "ROUTES = {'a': 'alpha', 'b': 'beta'}\n"
+            "def probe(key):\n"
+            "    if key in ROUTES:\n"
+            "        import importlib\n"
+            "        importlib.import_module('remetheon.' + ROUTES[key])\n")
+        self.assertEqual(rows[0]["targets"], ["remetheon.alpha", "remetheon.beta"])
+        self.assertEqual(rows[0]["status"], "source-candidates")
+
+    def test_unguarded_or_mutated_or_escaped_mapping_is_unknown(self):
+        prefix = ("import importlib\n"
+                  "ROUTES = {'a': 'alpha'}\n"
+                  "def probe(key):\n")
+        for body in (
+            "    importlib.import_module('remetheon.' + ROUTES[key])\n",
+            "    if key in ROUTES:\n        ROUTES[key] = value\n"
+            "        importlib.import_module('remetheon.' + ROUTES[key])\n",
+            "    if key in ROUTES:\n        mutate(ROUTES)\n"
+            "        importlib.import_module('remetheon.' + ROUTES[key])\n",
+            "    if key in ROUTES:\n        key = unknown\n"
+            "        importlib.import_module('remetheon.' + ROUTES[key])\n",
+        ):
+            with self.subTest(body=body):
+                rows = self.classify(prefix + body)
+                self.assertEqual(rows[0]["status"], "unknown")
+                self.assertEqual(rows[0]["targets"], [])
+
+    def test_ambiguous_rebinding_and_loop_mutation(self):
+        prefix = "import importlib\ndef probe(flag):\n"
+        for body in (
+            "    prefix = 'remetheon.'\n    if flag:\n        prefix = other\n"
+            "    importlib.import_module(prefix + 'alpha')\n",
+            "    for n in ('alpha', 'beta'):\n"
+            "        importlib.import_module('remetheon.' + n)\n        n = other\n",
+            "    importlib.import_module(prefix + 'alpha')\n    prefix = 'remetheon.'\n",
+        ):
+            with self.subTest(body=body):
+                self.assertEqual(self.classify(prefix + body)[0]["status"], "unknown")
+
+    def test_relative_package_and_unknown_package(self):
+        rows = self.classify(
+            "from importlib import import_module\n"
+            "package = 'remetheon.research'\n"
+            "import_module('.alpha', package=package)\n"
+            "import_module('.beta', package=unknown)\n")
+        self.assertEqual(rows[0]["targets"], ["remetheon.research.alpha"])
+        self.assertEqual(rows[1]["status"], "unknown")
+
+    def test_shadowed_or_unsupported_callable(self):
+        rows = self.classify(
+            "import importlib\n"
+            "def probe(importlib):\n"
+            "    importlib.import_module('remetheon.' + 'alpha')\n"
+            "other.import_module('remetheon.' + 'beta')\n"
+            "importlib.import_module(factory())\n")
+        self.assertEqual([r["status"] for r in rows], ["unknown"] * 3)
+
+    def test_same_line_requires_all_calls_resolved(self):
+        rows = self.classify(
+            "import importlib\n"
+            "importlib.import_module('remetheon.' + 'alpha'); importlib.import_module(other)\n")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["call_count"], 2)
+        self.assertEqual(rows[0]["status"], "unknown")
+        self.assertEqual(rows[0]["targets"], [])
+
+    def test_choice_budget(self):
+        names = tuple("m" + str(i) for i in range(audit.dynamic.LIMIT + 1))
+        source = ("import importlib\nfor name in " + repr(names) + ":\n"
+                  "    importlib.import_module('remetheon.' + name)\n")
+        self.assertEqual(self.classify(source)[0]["status"], "unknown")
+
+    def test_source_pin_invalidates_intent(self):
+        path = "tests/test_remetheon_core.py"
+        blob = audit.dynamic.REVIEWED[path][0]
+        self.assertEqual(audit.dynamic.reviewed_intent(path, blob, 32), "bridge-identity-test")
+        self.assertEqual(audit.dynamic.reviewed_intent(path, "changed", 32), "unreviewed")
+        self.assertEqual(audit.dynamic.reviewed_intent(path, blob, 35), "unreviewed")
+
+    def test_source_pinned_review_ledger(self):
+        """Cross-check all source candidates against the independent review."""
+        import re
+        from collections import Counter
+
+        ledger = (audit.ROOT / "docs/research/REMETHEON_DYNAMIC_IMPORT_REVIEW.md").read_text(
+            encoding="utf-8")
+        labels = {
+            "C": "canonical-test", "I": "bridge-identity-test",
+            "X": "bridged-consumer-test", "L": "legacy-only-test",
+            "D": "canonical-runtime-dispatch",
+        }
+        expected = {}
+        path = None
+        for line in ledger.splitlines():
+            if line.startswith("### "):
+                path = line[4:]
+            match = re.fullmatch(r"\| (\d+) \| ([CIXLD]) \| ([^|]+) \| ([^|]+) \|", line)
+            if match:
+                number, label, prefix, names = match.groups()
+                prefix = {"legacy research": audit.LEGACY, "legacy core": audit.bm.OLD}.get(prefix, prefix)
+                expected[(path, int(number))] = (
+                    labels[label], sorted({prefix + "." + n for n in re.findall(r"\x60([^\x60]+)\x60", names)}))
+        self.assertEqual(len(expected), 84)
+        paths = set(audit.bm.git(audit.ROOT, "ls-files", "-z").decode().split("\0")[:-1])
+        actual = {}
+        for path, (blob, _) in audit.dynamic.REVIEWED.items():
+            # Read tracked bytes and the exact pinned blob, not a filename-only
+            # allowlist. A changed file requires re-review and refreshed fixtures.
+            current = audit.bm.git(audit.ROOT, "rev-parse", "HEAD:" + path).decode().strip()
+            self.assertEqual(current, blob, path)
+            tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"), filename=path)
+            raw = audit.scan_python(tree, path, audit.bm.RESEARCH_BRIDGES)
+            rows = audit.dynamic.classify(tree, raw, path, current, paths)
+            for row in rows:
+                self.assertEqual(row["status"], "source-candidates", row)
+                self.assertTrue(all(row["tracked_targets"].values()), row)
+                actual[(path, row["line"])] = row["reviewed_intent"], row["targets"]
+        self.assertEqual(actual, expected)
+        self.assertEqual(Counter(label for label, _ in actual.values()),
+                         {"canonical-test": 22, "bridge-identity-test": 44,
+                          "bridged-consumer-test": 16, "legacy-only-test": 1,
+                          "canonical-runtime-dispatch": 1})
+
+
 if __name__ == "__main__":
     unittest.main()

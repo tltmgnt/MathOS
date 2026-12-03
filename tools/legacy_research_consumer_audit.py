@@ -10,6 +10,7 @@ import subprocess
 import tokenize
 
 from tools import brand_migration as bm
+from tools import dynamic_import_resolution as dynamic
 
 LEGACY = bm.OLD + ".research"
 LEGACY_PATH = bm.OLD + "/research/"
@@ -131,6 +132,7 @@ def audit(root):
             alias_status[name] = "cli" if b"_implementation.main()" in path.read_bytes() else "module"
 
     findings, errors, scanned_python, scanned_text = [], [], set(), set()
+    dynamic_classifications = []
     for p in sorted(paths):
         path = root / p
         python = path.suffix == ".py"
@@ -154,8 +156,13 @@ def audit(root):
         rows = scan_text(text, aliases)
         if python:
             try:
-                rows += scan_python(ast.parse(text, filename=p), p, aliases)
+                tree = ast.parse(text, filename=p)
+                python_rows = scan_python(tree, p, aliases)
+                rows += python_rows
                 scanned_python.add(p)
+                if any(kind in dynamic.SIGNALS for _, kind, _ in python_rows):
+                    blob = git("rev-parse", subject + ":" + p).decode().strip()
+                    dynamic_classifications.extend(dynamic.classify(tree, python_rows, p, blob, paths))
             except (SyntaxError, ValueError, RecursionError) as exc:
                 errors.append({"path": p, "phase": "ast", "error": type(exc).__name__})
         for line, kind, alias in sorted(set(rows), key=lambda r: (r[0], r[1], r[2] or "")):
@@ -193,9 +200,14 @@ def audit(root):
         "legacy_only_referenced_aliases": sorted({r["alias"] for r in legacy_findings if r["alias"]}),
         "legacy_only_findings": legacy_findings,
         "findings": findings,
+        "dynamic_classification_schema": "remetheon.dynamic-source-candidates/1",
+        "dynamic_classifications": dynamic_classifications,
+        "dynamic_classification_counts": dict(Counter(r["status"] for r in dynamic_classifications)),
+        "dynamic_reviewed_intent_counts": dict(Counter(r["reviewed_intent"] for r in dynamic_classifications)),
         "limitations": [
             "Text occurrences may be comments, documentation, or historical evidence, not executable consumers.",
             "Dynamic construction, re-exports, runtime dispatch, unscanned file formats and external callers are not exhaustively resolved.",
+            "Dynamic classification is additive, source-bounded and not a runtime import guarantee.",
             "Zero observed consumers is not permission to remove an alias.",
         ],
     }
@@ -210,6 +222,7 @@ def main():
     print(json.dumps({k: report[k] for k in ("subject", "legacy_only_python_files",
           "legacy_only_ast_scanned", "tracked_python_files", "ast_scanned_files",
           "text_scanned_files", "python_scan_complete", "alias_counts",
+          "dynamic_classification_counts", "dynamic_reviewed_intent_counts",
           "release_disposition", "alias_retirement_authorized")}, sort_keys=True))
     return 0
 
