@@ -331,8 +331,9 @@ def main():
             out.write("\n")
         print("Native browser benchmark " + packet["body"]["status"] + "; release HOLD")
         return 0 if packet["body"]["status"] == "PASS" else 1
-    except Exception:
-        p.exit(1, "Native browser benchmark unavailable or rejected; no acceptance granted\n")
+    except Exception as error:
+        # Report the exception class without leaking source or browser data.
+        p.exit(1, f"Native browser benchmark unavailable or rejected ({type(error).__name__}); no acceptance granted\n")
 
 
 if __name__ == "__main__":
