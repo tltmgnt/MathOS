@@ -1,5 +1,5 @@
 import unittest
-from mathos.research.pnp_library_admission import fragments, verify_fragment, admit
+from remetheon.research.pnp_library_admission import fragments, verify_fragment, admit
 from mathos.research.pnp_schema_portfolio import solve
 from remetheon.research.pnp_proof_library import Index, reuse
 from mathos.research.pnp_structural_kernel import Budget

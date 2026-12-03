@@ -2,6 +2,7 @@ name: PNP evidence-trained fallback gate v17.19
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_admission*.py'
       - 'remetheon/research/pnp_learned_gate*.py'
       - 'remetheon/research/pnp_budget_scheduler*.py'
       - 'remetheon/research/pnp_guarded_paths*.py'

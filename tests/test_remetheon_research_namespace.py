@@ -724,6 +724,34 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(frontier.STEPS, 4_000_000)
         self.assertEqual(frontier.ARMS, ("exact", "subsumption", "adaptive_exact", "adaptive"))
 
+    def test_library_admission_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_admission")
+        frontier = importlib.import_module("remetheon.research.pnp_library_admission_frontier")
+        for name, canonical in (("pnp_library_admission", engine),
+                                ("pnp_library_admission_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        ablation = importlib.import_module("math" + "os.research.pnp_library_ablation")
+        self.assertIs(engine._original_clauses, abstraction._original_clauses)
+        self.assertIs(engine.verify_certificate, proof.verify_certificate)
+        self.assertIs(engine.Index, proof.Index)
+        self.assertIs(engine.digest, benchmark.digest)
+        self.assertIs(engine.independent_replay, ablation.independent_replay)
+        self.assertIs(frontier.Budget, kernel.Budget)
+        self.assertIs(frontier.admit, engine.admit)
+        self.assertEqual((engine.MAX_NEW, engine.MAX_PREFIX, engine.MAX_GUARDS), (24, 64, 48))
+        self.assertEqual(frontier.STEPS, 4_000_000)
+        for name in ("pnp_guarded_paths_frontier", "pnp_learned_gate_frontier",
+                     "pnp_budget_scheduler_frontier", "pnp_guarded_library_portfolio_frontier"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.admit, engine.admit)
+            self.assertIs(consumer.generate, frontier.generate)
+            self.assertIs(consumer.prior_admission, frontier.splits)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

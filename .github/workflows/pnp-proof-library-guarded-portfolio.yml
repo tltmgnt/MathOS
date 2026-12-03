@@ -2,6 +2,7 @@ name: PNP guarded library portfolio v17.17
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_library_admission*.py'
       - 'remetheon/research/pnp_guarded_library_portfolio*.py'
       - 'remetheon/research/pnp_guarded_paths*.py'
       - 'remetheon/research/pnp_semantic_implication.py'
