@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/**'
-      - 'mathos/memory/**'
+      - 'remetheon/memory/**'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_bounded_dynamics_evaluation.py'
       - 'tests/test_failure_directed_dynamics.py'

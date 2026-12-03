@@ -40,7 +40,7 @@ These are reviewed mathematical schemas, not new literature results.
 Use the same theorem memory on restart:
 
 ```python
-from mathos.memory.kernel_type_adjunctions import AdjunctionLab
+from remetheon.memory.kernel_type_adjunctions import AdjunctionLab
 
 lab = AdjunctionLab("adjunction.sqlite", theorem_memory)
 try:

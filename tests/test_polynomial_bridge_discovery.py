@@ -5,7 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 import unittest
 
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.operator_algebra import _encode
 from mathos.research import polynomial_conservation as c
 from mathos.research import invariant_transport as t

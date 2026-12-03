@@ -48,7 +48,7 @@ This demonstrates the mechanism, not mathematical novelty.
 ## Persistent research
 
 ```python
-from mathos.memory.semantic_kernel_theory import SemanticLab
+from remetheon.memory.semantic_kernel_theory import SemanticLab
 
 lab = SemanticLab("research.sqlite", theorem_memory, name="research")
 try:

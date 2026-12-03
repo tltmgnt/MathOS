@@ -2,10 +2,10 @@ name: Proof archive regression
 on:
   pull_request:
     paths:
-      - 'mathos/memory/proof_archive.py'
+      - 'remetheon/memory/proof_archive.py'
       - 'mathos/research/proof_archive_benchmark.py'
       - 'tests/test_proof_archive.py'
-      - 'mathos/memory/theorem_memory.py'
+      - 'remetheon/memory/theorem_memory.py'
       - '.github/workflows/proof-archive.yml'
   workflow_dispatch:
 permissions:

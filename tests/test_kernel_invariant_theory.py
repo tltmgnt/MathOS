@@ -4,11 +4,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_invariant_theory as k
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory import theorem_memory as tm
+from remetheon.memory import kernel_invariant_theory as k
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory import theorem_memory as tm
 
 
 def simulated(graph, **kwargs):
@@ -71,7 +71,7 @@ class InvariantTheoryTests(unittest.TestCase):
             path = Path(directory)/"invariants.sqlite"
             m = tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(m.close)
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 source = c.admit(m,k.concrete_law("Nat","add","assoc"),probe_recipe("Nat","add","assoc"))
                 lab = k.InvariantLab(path,m)
                 self.assertEqual(lab.seed(source),[("Nat","add")])
@@ -103,7 +103,7 @@ class InvariantTheoryTests(unittest.TestCase):
         self.addCleanup(m.close)
         lab = k.InvariantLab(":memory:",m)
         self.addCleanup(lab.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             self.assertEqual(lab._work()["status"],"pending")
         self.assertIsNone(lab.result("","","abstract","homomorphism_idempotence"))
         self.assertEqual(m.db.execute("SELECT count(*) FROM theorem_record").fetchone()[0],0)

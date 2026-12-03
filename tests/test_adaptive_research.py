@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.adaptive_research import AdaptiveResearch, methods, context
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.adaptive_research import AdaptiveResearch, methods, context
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -33,7 +33,7 @@ def simulated_check(goal, **kwargs):
 class AdaptiveTests(unittest.TestCase):
     def test_checkpoint_and_context_learning(self):
         with tempfile.TemporaryDirectory() as d, patch(
-                "mathos.memory.general_theorem.check", side_effect=simulated_check):
+                "remetheon.memory.general_theorem.check", side_effect=simulated_check):
             path = Path(d) / "research.sqlite"
             mem = TheoremMemory(path)
             first = AdaptiveResearch(mem, eq(2, 3))
@@ -65,7 +65,7 @@ class AdaptiveTests(unittest.TestCase):
             mem.close()
 
     def test_deferral_fairness_and_retry(self):
-        with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+        with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
             mem = TheoremMemory(":memory:")
             plan = AdaptiveResearch(mem, eq(2, 3))
             result = list(plan.run())[-1]
@@ -82,7 +82,7 @@ class AdaptiveTests(unittest.TestCase):
             mem.close()
 
     def test_forged_goal_evidence_is_not_a_win(self):
-        with patch("mathos.memory.general_theorem.check", return_value={
+        with patch("remetheon.memory.general_theorem.check", return_value={
                 **obligation(eq(1, 1)), "status": "kernel_checked"}):
             mem = TheoremMemory(":memory:")
             plan = AdaptiveResearch(mem, eq(2, 3))

@@ -13,7 +13,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory, _digest
+from remetheon.memory.theorem_memory import TheoremMemory, _digest
 from mathos.research import autonomous_theory as a
 from mathos.research import continuous_invariants as c
 from mathos.research import lyapunov_synthesis as l

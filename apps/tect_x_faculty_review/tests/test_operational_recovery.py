@@ -66,15 +66,15 @@ def test_review_restore_revokes_old_credentials_and_preserves_rows(tmp_path,reco
 
 
 def test_research_wal_snapshot_and_tamper_rejection(tmp_path,recovery):
-    from mathos.memory.theorem_memory import TheoremMemory
-    from mathos.memory.universal_ir import obligation
+    from remetheon.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.universal_ir import obligation
     src=tmp_path/"research.sqlite"
     mem=TheoremMemory(src)
     assert mem.db.execute("PRAGMA journal_mode=WAL").fetchone()[0]=="wal"
     mem.db.execute("PRAGMA wal_autocheckpoint=0")
     goal={"nodes":[{"op":"const","name":"True"}],"root":0}
     term={"nodes":[{"op":"const","name":"True.intro"}],"root":0}
-    with patch("mathos.memory.general_theorem.check",side_effect=lambda graph,**kw:
+    with patch("remetheon.memory.general_theorem.check",side_effect=lambda graph,**kw:
                {**obligation(graph),"status":"kernel_checked"}):
         rid=mem.admit(goal,{"kind":"term","term":term})
     mem.quarantine(rid,"test withdrawal")

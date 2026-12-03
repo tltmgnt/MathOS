@@ -6,7 +6,7 @@ claim in README, releases or marketing without linked acceptance evidence.
 
 | Item | Status | Evidence |
 |---|---|---|
-| Persistent mathematical memory | Scoped prototype implemented | `mathos/memory/store.py` |
+| Persistent mathematical memory | Scoped prototype implemented | `remetheon/memory/store.py` |
 | General autonomous theorem discovery | Partial, finite registered systems | `remetheonx/autonomy.py` |
 | Independent scientific validation | Outstanding; internal reference checker exists | `remetheon/verify/rup.py` |
 | P versus NP resolution | Unresolved; not claimed | This register |

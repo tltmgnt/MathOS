@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from mathos.memory.mathlib_adapter import check, contract, MATHLIB_REV
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.mathlib_adapter import check, contract, MATHLIB_REV
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -48,7 +48,7 @@ class MathlibTests(unittest.TestCase):
             check(real, mathlib_root=".", strategy="ring\naxiom fake : False")
 
     def test_generated_zero_bridge_preserves_contract(self):
-        from mathos.memory.mathlib_adapter import _normalize_real_zero, _generated_source
+        from remetheon.memory.mathlib_adapter import _normalize_real_zero, _generated_source
         g = graph({"op": "const", "name": "Real"},
                   {"op": "const", "name": "Nat.cast"},
                   {"op": "nat", "value": 0},
@@ -65,7 +65,7 @@ class MathlibTests(unittest.TestCase):
         self.assertIn("simpa only [Nat.cast_zero] using generated", source)
         self.assertIn("set_option warningAsError true", source)
         self.assertIn("set_option linter.unusedTactic false in", source)
-        from mathos.memory.mathlib_adapter import _source
+        from remetheon.memory.mathlib_adapter import _source
         # Ordinary proof terms still use the strict source path.
         ordinary = _source(contract(commutative_goal("Real"))["goal"],
                            commutative_proof("Real"), None)
@@ -85,7 +85,7 @@ class MathlibTests(unittest.TestCase):
         self.assertIn("#print axioms MathOSUMIR.checked", linear)
 
     def test_unused_binder_source_keeps_strict_kernel_policy(self):
-        from mathos.memory.mathlib_adapter import _source
+        from remetheon.memory.mathlib_adapter import _source
         goal = graph(
             {"op": "const", "name": "Nat"},
             {"op": "nat", "value": 0},

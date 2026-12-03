@@ -31,7 +31,7 @@ lemma admission. No global mathematical novelty is inferred; the report
 only records whether an exact verified statement was already available.
 
 ```python
-from mathos.memory.research_frontier import explore_frontier
+from remetheon.memory.research_frontier import explore_frontier
 
 report = explore_frontier(knowledge, seeds, max_evaluations=24,
                           persist=False, persistent_feedback=False)
@@ -39,7 +39,7 @@ report = explore_frontier(knowledge, seeds, max_evaluations=24,
 
 ```sh
 python -m unittest discover -s tests -p 'test_research_frontier.py' -v
-python -m mathos.memory.frontier_benchmark --output artifacts/discovery/frontier.json
+python -m remetheon.memory.frontier_benchmark --output artifacts/discovery/frontier.json
 ```
 
 Six test methods cover recursive synthesis, countermodel refinement,

@@ -5,10 +5,10 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
-from mathos.memory.parallel_research import ResearchQueue, execute_task
-from mathos.memory.portable_theorems import export_records, import_records
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.parallel_research import ResearchQueue, execute_task
+from remetheon.memory.portable_theorems import export_records, import_records
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
+from remetheon.memory.universal_ir import obligation
 
 
 def eq(n):
@@ -62,7 +62,7 @@ class ParallelTests(unittest.TestCase):
             queue.close()
 
     def test_staged_result_requires_central_replay(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated):
             queue=ResearchQueue(":memory:")
             worker,central=TheoremMemory(":memory:"),TheoremMemory(":memory:")
             jid=queue.submit(eq(7),method="tactic:reflexivity")
@@ -81,7 +81,7 @@ class ParallelTests(unittest.TestCase):
             central.close()
 
     def test_wrong_goal_and_forged_record_rejected(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated):
             q=ResearchQueue(":memory:")
             worker,central=TheoremMemory(":memory:"),TheoremMemory(":memory:")
             proof=worker.admit(eq(2),{"kind":"strategy","strategy":"reflexivity"})
@@ -101,7 +101,7 @@ class ParallelTests(unittest.TestCase):
             central.close()
 
     def test_dependency_stream_and_deferred_verifier(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated):
             worker,central=TheoremMemory(":memory:"),TheoremMemory(":memory:")
             a=worker.admit(TRUE,{"kind":"term","term":TERM})
             f=worker.admit(ARROW,{"kind":"term","term":IDENTITY})
@@ -114,7 +114,7 @@ class ParallelTests(unittest.TestCase):
             jid=q.submit(TRUE)
             task=q.claim("worker")
             q.report(task,status="candidate",root=root,records=records)
-            with patch("mathos.memory.general_theorem.check",return_value={"status":"deferred"}):
+            with patch("remetheon.memory.general_theorem.check",return_value={"status":"deferred"}):
                 self.assertEqual(q.accept_next(central)["status"],"verification_deferred")
             q.retry(jid)
             self.assertEqual(q.accept_next(central)["proof"],root)

@@ -58,7 +58,7 @@ are not rewritten. Historical proof replay does not imply current
 storage availability, and quarantine still applies.
 
 ```python
-from mathos.memory.scalable_research import wide_bridge, research_batch
+from remetheon.memory.scalable_research import wide_bridge, research_batch
 
 result = wide_bridge(knowledge, problem)
 batch = research_batch(knowledge, problem, goals)
@@ -66,7 +66,7 @@ batch = research_batch(knowledge, problem, goals)
 
 ```sh
 python -m unittest discover -s tests -p 'test_scalable_research.py' -v
-python -m mathos.memory.scalable_research_benchmark --seed 1729 --output artifacts/discovery/scalable-research.json
+python -m remetheon.memory.scalable_research_benchmark --seed 1729 --output artifacts/discovery/scalable-research.json
 ```
 
 Seven regression test methods, 64 seeded small oracle cases, six

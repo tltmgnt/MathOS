@@ -42,7 +42,7 @@ cleared, no dependencies rewritten, and no existing record is reinstated.
 An unavailable record is not necessarily a false theorem.
 
 ```python
-from mathos.memory.recursive_optimization import RecursiveOptimizer, propose_repairs
+from remetheon.memory.recursive_optimization import RecursiveOptimizer, propose_repairs
 
 engine = RecursiveOptimizer(knowledge, persistent_feedback=True)
 result = engine.prove(problem, persist=False)
@@ -51,7 +51,7 @@ review = propose_repairs(knowledge)
 
 ```sh
 python -m unittest discover -s tests -p 'test_recursive_optimization.py' -v
-python -m mathos.memory.optimization_benchmark --output artifacts/discovery/optimization.json
+python -m remetheon.memory.optimization_benchmark --output artifacts/discovery/optimization.json
 ```
 
 Five synthetic paired controls compare against adaptive topology routing.

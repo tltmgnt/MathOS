@@ -4,7 +4,7 @@ For x' = A x + b with nonnegative integer coefficients, a nonzero
 nonnegative integer weight w is sufficient if w^T A <= w^T and w^T b=0.
 This is a restricted exact invariant search, not general invariant inference.
 """
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure
 from mathos.research.research_acceleration import exact_replay
 
 

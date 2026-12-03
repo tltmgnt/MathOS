@@ -11,11 +11,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from mathos.memory import general_theorem, mathlib_adapter, universal_ir
-from mathos.memory.theorem_memory import (
+from remetheon.memory import general_theorem, mathlib_adapter, universal_ir
+from remetheon.memory.theorem_memory import (
     ReplayFailure, _contract, _digest, _json,
 )
-from mathos.memory.portable_theorems import export_records
+from remetheon.memory.portable_theorems import export_records
 
 MAX_REPLY = 262144
 MAX_NODES = 4096

@@ -13,7 +13,7 @@ and freshly replays the native theorem record.
 
 ```python
 from fractions import Fraction
-from mathos.memory.theorem_memory import TheoremMemory, _digest
+from remetheon.memory.theorem_memory import TheoremMemory, _digest
 from mathos.research.operator_algebra import _encode
 from mathos.research.polynomial_conservation import polynomial_map
 from mathos.research.invariant_transport import bridge

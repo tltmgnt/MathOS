@@ -22,7 +22,7 @@ expression can be outside this fragment. Fragment conflicts do not
 establish invalidity in Lean.
 
 ```python
-from mathos.memory.structural_type_inference import infer
+from remetheon.memory.structural_type_inference import infer
 term={"nodes":[{"op":"const","name":"id"},{"op":"nat","value":4},
                {"op":"app","fn":0,"args":[1]}],"root":2}
 print(infer(term,work_cap=1000))

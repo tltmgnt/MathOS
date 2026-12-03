@@ -6,12 +6,12 @@ formal evidence. Single writer; no fixed candidate or sample ceiling.
 """
 import json
 
-from mathos.memory.adaptive_research import AdaptiveResearch
-from mathos.memory.theorem_memory import (
+from remetheon.memory.adaptive_research import AdaptiveResearch
+from remetheon.memory.theorem_memory import (
     INIT_PROFILE, ReplayFailure, _contract, _digest, _json, _append,
 )
-from mathos.memory.theorem_schema import alpha_equal, match_schema
-from mathos.memory.theory_discovery import generalize_scoped
+from remetheon.memory.theorem_schema import alpha_equal, match_schema
+from remetheon.memory.theory_discovery import generalize_scoped
 from mathos.research import nat_conjectures as nat
 
 

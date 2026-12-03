@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from mathos.research.research_acceleration import GapAgenda, worker_packet
 from mathos.research import managed_workers as m
 from mathos.research import authenticated_exchange as legacy
@@ -82,7 +82,7 @@ class ManagedTests(unittest.TestCase):
 
     def test_signed_budget_and_fail_closed_consumption(self):
         self.reg.register("alpha",K1)
-        with patch("mathos.memory.general_theorem.check",side_effect=lambda g,**kw:
+        with patch("remetheon.memory.general_theorem.check",side_effect=lambda g,**kw:
                    {**obligation(g),"status":"kernel_checked"}):
             rid=self.worker.admit(TRUE,{"kind":"term","term":TERM})
             req=self.reg.issue(self.job,"alpha",K1,actions=3,now=10)

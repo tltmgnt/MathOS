@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.memory.knowledge import Knowledge, benchmark_xor
-from mathos.memory.registry import RUP, XOR, HALL, encode, xor_problem
-from mathos.memory.store import _h
+from remetheon.memory.knowledge import Knowledge, benchmark_xor
+from remetheon.memory.registry import RUP, XOR, HALL, encode, xor_problem
+from remetheon.memory.store import _h
 
 
 def problem():

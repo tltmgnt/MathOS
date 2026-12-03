@@ -30,9 +30,9 @@ memory identities remain unchanged. Existing consumers must opt in.
 
 Example:
 
-    from mathos.memory.open_research import export_bundle, verify_bundle, normalize
-    from mathos.memory.open_affine import recognize, verify_recognition
-    from mathos.memory.open_agenda import ResearchAgenda
+    from remetheon.memory.open_research import export_bundle, verify_bundle, normalize
+    from remetheon.memory.open_affine import recognize, verify_recognition
+    from remetheon.memory.open_agenda import ResearchAgenda
 
     n = 16
     seed = [[1], [2], [1, -1]]

@@ -4,13 +4,13 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_composition import forward_term, prove_with_records
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_support import record_supports, prove_guided
-from mathos.memory.proof_discovery import _arrow
-from mathos.memory.schema_research import SchemaResearch
-from mathos.memory.theorem_memory import TheoremMemory, _append
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.contextual_composition import forward_term, prove_with_records
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_support import record_supports, prove_guided
+from remetheon.memory.proof_discovery import _arrow
+from remetheon.memory.schema_research import SchemaResearch
+from remetheon.memory.theorem_memory import TheoremMemory, _append
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Limits
 
 
@@ -44,7 +44,7 @@ def simulated_check(goal, **kwargs):
 
 class SupportSelectionTests(unittest.TestCase):
     def test_model_supports_against_all_subsets(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 ids = [rule(mem, FALSE, 0), rule(mem, eq(0), 1),
@@ -90,7 +90,7 @@ class SupportSelectionTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_selection(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1","requires pinned Lean")
@@ -98,12 +98,12 @@ class SupportSelectionTests(unittest.TestCase):
         self._lifecycle()
 
     def test_fallback_and_persistent_policy(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b, noise = rule(mem,FALSE,0), rule(mem,eq(0),1), rule(mem,TRUE,99)
                 ctx = ContextualDiscovery(mem,[FALSE],eq(1))
-                with patch("mathos.memory.contextual_support.prove_with_records",
+                with patch("remetheon.memory.contextual_support.prove_with_records",
                            side_effect=[{"status":"candidate_rejected"}, {"status":"unresolved"}]) as call:
                     result = prove_guided(ctx,[noise,a,b])
                     self.assertEqual(result["status"],"unresolved")

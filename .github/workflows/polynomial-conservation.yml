@@ -27,7 +27,7 @@ on:
       - 'mathos/research/operator_algebra.py'
       - 'mathos/research/rational_operator_trace.py'
       - 'remetheon/proof_analysis/research_cost.py'
-      - 'mathos/memory/theorem_memory.py'
+      - 'remetheon/memory/theorem_memory.py'
       - 'mathos/research/bounded_dynamics_evaluation.py'
       - 'tests/test_bounded_dynamics_evaluation.py'
       - '.github/workflows/polynomial-conservation.yml'

@@ -10,8 +10,8 @@ API are unchanged. This is not automatic eviction or compression of the
 live theorem store.
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
-from mathos.memory.proof_archive import ProofArchive
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.proof_archive import ProofArchive
 
 source = TheoremMemory("theorems.sqlite")
 archive = ProofArchive("archive.sqlite")

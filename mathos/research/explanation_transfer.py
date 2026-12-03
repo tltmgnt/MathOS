@@ -9,7 +9,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 
 DIMENSIONS=("mathematical_correctness","justification","assumption_scope","clarity")
 _SPLITS={"dev","test"}

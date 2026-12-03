@@ -3,10 +3,10 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory import kernel_algebraic as k
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory import kernel_algebraic as k
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
 from mathos.research import semialgebraic_certificates as s
 
 
@@ -76,7 +76,7 @@ class KernelAlgebraicTests(unittest.TestCase):
         self.addCleanup(m.close)
         c=product_certificate()
         g,_=k.translate(c)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             with self.assertRaises(ReplayFailure):
                 k.admit(m,c)
         self.assertEqual(list(m.exact_candidates(g,profile=ml.PROFILE)),[])

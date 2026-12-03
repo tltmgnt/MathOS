@@ -3,8 +3,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import _digest
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import _digest
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance
 from scripts.source_resilience_benchmark import ARMS, THREE_ARMS, ALLOCATION_ARMS, run
 from scripts.resilience_cost_calibration import (
@@ -49,11 +49,11 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
                 self.assertEqual(expanded["before_withdrawal"]["minimum_withdrawal_count"], 1)
 
     def test_simulated_paired_source_cases(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._check(run(), CASES)
 
     def test_shared_check_cap_is_not_negative_evidence(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = run(cases=("or_comm_forward",), check_cap=1)
         for arm in report["cases"][0]["runs"]:
             self.assertLessEqual(arm["checker_calls"], 1)
@@ -104,7 +104,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
 
     def test_simulated_three_arm_missing_antecedent(self):
         cases = ("or_comm_forward", "nat_add_identities")
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._check_missing(run(cases=cases, missing_antecedent=True), cases)
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -144,7 +144,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
 
     def test_simulated_matched_allocation(self):
         cases = ("or_comm_forward", "nat_add_identities")
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = run(cases=cases, missing_antecedent=True, allocation_comparison=True,
                          max_expansions=1, max_discovery_steps=2)
         self._check_allocation(report, cases)
@@ -158,7 +158,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         print("SOURCE_RESILIENCE_ALLOCATION " + json.dumps(report, sort_keys=True), flush=True)
 
     def test_simulated_frozen_cost_calibration(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = calibrate_run(checker_weights=(16, 64), max_discovery_steps=4)
         policy = report["policy"]
         self.assertIn(policy["chosen_weight"], (16, 64))
@@ -202,7 +202,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
     def test_simulated_full_calibration_receipt(self):
         from copy import deepcopy
         from scripts.validate_resilience_calibration import receipt
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = calibrate_run()
         metadata = dict(commit="a"*40, lean_version="Lean (version 4.14.0, simulated)")
         result = receipt(report, **metadata)
@@ -223,7 +223,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
     def test_simulated_budget_transfer_without_retuning(self):
         from copy import deepcopy
         from scripts.resilience_budget_stability import compare
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             reference = calibrate_run(checker_weights=(16, 64), max_discovery_steps=4)
             result = compare(reference, step_caps=(2, 4))
         self.assertEqual(result["reference_policy_id"], reference["policy"]["policy_id"])
@@ -270,7 +270,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         from scripts.resilience_budget_stability import compare
         from scripts.resilience_policy_regret import analyze
         from scripts.resilience_cost_calibration import summarize
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             reference = calibrate_run(checker_weights=(16, 64), max_discovery_steps=4)
             study = compare(reference, step_caps=(2, 4))
         result = analyze(reference, study)
@@ -299,7 +299,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         from copy import deepcopy
         from scripts.contextual_strategy_source_evaluation import PROSPECTIVE_CASES
         from scripts.resilience_prospective_policy import run as prospective, evaluate
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = prospective(caps=(2, 4), checker_weights=(16, 64))
         self.assertEqual(report["status"], "evaluated")
         policy = report["policy"]
@@ -317,7 +317,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
 
     def test_incomplete_calibration_does_not_construct_evaluation(self):
         from scripts.resilience_prospective_policy import run as prospective
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = prospective(caps=(2,), checker_weights=(16,), check_cap=1)
         self.assertEqual(report["status"], "calibration_incomplete")
         self.assertIsNone(report["policy"])
@@ -327,7 +327,7 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         from scripts.contextual_strategy_source_evaluation import CROSS_DOMAIN_CASES
         from scripts.resilience_prospective_policy import run as prospective
         from scripts.resilience_cross_domain import transfer
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             reference = prospective(caps=(2,), checker_weights=(16,))
             result = transfer(reference)
         self.assertEqual(result["status"], "evaluated")
@@ -348,9 +348,9 @@ class SourceResilienceBenchmarkTests(unittest.TestCase):
         script = """
 from unittest.mock import patch
 import json
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.universal_ir import obligation
 from scripts.source_resilience_benchmark import run
-with patch("mathos.memory.general_theorem.check",
+with patch("remetheon.memory.general_theorem.check",
            side_effect=lambda goal, **kwargs: {**obligation(goal), "status": "kernel_checked"}):
     report = run(cases=("or_comm_forward", "nat_add_identities"), check_cap=1)
 print(json.dumps([c["manifest_id"] for c in report["cases"]]))

@@ -10,13 +10,13 @@ import math
 import time
 from collections import Counter
 
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     TheoremMemory, ReplayFailure, _contract, _digest, _json,
 )
-from mathos.memory import general_theorem, mathlib_adapter
-from mathos.memory.adaptive_research import AdaptiveResearch
-from mathos.memory.portable_theorems import export_records, import_records
-from mathos.memory.theorem_schema import alpha_equal
+from remetheon.memory import general_theorem, mathlib_adapter
+from remetheon.memory.adaptive_research import AdaptiveResearch
+from remetheon.memory.portable_theorems import export_records, import_records
+from remetheon.memory.theorem_schema import alpha_equal
 
 
 POLICIES=("fixed_tactics","cold_adaptive","trained_adaptive")

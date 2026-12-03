@@ -2,11 +2,11 @@ import copy
 import json
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.store import _h
-from mathos.memory.cross_domain_discovery import PROVED
-from mathos.memory.certified_integration import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.store import _h
+from remetheon.memory.cross_domain_discovery import PROVED
+from remetheon.memory.certified_integration import (
     _json, plan_transformations, verify_chain, export_proof, verify_bundle,
     replay_and_admit, integrated_discovery,
 )

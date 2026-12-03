@@ -6,9 +6,9 @@ of a Millennium claim. Only the existing trusted kernel admits proof recipes.
 import json
 from math import lcm
 
-from mathos.memory.adaptive_research import AdaptiveResearch
-from mathos.memory.portable_theorems import export_records, import_records
-from mathos.memory.theorem_memory import (
+from remetheon.memory.adaptive_research import AdaptiveResearch
+from remetheon.memory.portable_theorems import export_records, import_records
+from remetheon.memory.theorem_memory import (
     INIT_PROFILE, MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json,
 )
 from mathos.research.analytic_intervals import unpack

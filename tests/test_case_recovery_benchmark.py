@@ -2,8 +2,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from scripts.case_recovery_benchmark import compare, source_fixture
 
 
@@ -13,7 +13,7 @@ def simulated_check(goal, **kwargs):
 
 class CaseRecoveryBenchmarkTests(unittest.TestCase):
     def test_paired_preacquired_retention(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = compare(mode="preacquired")
         self.assertEqual(report["generalization_certification"], "NOT_CERTIFIED")
         all_run, delete_run = report["runs"]
@@ -31,7 +31,7 @@ class CaseRecoveryBenchmarkTests(unittest.TestCase):
                 self.assertLessEqual(run[phase]["charged_work_units"], report["work_cap_per_phase"])
 
     def test_library_mode_has_no_preacquired_credit_under_tiny_budget(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = compare(mode="library", check_cap=1, steps=1)
         self.assertEqual(report["runs"][0]["initial"], report["runs"][1]["initial"])
         for run in report["runs"]:

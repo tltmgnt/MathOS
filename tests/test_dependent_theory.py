@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory,ReplayFailure,INIT_PROFILE
-from mathos.memory.universal_ir import render
-from mathos.memory.portable_theorems import export_records,import_records
+from remetheon.memory.theorem_memory import TheoremMemory,ReplayFailure,INIT_PROFILE
+from remetheon.memory.universal_ir import render
+from remetheon.memory.portable_theorems import export_records,import_records
 from mathos.research.dependent_theory import (
     DefinitionLibrary,typed_witness,inhabitants,contextual_equality,equality_chain,
 )

@@ -4,13 +4,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.case_research import (CaseResearch, aggregate_completion_families,
+from remetheon.memory.case_research import (CaseResearch, aggregate_completion_families,
                                          proof_portfolio, withdrawal_cutsets,
                                          expand_proof_portfolio, expand_proof_portfolio_multistep)
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 from remetheon.proof_analysis.research_cost import observe_discovery_cost
 from scripts.contextual_strategy_benchmark import eq,rule,TRUE
@@ -76,7 +76,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_restart_and_quarantine(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN")=="1","requires pinned Lean")
@@ -84,7 +84,7 @@ class CaseResearchTests(unittest.TestCase):
         self._lifecycle()
 
     def test_missing_branch_stays_unresolved(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             mem=TheoremMemory(":memory:")
             try:
                 a,b=eq(1),eq(2)
@@ -102,7 +102,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_peeled_goal_and_checkpoint_corruption(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             mem=TheoremMemory(":memory:")
             try:
                 a,b=eq(1),eq(2)
@@ -149,7 +149,7 @@ class CaseResearchTests(unittest.TestCase):
             aggregate_completion_families({"L": [[a], [b]]}, limits=Limits(max_work=1))
 
     def test_aggregate_scoped_snapshot_and_adaptive_step(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b = eq(1), eq(2)
@@ -232,7 +232,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_shared_acquisition_restart_and_quarantine(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._shared_refinement_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -240,7 +240,7 @@ class CaseResearchTests(unittest.TestCase):
         self._shared_refinement_lifecycle()
 
     def test_acquisition_retry_preserves_case_checkpoint(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b, c = (eq(n) for n in (1, 2, 3))
@@ -248,7 +248,7 @@ class CaseResearchTests(unittest.TestCase):
                 for _ in range(3):
                     agenda.step_refine()
                 before = agenda._state()
-                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                with patch("remetheon.memory.case_research.ProofDiscovery.step_omega",
                            return_value={"status": "deferred"}):
                     event = agenda.step_refine()
                 self.assertEqual(event["acquisition_status"], "deferred")
@@ -325,7 +325,7 @@ class CaseResearchTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_dependency_policy_comparison(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self.assertEqual(self._dependency_comparison("all"), (6, 0))
             self.assertEqual(self._dependency_comparison("delete"), (2, 6))
 
@@ -334,7 +334,7 @@ class CaseResearchTests(unittest.TestCase):
         self.assertEqual(self._dependency_comparison("delete"), (2, 6))
 
     def test_dependency_trial_limit_retains_checked_incumbent(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self.assertEqual(self._dependency_comparison("delete", trials=0), (6, 0))
 
     def _repair_lifecycle(self):
@@ -407,7 +407,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_selective_repair_restart(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._repair_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -415,7 +415,7 @@ class CaseResearchTests(unittest.TestCase):
         self._repair_lifecycle()
 
     def test_repair_withdrawn_major_and_transient_failure(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b = eq(1), eq(2)
@@ -516,7 +516,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_alternative_route_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._alternative_route_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -524,13 +524,13 @@ class CaseResearchTests(unittest.TestCase):
         self._alternative_route_lifecycle()
 
     def test_alternative_deferred_and_explicit_retry(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 false = {"nodes": [{"op": "const", "name": "False"}], "root": 0}
                 agenda = CaseResearch(ContextualDiscovery(mem, [], false))
                 before = agenda._state()
-                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                with patch("remetheon.memory.case_research.ProofDiscovery.step_omega",
                            return_value={"status": "deferred"}):
                     event = agenda.step_alternative(max_alternative_steps=1)
                 self.assertEqual(event["status"], "alternative_attempted")
@@ -614,7 +614,7 @@ class CaseResearchTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_proof_portfolio_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._portfolio_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -672,7 +672,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_portfolio_expansion_restart(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._portfolio_expansion_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -719,7 +719,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_multistep_portfolio_restart(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._multistep_portfolio_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -768,7 +768,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_adaptive_allocation_restart(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._allocation_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -786,7 +786,7 @@ class CaseResearchTests(unittest.TestCase):
 
 
     def test_repair_transitive_quarantine_and_preserve_sibling(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             with tempfile.TemporaryDirectory() as directory:
                 db = Path(directory)/"repair.sqlite"
                 p, r, c, noise = (eq(n) for n in (11, 12, 13, 99))
@@ -854,7 +854,7 @@ class CaseResearchTests(unittest.TestCase):
                     mem.close()
 
     def test_repair_quarantined_major_discards_only_checkpoint_subtree(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b = eq(1), eq(2)
@@ -876,7 +876,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_repair_blocks_immutable_source_and_unexplained_replay_error(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b, c = (eq(n) for n in (1, 2, 3))
@@ -926,7 +926,7 @@ class CaseResearchTests(unittest.TestCase):
                     mem.replay(direct)
                     mem.replay(direct)
                     return {"status": "expanded", "goal": plan.root}
-                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                with patch("remetheon.memory.case_research.ProofDiscovery.step_omega",
                            autospec=True, side_effect=expensive):
                     event = expand_proof_portfolio_multistep(
                         ctx, allocation_policy="cost_sensitive", max_discovery_steps=1)
@@ -942,7 +942,7 @@ class CaseResearchTests(unittest.TestCase):
                     Budget(Limits()).tick(1)
                     mem.replay(direct)
                     return {"status": "expanded", "goal": plan.root}
-                with patch("mathos.memory.case_research.ProofDiscovery.step_omega",
+                with patch("remetheon.memory.case_research.ProofDiscovery.step_omega",
                            autospec=True, side_effect=cheap):
                     event = expand_proof_portfolio_multistep(
                         ctx, allocation_policy="cost_sensitive", max_discovery_steps=2)
@@ -959,7 +959,7 @@ class CaseResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_cost_sensitive_allocation(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._cost_accounting_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")

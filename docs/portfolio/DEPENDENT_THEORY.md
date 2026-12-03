@@ -7,7 +7,7 @@ dependency-preserving equality transformations.
 ## Typed definitions and dependent inhabitants
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.dependent_theory import DefinitionLibrary
 
 m = TheoremMemory("theory.sqlite", timeout=30)

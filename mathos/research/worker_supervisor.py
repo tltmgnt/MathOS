@@ -127,7 +127,7 @@ def _request(mode, envelope,worker,key):
 def _check_response(mode,request,response,worker,key):
     """Authenticate response binding, not mathematical correctness."""
     from mathos.research import authenticated_exchange as legacy
-    from mathos.memory.theorem_memory import _digest
+    from remetheon.memory.theorem_memory import _digest
     if mode=="managed":
         from mathos.research import managed_workers as managed
         body,inner,derived=managed._request(request,worker,key,int(time.time()))
@@ -154,7 +154,7 @@ def _child(args):
     os.environ.pop("MATHOS_WORKER_KEY",None)
     request=json.loads(_read(args.request))
     _,signed_actions=_request(args.mode,request,args.worker,key)
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
     memory=TheoremMemory(args.db,lean=args.lean,mathlib_root=args.mathlib_root,
                          timeout=POLICY["backend_timeout_seconds"])
     try:

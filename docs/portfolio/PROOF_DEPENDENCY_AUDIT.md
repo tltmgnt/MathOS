@@ -6,7 +6,7 @@ the native checker or repair the database.
 
 ## Interface
 
-    from mathos.memory.proof_dependency_audit import audit, impacted
+    from remetheon.memory.proof_dependency_audit import audit, impacted
     report = audit(memory, [root_id], work_cap=100000, check_cap=40)
     roots = impacted(report, dependency_id)
 

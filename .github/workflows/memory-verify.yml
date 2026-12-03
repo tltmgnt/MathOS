@@ -2,7 +2,8 @@ name: Verified lemma memory and reference RUP
 on:
   pull_request:
     paths:
-      - 'mathos/memory/**'
+      - 'remetheon/memory/**'
+      - 'tests/test_remetheon_research_namespace.py'
       - 'remetheon/verify/**'
       - 'mathos/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_*hall*.py'
@@ -67,11 +68,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Verify canonical research namespace and active memory imports
+        run: python -m unittest discover -s tests -p 'test_remetheon_research_namespace.py' -v
       - run: python -m unittest discover -s tests -p 'test_memory_verify.py' -v
       - run: python -m unittest discover -s tests -p 'test_knowledge_integration.py' -v
       - run: python -m unittest discover -s tests -p 'test_formal_memory.py' -v
       - run: python -m unittest discover -s tests -p 'test_discovery_benchmark.py' -v
-      - run: python -m mathos.memory.discovery_benchmark --seed 1729 --output artifacts/discovery/transfer.json
+      - run: python -m remetheon.memory.discovery_benchmark --seed 1729 --output artifacts/discovery/transfer.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-discovery-transfer
@@ -79,7 +82,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_xor_abstraction.py' -v
-      - run: python -m mathos.memory.abstraction_benchmark --seed 1729 --output artifacts/discovery/abstraction.json
+      - run: python -m remetheon.memory.abstraction_benchmark --seed 1729 --output artifacts/discovery/abstraction.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-xor-abstraction
@@ -87,7 +90,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_xor_planner.py' -v
-      - run: python -m mathos.memory.planning_benchmark --seed 1729 --output artifacts/discovery/planning.json
+      - run: python -m remetheon.memory.planning_benchmark --seed 1729 --output artifacts/discovery/planning.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-xor-planning
@@ -95,7 +98,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_adaptive_discovery.py' -v
-      - run: python -m mathos.memory.adaptive_benchmark --output artifacts/discovery/adaptive.json
+      - run: python -m remetheon.memory.adaptive_benchmark --output artifacts/discovery/adaptive.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-adaptive-discovery
@@ -103,7 +106,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_xor_topology.py' -v
-      - run: python -m mathos.memory.topology_benchmark --output artifacts/discovery/topology.json
+      - run: python -m remetheon.memory.topology_benchmark --output artifacts/discovery/topology.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-xor-topology
@@ -111,7 +114,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_recursive_optimization.py' -v
-      - run: python -m mathos.memory.optimization_benchmark --output artifacts/discovery/optimization.json
+      - run: python -m remetheon.memory.optimization_benchmark --output artifacts/discovery/optimization.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-recursive-optimization
@@ -119,7 +122,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_research_frontier.py' -v
-      - run: python -m mathos.memory.frontier_benchmark --output artifacts/discovery/frontier.json
+      - run: python -m remetheon.memory.frontier_benchmark --output artifacts/discovery/frontier.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-research-frontier
@@ -127,7 +130,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_research_metacognition.py' -v
-      - run: python -m mathos.memory.metacognition_benchmark --output artifacts/discovery/metacognition.json
+      - run: python -m remetheon.memory.metacognition_benchmark --output artifacts/discovery/metacognition.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-research-metacognition
@@ -135,7 +138,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_higher_abstraction.py' -v
-      - run: python -m mathos.memory.higher_abstraction_benchmark --output artifacts/discovery/higher-abstraction.json
+      - run: python -m remetheon.memory.higher_abstraction_benchmark --output artifacts/discovery/higher-abstraction.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-higher-abstraction
@@ -143,7 +146,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
-      - run: python -m mathos.memory.mathematical_ir_benchmark --output artifacts/discovery/mathematical-ir.json
+      - run: python -m remetheon.memory.mathematical_ir_benchmark --output artifacts/discovery/mathematical-ir.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-mathematical-ir
@@ -151,7 +154,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_cross_domain_discovery.py' -v
-      - run: python -m mathos.memory.cross_domain_benchmark --output artifacts/discovery/cross-domain.json
+      - run: python -m remetheon.memory.cross_domain_benchmark --output artifacts/discovery/cross-domain.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-cross-domain-discovery
@@ -159,7 +162,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_certified_integration.py' -v
-      - run: python -m mathos.memory.certified_integration_benchmark --output artifacts/discovery/certified-integration.json
+      - run: python -m remetheon.memory.certified_integration_benchmark --output artifacts/discovery/certified-integration.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-certified-integration
@@ -167,7 +170,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - run: python -m unittest discover -s tests -p 'test_scalable_research.py' -v
-      - run: python -m mathos.memory.scalable_research_benchmark --seed 1729 --output artifacts/discovery/scalable-research.json
+      - run: python -m remetheon.memory.scalable_research_benchmark --seed 1729 --output artifacts/discovery/scalable-research.json
       - uses: actions/upload-artifact@v4
         with:
           name: mathos-scalable-research

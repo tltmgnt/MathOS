@@ -5,7 +5,7 @@ not new Lean types or axioms. All quantified checks range over the
 entire supplied finite carrier, not a statistical sample.
 """
 from itertools import product
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 
 KINDS=("group","ring","field","module")
 _GROUP={"one":((),"G"),"mul":(("G","G"),"G"),"inv":(("G",),"G")}

@@ -8,7 +8,7 @@ the conclusion. Confidence is a declared forecast, not assurance.
 from fractions import Fraction
 import json
 
-from mathos.memory.theorem_memory import _digest, _json, _contract, INIT_PROFILE, ReplayFailure
+from remetheon.memory.theorem_memory import _digest, _json, _contract, INIT_PROFILE, ReplayFailure
 from mathos.research import nat_conjectures as nat
 from mathos.research.symbolic_polynomials import certify, verify
 from remetheon.proof_analysis.research_cost import limit_discovery_cost, charge_work

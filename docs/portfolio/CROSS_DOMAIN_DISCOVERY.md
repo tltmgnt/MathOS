@@ -39,7 +39,7 @@ inconsistent seeds. This is deterministic bounded enumeration, not
 general autonomous conjecture synthesis.
 
 ```python
-from mathos.memory.cross_domain_discovery import (
+from remetheon.memory.cross_domain_discovery import (
     recognize_affine, hybrid_prove, verify_hybrid, discover_hybrid,
 )
 
@@ -53,7 +53,7 @@ discovery = discover_hybrid(knowledge, 2, cnf)
 
 ```sh
 python -m unittest discover -s tests -p 'test_cross_domain_discovery.py' -v
-python -m mathos.memory.cross_domain_benchmark --output artifacts/discovery/cross-domain.json
+python -m remetheon.memory.cross_domain_benchmark --output artifacts/discovery/cross-domain.json
 ```
 
 Seven regression methods and eight designed benchmark cases plus

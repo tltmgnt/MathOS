@@ -7,7 +7,7 @@ evidence. Every carrier receives its own exact proof and replay.
 from fractions import Fraction
 from math import comb, lcm
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import nat_conjectures as nat

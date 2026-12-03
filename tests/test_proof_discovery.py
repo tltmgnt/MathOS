@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.proof_discovery import ProofDiscovery, subgraph
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.proof_discovery import ProofDiscovery, subgraph
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -42,7 +42,7 @@ def simulated_check(goal, **kwargs):
 class DiscoveryTests(unittest.TestCase):
     def test_restart_and_alternative_routes(self):
         with tempfile.TemporaryDirectory() as d, patch(
-                "mathos.memory.general_theorem.check", side_effect=simulated_check):
+                "remetheon.memory.general_theorem.check", side_effect=simulated_check):
             path = Path(d) / "discovery.sqlite"
             mem = TheoremMemory(path)
             plan = ProofDiscovery(mem, TARGET)
@@ -65,7 +65,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(subgraph(g, 1499)["nodes"]), 1500)
 
     def test_deferred_checkpoint_is_not_refutation(self):
-        with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+        with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
             mem = TheoremMemory(":memory:")
             plan = ProofDiscovery(mem, TRUE)
             self.assertEqual(list(plan.run())[-1]["status"], "deferred")

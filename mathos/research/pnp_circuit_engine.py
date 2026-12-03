@@ -4,7 +4,7 @@ Finite, acyclic, single-output circuits over a fixed fan-in-two Boolean basis.
 No fixed application-level circuit size or input-count cap. Exact SAT
 reasoning and sparse algebraic normal forms can still take exponential time.
 """
-from mathos.memory.open_research import cnf, solve_sat, verify_sat
+from remetheon.memory.open_research import cnf, solve_sat, verify_sat
 
 
 _ARITY = {"false": 0, "true": 0, "not": 1, "and": 2, "or": 2, "xor": 2}

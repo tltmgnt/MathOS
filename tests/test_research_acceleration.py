@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure, MATHLIB_PROFILE
 from mathos.research import research_acceleration as r
 from mathos.research import research_review as review
 from mathos.research.theorem_benchmark import validate_corpus
@@ -35,7 +35,7 @@ class AccelerationTests(unittest.TestCase):
     def test_exact_refinement_translation_and_tamper(self):
         c = compactness("3/7", 2, "1/3")
         goal = r.compactness_goal("3/7", 2, "1/3", c)
-        from mathos.memory.universal_ir import render
+        from remetheon.memory.universal_ir import render
         self.assertIn("Nat", render(goal))
         bad = copy.deepcopy(c)
         bad["dimension"] += 1

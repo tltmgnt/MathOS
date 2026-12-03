@@ -5,7 +5,7 @@ an exact finite-model result, not a formal Lean theorem or an inference
 from two structures sharing a name.
 """
 from itertools import product
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research.finite_algebra import SIGNATURES, SORTS, checked, _op
 from mathos.research.algebra_morphisms import verify_morphism
 

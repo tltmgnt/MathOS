@@ -3,12 +3,12 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.governed_research import run_governed_session, replay_session_receipt
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory import general_theorem
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.governed_research import run_governed_session, replay_session_receipt
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_benchmark import TRUE, eq, rule
 
 

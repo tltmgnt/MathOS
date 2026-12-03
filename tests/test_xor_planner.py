@@ -1,10 +1,10 @@
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.planning_benchmark import corpus, run
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.xor_planner import prove_planned
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.planning_benchmark import corpus, run
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.xor_planner import prove_planned
 
 
 class Planner(unittest.TestCase):

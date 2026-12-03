@@ -7,10 +7,10 @@ kernel can admit that evidence.
 """
 import json
 
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     INIT_PROFILE, ReplayFailure, _append, _contract, _digest, _json,
 )
-from mathos.memory.proof_discovery import subgraph
+from remetheon.memory.proof_discovery import subgraph
 
 
 def _emit(nodes,op,**kw):

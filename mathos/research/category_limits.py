@@ -1,6 +1,6 @@
 """Finite diagram cones, limits and colimits with universal-property replay."""
 from itertools import product
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research.finite_categories import checked,_verify_functor,_idx,_hom
 
 

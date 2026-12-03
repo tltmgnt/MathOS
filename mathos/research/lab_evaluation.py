@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 from mathos.research import domain_router as router
 
 ARMS=("native_replay","envelope_replay")

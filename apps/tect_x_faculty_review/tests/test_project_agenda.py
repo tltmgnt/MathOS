@@ -7,7 +7,7 @@ from app import create_app
 from test_project_access import stores,login,membership,API
 
 def test_project_agenda_projection_and_quarantine(stores):
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
     from mathos.research.research_acceleration import GapAgenda
     review,config,_,paths,ids,users=stores
     _,alice,bob=users
@@ -53,7 +53,7 @@ def test_project_agenda_projection_and_quarantine(stores):
         assert c.get(API+"/beta/agenda").json()["initialized"] is False
 
 def test_agenda_fails_closed_on_corruption_and_budget(stores,monkeypatch):
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
     from mathos.research.research_acceleration import GapAgenda
     from mathos.research import agenda_inventory as inv
     review,config,_,paths,ids,users=stores

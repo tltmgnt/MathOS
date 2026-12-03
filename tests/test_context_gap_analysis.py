@@ -3,9 +3,9 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.context_gap_analysis import context_gaps
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.context_gap_analysis import context_gaps
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
@@ -91,7 +91,7 @@ class ContextGapTests(unittest.TestCase):
             mem.close()
 
     def test_record_lifecycle_simulated_backend(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._record_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")

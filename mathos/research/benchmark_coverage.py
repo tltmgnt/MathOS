@@ -3,7 +3,7 @@
 The independent curator supplies the inventory from the exact dataset revision.
 Completeness of IDs is not semantic equivalence or proof of independence.
 """
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research.theorem_benchmark import validate_corpus
 
 

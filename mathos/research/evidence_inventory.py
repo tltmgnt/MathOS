@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from mathos.memory.theorem_memory import _digest, _id
+from remetheon.memory.theorem_memory import _digest, _id
 
 MAX_BODY_BYTES = 262144
 MAX_DIRECT_EDGES = 100

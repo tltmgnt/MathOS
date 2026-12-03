@@ -8,9 +8,9 @@ from unittest.mock import patch
 from mathos.research import distributed_cad as x
 from mathos.research import persistent_real_cad as d
 from mathos.research import recursive_real_cad as cad
-from mathos.memory.cad_research_memory import CADResearchMemory
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.cad_research_memory import CADResearchMemory
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 
 
 def t(k,c=1):
@@ -129,7 +129,7 @@ class DistributedCADTests(unittest.TestCase):
         # Storage-only regression: the existing theorem memory's kernel
         # integration tests exercise the actual pinned verifier.
         self.finish()
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             mem,m=self.memory()
             true={"nodes":[{"op":"const","name":"True"}],"root":0}
             proof={"nodes":[{"op":"const","name":"True.intro"}],"root":0}

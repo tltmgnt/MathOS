@@ -7,7 +7,7 @@ verified independently. No arbitrary domain or semantic equivalence.
 from fractions import Fraction
 import json
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import polynomial_conservation as conservation

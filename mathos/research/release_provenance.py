@@ -11,7 +11,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 
 KINDS={"source","documentation","dataset","model","configuration","license"}
 CLASSIFICATIONS={"public","restricted","unknown"}

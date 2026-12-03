@@ -151,7 +151,7 @@ def _claim(con,catalog,request_id,now):
 
 
 def _receipt(row,plan,result):
-    from mathos.memory.theorem_memory import _digest
+    from remetheon.memory.theorem_memory import _digest
     from mathos.research.local_replay import MAX_REPORT_BYTES
     if type(result) is not dict or set(result)!={"body","receipt_id"}:
         raise ValueError("invalid local receipt")

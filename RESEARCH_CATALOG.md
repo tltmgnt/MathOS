@@ -56,9 +56,9 @@ The v2 path has no fixed six-variable, 128-clause, 768-literal, three-edge, 24-c
 ### Quick start: symbolic research and persistent discovery
 
 ```python
-from mathos.memory.open_research import export_bundle, verify_bundle, normalize
-from mathos.memory.open_affine import recognize, verify_recognition
-from mathos.memory.open_agenda import ResearchAgenda
+from remetheon.memory.open_research import export_bundle, verify_bundle, normalize
+from remetheon.memory.open_affine import recognize, verify_recognition
+from remetheon.memory.open_agenda import ResearchAgenda
 
 n = 16
 seed = [[1], [2], [1, -1]]
@@ -85,7 +85,7 @@ lean formal/OpenResearch.lean
 
 **Long-term objective:** build an extensible research system that can pursue all Millennium Prize problem domains through reusable verified mathematical knowledge, symbolic abstraction, general proof decomposition and specialized mathematical engines. The v2 implementation is currently finite Boolean/GF(2) only; general Mathlib integration, heterogeneous proof graphs, distributed search, infinite-dimensional reasoning and independent mathematical discovery remain research goals. Removing fixed software ceilings does not guarantee termination, efficient SAT solving or solutions to open problems.
 
-[Implementation and usage guide](docs/portfolio/OPEN_RESEARCH.md) · [Python source](mathos/memory/open_research.py) · [Lean source](formal/OpenResearch.lean) · [Regression suite](tests/test_open_research.py)
+[Implementation and usage guide](docs/portfolio/OPEN_RESEARCH.md) · [Python source](remetheon/memory/open_research.py) · [Lean source](formal/OpenResearch.lean) · [Regression suite](tests/test_open_research.py)
 
 ## General theorem reasoning and Mathlib integration
 

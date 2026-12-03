@@ -2,10 +2,10 @@ name: Structural type inference regression
 on:
   pull_request:
     paths:
-      - 'mathos/memory/structural_type_inference.py'
+      - 'remetheon/memory/structural_type_inference.py'
       - 'tests/test_structural_type_inference.py'
-      - 'mathos/memory/universal_ir.py'
-      - 'mathos/memory/theorem_schema.py'
+      - 'remetheon/memory/universal_ir.py'
+      - 'remetheon/memory/theorem_schema.py'
       - '.github/workflows/structural-type-inference.yml'
   workflow_dispatch:
 permissions:

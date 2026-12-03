@@ -92,7 +92,7 @@ Gram block multiplying the constraints x, y and t, and unit ideal
 multiplier. In code:
 
 ```python
-from mathos.memory import kernel_parameter_witnesses as k
+from remetheon.memory import kernel_parameter_witnesses as k
 from mathos.research import semialgebraic_certificates as s
 
 fs = [[{"powers":[1,0],"coefficient":"1"}],

@@ -5,7 +5,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory, _digest
+from remetheon.memory.theorem_memory import TheoremMemory, _digest
 from mathos.research.operator_algebra import _encode
 from mathos.research import polynomial_conservation as d
 from mathos.research import continuous_invariants as c
@@ -115,7 +115,7 @@ class UnifiedDynamicsTests(unittest.TestCase):
     def test_terminal_checkpoint_cannot_escape_unified_template(self):
         # A syntactically valid and mathematically sound native certificate
         # may still be outside the unified job's declared search template.
-        from mathos.memory.theorem_memory import _json
+        from remetheon.memory.theorem_memory import _json
         m=TheoremMemory(":memory:")
         try:
             j=JOBS[5]

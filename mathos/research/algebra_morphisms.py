@@ -1,6 +1,6 @@
 """Finite algebra morphisms, isomorphism search and product witnesses."""
 from itertools import product
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research.finite_algebra import (
     SIGNATURES,SORTS,_index,_op,checked,structure,
 )

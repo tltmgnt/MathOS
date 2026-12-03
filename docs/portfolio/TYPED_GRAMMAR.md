@@ -8,7 +8,7 @@ rule registry. It does not extend the trusted Lean inference rules.
 ## Typed expression generation
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
 from mathos.research.typed_grammar import Grammar
 from mathos.research.grammar_research import GrammarResearch, RuleBook
 

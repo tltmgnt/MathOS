@@ -1,14 +1,14 @@
 import copy
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.mathematical_ir import bridge_xor_cnf, knowledge_graph
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.cross_domain_discovery import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.mathematical_ir import bridge_xor_cnf, knowledge_graph
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.cross_domain_discovery import (
     recognize_affine, verify_correspondence, hybrid_prove, verify_hybrid, discover_hybrid,
 )
-from mathos.memory.xor_transfer import PROVED
+from remetheon.memory.xor_transfer import PROVED
 
 
 def parity(*variables, rhs):

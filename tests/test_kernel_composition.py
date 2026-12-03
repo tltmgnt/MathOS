@@ -5,12 +5,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_composition as c
-from mathos.memory import kernel_conjecture_agenda as a
-from mathos.memory import kernel_algebraic as ka
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import theorem_memory as tm
-from mathos.memory import portable_theorems as portable
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import kernel_conjecture_agenda as a
+from remetheon.memory import kernel_algebraic as ka
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import theorem_memory as tm
+from remetheon.memory import portable_theorems as portable
 from mathos.research import semialgebraic_certificates as s
 from fractions import Fraction as Q
 
@@ -95,7 +95,7 @@ class KernelCompositionTests(unittest.TestCase):
 
     def test_memory_dependency_quarantine_and_portable(self):
         g,r=generated()
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             m=tm.TheoremMemory(":memory:",mathlib_root="unused")
             other=tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(m.close)
@@ -130,16 +130,16 @@ class KernelCompositionTests(unittest.TestCase):
             path=Path(directory)/"agenda.sqlite"
             agenda=a.ConjectureAgenda(path,m)
             rid=agenda.add(true())
-            with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"rejected"}):
+            with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"rejected"}):
                 self.assertEqual(agenda.step(rid)["status"],"rejected")
             agenda.close()
             agenda=a.ConjectureAgenda(path,m)
             try:
                 self.assertEqual(agenda._load(rid)[1]["tactic"],1)
-                with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+                with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
                     self.assertEqual(agenda.step(rid)["status"],"deferred")
                 self.assertEqual(agenda._load(rid)[1]["tactic"],1)
-                with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+                with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                     self.assertEqual(agenda.step(rid)["status"],"kernel_checked")
                     self.assertEqual(agenda.result(rid)["evidence"]["status"],"kernel_checked")
             finally:
@@ -149,7 +149,7 @@ class KernelCompositionTests(unittest.TestCase):
         m=tm.TheoremMemory(":memory:",mathlib_root="unused")
         self.addCleanup(m.close)
         r=compose("derive",strategy="propositional",premises=[])
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"rejected"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"rejected"}):
             with self.assertRaises(tm.ReplayFailure):
                 c.admit(m,true(),r)
         self.assertEqual(list(m.exact_candidates(true(),profile=tm.MATHLIB_PROFILE)),[])

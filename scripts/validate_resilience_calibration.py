@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from scripts.resilience_cost_calibration import (
     CALIBRATION, EVALUATION, DEFAULT_WEIGHTS, calibrate, evaluate,
 )

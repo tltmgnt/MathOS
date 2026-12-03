@@ -4,9 +4,9 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory, MATHLIB_PROFILE
-from mathos.memory import mathlib_adapter
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory, MATHLIB_PROFILE
+from remetheon.memory import mathlib_adapter
+from remetheon.memory.universal_ir import obligation
 from mathos.research.kernel_replay_packet import export_packet,replay_packet,validate_packet,_seal
 
 SHA="a"*40
@@ -70,7 +70,7 @@ class KernelReplayPacketTests(unittest.TestCase):
             return {**obligation(g),"status":"kernel_checked","source_sha256":"f"*64,
                     "lean_version":"Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit abc, Release)",
                     "transitive_axioms":[]}
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN")=="1","requires pinned Lean")

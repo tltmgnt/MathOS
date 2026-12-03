@@ -8,7 +8,7 @@ resilience, then checker calls and measured work. No runtime calibration.
 import argparse
 import json
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from scripts.source_resilience_benchmark import ALLOCATION_ARMS, run as benchmark
 
 CALIBRATION = ("and_imp_left", "and_imp")

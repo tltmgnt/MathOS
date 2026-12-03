@@ -4,10 +4,10 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_schema import _joint_bindings, prove_with_schemas, specialize_contextual
-from mathos.memory.theorem_memory import INIT_PROFILE, TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_schema import _joint_bindings, prove_with_schemas, specialize_contextual
+from remetheon.memory.theorem_memory import INIT_PROFILE, TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
@@ -118,7 +118,7 @@ class MultiAnchorTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -126,7 +126,7 @@ class MultiAnchorTests(unittest.TestCase):
         self._lifecycle()
 
     def test_limit_does_not_admit_unchecked_instance(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 schema(mem)

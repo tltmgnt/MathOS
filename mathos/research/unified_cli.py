@@ -6,7 +6,7 @@ from pathlib import Path
 
 from mathos.research.unified_research import UnifiedResearch
 from mathos.research.domain_router import catalog
-from mathos.memory.theorem_memory import TheoremMemory,INIT_PROFILE,MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory,INIT_PROFILE,MATHLIB_PROFILE
 
 
 def main(argv=None):

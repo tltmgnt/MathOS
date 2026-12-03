@@ -9,7 +9,7 @@ from math import lcm
 import json
 import re
 
-from mathos.memory.theorem_memory import _digest, _json, _contract, MATHLIB_PROFILE, ReplayFailure
+from remetheon.memory.theorem_memory import _digest, _json, _contract, MATHLIB_PROFILE, ReplayFailure
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 

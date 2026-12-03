@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.memory.store import MathMemory, _h
+from remetheon.memory.store import MathMemory, _h
 from remetheon.verify.rup import parse_dimacs, check_refutation, check_model, CheckError
 
 CNF = [[1, 2], [1, -2], [-1, 2], [-1, -2]]

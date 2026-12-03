@@ -69,7 +69,8 @@
       "remetheon.verify",
       "remetheon.millennium_omega",
       "remetheonx",
-      "remetheon.proof_analysis"
+      "remetheon.proof_analysis",
+      "remetheon.memory"
     ]
   }
 }

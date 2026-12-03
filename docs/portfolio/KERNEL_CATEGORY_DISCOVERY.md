@@ -33,7 +33,7 @@ product functor the third object uses the first level.
 ## Persistent discovery
 
 ```python
-from mathos.memory.kernel_category_discovery import CategoryLab
+from remetheon.memory.kernel_category_discovery import CategoryLab
 
 lab = CategoryLab("categories.sqlite", theorem_memory)
 try:

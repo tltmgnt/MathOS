@@ -3,8 +3,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_benchmark import compare, fixture, fingerprint
 
 
@@ -34,7 +34,7 @@ class StrategyBenchmarkTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_isolated_comparison(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._comparison()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -42,7 +42,7 @@ class StrategyBenchmarkTests(unittest.TestCase):
         self._comparison(emit=True)
 
     def test_shared_caps_and_final_replay(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 ctx, ids = fixture(mem, "local_only")
@@ -63,7 +63,7 @@ class StrategyBenchmarkTests(unittest.TestCase):
                 mem.close()
 
     def test_unresolved_and_arm_order_independence(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 ctx, ids = fixture(mem, "unresolved")

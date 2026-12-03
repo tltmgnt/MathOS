@@ -8,7 +8,7 @@ No signature, external independence or novelty claim is implied.
 import json
 import re
 
-from mathos.memory.theorem_memory import _contract, _digest, _json, ReplayFailure
+from remetheon.memory.theorem_memory import _contract, _digest, _json, ReplayFailure
 from remetheon.proof_analysis.research_cost import limit_discovery_cost, charge_work, charge_check
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import domain_router

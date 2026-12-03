@@ -1,9 +1,9 @@
 """Interleaved grammar exploration and replay-gated mathematical rule reuse."""
-from mathos.memory.adaptive_research import AdaptiveResearch
-from mathos.memory.theorem_memory import ReplayFailure,_contract
-from mathos.memory.theorem_schema import match_schema
-from mathos.memory.theory_discovery import pattern_term
-from mathos.memory.proof_discovery import subgraph
+from remetheon.memory.adaptive_research import AdaptiveResearch
+from remetheon.memory.theorem_memory import ReplayFailure,_contract
+from remetheon.memory.theorem_schema import match_schema
+from remetheon.memory.theory_discovery import pattern_term
+from remetheon.memory.proof_discovery import subgraph
 
 
 class GrammarResearch:

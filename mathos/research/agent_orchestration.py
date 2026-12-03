@@ -7,8 +7,8 @@ execution is supplied. Each call has a renewable instrumented allowance.
 """
 import json
 
-from mathos.memory.theorem_memory import INIT_PROFILE, MATHLIB_PROFILE, _digest, _json
-from mathos.memory.parallel_research import _positive
+from remetheon.memory.theorem_memory import INIT_PROFILE, MATHLIB_PROFILE, _digest, _json
+from remetheon.memory.parallel_research import _positive
 from remetheon.proof_analysis.research_cost import (
     limit_discovery_cost, charge_work, charge_check,
 )

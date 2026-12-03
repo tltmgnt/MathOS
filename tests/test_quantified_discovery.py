@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.quantified_discovery import prove_quantified, quantified_term
-from mathos.memory.theorem_memory import TheoremMemory, _contract, INIT_PROFILE
-from mathos.memory.theorem_schema import generalize_pair, match_schema
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.quantified_discovery import prove_quantified, quantified_term
+from remetheon.memory.theorem_memory import TheoremMemory, _contract, INIT_PROFILE
+from remetheon.memory.theorem_schema import generalize_pair, match_schema
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Limits
 
 
@@ -138,7 +138,7 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_quantified_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -157,7 +157,7 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
             self.assertEqual(prove_quantified(mem, goal)["status"], "unresolved")
             self.assertEqual(prove_quantified(mem, symbolic_implication(),
                                              limits=Limits(max_work=1))["status"], "deferred")
-            with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+            with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
                 self.assertEqual(prove_quantified(mem, symbolic_implication())["status"], "deferred")
             self.assertEqual(list(mem.db.iterdump()), before)
         finally:
@@ -209,7 +209,7 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_extended_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._extended_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -220,7 +220,7 @@ class QuantifiedDiscoveryTests(unittest.TestCase):
         mem = TheoremMemory(":memory:")
         try:
             before = list(mem.db.iterdump())
-            with patch("mathos.memory.general_theorem.check",
+            with patch("remetheon.memory.general_theorem.check",
                        return_value={"status": "deferred"}):
                 result = prove_quantified(mem, dependent_witness(), extended=True)
                 self.assertEqual(result["status"], "deferred")
@@ -253,7 +253,7 @@ def long_implication_chain(length=3):
 
 class ResumableQuantifiedResearchTests(unittest.TestCase):
     def _restart_lifecycle(self):
-        from mathos.memory.quantified_research import QuantifiedResearch
+        from remetheon.memory.quantified_research import QuantifiedResearch
         goal = long_implication_chain()
         self.assertIsNone(quantified_term(goal, extended=True))
         with tempfile.TemporaryDirectory() as directory:
@@ -288,7 +288,7 @@ class ResumableQuantifiedResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_resume_and_expansion(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._restart_lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -296,7 +296,7 @@ class ResumableQuantifiedResearchTests(unittest.TestCase):
         self._restart_lifecycle()
 
     def test_many_rounds_match_one_round(self):
-        from mathos.memory.quantified_research import QuantifiedResearch
+        from remetheon.memory.quantified_research import QuantifiedResearch
         goal = long_implication_chain(5)
         left, right = TheoremMemory(":memory:"), TheoremMemory(":memory:")
         try:
@@ -320,7 +320,7 @@ class ResumableQuantifiedResearchTests(unittest.TestCase):
             right.close()
 
     def test_unresolved_remains_non_evidence(self):
-        from mathos.memory.quantified_research import QuantifiedResearch
+        from remetheon.memory.quantified_research import QuantifiedResearch
         mem = TheoremMemory(":memory:")
         try:
             research = QuantifiedResearch(mem, missing_witness())
@@ -360,8 +360,8 @@ class PersistentSpecializationTests(unittest.TestCase):
                 graph({"op": "const", "name": "Nat.succ"})]
 
     def test_closed_substitution_respects_shadowing(self):
-        from mathos.memory.specialization_research import instantiate_prefix, expression_at
-        from mathos.memory.theorem_schema import alpha_equal
+        from remetheon.memory.specialization_research import instantiate_prefix, expression_at
+        from remetheon.memory.theorem_schema import alpha_equal
         schema = graph({"op": "const", "name": "Nat"},
                        {"op": "var", "binder": 0},
                        {"op": "eq", "left": 1, "right": 1},
@@ -391,7 +391,7 @@ class PersistentSpecializationTests(unittest.TestCase):
             instantiate_prefix(self._schema(), [graph({"op": "var", "binder": 9})])
 
     def test_rank_enumeration_has_no_fixed_depth(self):
-        from mathos.memory.specialization_research import expression_at
+        from remetheon.memory.specialization_research import expression_at
         # rank of app(seed 1, previous term), with two seeds.
         rank = 0
         for _ in range(11):
@@ -401,7 +401,7 @@ class PersistentSpecializationTests(unittest.TestCase):
         self.assertEqual(sum(n["op"] == "app" for n in term["nodes"]), 11)
 
     def _lifecycle(self):
-        from mathos.memory.specialization_research import SpecializationResearch
+        from remetheon.memory.specialization_research import SpecializationResearch
         with tempfile.TemporaryDirectory() as directory:
             db = Path(directory) / "specialization.sqlite"
             mem = TheoremMemory(db)
@@ -439,7 +439,7 @@ class PersistentSpecializationTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_persistent_specialization(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -450,8 +450,8 @@ class PersistentSpecializationTests(unittest.TestCase):
 
 class ScopedProofFrontierTests(unittest.TestCase):
     def test_open_substitution_avoids_capture(self):
-        from mathos.memory.scoped_discovery import substitute_open
-        from mathos.memory.theorem_schema import alpha_equal
+        from remetheon.memory.scoped_discovery import substitute_open
+        from remetheon.memory.theorem_schema import alpha_equal
         # Substitute free v1 with free v2 under a lambda binding v2.
         nodes = [{"op": "const", "name": "Nat"},
                  {"op": "var", "binder": 1},
@@ -505,7 +505,7 @@ class ScopedProofFrontierTests(unittest.TestCase):
                      {"op": "forall", "binder": 0, "domain": 0, "body": 4})
 
     def _lifecycle(self):
-        from mathos.memory.scoped_discovery import ScopedProofResearch
+        from remetheon.memory.scoped_discovery import ScopedProofResearch
         with tempfile.TemporaryDirectory() as directory:
             db = Path(directory) / "scoped.sqlite"
             goal = self._nested_lambda()
@@ -548,7 +548,7 @@ class ScopedProofFrontierTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_scoped_restart_and_replay(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -556,7 +556,7 @@ class ScopedProofFrontierTests(unittest.TestCase):
         self._lifecycle()
 
     def test_exhaustion_is_not_negative_evidence(self):
-        from mathos.memory.scoped_discovery import ScopedProofResearch
+        from remetheon.memory.scoped_discovery import ScopedProofResearch
         mem = TheoremMemory(":memory:")
         try:
             goal = graph({"op": "const", "name": "False"})
@@ -587,8 +587,8 @@ class IndexedTheoremDiscoveryTests(unittest.TestCase):
         return memory.admit(self._positive(n), {"kind": "term", "term": proof})
 
     def _lifecycle(self):
-        from mathos.memory.indexed_discovery import IndexedProofResearch
-        from mathos.memory.theorem_memory import _append
+        from remetheon.memory.indexed_discovery import IndexedProofResearch
+        from remetheon.memory.theorem_memory import _append
         nodes = []
         left = _append(nodes, self._positive(0))
         right = _append(nodes, self._positive(1))
@@ -647,7 +647,7 @@ class IndexedTheoremDiscoveryTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_indexed_theorem_research(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -655,12 +655,12 @@ class IndexedTheoremDiscoveryTests(unittest.TestCase):
         self._lifecycle()
 
     def test_frozen_horizon_and_new_epoch(self):
-        from mathos.memory.indexed_discovery import IndexedProofResearch
+        from remetheon.memory.indexed_discovery import IndexedProofResearch
         mem = TheoremMemory(":memory:")
         try:
             goal = self._positive(0)
             first = IndexedProofResearch(mem, goal)
-            with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
                 self._admit_positive(mem, 0)
                 old = first.advance(work_cap=10000, check_cap=10)
                 self.assertEqual(old["result"]["status"], "unresolved")
@@ -686,7 +686,7 @@ class AutonomousLemmaResearchTests(unittest.TestCase):
         return mem.admit(self._eq(n), {"kind": "term", "term": term})
 
     def _lifecycle(self):
-        from mathos.memory.autonomous_lemma import AutonomousLemmaResearch
+        from remetheon.memory.autonomous_lemma import AutonomousLemmaResearch
         goal = self._eq(123)
         with tempfile.TemporaryDirectory() as directory:
             db = Path(directory) / "autonomous.sqlite"
@@ -747,7 +747,7 @@ class AutonomousLemmaResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_autonomous_generalization(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -755,7 +755,7 @@ class AutonomousLemmaResearchTests(unittest.TestCase):
         self._lifecycle()
 
     def test_conclusion_decomposition_preserves_local_premises(self):
-        from mathos.memory.autonomous_lemma import AutonomousLemmaResearch, conclusion_lemmas
+        from remetheon.memory.autonomous_lemma import AutonomousLemmaResearch, conclusion_lemmas
         goal = graph({"op": "prop"}, {"op": "var", "binder": 0},
                      {"op": "const", "name": "True"},
                      {"op": "and", "left": 1, "right": 2},
@@ -779,7 +779,7 @@ class AutonomousLemmaResearchTests(unittest.TestCase):
             self.assertEqual(report["verified_history"], 0)
             self.assertEqual(mem.db.execute(
                 "SELECT COUNT(*) FROM theorem_record").fetchone()[0], 0)
-            with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
                 for _ in range(2):
                     verified = research.advance(work_cap=10000, check_cap=10, mode="verify")
                     self.assertEqual(verified["result"]["status"], "kernel_checked", verified)
@@ -790,7 +790,7 @@ class AutonomousLemmaResearchTests(unittest.TestCase):
             mem.close()
 
     def test_nonnumeric_disagreement_not_generalized(self):
-        from mathos.memory.autonomous_lemma import numeric_conjecture
+        from remetheon.memory.autonomous_lemma import numeric_conjecture
         self.assertIsNone(numeric_conjecture(
             graph({"op": "const", "name": "True"}),
             graph({"op": "const", "name": "False"})))
@@ -812,8 +812,8 @@ class SymbolicAbstractionTests(unittest.TestCase):
                      {"op": "eq", "left": 3, "right": 3})
 
     def test_heterogeneous_abstraction_and_compound_holes(self):
-        from mathos.memory.symbolic_abstraction import symbolic_conjecture
-        from mathos.memory.theorem_schema import match_schema
+        from remetheon.memory.symbolic_abstraction import symbolic_conjecture
+        from remetheon.memory.theorem_schema import match_schema
         a, b = self._example(2, "true"), self._example(7, "false")
         proposal = symbolic_conjecture(a, b)
         self.assertIsNotNone(proposal)
@@ -836,9 +836,9 @@ class SymbolicAbstractionTests(unittest.TestCase):
             graph({"op": "const", "name": "Bool.true"}, {"op": "eq", "left": 0, "right": 0})))
 
     def _lifecycle(self):
-        from mathos.memory.autonomous_lemma import AutonomousLemmaResearch
-        from mathos.memory.symbolic_abstraction import symbolic_conjecture, operation_invariants
-        from mathos.memory.scoped_discovery import ScopedProofResearch
+        from remetheon.memory.autonomous_lemma import AutonomousLemmaResearch
+        from remetheon.memory.symbolic_abstraction import symbolic_conjecture, operation_invariants
+        from remetheon.memory.scoped_discovery import ScopedProofResearch
         goal = self._operation()
         expected = list(operation_invariants(goal))
         self.assertEqual(len(expected), 2)
@@ -885,7 +885,7 @@ class SymbolicAbstractionTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_symbolic_invariants(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")

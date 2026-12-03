@@ -21,8 +21,8 @@ def stores(tmp_path,monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
     for key in ("TECTX_PUBLIC_URL","TECTX_ALLOWED_HOSTS","TECTX_HTTPS_ONLY"):
         monkeypatch.delenv(key,raising=False)
-    from mathos.memory.theorem_memory import TheoremMemory
-    from mathos.memory.universal_ir import obligation
+    from remetheon.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.universal_ir import obligation
     root=tmp_path/"private"
     root.mkdir(mode=0o700)
     review=root/"review.sqlite"
@@ -38,7 +38,7 @@ def stores(tmp_path,monkeypatch):
                      {"op":"lambda","binder":0,"domain":0,"body":1}],"root":2}
     paths=[root/"alpha.sqlite",root/"beta.sqlite"]
     ids=[]
-    with patch("mathos.memory.general_theorem.check",side_effect=lambda g,**kw:
+    with patch("remetheon.memory.general_theorem.check",side_effect=lambda g,**kw:
                {**obligation(g),"status":"kernel_checked"}):
         for path,goal,proof in zip(paths,(truth,arrow),(term,ident)):
             m=TheoremMemory(path)

@@ -15,8 +15,8 @@ URI = "/api/research/v1/evidence"
 @pytest.fixture()
 def evidence_store(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
-    from mathos.memory.theorem_memory import TheoremMemory
-    from mathos.memory.universal_ir import obligation
+    from remetheon.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.universal_ir import obligation
     def graph(*nodes):
         return {"nodes": list(nodes), "root": len(nodes)-1}
     goal = graph({"op":"const","name":"True"})
@@ -27,7 +27,7 @@ def evidence_store(tmp_path, monkeypatch):
     def simulated(goal, **kwargs):
         return {**obligation(goal), "status": "kernel_checked"}
     research = tmp_path / "research.sqlite"
-    with patch("mathos.memory.general_theorem.check", side_effect=simulated):
+    with patch("remetheon.memory.general_theorem.check", side_effect=simulated):
         memory = TheoremMemory(research)
         a = memory.admit(goal, {"kind":"term","term":term})
         f = memory.admit(arrow, {"kind":"term","term":identity})

@@ -438,13 +438,13 @@ def test_combined_product_routes_preserve_boundaries(setup_app, monkeypatch):
     import sqlite3
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[3]))
     from unittest.mock import patch
-    from mathos.memory.theorem_memory import TheoremMemory
-    from mathos.memory.universal_ir import obligation
+    from remetheon.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.universal_ir import obligation
     _, review_db, _ = setup_app
     research = review_db.with_name("combined.sqlite")
     goal = {"nodes":[{"op":"const","name":"True"}],"root":0}
     term = {"nodes":[{"op":"const","name":"True.intro"}],"root":0}
-    with patch("mathos.memory.general_theorem.check",side_effect=lambda graph,**kw:
+    with patch("remetheon.memory.general_theorem.check",side_effect=lambda graph,**kw:
                {**obligation(graph),"status":"kernel_checked"}):
         mem=TheoremMemory(research)
         rid=mem.admit(goal,{"kind":"term","term":term})

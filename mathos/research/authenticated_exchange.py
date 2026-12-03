@@ -9,7 +9,7 @@ import hmac
 import secrets
 import time
 
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 from mathos.research.research_acceleration import solve_request
 
 MAX_LIFETIME = 86400

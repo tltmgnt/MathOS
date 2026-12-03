@@ -5,7 +5,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.continuous_invariants import vector_field
 from mathos.research.differential_relations import (
     DifferentialRelationResearch, candidate, problem, prove, verify,

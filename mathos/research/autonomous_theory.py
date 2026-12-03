@@ -5,7 +5,7 @@ It never treats a scheduled goal or historical proof flag as a theorem.
 """
 import json
 
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import unified_dynamics as u

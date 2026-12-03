@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_evaluation import (
     CALIBRATION, EVALUATION, calibrate, evaluate, measure_case, rank, run,
 )
@@ -16,7 +16,7 @@ def simulated_check(goal, **kwargs):
 
 class StrategyEvaluationTests(unittest.TestCase):
     def test_disjoint_split_and_frozen_policy(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = run(check_cap=128)
             self.assertFalse(set(CALIBRATION) & set(EVALUATION))
             policy = report["policy"]
@@ -43,7 +43,7 @@ class StrategyEvaluationTests(unittest.TestCase):
                 evaluate(altered_policy, report["evaluation_runs"])
 
     def test_budget_specific_calibration(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             low, high = run(check_cap=2), run(check_cap=128)
             self.assertNotEqual(low["policy"]["policy_id"], high["policy"]["policy_id"])
             self.assertTrue(all(s["successes"] == 0 for s in low["policy"]["scores"].values()))

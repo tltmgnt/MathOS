@@ -11,7 +11,7 @@ fixed record-count, dependency-depth or retrieval-result cap is introduced.
 ## Example
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 
 truth = {"nodes": [{"op": "const", "name": "True"}], "root": 0}
 proof = {"nodes": [{"op": "const", "name": "True.intro"}], "root": 0}

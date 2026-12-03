@@ -7,7 +7,7 @@ univariate constant-coefficient fragment, not general differential algebra.
 import json
 from fractions import Fraction
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import continuous_invariants as c

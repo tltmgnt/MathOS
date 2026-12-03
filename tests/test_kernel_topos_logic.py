@@ -5,13 +5,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_topos_logic as top
-from mathos.memory import kernel_heyting_logic as logic
-from mathos.memory import kernel_categorical_theory as cat
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory import theorem_memory as tm
+from remetheon.memory import kernel_topos_logic as top
+from remetheon.memory import kernel_heyting_logic as logic
+from remetheon.memory import kernel_categorical_theory as cat
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory import theorem_memory as tm
 from mathos.research import finite_categories as fc
 
 
@@ -94,7 +94,7 @@ class ToposLogicTests(unittest.TestCase):
             categories = cat.CategoryLab(":memory:",m)
             self.addCleanup(categories.close)
             path = Path(directory)/"topos.sqlite"
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 categories.add(chain(1))
                 lab = top.ToposLab(path,categories)
                 self.assertEqual(lab._expand()["kind"],"exponential")
@@ -124,7 +124,7 @@ class ToposLogicTests(unittest.TestCase):
         self.addCleanup(categories.close)
         lab = top.ToposLab(":memory:",categories)
         self.addCleanup(lab.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             self.assertEqual(lab._logic()["status"],"deferred")
         self.assertEqual(lab.db.execute("SELECT count(*) FROM topos_logic_task WHERE state='pending'").fetchone()[0],len(logic.KINDS))
         self.assertEqual(m.db.execute("SELECT count(*) FROM theorem_record").fetchone()[0],0)

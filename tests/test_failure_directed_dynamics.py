@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research import bounded_dynamics_evaluation as e
 from mathos.research import failure_directed_dynamics as f
 from mathos.research import unified_dynamics as u

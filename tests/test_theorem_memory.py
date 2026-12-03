@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, MATHLIB_PROFILE
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure, MATHLIB_PROFILE
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -32,7 +32,7 @@ class MemoryTests(unittest.TestCase):
     def test_indexes_restart_and_no_fixed_scan_cap(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "theorems.sqlite"
-            with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+            with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
                 mem = TheoremMemory(path)
                 ids = []
                 for n in range(96):
@@ -49,7 +49,7 @@ class MemoryTests(unittest.TestCase):
                 mem.close()
 
     def test_dependency_index_and_quarantine(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             a = mem.admit(TRUE, {"kind": "term", "term": TRUE_TERM})
             f = mem.admit(TRUE_ARROW, {"kind": "term", "term": TRUE_ID})
@@ -70,15 +70,15 @@ class MemoryTests(unittest.TestCase):
 
     def test_tampering_and_failed_admission(self):
         mem = TheoremMemory(":memory:")
-        with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+        with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
             with self.assertRaises(ReplayFailure):
                 mem.admit(TRUE, {"kind": "term", "term": TRUE_TERM})
-        with patch("mathos.memory.general_theorem.check", return_value={
+        with patch("remetheon.memory.general_theorem.check", return_value={
                 **obligation(FALSE), "status": "kernel_checked"}):
             with self.assertRaises(ReplayFailure):
                 mem.admit(TRUE, {"kind": "term", "term": TRUE_TERM})
         self.assertEqual(list(mem.exact_candidates(TRUE)), [])
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             rid = mem.admit(TRUE, {"kind": "term", "term": TRUE_TERM})
             raw = mem.db.execute("SELECT body FROM theorem_record WHERE id=?", (rid,)).fetchone()[0]
             body = json.loads(raw)

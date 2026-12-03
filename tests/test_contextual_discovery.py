@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Limits
 
 
@@ -29,7 +29,7 @@ def simulated_check(goal, **kwargs):
 
 class ContextualDiscoveryTests(unittest.TestCase):
     def test_scope_identity_no_assumption_leakage_and_budget(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 ctx = ContextualDiscovery(mem, [BOTH], FALSE)
@@ -50,7 +50,7 @@ class ContextualDiscoveryTests(unittest.TestCase):
                 mem.close()
 
     def test_deferred_backend_never_admits(self):
-        with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+        with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
             mem = TheoremMemory(":memory:")
             try:
                 ctx = ContextualDiscovery(mem, [FALSE], FALSE)

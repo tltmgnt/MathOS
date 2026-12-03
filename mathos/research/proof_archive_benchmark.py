@@ -6,8 +6,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from mathos.memory.proof_archive import ProofArchive
-from mathos.memory.theorem_memory import INIT_PROFILE,_digest,_json
+from remetheon.memory.proof_archive import ProofArchive
+from remetheon.memory.theorem_memory import INIT_PROFILE,_digest,_json
 
 
 def measure(count,path):

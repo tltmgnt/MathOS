@@ -9,7 +9,7 @@ contract; no kernel or Millennium claim is made.
 from itertools import combinations
 from mathos.research import domain_router as router
 from mathos.research.evidence_contracts import claim, evidence, replay, recheck_result
-from mathos.memory.theorem_memory import _json
+from remetheon.memory.theorem_memory import _json
 
 
 def cases():

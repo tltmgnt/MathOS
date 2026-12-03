@@ -84,8 +84,8 @@ when no simple pattern matches.
 ## Example: square-root classification
 
 ```python
-from mathos.memory import kernel_parameter_partitions as c
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_parameter_partitions as c
+from remetheon.memory.theorem_memory import TheoremMemory
 
 data = dict(
     free=1, quantifiers=["exists"],

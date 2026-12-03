@@ -9,7 +9,7 @@ This is not yet a verified Lean representation of the full quotient ring.
 """
 from fractions import Fraction
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.operator_algebra import _read, _decode

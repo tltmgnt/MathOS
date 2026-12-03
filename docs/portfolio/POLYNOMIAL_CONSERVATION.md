@@ -18,7 +18,7 @@ from mathos.research.operator_algebra import _encode
 from mathos.research.polynomial_conservation import (
     polynomial_map, ConservationResearch, verify, prove
 )
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 
 F = polynomial_map(2, [
     _encode({(0,1):Fraction(-1)}),

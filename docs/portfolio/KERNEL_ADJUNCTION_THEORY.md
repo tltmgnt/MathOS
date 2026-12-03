@@ -74,8 +74,8 @@ not novel mathematics.
 ## Durable research frontier
 
 ```python
-from mathos.memory.kernel_categorical_theory import CategoryLab
-from mathos.memory.kernel_adjunction_theory import AdjunctionLab
+from remetheon.memory.kernel_categorical_theory import CategoryLab
+from remetheon.memory.kernel_adjunction_theory import AdjunctionLab
 
 categories = CategoryLab("categories.sqlite", theorem_memory)
 adjunctions = AdjunctionLab("adjunctions.sqlite", categories)

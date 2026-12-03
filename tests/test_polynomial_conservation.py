@@ -6,8 +6,8 @@ from fractions import Fraction
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.mathlib_adapter import contract
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.mathlib_adapter import contract
 from mathos.research.operator_algebra import _encode,_decode
 from mathos.research.polynomial_conservation import (
     polynomial_map,candidate,verify,prove,ConservationResearch,_next,
@@ -110,7 +110,7 @@ class PolynomialConservationTests(unittest.TestCase):
             m.close()
 
     def test_simulated_kernel(self):
-        with patch("mathos.memory.mathlib_adapter.check",
+        with patch("remetheon.memory.mathlib_adapter.check",
                    side_effect=lambda g,**kw:{**contract(g),"status":"kernel_checked"}):
             self._kernel("/simulated")
 

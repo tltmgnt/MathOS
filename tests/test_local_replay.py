@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from mathos.research.local_replay import (
     BUDGET, make_request, validate_request, replay_local, run_bounded,
     main, _digest,
@@ -33,7 +33,7 @@ def simulated(goal, **kwargs):
 class LocalReplayTests(unittest.TestCase):
     def test_transitive_replay_and_quarantine(self):
         with tempfile.TemporaryDirectory() as tmp, patch(
-                "mathos.memory.general_theorem.check",side_effect=simulated):
+                "remetheon.memory.general_theorem.check",side_effect=simulated):
             db=Path(tmp)/"store.sqlite"
             mem=TheoremMemory(db)
             a=mem.admit(TRUE,{"kind":"term","term":TERM})
@@ -72,7 +72,7 @@ class LocalReplayTests(unittest.TestCase):
 
     def test_operator_approval_and_unavailable_backend(self):
         with tempfile.TemporaryDirectory() as tmp, patch(
-                "mathos.memory.general_theorem.check",side_effect=simulated):
+                "remetheon.memory.general_theorem.check",side_effect=simulated):
             db=Path(tmp)/"store.sqlite"
             mem=TheoremMemory(db)
             rid=mem.admit(TRUE,{"kind":"term","term":TERM})
@@ -90,7 +90,7 @@ class LocalReplayTests(unittest.TestCase):
         if os.name != "posix":
             self.skipTest("POSIX supervisor only")
         with tempfile.TemporaryDirectory() as tmp, patch(
-                "mathos.memory.general_theorem.check",side_effect=simulated):
+                "remetheon.memory.general_theorem.check",side_effect=simulated):
             db=Path(tmp)/"store.sqlite"
             mem=TheoremMemory(db)
             rid=mem.admit(TRUE,{"kind":"term","term":TERM})

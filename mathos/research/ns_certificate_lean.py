@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from mathos.memory.mathlib_adapter import _environment, _run
+from remetheon.memory.mathlib_adapter import _environment, _run
 from mathos.research.lean_first import _parse_axioms
 
 from mathos.research.analytic_intervals import unpack

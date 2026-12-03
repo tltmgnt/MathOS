@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.universal_ir import obligation
 from mathos.research.kernel_replay_packet import export_packet
 from mathos.research.lab_evaluation import freeze, run, ARMS, DOMAINS
 from mathos.research import domain_router
@@ -89,7 +89,7 @@ class IndependentEvaluationTests(unittest.TestCase):
         def simulated(g,**kw):
             return {**obligation(g),"status":"kernel_checked","source_sha256":"f"*64,
                     "lean_version":"Lean (version 4.14.0, fixture)","transitive_axioms":[]}
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated):
             self._replay()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN")=="1","requires pinned Lean")

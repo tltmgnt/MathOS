@@ -1,9 +1,9 @@
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.xor_abstraction import abstract_support, prove_renamed, prove_composed
-from mathos.memory.abstraction_benchmark import run, eq, problem
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.xor_abstraction import abstract_support, prove_renamed, prove_composed
+from remetheon.memory.abstraction_benchmark import run, eq, problem
 
 
 class Abstraction(unittest.TestCase):

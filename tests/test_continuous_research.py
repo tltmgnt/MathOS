@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
 from mathos.research.continuous_research import ContinuousResearch
 from mathos.research import authenticated_exchange as exchange
 

@@ -9,7 +9,7 @@ import sqlite3
 import secrets
 from contextlib import contextmanager
 
-from mathos.memory.theorem_memory import _digest, _json, _id
+from remetheon.memory.theorem_memory import _digest, _json, _id
 from mathos.research import authenticated_exchange as auth
 from mathos.research import managed_workers as policy
 from mathos.research import external_linear_certificates as linear

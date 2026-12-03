@@ -4,7 +4,7 @@ import os
 import unittest
 from fractions import Fraction
 
-from mathos.memory.theorem_memory import TheoremMemory, _digest
+from remetheon.memory.theorem_memory import TheoremMemory, _digest
 from mathos.research import continuous_invariants as c
 from mathos.research import differential_relations as r
 from mathos.research import lyapunov_synthesis as l

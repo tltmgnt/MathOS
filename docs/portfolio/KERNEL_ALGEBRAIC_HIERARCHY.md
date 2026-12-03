@@ -86,7 +86,7 @@ vocabulary, not uniqueness among arbitrary mathematical hypotheses.
 ## Persistence and usage
 
 ```python
-from mathos.memory.kernel_algebraic_hierarchy import HierarchyLab
+from remetheon.memory.kernel_algebraic_hierarchy import HierarchyLab
 
 lab = HierarchyLab("hierarchies.sqlite", theorem_memory)
 try:

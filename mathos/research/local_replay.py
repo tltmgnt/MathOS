@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     TheoremMemory, ReplayFailure, INIT_PROFILE, MATHLIB_PROFILE, _digest, _id,
 )
 

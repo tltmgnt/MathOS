@@ -26,7 +26,7 @@ python - <<'PY'
 from pathlib import Path
 from getpass import getpass
 from apps.tect_x_faculty_review.app import init_db, create_user, DEFAULT_SEED
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 root = Path("/absolute/private/staging")
 root.mkdir(mode=0o700, exist_ok=False)
 review = root / "review.sqlite"

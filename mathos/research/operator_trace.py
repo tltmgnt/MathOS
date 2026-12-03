@@ -4,7 +4,7 @@ A trace is deterministically regenerated from a supplied operator and
 verified ideal, not a historical audit log of the persistent reducer.
 Independent replay checks every transition and the final exact witness.
 """
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
 from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.operator_algebra import _decode, _encode, _key

@@ -5,12 +5,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_categorical_abstraction as abstract
-from mathos.memory import kernel_categorical_theory as cat
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory import theorem_memory as tm
+from remetheon.memory import kernel_categorical_abstraction as abstract
+from remetheon.memory import kernel_categorical_theory as cat
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory import theorem_memory as tm
 from mathos.research import finite_categories as fc
 
 
@@ -107,7 +107,7 @@ class CategoricalTheoryTests(unittest.TestCase):
             m = tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(m.close)
             a = chain(1)
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 lab = cat.CategoryLab(path,m)
                 sig = lab.add(a)
                 self.assertEqual(lab._expand()["kind"],"functor")
@@ -135,7 +135,7 @@ class CategoricalTheoryTests(unittest.TestCase):
         self.addCleanup(m.close)
         lab = cat.CategoryLab(":memory:",m)
         self.addCleanup(lab.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             self.assertEqual(lab._generate()["status"],"deferred")
             self.assertEqual(lab._abstract()["status"],"deferred")
         self.assertEqual(lab.db.execute("SELECT height,family FROM categorical_clock").fetchone(),("0",0))

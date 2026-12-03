@@ -48,8 +48,8 @@ checkpoint. There is no background service, concurrent worker support,
 automatic pruning, or scheduling by wall-clock time.
 
 ```python
-from mathos.memory.research_metacognition import MetacognitiveOptimizer
-from mathos.memory.frontier_journal import FrontierJournal
+from remetheon.memory.research_metacognition import MetacognitiveOptimizer
+from remetheon.memory.frontier_journal import FrontierJournal
 
 engine = MetacognitiveOptimizer(knowledge, persistent_feedback=True)
 result = engine.prove(problem, persist=False)
@@ -61,8 +61,8 @@ report = journal.read_report(job_id)
 
 ```sh
 python -m unittest discover -s tests -p 'test_research_metacognition.py' -v
-python -m mathos.memory.metacognition_benchmark --output artifacts/discovery/metacognition.json
-python -m mathos.memory.metacognition_benchmark --timing
+python -m remetheon.memory.metacognition_benchmark --output artifacts/discovery/metacognition.json
+python -m remetheon.memory.metacognition_benchmark --timing
 ```
 
 Scope: bounded finite GF(2), seven regression test methods, small designed

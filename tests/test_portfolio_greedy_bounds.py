@@ -1,8 +1,8 @@
 import itertools
 import unittest
 
-from mathos.memory.portfolio_selection import select_portfolio
-from mathos.memory.portfolio_scenarios import derive_scenarios
+from remetheon.memory.portfolio_selection import select_portfolio
+from remetheon.memory.portfolio_scenarios import derive_scenarios
 from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 

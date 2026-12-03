@@ -4,14 +4,14 @@ import json
 import os
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.registry import XOR, RUP, HALL, LEAN, encode
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.lean_bridge import remember_registered
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.discovery_benchmark import oracle
-from mathos.memory.xor_transfer import PROVED
-from mathos.memory.mathematical_ir import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.registry import XOR, RUP, HALL, LEAN, encode
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.lean_bridge import remember_registered
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.discovery_benchmark import oracle
+from remetheon.memory.xor_transfer import PROVED
+from remetheon.memory.mathematical_ir import (
     MathematicalObject, bridge_xor_cnf, verify_translation, knowledge_graph,
 )
 

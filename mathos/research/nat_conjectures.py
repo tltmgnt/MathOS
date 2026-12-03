@@ -5,7 +5,7 @@ candidate is a universally quantified Nat proposition with optional
 conjunctive premises. The very same translator builds closed instances.
 """
 from itertools import product
-from mathos.memory.theorem_memory import _contract, INIT_PROFILE
+from remetheon.memory.theorem_memory import _contract, INIT_PROFILE
 
 
 def _nat(x):

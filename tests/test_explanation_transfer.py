@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research.explanation_transfer import (
     DIMENSIONS, dataset_id, evaluate, prompts, validate,
 )

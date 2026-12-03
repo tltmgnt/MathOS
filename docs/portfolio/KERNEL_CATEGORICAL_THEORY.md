@@ -78,7 +78,7 @@ CategoryTheory.Category instance, or general higher-category theory.
 ## Autonomous exploration and recovery
 
 ```python
-from mathos.memory.kernel_categorical_theory import CategoryLab
+from remetheon.memory.kernel_categorical_theory import CategoryLab
 
 lab = CategoryLab("categories.sqlite", theorem_memory)
 try:

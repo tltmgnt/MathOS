@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from mathos.research import domain_router as r
 from mathos.research.unified_research import UnifiedResearch,theorem_request
 from mathos.research.domain_evaluation import evaluate
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 
 
 SPHERE=[list(t) for t in combinations(range(5),4)]

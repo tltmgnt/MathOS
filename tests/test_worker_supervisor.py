@@ -14,7 +14,7 @@ from unittest.mock import patch
 from mathos.research import worker_supervisor as s
 from mathos.research import authenticated_exchange as exchange
 from mathos.research.research_acceleration import GapAgenda
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 
 TRUE={"nodes":[{"op":"const","name":"True"}],"root":0}
 TERM={"nodes":[{"op":"const","name":"True.intro"}],"root":0}

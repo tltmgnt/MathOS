@@ -17,7 +17,7 @@ persistence records source dependencies, subject to existing quarantine.
 
 ```sh
 python -m unittest discover -s tests -p 'test_xor_abstraction.py' -v
-python -m mathos.memory.abstraction_benchmark --seed 1729 --output artifacts/discovery/abstraction.json
+python -m remetheon.memory.abstraction_benchmark --seed 1729 --output artifacts/discovery/abstraction.json
 ```
 
 The deterministic synthetic benchmark has two training statements and 26

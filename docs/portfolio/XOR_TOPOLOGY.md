@@ -34,8 +34,8 @@ feedback, not a persisted strategy learner. No assumptions are imported from
 missing premises, and failed routes are not evidence of non-entailment.
 
 ```python
-from mathos.memory.xor_topology import analyze_topology
-from mathos.memory.adaptive_discovery import AdaptiveDiscovery
+from remetheon.memory.xor_topology import analyze_topology
+from remetheon.memory.adaptive_discovery import AdaptiveDiscovery
 
 report = analyze_topology(knowledge, problem)
 result = AdaptiveDiscovery(knowledge).prove(problem, topology=True)
@@ -43,7 +43,7 @@ result = AdaptiveDiscovery(knowledge).prove(problem, topology=True)
 
 ```sh
 python -m unittest discover -s tests -p 'test_xor_topology.py' -v
-python -m mathos.memory.topology_benchmark --output artifacts/discovery/topology.json
+python -m remetheon.memory.topology_benchmark --output artifacts/discovery/topology.json
 ```
 
 The four-case designed benchmark compares unchanged adaptive routing with

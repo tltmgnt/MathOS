@@ -52,8 +52,8 @@ kernel_checked result for the exact goal is admitted.
 
 ```python
 from mathos.research import semialgebraic_certificates as s
-from mathos.memory import kernel_algebraic as k
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_algebraic as k
+from remetheon.memory.theorem_memory import TheoremMemory
 
 x = [{"powers":[1],"coefficient":"1"}]
 one_minus_x = [{"powers":[0],"coefficient":"1"},

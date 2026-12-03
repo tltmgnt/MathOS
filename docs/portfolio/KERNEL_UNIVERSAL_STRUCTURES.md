@@ -63,7 +63,7 @@ constructions arrow and object families use the third level.
 ## Persistent search
 
 ```python
-from mathos.memory.kernel_universal_structures import UniversalLab
+from remetheon.memory.kernel_universal_structures import UniversalLab
 
 lab = UniversalLab("universal.sqlite", theorem_memory)
 try:

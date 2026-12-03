@@ -2,15 +2,15 @@ import copy
 import random
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.registry import encode
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.mathematical_ir import knowledge_graph
-from mathos.memory.wide_xor import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.registry import encode
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.mathematical_ir import knowledge_graph
+from remetheon.memory.wide_xor import (
     KIND, PROVED, COUNTER, INCONSISTENT, normalize, solve, verify_result,
     WideSession, compile_cnf, extend_model,
 )
-from mathos.memory.scalable_research import wide_bridge, verify_bridge, research_batch
+from remetheon.memory.scalable_research import wide_bridge, verify_bridge, research_batch
 from remetheon.verify.bounded_dpll import bounded_rup
 from remetheon.verify.rup import check_model, check_refutation
 

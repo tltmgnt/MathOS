@@ -19,7 +19,7 @@ import time
 import unittest
 
 from apps.tect_x_faculty_review import app, project_access, project_workers
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.research_acceleration import GapAgenda
 from mathos.research import envelope_transport as tls, managed_worker_cli as files
 

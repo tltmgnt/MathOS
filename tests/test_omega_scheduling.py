@@ -2,11 +2,11 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.adaptive_research import AdaptiveResearch, RECURSIVE, RECURSIVE_OMEGA
-from mathos.memory.omega_scheduling import choose
-from mathos.memory.proof_discovery import ProofDiscovery
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.adaptive_research import AdaptiveResearch, RECURSIVE, RECURSIVE_OMEGA
+from remetheon.memory.omega_scheduling import choose
+from remetheon.memory.proof_discovery import ProofDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from remetheon.proof_analysis.tga_engine import Limits
 
 
@@ -70,7 +70,7 @@ class OmegaSchedulingTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     def test_distinct_adaptive_method_identity(self):

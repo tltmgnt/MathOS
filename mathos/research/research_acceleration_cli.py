@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE, MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE, MATHLIB_PROFILE
 from mathos.research.research_acceleration import GapAgenda, solve_request
 
 

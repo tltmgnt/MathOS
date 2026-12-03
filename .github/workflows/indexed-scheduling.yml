@@ -6,7 +6,7 @@ on:
       - 'mathos/research/indexed_scheduling_benchmark.py'
       - 'tests/test_indexed_scheduling.py'
       - 'mathos/research/unified_research.py'
-      - 'mathos/memory/parallel_research.py'
+      - 'remetheon/memory/parallel_research.py'
       - '.github/workflows/indexed-scheduling.yml'
   workflow_dispatch:
 permissions:

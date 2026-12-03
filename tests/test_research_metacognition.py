@@ -2,16 +2,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.discovery_benchmark import oracle, _check_result
-from mathos.memory.research_frontier import explore_frontier
-from mathos.memory.frontier_journal import FrontierJournal
-from mathos.memory.research_metacognition import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.discovery_benchmark import oracle, _check_result
+from remetheon.memory.research_frontier import explore_frontier
+from remetheon.memory.frontier_journal import FrontierJournal
+from remetheon.memory.research_metacognition import (
     MetacognitiveOptimizer, work_proxy, summarize_attempts, problem_orbit, audit_split,
 )
-from mathos.memory.metacognition_benchmark import run, corpus
-from mathos.memory.xor_transfer import PROVED
+from remetheon.memory.metacognition_benchmark import run, corpus
+from remetheon.memory.xor_transfer import PROVED
 
 
 class ResearchMetacognition(unittest.TestCase):

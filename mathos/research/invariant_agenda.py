@@ -6,7 +6,7 @@ has renewable resource grants and independent native proof replay.
 """
 import json
 
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _id, _json,
 )
 from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost

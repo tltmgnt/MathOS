@@ -8,8 +8,8 @@ import json
 import re
 import uuid
 
-from mathos.memory.theorem_memory import _digest, _json
-from mathos.memory.parallel_research import _positive
+from remetheon.memory.theorem_memory import _digest, _json
+from remetheon.memory.parallel_research import _positive
 from mathos.research.agent_orchestration import AgentOrchestrator
 
 GENESIS="0"*64

@@ -23,7 +23,7 @@ source and built dependencies; these checks are not a supply-chain attestation
 or an isolation boundary for untrusted binaries or Lake projects.
 
 ```python
-from mathos.memory.mathlib_adapter import check
+from remetheon.memory.mathlib_adapter import check
 
 # Every real number equals itself; no finite-domain enumeration.
 goal = {"nodes": [

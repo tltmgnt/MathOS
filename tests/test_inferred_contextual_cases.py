@@ -3,11 +3,11 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_cases import case_term, prove_with_cases
-from mathos.memory.contextual_composition import prove_with_records
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation, render
+from remetheon.memory.contextual_cases import case_term, prove_with_cases
+from remetheon.memory.contextual_composition import prove_with_records
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation, render
 from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import eq, rule, TRUE
 from scripts.contextual_strategy_evaluation import binary
@@ -62,7 +62,7 @@ class InferredCaseTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1","requires pinned Lean")

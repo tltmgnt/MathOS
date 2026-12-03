@@ -67,6 +67,10 @@ Research into the Millennium Prize problems is exploratory and scoped. Finite ex
 
 The [proof-gap verifier](docs/research/TECT_X_INTELLIGENT_PROOF_VERIFIER.md), [formal verification guide](docs/research/TECT_X_FORMAL_VERIFICATION.md) and [typed argument verification](docs/research/TECT_X_TYPED_ARGUMENT_VERIFICATION.md) explain the current scope and limitations. Kernel checks certify exact supported formal propositions, not arbitrary prose translations.
 
+## Mathematical memory
+
+The canonical mathematical memory package is `remetheon.memory`, including verified lemma storage, theorem replay, research queues, scoped discovery and Lean/Mathlib adapters. See [the theorem-memory layer](docs/portfolio/THEOREM_MEMORY.md) and [parallel research](docs/portfolio/PARALLEL_RESEARCH.md). The local research coordinator's command reference is available with `python -m remetheon.memory.research_cli --help`. Existing database defaults and serialized evidence identifiers are preserved during the migration; no persistent learner service is implied.
+
 ## Product families
 
 Remetheon TGA and Remetheon Kernel are scoped research prototypes. Remetheon Chronicle, Remetheon Research and Remetheon Scholar are planned product experiences, not shipped hosted services. The draft local workspace and existing research memory modules do not establish a deployed persistent-memory service or general conversational AI tutor.

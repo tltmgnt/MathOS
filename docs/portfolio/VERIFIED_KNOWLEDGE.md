@@ -8,7 +8,7 @@ The XOR certificate includes a satisfying assignment to the axioms to reject
 vacuous discoveries, plus a refutation of the negated conclusion.
 
 ```python
-from mathos.memory.knowledge import Knowledge, benchmark_xor
+from remetheon.memory.knowledge import Knowledge, benchmark_xor
 
 k = Knowledge("research.db")
 p = {"id": "example", "axioms": [

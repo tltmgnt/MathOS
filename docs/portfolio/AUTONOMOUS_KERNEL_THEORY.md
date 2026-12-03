@@ -72,8 +72,8 @@ feedback mechanism; it is not a novel mathematical theorem.
 ## Usage
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.autonomous_kernel_theory import TheoryLab
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.autonomous_kernel_theory import TheoryLab
 
 memory = TheoremMemory("theorems.sqlite", mathlib_root="/trusted/mathlib4")
 lab = TheoryLab("theory.sqlite", memory, "algebra")
