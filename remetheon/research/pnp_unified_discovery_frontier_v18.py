@@ -11,7 +11,7 @@ from itertools import product
 from pathlib import Path
 
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train, execute, replay
 from mathos.research.pnp_certified_learning import solve as hybrid, verify_hybrid
 from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report

@@ -5,7 +5,7 @@ import unittest
 from mathos.research.pnp_certified_learning import solve,verify_hybrid,verify_lemma,candidates
 from mathos.research.pnp_resolution_refutation import propose
 from mathos.research.pnp_structural_kernel import Budget,brute,truth
-from mathos.research.pnp_evidence_benchmark import benchmark
+from remetheon.research.pnp_evidence_benchmark import benchmark
 from mathos.research.pnp_evidence_scheduler import evaluate,train
 from mathos.research.pnp_failure_synthesis import run as failures
 from mathos.research.pnp_learning_frontier import run,audit

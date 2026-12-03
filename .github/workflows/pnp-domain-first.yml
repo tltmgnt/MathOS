@@ -47,7 +47,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_native_xor.py' -v
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
           mkdir -p artifacts/pnp-domain-first
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-domain-first/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-domain-first/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-domain-first/source.json --checkpoint artifacts/pnp-domain-first/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-domain-first/source.json --scheduler artifacts/pnp-domain-first/scheduler.json --checkpoint artifacts/pnp-domain-first/failures.json > /dev/null
           python -m remetheon.research.pnp_domain_first_external --corpus external-satlib --benchmark artifacts/pnp-domain-first/source.json --scheduler artifacts/pnp-domain-first/scheduler.json --failures artifacts/pnp-domain-first/failures.json --checkpoint artifacts/pnp-domain-first/report.json | tee artifacts/pnp-domain-first/summary.json

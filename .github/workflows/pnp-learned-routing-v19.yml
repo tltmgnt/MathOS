@@ -27,7 +27,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_unified_discovery_v18.py' -v
           mkdir -p artifacts/pnp-v19
           A=artifacts/pnp-v19
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint "$A/source.json" > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint "$A/source.json" > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark "$A/source.json" --checkpoint "$A/scheduler.json" > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --checkpoint "$A/failures.json" > /dev/null
           python -m mathos.research.pnp_library_frontier --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --failures "$A/failures.json" --checkpoint "$A/library.json"

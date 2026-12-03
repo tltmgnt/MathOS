@@ -2,7 +2,7 @@
 import time
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
 from mathos.research.pnp_proof_library import Index, reuse, reconstruct, verify_certificate
 from mathos.research.pnp_evidence_scheduler import _limits

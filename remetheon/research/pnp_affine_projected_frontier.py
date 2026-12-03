@@ -12,7 +12,7 @@ from remetheon.research.pnp_xor_frontier import manifest as old_manifest, refere
 from remetheon.research.pnp_conflict_frontier import bitset20
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
 

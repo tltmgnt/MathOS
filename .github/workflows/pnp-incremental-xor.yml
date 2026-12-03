@@ -36,7 +36,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
           python -m unittest discover -s tests -p 'test_pnp_affine_projected.py' -v
           mkdir -p artifacts/pnp-incremental-xor
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-incremental-xor/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-incremental-xor/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-incremental-xor/source.json --checkpoint artifacts/pnp-incremental-xor/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-incremental-xor/source.json --scheduler artifacts/pnp-incremental-xor/scheduler.json --checkpoint artifacts/pnp-incremental-xor/failures.json > /dev/null
           python -m remetheon.research.pnp_incremental_xor_frontier --benchmark artifacts/pnp-incremental-xor/source.json --scheduler artifacts/pnp-incremental-xor/scheduler.json --failures artifacts/pnp-incremental-xor/failures.json --checkpoint artifacts/pnp-incremental-xor/report.json | tee artifacts/pnp-incremental-xor/summary.json

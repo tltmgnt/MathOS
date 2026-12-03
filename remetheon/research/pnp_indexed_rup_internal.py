@@ -6,7 +6,7 @@ from remetheon.research import pnp_indexed_rup_portfolio as candidate
 from remetheon.research import pnp_coloring_portfolio as baseline
 from remetheon.research.pnp_native_xor_frontier import manifest,reference
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
 

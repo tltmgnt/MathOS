@@ -12,7 +12,7 @@ from remetheon.research import pnp_hall_portfolio as baseline
 from remetheon.research.pnp_hall_frontier import manifest as prior_manifest, reference as prior_reference
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_failure_synthesis import audit as audit_v13, fresh_cases
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_structural_kernel import validate

@@ -7,7 +7,7 @@ import unittest
 from mathos.research.pnp_semantic_implication import closure,replay_closure,transfer,verify_transfer
 from mathos.research.pnp_semantic_frontier import control,run,audit
 from mathos.research.pnp_knowledge_library import budget
-from mathos.research.pnp_evidence_benchmark import benchmark
+from remetheon.research.pnp_evidence_benchmark import benchmark
 from mathos.research.pnp_evidence_scheduler import evaluate
 from mathos.research.pnp_failure_synthesis import run as failures
 from mathos.research.pnp_abstraction_frontier import run as abstraction

@@ -11,7 +11,7 @@ from remetheon.research import pnp_conflict_portfolio as baseline
 from remetheon.research.pnp_conflict_frontier import manifest as old_manifest, reference as old_reference, bitset20, GROUPS as OLD_GROUPS
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_failure_synthesis import audit as audit_v13
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
 

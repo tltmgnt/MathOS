@@ -5,7 +5,7 @@ from remetheon.research.pnp_unified_discovery_v18 import solve as fallback_solve
 from mathos.research.pnp_evidence_scheduler import _limits
 from remetheon.research.pnp_structural_kernel import Exhausted
 from remetheon.research.pnp_unified_portfolio import fingerprint
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 
 SCHEMA = "mathos-pnp-budgeted-structural/1"
 

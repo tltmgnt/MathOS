@@ -40,7 +40,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_native_xor.py' -v
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
           mkdir -p artifacts/pnp-coloring
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-coloring/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-coloring/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-coloring/source.json --checkpoint artifacts/pnp-coloring/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-coloring/source.json --scheduler artifacts/pnp-coloring/scheduler.json --checkpoint artifacts/pnp-coloring/failures.json > /dev/null
           python -m remetheon.research.pnp_coloring_external --corpus external-satlib --benchmark artifacts/pnp-coloring/source.json --scheduler artifacts/pnp-coloring/scheduler.json --failures artifacts/pnp-coloring/failures.json --checkpoint artifacts/pnp-coloring/report.json | tee artifacts/pnp-coloring/summary.json

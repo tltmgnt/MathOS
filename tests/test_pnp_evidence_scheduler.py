@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from mathos.research.pnp_evidence_benchmark import benchmark
+from remetheon.research.pnp_evidence_benchmark import benchmark
 from mathos.research.pnp_evidence_scheduler import _fit, train, evaluate, audit, execute, replay
 from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 

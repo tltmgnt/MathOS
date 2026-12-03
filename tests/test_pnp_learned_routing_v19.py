@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from mathos.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_unified_discovery_v18 import features
 from remetheon.research.pnp_learned_routing_v19 import fit, solve, verify, bucket, select, validate_gate
 from remetheon.research.pnp_learned_routing_frontier_v19 import summarize, ARMS
