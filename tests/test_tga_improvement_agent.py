@@ -13,7 +13,7 @@ class AgentTests(unittest.TestCase):
                 return {"name": name}
             return task
         with patch.object(a, "TASKS", {k: run(k) for k in a.ORDER}):
-            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline"])
+            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding"])
             self.assertEqual(calls, ["baseline", "scale"])
             self.assertEqual(result["body"]["status"], "TASK_BUDGET_REACHED")
             self.assertFalse(result["body"]["perfect_rating_earned"])
@@ -46,6 +46,25 @@ class AgentTests(unittest.TestCase):
             changed["sha256"] = a.check.digest(changed["body"])
             with self.assertRaisesRegex(ValueError, "replay differs"):
                 a.replay(changed, {"commit": "fixture"})
+
+    def test_actual_encoding_bridge(self):
+        from tools import tga_encoding_bridge as e
+        from tools import tga_dual_suite as s
+        from remetheon.proof_analysis.gap_analysis import Claim
+        g = {"a": Claim("a", "open"), "b": Claim("b", "open"),
+             "t": s.derived(("a",), ("b",))}
+        row = s.evaluate(g, "t", oracle_required=True)
+        r = e.run({"fixture": row})
+        self.assertEqual(r["case_count"], 259)
+        self.assertIsNone(e.evaluate([], [[]], [])["witness"])
+        self.assertIsNone(e.evaluate([], [], [[]])["witness"])
+        self.assertEqual(e.evaluate([], [], [])["witness"], [])
+        with patch.object(e.c, "coverage_clauses", return_value=[(1,)]):
+            with self.assertRaisesRegex(ValueError, "translation"):
+                e.evaluate(["a"], [["a"]], [["a"]])
+        with patch.object(e.c, "uncovered_assignment", return_value=None):
+            with self.assertRaisesRegex(ValueError, "verdict"):
+                e.evaluate(["a"], [], [])
 
     def test_scale_and_cost_are_finite(self):
         # Real sparse and high-output controls, not mocked verification.

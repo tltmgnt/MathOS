@@ -5,6 +5,7 @@ on:
       - 'tools/tga_improvement_agent.py'
       - 'tools/tga_dual_certificate.py'
       - 'tools/tga_dual_suite.py'
+      - 'tools/tga_encoding_bridge.py'
       - 'remetheon/proof_analysis/**'
       - 'tests/test_tga_improvement_agent.py'
       - '.github/workflows/tga-improvement-agent.yml'

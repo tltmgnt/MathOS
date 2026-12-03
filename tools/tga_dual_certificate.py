@@ -202,6 +202,14 @@ def uncovered_assignment(clauses, n, budget):
     return None
 
 
+def coverage_clauses(leaf_order, completions, blockers):
+    """Encode validated families over the ordered selectable leaves only."""
+    ids = {leaf: i + 1 for i, leaf in enumerate(leaf_order)}
+    clauses = [tuple(-ids[x] for x in sorted(c)) for c in completions]
+    clauses += [tuple(ids[x] for x in sorted(b)) for b in blockers]
+    return clauses
+
+
 def verify(graph, target, completions, blockers, *, limits=None):
     """Verify soundness, inclusion minimality, and completeness of both families.
 
@@ -224,16 +232,14 @@ def verify(graph, target, completions, blockers, *, limits=None):
         require(not model.closes(enabled), "unsound blocker")
         for leaf in sorted(b):
             require(model.closes(enabled | {leaf}), "nonminimal blocker")
-    ids = {leaf: i + 1 for i, leaf in enumerate(model.leaf_order)}
-    clauses = [tuple(-ids[x] for x in sorted(c)) for c in cs]
-    clauses += [tuple(ids[x] for x in sorted(b)) for b in bs]
-    witness = uncovered_assignment(clauses, len(ids), budget)
+    clauses = coverage_clauses(model.leaf_order, cs, bs)
+    witness = uncovered_assignment(clauses, len(model.leaf_order), budget)
     if witness is not None:
         enabled = [model.leaf_order[i-1] for i in witness]
         raise ValueError("incomplete dual families; uncovered assignment: " + repr(enabled))
     status = "NO_GROUNDED_ROUTE" if not cs else "ROUTE_CLOSED" if cs == [frozenset()] else "BLOCKED"
     return {"schema": "remetheon.tga.dual-verification/1", "graph_sha256": digest(model.graph_data),
-            "target": target, "status": status, "open_leaves": len(ids),
+            "target": target, "status": status, "open_leaves": len(model.leaf_order),
             "completion_count": len(cs), "blocker_count": len(bs),
             "families_sha256": digest({"completions": completions, "blockers": blockers}),
             "coverage": "UNSAT_EXHAUSTIVE_BOUNDED_SEARCH",

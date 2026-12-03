@@ -9,13 +9,14 @@ import subprocess
 from remetheon.proof_analysis.gap_analysis import Claim
 from tools import tga_dual_certificate as check
 from tools import tga_dual_suite as suite
+from tools import tga_encoding_bridge as encoding
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ("baseline", "adversarial", "scale", "cost")
+ORDER = ("baseline", "adversarial", "scale", "cost", "encoding")
 PREREQUISITES = {"baseline": (), "adversarial": ("baseline",),
-                 "scale": ("baseline",), "cost": ("baseline",)}
+                 "scale": ("baseline",), "cost": ("baseline",), "encoding": ("baseline",)}
 MANUAL = {
-    "formal": "Mechanize grounded closure, duality and implementation refinement in Lean.",
+    "formal": "Audit Lean semantics and mechanize remaining implementation refinement.",
     "external": "Obtain independently curated held-out models and equal-budget comparisons.",
     "usability": "Obtain independent gap-priority usefulness and accessibility assessment.",
     "release": "Resolve security, licensing, retention and independent release acceptance.",
@@ -25,6 +26,7 @@ DESCRIPTIONS = {
     "adversarial": "Reject omitted completions/blockers and tampered graph bindings.",
     "scale": "Check sparse 128/256/512-leaf and high-output 16-leaf controls.",
     "cost": "Compare weighted completion selection with exhaustive assignment oracle.",
+    "encoding": "Check actual coverage clauses and search against finite assignment semantics.",
 }
 
 
@@ -54,7 +56,7 @@ def model_advice(model):
     """Explicit opt-in only; no source, logs, credentials, or private input sent."""
     from openai import OpenAI
     request = {"tasks": DESCRIPTIONS, "prerequisites": PREREQUISITES,
-               "instruction": "Return only JSON {\"priority\": [all four task IDs exactly once]}. "
+               "instruction": "Return only JSON {\"priority\": [all five task IDs exactly once]}. "
                               "Recommend an order. Do not output commands or judgments."}
     with OpenAI(timeout=30, max_retries=0) as client:
         answer = client.responses.create(model=model, input=json.dumps(request, sort_keys=True),
@@ -178,10 +180,11 @@ def cost(results):
             "scope": "synthetic additive positive costs, not calibrated scientific utility"}
 
 
-TASKS = {"baseline": baseline, "adversarial": adversarial, "scale": scale, "cost": cost}
+TASKS = {"baseline": baseline, "adversarial": adversarial, "scale": scale, "cost": cost,
+         "encoding": lambda results: encoding.run(results["baseline"]["cases"])}
 
 
-def campaign(current, max_tasks=4, advice=None):
+def campaign(current, max_tasks=len(ORDER), advice=None):
     """Run only fixed tasks; stop at first failure; no arbitrary model execution."""
     require(type(max_tasks) is int and 1 <= max_tasks <= len(ORDER), "task budget")
     order, mode = priority(advice)
@@ -235,7 +238,7 @@ def replay(packet, current):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path)
-    p.add_argument("--max-tasks", type=int, default=4)
+    p.add_argument("--max-tasks", type=int, default=len(ORDER))
     p.add_argument("--advice", type=Path, help="JSON task-order list, no commands")
     p.add_argument("--model", help="operator-selected OpenAI model")
     p.add_argument("--allow-live-model", action="store_true")

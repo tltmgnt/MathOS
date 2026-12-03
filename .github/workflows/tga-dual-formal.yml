@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'formal/TGADualAcceptance.lean'
+      - 'formal/TGACoverageEncoding.lean'
       - 'tools/tga_dual_formal_audit.py'
       - 'tests/test_tga_dual_formal_audit.py'
       - '.github/workflows/tga-dual-formal.yml'
