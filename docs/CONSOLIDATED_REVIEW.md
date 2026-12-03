@@ -181,3 +181,7 @@ The XOR subsystem, portfolio and frontier now reside in `remetheon/research`. So
 ### Native XOR conflict explanations migration
 
 The native XOR conflict engine, portfolio and frontier now reside in `remetheon/research`. Their only source changes are dependency imports. Fifteen identified research consumers, two existing test suites, namespace regression coverage and nine workflow definitions are updated. Mathematical search, certificate replay, schemas and resource limits are unchanged. The affine projected dependencies remain in the legacy namespace until separately migrated. Historical manifests, formal proof sources and the frozen external subject gate are unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Incremental XOR state and frontier migration
+
+The incremental XOR state implementation and research frontier now reside in `remetheon/research`. The state implementation is retained byte-for-byte; frontier changes are limited to dependency imports. Seven identified research consumers, the existing incremental XOR test suite, namespace regression coverage and eight workflow definitions are updated. Mathematical inference, state management, certificate replay, schemas and resource limits are unchanged. Historical manifests, formal proof sources and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
