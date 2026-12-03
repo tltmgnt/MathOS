@@ -644,6 +644,37 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(engine.SCHEMA, "mathos-pnp-guarded-library-portfolio/1")
         self.assertEqual(frontier.ARMS, ("library", "guarded", "sequential", "cooperative"))
 
+    def test_budget_scheduler_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_budget_scheduler")
+        frontier = importlib.import_module("remetheon.research.pnp_budget_scheduler_frontier")
+        for name, canonical in (("pnp_budget_scheduler", engine),
+                                ("pnp_budget_scheduler_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        guarded = importlib.import_module("remetheon.research.pnp_guarded_paths")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine._original_clauses, abstraction._original_clauses)
+        self.assertIs(engine.guarded_prefix, guarded.guarded_prefix)
+        self.assertIs(engine.verify_prefix, guarded.verify_prefix)
+        for name in ("reuse", "reconstruct", "verify_certificate"):
+            self.assertIs(getattr(engine, name), getattr(proof, name))
+        self.assertIs(frontier.solve, engine.solve)
+        self.assertIs(frontier.verify_schedule, engine.verify)
+        self.assertIs(frontier.POLICIES, engine.POLICIES)
+        self.assertEqual(engine.SCHEMA, "mathos-pnp-budget-scheduler/1")
+        self.assertEqual(engine.POLICIES, ("raw_first", "augmented_first", "adaptive"))
+        gate = importlib.import_module("math" + "os.research.pnp_learned_gate")
+        gate_frontier = importlib.import_module("math" + "os.research.pnp_learned_gate_frontier")
+        self.assertIs(gate.gate_bucket, engine.gate_bucket)
+        self.assertIs(gate_frontier.solve, engine.solve)
+        self.assertIs(gate_frontier.verify_schedule, engine.verify)
+        self.assertIs(gate_frontier.gate_bucket, engine.gate_bucket)
+        self.assertIs(gate_frontier.audit_prior, frontier.audit)
+        self.assertIs(gate_frontier.snapshot, frontier.snapshot)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

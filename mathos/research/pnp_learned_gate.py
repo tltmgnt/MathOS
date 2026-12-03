@@ -2,7 +2,7 @@
 
 No certificate is inferred from abstention; it is an explicit unknown.
 """
-from .pnp_budget_scheduler import gate_bucket
+from remetheon.research.pnp_budget_scheduler import gate_bucket
 
 TRAIN_MIN=6
 DISCOVERY_MIN=3

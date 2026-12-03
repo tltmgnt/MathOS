@@ -19,8 +19,8 @@ from .pnp_library_canonical import compact
 from .pnp_library_orbit_split import Registry, select
 from .pnp_library_guard_refinement import refine_library
 from remetheon.research.pnp_guarded_paths import solve as guarded,verify_recipe as verify_guarded,GUARD_CAP
-from .pnp_budget_scheduler import solve,verify as verify_schedule,gate_bucket
-from .pnp_budget_scheduler_frontier import audit as audit_prior,snapshot
+from remetheon.research.pnp_budget_scheduler import solve,verify as verify_schedule,gate_bucket
+from remetheon.research.pnp_budget_scheduler_frontier import audit as audit_prior,snapshot
 from .pnp_learned_gate import learn,validate as validate_gate
 from remetheon.research.pnp_guarded_paths_frontier import splits as previous_splits,controls as guarded_controls
 from .pnp_structural_kernel import Budget,two_sat
