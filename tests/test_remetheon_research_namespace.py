@@ -299,6 +299,20 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(canonical.binary_propose, router.propose)
         self.assertIs(canonical.binary_verify, router.verify)
 
+    def test_compositional_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_compositional")
+        legacy = importlib.import_module("math" + "os.research.pnp_compositional")
+        self.assertIs(legacy, canonical)
+        for name in ("components", "search", "verify_certificate",
+                     "isolated_obstruction", "verify_obstruction"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        algebra = importlib.import_module("remetheon.research.pnp_constraint_algebra")
+        self.assertIs(canonical.normalize, kernel.normalize)
+        for name in ("MODES", "propose", "verify"):
+            self.assertIs(getattr(canonical, name), getattr(algebra, name))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

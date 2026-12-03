@@ -7,7 +7,7 @@ operational limits, not asymptotic hardness claims.
 """
 from .pnp_structural_kernel import normalize, Exhausted
 from remetheon.research.pnp_constraint_algebra import MODES, propose, verify
-from .pnp_compositional import components
+from remetheon.research.pnp_compositional import components
 
 MAX_DEPTH = 12
 MAX_NODES = 4096

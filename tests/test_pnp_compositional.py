@@ -4,12 +4,40 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mathos.research.pnp_compositional import search, verify_certificate, isolated_obstruction, verify_obstruction
+from remetheon.research.pnp_compositional import (
+    MAX_K, MAX_CANDIDATES, search, verify_certificate, isolated_obstruction, verify_obstruction,
+)
 from mathos.research.pnp_compositional_frontier import family, probe, run
-from mathos.research.pnp_structural_kernel import Budget, brute
+from remetheon.research.pnp_structural_kernel import Budget, brute
 
 
 class TestComposition(unittest.TestCase):
+    def test_historical_compositional_certificate_contract(self):
+        self.assertEqual((MAX_K, MAX_CANDIDATES), (3, 256))
+        f = [(1, 2, 3)]
+        unknown = {
+            "schema": "mathos-pnp-compositional/1", "normalized_n": 3,
+            "new_to_old": [1, 2, 3], "k": 0, "candidate_limit": 256,
+            "certified_components": [],
+            "unresolved_components": [{"clause_indices": [0], "candidates_tried": 1,
+                                       "reason": "no_backdoor_within_k"}],
+            "decision": "unknown", "complete_strong_backdoor_cover": False,
+            "leaf_count": 0,
+        }
+        self.assertTrue(verify_certificate(3, f, unknown, Budget()))
+        self.assertEqual(json.loads(json.dumps(search(3, f, Budget(), k=0))), unknown)
+        ob = {
+            "schema": "mathos-pnp-isolated-or-bound/1", "new_to_old": [1, 2, 3],
+            "clause_indices": [0], "lower_bound": 1,
+            "scope": "global strong backdoor into v7 direct algebra, not SAT runtime",
+        }
+        self.assertTrue(verify_obstruction(3, f, ob, Budget()))
+        self.assertEqual(json.loads(json.dumps(isolated_obstruction(3, f, Budget()))), ob)
+        with self.assertRaises(ValueError):
+            verify_certificate(3, f, {**unknown, "decision": "sat"}, Budget())
+        with self.assertRaises(ValueError):
+            verify_obstruction(3, f, {**ob, "lower_bound": 2}, Budget())
+
     def test_family_scaling(self):
         for m in (1,4,16,64):
             r=probe(m,Budget(seconds=20,max_steps=5_000_000))
