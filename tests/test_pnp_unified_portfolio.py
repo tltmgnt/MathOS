@@ -7,7 +7,7 @@ import unittest
 
 from remetheon.research.pnp_unified_portfolio import run,verify_report,DEFAULT_PLANS
 from mathos.research.pnp_general_frontier import run as frontier,controls
-from mathos.research.pnp_structural_kernel import Budget,brute
+from remetheon.research.pnp_structural_kernel import Budget,brute
 
 
 def budget():

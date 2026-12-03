@@ -1,6 +1,6 @@
 import unittest
 from remetheon.research.pnp_library_guard_refinement import refine_template,repair,refine_library
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_library_ablation import independent_replay
 
 class TestGuardRefinement(unittest.TestCase):

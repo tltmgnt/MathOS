@@ -6,7 +6,7 @@ import unittest
 from mathos.research.pnp_sparse_degree import coordinates,derive,evaluation,verify
 from mathos.research.pnp_degree_closure import derive as dense,verify as verify_dense
 from mathos.research.pnp_sparse_degree_frontier import run,audit
-from mathos.research.pnp_structural_kernel import Budget,Exhausted,normalize
+from remetheon.research.pnp_structural_kernel import Budget,Exhausted,normalize
 from mathos.research.pnp_inference_complexity import budget
 
 

@@ -1,6 +1,6 @@
 import unittest
 from remetheon.research.pnp_library_lemma_macros import compose,build
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_library_ablation import independent_replay
 
 A={"n":3,"axioms":((1,2,3),(-3,1,2)),"steps":((1,2),),"edges":()}

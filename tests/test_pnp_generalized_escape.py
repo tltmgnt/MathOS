@@ -6,7 +6,7 @@ from itertools import combinations
 
 from mathos.research.pnp_generalized_escape import propose, verify
 from mathos.research.pnp_semantic_escape import propose as old_propose
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, brute
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute
 
 
 def paired_blocks(count, unsat=False):

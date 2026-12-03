@@ -4,7 +4,7 @@ import unittest
 
 from remetheon.research.pnp_proof_abstraction import compress
 from remetheon.research.pnp_resolution_refutation import propose
-from mathos.research.pnp_structural_kernel import Budget, brute, Exhausted
+from remetheon.research.pnp_structural_kernel import Budget, brute, Exhausted
 from remetheon.research.pnp_proof_library import (
     Index, build, fragments, canonical_structure, mapped, find, refine,
     reconstruct, reuse, verify_certificate)

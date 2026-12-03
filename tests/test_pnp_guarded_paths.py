@@ -2,7 +2,7 @@ import random
 import unittest
 from remetheon.research.pnp_guarded_paths import solve,verify_recipe,guarded_prefix,lift
 from remetheon.research.pnp_library_ablation import oracle,independent_replay
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 
 def control(length,sat=False):
     """Two disjoint guarded contradictory binary cycles; pure ternary input."""

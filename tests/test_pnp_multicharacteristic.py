@@ -5,7 +5,7 @@ import unittest
 from mathos.research.pnp_multicharacteristic import (
     flow,ternary_checks,instance,certify,verify,budget,_bound)
 from mathos.research.pnp_multicharacteristic_frontier import run,audit
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 
 
 class TestMultiCharacteristic(unittest.TestCase):

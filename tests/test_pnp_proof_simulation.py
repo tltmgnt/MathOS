@@ -7,7 +7,7 @@ from mathos.research.pnp_proof_simulation import pad,restrict,project,lift_paddi
 from remetheon.research.pnp_resolution_refutation import propose,verify
 from mathos.research.pnp_proof_simulation_frontier import run,audit,budget
 from mathos.research.pnp_inference_obstructions import chain,balanced_proof
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 
 
 class TestSimulation(unittest.TestCase):

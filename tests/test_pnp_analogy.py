@@ -12,7 +12,7 @@ from remetheon.research.pnp_evidence_scheduler import evaluate
 from remetheon.research.pnp_failure_synthesis import run as failures
 from remetheon.research.pnp_abstraction_frontier import run as abstraction
 from remetheon.research.pnp_analogy_frontier import run,audit
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 
 
 class TestAnalogy(unittest.TestCase):

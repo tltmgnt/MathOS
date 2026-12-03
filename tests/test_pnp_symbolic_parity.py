@@ -6,7 +6,7 @@ import unittest
 from mathos.research.pnp_symbolic_parity import synthesize,verify,decide,verify_decision,parity
 from mathos.research.pnp_symbolic_frontier import run,audit,cases,charges
 from mathos.research.pnp_inference_complexity import budget
-from mathos.research.pnp_structural_kernel import Budget,Exhausted
+from remetheon.research.pnp_structural_kernel import Budget,Exhausted
 from mathos.research.pnp_proof_simulation_frontier import run as simulation
 from mathos.research.pnp_barrier_frontier import run as barriers
 from mathos.research.pnp_hypothesis_obligations import run as hypotheses

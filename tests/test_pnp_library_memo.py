@@ -2,7 +2,7 @@ import random
 import unittest
 from remetheon.research.pnp_library_memo import memo_find,memo_reuse
 from remetheon.research.pnp_proof_library import find,Index,mapped
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_library_ablation import independent_replay
 
 class TestMemo(unittest.TestCase):

@@ -3,7 +3,7 @@ import random
 import unittest
 from remetheon.research.pnp_implication_paths import propose, verify_paths
 from remetheon.research.pnp_library_ablation import independent_replay, oracle
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 
 
 class TestImplicationPaths(unittest.TestCase):

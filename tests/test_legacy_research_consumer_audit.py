@@ -176,5 +176,32 @@ class ConsumerAuditTests(unittest.TestCase):
         self.assertEqual(total, 17)
 
 
+    def test_migrated_structural_kernel_test_consumers(self):
+        names = """
+        adaptive_decision adaptive_separators analogy boolean_lift budget_scheduler
+        certified_learning composite_paths convergence cross_model degree_closure
+        expander_size field_portfolio generalized_escape guarded_library_portfolio
+        guarded_paths guided_inference hypothesis_obligations implication_paths
+        inference_complexity learned_gate library_adaptive library_admission
+        library_canonical library_failure_cones library_guard_refinement
+        library_incidence library_lemma_macros library_memo library_orbit_split
+        multicharacteristic proof_abstraction proof_library proof_simulation
+        schema_portfolio signed_horn sparse_degree symbolic_parity
+        unified_discovery_v18 unified_portfolio v16_stress
+        """.split()
+        self.assertEqual(len(set(names)), 40)
+        alias = "pnp_structural_kernel"
+        for name in names:
+            path = "tests/test_pnp_" + name + ".py"
+            with self.subTest(path=path):
+                tree = ast.parse((audit.ROOT / path).read_text(encoding="utf-8"))
+                self.assertEqual(audit.scan_python(tree, path, {alias}), [])
+                imports = [node for node in ast.walk(tree)
+                           if isinstance(node, ast.ImportFrom)
+                           and node.level == 0
+                           and node.module == "remetheon.research." + alias]
+                self.assertEqual(len(imports), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,7 @@ import unittest
 from mathos.research.pnp_inference_obstructions import (chain,cube,chain_certificate,cube_certificate,
     verify_chain,verify_cube,balanced_proof,depth_support)
 from mathos.research.pnp_inference_complexity import run,audit,budget
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 
 
 class TestInferenceObstructions(unittest.TestCase):

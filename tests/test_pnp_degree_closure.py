@@ -7,7 +7,7 @@ import unittest
 from mathos.research.pnp_degree_closure import derive,verify,adaptive,verify_adaptive
 from mathos.research.pnp_degree_frontier import run,audit
 from mathos.research.pnp_inference_complexity import budget
-from mathos.research.pnp_structural_kernel import brute,Budget,Exhausted
+from remetheon.research.pnp_structural_kernel import brute,Budget,Exhausted
 from mathos.research.pnp_proof_simulation_frontier import run as simulation
 from mathos.research.pnp_barrier_frontier import run as barriers
 from mathos.research.pnp_hypothesis_obligations import run as hypotheses

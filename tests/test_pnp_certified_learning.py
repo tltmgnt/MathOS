@@ -4,7 +4,7 @@ import random
 import unittest
 from remetheon.research.pnp_certified_learning import solve,verify_hybrid,verify_lemma,candidates
 from remetheon.research.pnp_resolution_refutation import propose
-from mathos.research.pnp_structural_kernel import Budget,brute,truth
+from remetheon.research.pnp_structural_kernel import Budget,brute,truth
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate,train
 from remetheon.research.pnp_failure_synthesis import run as failures

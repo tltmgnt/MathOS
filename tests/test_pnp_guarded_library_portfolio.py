@@ -4,7 +4,7 @@ from remetheon.research.pnp_guarded_library_portfolio import solve,verify
 from remetheon.research.pnp_guarded_paths import solve as guarded
 from remetheon.research.pnp_proof_library import Index,reuse,verify_certificate
 from remetheon.research.pnp_library_ablation import independent_replay,oracle
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_structural_kernel import Budget
 
 
 def fixture():
