@@ -2,6 +2,8 @@ name: PNP restricted inference complexity
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_guided_inference.py'
+      - 'remetheon/research/pnp_guided_frontier.py'
       - 'remetheon/research/pnp_certificate_routes.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
@@ -10,6 +12,8 @@ on:
       - '.github/workflows/pnp-inference-complexity.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_guided_inference.py'
+      - 'remetheon/research/pnp_guided_frontier.py'
       - 'remetheon/research/pnp_certificate_routes.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'

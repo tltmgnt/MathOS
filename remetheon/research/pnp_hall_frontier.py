@@ -6,9 +6,9 @@ import random
 import time
 from itertools import combinations
 
-from mathos.research import pnp_adaptive_decision as adaptive
+from remetheon.research import pnp_adaptive_decision as adaptive
 from remetheon.research import pnp_hall_portfolio as candidate
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from mathos.research.pnp_v16_stress import manifest as stress, reference as stress_reference, pigeon, bitset_reference
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train

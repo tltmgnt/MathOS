@@ -8,9 +8,9 @@ to claim a new SAT algorithm or settle a universal proof obligation.
 
 ## Run
 
-    python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v11.json
-    python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v11.json --checkpoint artifacts/pnp-v12.json
-    python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v11.json --audit artifacts/pnp-v12.json
+    python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v11.json
+    python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v11.json --checkpoint artifacts/pnp-v12.json
+    python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v11.json --audit artifacts/pnp-v12.json
     python -m unittest discover -s tests -p 'test_pnp_evidence_scheduler.py' -v
 
 ## Policy

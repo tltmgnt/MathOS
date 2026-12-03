@@ -6,7 +6,7 @@ import unittest
 from mathos.research.pnp_boolean_lift import polynomial,propose,verify
 from mathos.research.pnp_boolean_lift_frontier import cases,attempt,verify_attempt,run,audit
 from mathos.research.pnp_inference_complexity import budget
-from mathos.research.pnp_structural_kernel import brute,Budget,Exhausted
+from remetheon.research.pnp_structural_kernel import brute,Budget,Exhausted
 from mathos.research.pnp_proof_simulation_frontier import run as simulation
 from mathos.research.pnp_barrier_frontier import run as barriers
 from mathos.research.pnp_hypothesis_obligations import run as hypotheses

@@ -3,7 +3,7 @@ import json
 import unittest
 from mathos.research.pnp_expander_size import family,edges,certify,verify,spectral_pivots
 from mathos.research.pnp_expander_frontier import run,audit,budget
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 
 
 class TestExpanderSize(unittest.TestCase):

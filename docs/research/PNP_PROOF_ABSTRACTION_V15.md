@@ -30,8 +30,8 @@ a complete recognition method or a polynomial proof-size theorem.
 
 ## Run
 
-    python -m mathos.research.pnp_abstraction_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --checkpoint artifacts/pnp-v15.json
-    python -m mathos.research.pnp_abstraction_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --audit artifacts/pnp-v15.json
+    python -m remetheon.research.pnp_abstraction_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --checkpoint artifacts/pnp-v15.json
+    python -m remetheon.research.pnp_abstraction_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --audit artifacts/pnp-v15.json
 
 The default experiment consumes audited v13 selected refutations,
 checks compression and a constructed signed-renamed superformula for

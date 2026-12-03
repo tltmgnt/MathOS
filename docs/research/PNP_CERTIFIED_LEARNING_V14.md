@@ -12,8 +12,8 @@ without changing old benchmark manifests or route identifiers.
 
 ## Execute
 
-    python -m mathos.research.pnp_learning_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --checkpoint artifacts/pnp-v14.json
-    python -m mathos.research.pnp_learning_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --audit artifacts/pnp-v14.json
+    python -m remetheon.research.pnp_learning_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --checkpoint artifacts/pnp-v14.json
+    python -m remetheon.research.pnp_learning_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --audit artifacts/pnp-v14.json
 
 Generate upstream reports using their existing documented CLIs. Each
 is audited before use. The hybrid API is pnp_certified_learning.solve.

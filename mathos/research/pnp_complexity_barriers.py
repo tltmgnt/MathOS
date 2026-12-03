@@ -4,7 +4,7 @@ Not a construction of separating infinite oracles, a natural proof
 against P/poly, or an algebrization theorem.
 """
 from math import comb
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 
 MAX_BITS=12
 

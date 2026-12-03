@@ -2,6 +2,9 @@ name: PNP Hall structural certificate route
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_certified_learning.py'
+      - 'remetheon/research/pnp_learning_frontier.py'
+      - 'remetheon/research/pnp_adaptive_*.py'
       - 'mathos/research/pnp_hall_*.py'
       - 'remetheon/research/pnp_hall_*.py'
       - 'tests/test_pnp_hall_certificate.py'

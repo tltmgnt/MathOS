@@ -2,10 +2,29 @@ name: PNP guarded implication paths v17.16
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_schema_portfolio*.py'
+      - 'remetheon/research/pnp_composite_paths*.py'
+      - 'remetheon/research/pnp_signed_horn*.py'
+      - 'remetheon/research/pnp_implication_paths*.py'
+      - 'remetheon/research/pnp_library_ablation.py'
+      - 'remetheon/research/pnp_library_guard_refinement*.py'
+      - 'remetheon/research/pnp_library_orbit_split*.py'
+      - 'remetheon/research/pnp_library_canonical*.py'
+      - 'remetheon/research/pnp_library_admission*.py'
+      - 'remetheon/research/pnp_guarded_paths*.py'
+      - 'remetheon/research/pnp_semantic_implication.py'
+      - 'remetheon/research/pnp_semantic_frontier.py'
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_guarded_paths*.py'
       - 'formal/PnpGuardedPaths.lean'
       - 'tests/test_pnp_guarded_paths.py'
       - '.github/workflows/pnp-proof-library-guarded-paths.yml'
+      - 'remetheon/research/pnp_evidence_benchmark.py'
+      - 'remetheon/research/pnp_evidence_scheduler.py'
+      - 'remetheon/research/pnp_failure_synthesis.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,13 +41,15 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_guarded_paths.py' -v
+          python -m remetheon.research.pnp_guarded_paths_frontier --help > /dev/null
+          python -m mathos.research.pnp_guarded_paths_frontier --help > /dev/null
           mkdir -p artifacts/pnp-guarded-paths
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guarded-paths/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guarded-paths/source.json --checkpoint artifacts/pnp-guarded-paths/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --checkpoint artifacts/pnp-guarded-paths/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --failures artifacts/pnp-guarded-paths/failures.json --checkpoint artifacts/pnp-guarded-paths/v17.json > /dev/null
-          python -m mathos.research.pnp_guarded_paths_frontier --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --failures artifacts/pnp-guarded-paths/failures.json --v17 artifacts/pnp-guarded-paths/v17.json --checkpoint artifacts/pnp-guarded-paths/report.json
-          python -m mathos.research.pnp_guarded_paths_frontier --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --failures artifacts/pnp-guarded-paths/failures.json --v17 artifacts/pnp-guarded-paths/v17.json --audit artifacts/pnp-guarded-paths/report.json > artifacts/pnp-guarded-paths/audit.json
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-guarded-paths/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-guarded-paths/source.json --checkpoint artifacts/pnp-guarded-paths/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --checkpoint artifacts/pnp-guarded-paths/failures.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --failures artifacts/pnp-guarded-paths/failures.json --checkpoint artifacts/pnp-guarded-paths/v17.json > /dev/null
+          python -m remetheon.research.pnp_guarded_paths_frontier --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --failures artifacts/pnp-guarded-paths/failures.json --v17 artifacts/pnp-guarded-paths/v17.json --checkpoint artifacts/pnp-guarded-paths/report.json
+          python -m remetheon.research.pnp_guarded_paths_frontier --benchmark artifacts/pnp-guarded-paths/source.json --scheduler artifacts/pnp-guarded-paths/scheduler.json --failures artifacts/pnp-guarded-paths/failures.json --v17 artifacts/pnp-guarded-paths/v17.json --audit artifacts/pnp-guarded-paths/report.json > artifacts/pnp-guarded-paths/audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

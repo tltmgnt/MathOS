@@ -9,7 +9,7 @@ import random
 from .pnp_cross_model import prism
 from .pnp_component_parity import propose,verify
 from .pnp_inference_complexity import budget
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 
 PARTITIONS=("global","size","mod2","mod3")
 MAX_COMPONENTS=6

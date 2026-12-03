@@ -11,7 +11,7 @@ from remetheon.research import pnp_affine_projected as projected
 from remetheon.research.pnp_affine_projected_frontier import manifest as old_manifest, reference as old_reference, GROUPS as OLD_GROUPS
 from remetheon.research.pnp_xor_frontier import encode
 from remetheon.research.pnp_conflict_frontier import bitset20
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train

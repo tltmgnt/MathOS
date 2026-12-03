@@ -10,11 +10,11 @@ from .pnp_proof_simulation_frontier import run as simulation_run,audit as simula
 from .pnp_barrier_frontier import run as barrier_run,audit as barrier_audit
 from remetheon.research.pnp_certificate_routes import propose as semantic,verify as verify_semantic
 from .pnp_dual_bounds import converge,verify_bounds
-from .pnp_structural_kernel import primal,normalize,brute,Exhausted
+from remetheon.research.pnp_structural_kernel import primal,normalize,brute,Exhausted
 from .pnp_inference_complexity import budget
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-hypothesis-obligations/1"
 

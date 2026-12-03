@@ -4,9 +4,9 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from .pnp_structural_kernel import Budget, Exhausted, brute, normalize, primal, truth
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize, primal, truth
 from .pnp_dual_bounds import converge
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
 from remetheon.research.pnp_reduction_portfolio import PROFILES, reduce_cnf, verify_reduction
 from .pnp_semantic_escape import propose, verify

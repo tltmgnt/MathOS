@@ -4,7 +4,7 @@ import unittest
 from mathos.research.pnp_field_portfolio import (cycle,cycle_case,verify_cycle,graph_case,
     verify_graph,_bound,budget)
 from mathos.research.pnp_field_frontier import run,audit
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 
 
 class TestFieldPortfolio(unittest.TestCase):

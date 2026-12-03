@@ -6,9 +6,9 @@ This additive research module implements the first executable slice of the rever
 
 From the repository root (Python 3.11+, standard library only):
 
-    python -m mathos.research.pnp_outcome_engine --objective E12 --checkpoint artifacts/pnp.json
-    python -m mathos.research.pnp_outcome_engine --objective E06 --input cnf.json --c 1
-    python -m mathos.research.pnp_outcome_engine --resume artifacts/pnp.json --seconds 30
+    python -m remetheon.research.pnp_outcome_engine --objective E12 --checkpoint artifacts/pnp.json
+    python -m remetheon.research.pnp_outcome_engine --objective E06 --input cnf.json --c 1
+    python -m remetheon.research.pnp_outcome_engine --resume artifacts/pnp.json --seconds 30
     python -m unittest discover -s tests -p 'test_pnp_outcome_engine.py' -v
 
 Input JSON: {"n":3,"clauses":[[1,-2],[2,3],[-3]]}. Empty conjunction is true; empty clause is false. Literal zero, out-of-range indices and booleans are rejected. E12 runs the exact built-in duplication counterexample, independent of input.

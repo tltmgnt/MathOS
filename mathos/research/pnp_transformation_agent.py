@@ -1,5 +1,5 @@
 """Restricted constructive transformation with independently replayed unit trace."""
-from .pnp_structural_kernel import normalize, Budget
+from remetheon.research.pnp_structural_kernel import normalize, Budget
 
 
 def _simplify(f, assignment, budget):

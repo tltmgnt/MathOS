@@ -9,13 +9,13 @@ from pathlib import Path
 import random
 import time
 
-from . import pnp_adaptive_decision as adaptive
-from .pnp_adaptive_frontier import certificate_bytes
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train, execute, replay
-from .pnp_failure_synthesis import audit as audit_v13, fresh_cases
-from .pnp_outcome_engine import checkpoint
-from .pnp_structural_kernel import Budget, Exhausted, validate
+from remetheon.research import pnp_adaptive_decision as adaptive
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_scheduler import train, execute, replay
+from remetheon.research.pnp_failure_synthesis import audit as audit_v13, fresh_cases
+from remetheon.research.pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 
 SCHEMA = "mathos-pnp-v16-stress/1"
 SEED = 161702

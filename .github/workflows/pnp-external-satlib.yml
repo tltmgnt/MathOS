@@ -2,6 +2,14 @@ name: PNP external SATLIB certificate audit
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
+      - 'remetheon/research/pnp_certified_learning.py'
+      - 'remetheon/research/pnp_learning_frontier.py'
+      - 'remetheon/research/pnp_adaptive_*.py'
+      - 'remetheon/research/pnp_external_satlib*.py'
       - 'remetheon/research/pnp_structural_kernel.py'
       - 'remetheon/research/pnp_affine_projected*.py'
       - 'remetheon/research/pnp_incremental_xor*.py'
@@ -38,13 +46,15 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_external_satlib.py' -v
           python -m unittest discover -s tests -p 'test_pnp_native_xor.py' -v
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
+          python -m remetheon.research.pnp_external_satlib_frontier --help > /dev/null
+          python -m mathos.research.pnp_external_satlib_frontier --help > /dev/null
           mkdir -p artifacts/pnp-external
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-external/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-external/source.json --checkpoint artifacts/pnp-external/scheduler.json > /dev/null
           python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-external/source.json --scheduler artifacts/pnp-external/scheduler.json --checkpoint artifacts/pnp-external/failures.json > /dev/null
-          python -m mathos.research.pnp_external_satlib_frontier --corpus external-satlib --benchmark artifacts/pnp-external/source.json --scheduler artifacts/pnp-external/scheduler.json --failures artifacts/pnp-external/failures.json --checkpoint artifacts/pnp-external/report.json | tee artifacts/pnp-external/summary.json
+          python -m remetheon.research.pnp_external_satlib_frontier --corpus external-satlib --benchmark artifacts/pnp-external/source.json --scheduler artifacts/pnp-external/scheduler.json --failures artifacts/pnp-external/failures.json --checkpoint artifacts/pnp-external/report.json | tee artifacts/pnp-external/summary.json
       - run: |
-          python -m mathos.research.pnp_external_satlib_frontier --corpus external-satlib --benchmark artifacts/pnp-external/source.json --scheduler artifacts/pnp-external/scheduler.json --failures artifacts/pnp-external/failures.json --audit artifacts/pnp-external/report.json --gate
+          python -m remetheon.research.pnp_external_satlib_frontier --corpus external-satlib --benchmark artifacts/pnp-external/source.json --scheduler artifacts/pnp-external/scheduler.json --failures artifacts/pnp-external/failures.json --audit artifacts/pnp-external/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

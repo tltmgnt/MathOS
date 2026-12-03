@@ -2,6 +2,8 @@ name: PNP growing resolution width
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_guided_inference.py'
+      - 'remetheon/research/pnp_guided_frontier.py'
       - 'remetheon/research/pnp_algebra_frontier.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
       - 'mathos/research/pnp_*.py'
@@ -10,6 +12,8 @@ on:
       - '.github/workflows/pnp-growing-width.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_guided_inference.py'
+      - 'remetheon/research/pnp_guided_frontier.py'
       - 'remetheon/research/pnp_algebra_frontier.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
       - 'mathos/research/pnp_*.py'

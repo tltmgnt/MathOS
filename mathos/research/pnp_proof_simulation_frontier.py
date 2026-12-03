@@ -6,11 +6,11 @@ from .pnp_proof_simulation import pad,verify_padding,simulation,verify_simulatio
 from .pnp_expander_size import family,certify,verify as verify_expander
 from .pnp_inference_obstructions import chain,balanced_proof
 from .pnp_inference_complexity import budget
-from .pnp_structural_kernel import Exhausted,normalize
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_structural_kernel import Exhausted,normalize
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_evidence_benchmark import digest
 
 SCHEMA="mathos-pnp-proof-simulation-frontier/1"
 SIZES=(2,3,4,6,8)

@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 from .pnp_cross_model import prism,propose,verify
 from remetheon.research.pnp_constraint_algebra import propose as affine, verify as verify_affine
-from .pnp_guided_inference import derive,replay
+from remetheon.research.pnp_guided_inference import derive,replay
 from .pnp_inference_complexity import budget
-from .pnp_structural_kernel import Exhausted
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_structural_kernel import Exhausted
+from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 SIZES=(3,4,8,16,32,64)
 SCHEMA="mathos-pnp-cross-model/1"

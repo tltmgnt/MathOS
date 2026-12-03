@@ -6,7 +6,7 @@ from mathos.research.pnp_component_parity import propose,verify
 from mathos.research.pnp_hypothesis_obligations import disconnected,run,audit,budget
 from mathos.research.pnp_cross_model import prism
 from mathos.research.pnp_expander_size import family
-from mathos.research.pnp_structural_kernel import brute
+from remetheon.research.pnp_structural_kernel import brute
 from mathos.research.pnp_proof_simulation_frontier import run as simulation
 from mathos.research.pnp_barrier_frontier import run as barriers
 

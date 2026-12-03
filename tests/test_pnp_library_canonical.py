@@ -1,8 +1,8 @@
 import random
 import unittest
-from mathos.research.pnp_library_canonical import canonical,compact,witness,verify_equivalence
-from mathos.research.pnp_proof_library import mapped
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_library_canonical import canonical,compact,witness,verify_equivalence
+from remetheon.research.pnp_proof_library import mapped
+from remetheon.research.pnp_structural_kernel import Budget
 
 def renamed(f,e):
     return {"n":f["n"],"axioms":tuple(sorted(mapped(c,e) for c in f["axioms"])),

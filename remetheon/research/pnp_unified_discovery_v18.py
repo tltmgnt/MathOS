@@ -3,8 +3,8 @@ import time
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
 from remetheon.research.pnp_evidence_benchmark import digest
-from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
-from mathos.research.pnp_proof_library import Index, reuse, reconstruct, verify_certificate
+from remetheon.research.pnp_adaptive_decision import solve as adaptive, verify_report
+from remetheon.research.pnp_proof_library import Index, reuse, reconstruct, verify_certificate
 from remetheon.research.pnp_evidence_scheduler import _limits
 
 SCHEMA = "mathos-pnp-unified-discovery/1"
@@ -142,7 +142,7 @@ def abstract_verified_tree(n, clauses, result, budget):
     parent blocker. Hence postorder blockers are RUP, ending with empty.
     No optimality, semantic minimality, or uniform complexity is claimed.
     """
-    from mathos.research.pnp_adaptive_decision import verify_search
+    from remetheon.research.pnp_adaptive_decision import verify_search
     f = validate(n, clauses)
     if result["decision"] != "unsat":
         raise ValueError("abstraction requires a checked contradiction")
@@ -179,8 +179,8 @@ def abstract_verified_tree(n, clauses, result, budget):
 
 
 def check_abstraction(n, clauses, record, budget):
-    from mathos.research.pnp_proof_abstraction import _original_clauses
-    from mathos.research.pnp_proof_library import mapped
+    from remetheon.research.pnp_proof_abstraction import _original_clauses
+    from remetheon.research.pnp_proof_library import mapped
     f = validate(n, clauses)
     t, e = record["template"], record["source_embedding"]
     if (record["source_sha256"] != fingerprint(n, f)
@@ -206,7 +206,7 @@ def admit_offline(library, n, clauses, record, budget):
     Caller must preserve the source and record in a separate provenance log.
     Admission is not called by solve or held-out evaluation.
     """
-    from mathos.research.pnp_proof_library import MAX_TEMPLATES
+    from remetheon.research.pnp_proof_library import MAX_TEMPLATES
     check_abstraction(n, clauses, record, budget)
     t = record["template"]
     if any(digest(x) == digest(t) for x in library):

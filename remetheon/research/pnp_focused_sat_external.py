@@ -7,13 +7,13 @@ import subprocess
 import sys
 import time
 
-from mathos.research import pnp_external_satlib as corpus
-from mathos.research import pnp_adaptive_decision as v16
+from remetheon.research import pnp_external_satlib as corpus
+from remetheon.research import pnp_adaptive_decision as v16
 from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_affine_projected_portfolio as projected
 from remetheon.research import pnp_native_xor_portfolio as native
 from remetheon.research import pnp_incremental_xor_state as incremental
-from mathos.research import pnp_external_satlib_reference as refs
+from remetheon.research import pnp_external_satlib_reference as refs
 from remetheon.research import pnp_indexed_rup as indexed
 from remetheon.research import pnp_bucket_cdcl as optimized
 from . import pnp_color_domain as domain
@@ -21,7 +21,7 @@ from . import pnp_focused_sat as focused
 from . import pnp_focused_sat_portfolio as candidate
 from . import pnp_domain_first_portfolio as baseline
 from .pnp_domain_first_external import manifest as old_manifest
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
@@ -37,7 +37,7 @@ MAX_REPORT_BYTES=128_000_000
 
 def manifest():
     m=old_manifest()
-    extra=json.loads(Path(corpus.__file__).with_name("pnp_focused_sat_heldout.json").read_text(encoding="utf-8"))
+    extra=json.loads(corpus.MANIFEST.with_name("pnp_focused_sat_heldout.json").read_text(encoding="utf-8"))
     return dict(m,cases=m["cases"]+extra,focused_selection="three remaining AIM200 density 3.4 SAT, first other unused AIM200 SAT and first four unused AIM200 UNSAT by blob ID")
 
 

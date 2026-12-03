@@ -2,6 +2,15 @@ name: PNP domain-first route allocation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
+      - 'remetheon/research/pnp_certified_learning.py'
+      - 'remetheon/research/pnp_learning_frontier.py'
+      - 'remetheon/research/pnp_adaptive_*.py'
+      - 'remetheon/research/pnp_external_satlib*.py'
+      - 'mathos/research/pnp_external_satlib*'
       - 'remetheon/research/pnp_structural_kernel.py'
       - 'remetheon/research/pnp_affine_projected*.py'
       - 'remetheon/research/pnp_incremental_xor*.py'

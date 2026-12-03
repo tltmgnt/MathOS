@@ -2,7 +2,7 @@ import itertools
 import random
 import unittest
 
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, brute, primal, verify_order
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, primal, verify_order
 from mathos.research.pnp_dual_bounds import converge, verify_bounds, verify_lower, threshold_search
 from mathos.research.pnp_transformation_agent import unit_transform, verify_transform
 from mathos.research.pnp_convergence import research, adversarial_arena

@@ -1,6 +1,6 @@
 """Experimental Hall-first route with unchanged v16 fallback."""
 import time
-from mathos.research import pnp_adaptive_decision as adaptive
+from remetheon.research import pnp_adaptive_decision as adaptive
 from remetheon.research import pnp_hall_certificate as hall
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_evidence_scheduler import _limits

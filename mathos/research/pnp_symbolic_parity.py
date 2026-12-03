@@ -4,7 +4,7 @@ Rows and charge vectors are nonnegative integer bit masks. A verified
 invertible row-operation trace certifies rank and a complete independent
 basis of compatibility checks. No enumeration of charge vectors is needed.
 """
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 
 MAX_ROWS=128
 MAX_COLS=256

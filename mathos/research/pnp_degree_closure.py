@@ -6,8 +6,8 @@ certificate checks ALL eligible linear combinations, not only basis
 vectors whose individual products fit the degree cap.
 """
 from .pnp_boolean_lift import polynomial,_expected_polynomial
-from .pnp_structural_kernel import normalize,Exhausted
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_structural_kernel import normalize,Exhausted
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 MAX_VARIABLES=8
 MAX_RECORDS=20000

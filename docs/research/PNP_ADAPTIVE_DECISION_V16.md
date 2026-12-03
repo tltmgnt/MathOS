@@ -39,8 +39,8 @@ operators, semantic disjointness or representative SAT distributions.
 
 Use the existing v11/v12/v13 artifact generation commands, then:
 
-    python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/source.json --scheduler artifacts/scheduler.json --failures artifacts/failures.json --checkpoint artifacts/v16.json
-    python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/source.json --scheduler artifacts/scheduler.json --failures artifacts/failures.json --audit artifacts/v16.json --gate
+    python -m remetheon.research.pnp_adaptive_frontier --benchmark artifacts/source.json --scheduler artifacts/scheduler.json --failures artifacts/failures.json --checkpoint artifacts/v16.json
+    python -m remetheon.research.pnp_adaptive_frontier --benchmark artifacts/source.json --scheduler artifacts/scheduler.json --failures artifacts/failures.json --audit artifacts/v16.json --gate
 
 Each arm has 100000 work steps and five cooperative seconds. The report
 keeps per-case outcomes, attempted work, wall time for the solver call

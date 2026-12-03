@@ -4,7 +4,7 @@ import unittest
 
 from mathos.research.pnp_adaptive_separators import adaptive, dense_control, experiment, rank, separator_family
 from mathos.research.pnp_generalized_escape import propose, verify
-from mathos.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
 
 
 def budget():

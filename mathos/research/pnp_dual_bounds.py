@@ -4,7 +4,7 @@ Convention: empty graph has width zero. Every promoted bound has a replayable
 certificate. Exact search is bounded and exponential, not a polynomial solver.
 """
 from itertools import combinations
-from .pnp_structural_kernel import Exhausted, ordering, verify_order
+from remetheon.research.pnp_structural_kernel import Exhausted, ordering, verify_order
 
 EXACT_LIMIT = 10
 

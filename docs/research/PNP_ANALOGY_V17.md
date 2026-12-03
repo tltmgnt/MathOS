@@ -29,8 +29,8 @@ search bound is asserted for unrestricted inputs.
 
 ## Run
 
-    python -m mathos.research.pnp_analogy_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --checkpoint artifacts/pnp-v17.json
-    python -m mathos.research.pnp_analogy_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --audit artifacts/pnp-v17.json
+    python -m remetheon.research.pnp_analogy_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --checkpoint artifacts/pnp-v17.json
+    python -m remetheon.research.pnp_analogy_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --audit artifacts/pnp-v17.json
 
 The same retained v16 library is used for exact indexed retrieval and
 automatic strengthening. Constructed controls strictly shrink one

@@ -82,7 +82,7 @@ additional training costs are reported separately.
 Run from repository root (with audited upstream artifacts):
 
     python -m unittest discover -s tests -p 'test_pnp_proof_library.py' -v
-    python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --checkpoint artifacts/pnp-v17.json
+    python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --checkpoint artifacts/pnp-v17.json
     lean -DwarningAsError=true formal/PnpProofLibrary.lean
 
 CI is intended to produce evidence; no numbers are asserted before

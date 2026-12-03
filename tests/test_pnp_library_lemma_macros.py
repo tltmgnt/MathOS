@@ -1,7 +1,7 @@
 import unittest
-from mathos.research.pnp_library_lemma_macros import compose,build
-from mathos.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_library_ablation import independent_replay
+from remetheon.research.pnp_library_lemma_macros import compose,build
+from remetheon.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_library_ablation import independent_replay
 
 A={"n":3,"axioms":((1,2,3),(-3,1,2)),"steps":((1,2),),"edges":()}
 B={"n":4,"axioms":((1,2),(-1,2,4),(-4,-1,2)),

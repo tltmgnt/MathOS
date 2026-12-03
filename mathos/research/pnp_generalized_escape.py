@@ -7,7 +7,7 @@ Neither unrecognized inputs nor resource exhaustion imply UNSAT.
 from collections import Counter
 from itertools import product
 
-from .pnp_structural_kernel import normalize
+from remetheon.research.pnp_structural_kernel import normalize
 
 LEAF_CAP = 8
 DEPTH_CAP = 4

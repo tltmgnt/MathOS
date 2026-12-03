@@ -5,11 +5,11 @@ import random
 from pathlib import Path
 from .pnp_boolean_lift import propose,verify
 from .pnp_symbolic_frontier import audit as audit_v28
-from .pnp_structural_kernel import normalize,brute,Exhausted
+from remetheon.research.pnp_structural_kernel import normalize,brute,Exhausted
 from .pnp_inference_complexity import budget
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-boolean-lift-frontier/1"
 SEED=29029

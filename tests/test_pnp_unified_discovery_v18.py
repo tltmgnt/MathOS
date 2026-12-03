@@ -1,10 +1,10 @@
 import copy
 import unittest
-from mathos.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_adaptive_decision import search
+from remetheon.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_adaptive_decision import search
 from remetheon.research.pnp_unified_discovery_v18 import (
     solve, verify, abstract_verified_tree, check_abstraction, admit_offline)
-from mathos.research.pnp_proof_library import Index, reuse
+from remetheon.research.pnp_proof_library import Index, reuse
 
 PLAN = ["min_product", 8]
 LIB = ({"n": 1, "axioms": ((-1,), (1,)), "steps": ((),), "edges": ()},)

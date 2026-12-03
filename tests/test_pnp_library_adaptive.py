@@ -1,9 +1,9 @@
 import random
 import unittest
-from mathos.research.pnp_library_adaptive import search, adaptive_reuse
-from mathos.research.pnp_library_ablation import independent_replay, oracle
-from mathos.research.pnp_proof_library import Index
-from mathos.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_library_adaptive import search, adaptive_reuse
+from remetheon.research.pnp_library_ablation import independent_replay, oracle
+from remetheon.research.pnp_proof_library import Index
+from remetheon.research.pnp_structural_kernel import Budget
 
 
 class TestAdaptiveReuse(unittest.TestCase):

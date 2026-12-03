@@ -7,8 +7,8 @@ It does not enumerate all bounded-degree monomials.
 from collections import deque
 from itertools import product
 from .pnp_growing_width import family,torus,certificate as torus_certificate,verify as verify_torus
-from .pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_structural_kernel import validate
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 FIELDS=(3,5)
 SCHEMA="mathos-pnp-characteristic/1"

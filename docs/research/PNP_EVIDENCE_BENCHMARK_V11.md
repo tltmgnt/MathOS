@@ -9,8 +9,8 @@ as ground truth.
 
 ## Run
 
-    python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v11.json
-    python -m mathos.research.pnp_evidence_benchmark --audit artifacts/pnp-v11.json
+    python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v11.json
+    python -m remetheon.research.pnp_evidence_benchmark --audit artifacts/pnp-v11.json
     python -m unittest discover -s tests -p 'test_pnp_evidence_benchmark.py' -v
 
 Every one of the 14 default plans is run separately on each input with

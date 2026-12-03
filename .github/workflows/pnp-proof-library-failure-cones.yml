@@ -2,10 +2,27 @@ name: PNP failure-directed resolution cones v17.13
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_schema_portfolio*.py'
+      - 'remetheon/research/pnp_composite_paths*.py'
+      - 'remetheon/research/pnp_signed_horn*.py'
+      - 'remetheon/research/pnp_implication_paths*.py'
+      - 'remetheon/research/pnp_library_ablation.py'
+      - 'remetheon/research/pnp_library_memo*.py'
+      - 'remetheon/research/pnp_library_failure_cones*.py'
+      - 'remetheon/research/pnp_library_orbit_split*.py'
+      - 'remetheon/research/pnp_library_canonical*.py'
+      - 'remetheon/research/pnp_library_admission*.py'
+      - 'remetheon/research/pnp_proof_library.py'
+      - 'remetheon/research/pnp_library_frontier.py'
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_library_failure_cones*.py'
       - 'tests/test_pnp_library_failure_cones.py'
       - '.github/workflows/pnp-proof-library-failure-cones.yml'
+      - 'remetheon/research/pnp_evidence_benchmark.py'
+      - 'remetheon/research/pnp_evidence_scheduler.py'
+      - 'remetheon/research/pnp_failure_synthesis.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,15 +40,17 @@ jobs:
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_library_orbit_split.py' -v
           python -m unittest discover -s tests -p 'test_pnp_library_failure_cones.py' -v
+          python -m remetheon.research.pnp_library_failure_cones_frontier --help > /dev/null
+          python -m mathos.research.pnp_library_failure_cones_frontier --help > /dev/null
           mkdir -p artifacts/pnp-failure-cones
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-failure-cones/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-failure-cones/source.json --checkpoint artifacts/pnp-failure-cones/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --checkpoint artifacts/pnp-failure-cones/failures.json > /dev/null
-          python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --checkpoint artifacts/pnp-failure-cones/v17.json > /dev/null
-          python -m mathos.research.pnp_library_orbit_split_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --checkpoint artifacts/pnp-failure-cones/prior.json
-          python -m mathos.research.pnp_library_orbit_split_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --audit artifacts/pnp-failure-cones/prior.json > artifacts/pnp-failure-cones/audit.json
-          python -m mathos.research.pnp_library_failure_cones_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --prior artifacts/pnp-failure-cones/prior.json --checkpoint artifacts/pnp-failure-cones/report.json
-          python -m mathos.research.pnp_library_failure_cones_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --prior artifacts/pnp-failure-cones/prior.json --audit artifacts/pnp-failure-cones/report.json > artifacts/pnp-failure-cones/final-audit.json
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-failure-cones/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-failure-cones/source.json --checkpoint artifacts/pnp-failure-cones/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --checkpoint artifacts/pnp-failure-cones/failures.json > /dev/null
+          python -m remetheon.research.pnp_library_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --checkpoint artifacts/pnp-failure-cones/v17.json > /dev/null
+          python -m remetheon.research.pnp_library_orbit_split_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --checkpoint artifacts/pnp-failure-cones/prior.json
+          python -m remetheon.research.pnp_library_orbit_split_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --audit artifacts/pnp-failure-cones/prior.json > artifacts/pnp-failure-cones/audit.json
+          python -m remetheon.research.pnp_library_failure_cones_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --prior artifacts/pnp-failure-cones/prior.json --checkpoint artifacts/pnp-failure-cones/report.json
+          python -m remetheon.research.pnp_library_failure_cones_frontier --benchmark artifacts/pnp-failure-cones/source.json --scheduler artifacts/pnp-failure-cones/scheduler.json --failures artifacts/pnp-failure-cones/failures.json --v17 artifacts/pnp-failure-cones/v17.json --prior artifacts/pnp-failure-cones/prior.json --audit artifacts/pnp-failure-cones/report.json > artifacts/pnp-failure-cones/final-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -9,8 +9,8 @@ from itertools import combinations
 from .pnp_expander_size import family,certify as expander_cert,verify as verify_expander
 from .pnp_growing_width import family as torus_family
 from .pnp_characteristic import certify as torus_cert,verify as verify_torus
-from .pnp_structural_kernel import validate,Budget
-from .pnp_unified_portfolio import fingerprint
+from remetheon.research.pnp_structural_kernel import validate,Budget
+from remetheon.research.pnp_unified_portfolio import fingerprint
 
 IPS="https://doi.org/10.1007/s000370050024"
 SCHEMA="mathos-pnp-field-portfolio/1"

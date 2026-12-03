@@ -9,11 +9,11 @@ from .pnp_cross_model import prism
 from .pnp_growing_width import family as torus
 from .pnp_expander_size import family as expander
 from .pnp_conjecture_frontier import audit as audit_v27
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_evidence_benchmark import digest
 from .pnp_inference_complexity import budget
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_structural_kernel import Exhausted
+from remetheon.research.pnp_structural_kernel import Exhausted
 
 SCHEMA="mathos-pnp-symbolic-frontier/1"
 SEED=28028

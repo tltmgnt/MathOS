@@ -40,7 +40,7 @@ SAT complexity improvement.
 
 ## Run
 
-    python -m mathos.research.pnp_semantic_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --analogy artifacts/pnp-v17.json --checkpoint artifacts/pnp-v18.json
+    python -m remetheon.research.pnp_semantic_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --analogy artifacts/pnp-v17.json --checkpoint artifacts/pnp-v18.json
 
 Use the same inputs with --audit artifacts/pnp-v18.json for replay.
 Generate upstream reports using their documented CLIs.

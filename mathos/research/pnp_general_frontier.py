@@ -2,12 +2,12 @@
 import argparse
 import json
 from pathlib import Path
-from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
-from .pnp_unified_portfolio import run as portfolio, verify_report, DEFAULT_PLANS
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
+from remetheon.research.pnp_unified_portfolio import run as portfolio, verify_report, DEFAULT_PLANS
 from remetheon.research.pnp_recursive_separators import scope_obstruction
 from remetheon.research.pnp_recursive_frontier import family
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_outcome_engine import checkpoint
+from remetheon.research.pnp_outcome_engine import checkpoint
 
 
 def controls():
@@ -44,7 +44,7 @@ def run(budget,*,target=None,depth=4,nodes=1024,k=2,cap=4,checkpoint_path=None):
         save()
         # Divide the remaining work across all control/target experiments.
         # A local budget also shares the caller's absolute deadline.
-        from .pnp_unified_portfolio import Slice
+        from remetheon.research.pnp_unified_portfolio import Slice
         count=len(controls())+int(target is not None)+1
         quota=(budget.max_steps-budget.steps)//count
         for name,n,f,expected in controls():

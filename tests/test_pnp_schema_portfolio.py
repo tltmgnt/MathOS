@@ -1,9 +1,9 @@
 import unittest
 import random
-from mathos.research.pnp_schema_portfolio import solve, verify, checked_prefix, handoff
-from mathos.research.pnp_proof_library import Index
-from mathos.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_library_ablation import oracle, independent_replay
+from remetheon.research.pnp_schema_portfolio import solve, verify, checked_prefix, handoff
+from remetheon.research.pnp_proof_library import Index
+from remetheon.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_library_ablation import oracle, independent_replay
 
 class TestSchemaPortfolio(unittest.TestCase):
     def test_composite_route(self):

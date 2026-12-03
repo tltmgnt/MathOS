@@ -7,18 +7,18 @@ import subprocess
 import sys
 import time
 
-from mathos.research import pnp_external_satlib as corpus
-from mathos.research import pnp_adaptive_decision as v16
+from remetheon.research import pnp_external_satlib as corpus
+from remetheon.research import pnp_adaptive_decision as v16
 from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_affine_projected_portfolio as projected
 from remetheon.research import pnp_native_xor_portfolio as native
 from remetheon.research import pnp_incremental_xor_state as incremental
-from mathos.research import pnp_external_satlib_reference as refs
+from remetheon.research import pnp_external_satlib_reference as refs
 from remetheon.research import pnp_indexed_rup as indexed
 from remetheon.research import pnp_indexed_rup_portfolio as candidate
 from remetheon.research import pnp_coloring_portfolio as baseline
 from remetheon.research.pnp_coloring_external import manifest as old_manifest
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
@@ -34,7 +34,7 @@ MAX_REPORT_BYTES=128_000_000
 
 def manifest():
     m=old_manifest()
-    extra=json.loads(Path(corpus.__file__).with_name("pnp_indexed_rup_heldout.json").read_text(encoding="utf-8"))
+    extra=json.loads(corpus.MANIFEST.with_name("pnp_indexed_rup_heldout.json").read_text(encoding="utf-8"))
     return dict(m,cases=m["cases"]+extra,indexed_selection="next eight uuf50 blob IDs after original eight")
 
 

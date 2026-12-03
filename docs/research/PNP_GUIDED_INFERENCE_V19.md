@@ -38,7 +38,7 @@ clause directly refutes the original formula; no matching is needed.
 
 ## Evaluation
 
-    python -m mathos.research.pnp_guided_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --analogy artifacts/pnp-v17.json --semantic artifacts/pnp-v18.json --checkpoint artifacts/pnp-v19.json
+    python -m remetheon.research.pnp_guided_frontier --benchmark artifacts/pnp-v11.json --scheduler artifacts/pnp-v12.json --failures artifacts/pnp-v13.json --abstraction artifacts/pnp-v15.json --knowledge artifacts/pnp-v16.json --analogy artifacts/pnp-v17.json --semantic artifacts/pnp-v18.json --checkpoint artifacts/pnp-v19.json
 
 Use the same inputs with --audit artifacts/pnp-v19.json for replay.
 Generate upstream reports using their documented CLIs.
