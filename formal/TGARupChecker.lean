@@ -50,7 +50,9 @@ theorem checkUP_sound {n : Nat} (cnf : List (Clause n))
           have hl : x = lit ∨ (x.1, !x.2) ∈ p :=
             of_decide_eq_true (all_at row _ hf x hm)
           exact hl.resolve_left hn
-        · simp [checkUP, hc, hf] at h
+        · have impossible : false = true := by
+            simpa only [checkUP, if_pos hc, if_neg hf] using h
+          cases impossible
       · simp [checkUP, hc] at h
     | conflict row =>
       cases rest with

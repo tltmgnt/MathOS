@@ -12,6 +12,12 @@ class RupFormalAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.audit.parse(bad,"TGARup",f.NAMES)
 
+    def test_unit_rejection_uses_conditional_equations(self):
+        source=(f.ROOT/"formal"/f.SOURCES[-1]).read_text()
+        self.assertIn("have impossible : false = true := by",source)
+        self.assertIn("simpa only [checkUP, if_pos hc, if_neg hf] using h",source)
+        self.assertNotIn("simp [checkUP, hc, hf] at h",source)
+
     def test_source_contract(self):
         source=(f.ROOT/"formal"/f.SOURCES[-1]).read_text()
         self.assertTrue(source.startswith("import TGAConcreteRefutation\n"))
