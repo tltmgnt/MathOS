@@ -619,6 +619,31 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(consumer.previous_splits, frontier.splits)
             self.assertIs(consumer.guarded_controls, frontier.controls)
 
+    def test_guarded_library_portfolio_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_guarded_library_portfolio")
+        frontier = importlib.import_module("remetheon.research.pnp_guarded_library_portfolio_frontier")
+        for name, canonical in (("pnp_guarded_library_portfolio", engine),
+                                ("pnp_guarded_library_portfolio_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        guarded = importlib.import_module("remetheon.research.pnp_guarded_paths")
+        guarded_frontier = importlib.import_module("remetheon.research.pnp_guarded_paths_frontier")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.guarded_prefix, guarded.guarded_prefix)
+        self.assertIs(engine.verify_prefix, guarded.verify_prefix)
+        for name in ("reuse", "reconstruct", "verify_certificate"):
+            self.assertIs(getattr(engine, name), getattr(proof, name))
+        self.assertIs(frontier.solve, engine.solve)
+        self.assertIs(frontier.verify_portfolio, engine.verify)
+        self.assertIs(frontier.guarded, guarded.solve)
+        self.assertIs(frontier.verify_guarded, guarded.verify_recipe)
+        self.assertIs(frontier.previous_splits, guarded_frontier.splits)
+        self.assertIs(frontier.guarded_controls, guarded_frontier.controls)
+        self.assertEqual(engine.SCHEMA, "mathos-pnp-guarded-library-portfolio/1")
+        self.assertEqual(frontier.ARMS, ("library", "guarded", "sequential", "cooperative"))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
