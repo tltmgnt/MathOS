@@ -66,6 +66,7 @@ class DashboardTests(unittest.TestCase):
         value = execution(text)
         private = dash.model(history=[value])
         self.assertIsNone(private["history"][0]["attempts"][0]["patch"])
+        self.assertFalse(private["patches_included"])
         self.assertNotIn("unique-patch-secret-fixture", json.dumps(private))
         public = dash.model(history=[value], include_patches=True)
         html = dash.render(public)
