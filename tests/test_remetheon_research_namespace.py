@@ -752,6 +752,31 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(consumer.generate, frontier.generate)
             self.assertIs(consumer.prior_admission, frontier.splits)
 
+    def test_library_canonicalization_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_canonical")
+        frontier = importlib.import_module("remetheon.research.pnp_library_canonical_frontier")
+        for name, canonical in (("pnp_library_canonical", engine),
+                                ("pnp_library_canonical_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        admission = importlib.import_module("remetheon.research.pnp_library_admission")
+        self.assertIs(engine.mapped, proof.mapped)
+        self.assertIs(engine.verify_certificate, proof.verify_certificate)
+        self.assertIs(engine.digest, benchmark.digest)
+        self.assertIs(frontier.compact, engine.compact)
+        self.assertIs(frontier.admit, admission.admit)
+        self.assertEqual(engine.ORBIT_CAP, 8192)
+        self.assertEqual(frontier.ARMS, ("base", "base_compact", "expanded", "expanded_compact"))
+        for name in ("pnp_learned_gate_frontier", "pnp_guarded_paths_frontier",
+                     "pnp_budget_scheduler_frontier", "pnp_guarded_library_portfolio_frontier"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.compact, engine.compact)
+        orbit = importlib.import_module("math" + "os.research.pnp_library_orbit_split")
+        for name in ("canonical", "signature", "witness", "verify_equivalence"):
+            self.assertIs(getattr(orbit, name), getattr(engine, name))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

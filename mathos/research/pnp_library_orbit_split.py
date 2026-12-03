@@ -6,7 +6,7 @@ are quarantined, never assumed disjoint.
 """
 from collections import Counter
 from .pnp_structural_kernel import normalize
-from .pnp_library_canonical import canonical, signature, witness, verify_equivalence
+from remetheon.research.pnp_library_canonical import canonical, signature, witness, verify_equivalence
 from .pnp_evidence_benchmark import digest
 
 

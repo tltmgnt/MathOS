@@ -1,6 +1,6 @@
 import random
 import unittest
-from mathos.research.pnp_library_canonical import canonical,compact,witness,verify_equivalence
+from remetheon.research.pnp_library_canonical import canonical,compact,witness,verify_equivalence
 from remetheon.research.pnp_proof_library import mapped
 from mathos.research.pnp_structural_kernel import Budget
 

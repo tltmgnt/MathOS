@@ -15,7 +15,7 @@ from mathos.research.pnp_schema_portfolio import verify
 from remetheon.research.pnp_library_admission import admit
 from mathos.research.pnp_library_ablation import independent_replay, oracle
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
-from mathos.research.pnp_library_canonical import compact
+from remetheon.research.pnp_library_canonical import compact
 from mathos.research.pnp_library_orbit_split import Registry, select
 from mathos.research.pnp_library_guard_refinement import refine_library
 from remetheon.research.pnp_guarded_paths import solve as guarded,verify_recipe as verify_guarded,GUARD_CAP
