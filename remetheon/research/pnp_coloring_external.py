@@ -1,4 +1,4 @@
-"""Focused SAT repair seed ablation on pinned AIM extension."""
+"""Frozen SATLIB coloring repair follow-up, plus eight fresh external controls."""
 import argparse
 import json
 from pathlib import Path
@@ -7,38 +7,33 @@ import subprocess
 import sys
 import time
 
-from . import pnp_external_satlib as corpus
-from . import pnp_adaptive_decision as v16
-from . import pnp_conflict_learning as cdcl
-from . import pnp_affine_projected_portfolio as projected
-from . import pnp_native_xor_portfolio as native
-from . import pnp_incremental_xor_state as incremental
-from . import pnp_external_satlib_reference as refs
-from . import pnp_indexed_rup as indexed
-from . import pnp_bucket_cdcl as optimized
-from . import pnp_color_domain as domain
-from . import pnp_focused_sat as focused
-from . import pnp_focused_sat_portfolio as candidate
-from . import pnp_domain_first_portfolio as baseline
-from .pnp_domain_first_external import manifest as old_manifest
-from .pnp_adaptive_frontier import certificate_bytes
-from .pnp_failure_synthesis import audit as audit_v13
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_outcome_engine import checkpoint
-from .pnp_structural_kernel import Budget, Exhausted
+from mathos.research import pnp_external_satlib as corpus
+from mathos.research import pnp_adaptive_decision as v16
+from mathos.research import pnp_conflict_learning as cdcl
+from mathos.research import pnp_affine_projected_portfolio as projected
+from mathos.research import pnp_native_xor_portfolio as native
+from mathos.research import pnp_incremental_xor_state as incremental
+from mathos.research import pnp_external_satlib_reference as refs
+from . import pnp_coloring_repair as coloring
+from . import pnp_coloring_portfolio as candidate
+from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_outcome_engine import checkpoint
+from mathos.research.pnp_structural_kernel import Budget, Exhausted
 
-SCHEMA="mathos-pnp-focused-sat-external/1"
-ARMS=("baseline","focused_full","fixed_seed_control","candidate","glucose4")
+SCHEMA="mathos-pnp-coloring-external/1"
+ARMS=("projected","coloring_full","candidate","glucose4")
 TOTAL,SECONDS=100_000,5
 REPLAY_STEPS,REPLAY_SECONDS=20_000_000,15
 MAX_REPORT_BYTES=128_000_000
 
 
 def manifest():
-    m=old_manifest()
-    extra=json.loads(Path(__file__).with_name("pnp_focused_sat_heldout.json").read_text(encoding="utf-8"))
-    return dict(m,cases=m["cases"]+extra,focused_selection="three remaining AIM200 density 3.4 SAT, first other unused AIM200 SAT and first four unused AIM200 UNSAT by blob ID")
+    m=corpus.manifest()
+    extra=json.loads(Path(corpus.__file__).with_name("pnp_coloring_heldout.json").read_text(encoding="utf-8"))
+    return dict(m,cases=m["cases"]+extra,followup_selection="next eight flat125 blob IDs after original four")
 
 
 def worker():
@@ -48,14 +43,15 @@ def worker():
     start=time.perf_counter_ns()
     if arm=="glucose4":
         a=corpus.glucose(n,f)
-    elif arm=="focused_full":
-        a=focused.attempt(n,f,TOTAL,SECONDS)
-    elif arm=="baseline":
-        a=baseline.solve(n,f,policy,plan,total=TOTAL,seconds=SECONDS)
-    elif arm in candidate.MODES:
-        a=candidate.solve(n,f,policy,plan,total=TOTAL,seconds=SECONDS,mode=arm)
+    elif arm=="coloring_full":
+        a=coloring.attempt(n,f,TOTAL,SECONDS)
+    elif arm=="candidate":
+        a=candidate.solve(n,f,policy,plan,total=TOTAL,seconds=SECONDS)
+    elif arm=="incremental":
+        a=native.solve(n,f,policy,plan,total=TOTAL,seconds=SECONDS,attempt_fn=incremental.attempt)
     else:
-        raise ValueError("unknown arm")
+        a={"v16":v16,"projected":projected,"native":native}[arm].solve(
+            n,f,policy,plan,total=TOTAL,seconds=SECONDS)
     print(json.dumps({"payload":a,"solver_ns":time.perf_counter_ns()-start},
                      separators=(",",":")))
 
@@ -64,13 +60,13 @@ def replay(n,f,arm,p,policy,plan):
     if arm=="glucose4":
         return corpus.verify_external(n,f,p,Budget(seconds=REPLAY_SECONDS,
                    max_steps=REPLAY_STEPS,max_cells=200_000))
-    if arm=="focused_full":
-        return focused.replay(n,f,p,TOTAL)
+    if arm=="coloring_full":
+        return coloring.replay(n,f,p,TOTAL)
     if (p["total_steps"],p["seconds"])!=(TOTAL,SECONDS):
         raise ValueError("budget mismatch")
-    if arm=="baseline":
-        return baseline.verify(n,f,policy,plan,p)
-    return candidate.verify(n,f,policy,plan,p,mode=arm)
+    if arm=="v16":
+        return v16.verify_report(n,f,policy,plan,p)
+    return {"projected":projected,"native":native,"incremental":native,"candidate":candidate}[arm].verify(n,f,policy,plan,p)
 
 
 def measure(n,f,arm,policy,plan):
@@ -78,7 +74,7 @@ def measure(n,f,arm,policy,plan):
     start=time.perf_counter_ns()
     try:
         proc=subprocess.run([sys.executable,"-m",__name__ if __name__!="__main__" else
-                             "mathos.research.pnp_focused_sat_external","--worker"],
+                             "remetheon.research.pnp_coloring_external","--worker"],
                             input=data,text=True,capture_output=True,timeout=SECONDS)
     except subprocess.TimeoutExpired:
         return {"status":"wall_timeout","decision":"unknown","claimed":"unknown",
@@ -120,13 +116,9 @@ def summary(rows):
         if row["parse_error"] is not None:
             s["parse_rejected"]+=1
             continue
-        s.setdefault("focused_credited",[])
-        p=row["arms"]["candidate"]["payload"]
-        if p is not None and p.get("focused") is not None and p["focused"]["decision"]=="sat" and row["arms"]["candidate"]["decision"]=="sat":
-            s["focused_credited"].append(c["path"])
         s.setdefault("paired_losses",[])
         s.setdefault("paired_gains",[])
-        base,can=(row["arms"][a]["decision"] for a in ("baseline","candidate"))
+        base,can=(row["arms"][a]["decision"] for a in ("projected","candidate"))
         if base!="unknown" and can=="unknown": s["paired_losses"].append(c["path"])
         if base=="unknown" and can!="unknown": s["paired_gains"].append(c["path"])
         for arm,r in row["arms"].items():
@@ -246,16 +238,15 @@ def audit(root,source,scheduler,failures,r):
 
 
 def gate(r):
-    if sum(x["selected"] for x in r["summary"].values())!=80:
+    if sum(x["selected"] for x in r["summary"].values())!=40:
         raise ValueError("external denominator changed")
-    if any(x["parse_rejected"] for x in r["summary"].values()):
-        raise ValueError("external parse rejection")
+    if sum(x["selected"]-x["parse_rejected"] for x in r["summary"].values())==0:
+        raise ValueError("no parsable external instances")
     if any(x.get("paired_losses") for x in r["summary"].values()):
-        raise ValueError("paired baseline loss")
-    if not any(p.endswith("/aim-200-3_4-yes1-3.cnf") for p in r["summary"]["aim_sat"].get("paired_gains",[])):
-        raise ValueError("known AIM obstruction not recovered")
-    # Fresh graph cases remain fixed and failures are reported.
-
+        raise ValueError("paired projected baseline loss")
+    if not r["summary"]["flat"].get("paired_gains"):
+        raise ValueError("no development coloring coverage gain")
+    # Held-out misses are reported, not replaced or retuned.
 
 
 def main():

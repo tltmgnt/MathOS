@@ -2,7 +2,7 @@
 import time
 from . import pnp_indexed_rup as indexed
 from . import pnp_bucket_cdcl as optimized
-from . import pnp_coloring_portfolio as fallback
+from remetheon.research import pnp_coloring_portfolio as fallback
 from .pnp_indexed_rup_portfolio import eligible
 from .pnp_structural_kernel import validate
 from .pnp_unified_portfolio import fingerprint

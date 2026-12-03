@@ -2,7 +2,7 @@
 import time
 from . import pnp_indexed_rup as indexed
 from .pnp_xor_subsystem import eligible as xor_eligible
-from . import pnp_coloring_portfolio as baseline
+from remetheon.research import pnp_coloring_portfolio as baseline
 from .pnp_structural_kernel import validate
 from .pnp_unified_portfolio import fingerprint
 from .pnp_evidence_scheduler import _limits

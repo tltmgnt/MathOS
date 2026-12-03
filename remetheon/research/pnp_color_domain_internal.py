@@ -1,19 +1,14 @@
-"""Exact archived paired preservation check for domain-first portfolio."""
+"""Exact archived paired preservation check for domain coloring portfolio."""
 import argparse
 import json
 from pathlib import Path
-from . import pnp_domain_first_portfolio as candidate
-from . import pnp_color_domain_portfolio as baseline
-from .pnp_native_xor_frontier import manifest as archived_manifest,reference
-from .pnp_domain_first_controls import controls
-
-
-def manifest():
-    return archived_manifest()+controls()
-from .pnp_failure_synthesis import audit as audit_v13
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_outcome_engine import checkpoint
+from . import pnp_color_domain_portfolio as candidate
+from mathos.research import pnp_bucket_cdcl_portfolio as baseline
+from mathos.research.pnp_native_xor_frontier import manifest,reference
+from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_outcome_engine import checkpoint
 
 TOTAL,SECONDS=100_000,5
 
@@ -36,9 +31,9 @@ def audit(source,scheduler,failures,r):
     audit_v13(source,scheduler,failures)
     policy,plan=train(source),failures["selected_plan"]
     cases=manifest()
-    if len(cases)!=198 or len(r["rows"])!=len(cases) or r["upstream"]!=[digest(x) for x in (source,scheduler,failures)]:
+    if len(cases)!=191 or len(r["rows"])!=len(cases) or r["upstream"]!=[digest(x) for x in (source,scheduler,failures)]:
         raise ValueError("archived manifest mismatch")
-    counts={"baseline":0,"candidate":0,"eligible":0,"controls_baseline":0,"controls_candidate":0,"controls_losses":0}
+    counts={"baseline":0,"candidate":0,"eligible":0}
     for c,row in zip(cases,r["rows"]):
         if c!=row["case"]:
             raise ValueError("case mismatch")
@@ -48,21 +43,10 @@ def audit(source,scheduler,failures,r):
             if (p["total_steps"],p["seconds"])!=(TOTAL,SECONDS):
                 raise ValueError("unequal budget")
             engine.verify(n,f,policy,plan,p)
-            control=c["kind"]=="domain_control"
-            expected=c["expected"] if control else reference(c)
-            if p["decision"]!="unknown" and (p["decision"]=="sat")!=expected:
-                raise ValueError("reference disagreement")
-            if control:
-                counts["controls_"+k]+=p["decision"]!="unknown"
-            else:
-                if p["decision"]=="unknown":
-                    raise ValueError("archived decision loss")
-                counts[k]+=1
-        if c["kind"]=="domain_control" and row["baseline"]["decision"]!="unknown" and row["candidate"]["decision"]=="unknown":
-            counts["controls_losses"]+=1
+            if p["decision"]=="unknown" or (p["decision"]=="sat")!=reference(c):
+                raise ValueError("archived decision loss or disagreement")
+            counts[k]+=1
         counts["eligible"]+=row["candidate"]["eligible"]
-    if counts["controls_losses"]:
-        raise ValueError("eligible adversarial paired loss")
     return counts
 
 

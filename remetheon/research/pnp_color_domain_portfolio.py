@@ -2,11 +2,11 @@
 import time
 from . import pnp_coloring_repair as tabu
 from . import pnp_color_domain as domain
-from . import pnp_bucket_cdcl_portfolio as baseline
-from . import pnp_affine_projected_portfolio as fallback
-from .pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_scheduler import _limits
+from mathos.research import pnp_bucket_cdcl_portfolio as baseline
+from mathos.research import pnp_affine_projected_portfolio as fallback
+from mathos.research.pnp_structural_kernel import validate
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-color-domain-portfolio/1"
 

@@ -5,8 +5,8 @@ Recognition and original model verification are shared with the frozen
 coloring route, not inferred from file names or external labels.
 """
 from .pnp_coloring_repair import recognize
-from .pnp_structural_kernel import Budget, Exhausted, validate
-from .pnp_hall_certificate import verify as verify_model
+from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
+from mathos.research.pnp_hall_certificate import verify as verify_model
 
 
 def propose(n,clauses,b):

@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from . import pnp_indexed_rup_portfolio as candidate
-from . import pnp_coloring_portfolio as baseline
+from remetheon.research import pnp_coloring_portfolio as baseline
 from .pnp_native_xor_frontier import manifest,reference
 from .pnp_failure_synthesis import audit as audit_v13
 from .pnp_evidence_benchmark import digest

@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/pnp_color_domain*'
+      - 'remetheon/research/pnp_color_domain*'
       - 'tests/test_pnp_color_domain.py'
       - '.github/workflows/pnp-color-domain.yml'
       - 'docs/research/PNP_COLOR_DOMAIN.md'
@@ -41,11 +42,11 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-color-domain/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-color-domain/source.json --checkpoint artifacts/pnp-color-domain/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --checkpoint artifacts/pnp-color-domain/failures.json > /dev/null
-          python -m mathos.research.pnp_color_domain_external --corpus external-satlib --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --checkpoint artifacts/pnp-color-domain/report.json | tee artifacts/pnp-color-domain/summary.json
-          python -m mathos.research.pnp_color_domain_internal --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --checkpoint artifacts/pnp-color-domain/archived.json
-          python -m mathos.research.pnp_color_domain_internal --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --audit artifacts/pnp-color-domain/archived.json
+          python -m remetheon.research.pnp_color_domain_external --corpus external-satlib --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --checkpoint artifacts/pnp-color-domain/report.json | tee artifacts/pnp-color-domain/summary.json
+          python -m remetheon.research.pnp_color_domain_internal --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --checkpoint artifacts/pnp-color-domain/archived.json
+          python -m remetheon.research.pnp_color_domain_internal --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --audit artifacts/pnp-color-domain/archived.json
       - run: |
-          python -m mathos.research.pnp_color_domain_external --corpus external-satlib --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --audit artifacts/pnp-color-domain/report.json --gate
+          python -m remetheon.research.pnp_color_domain_external --corpus external-satlib --benchmark artifacts/pnp-color-domain/source.json --scheduler artifacts/pnp-color-domain/scheduler.json --failures artifacts/pnp-color-domain/failures.json --audit artifacts/pnp-color-domain/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

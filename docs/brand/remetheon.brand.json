@@ -84,6 +84,10 @@
       "remetheon.tga_lean_bridge",
       "remetheon.tga_theorem",
       "remetheon.validation"
+    ],
+    "research_batches": [
+      "ATGA-R and interface gaps",
+      "PNP coloring, color-domain, domain-first and focused SAT"
     ]
   }
 }

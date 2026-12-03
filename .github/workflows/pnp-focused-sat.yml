@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/pnp_focused_sat*'
+      - 'remetheon/research/pnp_focused_sat*'
       - 'tests/test_pnp_focused_sat.py'
       - '.github/workflows/pnp-focused-sat.yml'
       - 'docs/research/PNP_FOCUSED_SAT.md'
@@ -43,11 +44,11 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-focused-sat/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-focused-sat/source.json --checkpoint artifacts/pnp-focused-sat/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --checkpoint artifacts/pnp-focused-sat/failures.json > /dev/null
-          python -m mathos.research.pnp_focused_sat_external --corpus external-satlib --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --checkpoint artifacts/pnp-focused-sat/report.json | tee artifacts/pnp-focused-sat/summary.json
-          python -m mathos.research.pnp_focused_sat_internal --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --checkpoint artifacts/pnp-focused-sat/archived.json
-          python -m mathos.research.pnp_focused_sat_internal --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --audit artifacts/pnp-focused-sat/archived.json
+          python -m remetheon.research.pnp_focused_sat_external --corpus external-satlib --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --checkpoint artifacts/pnp-focused-sat/report.json | tee artifacts/pnp-focused-sat/summary.json
+          python -m remetheon.research.pnp_focused_sat_internal --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --checkpoint artifacts/pnp-focused-sat/archived.json
+          python -m remetheon.research.pnp_focused_sat_internal --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --audit artifacts/pnp-focused-sat/archived.json
       - run: |
-          python -m mathos.research.pnp_focused_sat_external --corpus external-satlib --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --audit artifacts/pnp-focused-sat/report.json --gate
+          python -m remetheon.research.pnp_focused_sat_external --corpus external-satlib --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --audit artifacts/pnp-focused-sat/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

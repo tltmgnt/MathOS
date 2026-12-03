@@ -2,6 +2,7 @@ name: PNP indexed RUP external ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_coloring*'
       - 'mathos/research/pnp_indexed_rup*'
       - 'tests/test_pnp_indexed_rup.py'
       - '.github/workflows/pnp-indexed-rup.yml'

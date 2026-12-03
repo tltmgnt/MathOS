@@ -1,55 +1,44 @@
-"""Conservative sparse large-CNF SAT probe, with full previous fallback."""
+"""Route-order and quota ablation with verified domain SAT witnesses."""
 import time
-from . import pnp_focused_sat as focused
-from . import pnp_domain_first_portfolio as baseline
-from .pnp_xor_subsystem import eligible as xor_eligible
-from .pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_scheduler import _limits
+from . import pnp_color_domain as domain
+from . import pnp_color_domain_portfolio as baseline
+from mathos.research import pnp_bucket_cdcl_portfolio as fallback
+from mathos.research.pnp_structural_kernel import validate
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_scheduler import _limits
 
-SCHEMA="mathos-pnp-focused-sat-portfolio/1"
-MODES=("fixed_seed_control","candidate")
-
-
-def eligible(n,f):
-    active={abs(x) for c in f for x in c}
-    return (128<=n<=256 and len(active)==n
-            and 14*n<=5*len(f)<=20*n
-            and all(len(c) in (2,3) for c in f)
-            and not xor_eligible(f)
-            and not baseline.baseline.eligible(n,f))
+SCHEMA="mathos-pnp-domain-first/1"
+MODES=("domain_first_45","candidate")
 
 
-def quota(total,seconds):
-    return max(1,65*total//100),.65*seconds
-
-
-def seed_for(mode):
+def quota(mode,total,seconds):
     if mode not in MODES:
-        raise ValueError("unknown mode")
-    return 7 if mode=="candidate" else 192914
+        raise ValueError("unknown route mode")
+    pct=45 if mode=="domain_first_45" else 90
+    return max(1,pct*total//100),pct*seconds/100
 
 
 def solve(n,clauses,policy,plan,*,total=100_000,seconds=5,mode="candidate"):
     _limits(total,seconds)
     f=validate(n,clauses)
-    seed=seed_for(mode)
-    cap,probe_seconds=quota(total,seconds)
-    use=eligible(n,f)
+    use=baseline.eligible(n,f)
+    cap,probe_seconds=quota(mode,total,seconds)
     start=time.monotonic()
     a,fb,used,decision=None,None,0,"unknown"
     if use:
-        a=focused.attempt(n,f,cap,probe_seconds,seed=seed)
+        a=domain.attempt(n,f,cap,probe_seconds)
         used,decision=a["work_steps"],a["decision"]
     if decision=="unknown" and used<total:
         left=seconds-(time.monotonic()-start) if use else seconds
         if left>0:
-            fb=baseline.solve(n,f,policy,plan,total=total-used,seconds=left)
+            # Avoid repeating the domain search after exhaustion.
+            engine=fallback if use else baseline
+            fb=engine.solve(n,f,policy,plan,total=total-used,seconds=left)
             used+=fb["work_steps"]
             decision=fb["decision"]
     r={"schema":SCHEMA,"input_sha256":fingerprint(n,f),"mode":mode,
        "total_steps":total,"seconds":seconds,"eligible":use,
-       "work_steps":used,"decision":decision,"focused":a,"fallback":fb,
+       "work_steps":used,"decision":decision,"domain":a,"fallback":fb,
        "universal_obligation":"unresolved"}
     verify(n,f,policy,plan,r,mode=mode)
     return r
@@ -59,27 +48,27 @@ def verify(n,clauses,policy,plan,r,*,mode="candidate"):
     f=validate(n,clauses)
     total,seconds=r["total_steps"],r["seconds"]
     _limits(total,seconds)
-    seed=seed_for(mode)
-    cap,_=quota(total,seconds)
+    cap,_=quota(mode,total,seconds)
     if (r["schema"]!=SCHEMA or r["input_sha256"]!=fingerprint(n,f)
-            or r["mode"]!=mode or r["eligible"] is not eligible(n,f)
+            or r["mode"]!=mode or r["eligible"] is not baseline.eligible(n,f)
             or r["universal_obligation"]!="unresolved"):
         raise ValueError("report binding")
-    a,fb=r["focused"],r["fallback"]
+    a,fb=r["domain"],r["fallback"]
     used,decision=0,"unknown"
     if r["eligible"]:
         if a is None:
-            raise ValueError("missing focused attempt")
-        focused.replay(n,f,a,cap,seed=seed)
+            raise ValueError("missing domain stage")
+        domain.replay(n,f,a,cap)
         used,decision=a["work_steps"],a["decision"]
     elif a is not None:
-        raise ValueError("unexpected focused attempt")
+        raise ValueError("unexpected domain stage")
     if fb is not None:
         if (decision!="unknown" or fb["total_steps"]!=total-used
                 or not 0<fb["seconds"]<=seconds
                 or (not r["eligible"] and fb["seconds"]!=seconds)):
             raise ValueError("fallback allocation")
-        baseline.verify(n,f,policy,plan,fb)
+        engine=fallback if r["eligible"] else baseline
+        engine.verify(n,f,policy,plan,fb)
         used+=fb["work_steps"]
         decision=fb["decision"]
     elif not r["eligible"]:

@@ -73,6 +73,8 @@ The [proof-gap verifier](docs/research/TECT_X_INTELLIGENT_PROOF_VERIFIER.md), [f
 
 The canonical modules include `remetheon.efo` (empirical evidence), `remetheon.proof_review` (bounded proof-route review), `remetheon.tga_theorem` (finite entailment), `remetheon.tga_lean_bridge` (scoped Lean checking), `remetheon.r3b_report` (benchmark reporting), and `remetheon.validation` (study-package integrity). Historical packet versions are retained; these tools do not certify general theorem claims or independent external review.
 
+The research namespace migration includes governed ATGA-R repair and bounded PNP coloring, color-domain, domain-first and focused SAT experiments. Remaining research dependencies are still being migrated; no general complexity-theory theorem or new certification is claimed.
+
 ## Mathematical memory
 
 The canonical mathematical memory package is `remetheon.memory`, including verified lemma storage, theorem replay, research queues, scoped discovery and Lean/Mathlib adapters. See [the theorem-memory layer](docs/portfolio/THEOREM_MEMORY.md) and [parallel research](docs/portfolio/PARALLEL_RESEARCH.md). The local research coordinator's command reference is available with `python -m remetheon.memory.research_cli --help`. Existing database defaults and serialized evidence identifiers are preserved during the migration; no persistent learner service is implied.

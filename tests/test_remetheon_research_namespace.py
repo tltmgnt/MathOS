@@ -141,6 +141,47 @@ class ResearchNamespaceTests(unittest.TestCase):
                     failures.append(f"{path}:{node.lineno}")
         self.assertEqual(failures, [], "Unmigrated standalone module references")
 
+    def test_relocated_pnp_research_batch(self):
+        names = ("pnp_color_domain","pnp_color_domain_external","pnp_color_domain_internal","pnp_color_domain_portfolio","pnp_coloring_external","pnp_coloring_internal","pnp_coloring_portfolio","pnp_coloring_repair","pnp_domain_first_controls","pnp_domain_first_external","pnp_domain_first_internal","pnp_domain_first_portfolio","pnp_focused_sat","pnp_focused_sat_controls","pnp_focused_sat_external","pnp_focused_sat_internal","pnp_focused_sat_portfolio")
+        old = "math" + "os"
+        for name in names:
+            with self.subTest(name=name):
+                self.assertFalse((ROOT / old / "research" / (name + ".py")).exists())
+                self.assertEqual(importlib.import_module("remetheon.research." + name).__package__,
+                                 "remetheon.research")
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "*.py", ".github/workflows"], cwd=ROOT
+        ).decode().split("\0")
+        reference = re.compile(r"\b" + old + r"\.research\.(" +
+                               "|".join(names) + r")\b")
+        failures = []
+        for path in filter(None, paths):
+            source = (ROOT / path).read_text(encoding="utf-8")
+            if path.startswith(".github/workflows/"):
+                # The old data paths are deliberately retained until frozen-replay review.
+                for line, value in enumerate(source.splitlines(), 1):
+                    if reference.search(value):
+                        failures.append(f"{path}:{line}")
+                continue
+            if path.split("/")[0] not in (old, "remetheon", "remetheonx", "tests", "scripts", "apps"):
+                continue
+            for node in ast.walk(ast.parse(source, filename=path)):
+                if isinstance(node, ast.ImportFrom):
+                    module = node.module or ""
+                    if not node.level and module == old + ".research":
+                        if any(a.name in names for a in node.names):
+                            failures.append(f"{path}:{node.lineno}")
+                    elif node.level == 1 and path.startswith(old + "/research/"):
+                        if module in names or (not module and any(a.name in names for a in node.names)):
+                            failures.append(f"{path}:{node.lineno}")
+                    elif not node.level and reference.search(module):
+                        failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Import) and any(reference.search(a.name) for a in node.names):
+                    failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Constant) and isinstance(node.value, str) and reference.search(node.value):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Unmigrated PNP research imports or commands")
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

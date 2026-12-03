@@ -7,25 +7,25 @@ import subprocess
 import sys
 import time
 
-from . import pnp_external_satlib as corpus
-from . import pnp_adaptive_decision as v16
-from . import pnp_conflict_learning as cdcl
-from . import pnp_affine_projected_portfolio as projected
-from . import pnp_native_xor_portfolio as native
-from . import pnp_incremental_xor_state as incremental
-from . import pnp_external_satlib_reference as refs
-from . import pnp_indexed_rup as indexed
-from . import pnp_bucket_cdcl as optimized
+from mathos.research import pnp_external_satlib as corpus
+from mathos.research import pnp_adaptive_decision as v16
+from mathos.research import pnp_conflict_learning as cdcl
+from mathos.research import pnp_affine_projected_portfolio as projected
+from mathos.research import pnp_native_xor_portfolio as native
+from mathos.research import pnp_incremental_xor_state as incremental
+from mathos.research import pnp_external_satlib_reference as refs
+from mathos.research import pnp_indexed_rup as indexed
+from mathos.research import pnp_bucket_cdcl as optimized
 from . import pnp_color_domain as domain
 from . import pnp_color_domain_portfolio as candidate
-from . import pnp_bucket_cdcl_portfolio as baseline
-from .pnp_bucket_cdcl_external import manifest as old_manifest
-from .pnp_adaptive_frontier import certificate_bytes
-from .pnp_failure_synthesis import audit as audit_v13
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_outcome_engine import checkpoint
-from .pnp_structural_kernel import Budget, Exhausted
+from mathos.research import pnp_bucket_cdcl_portfolio as baseline
+from mathos.research.pnp_bucket_cdcl_external import manifest as old_manifest
+from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_outcome_engine import checkpoint
+from mathos.research.pnp_structural_kernel import Budget, Exhausted
 
 SCHEMA="mathos-pnp-color-domain-external/1"
 ARMS=("baseline","domain_full","candidate","optimized_full","glucose4")
@@ -36,7 +36,7 @@ MAX_REPORT_BYTES=128_000_000
 
 def manifest():
     m=old_manifest()
-    extra=json.loads(Path(__file__).with_name("pnp_color_domain_heldout.json").read_text(encoding="utf-8"))
+    extra=json.loads(Path(corpus.__file__).with_name("pnp_color_domain_heldout.json").read_text(encoding="utf-8"))
     return dict(m,cases=m["cases"]+extra,domain_selection="next eight flat125 blob IDs after original twelve")
 
 
@@ -81,7 +81,7 @@ def measure(n,f,arm,policy,plan):
     start=time.perf_counter_ns()
     try:
         proc=subprocess.run([sys.executable,"-m",__name__ if __name__!="__main__" else
-                             "mathos.research.pnp_color_domain_external","--worker"],
+                             "remetheon.research.pnp_color_domain_external","--worker"],
                             input=data,text=True,capture_output=True,timeout=SECONDS)
     except subprocess.TimeoutExpired:
         return {"status":"wall_timeout","decision":"unknown","claimed":"unknown",
