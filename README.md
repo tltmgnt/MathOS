@@ -1,5 +1,7 @@
 # REMETHEON
 
+[Accessibility and effective communication](ACCESSIBILITY.md) — scoped engineering commitment and evidence register; conformance is not yet established.
+
 **Mathematical Memory Intelligence** · *Every insight remembered. Every proof advanced.*
 
 REMETHEON is the public-facing mathematical research and learning brand built on the **MathOS** codebase and its **TECT-X** proof-assurance toolkit. The existing GitHub repository, Python imports, research filenames, workflows and legacy project identifiers remain **MathOS / TECT-X** for compatibility.
