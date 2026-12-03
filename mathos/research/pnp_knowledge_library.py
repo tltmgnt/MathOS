@@ -6,7 +6,7 @@ Strengthened premise reuse has a separate verifier and search mode.
 """
 from collections import Counter
 from .pnp_structural_kernel import normalize, validate, Budget, Exhausted
-from .pnp_proof_abstraction import verify_template, verify_embedding, find_embedding
+from remetheon.research.pnp_proof_abstraction import verify_template, verify_embedding, find_embedding
 from .pnp_evidence_benchmark import digest
 
 MAX_TEMPLATES=32

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from remetheon.research.pnp_structural_kernel import validate, Budget, Exhausted
 from mathos.research.pnp_proof_library import rup
-from mathos.research.pnp_proof_abstraction import _original_clauses
+from remetheon.research.pnp_proof_abstraction import _original_clauses
 from remetheon.research.pnp_hall_certificate import verify as verify_model
 
 MANIFEST = Path(__file__).resolve().parents[2] / "mathos" / "research" / "pnp_external_satlib_manifest.json"

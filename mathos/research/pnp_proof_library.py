@@ -2,7 +2,7 @@
 from collections import defaultdict
 from itertools import permutations, product
 from .pnp_structural_kernel import Budget, Exhausted, validate
-from .pnp_proof_abstraction import verify_template, _original_clauses
+from remetheon.research.pnp_proof_abstraction import verify_template, _original_clauses
 
 MAX_ADDITIONS = 4096
 MAX_TEMPLATES = 128

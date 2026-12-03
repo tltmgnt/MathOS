@@ -2,6 +2,8 @@ name: PNP external SATLIB certificate audit
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'remetheon/research/pnp_certified_learning.py'
       - 'remetheon/research/pnp_learning_frontier.py'
       - 'remetheon/research/pnp_adaptive_*.py'

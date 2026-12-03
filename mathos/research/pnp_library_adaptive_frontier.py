@@ -7,7 +7,7 @@ from time import perf_counter, process_time
 
 from .pnp_library_frontier import audit as audit_v17, suite, case_key
 from .pnp_library_ablation import NEW_SEED as ABLATION_SEED, independent_replay, oracle
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 from .pnp_evidence_benchmark import digest
 from .pnp_proof_library import Index, reuse, reconstruct
 from .pnp_library_adaptive import adaptive_reuse

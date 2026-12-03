@@ -2,6 +2,8 @@ name: PNP composite proof schemas v17.5
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_composite_paths*.py'
       - 'formal/PnpCompositePaths.lean'
       - 'tests/test_pnp_composite_paths.py'

@@ -2,6 +2,8 @@ name: PNP failure-directed resolution cones v17.13
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_library_failure_cones*.py'
       - 'tests/test_pnp_library_failure_cones.py'

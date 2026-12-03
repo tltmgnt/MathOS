@@ -6,7 +6,7 @@ A cutoff never becomes a logical impossibility.
 from collections import defaultdict
 from itertools import permutations
 
-from .pnp_proof_abstraction import _original_clauses
+from remetheon.research.pnp_proof_abstraction import _original_clauses
 from .pnp_proof_library import variables, mapped, verify_certificate, reconstruct
 from .pnp_structural_kernel import Exhausted
 

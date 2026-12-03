@@ -2,6 +2,8 @@ name: PNP protected reserve adaptive scheduler v17.18
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_budget_scheduler*.py'
       - 'tests/test_pnp_budget_scheduler.py'
       - '.github/workflows/pnp-proof-library-budget-scheduler.yml'

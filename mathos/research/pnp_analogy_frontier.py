@@ -8,7 +8,7 @@ from .pnp_knowledge_frontier import audit as audit_v16, ref, strengthening_contr
 from .pnp_knowledge_library import query, verify_query, budget
 from .pnp_analogy import query_strengthened, verify_query_strengthened, find_strengthening
 from .pnp_failure_synthesis import fresh_cases
-from .pnp_abstraction_frontier import variants
+from remetheon.research.pnp_abstraction_frontier import variants
 from .pnp_structural_kernel import Exhausted
 from .pnp_outcome_engine import checkpoint
 

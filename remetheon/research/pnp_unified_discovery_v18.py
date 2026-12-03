@@ -179,7 +179,7 @@ def abstract_verified_tree(n, clauses, result, budget):
 
 
 def check_abstraction(n, clauses, record, budget):
-    from mathos.research.pnp_proof_abstraction import _original_clauses
+    from remetheon.research.pnp_proof_abstraction import _original_clauses
     from mathos.research.pnp_proof_library import mapped
     f = validate(n, clauses)
     t, e = record["template"], record["source_embedding"]

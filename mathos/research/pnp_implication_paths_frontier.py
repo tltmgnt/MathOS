@@ -12,7 +12,7 @@ from .pnp_proof_library import Index, reuse, reconstruct
 from .pnp_implication_paths import propose, verify_paths, binary_clauses
 from .pnp_structural_kernel import Budget, two_sat, Exhausted
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=17303
 ARMS=("exact","subsumption","paths")

@@ -4,7 +4,7 @@ Search phases charge the parent immediately, including incomplete phases.
 No persistent target learning or generic solver fallback.
 """
 from .pnp_structural_kernel import Exhausted
-from .pnp_proof_abstraction import _original_clauses
+from remetheon.research.pnp_proof_abstraction import _original_clauses
 from .pnp_guarded_paths import guarded_prefix,verify_prefix
 from .pnp_composite_paths import propose as composite,verify_recipe as verify_composite
 from .pnp_proof_library import reuse,reconstruct,verify_certificate

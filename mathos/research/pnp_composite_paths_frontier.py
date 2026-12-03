@@ -14,7 +14,7 @@ from .pnp_composite_paths import propose, verify_recipe
 from .pnp_proof_library import Index, reuse, reconstruct
 from .pnp_structural_kernel import Budget
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=17503
 ARMS=("units","paths","composite","subsumption")

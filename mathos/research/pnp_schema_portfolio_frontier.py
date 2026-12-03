@@ -15,7 +15,7 @@ from .pnp_composite_paths import propose as composite, verify_recipe
 from .pnp_schema_portfolio import solve, verify
 from .pnp_structural_kernel import Budget
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=17603
 ARMS=("library","composite","sequential","cooperative")

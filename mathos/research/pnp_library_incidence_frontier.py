@@ -17,7 +17,7 @@ from .pnp_library_ablation import independent_replay, oracle
 from .pnp_proof_library import Index, reuse, reconstruct
 from .pnp_library_incidence import indexed_reuse
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=171003
 ARMS=("base_plain","base_indexed","expanded_plain","expanded_indexed")

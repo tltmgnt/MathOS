@@ -12,7 +12,7 @@ from .pnp_proof_library import Index, reuse, reconstruct
 from .pnp_signed_horn import propose, verify_trace
 from .pnp_structural_kernel import Budget
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=17403
 ARMS=("exact","subsumption","horn_subset","signed_horn")

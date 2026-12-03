@@ -447,6 +447,25 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(adaptive_frontier.hybrid, engine.solve)
         self.assertIs(unified.hybrid, engine.solve)
 
+    def test_proof_abstraction_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        frontier = importlib.import_module("remetheon.research.pnp_abstraction_frontier")
+        for name, canonical in (("pnp_proof_abstraction", engine),
+                                ("pnp_abstraction_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        resolution = importlib.import_module("remetheon.research.pnp_resolution_refutation")
+        adaptive = importlib.import_module("remetheon.research.pnp_adaptive_decision")
+        satlib = importlib.import_module("remetheon.research.pnp_external_satlib")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.verify_resolution, resolution.verify)
+        self.assertIs(frontier.compress, engine.compress)
+        self.assertIs(frontier.verify_embedding, engine.verify_embedding)
+        self.assertIs(frontier.find_embedding, engine.find_embedding)
+        self.assertIs(adaptive.abstraction, engine)
+        self.assertIs(satlib._original_clauses, engine._original_clauses)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

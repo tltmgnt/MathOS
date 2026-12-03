@@ -3,11 +3,11 @@ import argparse
 import json
 from pathlib import Path
 from .pnp_evidence_benchmark import digest, canonical
-from .pnp_abstraction_frontier import audit as audit_v15, variants
+from remetheon.research.pnp_abstraction_frontier import audit as audit_v15, variants
 from .pnp_failure_synthesis import fresh_cases
 from .pnp_structural_kernel import normalize, brute, Exhausted
 from remetheon.research.pnp_resolution_refutation import propose
-from .pnp_proof_abstraction import compress, verify_embedding
+from remetheon.research.pnp_proof_abstraction import compress, verify_embedding
 from .pnp_knowledge_library import build, verify_library, query, verify_query, strengthen, verify_strengthening, budget
 from .pnp_outcome_engine import checkpoint
 

@@ -22,7 +22,7 @@ from .pnp_library_lemma_macros import build
 from .pnp_implication_paths_frontier import controls as path_controls
 from .pnp_composite_paths_frontier import controls as composite_controls
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=171503
 ARMS=("baseline","level_one","level_two")

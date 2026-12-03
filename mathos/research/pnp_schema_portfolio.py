@@ -1,7 +1,7 @@
 """Unified UNSAT portfolio with a shared cooperative budget and checked handoff."""
 import time
 from .pnp_structural_kernel import Budget, Exhausted, validate
-from .pnp_proof_abstraction import _original_clauses
+from remetheon.research.pnp_proof_abstraction import _original_clauses
 from .pnp_proof_library import find, mapped, verify_certificate, reuse, reconstruct
 from .pnp_composite_paths import propose as composite, verify_recipe
 

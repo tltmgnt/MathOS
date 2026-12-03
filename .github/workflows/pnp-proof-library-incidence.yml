@@ -2,6 +2,8 @@ name: PNP signed incidence retrieval v17.10
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_proof_abstraction.py'
+      - 'remetheon/research/pnp_abstraction_frontier.py'
       - 'mathos/research/pnp_library_incidence*.py'
       - 'tests/test_pnp_library_incidence.py'
       - '.github/workflows/pnp-proof-library-incidence.yml'

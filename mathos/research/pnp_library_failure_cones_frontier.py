@@ -18,7 +18,7 @@ from .pnp_library_failure_cones import discover,source_cones,matched_snapshots
 from .pnp_library_ablation import independent_replay,oracle
 from .pnp_proof_library import Index,reuse,reconstruct
 from .pnp_evidence_benchmark import digest
-from .pnp_abstraction_frontier import bytesize
+from remetheon.research.pnp_abstraction_frontier import bytesize
 
 SEED=171303
 ARMS=("base","failure","success")

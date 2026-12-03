@@ -11,7 +11,7 @@ from mathos.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate
 from remetheon.research.pnp_failure_synthesis import run as failures
-from mathos.research.pnp_abstraction_frontier import run as abstraction
+from remetheon.research.pnp_abstraction_frontier import run as abstraction
 from mathos.research.pnp_knowledge_frontier import run as knowledge
 from mathos.research.pnp_analogy_frontier import run as analogy
 from mathos.research.pnp_semantic_frontier import run as semantic

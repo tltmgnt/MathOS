@@ -5,7 +5,7 @@ axiom. The same target clause may witness multiple template axioms.
 Only a verified embedding and explicit witnesses certify UNSAT.
 """
 from .pnp_structural_kernel import normalize, Exhausted
-from .pnp_proof_abstraction import verify_template
+from remetheon.research.pnp_proof_abstraction import verify_template
 from .pnp_knowledge_library import verify_strengthening, budget
 from .pnp_evidence_benchmark import digest
 

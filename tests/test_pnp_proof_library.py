@@ -2,7 +2,7 @@ import copy
 import random
 import unittest
 
-from mathos.research.pnp_proof_abstraction import compress
+from remetheon.research.pnp_proof_abstraction import compress
 from remetheon.research.pnp_resolution_refutation import propose
 from mathos.research.pnp_structural_kernel import Budget, brute, Exhausted
 from mathos.research.pnp_proof_library import (
