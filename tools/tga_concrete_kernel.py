@@ -5,6 +5,7 @@ and each local inference premise are discharged by kernel-reduced decide.
 The translator is not itself formally verified. No native_decide or model calls.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -179,7 +180,7 @@ def run(output):
             records.append({"case":name,"stem":stem,"n":n,"clauses":len(cnf),
                             "steps":len(packet["steps"]),"cnf_sha256":c.digest(cnf),
                             "refutation_sha256":c.digest(packet),
-                            "source_sha256":c.digest(source),"axioms":axioms})
+                            "source_sha256":hashlib.sha256(source.encode("utf-8")).hexdigest(),"axioms":axioms})
         # Well-formed but false local conflict premise, in a satisfiable formula.
         # The translator deliberately permits it; Lean must reject the proof.
         cnf=[[1]]
@@ -195,7 +196,6 @@ def run(output):
                 "invalid concrete proof was not rejected at decidable premise")
     require(agent.subject()==current and all(p.read_bytes()==sources[p.name] for p in source_paths),
             "source changed during kernel campaign")
-    import hashlib
     summary={"schema":"remetheon.tga.concrete-kernel/1","subject":current,
              "lean_version":ver.stdout.strip(),"campaign_sha256":campaign["sha256"],
              "source_sha256":{k:hashlib.sha256(v).hexdigest() for k,v in sources.items()},
