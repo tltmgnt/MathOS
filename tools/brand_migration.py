@@ -15,6 +15,8 @@ import zipfile
 OLD = "math" + "os"
 PATTERN = re.compile(OLD, re.IGNORECASE)
 MAX_FILE = 16 * 1024 * 1024
+BRIDGE_NAMES = ("__init__", "math_engine", "agents", "ai_engine", "core", "cli", "web")
+BRIDGE_MARKER = b'"""Transitional import for existing research consumers; implementation lives in remetheon."""\n'
 
 
 def rename(value, *, path=False):
@@ -95,6 +97,15 @@ def plan(root):
             continue
         raw = file.read_bytes()
         target = rename(name, path=True)
+        # Retain explicitly identified compatibility files pending consumer migration.
+        # A normal conflicting implementation must still fail closed.
+        if (name in {OLD + "/" + n + ".py" for n in BRIDGE_NAMES}
+                and (root / target).is_file() and target != name
+                and (raw.startswith(BRIDGE_MARKER)
+                     or (name == OLD + "/__init__.py" and
+                         raw == (root / target).read_bytes()))):
+            blocked.append({"path": name, "reason": "transitional-import-review"})
+            continue
         if target in destinations and destinations[target] != name:
             raise ValueError("Destination collision: " + target)
         destinations[target] = name

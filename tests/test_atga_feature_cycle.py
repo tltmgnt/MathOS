@@ -37,8 +37,10 @@ class Fixture(unittest.TestCase):
         self.artifacts = Path(tmp.name) / "artifacts"
         self.artifacts.mkdir()
         (self.artifacts / "review.txt").write_text("Synthetic fixture review only.\n")
-        files = {p: (SOURCE / p).read_bytes() for p in fx.DEPENDENCIES}
-        files[syn.WEB] = files[syn.WEB].replace(syn.LINK.replace("mathos.workspace", "remetheon.workspace").encode(), syn.ANCHOR.encode(), 1).replace(syn.LINK.encode(), syn.ANCHOR.encode(), 1)
+        # Historical candidate fixture must retain the exact pre-feature implementation.
+        files = {p: subprocess.run(["git", "-C", str(SOURCE), "show",
+                    "70ed2945a47a79d0eb441f801058d867db210553:" + p],
+                    check=True, capture_output=True).stdout for p in fx.DEPENDENCIES}
         files.update({"regression.py": b"raise SystemExit(42)\n",
                       "security.py": b"raise SystemExit(0)\n",
                       "independent.py": b"raise SystemExit(0)\n"})

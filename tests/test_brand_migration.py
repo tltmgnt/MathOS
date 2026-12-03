@@ -58,6 +58,16 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bm.plan(self.root)
 
+    def test_explicit_transitional_bridge_is_retained(self):
+        old = bm.OLD + "/core.py"
+        self.write(old, bm.BRIDGE_MARKER.decode() + "from remetheon import core\n")
+        self.write("remetheon/core.py", "x=2")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertNotIn(old, changes)
+        self.assertIn({"path":old,"reason":"transitional-import-review"},
+                      packet["body"]["manual_review"])
+
     def test_dirty_source_rejected(self):
         self.write("README.md", "original")
         self.commit()

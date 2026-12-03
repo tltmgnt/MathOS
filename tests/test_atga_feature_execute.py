@@ -18,9 +18,11 @@ class FeatureFixture(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "source"
-        files = {p: (SOURCE / p).read_bytes() for p in feature.DEPENDENCIES}
+        # Historical candidate fixture must retain the exact pre-feature implementation.
+        files = {p: subprocess.run(["git", "-C", str(SOURCE), "show",
+                    "70ed2945a47a79d0eb441f801058d867db210553:" + p],
+                    check=True, capture_output=True).stdout for p in feature.DEPENDENCIES}
         # Reconstruct a synthetic pre-feature fixture, not the installed workspace.
-        files[syn.WEB] = files[syn.WEB].replace(syn.LINK.replace("mathos.workspace", "remetheon.workspace").encode(), syn.ANCHOR.encode(), 1).replace(syn.LINK.encode(), syn.ANCHOR.encode(), 1)
         ex.stage(self.root, files)
         for args in (("init",), ("config", "user.email", "fixture@example.invalid"),
                      ("config", "user.name", "fixture"), ("add", "."), ("commit", "-m", "fixture")):
