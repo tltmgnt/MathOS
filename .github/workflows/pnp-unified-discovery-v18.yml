@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/pnp_*.py'
+      - 'remetheon/research/pnp_*.py'
       - 'tests/test_pnp_unified_discovery_v18.py'
       - 'formal/PnpUnifiedDiscoveryV18.lean'
       - '.github/workflows/pnp-unified-discovery-v18.yml'
@@ -31,8 +32,8 @@ jobs:
           python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --audit artifacts/pnp-v18/adaptive.json --gate
           python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --checkpoint artifacts/pnp-v18/library.json
           python -m mathos.research.pnp_library_frontier --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --audit artifacts/pnp-v18/library.json
-          python -m mathos.research.pnp_unified_discovery_frontier_v18 --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --library artifacts/pnp-v18/library.json --checkpoint artifacts/pnp-v18/report.json
-          python -m mathos.research.pnp_unified_discovery_frontier_v18 --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --library artifacts/pnp-v18/library.json --audit artifacts/pnp-v18/report.json > artifacts/pnp-v18/audit.json
+          python -m remetheon.research.pnp_unified_discovery_frontier_v18 --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --library artifacts/pnp-v18/library.json --checkpoint artifacts/pnp-v18/report.json
+          python -m remetheon.research.pnp_unified_discovery_frontier_v18 --benchmark artifacts/pnp-v18/source.json --scheduler artifacts/pnp-v18/scheduler.json --failures artifacts/pnp-v18/failures.json --library artifacts/pnp-v18/library.json --audit artifacts/pnp-v18/report.json > artifacts/pnp-v18/audit.json
           (cd artifacts/pnp-v18 && sha256sum *.json > SHA256SUMS && sha256sum --check SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()

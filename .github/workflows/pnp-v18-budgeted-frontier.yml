@@ -2,9 +2,11 @@ name: PNP v18 budgeted structural route
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_unified_discovery_v18.py'
+      - 'remetheon/research/pnp_unified_discovery_frontier_v18.py'
       - 'remetheon/research/pnp_bounded_matching.py'
       - 'remetheon/research/pnp_matching_certificates.py'
-      - 'mathos/research/pnp_budgeted_structural_v18.py'
+      - 'remetheon/research/pnp_budgeted_structural_v18.py'
       - 'tests/test_pnp_bounded_matching.py'
       - 'formal/PnpHallCapacity.lean'
       - 'tests/independent_pnp_v18_budgeted_frontier.py'

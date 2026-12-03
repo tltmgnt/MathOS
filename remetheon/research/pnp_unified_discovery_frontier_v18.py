@@ -10,15 +10,15 @@ import time
 from itertools import product
 from pathlib import Path
 
-from .pnp_structural_kernel import Budget, Exhausted
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train, execute, replay
-from .pnp_certified_learning import solve as hybrid, verify_hybrid
-from .pnp_adaptive_decision import solve as adaptive, verify_report
-from .pnp_library_frontier import audit as audit_library, baseline, suite, case_key
-from .pnp_proof_abstraction import verify_embedding
-from .pnp_proof_library import Index, reuse, reconstruct, verify_certificate
-from .pnp_unified_discovery_v18 import solve, verify, features
+from mathos.research.pnp_structural_kernel import Budget, Exhausted
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train, execute, replay
+from mathos.research.pnp_certified_learning import solve as hybrid, verify_hybrid
+from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
+from mathos.research.pnp_library_frontier import audit as audit_library, baseline, suite, case_key
+from mathos.research.pnp_proof_abstraction import verify_embedding
+from mathos.research.pnp_proof_library import Index, reuse, reconstruct, verify_certificate
+from remetheon.research.pnp_unified_discovery_v18 import solve, verify, features
 
 TOTAL, SECONDS, WALL, MEMORY = 100_000, 5, 10, 512 * 1024 * 1024
 ARMS = ("v12", "v14", "v15+v12", "v16", "v17+v12", "v18", "v18-no-retrieval")
@@ -129,7 +129,7 @@ def isolated(req):
     start=time.monotonic()
     try:
         p=subprocess.run([sys.executable,"-m",__name__ if __name__!="__main__" else
-                          "mathos.research.pnp_unified_discovery_frontier_v18","--worker"],
+                          "remetheon.research.pnp_unified_discovery_frontier_v18","--worker"],
                          input=json.dumps(req),text=True,capture_output=True,timeout=WALL)
     except subprocess.TimeoutExpired:
         return {"result":{"decision":"unknown","timeout":True},"wall_seconds":time.monotonic()-start}

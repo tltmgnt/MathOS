@@ -2,7 +2,7 @@ import copy
 import unittest
 from mathos.research.pnp_structural_kernel import Budget
 from mathos.research.pnp_adaptive_decision import search
-from mathos.research.pnp_unified_discovery_v18 import (
+from remetheon.research.pnp_unified_discovery_v18 import (
     solve, verify, abstract_verified_tree, check_abstraction, admit_offline)
 from mathos.research.pnp_proof_library import Index, reuse
 

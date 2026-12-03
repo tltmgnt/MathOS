@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'mathos/research/pnp_*.py'
+      - 'remetheon/research/pnp_*.py'
       - 'tests/test_pnp_learned_routing_v19.py'
       - '.github/workflows/pnp-learned-routing-v19.yml'
   workflow_dispatch:
@@ -30,8 +31,8 @@ jobs:
           python -m mathos.research.pnp_failure_synthesis --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --checkpoint "$A/failures.json" > /dev/null
           python -m mathos.research.pnp_library_frontier --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --failures "$A/failures.json" --checkpoint "$A/library.json"
           common=(--benchmark "$A/source.json" --scheduler "$A/scheduler.json" --failures "$A/failures.json" --library "$A/library.json")
-          python -m mathos.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --checkpoint "$A/calibration.json"
-          python -m mathos.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --audit "$A/calibration.json" > "$A/calibration-audit.json"
+          python -m remetheon.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --checkpoint "$A/calibration.json"
+          python -m remetheon.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --audit "$A/calibration.json" > "$A/calibration-audit.json"
           python -m mathos.research.pnp_learned_routing_frontier_v19 "${common[@]}" --calibration "$A/calibration.json" --checkpoint "$A/report.json"
           python -m mathos.research.pnp_learned_routing_frontier_v19 "${common[@]}" --calibration "$A/calibration.json" --audit "$A/report.json" > "$A/audit.json"
           (cd "$A" && sha256sum *.json > SHA256SUMS && sha256sum --check SHA256SUMS)

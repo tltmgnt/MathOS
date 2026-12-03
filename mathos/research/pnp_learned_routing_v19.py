@@ -8,7 +8,7 @@ from .pnp_evidence_benchmark import digest
 from .pnp_unified_portfolio import fingerprint
 from .pnp_evidence_scheduler import _limits
 from .pnp_adaptive_decision import solve as adaptive, verify_report
-from .pnp_unified_discovery_v18 import solve as integrated, verify as verify_integrated, features
+from remetheon.research.pnp_unified_discovery_v18 import solve as integrated, verify as verify_integrated, features
 
 SCHEMA = "mathos-pnp-learned-routing/1"
 GATE_SCHEMA = "mathos-pnp-frozen-gate/1"

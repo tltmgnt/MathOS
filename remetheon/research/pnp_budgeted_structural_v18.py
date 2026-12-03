@@ -1,11 +1,11 @@
 """Experimental budgeted matching-first portfolio. Production v18 is unchanged."""
 import time
 from remetheon.research.pnp_bounded_matching import solve as match, replay as replay_match
-from .pnp_unified_discovery_v18 import solve as fallback_solve, verify as fallback_verify
-from .pnp_evidence_scheduler import _limits
-from .pnp_structural_kernel import Exhausted
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_benchmark import digest
+from remetheon.research.pnp_unified_discovery_v18 import solve as fallback_solve, verify as fallback_verify
+from mathos.research.pnp_evidence_scheduler import _limits
+from mathos.research.pnp_structural_kernel import Exhausted
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_benchmark import digest
 
 SCHEMA = "mathos-pnp-budgeted-structural/1"
 

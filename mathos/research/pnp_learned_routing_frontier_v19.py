@@ -14,8 +14,8 @@ from .pnp_structural_kernel import Exhausted
 from .pnp_evidence_benchmark import digest
 from .pnp_evidence_scheduler import train
 from .pnp_library_frontier import suite, case_key
-from .pnp_unified_discovery_v18 import features
-from .pnp_unified_discovery_frontier_v18 import (
+from remetheon.research.pnp_unified_discovery_v18 import features
+from remetheon.research.pnp_unified_discovery_frontier_v18 import (
     TOTAL, SECONDS, WALL, MEMORY, reference, audit_report as audit_v18,
     run_arm as old_run, replay_arm as old_replay,
 )
