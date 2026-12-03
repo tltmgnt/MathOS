@@ -67,6 +67,14 @@ jobs:
           python -m unittest discover -s tests -p test_workspace_ocr.py -v
       - name: Repository migration planner tests
         run: python -m unittest discover -s tests -p test_brand_migration.py -v
+      - name: Repository-wide read-only rebrand inventory
+        run: |
+          python tools/brand_migration.py . > "$RUNNER_TEMP/rebrand-inventory.json"
+          python -c 'import json,sys; b=json.load(open(sys.argv[1]))["body"]; print("Tracked:",b["tracked_files"],"Proposed changes:",len(b["changes"]),"Manual review:",len(b["manual_review"]))' "$RUNNER_TEMP/rebrand-inventory.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rebrand-inventory
+          path: ${{ runner.temp }}/rebrand-inventory.json
   native-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
