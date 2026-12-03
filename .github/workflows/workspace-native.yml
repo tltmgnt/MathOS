@@ -24,6 +24,7 @@ on:
       - 'mathos/math_engine.py'
       - 'mathos/web.py'
       - 'tests/test_workspace_native.py'
+      - 'tests/test_workspace_privacy.py'
       - 'tests/test_workspace_notation.cjs'
       - 'tests/test_workspace_canvas.cjs'
       - 'tests/test_workspace_voice.cjs'
@@ -53,6 +54,7 @@ on:
       - 'mathos/math_engine.py'
       - 'mathos/web.py'
       - 'tests/test_workspace_native.py'
+      - 'tests/test_workspace_privacy.py'
       - 'tests/test_workspace_notation.cjs'
       - 'tests/test_workspace_canvas.cjs'
       - 'tests/test_workspace_voice.cjs'
@@ -76,6 +78,8 @@ jobs:
           python-version: '3.11'
       - name: Actual workspace HTTP tests
         run: python -m unittest discover -s tests -p test_workspace_native.py -v
+      - name: Local privacy and HTTP hardening tests
+        run: python -m unittest discover -s tests -p test_workspace_privacy.py -v
       - name: Workspace JavaScript syntax
         run: |
           node --check mathos/workspace_assets/workspace.js
