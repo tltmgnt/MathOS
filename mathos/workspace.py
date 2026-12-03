@@ -7,6 +7,7 @@ from mathos.workspace_ocr import MAX_IMAGE, recognize
 from mathos.workspace_tutor import tutor
 from mathos.workspace_verify import verify
 from mathos.workspace_practice import practice
+from mathos.workspace_evidence import evidence, MAX_PACKET
 
 MAX_BODY = 4096
 MAX_JSON_DEPTH = 16
@@ -119,7 +120,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                   "/voice.js": ("voice.js", "text/javascript; charset=utf-8"),
                   "/tutor.js": ("tutor.js", "text/javascript; charset=utf-8"),
                   "/verify.js": ("verify.js", "text/javascript; charset=utf-8"),
-                  "/practice.js": ("practice.js", "text/javascript; charset=utf-8")}
+                  "/practice.js": ("practice.js", "text/javascript; charset=utf-8"),
+                  "/evidence.js": ("evidence.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self.json_response(404, {"error": "Not found"})
             return
@@ -135,7 +137,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
         if fetch_site and fetch_site != ["same-origin"]:
             self.json_response(403, {"error": "Same-origin request required"})
             return
-        if self.path not in ("/api/solve", "/api/ocr", "/api/tutor", "/api/verify-steps", "/api/practice"):
+        if self.path not in ("/api/solve", "/api/ocr", "/api/tutor", "/api/verify-steps", "/api/practice", "/api/evidence"):
             self.json_response(404, {"error": "Not found"})
             return
         ocr = self.path == "/api/ocr"
@@ -148,7 +150,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             self.json_response(400, {"error": "Invalid request length"})
             return
         size = int(lengths[0])
-        if not 1 <= size <= (MAX_IMAGE if ocr else MAX_BODY):
+        limit = MAX_IMAGE if ocr else MAX_PACKET if self.path == "/api/evidence" else MAX_BODY
+        if not 1 <= size <= limit:
             self.json_response(413, {"error": "Request too large"})
             return
         try:
@@ -159,7 +162,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 self.json_response(200, recognize(raw, types[0]))
                 return
             data = strict_json(raw)
-            handler = {"/api/tutor": tutor, "/api/verify-steps": verify, "/api/practice": practice, "/api/solve": solve_problem}[self.path]
+            handler = {"/api/tutor": tutor, "/api/verify-steps": verify, "/api/practice": practice, "/api/evidence": evidence, "/api/solve": solve_problem}[self.path]
             self.json_response(200, handler(data))
         except (ValueError, TypeError, KeyError, ArithmeticError):
             self.json_response(400, {"error": "Unsupported or invalid input"})
