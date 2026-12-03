@@ -18,9 +18,9 @@ from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from .pnp_library_canonical import compact
 from .pnp_library_orbit_split import Registry, select
 from .pnp_library_guard_refinement import refine_library
-from .pnp_guarded_paths import solve as guarded,verify_recipe as verify_guarded,GUARD_CAP
+from remetheon.research.pnp_guarded_paths import solve as guarded,verify_recipe as verify_guarded,GUARD_CAP
 from .pnp_guarded_library_portfolio import solve,verify as verify_portfolio
-from .pnp_guarded_paths_frontier import splits as previous_splits, controls as guarded_controls
+from remetheon.research.pnp_guarded_paths_frontier import splits as previous_splits, controls as guarded_controls
 from .pnp_structural_kernel import Budget,two_sat
 from .pnp_implication_paths_frontier import controls as path_controls
 from .pnp_composite_paths_frontier import controls as composite_controls

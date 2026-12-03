@@ -589,6 +589,36 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(consumer.derive, engine.derive)
             self.assertIs(consumer.replay, engine.replay)
 
+    def test_guarded_paths_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_guarded_paths")
+        frontier = importlib.import_module("remetheon.research.pnp_guarded_paths_frontier")
+        for name, canonical in (("pnp_guarded_paths", engine),
+                                ("pnp_guarded_paths_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        semantic = importlib.import_module("remetheon.research.pnp_semantic_implication")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.verify_certificate, proof.verify_certificate)
+        self.assertIs(engine.closure, semantic.closure)
+        self.assertIs(engine.replay_closure, semantic.replay_closure)
+        self.assertIs(frontier.solve, engine.solve)
+        self.assertIs(frontier.verify_recipe, engine.verify_recipe)
+        self.assertEqual(engine.SCHEMA, "mathos-pnp-guarded-paths/1")
+        self.assertEqual(engine.GUARD_CAP, 64)
+        for name in ("pnp_guarded_library_portfolio", "pnp_budget_scheduler"):
+            consumer = importlib.import_module("math" + "os.research." + name)
+            self.assertIs(consumer.guarded_prefix, engine.guarded_prefix)
+            self.assertIs(consumer.verify_prefix, engine.verify_prefix)
+        for name in ("pnp_learned_gate_frontier", "pnp_budget_scheduler_frontier",
+                     "pnp_guarded_library_portfolio_frontier"):
+            consumer = importlib.import_module("math" + "os.research." + name)
+            self.assertIs(consumer.guarded, engine.solve)
+            self.assertIs(consumer.verify_guarded, engine.verify_recipe)
+            self.assertIs(consumer.previous_splits, frontier.splits)
+            self.assertIs(consumer.guarded_controls, frontier.controls)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

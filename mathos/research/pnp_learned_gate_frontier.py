@@ -18,11 +18,11 @@ from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from .pnp_library_canonical import compact
 from .pnp_library_orbit_split import Registry, select
 from .pnp_library_guard_refinement import refine_library
-from .pnp_guarded_paths import solve as guarded,verify_recipe as verify_guarded,GUARD_CAP
+from remetheon.research.pnp_guarded_paths import solve as guarded,verify_recipe as verify_guarded,GUARD_CAP
 from .pnp_budget_scheduler import solve,verify as verify_schedule,gate_bucket
 from .pnp_budget_scheduler_frontier import audit as audit_prior,snapshot
 from .pnp_learned_gate import learn,validate as validate_gate
-from .pnp_guarded_paths_frontier import splits as previous_splits,controls as guarded_controls
+from remetheon.research.pnp_guarded_paths_frontier import splits as previous_splits,controls as guarded_controls
 from .pnp_structural_kernel import Budget,two_sat
 from .pnp_implication_paths_frontier import controls as path_controls
 from .pnp_composite_paths_frontier import controls as composite_controls

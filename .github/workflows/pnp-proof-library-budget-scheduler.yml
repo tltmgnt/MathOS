@@ -2,6 +2,7 @@ name: PNP protected reserve adaptive scheduler v17.18
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_guarded_paths*.py'
       - 'remetheon/research/pnp_semantic_implication.py'
       - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_proof_library.py'

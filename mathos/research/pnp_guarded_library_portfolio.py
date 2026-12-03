@@ -1,6 +1,6 @@
 """Shared-budget guarded-schema/library portfolio with optional proof handoff."""
 from .pnp_structural_kernel import Exhausted
-from .pnp_guarded_paths import guarded_prefix,verify_prefix
+from remetheon.research.pnp_guarded_paths import guarded_prefix,verify_prefix
 from .pnp_composite_paths import propose as composite,verify_recipe as verify_composite
 from remetheon.research.pnp_proof_library import reuse,reconstruct,verify_certificate
 
