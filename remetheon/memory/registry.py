@@ -2,7 +2,7 @@
 import json
 from remetheon.verify.rup import check_refutation, check_model
 from remetheon.research.pnp_bounded_matching import Limit, Meter, check, normalize
-from mathos.research.pnp_hall_witness_memory import guards
+from remetheon.research.pnp_hall_witness_memory import guards
 from remetheonx import autonomy
 from remetheon.memory.wide_xor import KIND as WIDE_XOR, verify_entailment as _wide_xor
 

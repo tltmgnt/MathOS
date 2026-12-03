@@ -6,7 +6,7 @@
   "items": {
     "persistent_mathematical_memory": {
       "state": "implemented_scoped",
-      "evidence": ["remetheon/memory/store.py", "tests/test_memory_verify.py", "mathos/research/pnp_hall_witness_memory.py"],
+      "evidence": ["remetheon/memory/store.py", "tests/test_memory_verify.py", "remetheon/research/pnp_hall_witness_memory.py"],
       "not_established": ["integration with existing template library", "Lean proof-term hashing", "shipped Remetheon Chronicle service"]
     },
     "general_autonomous_theorem_discovery": {

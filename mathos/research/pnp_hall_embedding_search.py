@@ -1,7 +1,7 @@
 """Bounded automatic signed Hall guard embedding, for a single saved witness."""
 from collections import defaultdict
 from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize, order, check
-from .pnp_hall_witness_memory import guards, transport
+from remetheon.research.pnp_hall_witness_memory import guards, transport
 
 
 def solve(n, f, record, *, steps=25000, seconds=1.25):
@@ -87,7 +87,7 @@ def replay(n,f,record,r,*,steps=25000):
     w,e,c=r['work_steps'],r['embedding'],r['certificate']
     if type(w) is not int or not 0<=w<=steps:raise ValueError('work envelope')
     if r['status']=='verified':
-        from .pnp_hall_witness_memory import transfer
+        from remetheon.research.pnp_hall_witness_memory import transfer
         if r['decision']!='unsat' or not isinstance(c,dict):raise ValueError('decision mismatch')
         t=transfer(n,f,record,e,steps=max(1,w),seconds=15)
         if t['decision']!='unsat' or t['certificate']!=c:raise ValueError('transport mismatch or replay exhausted')

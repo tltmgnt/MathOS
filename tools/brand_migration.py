@@ -106,6 +106,17 @@ def plan(root):
                          raw == (root / target).read_bytes()))):
             blocked.append({"path": name, "reason": "transitional-import-review"})
             continue
+        # Both research package initializers are currently docstring-only.
+        # Preserve the exact known pair for manual review, never overwrite either.
+        if (name == OLD + "/research/__init__.py"
+                and target == "remetheon/research/__init__.py"
+                and target in tracked and not (root / target).is_symlink()
+                and not (root / target).parent.is_symlink()
+                and (root / target).is_file()
+                and raw == b'"""Bounded mathematical research probes; not Millennium proof certification."""\n'
+                and (root / target).read_bytes() == b'"""Scoped mathematical research and governed repair; not theorem certification."""\n'):
+            blocked.append({"path": name, "reason": "research-package-initializer-review"})
+            continue
         if target in destinations and destinations[target] != name:
             raise ValueError("Destination collision: " + target)
         destinations[target] = name

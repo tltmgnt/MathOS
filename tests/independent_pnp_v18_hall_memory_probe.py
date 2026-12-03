@@ -5,7 +5,7 @@ import random
 from collections import Counter
 from itertools import combinations
 from mathos.research.pnp_signed_hall_subsystem import solve as cold
-from mathos.research.pnp_hall_witness_memory import admit, transfer, Limit
+from remetheon.research.pnp_hall_witness_memory import admit, transfer, Limit
 
 
 def base(h,rng):

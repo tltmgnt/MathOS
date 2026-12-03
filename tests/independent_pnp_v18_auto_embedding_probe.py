@@ -2,7 +2,7 @@
 import json, random, copy
 from collections import Counter
 from mathos.research.pnp_signed_hall_subsystem import solve as cold
-from mathos.research.pnp_hall_witness_memory import admit, transfer
+from remetheon.research.pnp_hall_witness_memory import admit, transfer
 from mathos.research.pnp_hall_embedding_search import solve, replay
 from independent_pnp_v18_hall_memory_probe import base,mapped,independent,sat
 

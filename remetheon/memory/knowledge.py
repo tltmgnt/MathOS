@@ -9,8 +9,8 @@ from itertools import combinations, islice
 from remetheon.memory.store import MathMemory, _h
 from remetheon.memory.registry import CheckerRegistry, HALL, XOR, encode, xor_problem, hall_claim
 from remetheon.research.pnp_bounded_matching import Limit
-from mathos.research.pnp_hall_witness_memory import admit
-from mathos.research.pnp_hall_library_router import solve as route_hall
+from remetheon.research.pnp_hall_witness_memory import admit
+from remetheon.research.pnp_hall_library_router import solve as route_hall
 from remetheonx import autonomy
 
 MAX_DEPENDENCIES = 256

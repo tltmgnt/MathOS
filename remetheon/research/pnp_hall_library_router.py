@@ -2,8 +2,8 @@
 import time
 from collections import Counter
 from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize
-from .pnp_hall_rectangular_embedding import solve as rectangular
-from .pnp_signed_hall_subsystem import solve as cold
+from mathos.research.pnp_hall_rectangular_embedding import solve as rectangular
+from mathos.research.pnp_signed_hall_subsystem import solve as cold
 
 
 def profile(record,b):

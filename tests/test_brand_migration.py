@@ -77,6 +77,25 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(packet["body"]["manual_review"], [])
         self.assertEqual(packet["body"]["tracked_files"], 2)
 
+    def test_known_research_initializer_collision_is_retained_for_review(self):
+        old = bm.OLD + "/research/__init__.py"
+        self.write(old, '"""Bounded mathematical research probes; not Millennium proof certification."""\n')
+        self.write("remetheon/research/__init__.py",
+                   '"""Scoped mathematical research and governed repair; not theorem certification."""\n')
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(changes, {})
+        self.assertIn({"path": old, "reason": "research-package-initializer-review"},
+                      packet["body"]["manual_review"])
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_unknown_research_initializer_collision_rejected(self):
+        self.write(bm.OLD + "/research/__init__.py", "x = 1\n")
+        self.write("remetheon/research/__init__.py", "x = 2\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Destination collision"):
+            bm.plan(self.root)
+
     def test_dirty_source_rejected(self):
         self.write("README.md", "original")
         self.commit()
