@@ -1,0 +1,141 @@
+{
+  "schema": "remetheon.installed-import-review/1",
+  "reviewed_subject": "669dd037bd88131c6f2456bd50d40310ed1868d7",
+  "reviewed_tree": "2c4c645fe48d0453b427204620f5b964a7e9236c",
+  "artifact_id": 15751394352,
+  "run_id": 47159351834,
+  "archive_sha256": "978946e74ea3ab94c8bce1033744a687cf35eff8eee9da3542064053509aa341",
+  "module_results_sha256": "e079de23d7b22761ba08ef1dd47f1a73014a75fadea4d04833556c4eb9d92893",
+  "payload_sha256": "d3b0a0e6fcc79b81b4d0f758ae8162d9a66d203890ce8510fec4ed9cbdc17c75",
+  "module_count": 723,
+  "imported_count": 709,
+  "production_metadata_approved": false,
+  "known_failures": [
+    {
+      "module": "mathos.research.breakthrough_completion",
+      "source": "mathos/research/breakthrough_completion.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct",
+      "source_sha256": "04d3941003a0893e38ca60f087616a32b50842d6fb14b4e36432c0677cfccfe8"
+    },
+    {
+      "module": "mathos.research.tect_x_zeta_tda_1m",
+      "source": "mathos/research/tect_x_zeta_tda_1m.py",
+      "status": "missing_import",
+      "missing": "numpy",
+      "disposition": "missing_research_only",
+      "route": "direct",
+      "source_sha256": "43435dd4dabad66437346f25739a6cf03fb7cb42f76d0a8631a4ddb5ac5db87e"
+    },
+    {
+      "module": "mathos.research.tga_agent",
+      "source": "mathos/research/tga_agent.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct",
+      "source_sha256": "a553222f6c2830afc458321a4a85526303f3da02189782264407d1803dbef052"
+    },
+    {
+      "module": "mathos.research.tga_proctor",
+      "source": "mathos/research/tga_proctor.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "via tga_agent",
+      "source_sha256": "68f5e31fb62caaff692276ed9eaee9f2fbb2ddbb6e31b4b2ba99327590cd7927"
+    },
+    {
+      "module": "mathos.research.tga_proctor701",
+      "source": "mathos/research/tga_proctor701.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct and via tga_agent",
+      "source_sha256": "4c334a3e10de5b5d0d85f696764b96cf3a49e95980ac239ee5c9688828456ef5"
+    },
+    {
+      "module": "mathos.research.tga_proctor_advanced",
+      "source": "mathos/research/tga_proctor_advanced.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "via tga_agent",
+      "source_sha256": "401c16b444b8685528874e67c1d15d3c1e7aa86789ffcfdca94dfa93ce615b09"
+    },
+    {
+      "module": "mathos.research.tga_proctor_gf2",
+      "source": "mathos/research/tga_proctor_gf2.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct and via tga_agent",
+      "source_sha256": "3e3241be990b848640db7729a2095ab8a3410481af5309809db4a7812d89c989"
+    },
+    {
+      "module": "mathos.research.tga_proctor_gf2_certificate",
+      "source": "mathos/research/tga_proctor_gf2_certificate.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct and via specialist proctors",
+      "source_sha256": "04f1c65945cafdc45e4178d083390d95d87cdbf580127583e6acbc6e221fa4ea"
+    },
+    {
+      "module": "mathos.research.tga_proctor_gf2_solver",
+      "source": "mathos/research/tga_proctor_gf2_solver.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct and via tga_agent",
+      "source_sha256": "9e199fad9805762a0e2f7dc715ddab552ffe1eff0e37f39ed29e51615294a076"
+    },
+    {
+      "module": "mathos.research.tga_proctor_pnp",
+      "source": "mathos/research/tga_proctor_pnp.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct and via tga_agent",
+      "source_sha256": "6df9a04e3867fc2e1b37702645e42b20a9df0ce4b231fef7d89945dc04b9fdee"
+    },
+    {
+      "module": "mathos.research.tga_proctor_scope_gap",
+      "source": "mathos/research/tga_proctor_scope_gap.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "via tga_agent and proctors",
+      "source_sha256": "3681429e6453efbe665f0673cf84975f006df72510b21be3eb99e8263a4b8ccb"
+    },
+    {
+      "module": "mathos.research.tga_proctor_unified",
+      "source": "mathos/research/tga_proctor_unified.py",
+      "status": "missing_import",
+      "missing": "scripts",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "via tga_agent and proctors",
+      "source_sha256": "974b6fdff1f50f95a34e2baa79a465578ba354c28ff630aebcf1417f948fd384"
+    },
+    {
+      "module": "mathos.web",
+      "source": "mathos/web.py",
+      "status": "missing_import",
+      "missing": "models",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "via canonical web alias",
+      "source_sha256": "4c9ab9f2b18c5a7d3fd311bf9cc0f0834808768ca7d07d9f46170c4396ae54db"
+    },
+    {
+      "module": "remetheon.web",
+      "source": "remetheon/web.py",
+      "status": "missing_import",
+      "missing": "models",
+      "disposition": "missing_checkout_only_blocker",
+      "route": "direct",
+      "source_sha256": "a6670fa9d73521b987f5a71f70c10d02bda172b6a26e26ca93f9cb916956393e"
+    }
+  ]
+}

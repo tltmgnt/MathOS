@@ -7,6 +7,7 @@ on:
       - 'remetheonx/**'
       - 'LICENSE'
       - 'evidence/distribution/absolute-import-review.json'
+      - 'evidence/distribution/installed-import-review.json'
       - 'tools/distribution_contract_probe.py'
       - 'tools/installed_import_boundary.py'
       - 'tests/test_installed_import_boundary.py'

@@ -15,6 +15,7 @@ from tools import distribution_contract_probe as build
 ROOT = build.ROOT
 OLD = build.OLD
 LEDGER = ROOT / "evidence/distribution/absolute-import-review.json"
+IMPORT_REVIEW = ROOT / "evidence/distribution/installed-import-review.json"
 REQUIRED = {
     "remetheon", OLD, "remetheonx", "remetheon.math_engine",
     "remetheon.agents", "remetheon.core", "remetheon.workspace",
@@ -211,6 +212,37 @@ def disposition(row, groups):
     return "unresolved_" + row["status"]
 
 
+def report_digest(obj):
+    return build.sha((json.dumps(obj, indent=2, sort_keys=True, allow_nan=False)
+                      + "\n").encode("utf-8"))
+
+
+def review_errors(rows, payload, review):
+    """Exact reviewed Linux/Python 3.11 snapshot; any drift requires re-review."""
+    require(review["schema"] == "remetheon.installed-import-review/1"
+            and review["production_metadata_approved"] is False, "import review schema")
+    errors = []
+    actual_failures = [r for r in rows if r["status"] != "imported"]
+    fields = ("module", "source", "status", "missing", "disposition")
+    failures = review["known_failures"]
+    expected = [{k: r[k] for k in fields} for r in failures]
+    actual = [{k: r.get(k) for k in fields} for r in actual_failures]
+    if actual != expected:
+        errors.append("known failure set differs")
+    for r in failures:
+        if payload.get(r["source"]) != r["source_sha256"]:
+            errors.append("reviewed failure source changed: " + r["source"])
+    if len(rows) != review["module_count"] or len(rows)-len(actual_failures) != review["imported_count"]:
+        errors.append("reviewed module counts differ")
+    if any(r.get("blocked_events") != [] for r in rows):
+        errors.append("blocked or unreported operations")
+    if report_digest(rows) != review["module_results_sha256"]:
+        errors.append("complete import report differs")
+    if report_digest(payload) != review["payload_sha256"]:
+        errors.append("complete payload ledger differs")
+    return errors
+
+
 def run(output):
     for name, version in build.BUILD_TOOLS.items():
         require(importlib.metadata.version(name) == version, "build backend pin")
@@ -277,6 +309,8 @@ def run(output):
     # a production package. Report all of them without suppressing the failures.
     passed = (not required_failures and resource_result["status"] == "passed"
               and resource_result.get("assets") == assets)
+    review = json.loads(IMPORT_REVIEW.read_text())
+    errors = review_errors(rows, expected, review)
     report = {"schema": "remetheon.installed-import-boundary/1",
               "subject": build.git("rev-parse", "HEAD").decode().strip(),
               "tree": build.git("rev-parse", "HEAD^{tree}").decode().strip(),
@@ -284,7 +318,8 @@ def run(output):
               "dispositions": dict(Counter(r["disposition"] for r in rows)),
               "required_modules": sorted(REQUIRED), "required_failures": required_failures,
               "resource_checks": resource_result, "installed_payload_files": len(actual),
-              "narrow_profile_passed": passed, "production_metadata_approved": False,
+              "narrow_profile_passed": passed, "reviewed_import_snapshot_passed": not errors,
+              "import_review_errors": errors, "production_metadata_approved": False,
               "scope": "fresh-process imports and finite resources; diagnostic only",
               "release_disposition": "HOLD"}
     write(output / "module-results.json", rows)
@@ -294,6 +329,7 @@ def run(output):
         build.sha(p.read_bytes()) + "  " + p.name + "\n" for p in sorted(output.iterdir())))
     print(json.dumps(report, sort_keys=True))
     require(passed, "narrow installed feature profile failed; inspect diagnostic artifact")
+    require(not errors, "reviewed import snapshot differs; inspect diagnostic artifact")
 
 
 if __name__ == "__main__":
