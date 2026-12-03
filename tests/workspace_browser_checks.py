@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification", "adaptive-practice")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,8 +29,8 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"), ("GET", "/verify.js"),
-                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor"), ("POST", "/api/verify-steps")})
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"), ("GET", "/verify.js"), ("GET", "/practice.js"),
+                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor"), ("POST", "/api/verify-steps"), ("POST", "/api/practice")})
     except ValueError:
         return False
 
@@ -335,7 +335,34 @@ def run_cases(browser, origin):
         expect(page.locator("#proof-steps")).to_have_value("")
         expect(page.locator("#proof-output")).to_be_empty()
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof)
+    def practice(page):
+        for answer in ("1","2","3"):
+            page.locator("#practice-next").click()
+            expect(page.locator("#practice-grade")).to_be_enabled()
+            page.locator("#practice-answer").fill(answer)
+            page.locator("#practice-grade").click()
+            expect(page.locator("#practice-next")).to_be_enabled()
+        expect(page.locator("#practice-summary li").first).to_contain_text("practice target reached")
+        expect(page.locator("#practice-status")).to_contain_text("Next skill unlocked")
+        page.locator("#practice-next").click()
+        expect(page.locator("#practice-grade")).to_be_enabled()
+        page.locator("#practice-hint").click()
+        expect(page.locator("#practice-status")).to_contain_text("Assisted attempt")
+        page.locator("#practice-answer").fill("4")
+        page.locator("#practice-grade").click()
+        expect(page.locator("#practice-streak")).to_have_text("Current unassisted correct streak: 0/3.")
+        expect(page.locator("#practice-next")).to_be_enabled()
+        other, fresh, blocked, errors = session()
+        try:
+            expect(fresh.locator("#practice-summary li").first).to_contain_text("0/0 correct")
+            require(not blocked and not errors, "Unexpected second session request or error")
+        finally:
+            other.close()
+        page.locator("#clear").click()
+        expect(page.locator("#practice-summary li").first).to_contain_text("0/0 correct")
+        expect(page.locator("#practice-grade")).to_be_disabled()
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor, proof, practice)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
