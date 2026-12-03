@@ -56,6 +56,7 @@ const WorkspaceCanvas=(()=>{
   function cancel(){m.cancel();anchor=null;if(pointer!==null&&canvas.hasPointerCapture(pointer))canvas.releasePointerCapture(pointer);pointer=null;redraw();}
   function reset(){
    generation++;loading=false;cancel();m.clear();background=null;select(null);by("scratch-file").value="";redraw();
+   doc.dispatchEvent(new Event("workspace-crop-discard"));
    status.textContent="Scratchpad cleared.";
   }
   for(const id of ["draw","select"]){by("scratch-"+id).addEventListener("click",()=>{
@@ -90,8 +91,9 @@ const WorkspaceCanvas=(()=>{
   });
   by("scratch-file").addEventListener("change",async()=>{
    const f=by("scratch-file").files[0];if(!f)return;
-   if(!["image/png","image/jpeg"].includes(f.type)||f.size<1||f.size>2*1024*1024){status.textContent="Choose a PNG or JPEG up to 2 MiB.";return;}
-   const current=++generation;loading=true;cancel();select(null);let bitmap;
+   const current=++generation;loading=false;cancel();select(null);doc.dispatchEvent(new Event("workspace-crop-discard"));
+   if(!["image/png","image/jpeg"].includes(f.type)||f.size<1||f.size>2*1024*1024){by("scratch-file").value="";status.textContent="Choose a PNG or JPEG up to 2 MiB.";return;}
+   loading=true;let bitmap;
    try{
     bitmap=await createImageBitmap(f);
     if(current!==generation)return;
