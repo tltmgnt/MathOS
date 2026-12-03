@@ -1,7 +1,7 @@
 import random
 import unittest
 from itertools import product
-from mathos.research.pnp_signed_horn import propose, verify_trace, polarity, normalized, rename
+from remetheon.research.pnp_signed_horn import propose, verify_trace, polarity, normalized, rename
 from remetheon.research.pnp_library_ablation import independent_replay, oracle
 from mathos.research.pnp_structural_kernel import Budget
 

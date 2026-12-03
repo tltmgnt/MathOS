@@ -1016,6 +1016,43 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(consumer.prior_paths, frontier.fresh_cases)
             self.assertIs(consumer.path_controls, frontier.controls)
 
+    def test_signed_horn_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_signed_horn")
+        frontier = importlib.import_module("remetheon.research.pnp_signed_horn_frontier")
+        for name, canonical in (("pnp_signed_horn", engine),
+                                ("pnp_signed_horn_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        ablation = importlib.import_module("remetheon.research.pnp_library_ablation")
+        self.assertIs(engine.validate, kernel.validate)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.verify_certificate, proof.verify_certificate)
+        self.assertIs(frontier.Budget, kernel.Budget)
+        self.assertIs(frontier.independent_replay, ablation.independent_replay)
+        self.assertIs(frontier.oracle, ablation.oracle)
+        self.assertIs(frontier.propose, engine.propose)
+        self.assertIs(frontier.verify_trace, engine.verify_trace)
+        self.assertEqual(frontier.SEED, 17403)
+        self.assertEqual(frontier.STEPS, 4_000_000)
+        self.assertEqual(frontier.ARMS, ("exact", "subsumption", "horn_subset", "signed_horn"))
+        for name in ("pnp_library_memo_frontier",
+                     "pnp_learned_gate_frontier",
+                     "pnp_guarded_paths_frontier",
+                     "pnp_library_canonical_frontier",
+                     "pnp_library_incidence_frontier",
+                     "pnp_budget_scheduler_frontier",
+                     "pnp_library_orbit_split_frontier",
+                     "pnp_library_lemma_macros_frontier",
+                     "pnp_library_failure_cones_frontier",
+                     "pnp_library_guard_refinement_frontier",
+                     "pnp_guarded_library_portfolio_frontier"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.prior_horn, frontier.fresh)
+        portfolio = importlib.import_module("math" + "os.research.pnp_schema_portfolio_frontier")
+        self.assertIs(portfolio.prior_horn, frontier.fresh)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

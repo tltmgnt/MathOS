@@ -2,6 +2,7 @@ name: PNP memoized proof retrieval v17.9
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_signed_horn*.py'
       - 'remetheon/research/pnp_implication_paths*.py'
       - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_library_memo*.py'

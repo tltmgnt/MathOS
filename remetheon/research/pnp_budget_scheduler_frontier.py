@@ -10,7 +10,7 @@ from remetheon.research.pnp_library_admission_frontier import (generate, splits 
                                             train, budget, offline_budget, STEPS)
 from mathos.research.pnp_schema_portfolio_frontier import splits as prior_portfolio
 from remetheon.research.pnp_implication_paths_frontier import fresh_cases as prior_paths
-from mathos.research.pnp_signed_horn_frontier import fresh as prior_horn
+from remetheon.research.pnp_signed_horn_frontier import fresh as prior_horn
 from mathos.research.pnp_schema_portfolio import verify
 from remetheon.research.pnp_library_admission import admit
 from remetheon.research.pnp_library_ablation import independent_replay, oracle
