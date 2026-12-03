@@ -1,5 +1,7 @@
 # REMETHEON AI
 
+[Accessibility and effective communication](ACCESSIBILITY.md) — scoped engineering commitment and evidence register; conformance is not yet established.
+
 **Mathematical Memory Intelligence** · *Every insight remembered. Every proof advanced.*
 
 REMETHEON AI is the mathematical research and learning platform, including the **TECT-X** proof-assurance toolkit. Repository-wide legacy identifier migration is staged for review; existing Python imports, evidence identifiers and historical research records remain compatible until that migration is validated.
