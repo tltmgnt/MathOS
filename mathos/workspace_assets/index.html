@@ -20,15 +20,16 @@
 <script src="/tutor.js" defer></script>
 <script src="/verify.js" defer></script>
 <script src="/practice.js" defer></script>
+<script src="/evidence.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#problem">Skip to equation editor</a>
 <main>
 <header><h1>REMETHEON AI learner workspace</h1><p>Edit mathematical notation and preview it locally. Verification supports integer-coefficient linear equations only.</p></header>
-<nav aria-label="Workspace sections"><ul><li><a href="#problem">Equation editor</a></li><li><a href="#tutor-panel">Tutor</a></li><li><a href="#proof-panel">Proof steps</a></li><li><a href="#practice-panel">Practice</a></li><li><a href="#capture-panel">Image recognition</a></li><li><a href="#voice-panel">Voice</a></li><li><a href="#scratch-panel">Scratchpad</a></li><li><a href="#result-heading">Result</a></li></ul></nav>
+<nav aria-label="Workspace sections"><ul><li><a href="#problem">Equation editor</a></li><li><a href="#tutor-panel">Tutor</a></li><li><a href="#proof-panel">Proof steps</a></li><li><a href="#practice-panel">Practice</a></li><li><a href="#capture-panel">Image recognition</a></li><li><a href="#voice-panel">Voice</a></li><li><a href="#scratch-panel">Scratchpad</a></li><li><a href="#evidence-panel">Research evidence</a></li><li><a href="#result-heading">Result</a></li></ul></nav>
 <section class="privacy-summary" aria-labelledby="privacy-heading"><h2 id="privacy-heading">Privacy and accessibility</h2>
 <p>Typed mathematics, proof checking and practice use the local server. Images chosen for recognition are processed locally with optional OCR software. Browser speech recognition may send audio to its provider; leave it off for local-only use. The app does not save a learner account or persistent session.</p>
-<p>Clear workspace removes this page's equations, results, drawings, staged images, transcripts and practice progress, and cancels pending browser requests. Work already received by the server or a speech provider may finish; clearing is not secure deletion from the OS or provider.</p>
+<p>Clear workspace removes this page's equations, results, drawings, staged images, transcripts, evidence packets and practice progress, and cancels pending browser requests. Work already received by the server or a speech provider may finish; clearing is not secure deletion from the OS or provider.</p>
 <p>Use typed notation and numeric region coordinates instead of drawing or speech. All submission and confirmation buttons are keyboard accessible; full assistive-technology compatibility has not yet been independently assessed.</p>
 <button type="button" id="privacy-clear">Clear all workspace data</button><p id="privacy-status" role="status" aria-live="polite">Session data stays in this page until cleared or navigated away.</p></section>
 <div class="layout">
@@ -65,6 +66,14 @@
 <p class="notation-note">Rules: simplify, swap, add NUMBER, subtract NUMBER, multiply NUMBER, divide NUMBER, classify: all or none. Nonzero multipliers and divisors only.</p>
 <button type="button" id="proof-check">Verify each step</button><p id="proof-status" role="status" aria-live="polite">Enter steps with a rule and resulting equation.</p>
 <div id="proof-output" aria-label="Per-step verification evidence"></div></fieldset>
+<fieldset id="evidence-panel"><legend>Research evidence inspector</legend>
+<p class="notation-note">Create a content-fingerprinted packet from the current affine proof, or paste a retained packet for deterministic replay. A matching digest is not a signature, identity, independent proof or release approval. The authenticated faculty research database is separate and is not accessed here.</p>
+<button type="button" id="evidence-create">Create proof evidence packet</button>
+<label for="evidence-packet">Portable evidence JSON (contains your original equation and steps)</label>
+<textarea id="evidence-packet" rows="8" maxlength="16384" autocomplete="off" spellcheck="false"></textarea>
+<button type="button" id="evidence-replay">Replay evidence packet</button>
+<p id="evidence-status" role="status" aria-live="polite">Create from the current proof or paste a previously retained packet.</p>
+<div id="evidence-output" aria-label="Research replay results"></div></fieldset>
 <fieldset id="practice-panel"><legend>Private adaptive algebra practice</legend>
 <p class="notation-note">Supplemental preparation for the Academy beginner bridge. Three consecutive correct answers without a hint unlock the next skill. This session estimate is not a grade, certification or learning-outcome assessment. No accounts or persistent progress.</p>
 <p id="practice-question">No practice question yet.</p><button type="button" id="practice-next">Next practice exercise</button>
