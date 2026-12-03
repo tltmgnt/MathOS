@@ -75,3 +75,5 @@ The remaining proof-analysis, memory and research packages still need
 coordinated consumer migration. Existing historical identifiers are not
 a claim of complete branding removal. Validation of this commit is
 required; HOLD.
+
+The bounded finite XOR engine and its workflows/test were also relocated to `remetheonx`. Both registry JSON blobs are unchanged; the proposal workflow retains its existing main-only, human-review boundary. Historical daily research logs retain original names and commands for provenance. Active consumers and reference documentation were updated; rerun the finite-prover and memory regression workflows before accepting this migration.

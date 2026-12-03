@@ -11,7 +11,7 @@ from mathos.memory.registry import CheckerRegistry, HALL, XOR, encode, xor_probl
 from mathos.research.pnp_bounded_matching import Limit
 from mathos.research.pnp_hall_witness_memory import admit
 from mathos.research.pnp_hall_library_router import solve as route_hall
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_DEPENDENCIES = 256
 MAX_CERTIFICATE = 4_000_000

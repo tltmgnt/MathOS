@@ -67,7 +67,8 @@
     "canonical_core": "remetheon.core.Remetheon",
     "migrated_subpackages": [
       "remetheon.verify",
-      "remetheon.millennium_omega"
+      "remetheon.millennium_omega",
+      "remetheonx"
     ]
   }
 }

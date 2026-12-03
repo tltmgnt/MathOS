@@ -11,7 +11,7 @@
     },
     "general_autonomous_theorem_discovery": {
       "state": "partial_scoped_to_registered_finite_systems",
-      "evidence": ["mathosx/autonomy.py"],
+      "evidence": ["remetheonx/autonomy.py"],
       "not_established": ["general held-out benchmark", "generality beyond registered families"]
     },
     "independent_scientific_validation": {

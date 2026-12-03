@@ -14,7 +14,7 @@ from mathos.memory.xor_planner import prove_planned
 from mathos.memory.adaptive_discovery import renamed_plan
 from mathos.memory.xor_topology import prove_gap
 from mathos.memory.xor_transfer import MAX_TEMPLATES, PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_SCAN = 128
 MAX_CANONICAL = 720

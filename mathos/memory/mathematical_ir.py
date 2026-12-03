@@ -12,7 +12,7 @@ from mathos.memory.registry import RUP, HALL, XOR, LEAN, encode, xor_problem
 from mathos.memory.store import _h
 from mathos.memory.wide_xor import KIND as WIDE_XOR, normalize as wide_normalize
 from mathos.memory.xor_transfer import PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_BRIDGE_VARIABLES = 6
 MAX_GRAPH_RECORDS = 64

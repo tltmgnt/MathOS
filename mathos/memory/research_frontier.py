@@ -11,7 +11,7 @@ from mathos.memory.xor_abstraction import _key
 from mathos.memory.xor_topology import analyze_topology
 from mathos.memory.recursive_optimization import RecursiveOptimizer
 from mathos.memory.xor_transfer import PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_SEEDS = 8
 MAX_EVALUATIONS = 48

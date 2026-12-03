@@ -17,6 +17,13 @@ class ResearchNamespaceTests(unittest.TestCase):
             mod = importlib.import_module("remetheon.verify." + name)
             self.assertEqual(mod.__package__, "remetheon.verify")
 
+    def test_finite_prover_namespace(self):
+        self.assertFalse((ROOT / ("math" + "osx")).exists())
+        module = importlib.import_module("remetheonx.autonomy")
+        self.assertEqual(module.__package__, "remetheonx")
+        self.assertTrue(module.PROGRAMS.is_file())
+        self.assertTrue(module.KNOWN.is_file())
+
     def test_historical_wire_contract_is_unchanged(self):
         framework = importlib.import_module("remetheon.millennium_omega.framework")
         self.assertEqual(framework.SCHEMA, "math" + "os.millennium_omega/1")

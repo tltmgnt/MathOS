@@ -80,3 +80,5 @@ The canonical core API is `remetheon.core.Remetheon`, with the offline CLI avail
 The canonical repository is [tltmgnt/REMETHEON-AI](https://github.com/tltmgnt/REMETHEON-AI). Public branding uses REMETHEON AI. Technical namespace migration is incomplete; existing import paths and historical evidence must remain accurately documented until their coordinated migration passes review.
 
 See [contribution guidelines](CONTRIBUTING.md), [publication readiness](docs/PUBLICATION_READINESS.md), and the [Apache License 2.0](LICENSE). Third-party material may have separate terms. No trademark registration or independent legal clearance is claimed.
+
+The bounded finite XOR research engine is available through `python -m remetheonx.autonomy`; its results apply only to the registered finite systems and do not establish global novelty or proof of open problems.

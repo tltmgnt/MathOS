@@ -1658,7 +1658,7 @@ python -m unittest discover -s tests -p 'test_discovery.py' -v
 
 **Human review** guides which questions to investigate next. A reviewer can record `useful` or `not_useful` for a question, with an evidence reference, using the [feedback instructions](docs/research/DISCOVERY_ENGINE.md).
 
-**Autonomous exploration** can proceed while a question awaits review. Run `python -m mathosx.autonomy --output-dir artifacts/mathosx-autonomous` to search the registered finite XOR systems for consequences and replay the resulting certificates. The [finite-prover workflow](.github/workflows/mathosx-prover-ci.yml) also publishes the report. Each result applies to the specified finite system; reviewers can use it to choose a follow-up experiment.
+**Autonomous exploration** can proceed while a question awaits review. Run `python -m remetheonx.autonomy --output-dir artifacts/remetheonx-autonomous` to search the registered finite XOR systems for consequences and replay the resulting certificates. The [finite-prover workflow](.github/workflows/remetheonx-prover-ci.yml) also publishes the report. Each result applies to the specified finite system; reviewers can use it to choose a follow-up experiment.
 
 ## The MathOS reasoning loop
 
@@ -1739,7 +1739,7 @@ MathOS/
 │   └── releases/               # release candidate notes
 ├── mathos/                     # core, CLI, proof review and research tools
 │   └── memory/                 # verified memory and open-ended symbolic research
-├── mathosx/                    # bounded finite proof/discovery proposals
+├── remetheonx/                    # bounded finite proof/discovery proposals
 ├── formal/                     # Lean proof artifacts
 ├── experiments/                # arithmetic and activation experiments
 ├── curriculum/                 # TOPO-406 exercises and evidence

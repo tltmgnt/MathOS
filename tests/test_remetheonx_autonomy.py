@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from mathosx.autonomy import (
+from remetheonx.autonomy import (
     PROGRAMS, KNOWN, _rows, check_certificate, derive, load_registry,
     novelty_audit, prove, recheck_records, render_generated, run,
     validate_problem,
@@ -118,9 +118,9 @@ class TestBoundedAutonomousProver(unittest.TestCase):
         self.assertEqual(source, render_generated(records))
         self.assertIn("FINITE_XOR_PROOF_RECORDS", source)
         self.assertNotIn("eval(", source)
-        compile(source, "<generated-mathosx>", "exec")
+        compile(source, "<generated-remetheonx>", "exec")
         scope = {"__name__": "test_generated"}
-        exec(compile(source, "<generated-mathosx>", "exec"), scope)
+        exec(compile(source, "<generated-remetheonx>", "exec"), scope)
         self.assertTrue(scope["recheck"]())
 
     def test_invalid_registry_rejected(self):
@@ -136,7 +136,7 @@ class TestBoundedAutonomousProver(unittest.TestCase):
     def test_cli_produces_report_and_no_global_novelty_claim(self):
         with tempfile.TemporaryDirectory() as tmp:
             completed = subprocess.run(
-                [sys.executable, "-m", "mathosx.autonomy",
+                [sys.executable, "-m", "remetheonx.autonomy",
                  "--output-dir", tmp],
                 text=True, capture_output=True, check=False,
             )

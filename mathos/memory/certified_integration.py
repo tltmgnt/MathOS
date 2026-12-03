@@ -13,7 +13,7 @@ from mathos.memory.cross_domain_discovery import (
 from mathos.memory.registry import RUP, encode
 from mathos.memory.store import _h
 from mathos.memory.xor_transfer import PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_STEPS = 3
 MAX_BUNDLE_BYTES = 2_000_000

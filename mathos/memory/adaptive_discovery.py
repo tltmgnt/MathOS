@@ -10,7 +10,7 @@ from mathos.memory.store import _h
 from mathos.memory.xor_abstraction import _support, _key, _rename, _finish
 from mathos.memory.xor_planner import prove_planned
 from mathos.memory.xor_transfer import MAX_TEMPLATES, PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_MAPPINGS = 4096
 MAX_CHECKS = 16384

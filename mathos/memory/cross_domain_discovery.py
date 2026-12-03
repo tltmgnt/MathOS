@@ -10,7 +10,7 @@ from mathos.memory.registry import RUP, XOR, encode, xor_problem
 from mathos.memory.mathematical_ir import MathematicalObject, _rup_tree
 from mathos.memory.higher_abstraction import SchemaOptimizer
 from mathos.memory.xor_transfer import PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_VARIABLES = 6
 MAX_CLAUSES = 128

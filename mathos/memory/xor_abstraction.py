@@ -9,7 +9,7 @@ from itertools import permutations, islice
 from mathos.memory.registry import XOR, encode, xor_problem
 from mathos.memory.store import _h
 from mathos.memory.xor_transfer import PROVED, MAX_TEMPLATES
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_MAPPINGS = 100_000
 

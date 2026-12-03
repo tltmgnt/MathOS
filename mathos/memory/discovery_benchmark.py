@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from mathos.memory.knowledge import Knowledge
 from mathos.memory.registry import XOR, encode, xor_problem
 from mathos.memory.xor_transfer import prove_with_transfer, PROVED
-from mathosx import autonomy
+from remetheonx import autonomy
 
 
 def _eq(names, rhs):

@@ -4,7 +4,7 @@ from itertools import islice
 
 from mathos.memory.registry import XOR, encode, xor_problem
 from mathos.memory.store import _h
-from mathosx import autonomy
+from remetheonx import autonomy
 
 MAX_TEMPLATES = 32
 PROVED = "PROVED_FINITE_XOR_ENTAILMENT"

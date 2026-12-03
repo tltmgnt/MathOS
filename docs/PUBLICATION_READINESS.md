@@ -48,7 +48,7 @@ Do not invent a release date, tag, DOI, author, institutional affiliation, indep
 ### 3. Safety, provenance and claim control
 
 - [ ] Check the full commit history and release artifacts for secrets, private data, large model files and unlicensed material. Passing tests **does not** complete a security review.
-- [ ] Audit permissions and scheduled workflows, especially the [automated code-proposal workflow](../.github/workflows/mathosx-code-proposals.yml); keep its generated changes human-reviewed and avoid any auto-merge or release automation not expressly approved.
+- [ ] Audit permissions and scheduled workflows, especially the [automated code-proposal workflow](../.github/workflows/remetheonx-code-proposals.yml); keep its generated changes human-reviewed and avoid any auto-merge or release automation not expressly approved.
 - [ ] Distinguish deterministic/local proof checks, empirical experiments, external replication, novel mathematics, production suitability and deployment authorization in every public abstract or announcement.
 - [ ] Preserve negative and inconclusive findings and the documented scope of synthetic examples; no demonstration of general mathematical intelligence, general theorem proving or universal SAT hardness is established.
 - [ ] Decide how vulnerabilities, errata and later corrections will be reported, and whether a `SECURITY.md` with a real maintained contact is appropriate.

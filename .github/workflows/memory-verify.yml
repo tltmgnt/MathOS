@@ -6,7 +6,7 @@ on:
       - 'remetheon/verify/**'
       - 'mathos/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_*hall*.py'
-      - 'mathosx/autonomy.py'
+      - 'remetheonx/autonomy.py'
       - 'mathos/research/lean_first.py'
       - 'docs/research/LEAN_FIRST_CLAIMS.v1.json'
       - 'formal/SATSupport.lean'

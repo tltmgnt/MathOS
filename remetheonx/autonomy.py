@@ -1,4 +1,4 @@
-"""MathOS X: independently replayable finite GF(2) proof search and novelty triage.
+"""REMETHEON X: independently replayable finite GF(2) proof search and novelty triage.
 
 Proof search is complete ONLY for the explicitly bounded parity-equation fragment.
 Global mathematical originality is not algorithmically certified. Generated code
@@ -319,13 +319,13 @@ def render_generated(records: list[dict]) -> str:
     return (
         '"""GENERATED: independently checked finite XOR consequences only.\n'
         'Do not interpret these records as novel theorems or external validation.\n'
-        'Regenerate via python -m mathosx.autonomy --generate-code.\n'
+        'Regenerate via python -m remetheonx.autonomy --generate-code.\n'
         '"""\n'
         "from __future__ import annotations\n"
         "import json\n\n"
         "FINITE_XOR_PROOF_RECORDS = json.loads(" + repr(payload) + ")\n\n"
         "def recheck() -> bool:\n"
-        "    from mathosx.autonomy import recheck_records\n"
+        "    from remetheonx.autonomy import recheck_records\n"
         "    return recheck_records(FINITE_XOR_PROOF_RECORDS)\n"
     )
 
@@ -337,7 +337,7 @@ def run(programs_path: Path = PROGRAMS, known_path: Path = KNOWN) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="MathOS X bounded autonomous XOR proof search")
+    parser = argparse.ArgumentParser(description="REMETHEON X bounded autonomous XOR proof search")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--generate-code", action="store_true")
     parser.add_argument("--check-code", action="store_true")
