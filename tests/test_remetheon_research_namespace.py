@@ -372,6 +372,34 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(canonical.Exhausted, kernel.Exhausted)
             self.assertIs(canonical.checkpoint, outcome.checkpoint)
 
+    def test_external_satlib_canonical_identity(self):
+        names = ("pnp_external_satlib", "pnp_external_satlib_reference",
+                 "pnp_external_satlib_frontier")
+        engine, reference, frontier = [importlib.import_module("remetheon.research." + n)
+                                       for n in names]
+        for name, canonical in zip(names, (engine, reference, frontier)):
+            with self.subTest(name=name):
+                legacy = importlib.import_module("math" + "os.research." + name)
+                self.assertIs(legacy, canonical)
+                self.assertEqual(canonical.__package__, "remetheon.research")
+        self.assertIs(frontier.corpus, engine)
+        self.assertIs(frontier.refs, reference)
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertEqual(engine.MANIFEST, ROOT / ("math" + "os") / "research" /
+                         "pnp_external_satlib_manifest.json")
+        self.assertEqual(frontier.SCHEMA, "mathos-pnp-external-satlib-audit/2")
+        for name in ("pnp_coloring_external",
+                     "pnp_focused_sat_external",
+                     "pnp_indexed_rup_external",
+                     "pnp_domain_first_external",
+                     "pnp_bucket_cdcl_external",
+                     "pnp_color_domain_external"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.corpus, engine)
+            self.assertIs(consumer.refs, reference)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

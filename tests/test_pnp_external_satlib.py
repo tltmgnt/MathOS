@@ -1,8 +1,8 @@
 import json
 import unittest
-from mathos.research import pnp_external_satlib as c
-from mathos.research.pnp_external_satlib_frontier import ARMS,summary
-from mathos.research.pnp_structural_kernel import Budget,Exhausted
+from remetheon.research import pnp_external_satlib as c
+from remetheon.research.pnp_external_satlib_frontier import ARMS,summary
+from remetheon.research.pnp_structural_kernel import Budget,Exhausted
 
 
 def budget():
@@ -33,7 +33,7 @@ class ExternalTests(unittest.TestCase):
             c.verify_drup(2,f,p,Budget(seconds=5,max_steps=1))
 
     def test_independent_reference(self):
-        from mathos.research import pnp_external_satlib_reference as refs
+        from remetheon.research import pnp_external_satlib_reference as refs
         self.assertEqual(refs.exact_count(3,[[1,2],[-1]]),2)
         self.assertEqual(refs.exact_count(1,[[1],[-1]]),0)
         from itertools import product
@@ -54,6 +54,8 @@ class ExternalTests(unittest.TestCase):
             refs.parity_sum(6,f[:-1])
 
     def test_manifest(self):
+        self.assertEqual(c.blob_sha(c.MANIFEST.read_bytes()),
+                         "d17dd87203a41df8d67f2b4ee53307b9ce0f0240")
         m=c.manifest()
         rows=m["cases"]
         self.assertEqual(len(rows),32)
