@@ -1,10 +1,10 @@
-"""Automated tests for the MathOS reasoning core."""
+"""Automated tests for the Remetheon reasoning core."""
 
 import unittest
 from fractions import Fraction
 
-from mathos.core import MathOS
-from mathos.math_engine import MathEngine
+from remetheon.core import Remetheon
+from remetheon.math_engine import MathEngine
 
 
 class TestMathEngine(unittest.TestCase):
@@ -60,10 +60,10 @@ class MockAIEngine:
         }
 
 
-class TestMathOSCore(unittest.TestCase):
+class TestRemetheonCore(unittest.TestCase):
 
     def setUp(self):
-        self.system = MathOS(ai_engine=MockAIEngine())
+        self.system = Remetheon(ai_engine=MockAIEngine())
 
     def test_mathematics_integration(self):
         result = self.system.solve(

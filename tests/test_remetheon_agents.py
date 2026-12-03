@@ -1,16 +1,16 @@
-"""Tests for MathOS multi-agent coordination."""
+"""Tests for Remetheon multi-agent coordination."""
 
 import unittest
 
-from mathos.agents import (
+from remetheon.agents import (
     SolverAgent,
     CriticAgent,
     VerifierAgent,
-    MultiAgentMathOS,
+    MultiAgentRemetheon,
 )
 
 
-class TestMathOSAgents(unittest.TestCase):
+class TestRemetheonAgents(unittest.TestCase):
 
     def test_solver(self):
         result = SolverAgent().run("2x + 5 = 13")
@@ -48,7 +48,7 @@ class TestMathOSAgents(unittest.TestCase):
         self.assertEqual(report.status, "failed")
 
     def test_complete_workflow(self):
-        result = MultiAgentMathOS().solve(
+        result = MultiAgentRemetheon().solve(
             "4x + 1 = 2"
         )
 
@@ -63,7 +63,7 @@ class TestMathOSAgents(unittest.TestCase):
 
     def test_invalid_equation(self):
         with self.assertRaises(ValueError):
-            MultiAgentMathOS().solve("x^2 = 4")
+            MultiAgentRemetheon().solve("x^2 = 4")
 
 
 if __name__ == "__main__":

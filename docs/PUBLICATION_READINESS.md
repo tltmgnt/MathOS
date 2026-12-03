@@ -39,7 +39,7 @@ Do not invent a release date, tag, DOI, author, institutional affiliation, indep
 
 - [ ] Record the **exact** selected commit SHA and release scope. Do not equate a test on `main` with validation of a different release commit.
 - [ ] Run the offline CLI smoke check from the repository root, e.g. `python -m mathos.cli "2x + 5 = 13"`; independently verify the expected answer `4` and reported `verification_status` against the supported linear-equation scope.
-- [ ] Run the relevant Python test groups, for example `python -m unittest discover -s tests -p 'test_mathos_cli.py' -v` and the MathOS × tests when those modules are included. Review all workflow results relevant to the selected commit, not just one success.
+- [ ] Run the relevant Python test groups, for example `python -m unittest discover -s tests -p 'test_remetheon_cli.py' -v` and the MathOS × tests when those modules are included. Review all workflow results relevant to the selected commit, not just one success.
 - [ ] For SAT1, replay [the pinned Lean 4.14.0 CI workflow](../.github/workflows/proof-route-lean.yml), including the axiom audit. Generate the reviewer packet with `python -m mathos.research.paper_packet --verify-lean --output-dir artifacts/paper`; inspect its manifest, exact hashes and limited theorem statement.
 - [ ] For claims depending on the 22 language-model experiments, capture Python/package versions, exact downloaded **model revisions**, random seeds, commands, raw result artifacts and their checksums. The existing dependency ranges are **not a lockfile** and cannot replace these records.
 - [ ] Verify all referenced file links, sample commands and paths from a clean checkout of the selected commit. State platforms and Python versions actually tested.

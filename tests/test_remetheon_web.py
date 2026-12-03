@@ -1,16 +1,16 @@
-"""Automated tests for the MathOS web interface."""
+"""Automated tests for the Remetheon web interface."""
 
 import unittest
 from io import BytesIO
 from unittest.mock import patch
 
-from mathos.web import MathOSHandler, PAGE
+from remetheon.web import RemetheonHandler, PAGE
 
 
-class TestMathOSWeb(unittest.TestCase):
+class TestRemetheonWeb(unittest.TestCase):
 
     def test_page_has_title(self):
-        self.assertIn("<title>MathOS</title>", PAGE)
+        self.assertIn("<title>REMETHEON AI</title>", PAGE)
 
     def test_page_has_equation_input(self):
         self.assertIn('name="problem"', PAGE)
@@ -31,9 +31,9 @@ class TestMathOSWeb(unittest.TestCase):
         self.assertIn("font-family:", rendered)
 
     def test_mathematical_engine_integration(self):
-        from mathos.core import MathOS
+        from remetheon.core import Remetheon
 
-        result = MathOS().solve(
+        result = Remetheon().solve(
             "2x + 5 = 13",
             domain="mathematics",
         )
@@ -45,10 +45,10 @@ class TestMathOSWeb(unittest.TestCase):
         )
 
     def test_invalid_equation_rejected(self):
-        from mathos.core import MathOS
+        from remetheon.core import Remetheon
 
         with self.assertRaises(ValueError):
-            MathOS().solve(
+            Remetheon().solve(
                 "x^2 = 4",
                 domain="mathematics",
             )

@@ -1,4 +1,4 @@
-# MATHOS_MASTER_ROADMAP
+# REMETHEON AI master roadmap
 
 Baseline: 2026-11-29 (America/Los_Angeles). Source commit [c1bac82b311f](https://github.com/tltmgnt/MathOS/commit/c1bac82b311f9e082771335f0ef4ebaa11fe44d3). This is a release coordination ledger, not a mathematical certification or product rating. Update on each integration PR with exact source and target SHA, independent evidence and CI links. No open conjecture is promoted.
 
@@ -10,7 +10,7 @@ Baseline: 2026-11-29 (America/Los_Angeles). Source commit [c1bac82b311f](https:/
 - #510, #512, #514 remain draft research branches with stacked bases. Preserve bounded finite-model/conditional scope and histories; review prerequisite ancestry, exact-head jobs and independent assurance before selecting a main integration. Do not infer continuum results from finite gauge certificates.
 - Monetization Ω #515 and #516 included in inspected main. #517–519 merged into stacked feature targets, not ancestral to this main; #520 is the draft integrated candidate (801c811c3d25), 12 reported successful runs, no submitted reviews returned. Its 13-file additive diff is a review candidate, not authorization to activate funding or merge. Check current main drift, synthetic replay, financial privacy, recipient eligibility and operator approval.
 - #515 required sponsor onboarding verification before merge; no proof of that prerequisite was obtained in this audit. Verify actual profile/payee eligibility separately. No revenue or measured savings established.
-- Existing product architecture and legacy imports remain authoritative: MathOS, MathOSX, TECT-X; REMETHEON public-facing. No mass renames or deletion of experimental history.
+- Historical baseline architecture is retained in Git history. The active product namespace is migrating to REMETHEON AI; TECT-X remains the research verification toolkit. Historical evidence and protocol identifiers are preserved.
 
 ## 2. Existing ten acceptance gates (source of truth)
 

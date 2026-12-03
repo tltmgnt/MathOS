@@ -79,6 +79,8 @@ Remetheon TGA and Remetheon Kernel are scoped research prototypes. Remetheon Chr
 
 Run the review commands in the [workspace guide](docs/WORKSPACE_NATIVE_REVIEW.md) and [ATGA-R guide](docs/ATGA_REPAIR.md). Inspect actual CI outcomes, exact subject identities and limitations rather than inferring passing tests from planned test counts.
 
+The [master roadmap](REMETHEON_MASTER_ROADMAP.md) and [research frontier](REMETHEON_RESEARCH_FRONTIER.md) retain the historical review context. The mathematical memory package now lives in `remetheon.memory`.
+
 The canonical core API is `remetheon.core.Remetheon`, with the offline CLI available as `python -m remetheon.cli "2x+5=13"`. Transitional imports remain for research consumers until their coordinated migration is verified.
 
 The canonical repository is [tltmgnt/REMETHEON-AI](https://github.com/tltmgnt/REMETHEON-AI). Public branding uses REMETHEON AI. Technical namespace migration is incomplete; existing import paths and historical evidence must remain accurately documented until their coordinated migration passes review.

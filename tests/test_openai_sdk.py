@@ -7,7 +7,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from mathos.ai_engine import AIEngine
+from remetheon.ai_engine import AIEngine
 
 
 class OpenAISDKTests(unittest.TestCase):

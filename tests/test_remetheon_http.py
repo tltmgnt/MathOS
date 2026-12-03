@@ -1,4 +1,4 @@
-"""HTTP integration tests for the MathOS web interface."""
+"""HTTP integration tests for the Remetheon web interface."""
 import html
 import http.client
 import threading
@@ -6,16 +6,16 @@ import unittest
 from http.server import HTTPServer
 from urllib.parse import urlencode
 
-from mathos.web import MathOSHandler
+from remetheon.web import RemetheonHandler
 
 
-class TestMathOSHTTP(unittest.TestCase):
+class TestRemetheonHTTP(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
         cls.server = HTTPServer(
             ("127.0.0.1", 0),
-            MathOSHandler,
+            RemetheonHandler,
         )
 
         cls.thread = threading.Thread(
@@ -58,7 +58,7 @@ class TestMathOSHTTP(unittest.TestCase):
         status, page = self.request("GET")
 
         self.assertEqual(status, 200)
-        self.assertIn("<title>MathOS</title>", page)
+        self.assertIn("<title>REMETHEON AI</title>", page)
         self.assertIn("Solve & Verify", page)
 
     def test_equation_solution(self):
