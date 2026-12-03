@@ -6,6 +6,9 @@ on:
       - 'mathos/workspace.py'
       - 'mathos/workspace_ocr.py'
       - 'mathos/workspace_tutor.py'
+      - 'mathos/workspace_verify.py'
+      - 'tests/test_workspace_verify.py'
+      - 'tests/test_workspace_proof.cjs'
       - 'tests/test_workspace_tutor.py'
       - 'tests/test_workspace_ocr.py'
       - 'tools/brand_migration.py'
@@ -28,6 +31,9 @@ on:
       - 'mathos/workspace.py'
       - 'mathos/workspace_ocr.py'
       - 'mathos/workspace_tutor.py'
+      - 'mathos/workspace_verify.py'
+      - 'tests/test_workspace_verify.py'
+      - 'tests/test_workspace_proof.cjs'
       - 'tests/test_workspace_tutor.py'
       - 'tests/test_workspace_ocr.py'
       - 'tools/brand_migration.py'
@@ -70,6 +76,7 @@ jobs:
           node --check mathos/workspace_assets/canvas.js
           node --check mathos/workspace_assets/voice.js
           node --check mathos/workspace_assets/tutor.js
+          node --check mathos/workspace_assets/verify.js
       - name: Structured notation parser and renderer tests
         run: node --test tests/test_workspace_notation.cjs
       - name: Scratchpad model and region checks
@@ -78,6 +85,10 @@ jobs:
         run: node --test tests/test_workspace_voice.cjs
       - name: Contextual tutor exact arithmetic tests
         run: python -m unittest discover -s tests -p test_workspace_tutor.py -v
+      - name: Exact proof-chain verification tests
+        run: python -m unittest discover -s tests -p test_workspace_verify.py -v
+      - name: Proof editor syntax tests
+        run: node --test tests/test_workspace_proof.cjs
       - name: Local OCR dependency and contract tests
         run: |
           python -m pip install 'Pillow==12.0.0'
