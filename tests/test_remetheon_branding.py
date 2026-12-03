@@ -6,6 +6,8 @@ to delivered features or undermine the existing TECT-X proof status.
 from __future__ import annotations
 
 import json
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import unittest
 
@@ -31,7 +33,8 @@ class RemetheonBrandConsistencyTests(unittest.TestCase):
                          "Every insight remembered. Every proof advanced.")
 
     def test_readme_uses_canonical_public_identity(self):
-        self.assertTrue(self.readme.startswith("# REMETHEON AI\n"))
+        self.assertTrue(self.readme.startswith("# [![REMETHEON AI"))
+        self.assertIn("](docs/brand/readme-hero.svg)](#development-status)", self.readme)
         self.assertNotIn("math" + "os", self.readme.casefold())
         for name in ("REMETHEON AI", "TECT-X", "docs/brand/REMETHEON.md",
                      "docs/brand/remetheon.brand.json"):
@@ -41,6 +44,29 @@ class RemetheonBrandConsistencyTests(unittest.TestCase):
         self.assertTrue((ROOT / "RESEARCH_CATALOG.md").is_file())
         self.assertIn("## Millennium Ω research assurance", self.readme)
         self.assertIn("## TECT-X: source-scoped thematic research assurance", self.readme)
+
+    def test_readme_hero_and_relative_links(self):
+        hero = ROOT / "docs/brand/readme-hero.svg"
+        node = ET.parse(hero).getroot()
+        self.assertEqual(node.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertEqual(node.attrib["viewBox"], "0 0 960 872")
+        text = " ".join(node.itertext())
+        for label in (
+            self.manifest["display_name"], self.manifest["descriptor"],
+            self.manifest["tagline"], "Mathematical intelligence",
+            "Exact verification", "Topological gap analysis", "Adaptive learning",
+            "Research discovery", "Evidence replay",
+            "Zero former-name occurrences in README",
+            "All internal README file links checked", "View updated README",
+        ):
+            self.assertIn(label, text)
+        self.assertNotIn("math" + "os", text.casefold())
+        for element in node.iter():
+            self.assertNotIn(element.tag.rsplit("}", 1)[-1], ("script", "foreignObject", "image", "use"))
+            self.assertFalse(any(k.rsplit("}", 1)[-1].startswith("on") for k in element.attrib))
+        for target in re.findall(r"\]\(([^)\s]+)\)", self.readme):
+            if not target.startswith(("#", "https://", "http://")):
+                self.assertTrue((ROOT / target.split("#", 1)[0]).is_file(), target)
 
     def test_five_unique_public_product_families(self):
         families = self.manifest["product_family"]
