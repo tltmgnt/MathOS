@@ -89,6 +89,16 @@ class WorkspaceTests(unittest.TestCase):
         for item in (b"innerHTML", b"localStorage", b"sessionStorage", b"document.cookie"):
             self.assertNotIn(item, script)
 
+    def test_notation_asset_and_scope(self):
+        status, headers, script = self.request("GET", "/notation.js")
+        self.assertEqual(status, 200)
+        self.assertIn("javascript", headers["Content-Type"])
+        self.assertEqual(headers["Cache-Control"], "no-store")
+        self.assertIn(b"createElementNS", script)
+        self.assertIn(b"Math/MathML", script)
+        self.assertEqual(self.solve("x=1/2")[0], 400)
+        self.assertEqual(self.solve("sqrt(x)=2")[0], 400)
+
     def test_no_shared_result_state(self):
         first = self.solve("x = 41")
         second = self.solve("x = 7")
