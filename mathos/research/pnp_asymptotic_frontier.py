@@ -8,7 +8,7 @@ from remetheon.research.pnp_certificate_routes import ROUTES, propose as old_pro
 from .pnp_structural_kernel import Budget, Exhausted, normalize, brute
 from .pnp_outcome_engine import checkpoint
 from remetheon.research.pnp_outcome_registry import decompose
-from .pnp_triple_parity import signed_family, propose, verify
+from remetheon.research.pnp_triple_parity import signed_family, propose, verify
 
 THEOREM_SCOPE = {
     "T01": {"claim": "Every finite conjunction of supported signed triple blocks is pointwise equivalent to its pair parity constraints.",

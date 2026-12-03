@@ -271,6 +271,20 @@ class ResearchNamespaceTests(unittest.TestCase):
         for name in ("normalize", "truth", "brute"):
             self.assertIs(getattr(canonical, name), getattr(kernel, name))
 
+    def test_triple_parity_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_triple_parity")
+        legacy = importlib.import_module("math" + "os.research.pnp_triple_parity")
+        self.assertIs(legacy, canonical)
+        for name in ("propose", "verify", "block", "signed_family", "BITS"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        router = importlib.import_module("remetheon.research.pnp_certificate_routes")
+        self.assertIs(canonical.normalize, kernel.normalize)
+        self.assertIs(canonical.truth, kernel.truth)
+        self.assertIs(canonical.propose_route, router.propose)
+        self.assertIs(canonical.verify_route, router.verify)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

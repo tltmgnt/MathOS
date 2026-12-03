@@ -5,12 +5,38 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mathos.research.pnp_structural_kernel import Budget, brute, truth
-from mathos.research.pnp_triple_parity import block, propose, verify, signed_family
+from remetheon.research.pnp_structural_kernel import Budget, brute, truth
+from remetheon.research.pnp_triple_parity import block, propose, verify, signed_family
 from mathos.research.pnp_asymptotic_frontier import run, probe
 
 
 class TestTripleParity(unittest.TestCase):
+    def test_historical_certificate_contract(self):
+        # A literal six-clause fixture: only 000 and 111 satisfy it.
+        f = [(1, 2, -3), (1, -2, 3), (1, -2, -3),
+             (-1, 2, 3), (-1, 2, -3), (-1, -2, 3)]
+        artifact = {
+            "schema": "mathos-pnp-triple-parity/1",
+            "normalized_n": 3, "new_to_old": [1, 2, 3],
+            "blocks": [{"variables": [1, 2, 3], "parities": [False, False]}],
+            "binary_clauses": [[-3, 1], [-2, 1], [-1, 2], [-1, 3]],
+            "decision_certificate": {
+                "route": "two_sat", "kind": "sat_witness",
+                "assignment": [True, True, True], "n": 0, "clauses": [],
+            },
+            "n": 0, "clauses": [],
+        }
+        self.assertTrue(verify(3, f, artifact, Budget()))
+        generated = json.loads(json.dumps(propose(3, f, Budget())))
+        for key in ("schema", "normalized_n", "new_to_old", "blocks",
+                    "binary_clauses", "n", "clauses"):
+            self.assertEqual(generated[key], artifact[key])
+        self.assertTrue(verify(3, f, generated, Budget()))
+        with self.assertRaises(ValueError):
+            verify(3, f, {**artifact, "schema": "invalid"}, Budget())
+        with self.assertRaises(ValueError):
+            verify(3, f, {**artifact, "new_to_old": [3, 2, 1]}, Budget())
+
     def test_all_local_blocks_and_assignments(self):
         for bits in itertools.product((False, True), repeat=3):
             f = block((1,2,3), bits)

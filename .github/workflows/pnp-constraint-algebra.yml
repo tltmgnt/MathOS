@@ -2,6 +2,7 @@ name: PNP generalized constraint algebra
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_triple_parity.py'
       - 'remetheon/research/pnp_certificate_routes.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_constraint_algebra.py'
@@ -9,6 +10,7 @@ on:
       - '.github/workflows/pnp-constraint-algebra.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_triple_parity.py'
       - 'remetheon/research/pnp_certificate_routes.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_constraint_algebra.py'
