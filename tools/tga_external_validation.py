@@ -16,6 +16,13 @@ ROOT=agent.ROOT
 MANIFEST=ROOT/"evidence/research/tga-external-validation.json"
 REVISION="fc0e735aff48989326f256121b5ed6fc585858c3"
 GROUPS=("aim_sat","aim_unsat","flat","dubois")
+# Pinned malformed source discovered in the first validation run. Do not
+# repair it, replace it, silently normalize missing terminators, or credit it.
+KNOWN_REJECTED={
+    "testdata/satlib/unsat-dimacs-dubois/dubois100.cnf":
+        ("8daf3b32dcb4ab1655723080b59c7d438cffa813",
+         "missing header, clause terminator or clause count mismatch")
+}
 DIRS={"aim_sat":"file-dimacs-aim","aim_unsat":"file-dimacs-aim",
       "flat":"sat-flat125-301","dubois":"unsat-dimacs-dubois"}
 
@@ -76,8 +83,35 @@ def load_cases(corpus):
             "frozen selection mismatch")
     for row in chosen:
         raw=external.read_case(corpus,row)
+        yield row,decode_case(row,raw)
+
+
+def decode_case(row,raw):
+    require(len(raw)==row["size"] and external.blob_sha(raw)==row["blob"],
+            "pinned source byte mismatch")
+    digest=hashlib.sha256(raw).hexdigest()
+    try:
         n,cnf=external.parse_dimacs(raw)
-        yield row,n,[list(dict.fromkeys(clause)) for clause in cnf],hashlib.sha256(raw).hexdigest()
+    except ValueError as exc:
+        # Only the reviewed exact byte identity and exact strict-parser
+        # diagnostic may be retained as a known rejected input.
+        require(KNOWN_REJECTED.get(row["path"])==(row["blob"],str(exc)),
+                "unexpected strict DIMACS rejection: "+row["path"]+": "+str(exc))
+        return {"status":"INPUT_REJECTED","reason":str(exc),"source_sha256":digest}
+    require(row["path"] not in KNOWN_REJECTED,"known rejected input unexpectedly parsed")
+    return {"status":"READY","n":n,
+            "clauses":[list(dict.fromkeys(clause)) for clause in cnf],
+            "source_sha256":digest}
+
+
+def rejected_record(row,decoded):
+    require(decoded["status"]=="INPUT_REJECTED" and
+            KNOWN_REJECTED.get(row["path"])==(row["blob"],decoded["reason"]),
+            "unexpected rejected input")
+    return {"case":row["path"],"group":row["group"],"expected":row["expected"].upper(),
+            "source_blob":row["blob"],"source_sha256":decoded["source_sha256"],
+            "source_revision":REVISION,"input_status":"INPUT_REJECTED",
+            "input_reason":decoded["reason"],"solver_executed":False}
 
 
 def evaluate(row,n,cnf,raw_digest):
@@ -92,6 +126,7 @@ def evaluate(row,n,cnf,raw_digest):
                 "verified result disagrees with label: "+row["path"])
     return {"case":row["path"],"group":row["group"],"expected":reference,
             "source_blob":row["blob"],"source_sha256":raw_digest,"source_revision":REVISION,
+            "input_status":"READY","solver_executed":True,
             "n":n,"clauses":cnf,"cnf_sha256":c.digest(cnf),
             "candidate":original,"glucose4":glucose,"portfolio":portfolio,
             "portfolio_elapsed_ns":elapsed}
@@ -100,8 +135,12 @@ def evaluate(row,n,cnf,raw_digest):
 def summarize(rows):
     out={}
     for group in GROUPS:
-        selected=[r for r in rows if r["group"]==group]
-        out[group]={"cases":len(selected),
+        all_rows=[r for r in rows if r["group"]==group]
+        selected=[r for r in all_rows if r["input_status"]=="READY"]
+        require(all(r["input_status"]=="INPUT_REJECTED" for r in all_rows if r not in selected),
+                "invalid input status")
+        out[group]={"cases":len(all_rows),"evaluable":len(selected),
+            "input_rejected":len(all_rows)-len(selected),
             "candidate_verified":sum(r["candidate"]["verified"] for r in selected),
             "glucose4_verified":sum(r["glucose4"]["verified"] for r in selected),
             "portfolio_verified":sum(r["portfolio"]["final"]["verified"] for r in selected),
@@ -126,15 +165,24 @@ def run(corpus,output):
         fixtures=list(load_cases(corpus))
         require(len(fixtures)==32,"validation case count")
         with (output/"cases.jsonl").open("w",encoding="utf-8") as stream:
-            for fixture in fixtures:
-                row=evaluate(*fixture)
+            for source,decoded in fixtures:
+                if decoded["status"]=="INPUT_REJECTED":
+                    row=rejected_record(source,decoded)
+                else:
+                    require(decoded["status"]=="READY","invalid decode status")
+                    row=evaluate(source,decoded["n"],decoded["clauses"],decoded["source_sha256"])
                 rows.append(row)
                 stream.write(json.dumps(row,sort_keys=True,allow_nan=False)+"\n")
                 stream.flush()
+        rejected=[r for r in rows if r["input_status"]=="INPUT_REJECTED"]
+        require(len(rows)==32 and len(rejected)==1 and
+                {r["case"] for r in rejected}==set(KNOWN_REJECTED),
+                "frozen rejection inventory changed")
         require(agent.subject()==current,"source changed")
         summary={"schema":"remetheon.tga.external-validation-results/1","subject":current,
             "manifest_sha256":hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
-            "source_revision":REVISION,"case_count":len(rows),"groups":summarize(rows),
+            "source_revision":REVISION,"case_count":len(rows),"evaluable_cases":len(rows)-len(rejected),
+            "input_rejected":len(rejected),"rejected_inputs":rejected,"groups":summarize(rows),
             "candidate_limits":vars(b.CANDIDATE_LIMITS),"first_stage_limits":vars(p.FIRST_LIMITS),
             "fallback_conflict_limit":b.GLUCOSE_CONFLICT_LIMIT,"fallback_proof_limits":b.PROOF_LIMITS,
             "scope":"disjoint files in reused external CNF corpus, selected before execution",

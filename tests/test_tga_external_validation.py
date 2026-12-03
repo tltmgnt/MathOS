@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 from tools import tga_external_validation as v
 
 
@@ -23,6 +24,29 @@ class ExternalValidationTests(unittest.TestCase):
         self.assertEqual({r["size"] for r in chosen},set(range(1,9)))
         with self.assertRaisesRegex(ValueError,"insufficient"):
             v.select(rows[:8],old)
+
+    def test_known_malformed_input_retained_without_solver_credit(self):
+        raw=b"p cnf 2 2\n1 0\n-1 2\n"
+        source={"group":"dubois","path":"fixture.cnf","expected":"unsat",
+                "blob":v.external.blob_sha(raw),"size":len(raw)}
+        reason="missing header, clause terminator or clause count mismatch"
+        with self.assertRaisesRegex(ValueError,"unexpected strict DIMACS rejection"):
+            v.decode_case(source,raw)
+        with patch.dict(v.KNOWN_REJECTED,{source["path"]:(source["blob"],reason)},clear=True):
+            decoded=v.decode_case(source,raw)
+            self.assertEqual(decoded["status"],"INPUT_REJECTED")
+            with patch.object(v.b,"candidate",side_effect=AssertionError("no solver")), \
+                 patch.object(v.b,"comparator",side_effect=AssertionError("no solver")), \
+                 patch.object(v.p,"portfolio",side_effect=AssertionError("no solver")):
+                row=v.rejected_record(source,decoded)
+            self.assertFalse(row["solver_executed"])
+            self.assertNotIn("candidate",row)
+            summary=v.summarize([row])["dubois"]
+            self.assertEqual((summary["cases"],summary["evaluable"],summary["input_rejected"]),(1,0,1))
+            self.assertEqual(summary["portfolio_verified"],0)
+            self.assertEqual(summary["portfolio_unknown"],0)
+            with self.assertRaisesRegex(ValueError,"pinned source byte mismatch"):
+                v.decode_case(source,raw+b"0")
 
     def test_real_certificate_paths(self):
         for group,cnf in (("aim_sat",[[1]]),("aim_unsat",[[1],[-1]])):
