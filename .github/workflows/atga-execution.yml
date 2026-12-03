@@ -1,0 +1,90 @@
+name: ATGA-R candidate execution
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mathos/research/atga_execute.py'
+      - 'mathos/research/atga_feature_execute.py'
+      - 'mathos/research/atga_model_candidates.py'
+      - 'mathos/research/atga_feature_cycle.py'
+      - 'tests/test_atga_feature_cycle.py'
+      - 'tests/test_atga_model_candidates.py'
+      - 'mathos/research/atga_synthesis.py'
+      - 'mathos/research/feature_templates/**'
+      - 'tests/test_atga_feature_execute.py'
+      - 'mathos/web.py'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/math_engine.py'
+      - 'mathos/research/atga_cycle.py'
+      - 'mathos/research/atga_acceptance.py'
+      - 'tests/test_atga_cycle.py'
+      - 'mathos/research/atga_repair.py'
+      - 'mathos/research/interface_gaps.py'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_atga_execute.py'
+      - '.github/workflows/atga-execution.yml'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline executor tests
+        run: python -m unittest discover -s tests -p test_atga_execute.py -v
+      - name: Offline cycle tests
+        run: python -m unittest discover -s tests -p test_atga_cycle.py -v
+      - name: Offline feature execution tests
+        run: python -m unittest discover -s tests -p test_atga_feature_execute.py -v
+      - name: Offline model candidate tests
+        run: python -m unittest discover -s tests -p test_atga_model_candidates.py -v
+      - name: Offline feature transition tests
+        run: python -m unittest discover -s tests -p test_atga_feature_cycle.py -v
+  sandbox-fixture:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tltmgnt/TopoRepair-Universal
+          ref: 65d04ec12495374a79572614496fec4020a3a27e
+          path: reviewed-tru
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          dpkg-query -W bubblewrap
+      - name: Real isolation fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_execute.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
+
+      - name: Real recursive fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_cycle.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
+
+      - name: Real multi-file workspace fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_feature_execute.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
+
+      - name: Real isolated model candidate comparison
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_model_candidates.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
+
+      - name: Real feature-to-replan fixture
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_atga_feature_cycle.py -v
+        env:
+          ATGA_EXECUTION_TRU_CHECKOUT: reviewed-tru
