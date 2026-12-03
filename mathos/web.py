@@ -1,5 +1,5 @@
 """
-MathOS — Local Web Interface.
+REMETHEON AI — Local Web Interface.
 
 Provides a browser interface for solving supported
 linear equations without paid AI services.
@@ -318,7 +318,7 @@ def main():
         MathOSHandler,
     )
 
-    print(f"MathOS running on {host}:{port}")
+    print(f"REMETHEON AI running on {host}:{port}")
     server.serve_forever()
 
 
