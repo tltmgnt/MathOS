@@ -87,7 +87,25 @@ def git(root, *args):
                           capture_output=True, timeout=60).stdout
 
 
+# Frozen SATLIB datasets and independent acceptance entry points must retain
+# their original paths and bytes. A rename candidate is not a proof migration.
+FROZEN_PNP_PATHS = frozenset({
+    OLD + "/research/pnp_bucket_cdcl_heldout.json",
+    OLD + "/research/pnp_color_domain_heldout.json",
+    OLD + "/research/pnp_coloring_heldout.json",
+    OLD + "/research/pnp_domain_first_heldout.json",
+    OLD + "/research/pnp_external_satlib_manifest.json",
+    OLD + "/research/pnp_focused_sat_heldout.json",
+    OLD + "/research/pnp_indexed_rup_heldout.json",
+    OLD + "/research/pnp_v18_frozen_external_manifest.json",
+    ".github/workflows/pnp-v18-frozen-external.yml",
+    "tests/independent_pnp_v18_frozen_frontier.py",
+})
+
+
 def protected(path, text):
+    if path in FROZEN_PNP_PATHS:
+        return "frozen-pnp-evidence-contract"
     name = Path(path).name.lower()
     if name.startswith(("license", "notice", "copyright")):
         return "legal-notice"

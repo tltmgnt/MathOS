@@ -63,6 +63,19 @@ class ExternalTests(unittest.TestCase):
         self.assertEqual(len({r["blob"] for r in rows}),32)
         self.assertEqual(sum(r["expected"]=="sat" for r in rows),16)
 
+    def test_heldout_manifests_use_retained_data_directory(self):
+        import importlib
+        previous = c.manifest()["cases"]
+        for name in ("coloring", "indexed_rup", "bucket_cdcl", "color_domain", "domain_first", "focused_sat"):
+            with self.subTest(name=name):
+                module = importlib.import_module("remetheon.research.pnp_" + name + "_external")
+                path = c.MANIFEST.with_name("pnp_" + name + "_heldout.json")
+                extra = json.loads(path.read_text(encoding="utf-8"))
+                current = module.manifest()["cases"]
+                self.assertEqual(current, previous + extra)
+                self.assertEqual(len({r["blob"] for r in current}), len(current))
+                previous = current
+
     def test_real_glucose(self):
         for f in ([[1,2]],[[1,2],[1,-2],[-1,2],[-1,-2]],[[1],[-1]]):
             r=c.glucose(2,f)

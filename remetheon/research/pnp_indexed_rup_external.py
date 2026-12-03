@@ -34,7 +34,7 @@ MAX_REPORT_BYTES=128_000_000
 
 def manifest():
     m=old_manifest()
-    extra=json.loads(Path(corpus.__file__).with_name("pnp_indexed_rup_heldout.json").read_text(encoding="utf-8"))
+    extra=json.loads(corpus.MANIFEST.with_name("pnp_indexed_rup_heldout.json").read_text(encoding="utf-8"))
     return dict(m,cases=m["cases"]+extra,indexed_selection="next eight uuf50 blob IDs after original eight")
 
 

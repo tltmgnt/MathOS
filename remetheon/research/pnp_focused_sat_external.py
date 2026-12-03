@@ -37,7 +37,7 @@ MAX_REPORT_BYTES=128_000_000
 
 def manifest():
     m=old_manifest()
-    extra=json.loads(Path(corpus.__file__).with_name("pnp_focused_sat_heldout.json").read_text(encoding="utf-8"))
+    extra=json.loads(corpus.MANIFEST.with_name("pnp_focused_sat_heldout.json").read_text(encoding="utf-8"))
     return dict(m,cases=m["cases"]+extra,focused_selection="three remaining AIM200 density 3.4 SAT, first other unused AIM200 SAT and first four unused AIM200 UNSAT by blob ID")
 
 

@@ -152,6 +152,21 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Destination collision"):
             bm.plan(self.root)
 
+    def test_frozen_pnp_evidence_contracts_retained(self):
+        self.assertEqual(len(bm.FROZEN_PNP_PATHS), 10)
+        content = bm.OLD + ".research historical contract\n"
+        for path in bm.FROZEN_PNP_PATHS:
+            self.write(path, content)
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(changes, {})
+        self.assertEqual({row["path"] for row in packet["body"]["manual_review"]
+                          if row["reason"] == "frozen-pnp-evidence-contract"},
+                         bm.FROZEN_PNP_PATHS)
+        for path in bm.FROZEN_PNP_PATHS:
+            self.assertEqual((self.root / path).read_text(), content)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
     def test_dirty_source_rejected(self):
         self.write("README.md", "original")
         self.commit()
