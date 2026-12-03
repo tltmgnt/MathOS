@@ -1,7 +1,9 @@
-"""Local stateless MathOS workspace; no account, storage or external requests."""
+"""Local stateless REMETHEON AI workspace; no account, storage or external requests."""
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+
+from mathos.workspace_ocr import MAX_IMAGE, recognize
 
 MAX_BODY = 4096
 ASSETS = Path(__file__).with_name("workspace_assets")
@@ -48,7 +50,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             return
         assets = {"/": ("index.html", "text/html; charset=utf-8"),
                   "/workspace.js": ("workspace.js", "text/javascript; charset=utf-8"),
-                  "/notation.js": ("notation.js", "text/javascript; charset=utf-8")}
+                  "/notation.js": ("notation.js", "text/javascript; charset=utf-8"),
+                  "/capture.js": ("capture.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self.json_response(404, {"error": "Not found"})
             return
@@ -60,30 +63,35 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 ["http://127.0.0.1:" + str(self.server.server_port)]):
             self.json_response(403, {"error": "Same-origin request required"})
             return
-        if self.path != "/api/solve":
+        if self.path not in ("/api/solve", "/api/ocr"):
             self.json_response(404, {"error": "Not found"})
             return
-        if self.headers.get_all("Content-Type", []) != ["application/json"]:
-            self.json_response(415, {"error": "JSON required"})
+        ocr = self.path == "/api/ocr"
+        types = self.headers.get_all("Content-Type", [])
+        if len(types) != 1 or types[0] not in (("image/png", "image/jpeg") if ocr else ("application/json",)):
+            self.json_response(415, {"error": "Unsupported content type"})
             return
         lengths = self.headers.get_all("Content-Length", [])
-        if self.headers.get("Transfer-Encoding") or len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit() or len(lengths[0]) > 6:
+        if self.headers.get("Transfer-Encoding") or len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit() or len(lengths[0]) > 7:
             self.json_response(400, {"error": "Invalid request length"})
             return
         size = int(lengths[0])
-        if not 1 <= size <= MAX_BODY:
+        if not 1 <= size <= (MAX_IMAGE if ocr else MAX_BODY):
             self.json_response(413, {"error": "Request too large"})
             return
         try:
             raw = self.rfile.read(size)
             if len(raw) != size:
                 raise ValueError("Incomplete request")
+            if ocr:
+                self.json_response(200, recognize(raw, types[0]))
+                return
             data = json.loads(raw.decode("utf-8"))
             self.json_response(200, solve_problem(data))
         except (ValueError, TypeError, KeyError, OverflowError):
-            self.json_response(400, {"error": "Unsupported or invalid problem"})
+            self.json_response(400, {"error": "Unsupported or invalid input"})
         except (OSError, RuntimeError):
-            self.json_response(503, {"error": "Local solver unavailable"})
+            self.json_response(503, {"error": "Local processing unavailable"})
 
 
 class LocalServer(HTTPServer):
