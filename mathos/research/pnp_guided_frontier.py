@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 from .pnp_evidence_benchmark import digest
-from .pnp_semantic_frontier import audit as audit_v18, lift
-from .pnp_semantic_implication import transfer, verify_transfer
+from remetheon.research.pnp_semantic_frontier import audit as audit_v18, lift
+from remetheon.research.pnp_semantic_implication import transfer, verify_transfer
 from remetheon.research.pnp_knowledge_frontier import ref, strengthening_control
 from remetheon.research.pnp_knowledge_library import build
 from .pnp_guided_inference import investigate, verify_investigation

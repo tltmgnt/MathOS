@@ -4,8 +4,8 @@ import json
 import random
 import unittest
 
-from mathos.research.pnp_semantic_implication import closure,replay_closure,transfer,verify_transfer
-from mathos.research.pnp_semantic_frontier import control,run,audit
+from remetheon.research.pnp_semantic_implication import closure,replay_closure,transfer,verify_transfer
+from remetheon.research.pnp_semantic_frontier import control,run,audit
 from remetheon.research.pnp_knowledge_library import budget
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate

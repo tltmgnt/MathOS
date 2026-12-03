@@ -9,7 +9,7 @@ from .pnp_structural_kernel import validate,Exhausted
 from remetheon.research.pnp_proof_library import clause,verify_certificate
 from .pnp_implication_paths import propose as paths,verify_paths
 from .pnp_composite_paths import propose as composite,verify_recipe as verify_tail
-from .pnp_semantic_implication import closure,replay_closure
+from remetheon.research.pnp_semantic_implication import closure,replay_closure
 
 GUARD_CAP=64
 SCHEMA="mathos-pnp-guarded-paths/1"

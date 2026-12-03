@@ -2,6 +2,8 @@ name: PNP guided multi-wave inference
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_semantic_implication.py'
+      - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_analogy.py'
       - 'remetheon/research/pnp_analogy_frontier.py'
       - 'remetheon/research/pnp_knowledge_library.py'
@@ -14,6 +16,8 @@ on:
       - '.github/workflows/pnp-guided-inference.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_semantic_implication.py'
+      - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_analogy.py'
       - 'remetheon/research/pnp_analogy_frontier.py'
       - 'remetheon/research/pnp_knowledge_library.py'
@@ -49,7 +53,7 @@ jobs:
           python -m remetheon.research.pnp_abstraction_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --checkpoint abstraction.json > /dev/null
           python -m remetheon.research.pnp_knowledge_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --checkpoint knowledge.json > /dev/null
           python -m remetheon.research.pnp_analogy_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --checkpoint analogy.json > /dev/null
-          python -m mathos.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --checkpoint semantic.json > /dev/null
+          python -m remetheon.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --checkpoint semantic.json > /dev/null
           python -m mathos.research.pnp_guided_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --semantic semantic.json --checkpoint report.json > /dev/null
           python -m mathos.research.pnp_guided_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --semantic semantic.json --audit report.json > audit.json
           python -c "import json; r=json.load(open('report.json')); print(json.dumps(r['summary'],indent=2)); assert r['completion']=='completed' and r['summary']['cases']==24 and len(r['controls'])==2"

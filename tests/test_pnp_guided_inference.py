@@ -14,7 +14,7 @@ from remetheon.research.pnp_failure_synthesis import run as failures
 from remetheon.research.pnp_abstraction_frontier import run as abstraction
 from remetheon.research.pnp_knowledge_frontier import run as knowledge
 from remetheon.research.pnp_analogy_frontier import run as analogy
-from mathos.research.pnp_semantic_frontier import run as semantic
+from remetheon.research.pnp_semantic_frontier import run as semantic
 
 
 class TestGuidedInference(unittest.TestCase):

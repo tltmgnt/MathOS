@@ -5,7 +5,7 @@ premises. Subsumption removes redundant clauses from the retrieval view,
 not from the original proof provenance. No completeness claim is made.
 """
 from collections import defaultdict
-from .pnp_semantic_implication import _base
+from remetheon.research.pnp_semantic_implication import _base
 from .pnp_structural_kernel import Exhausted
 from .pnp_unified_portfolio import fingerprint
 from remetheon.research.pnp_knowledge_library import budget

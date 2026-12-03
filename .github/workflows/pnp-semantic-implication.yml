@@ -2,6 +2,8 @@ name: PNP semantic implication transfer
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_semantic_implication.py'
+      - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_analogy.py'
       - 'remetheon/research/pnp_analogy_frontier.py'
       - 'remetheon/research/pnp_knowledge_library.py'
@@ -14,6 +16,8 @@ on:
       - '.github/workflows/pnp-semantic-implication.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_semantic_implication.py'
+      - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_analogy.py'
       - 'remetheon/research/pnp_analogy_frontier.py'
       - 'remetheon/research/pnp_knowledge_library.py'
@@ -40,6 +44,8 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_semantic_implication.py' -v
+          python -m remetheon.research.pnp_semantic_frontier --help > /dev/null
+          python -m mathos.research.pnp_semantic_frontier --help > /dev/null
           mkdir -p artifacts/pnp-semantic
           cd artifacts/pnp-semantic
           export PYTHONPATH="$GITHUB_WORKSPACE"
@@ -49,8 +55,8 @@ jobs:
           python -m remetheon.research.pnp_abstraction_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --checkpoint abstraction.json > /dev/null
           python -m remetheon.research.pnp_knowledge_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --checkpoint knowledge.json > /dev/null
           python -m remetheon.research.pnp_analogy_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --checkpoint analogy.json > /dev/null
-          python -m mathos.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --checkpoint report.json > /dev/null
-          python -m mathos.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --audit report.json > audit.json
+          python -m remetheon.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --checkpoint report.json > /dev/null
+          python -m remetheon.research.pnp_semantic_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --abstraction abstraction.json --knowledge knowledge.json --analogy analogy.json --audit report.json > audit.json
           python -c "import json; r=json.load(open('report.json')); print(json.dumps(r['summary'],indent=2)); assert r['completion']=='completed' and r['summary']['fresh_cases']==24 and r['control']['semantic']['reason']=='template_transfer'"
       - uses: actions/upload-artifact@v4
         if: always()

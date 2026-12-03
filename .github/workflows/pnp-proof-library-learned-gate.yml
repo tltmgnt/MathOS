@@ -2,6 +2,8 @@ name: PNP evidence-trained fallback gate v17.19
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_semantic_implication.py'
+      - 'remetheon/research/pnp_semantic_frontier.py'
       - 'remetheon/research/pnp_proof_library.py'
       - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_proof_abstraction.py'

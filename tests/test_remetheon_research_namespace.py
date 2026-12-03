@@ -534,6 +534,34 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(consumer.query_strengthened, engine.query_strengthened)
             self.assertIs(consumer.verify_query_strengthened, engine.verify_query_strengthened)
 
+    def test_semantic_implication_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_semantic_implication")
+        frontier = importlib.import_module("remetheon.research.pnp_semantic_frontier")
+        for name, canonical in (("pnp_semantic_implication", engine),
+                                ("pnp_semantic_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        portfolio = importlib.import_module("remetheon.research.pnp_unified_portfolio")
+        analogy = importlib.import_module("remetheon.research.pnp_analogy")
+        analogy_frontier = importlib.import_module("remetheon.research.pnp_analogy_frontier")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.fingerprint, portfolio.fingerprint)
+        self.assertIs(engine.query_strengthened, analogy.query_strengthened)
+        self.assertIs(engine.verify_query_strengthened, analogy.verify_query_strengthened)
+        self.assertIs(frontier.audit_v17, analogy_frontier.audit)
+        for name in ("transfer", "verify_transfer"):
+            self.assertIs(getattr(frontier, name), getattr(engine, name))
+        guarded = importlib.import_module("math" + "os.research.pnp_guarded_paths")
+        guided = importlib.import_module("math" + "os.research.pnp_guided_inference")
+        guided_frontier = importlib.import_module("math" + "os.research.pnp_guided_frontier")
+        self.assertIs(guarded.closure, engine.closure)
+        self.assertIs(guarded.replay_closure, engine.replay_closure)
+        self.assertIs(guided._base, engine._base)
+        self.assertIs(guided_frontier.transfer, engine.transfer)
+        self.assertIs(guided_frontier.verify_transfer, engine.verify_transfer)
+        self.assertIs(guided_frontier.audit_v18, frontier.audit)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
