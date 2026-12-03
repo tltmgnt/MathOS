@@ -831,6 +831,38 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertEqual(frontier.ARMS, ("base_plain", "base_indexed",
                                          "expanded_plain", "expanded_indexed"))
 
+    def test_library_failure_cones_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_failure_cones")
+        frontier = importlib.import_module("remetheon.research.pnp_library_failure_cones_frontier")
+        for name, canonical in (("pnp_library_failure_cones", engine),
+                                ("pnp_library_failure_cones_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        resolution = importlib.import_module("remetheon.research.pnp_resolution_refutation")
+        compaction = importlib.import_module("remetheon.research.pnp_library_canonical")
+        orbit = importlib.import_module("remetheon.research.pnp_library_orbit_split")
+        orbit_frontier = importlib.import_module("remetheon.research.pnp_library_orbit_split_frontier")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.propose, resolution.propose)
+        self.assertIs(engine.verify, resolution.verify)
+        self.assertIs(engine.compress, abstraction.compress)
+        self.assertIs(engine.verify_embedding, abstraction.verify_embedding)
+        self.assertIs(engine.verify_certificate, proof.verify_certificate)
+        self.assertIs(engine.canonical, compaction.canonical)
+        for name in ("discover", "source_cones", "matched_snapshots"):
+            self.assertIs(getattr(frontier, name), getattr(engine, name))
+        self.assertIs(frontier.Registry, orbit.Registry)
+        self.assertIs(frontier.select, orbit.select)
+        self.assertIs(frontier.audit_prior, orbit_frontier.audit)
+        self.assertIs(frontier.snapshots, orbit_frontier.snapshots)
+        self.assertEqual(engine.CAP, 12)
+        self.assertEqual(frontier.SEED, 171303)
+        self.assertEqual(frontier.ARMS, ("base", "failure", "success"))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
