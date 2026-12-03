@@ -2,6 +2,9 @@ name: PNP v18 matching certificate frontier
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_evidence_benchmark.py'
+      - 'remetheon/research/pnp_evidence_scheduler.py'
+      - 'remetheon/research/pnp_failure_synthesis.py'
       - 'remetheon/research/pnp_proof_library.py'
       - 'remetheon/research/pnp_library_frontier.py'
       - 'remetheon/research/pnp_unified_discovery_v18.py'
