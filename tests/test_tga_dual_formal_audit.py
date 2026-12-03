@@ -7,7 +7,7 @@ class FormalAuditTests(unittest.TestCase):
         return "\n".join(f"'TGADual.{n}' does not depend on any axioms" for n in a.NAMES)
 
     def test_exact_reports(self):
-        self.assertEqual(len(a.parse(self.fixture())), 11)
+        self.assertEqual(len(a.parse(self.fixture())), 14)
         changed = self.fixture().replace("does not depend on any axioms",
                                           "depends on axioms: [Classical.choice, propext]", 1)
         self.assertEqual(a.parse(changed)["TGADual.grounded_contains_enabled"],

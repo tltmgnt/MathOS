@@ -10,11 +10,13 @@ from remetheon.proof_analysis.gap_analysis import Claim
 from tools import tga_dual_certificate as check
 from tools import tga_dual_suite as suite
 from tools import tga_encoding_bridge as encoding
+from tools import tga_closure_bridge as closure
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ("baseline", "adversarial", "scale", "cost", "encoding")
+ORDER = ("baseline", "adversarial", "scale", "cost", "encoding", "closure")
 PREREQUISITES = {"baseline": (), "adversarial": ("baseline",),
-                 "scale": ("baseline",), "cost": ("baseline",), "encoding": ("baseline",)}
+                 "scale": ("baseline",), "cost": ("baseline",), "encoding": ("baseline",),
+                 "closure": ("baseline",)}
 MANUAL = {
     "formal": "Audit Lean semantics and mechanize remaining implementation refinement.",
     "external": "Obtain independently curated held-out models and equal-budget comparisons.",
@@ -27,6 +29,7 @@ DESCRIPTIONS = {
     "scale": "Check sparse 128/256/512-leaf and high-output 16-leaf controls.",
     "cost": "Compare weighted completion selection with exhaustive assignment oracle.",
     "encoding": "Check actual coverage clauses and search against finite assignment semantics.",
+    "closure": "Check actual queue derivations and saturated sets against least closure.",
 }
 
 
@@ -56,7 +59,7 @@ def model_advice(model):
     """Explicit opt-in only; no source, logs, credentials, or private input sent."""
     from openai import OpenAI
     request = {"tasks": DESCRIPTIONS, "prerequisites": PREREQUISITES,
-               "instruction": "Return only JSON {\"priority\": [all five task IDs exactly once]}. "
+               "instruction": "Return only JSON {\"priority\": [all six task IDs exactly once]}. "
                               "Recommend an order. Do not output commands or judgments."}
     with OpenAI(timeout=30, max_retries=0) as client:
         answer = client.responses.create(model=model, input=json.dumps(request, sort_keys=True),
@@ -181,7 +184,8 @@ def cost(results):
 
 
 TASKS = {"baseline": baseline, "adversarial": adversarial, "scale": scale, "cost": cost,
-         "encoding": lambda results: encoding.run(results["baseline"]["cases"])}
+         "encoding": lambda results: encoding.run(results["baseline"]["cases"]),
+         "closure": lambda results: closure.run(results["baseline"]["cases"])}
 
 
 def campaign(current, max_tasks=len(ORDER), advice=None):

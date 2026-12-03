@@ -100,18 +100,24 @@ class Model:
             raise VerificationLimitError("open-leaf limit")
         self.leaf_order = sorted(self.leaves)
 
-    def closes(self, enabled):
-        """Least grounded closure via a work queue, including recursive rules."""
+    def closes(self, enabled, *, trace=None):
+        """Grounded queue decision; optional trace requests complete saturation."""
+        if trace is not None:
+            require(type(trace) is dict and not trace, "trace must be an empty dict")
+            require(set(enabled) <= self.leaves, "enabled non-open claim")
         b = self.budget
         b.closures += 1
         b.tick(len(self.rules) + len(enabled) + len(self.seeds) + 1)
         remaining = [count for _, count in self.rules]
         known = self.seeds | set(enabled)
         queue = deque(sorted(known))
+        if trace is not None:
+            trace["initial"] = sorted(known)
+            trace["steps"] = []
         while queue:
             key = queue.popleft()
             b.tick()
-            if key == self.target:
+            if key == self.target and trace is None:
                 return True
             for rid in self.watchers[key]:
                 b.tick()
@@ -121,7 +127,11 @@ class Model:
                     if head not in known:
                         known.add(head)
                         queue.append(head)
-        return False
+                        if trace is not None:
+                            trace["steps"].append({"rule": rid, "head": head})
+        if trace is not None:
+            trace["known"] = sorted(known)
+        return self.target in known
 
 
 def families(completions, blockers, model):

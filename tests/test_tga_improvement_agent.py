@@ -13,7 +13,7 @@ class AgentTests(unittest.TestCase):
                 return {"name": name}
             return task
         with patch.object(a, "TASKS", {k: run(k) for k in a.ORDER}):
-            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding"])
+            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding", "closure"])
             self.assertEqual(calls, ["baseline", "scale"])
             self.assertEqual(result["body"]["status"], "TASK_BUDGET_REACHED")
             self.assertFalse(result["body"]["perfect_rating_earned"])
@@ -65,6 +65,21 @@ class AgentTests(unittest.TestCase):
         with patch.object(e.c, "uncovered_assignment", return_value=None):
             with self.assertRaisesRegex(ValueError, "verdict"):
                 e.evaluate(["a"], [], [])
+
+    def test_grounded_trace_bridge(self):
+        from tools import tga_closure_bridge as bridge
+        from tools import tga_dual_suite as s
+        from remetheon.proof_analysis.gap_analysis import Claim
+        g = {"a": Claim("a","open"), "b": s.derived(("a",),("c",)),
+             "c": s.derived(("b","b"),), "t": s.derived(("c",),)}
+        # The fixture includes duplicate premises and a seeded cycle.
+        r = bridge.evaluate("fixture",g,"t")
+        self.assertEqual([x["decision"] for x in r["assignments"]],[False,True])
+        self.assertEqual(r["assignments"][1]["steps"],3)
+        self.assertEqual(len(bridge.negative_controls()),6)
+        with patch.object(bridge,"synchronous",return_value=set()):
+            with self.assertRaisesRegex(ValueError,"oracle differs"):
+                bridge.evaluate("fixture",g,"t")
 
     def test_scale_and_cost_are_finite(self):
         # Real sparse and high-output controls, not mocked verification.

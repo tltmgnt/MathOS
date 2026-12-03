@@ -214,6 +214,55 @@ theorem dual_acceptance {α : Type u}
       exact hi x hx
     exact ⟨b, hm, hbt, ht.right b (hb b hm).left hbt⟩
 
+-- A finite sequence of legal additions, starting from exactly the two seeds.
+inductive Trace {α : Type u} (external : Selection α)
+    (rules : α → Selection α → Prop) (enabled : Selection α) :
+    Selection α → Prop where
+  | initial : Trace external rules enabled (fun x => external x ∨ enabled x)
+  | fire {known : Selection α} {head : α} {premises : Selection α} :
+      Trace external rules enabled known → rules head premises →
+      Included premises known →
+      Trace external rules enabled (fun x => known x ∨ x = head)
+
+theorem trace_sound {α : Type u} (external : Selection α)
+    (rules : α → Selection α → Prop) (enabled known : Selection α)
+    (h : Trace external rules enabled known) :
+    Included known (Grounded external rules enabled) := by
+  induction h with
+  | initial =>
+    intro x hx
+    cases hx with
+    | inl he => exact grounded_contains_external external rules enabled x he
+    | inr hs => exact grounded_contains_enabled external rules enabled x hs
+  | @fire prior head premises _ hr hp ih =>
+    intro x hx
+    cases hx with
+    | inl hk => exact ih x hk
+    | inr he =>
+      subst x
+      apply grounded_closed external rules enabled head premises hr
+      intro y hy
+      exact ih y (hp y hy)
+
+theorem trace_contains_seeds {α : Type u} (external : Selection α)
+    (rules : α → Selection α → Prop) (enabled known : Selection α)
+    (h : Trace external rules enabled known) :
+    Included external known ∧ Included enabled known := by
+  induction h with
+  | initial =>
+    exact ⟨fun _ hx => Or.inl hx, fun _ hx => Or.inr hx⟩
+  | fire _ _ _ ih =>
+    exact ⟨fun x hx => Or.inl (ih.left x hx), fun x hx => Or.inl (ih.right x hx)⟩
+
+theorem saturated_trace_exact {α : Type u} (external : Selection α)
+    (rules : α → Selection α → Prop) (enabled known : Selection α)
+    (h : Trace external rules enabled known) (hc : Closed rules known) :
+    ∀ x, known x ↔ Grounded external rules enabled x := by
+  have seeds := trace_contains_seeds external rules enabled known h
+  intro x
+  exact ⟨trace_sound external rules enabled known h x,
+    grounded_least external rules enabled known seeds.left seeds.right hc x⟩
+
 end TGADual
 
 #print axioms TGADual.grounded_contains_enabled
@@ -227,3 +276,7 @@ end TGADual
 #print axioms TGADual.completion_characterization
 #print axioms TGADual.blocker_characterization
 #print axioms TGADual.dual_acceptance
+
+#print axioms TGADual.trace_sound
+#print axioms TGADual.trace_contains_seeds
+#print axioms TGADual.saturated_trace_exact
