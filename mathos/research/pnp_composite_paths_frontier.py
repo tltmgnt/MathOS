@@ -8,8 +8,8 @@ from time import perf_counter
 
 from remetheon.research.pnp_library_frontier import audit as audit_v17, suite, case_key
 from remetheon.research.pnp_library_ablation import independent_replay, oracle
-from .pnp_implication_paths import propose as paths, verify_paths
-from .pnp_implication_paths_frontier import fresh_cases as prior_paths
+from remetheon.research.pnp_implication_paths import propose as paths, verify_paths
+from remetheon.research.pnp_implication_paths_frontier import fresh_cases as prior_paths
 from .pnp_composite_paths import propose, verify_recipe
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from .pnp_structural_kernel import Budget

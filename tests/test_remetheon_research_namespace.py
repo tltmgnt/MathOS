@@ -983,6 +983,39 @@ class ResearchNamespaceTests(unittest.TestCase):
             consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.independent_replay, engine.independent_replay)
 
+    def test_implication_paths_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_implication_paths")
+        frontier = importlib.import_module("remetheon.research.pnp_implication_paths_frontier")
+        for name, canonical in (("pnp_implication_paths", engine),
+                                ("pnp_implication_paths_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        ablation = importlib.import_module("remetheon.research.pnp_library_ablation")
+        self.assertIs(engine.validate, kernel.validate)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.verify_certificate, proof.verify_certificate)
+        self.assertIs(frontier.Budget, kernel.Budget)
+        self.assertIs(frontier.two_sat, kernel.two_sat)
+        self.assertIs(frontier.independent_replay, ablation.independent_replay)
+        self.assertIs(frontier.oracle, ablation.oracle)
+        for name in ("propose", "verify_paths", "binary_clauses"):
+            self.assertIs(getattr(frontier, name), getattr(engine, name))
+        self.assertEqual(frontier.SEED, 17303)
+        self.assertEqual(frontier.STEPS, 4_000_000)
+        self.assertEqual(frontier.ARMS, ("exact", "subsumption", "paths"))
+        guarded = importlib.import_module("remetheon.research.pnp_guarded_paths")
+        composite = importlib.import_module("math" + "os.research.pnp_composite_paths")
+        for consumer in (guarded, composite):
+            self.assertIs(consumer.paths, engine.propose)
+            self.assertIs(consumer.verify_paths, engine.verify_paths)
+        for name in ("pnp_guarded_paths_frontier", "pnp_learned_gate_frontier",
+                     "pnp_budget_scheduler_frontier", "pnp_library_orbit_split_frontier"):
+            consumer = importlib.import_module("remetheon.research." + name)
+            self.assertIs(consumer.prior_paths, frontier.fresh_cases)
+            self.assertIs(consumer.path_controls, frontier.controls)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

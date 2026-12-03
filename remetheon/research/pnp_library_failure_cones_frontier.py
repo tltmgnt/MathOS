@@ -8,7 +8,7 @@ from time import perf_counter
 from remetheon.research.pnp_library_frontier import suite,case_key
 from remetheon.research.pnp_library_admission_frontier import generate,splits as prior_admission,budget,offline_budget,STEPS
 from mathos.research.pnp_schema_portfolio_frontier import splits as prior_portfolio
-from mathos.research.pnp_implication_paths_frontier import fresh_cases as prior_paths,controls as path_controls
+from remetheon.research.pnp_implication_paths_frontier import fresh_cases as prior_paths,controls as path_controls
 from mathos.research.pnp_signed_horn_frontier import fresh as prior_horn
 from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_library_orbit_split import Registry,select

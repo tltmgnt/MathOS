@@ -2,6 +2,7 @@ name: PNP signed orbit compaction v17.11
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_implication_paths*.py'
       - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_library_canonical*.py'
       - 'remetheon/research/pnp_library_admission*.py'

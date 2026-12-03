@@ -2,6 +2,7 @@ name: PNP counterexample guard refinement v17.14
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_implication_paths*.py'
       - 'remetheon/research/pnp_library_ablation.py'
       - 'remetheon/research/pnp_library_guard_refinement*.py'
       - 'remetheon/research/pnp_library_orbit_split*.py'

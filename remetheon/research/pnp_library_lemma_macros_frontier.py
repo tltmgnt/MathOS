@@ -9,7 +9,7 @@ from remetheon.research.pnp_library_frontier import audit as audit_v17, suite, c
 from remetheon.research.pnp_library_admission_frontier import (generate, splits as prior_admission,
                                             train, budget, offline_budget, STEPS)
 from mathos.research.pnp_schema_portfolio_frontier import splits as prior_portfolio
-from mathos.research.pnp_implication_paths_frontier import fresh_cases as prior_paths
+from remetheon.research.pnp_implication_paths_frontier import fresh_cases as prior_paths
 from mathos.research.pnp_signed_horn_frontier import fresh as prior_horn
 from mathos.research.pnp_schema_portfolio import verify
 from remetheon.research.pnp_library_admission import admit
@@ -19,7 +19,7 @@ from remetheon.research.pnp_library_canonical import compact
 from remetheon.research.pnp_library_orbit_split import Registry, select
 from remetheon.research.pnp_library_guard_refinement import refine_library
 from remetheon.research.pnp_library_lemma_macros import build
-from mathos.research.pnp_implication_paths_frontier import controls as path_controls
+from remetheon.research.pnp_implication_paths_frontier import controls as path_controls
 from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_abstraction_frontier import bytesize

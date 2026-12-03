@@ -3,7 +3,7 @@ from collections import defaultdict, deque
 
 from .pnp_structural_kernel import validate, Exhausted
 from remetheon.research.pnp_proof_library import verify_certificate
-from .pnp_implication_paths import propose as paths, verify_paths
+from remetheon.research.pnp_implication_paths import propose as paths, verify_paths
 
 
 def original(n,formula,budget):

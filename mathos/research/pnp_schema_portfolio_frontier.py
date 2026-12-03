@@ -31,7 +31,7 @@ def splits(source,failures,v17):
         raise ValueError("seed overlap")
     previous=prior_splits(source,failures,v17)["fresh"]
     seen={case_key(c) for c in previous+prior_horn()}
-    from .pnp_implication_paths_frontier import fresh_cases
+    from remetheon.research.pnp_implication_paths_frontier import fresh_cases
     seen.update(case_key(c) for c in fresh_cases())
     seen.update(case_key(c) for seed in (17103,17203) for c in suite(seed,24))
     for rows in (source["rows"],failures["training"],failures["evaluation"],
