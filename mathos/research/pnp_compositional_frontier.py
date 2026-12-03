@@ -6,7 +6,7 @@ from pathlib import Path
 from .pnp_compositional import search, isolated_obstruction, MAX_K, MAX_CANDIDATES
 from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from .pnp_outcome_engine import checkpoint
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 
 
 def family(m):

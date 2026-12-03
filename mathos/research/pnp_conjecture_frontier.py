@@ -8,7 +8,7 @@ from .pnp_hypothesis_obligations import run as hypotheses_run,audit as hypothese
 from .pnp_proof_simulation_frontier import run as simulation_run
 from .pnp_barrier_frontier import run as barrier_run
 from .pnp_evidence_benchmark import digest
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_outcome_engine import checkpoint
 from .pnp_structural_kernel import Exhausted
 

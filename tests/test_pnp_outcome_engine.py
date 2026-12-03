@@ -9,7 +9,7 @@ from remetheon.research.pnp_structural_kernel import (
     Budget, Exhausted, analyze, brute, decide, duplication_example, eliminate,
     horn_sat, normalize, primal, truth, two_sat, verify_order,
 )
-from mathos.research.pnp_outcome_registry import OBJECTIVES, decompose
+from remetheon.research.pnp_outcome_registry import OBLIGATIONS, OBJECTIVES, decompose
 from remetheon.research.pnp_outcome_engine import MathOSResearchEngine, main
 
 
@@ -85,6 +85,42 @@ class TestOutcomeEngine(unittest.TestCase):
             self.assertEqual(r["completion"], "resource_exhausted")
             self.assertFalse(r["p_equals_np_established"])
             self.assertEqual(json.loads(p.read_text())["restart"]["clauses"], [[1, 2, 3]])
+
+    def test_registry_decomposition_contract(self):
+        expected = {
+            "E01": "O01 O08 O02 O03 O04 O05 O09 O10 O12",
+            "E02": "O11 O12",
+            "E03": "O12",
+            "E04": "O01 O08 O02 O03 O04 O05 O09 O10 O12",
+            "E05": "O11 O12",
+            "E06": "O01 O02 O03 O04 O05 O09 O12",
+            "E07": "O01 O02 O03 O04 O05 O09 O12",
+            "E08": "O12",
+            "E09": "O01 O08 O12",
+            "E10": "O01 O03 O02 O04 O12",
+            "E11": "O01 O02 O03 O04 O05 O09 O12",
+            "E12": "O01 O05",
+            "E13": "O01 O12",
+            "E14": "O01",
+            "E15": "O12",
+            "E16": "O01 O02 O03 O04",
+            "E17": "",
+            "E18": "O01 O02 O03",
+            "E19": "O12",
+            "E20": "",
+        }
+        self.assertEqual(list(OBJECTIVES), list(expected))
+        self.assertEqual(list(OBLIGATIONS), [f"O{i:02d}" for i in range(1, 13)])
+        for objective, order in expected.items():
+            with self.subTest(objective=objective):
+                plan = decompose(objective)
+                self.assertEqual(list(plan), ["id", "name", "agent", "acceptance", "obligations"])
+                self.assertEqual(plan["id"], objective)
+                self.assertEqual([o["id"] for o in plan["obligations"]], order.split())
+                self.assertTrue(all(o["status"] == "unresolved" for o in plan["obligations"]))
+                self.assertEqual(plan, decompose(objective))
+        with self.assertRaisesRegex(ValueError, "unknown research objective"):
+            decompose("E00")
 
     def test_registry_and_governance(self):
         self.assertEqual(len(OBJECTIVES), 20)

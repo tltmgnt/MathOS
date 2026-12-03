@@ -7,7 +7,7 @@ from pathlib import Path
 from .pnp_constraint_algebra import MODES, propose, verify, solve, verify_solution
 from .pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from .pnp_outcome_engine import checkpoint
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 
 
 def xor_block(variables, rhs):

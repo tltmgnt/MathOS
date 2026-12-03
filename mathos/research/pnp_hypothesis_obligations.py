@@ -13,7 +13,7 @@ from .pnp_dual_bounds import converge,verify_bounds
 from .pnp_structural_kernel import primal,normalize,brute,Exhausted
 from .pnp_inference_complexity import budget
 from .pnp_evidence_benchmark import digest
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-hypothesis-obligations/1"

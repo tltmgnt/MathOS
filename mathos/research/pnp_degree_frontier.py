@@ -10,7 +10,7 @@ from .pnp_evidence_benchmark import digest
 from .pnp_inference_complexity import budget
 from .pnp_structural_kernel import normalize,brute,Exhausted
 from .pnp_outcome_engine import checkpoint
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 
 SCHEMA="mathos-pnp-degree-frontier/1"
 SEED=30030

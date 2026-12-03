@@ -10,7 +10,7 @@ from .pnp_inference_obstructions import (chain,cube,chain_certificate,cube_certi
     verify_chain,verify_cube,balanced_proof,depth_support)
 from .pnp_evidence_benchmark import digest
 from .pnp_outcome_engine import checkpoint
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 
 CHAIN_SIZES=(1,3,7,15,16,31,63,127,255)
 CUBE_SIZES=(3,4,5,6,7,8)

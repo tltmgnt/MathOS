@@ -12,7 +12,7 @@ from .pnp_conjecture_frontier import audit as audit_v27
 from .pnp_evidence_benchmark import digest
 from .pnp_inference_complexity import budget
 from .pnp_outcome_engine import checkpoint
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_structural_kernel import Exhausted
 
 SCHEMA="mathos-pnp-symbolic-frontier/1"

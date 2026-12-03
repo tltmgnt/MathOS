@@ -241,6 +241,14 @@ class ResearchNamespaceTests(unittest.TestCase):
         self.assertIs(legacy.MathOSResearchEngine, canonical.MathOSResearchEngine)
         self.assertEqual(canonical.__package__, "remetheon.research")
 
+    def test_outcome_registry_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_outcome_registry")
+        legacy = importlib.import_module("math" + "os.research.pnp_outcome_registry")
+        self.assertIs(legacy, canonical)
+        for name in ("Obligation", "OBLIGATIONS", "OBJECTIVES", "decompose"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

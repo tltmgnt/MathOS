@@ -8,7 +8,7 @@ from .pnp_guided_inference import derive,replay
 from .pnp_inference_complexity import budget
 from .pnp_structural_kernel import Exhausted
 from .pnp_evidence_benchmark import digest
-from .pnp_outcome_registry import decompose
+from remetheon.research.pnp_outcome_registry import decompose
 from .pnp_outcome_engine import checkpoint
 
 SIZES=(3,4,8,16,32,64)

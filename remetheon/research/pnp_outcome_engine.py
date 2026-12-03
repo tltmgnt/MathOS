@@ -8,7 +8,7 @@ import tempfile
 from remetheon.research.pnp_structural_kernel import (
     Budget, Exhausted, analyze, brute, decide, duplication_example, validate,
 )
-from mathos.research.pnp_outcome_registry import OBJECTIVES, decompose
+from remetheon.research.pnp_outcome_registry import OBJECTIVES, decompose
 
 
 def checkpoint(path, record):
