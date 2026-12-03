@@ -74,6 +74,7 @@ const MathNotation = (() => {
     function product(depth) {
       let left = unary(depth);
       while (["*", "/", "number", "symbol", "(", "sqrt", "["].includes(peek())) {
+        if (peek() === "number" && tokens[pos-1].kind === "number") throw new Error("Separate adjacent numbers with an operator.");
         const explicit = peek() === "*" || peek() === "/";
         const op = explicit ? take(peek()).value : "*";
         // Explicit and implicit multiplication share left-associative precedence.
@@ -111,8 +112,8 @@ const MathNotation = (() => {
     }
   }
   function solverSupported(source) {
-    return typeof source === "string" &&
-      /^\s*[+-]?[0-9]*\s*\*?\s*x\s*(?:[+-] *[0-9]+)?\s*=\s*[+-]?[0-9]+\s*$/.test(source);
+    if (typeof source !== "string" || !/^\s*(?:[+-]?[0-9]+\s*\*?\s*|[+-]?\s*)x\s*(?:[+-] *[0-9]+)?\s*=\s*[+-]?[0-9]+\s*$/.test(source)) return false;
+    try { parse(source); return true; } catch (error) { return false; }
   }
 
   function render(ast, doc) {
