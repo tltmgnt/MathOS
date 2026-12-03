@@ -2,6 +2,7 @@ name: PNP indexed RUP external ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_affine_projected*.py'
       - 'remetheon/research/pnp_incremental_xor*.py'
       - 'remetheon/research/pnp_native_xor*.py'
       - 'remetheon/research/pnp_xor_*.py'

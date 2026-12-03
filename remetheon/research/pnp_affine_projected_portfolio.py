@@ -1,11 +1,11 @@
 """Projected CDCL probe, preserving the frozen XOR portfolio as fallback."""
 import time
-from . import pnp_affine_projected as projected
+from remetheon.research import pnp_affine_projected as projected
 from remetheon.research import pnp_xor_portfolio as baseline
 from remetheon.research.pnp_hall_certificate import eligible as hall_eligible
-from .pnp_structural_kernel import validate
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_scheduler import _limits
+from mathos.research.pnp_structural_kernel import validate
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_scheduler import _limits
 
 SCHEMA="mathos-pnp-affine-projected-portfolio/1"
 

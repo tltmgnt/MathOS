@@ -2,6 +2,7 @@ name: PNP affine projected conflict learning
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_affine_projected*.py'
       - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_affine_projected*.py'
@@ -32,9 +33,9 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-affine-projected/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-affine-projected/source.json --checkpoint artifacts/pnp-affine-projected/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --checkpoint artifacts/pnp-affine-projected/failures.json > /dev/null
-          python -m mathos.research.pnp_affine_projected_frontier --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --failures artifacts/pnp-affine-projected/failures.json --checkpoint artifacts/pnp-affine-projected/report.json | tee artifacts/pnp-affine-projected/summary.json
+          python -m remetheon.research.pnp_affine_projected_frontier --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --failures artifacts/pnp-affine-projected/failures.json --checkpoint artifacts/pnp-affine-projected/report.json | tee artifacts/pnp-affine-projected/summary.json
       - run: |
-          python -m mathos.research.pnp_affine_projected_frontier --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --failures artifacts/pnp-affine-projected/failures.json --audit artifacts/pnp-affine-projected/report.json --gate
+          python -m remetheon.research.pnp_affine_projected_frontier --benchmark artifacts/pnp-affine-projected/source.json --scheduler artifacts/pnp-affine-projected/scheduler.json --failures artifacts/pnp-affine-projected/failures.json --audit artifacts/pnp-affine-projected/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,7 +1,7 @@
 """Opt-in coloring probe with frozen projected portfolio fallback."""
 import time
 from . import pnp_coloring_repair as coloring
-from mathos.research import pnp_affine_projected_portfolio as baseline
+from remetheon.research import pnp_affine_projected_portfolio as baseline
 from mathos.research.pnp_structural_kernel import validate
 from mathos.research.pnp_unified_portfolio import fingerprint
 from mathos.research.pnp_evidence_scheduler import _limits

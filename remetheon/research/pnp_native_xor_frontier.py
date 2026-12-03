@@ -6,9 +6,9 @@ import time
 from pathlib import Path
 from remetheon.research import pnp_native_xor_conflict as native
 from remetheon.research import pnp_native_xor_portfolio as candidate
-from mathos.research import pnp_affine_projected_portfolio as baseline
-from mathos.research import pnp_affine_projected as projected
-from mathos.research.pnp_affine_projected_frontier import manifest as old_manifest, reference as old_reference, GROUPS as OLD_GROUPS
+from remetheon.research import pnp_affine_projected_portfolio as baseline
+from remetheon.research import pnp_affine_projected as projected
+from remetheon.research.pnp_affine_projected_frontier import manifest as old_manifest, reference as old_reference, GROUPS as OLD_GROUPS
 from remetheon.research.pnp_xor_frontier import encode
 from remetheon.research.pnp_conflict_frontier import bitset20
 from mathos.research.pnp_adaptive_frontier import certificate_bytes

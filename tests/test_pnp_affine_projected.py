@@ -2,10 +2,10 @@ import copy
 import json
 import random
 import unittest
-from mathos.research import pnp_affine_projected as projected
-from mathos.research import pnp_affine_projected_portfolio as portfolio
+from remetheon.research import pnp_affine_projected as projected
+from remetheon.research import pnp_affine_projected_portfolio as portfolio
 from remetheon.research import pnp_xor_subsystem as xor
-from mathos.research.pnp_affine_projected_frontier import manifest,reference,lifted
+from remetheon.research.pnp_affine_projected_frontier import manifest,reference,lifted
 from remetheon.research.pnp_xor_frontier import encode,graph_case
 from remetheon.research.pnp_conflict_frontier import bitset20
 from mathos.research.pnp_structural_kernel import Budget

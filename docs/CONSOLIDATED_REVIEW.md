@@ -185,3 +185,7 @@ The native XOR conflict engine, portfolio and frontier now reside in `remetheon/
 ### Incremental XOR state and frontier migration
 
 The incremental XOR state implementation and research frontier now reside in `remetheon/research`. The state implementation is retained byte-for-byte; frontier changes are limited to dependency imports. Seven identified research consumers, the existing incremental XOR test suite, namespace regression coverage and eight workflow definitions are updated. Mathematical inference, state management, certificate replay, schemas and resource limits are unchanged. Historical manifests, formal proof sources and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Affine projected reasoning migration
+
+The affine projected reasoning engine, portfolio and frontier now reside in `remetheon/research`. Source changes are restricted to dependency imports. Thirteen identified research consumers, the existing affine projected test suite, namespace regression coverage and ten workflow definitions are updated. Mathematical search, inference rules, resource accounting, schemas and certificate replay remain unchanged. Historical manifests, formal proof sources and the frozen external subject gate are unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.

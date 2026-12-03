@@ -9,7 +9,7 @@ from mathos.research.pnp_structural_kernel import Budget, Exhausted, validate
 from mathos.research.pnp_proof_library import MAX_ADDITIONS, rup
 from mathos.research.pnp_proof_abstraction import _original_clauses
 from remetheon.research.pnp_hall_certificate import verify as verify_model
-from mathos.research.pnp_affine_projected import _row_witness, MAX_ROWS
+from remetheon.research.pnp_affine_projected import _row_witness, MAX_ROWS
 from remetheon.research.pnp_xor_subsystem import extract
 
 MAX_LITERALS = 99_000

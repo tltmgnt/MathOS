@@ -4,17 +4,17 @@ import json
 import random
 import time
 from pathlib import Path
-from . import pnp_affine_projected as projected
-from . import pnp_affine_projected_portfolio as candidate
+from remetheon.research import pnp_affine_projected as projected
+from remetheon.research import pnp_affine_projected_portfolio as candidate
 from remetheon.research import pnp_xor_portfolio as baseline
 from remetheon.research import pnp_xor_subsystem as xor
 from remetheon.research.pnp_xor_frontier import manifest as old_manifest, reference as old_reference, GROUPS as OLD_GROUPS, graph_case, encode
 from remetheon.research.pnp_conflict_frontier import bitset20
-from .pnp_adaptive_frontier import certificate_bytes
-from .pnp_failure_synthesis import audit as audit_v13
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_outcome_engine import checkpoint
+from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_outcome_engine import checkpoint
 
 SCHEMA="mathos-pnp-affine-projected-frontier/1"
 SEED=192106
