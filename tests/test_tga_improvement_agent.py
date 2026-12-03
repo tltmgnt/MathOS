@@ -1,0 +1,54 @@
+import copy
+import unittest
+from unittest.mock import patch
+from tools import tga_improvement_agent as a
+
+
+class AgentTests(unittest.TestCase):
+    def test_prerequisites_and_budget(self):
+        calls = []
+        def run(name):
+            def task(results):
+                calls.append(name)
+                return {"name": name}
+            return task
+        with patch.object(a, "TASKS", {k: run(k) for k in a.ORDER}):
+            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline"])
+            self.assertEqual(calls, ["baseline", "scale"])
+            self.assertEqual(result["body"]["status"], "TASK_BUDGET_REACHED")
+            self.assertFalse(result["body"]["perfect_rating_earned"])
+            self.assertTrue(a.replay(result, {"commit": "fixture"})["reproduced"])
+
+    def test_failure_stops_and_never_credits(self):
+        def bad(_):
+            raise ValueError("fixture failure")
+        with patch.object(a, "TASKS", {"baseline": bad}):
+            b = a.campaign({"commit": "fixture"})["body"]
+        self.assertEqual(b["status"], "FAILED_REVIEW_REQUIRED")
+        self.assertEqual(b["results"], {})
+        self.assertEqual(b["remaining_automated"], list(a.ORDER))
+        self.assertEqual(b["release_disposition"], "HOLD")
+
+    def test_advice_validation_and_replay_binding(self):
+        self.assertEqual(a.priority(["run shell"])[1], "deterministic")
+        with patch.object(a, "TASKS", {"baseline": lambda _: {"fixture": True}}):
+            p = a.campaign({"commit": "fixture"}, 1)
+            with self.assertRaises(ValueError):
+                a.replay(p, {"commit": "other"})
+            changed = copy.deepcopy(p)
+            changed["body"]["perfect_rating_earned"] = True
+            changed["sha256"] = a.check.digest(changed["body"])
+            with self.assertRaisesRegex(ValueError, "replay differs"):
+                a.replay(changed, {"commit": "fixture"})
+
+    def test_scale_and_cost_are_finite(self):
+        # Real sparse and high-output controls, not mocked verification.
+        r = a.scale({})
+        self.assertEqual(r["case_count"], 7)
+        self.assertEqual(r["max_open_leaves"], 512)
+        self.assertTrue(r["budget_failure_observed"])
+        self.assertEqual(r["cases"]["eight-pair-product"]["completion_count"], 256)
+
+
+if __name__ == "__main__":
+    unittest.main()
