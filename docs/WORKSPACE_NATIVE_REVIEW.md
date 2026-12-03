@@ -258,3 +258,32 @@ three JavaScript editor tests, one HTTP test and one browser scenario.
 The three editor tests passed in the V8 smoke adapter; complete
 Python/Node/browser CI remains unconfirmed. The legacy repository
 namespace migration remains pending; release HOLD.
+
+## Private adaptive learner practice
+
+The supplemental Academy beginner-bridge practice syllabus is
+curriculum/academy/ALGEBRA_PRACTICE.md. Five sequential skill families
+cover isolation, division, signed coefficients, exact fractions and
+zero-coefficient classification. Each family has 60 deterministic indexed
+variants (300 total); an individual session allows up to 60 scored
+attempts. The server generates the indexed equation and grades each
+submitted answer via the existing exact-rational tutor. It does not
+accept a client-supplied grade or store a learner profile. Hint requests
+do not return the final answer.
+
+The browser advances a skill after three consecutive correct submissions
+without a practice hint. Incorrect or assisted submissions interrupt the
+streak. Each displayed exercise has one recorded submission; malformed
+answers are not scored. Error-pattern counts are possible numerical
+matches, not diagnoses. Session state remains in page memory only.
+Reset, workspace clear or reload discards it. Independent tabs have
+separate state. No learner identification, grade storage, external model,
+course credit, long-term mastery estimate or accreditation is provided.
+The practice policy cannot establish absence of outside assistance.
+
+Required coverage adds five Python practice tests (including all 300
+generated variants), five JS progression tests, one native HTTP test and
+one browser scenario. The five progression tests passed using the V8
+smoke adapter. Full native Python, Node and browser validation remains
+unconfirmed. The full repository namespace migration remains pending;
+release HOLD.
