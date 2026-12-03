@@ -33,8 +33,8 @@ jobs:
           common=(--benchmark "$A/source.json" --scheduler "$A/scheduler.json" --failures "$A/failures.json" --library "$A/library.json")
           python -m remetheon.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --checkpoint "$A/calibration.json"
           python -m remetheon.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --audit "$A/calibration.json" > "$A/calibration-audit.json"
-          python -m mathos.research.pnp_learned_routing_frontier_v19 "${common[@]}" --calibration "$A/calibration.json" --checkpoint "$A/report.json"
-          python -m mathos.research.pnp_learned_routing_frontier_v19 "${common[@]}" --calibration "$A/calibration.json" --audit "$A/report.json" > "$A/audit.json"
+          python -m remetheon.research.pnp_learned_routing_frontier_v19 "${common[@]}" --calibration "$A/calibration.json" --checkpoint "$A/report.json"
+          python -m remetheon.research.pnp_learned_routing_frontier_v19 "${common[@]}" --calibration "$A/calibration.json" --audit "$A/report.json" > "$A/audit.json"
           (cd "$A" && sha256sum *.json > SHA256SUMS && sha256sum --check SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()

@@ -10,16 +10,16 @@ import sys
 import time
 from pathlib import Path
 
-from .pnp_structural_kernel import Exhausted
-from .pnp_evidence_benchmark import digest
-from .pnp_evidence_scheduler import train
-from .pnp_library_frontier import suite, case_key
+from mathos.research.pnp_structural_kernel import Exhausted
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_evidence_scheduler import train
+from mathos.research.pnp_library_frontier import suite, case_key
 from remetheon.research.pnp_unified_discovery_v18 import features
 from remetheon.research.pnp_unified_discovery_frontier_v18 import (
     TOTAL, SECONDS, WALL, MEMORY, reference, audit_report as audit_v18,
     run_arm as old_run, replay_arm as old_replay,
 )
-from .pnp_learned_routing_v19 import fit, solve, verify
+from remetheon.research.pnp_learned_routing_v19 import fit, solve, verify
 
 SEED = 19029
 ARMS = ("v16", "v18", "v18-no-retrieval", "v19-gate")
@@ -67,7 +67,7 @@ def isolated(req):
     start = time.monotonic()
     try:
         p = subprocess.run([sys.executable, "-m",
-              "mathos.research.pnp_learned_routing_frontier_v19", "--worker"],
+              "remetheon.research.pnp_learned_routing_frontier_v19", "--worker"],
               input=json.dumps(req), text=True, capture_output=True, timeout=WALL)
         if p.returncode in (-signal.SIGXCPU, -signal.SIGKILL):
             out = {"result": {"decision": "unknown", "process_resource_signal": p.returncode}}

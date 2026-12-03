@@ -165,3 +165,7 @@ Four research modules are relocated to `remetheon/research`. Matching certificat
 ### Budgeted structural reasoning and unified discovery v18
 
 The budgeted structural portfolio, unified discovery solver and unified discovery frontier now reside in `remetheon/research`. Their source changes are limited to dependency imports and the frontier subprocess module name; mathematical search, quota accounting, schemas, certificate replay and frozen synthetic policy/library checks are unchanged. Seven identified external Python consumers, five workflow definitions, active audit documentation and namespace regression coverage are updated. The historical frozen external evaluation gate is unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Learned mathematical routing v19 migration
+
+The learned routing engine and development frontier now reside in `remetheon/research`. Source changes are restricted to dependency imports and the frontier subprocess worker namespace. Calibration selection, frozen gate validation, verification, reporting schemas and evidence replay are unchanged. The learned routing unit test imports, workflow commands and namespace regression coverage are updated; the existing canonical workflow path filter is retained. The historical frozen external evaluation gate remains unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive runtime validation. Release HOLD.

@@ -4,8 +4,8 @@ import unittest
 
 from mathos.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_unified_discovery_v18 import features
-from mathos.research.pnp_learned_routing_v19 import fit, solve, verify, bucket, select, validate_gate
-from mathos.research.pnp_learned_routing_frontier_v19 import summarize, ARMS
+from remetheon.research.pnp_learned_routing_v19 import fit, solve, verify, bucket, select, validate_gate
+from remetheon.research.pnp_learned_routing_frontier_v19 import summarize, ARMS
 
 PLAN = ["min_product", 8]
 LIB = [{"n":1,"axioms":[[-1],[1]],"steps":[[]],"edges":[]}]

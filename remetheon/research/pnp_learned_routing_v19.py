@@ -3,11 +3,11 @@
 This module selects a producer; it introduces no new inference rule.
 A gate prediction, retrieval miss, or exhaustion is never a proof.
 """
-from .pnp_structural_kernel import validate
-from .pnp_evidence_benchmark import digest
-from .pnp_unified_portfolio import fingerprint
-from .pnp_evidence_scheduler import _limits
-from .pnp_adaptive_decision import solve as adaptive, verify_report
+from mathos.research.pnp_structural_kernel import validate
+from mathos.research.pnp_evidence_benchmark import digest
+from mathos.research.pnp_unified_portfolio import fingerprint
+from mathos.research.pnp_evidence_scheduler import _limits
+from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
 from remetheon.research.pnp_unified_discovery_v18 import solve as integrated, verify as verify_integrated, features
 
 SCHEMA = "mathos-pnp-learned-routing/1"
