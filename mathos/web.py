@@ -22,6 +22,10 @@ PAGE = """
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MathOS</title>
 <style>
+* { box-sizing: border-box; }
+:focus-visible { outline: 3px solid #fdd663; outline-offset: 4px; }
+.skip-link { position: absolute; left: 1rem; top: 1rem; padding: 0.75rem; background: #101827; color: white; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
 body {
     font-family: system-ui, sans-serif;
     background: #101827;
@@ -37,11 +41,11 @@ input, button {
     border-radius: 8px;
 }
 input {
-    width: 90%;
+    width: 100%;
     margin-bottom: 15px;
 }
 button {
-    background: #2389ef;
+    background: #0759b0;
     color: white;
     border: none;
     cursor: pointer;
@@ -56,6 +60,8 @@ pre {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
 <h1>MathOS</h1>
 <p>Mathematical Reasoning & Verification</p>
 <section style="background:#1e293b;padding:20px;border-radius:10px;margin:20px 0;">
@@ -100,9 +106,17 @@ pre {
 
   <p>Maximizing weighted welfare while accounting for risk
   and governance costs over time.</p>
+  <details><summary>Read the welfare equation in words</summary>
+  <p>W star subscript Omega equals the maximum over policies pi in Pi of the integral from zero to T of exp of negative rho times t, multiplied by the following bracket: the sum from i equals one to n of weight i times utility i of t, minus lambda times risk of t, minus mu times governance cost of t. Integrate with respect to t.</p></details>
 </section>
-<form method="POST">
+<section aria-labelledby="equation-heading">
+<h2 id="equation-heading">Solve a linear equation</h2>
+<form method="POST" action="/#equation-results">
+<label for="problem">Equation</label>
+<p id="problem-help">Enter a linear equation, for example 2x + 5 = 13.</p>
 <input
+    id="problem"
+    aria-describedby="problem-help"
     name="problem"
     placeholder="Example: 2x + 5 = 13"
     required
@@ -111,7 +125,9 @@ pre {
 <button type="submit">Solve & Verify</button>
 </form>
 
-<pre>{result}</pre>
+<h3 id="equation-results" tabindex="-1">Equation results</h3>
+<pre aria-labelledby="equation-results">{result}</pre>
+</section>
 
 <p>Offline mathematical engine — no API key required.</p>
 <hr>
@@ -151,12 +167,17 @@ pre {
   </button>
 
   <h3>Calculation Results</h3>
-  <pre id="omega-results" aria-live="polite">
+  <pre id="omega-results" role="status" aria-live="polite" aria-atomic="true">
 Enter policy data and select Calculate Welfare.
   </pre>
 </section>
+</main>
+<footer><p>Accessibility: use the <a style="color:#69b7ff" href="https://github.com/tltmgnt/REMETHEON-AI/issues">repository issue tracker</a> to report barriers without private information, if the tracker is accessible. A separate staffed contact is not yet available.</p></footer>
 
 <script>
+if (location.hash === '#equation-results') {
+  document.getElementById('equation-results').focus();
+}
 async function calculateOmega() {
   const output = document.getElementById(
     "omega-results"
