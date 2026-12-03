@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,7 +29,7 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"),
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"),
                                              ("POST", "/api/solve"), ("POST", "/api/ocr")})
     except ValueError:
         return False
@@ -214,7 +214,46 @@ def run_cases(browser, origin):
         expect(page.locator("#capture-text")).to_have_value("")
         expect(page.locator("#capture-confirm")).to_be_disabled()
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture)
+    def scratchpad(page):
+        canvas = page.locator("#scratch-canvas")
+        canvas.scroll_into_view_if_needed()
+        rect = canvas.bounding_box()
+        require(rect is not None, "Canvas unavailable")
+        page.mouse.move(rect["x"] + rect["width"] * .15, rect["y"] + rect["height"] * .2)
+        page.mouse.down()
+        page.mouse.move(rect["x"] + rect["width"] * .5, rect["y"] + rect["height"] * .5, steps=8)
+        page.mouse.up()
+        expect(page.locator("#scratch-undo")).to_be_enabled()
+        page.locator("#scratch-undo").click()
+        expect(page.locator("#scratch-redo")).to_be_enabled()
+        page.locator("#scratch-redo").click()
+        expect(page.locator("#scratch-undo")).to_be_enabled()
+        for key, value in (("x","0"),("y","0"),("w","100"),("h","100")):
+            page.locator("#scratch-"+key).fill(value)
+        page.locator("#scratch-set-region").click()
+        expect(page.locator("#scratch-ocr")).to_be_enabled()
+        requests = []
+        def fixture(route):
+            requests.append(route.request.headers.get("content-type"))
+            route.fulfill(status=200, content_type="application/json",
+                          body=json.dumps({"text":"x = 4","confirmation_required":True,
+                                           "verification_status":"unverified"}))
+        page.route("**/api/ocr", fixture)
+        page.locator("#scratch-ocr").click()
+        expect(page.locator("#capture-status")).to_contain_text("Canvas region staged")
+        require(not requests, "Staging unexpectedly submitted image")
+        page.locator("#capture-read").click()
+        expect(page.locator("#capture-text")).to_have_value("x = 4")
+        require(requests == ["image/png"], "Expected one explicit cropped PNG request")
+        expect(page.locator("#problem")).to_have_value("")
+        page.locator("#capture-confirm").click()
+        expect(page.locator("#problem")).to_have_value("x = 4")
+        page.locator("#clear").click()
+        expect(page.locator("#scratch-undo")).to_be_disabled()
+        expect(page.locator("#scratch-ocr")).to_be_disabled()
+        expect(page.locator("#capture-confirm")).to_be_disabled()
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
