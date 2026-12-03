@@ -1,7 +1,7 @@
 """Constructive resolution-to-Boolean-quotient simulation."""
 from .pnp_boolean_lift import polynomial
 from .pnp_degree_closure import _input,_mask,MAX_RECORDS,verify as verify_degree
-from .pnp_resolution_refutation import verify as verify_resolution
+from remetheon.research.pnp_resolution_refutation import verify as verify_resolution
 from .pnp_unified_portfolio import fingerprint
 from .pnp_structural_kernel import normalize,Exhausted
 

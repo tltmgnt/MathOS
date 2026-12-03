@@ -249,6 +249,17 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(getattr(legacy, name), getattr(canonical, name))
         self.assertEqual(canonical.__package__, "remetheon.research")
 
+    def test_resolution_refutation_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_resolution_refutation")
+        legacy = importlib.import_module("math" + "os.research.pnp_resolution_refutation")
+        self.assertIs(legacy, canonical)
+        for name in ("propose", "verify", "STRATEGIES", "Exhausted", "normalize"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        self.assertIs(canonical.Exhausted, kernel.Exhausted)
+        self.assertIs(canonical.normalize, kernel.normalize)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

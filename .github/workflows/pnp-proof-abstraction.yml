@@ -2,12 +2,14 @@ name: PNP proof abstraction
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_proof_abstraction.py'
       - 'formal/PnpProofAbstraction.lean'
       - '.github/workflows/pnp-proof-abstraction.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_proof_abstraction.py'
       - 'formal/PnpProofAbstraction.lean'

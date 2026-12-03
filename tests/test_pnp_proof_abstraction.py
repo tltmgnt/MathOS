@@ -4,7 +4,7 @@ import random
 import unittest
 
 from mathos.research.pnp_proof_abstraction import compress,verify_template,verify_embedding,find_embedding
-from mathos.research.pnp_resolution_refutation import propose
+from remetheon.research.pnp_resolution_refutation import propose
 from mathos.research.pnp_structural_kernel import Budget,brute
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate

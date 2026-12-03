@@ -2,12 +2,14 @@ name: PNP proof simulation and invariance
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_proof_simulation.py'
       - 'formal/PnpProofSimulation.lean'
       - '.github/workflows/pnp-proof-simulation.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_proof_simulation.py'
       - 'formal/PnpProofSimulation.lean'

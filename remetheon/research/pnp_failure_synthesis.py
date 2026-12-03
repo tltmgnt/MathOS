@@ -10,7 +10,7 @@ from pathlib import Path
 from remetheon.research.pnp_evidence_benchmark import audit as audit_source, digest
 from remetheon.research.pnp_evidence_scheduler import audit as audit_scheduler
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, normalize, brute
-from mathos.research.pnp_resolution_refutation import STRATEGIES, propose, verify
+from remetheon.research.pnp_resolution_refutation import STRATEGIES, propose, verify
 from remetheon.research.pnp_outcome_engine import checkpoint
 
 GRAMMAR=tuple((s,w) for w in (3,5,8) for s in STRATEGIES)

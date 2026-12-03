@@ -4,11 +4,11 @@ import random
 import json
 import unittest
 
-from mathos.research.pnp_resolution_refutation import propose,verify,STRATEGIES
+from remetheon.research.pnp_resolution_refutation import propose,verify,STRATEGIES,MAX_WIDTH,MAX_RECORDS
 from remetheon.research.pnp_failure_synthesis import run,audit,minimize_unsat,fresh_cases
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate
-from mathos.research.pnp_structural_kernel import Budget,brute,Exhausted
+from remetheon.research.pnp_structural_kernel import Budget,brute,Exhausted
 
 
 class TestRefutation(unittest.TestCase):
@@ -44,6 +44,25 @@ class TestRefutation(unittest.TestCase):
         with self.assertRaises(Exhausted):
             propose(2,f,Budget(),records=1)
         self.assertIsNone(propose(2,[(1,2)],Budget()))
+
+    def test_historical_resolution_certificate(self):
+        # Historical wire-format fixture, independent of the proposal function.
+        f = [(1,), (-1,)]
+        proof = {
+            "schema": "mathos-pnp-resolution-dag/1",
+            "normalized_n": 1, "new_to_old": [1],
+            "width_cap": 6, "record_cap": 4096, "strategy": "min_product",
+            "steps": [{"positive": 1, "negative": 0, "pivot": 1, "clause": []}],
+            "root": 2,
+        }
+        self.assertEqual(STRATEGIES, ("min_product", "min_degree", "ascending"))
+        self.assertEqual((MAX_WIDTH, MAX_RECORDS), (12, 50_000))
+        self.assertTrue(verify(1, f, proof, Budget()))
+        self.assertEqual(json.loads(json.dumps(propose(1, f, Budget()))), proof)
+        for key, value in (("schema", "invalid"), ("root", 1),
+                           ("new_to_old", [2]), ("width_cap", 13)):
+            with self.assertRaises(ValueError):
+                verify(1, f, {**proof, key: value}, Budget())
 
     def test_minimization(self):
         r=minimize_unsat(3,[(1,),(-1,),(2,3)],10000)

@@ -5,7 +5,7 @@ DAGs. The v13 verifier is the independent authority for both source
 and translated proofs; no assumption about search optimality is made.
 """
 from .pnp_structural_kernel import validate,normalize,Exhausted
-from .pnp_resolution_refutation import verify,MAX_WIDTH,MAX_RECORDS
+from remetheon.research.pnp_resolution_refutation import verify,MAX_WIDTH,MAX_RECORDS
 from .pnp_unified_portfolio import fingerprint
 
 

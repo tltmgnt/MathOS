@@ -4,7 +4,7 @@ import json
 import random
 import unittest
 from mathos.research.pnp_proof_simulation import pad,restrict,project,lift_padding,simulation,verify_simulation,verify_padding,actual_width
-from mathos.research.pnp_resolution_refutation import propose,verify
+from remetheon.research.pnp_resolution_refutation import propose,verify
 from mathos.research.pnp_proof_simulation_frontier import run,audit,budget
 from mathos.research.pnp_inference_obstructions import chain,balanced_proof
 from mathos.research.pnp_structural_kernel import brute

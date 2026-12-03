@@ -7,7 +7,7 @@ to unrelated formulas without a new proof.
 from itertools import combinations, product
 
 from .pnp_structural_kernel import Budget, Exhausted, normalize, validate
-from .pnp_resolution_refutation import propose, verify, STRATEGIES
+from remetheon.research.pnp_resolution_refutation import propose, verify, STRATEGIES
 from .pnp_evidence_scheduler import execute, replay
 from .pnp_unified_portfolio import fingerprint
 
