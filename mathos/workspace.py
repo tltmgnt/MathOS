@@ -9,7 +9,47 @@ from mathos.workspace_verify import verify
 from mathos.workspace_practice import practice
 
 MAX_BODY = 4096
+MAX_JSON_DEPTH = 16
+MAX_JSON_NODES = 256
 ASSETS = Path(__file__).with_name("workspace_assets")
+
+
+def strict_json(raw):
+    """Reject ambiguous JSON, nonfinite values and excessive structure."""
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+
+    def nonfinite(value):
+        raise ValueError("Nonfinite JSON number")
+
+    try:
+        value = json.loads(raw.decode("utf-8"), object_pairs_hook=pairs,
+                           parse_constant=nonfinite)
+    except RecursionError as error:
+        raise ValueError("JSON too deeply nested") from error
+    import math
+    pending = [(value, 0)]
+    nodes = 0
+    while pending:
+        item, depth = pending.pop()
+        nodes += 1
+        if nodes > MAX_JSON_NODES or depth > MAX_JSON_DEPTH:
+            raise ValueError("JSON structure exceeds limits")
+        if isinstance(item, dict):
+            pending.extend((k, depth+1) for k in item)
+            pending.extend((v, depth+1) for v in item.values())
+        elif isinstance(item, list):
+            pending.extend((v, depth+1) for v in item)
+        elif isinstance(item, str):
+            item.encode("utf-8", errors="strict")
+        elif isinstance(item, float) and not math.isfinite(item):
+            raise ValueError("Nonfinite JSON number")
+    return value
 
 
 def solve_problem(payload, solver=None):
@@ -18,14 +58,28 @@ def solve_problem(payload, solver=None):
             or not 1 <= len(payload["problem"].strip()) <= 512):
         raise ValueError("Enter a problem of 1–512 characters.")
     if solver is None:
-        from mathos.core import MathOS
-        solver = MathOS().solve
-    result = solver(payload["problem"].strip(), domain="mathematics").to_dict()
+        # Do not even construct the external-model adapter on this local path.
+        from mathos.agents import MultiAgentMathOS
+        native = MultiAgentMathOS().solve(payload["problem"].strip())
+        result = {"answer": native["answer"],
+                  "explanation": "A deterministic solver calculated the answer; the critic checked metadata and the verifier recomputed it.",
+                  "verification_status": native["status"],
+                  "evidence": [f"Critic: {native['critic']['status']}",
+                               f"Verifier: {native['verifier']['status']}",
+                               "Scope: supported linear equations"]}
+    else:
+        result = solver(payload["problem"].strip(), domain="mathematics").to_dict()
     # Explicitly retain the engine's actual verification status.
     return {k: result[k] for k in ("answer", "explanation", "verification_status", "evidence")}
 
 
 class WorkspaceHandler(BaseHTTPRequestHandler):
+    server_version = "REMETHEON"
+    sys_version = ""
+
+    def send_error(self, code, message=None, explain=None):
+        self.json_response(code, {"error": "Request rejected"})
+
     def log_message(self, format, *args):
         pass  # do not log learner inputs
 
@@ -33,16 +87,22 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
         return self.headers.get_all("Host", []) == ["127.0.0.1:" + str(self.server.server_port)]
 
     def respond(self, status, body, content_type):
+        self.close_connection = True
         self.send_response(status)
+        self.send_header("Connection", "close")
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")
         self.send_header("Content-Security-Policy",
                          "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def json_response(self, status, data):
         self.respond(status, json.dumps(data, allow_nan=False).encode(), "application/json; charset=utf-8")
@@ -71,6 +131,10 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 ["http://127.0.0.1:" + str(self.server.server_port)]):
             self.json_response(403, {"error": "Same-origin request required"})
             return
+        fetch_site = self.headers.get_all("Sec-Fetch-Site", [])
+        if fetch_site and fetch_site != ["same-origin"]:
+            self.json_response(403, {"error": "Same-origin request required"})
+            return
         if self.path not in ("/api/solve", "/api/ocr", "/api/tutor", "/api/verify-steps", "/api/practice"):
             self.json_response(404, {"error": "Not found"})
             return
@@ -94,7 +158,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             if ocr:
                 self.json_response(200, recognize(raw, types[0]))
                 return
-            data = json.loads(raw.decode("utf-8"))
+            data = strict_json(raw)
             handler = {"/api/tutor": tutor, "/api/verify-steps": verify, "/api/practice": practice, "/api/solve": solve_problem}[self.path]
             self.json_response(200, handler(data))
         except (ValueError, TypeError, KeyError, ArithmeticError):
@@ -104,6 +168,15 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
 
 
 class LocalServer(HTTPServer):
+    def __init__(self, server_address, handler, bind_and_activate=True):
+        if server_address[0] != "127.0.0.1":
+            raise ValueError("Workspace must bind to IPv4 loopback")
+        super().__init__(server_address, handler, bind_and_activate)
+
+    def handle_error(self, request, client_address):
+        # Do not emit tracebacks containing learner input or local paths.
+        pass
+
     def get_request(self):
         connection, address = super().get_request()
         connection.settimeout(5)
