@@ -22,6 +22,8 @@ class ProductionTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        # The assessment resolves both directories strictly; keep evidence outside the subject.
+        (self.root / "subject").mkdir()
         self.artifacts = self.root / "evidence"
         self.artifacts.mkdir()
         (self.artifacts / "review.txt").write_text("Synthetic test evidence, never real acceptance.\n")

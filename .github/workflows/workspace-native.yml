@@ -128,7 +128,8 @@ jobs:
           name: rebrand-inventory
           path: ${{ runner.temp }}/rebrand-inventory.json
   native-browser:
-    runs-on: ubuntu-24.04
+    # Keep Chromium sandboxing enabled on a runner without Noble's userns restriction.
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
