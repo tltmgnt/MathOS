@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,8 +29,8 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"),
-                                             ("POST", "/api/solve"), ("POST", "/api/ocr")})
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"), ("GET", "/canvas.js"), ("GET", "/voice.js"), ("GET", "/tutor.js"),
+                                             ("POST", "/api/solve"), ("POST", "/api/ocr"), ("POST", "/api/tutor")})
     except ValueError:
         return False
 
@@ -288,7 +288,35 @@ def run_cases(browser, origin):
         }});
         window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
     }"""
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice)
+    def tutor(page):
+        page.locator("#problem").fill("3x=1")
+        for n in range(1,4):
+            page.locator("#tutor-hint").click()
+            expect(page.locator("#tutor-status")).to_have_text(f"Hint {n} of 3.")
+        expect(page.locator("#tutor-output")).not_to_contain_text("x = 1/3")
+        page.locator("#tutor-answer").fill("1/2")
+        page.locator("#tutor-check").click()
+        expect(page.locator("#tutor-status")).to_have_text("Try again.")
+        page.locator("#tutor-answer").fill("2/6")
+        page.locator("#tutor-check").click()
+        expect(page.locator("#tutor-status")).to_have_text("Answer correct.")
+        page.locator("#tutor-derive").click()
+        expect(page.locator("#tutor-output li")).to_have_count(3)
+        expect(page.locator("#tutor-output pre")).to_contain_text("exact-substitution")
+        page.locator("#tutor-alternative").click()
+        expect(page.locator("#tutor-output")).to_contain_text("Divide every term")
+        page.locator("#tutor-topic").select_option("divide")
+        page.locator("#tutor-why").click()
+        expect(page.locator("#tutor-output")).to_contain_text("nonzero coefficient 3")
+        expect(page.locator("#history li")).to_have_count(0)
+        page.locator("#problem").fill("x^2=4")
+        expect(page.locator("#tutor-output")).to_be_empty()
+        page.locator("#tutor-hint").click()
+        expect(page.locator("#tutor-status")).to_contain_text("linear equations only")
+        page.locator("#clear").click()
+        expect(page.locator("#tutor-answer")).to_have_value("")
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture, scratchpad, voice, tutor)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
