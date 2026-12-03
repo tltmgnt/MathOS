@@ -7,6 +7,12 @@ on:
       - 'mathos/research/feature_templates/**'
       - 'mathos/web.py'
       - 'mathos/core.py'
+      - 'remetheon/core.py'
+      - 'remetheon/agents.py'
+      - 'remetheon/math_engine.py'
+      - 'remetheon/ai_engine.py'
+      - 'remetheon/cli.py'
+      - 'remetheon/web.py'
       - 'mathos/agents.py'
       - 'mathos/math_engine.py'
       - 'mathos/research/interface_gaps.py'
@@ -21,6 +27,12 @@ on:
       - 'mathos/research/feature_templates/**'
       - 'mathos/web.py'
       - 'mathos/core.py'
+      - 'remetheon/core.py'
+      - 'remetheon/agents.py'
+      - 'remetheon/math_engine.py'
+      - 'remetheon/ai_engine.py'
+      - 'remetheon/cli.py'
+      - 'remetheon/web.py'
       - 'mathos/agents.py'
       - 'mathos/math_engine.py'
       - 'mathos/research/interface_gaps.py'
@@ -77,7 +89,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: subject
-          # The historical fixture is pinned to an older commit, not the PR tip.
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -96,6 +107,8 @@ jobs:
       - name: Native browser harness tests
         working-directory: subject
         run: python -m unittest discover -s tests -p test_atga_native_browser.py -v
+      - name: Require usable unprivileged user namespaces
+        run: unshare --user --map-root-user true
       - name: Historical candidate browser fixture
         working-directory: subject
         run: |

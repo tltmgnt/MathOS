@@ -42,3 +42,9 @@ The migration candidate is not yet applied to the active combined tree.
 Independent acceptance and authorization remain outstanding. HOLD.
 
 The installed workspace now resides in `remetheon/workspace.py` and adjacent assets and helper modules. The historical synthesis fixture and older research core still use their original technical namespace until coordinated migration; this is a partial namespace migration, not complete removal.
+
+### Core namespace migration batch
+
+The canonical implementation of the six core modules now lives in `remetheon`: mathematical engine, agents, AI engine, core, CLI and web entry point. Transitional imports preserve existing research consumers and legacy model configuration while they migrate. The historical candidate fixtures read their original source bytes from the pinned pre-feature commit, not the new compatibility imports. The full-tree migration planner flags these bridges for manual review, retaining its ordinary collision rejection.
+
+The previous exact-subject migration run generated 1,876 proposed changes, zero residual legacy filenames and 55 manual-review records. The patch has not been applied to the branch. Native HTTP and candidate execution passed on that earlier subject; the Chromium job failed before executing any scenarios because of runner sandbox availability. Browser jobs now request an Ubuntu 22.04 runner and explicitly test unprivileged user namespaces; sandboxing remains required. New-subject tests remain pending.

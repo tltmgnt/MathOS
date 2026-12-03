@@ -63,8 +63,8 @@ def solve_problem(payload, solver=None):
         from remetheon.workspace_tutor import coefficients, canonical_equation
         problem = canonical_equation(*coefficients(payload["problem"].strip()))
         # Do not even construct the external-model adapter on this local path.
-        from mathos.agents import MultiAgentMathOS
-        native = MultiAgentMathOS().solve(problem)
+        from remetheon.agents import MultiAgentRemetheon
+        native = MultiAgentRemetheon().solve(problem)
         result = {"answer": native["answer"],
                   "explanation": "A deterministic solver calculated the answer; the critic checked metadata and the verifier recomputed it.",
                   "verification_status": native["status"],

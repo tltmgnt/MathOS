@@ -14,6 +14,12 @@ on:
       - 'tests/test_atga_feature_execute.py'
       - 'mathos/web.py'
       - 'mathos/core.py'
+      - 'remetheon/core.py'
+      - 'remetheon/agents.py'
+      - 'remetheon/math_engine.py'
+      - 'remetheon/ai_engine.py'
+      - 'remetheon/cli.py'
+      - 'remetheon/web.py'
       - 'mathos/agents.py'
       - 'mathos/math_engine.py'
       - 'mathos/research/atga_cycle.py'
@@ -34,6 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:

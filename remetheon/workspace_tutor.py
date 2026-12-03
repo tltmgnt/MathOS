@@ -2,7 +2,7 @@
 from fractions import Fraction
 import re
 
-from mathos.math_engine import MathEngine
+from remetheon.math_engine import MathEngine
 
 EQUATION = re.compile(r"([+-]?[0-9]+\s*\*?\s*|[+-]?\s*)x\s*([+-] *[0-9]+)?\s*=\s*([+-]?[0-9]+)", re.ASCII)
 ANSWER = re.compile(r"[+-]?[0-9]+(?:/[+-]?[0-9]+)?", re.ASCII)
