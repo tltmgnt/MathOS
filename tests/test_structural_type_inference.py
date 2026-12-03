@@ -2,10 +2,10 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.structural_type_inference import Types, Conflict, infer, specialize_typed
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
-from mathos.memory.theorem_schema import reflexive_schema_term
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.structural_type_inference import Types, Conflict, infer, specialize_typed
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.theorem_schema import reflexive_schema_term
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -104,7 +104,7 @@ class StructuralTypeInferenceTests(unittest.TestCase):
             m.close()
 
     def test_simulated_specialization(self):
-        with patch("mathos.memory.general_theorem.check",
+        with patch("remetheon.memory.general_theorem.check",
                    side_effect=lambda g,**kw:{**obligation(g),"status":"kernel_checked"}):
             self._specialize()
 

@@ -19,7 +19,7 @@ and new lemma generation are not integrated here.
 
 ```sh
 python -m unittest discover -s tests -p 'test_xor_planner.py' -v
-python -m mathos.memory.planning_benchmark --seed 1729 --output artifacts/discovery/planning.json
+python -m remetheon.memory.planning_benchmark --seed 1729 --output artifacts/discovery/planning.json
 ```
 
 The synthetic benchmark uses 12 training lemmas and 20 evaluation cases:

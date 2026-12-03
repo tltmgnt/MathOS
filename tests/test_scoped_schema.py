@@ -2,11 +2,11 @@
 import os
 import unittest
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_schema import _instantiate_scoped, prove_with_schemas, specialize_contextual
-from mathos.memory.theorem_memory import INIT_PROFILE, TheoremMemory
-from mathos.memory.universal_ir import render
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_schema import _instantiate_scoped, prove_with_schemas, specialize_contextual
+from remetheon.memory.theorem_memory import INIT_PROFILE, TheoremMemory
+from remetheon.memory.universal_ir import render
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def graph(*nodes):

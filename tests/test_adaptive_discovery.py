@@ -1,12 +1,12 @@
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.adaptive_discovery import AdaptiveDiscovery, renamed_plan
-from mathos.memory.adaptive_benchmark import corpus, run
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.discovery_benchmark import oracle
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.adaptive_discovery import AdaptiveDiscovery, renamed_plan
+from remetheon.memory.adaptive_benchmark import corpus, run
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.discovery_benchmark import oracle
 
 
 class Adaptive(unittest.TestCase):

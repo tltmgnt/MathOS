@@ -3,7 +3,7 @@
 Run from the repository root:
 
 ```sh
-python -m mathos.memory.discovery_benchmark --seed 1729 --output artifacts/discovery/transfer.json
+python -m remetheon.memory.discovery_benchmark --seed 1729 --output artifacts/discovery/transfer.json
 python -m unittest discover -s tests -p 'test_discovery_benchmark.py' -v
 ```
 

@@ -2,9 +2,9 @@ name: Scenario weighted portfolio selection
 on:
   pull_request:
     paths:
-      - 'mathos/memory/portfolio_selection.py'
+      - 'remetheon/memory/portfolio_selection.py'
       - 'tests/test_portfolio_selection.py'
-      - 'mathos/memory/portfolio_pareto.py'
+      - 'remetheon/memory/portfolio_pareto.py'
       - 'tests/test_portfolio_pareto.py'
       - 'formal/PortfolioScenarioCoverage.lean'
       - '.github/workflows/portfolio-scenario-selection.yml'

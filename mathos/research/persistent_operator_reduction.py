@@ -5,9 +5,9 @@ No Python-to-Lean refinement or formal certificate of the algorithm is claimed.
 """
 import json
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.higher_difference import _add_scaled, _pack
 from mathos.research.operator_algebra import _read, _decode, _encode, _key, _primitive, relation_graph
 from mathos.research.operator_ideal import (

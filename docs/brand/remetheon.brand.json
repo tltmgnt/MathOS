@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "brand_id": "remetheon",
-  "display_name": "REMETHEON",
+  "display_name": "REMETHEON AI",
   "descriptor": "Mathematical Memory Intelligence",
   "tagline": "Every insight remembered. Every proof advanced.",
   "purpose": "A long-term identity for a mathematical research and learning platform combining provenance-aware reasoning, topological proof-gap analysis, and scoped formal checking.",
@@ -57,9 +57,37 @@
   },
   "migration_policy": {
     "github_repo_rename": true,
-    "rename_imports_or_files": false,
+    "rename_imports_or_files": true,
     "preserve_legacy_identifiers": true,
-    "public_facing_name": "REMETHEON",
-    "attribution": "Built on REMETHEON research infrastructure and the TECT-X verification toolkit."
+    "public_facing_name": "REMETHEON AI",
+    "attribution": "Built on REMETHEON research infrastructure and the TECT-X verification toolkit.",
+    "status": "partial_workspace_namespace_migration",
+    "installed_workspace": "remetheon.workspace",
+    "remaining": "Transitional core imports, remaining research modules, historical protocol identities and evidence, documents, and repository-wide references require coordinated review.",
+    "canonical_core": "remetheon.core.Remetheon",
+    "migrated_subpackages": [
+      "remetheon.verify",
+      "remetheon.millennium_omega",
+      "remetheonx",
+      "remetheon.proof_analysis",
+      "remetheon.memory",
+      "remetheon.research (ATGA-R and interface gaps only)"
+    ],
+    "migrated_standalone_modules": [
+      "remetheon.efo",
+      "remetheon.efo_integration",
+      "remetheon.evidence_gap",
+      "remetheon.proof_review",
+      "remetheon.proof_review_benchmark",
+      "remetheon.r3b",
+      "remetheon.r3b_report",
+      "remetheon.tga_lean_bridge",
+      "remetheon.tga_theorem",
+      "remetheon.validation"
+    ],
+    "research_batches": [
+      "ATGA-R and interface gaps",
+      "PNP coloring, color-domain, domain-first and focused SAT"
+    ]
   }
 }

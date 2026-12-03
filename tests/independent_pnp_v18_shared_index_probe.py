@@ -1,7 +1,7 @@
 """Paired archived regression: no retuning of the 80% retrieval allowance."""
 import copy,json,sys
 from collections import Counter
-from mathos.research.pnp_hall_shared_index import solve
+from remetheon.research.pnp_hall_shared_index import solve
 
 
 def probe(prior):

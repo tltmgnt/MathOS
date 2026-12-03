@@ -10,9 +10,9 @@ import json
 from itertools import product
 from math import comb, prod
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import nat_conjectures as nat
 from mathos.research.higher_difference import _base, _pack, _unpack, _shift, _add_scaled
 

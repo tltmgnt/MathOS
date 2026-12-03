@@ -4,6 +4,7 @@ on:
     paths:
       - 'requirements.txt'
       - 'mathos/ai_engine.py'
+      - 'remetheon/ai_engine.py'
       - 'tools/mra_x_gap_agent.py'
       - 'tools/mra_x_topology.py'
       - 'tests/test_openai_sdk.py'
@@ -13,6 +14,7 @@ on:
     paths:
       - 'requirements.txt'
       - 'mathos/ai_engine.py'
+      - 'remetheon/ai_engine.py'
       - 'tools/mra_x_gap_agent.py'
       - 'tools/mra_x_topology.py'
       - 'tests/test_openai_sdk.py'
@@ -44,6 +46,6 @@ jobs:
           MATHOS_REQUIRE_OPENAI_SDK: '1'
         run: python -m unittest discover -s tests -p 'test_openai_sdk.py' -v
       - name: Replay existing reasoning-core regression
-        run: python -m unittest discover -s tests -p 'test_mathos_core.py' -v
+        run: python -m unittest discover -s tests -p 'test_remetheon_core_regression.py' -v
       - name: Record resolved environment
         run: python -m pip freeze

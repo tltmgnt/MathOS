@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 from mathos.research.tga_agent import ROOT
-from mathos.proof_analysis.gap_analysis import Claim, analyze
+from remetheon.proof_analysis.gap_analysis import Claim, analyze
 from mathos.research.tga_proctor_gf2 import NAMES as GF2_NAMES, check
 from mathos.research.tga_proctor_pnp import NAMES as PNP_NAMES
 from scripts.millennium_docx import make_docx, verify

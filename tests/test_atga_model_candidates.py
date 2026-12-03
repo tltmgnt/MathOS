@@ -6,10 +6,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_model_candidates as mc
-from mathos.research import atga_feature_execute as fx
-from mathos.research import atga_synthesis as syn
-from mathos.research import atga_execute as ex
+from remetheon.research import atga_model_candidates as mc
+from remetheon.research import atga_feature_execute as fx
+from remetheon.research import atga_synthesis as syn
+from remetheon.research import atga_execute as ex
 
 SOURCE = Path(__file__).resolve().parents[1]
 
@@ -19,7 +19,7 @@ class Fixture(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "source"
-        # Exact pre-feature fixture; do not synthesize over installed workspace code.
+        # Historical candidate fixture must retain the exact pre-feature implementation.
         files = {p: subprocess.run(["git", "-C", str(SOURCE), "show",
                     "70ed2945a47a79d0eb441f801058d867db210553:" + p],
                     check=True, capture_output=True).stdout for p in fx.DEPENDENCIES}

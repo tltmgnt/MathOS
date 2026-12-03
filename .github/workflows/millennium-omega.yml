@@ -3,7 +3,7 @@ name: Millennium Omega research assurance
 on:
   push:
     paths:
-      - 'mathos/millennium_omega/**'
+      - 'remetheon/millennium_omega/**'
       - 'formal/MillenniumOmega.lean'
       - 'formal/coq/MillenniumOmega.v'
       - 'scripts/millennium_omega_*.py'
@@ -15,7 +15,7 @@ on:
       - '.github/workflows/millennium-omega.yml'
   pull_request:
     paths:
-      - 'mathos/millennium_omega/**'
+      - 'remetheon/millennium_omega/**'
       - 'formal/MillenniumOmega.lean'
       - 'formal/coq/MillenniumOmega.v'
       - 'scripts/millennium_omega_*.py'
@@ -46,7 +46,7 @@ jobs:
       - name: Verify source policy and generate evidence
         run: |
           python scripts/millennium_omega_audit.py --output artifacts/millennium-omega/formal_source_audit.json
-          python -m mathos.millennium_omega --output artifacts/millennium-omega/framework.json
+          python -m remetheon.millennium_omega --output artifacts/millennium-omega/framework.json
           python scripts/millennium_omega_benchmark.py --runs 2 --output artifacts/millennium-omega/benchmark.json
       - uses: actions/upload-artifact@v4
         if: always()

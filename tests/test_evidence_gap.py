@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from mathos.evidence_gap import audit, KINDS, PREDECESSOR
+from remetheon.evidence_gap import audit, KINDS, PREDECESSOR
 
 
 class EvidenceGapTests(unittest.TestCase):

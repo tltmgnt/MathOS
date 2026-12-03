@@ -2,11 +2,11 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_schema import specialize_contextual, prove_with_schemas
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_schema import specialize_contextual, prove_with_schemas
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Limits
 
 
 def graph(*nodes):
@@ -72,7 +72,7 @@ class ContextualSchemaTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -95,7 +95,7 @@ class ContextualSchemaTests(unittest.TestCase):
             mem.close()
 
     def test_budget_and_deferred_backend(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 schema(mem)
@@ -103,14 +103,14 @@ class ContextualSchemaTests(unittest.TestCase):
                 before = list(mem.db.iterdump())
                 self.assertEqual(prove_with_schemas(ctx, limits=Limits(max_work=1))["status"], "deferred")
                 self.assertEqual(list(mem.db.iterdump()), before)
-                with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+                with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
                     self.assertEqual(prove_with_schemas(ctx)["status"], "deferred")
                 self.assertEqual(list(mem.db.iterdump()), before)
             finally:
                 mem.close()
 
     def test_uninferred_parameter_and_nested_binder_are_not_guessed(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 # forall n : Nat, forall m : Nat, n = n; m is not inferable.

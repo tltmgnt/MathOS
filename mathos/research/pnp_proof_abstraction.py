@@ -4,7 +4,7 @@ Templates are contradictions of a conjunction of explicit axioms, not
 unconditional clauses or proof of a complexity lower bound.
 """
 from .pnp_structural_kernel import normalize, validate, Exhausted
-from .pnp_resolution_refutation import verify as verify_resolution
+from remetheon.research.pnp_resolution_refutation import verify as verify_resolution
 
 MAX_RECORDS=50_000
 MAX_MATCH=4096

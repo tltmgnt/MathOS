@@ -11,9 +11,9 @@ not canonical elaborated proof-term hashes**. The trusted checkout, installed
 toolchain and their execution environment remain within the trust boundary.
 
 ```python
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lean_bridge import remember_registered
-from mathos.memory.lifecycle import revalidate, quarantine, rebuild
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lean_bridge import remember_registered
+from remetheon.memory.lifecycle import revalidate, quarantine, rebuild
 
 k = Knowledge("research.db")
 try:

@@ -6,7 +6,7 @@
 **Scope:** Deterministic structural, evidence, and scope diagnostics. **Not** a proof assistant, automatic discovery model, independent theorem reviewer, or mathematical certification system.
 
 This prototype links TECT-X's [six-theme evidence taxonomy](TECT_X_THEMATIC_REGISTER.v1.json) to
-MathOS's existing [AND/OR proof-dependency engine](../../mathos/proof_analysis/gap_analysis.py).
+MathOS's existing [AND/OR proof-dependency engine](../../remetheon/proof_analysis/gap_analysis.py).
 It asks a bounded, falsifiable question: *What authored proof obligations remain unresolved,
 which recur across candidate routes, where could a finite experiment be mistaken for a
 universal theorem, and are the evidentiary links internally consistent?*

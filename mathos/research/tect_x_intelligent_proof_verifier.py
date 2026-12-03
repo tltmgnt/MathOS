@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from mathos.proof_analysis.gap_analysis import Claim, analyze
+from remetheon.proof_analysis.gap_analysis import Claim, analyze
 from mathos.research.tect_x_thematic_gate import ROOT, evaluate_register
 
 CASES_PATH = "docs/research/TECT_X_PROOF_VERIFIER_CASES.v1.json"

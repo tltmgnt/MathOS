@@ -5,7 +5,7 @@ from .pnp_structural_kernel import Budget, Exhausted, validate
 from .pnp_unified_portfolio import fingerprint
 from .pnp_evidence_scheduler import execute, replay, _limits
 from .pnp_certified_learning import candidates, verify_lemma, _options, RECORDS
-from . import pnp_resolution_refutation as resolution
+from remetheon.research import pnp_resolution_refutation as resolution
 from . import pnp_proof_abstraction as abstraction
 
 SCHEMA = "mathos-pnp-adaptive-decision/1"

@@ -4,12 +4,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_algebraic_hierarchy as h
-from mathos.memory import kernel_composition as c
-from mathos.memory import kernel_invariant_theory as k
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory import theorem_memory as tm
+from remetheon.memory import kernel_algebraic_hierarchy as h
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import kernel_invariant_theory as k
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory import theorem_memory as tm
 
 
 def simulated(graph,**kwargs):
@@ -116,7 +116,7 @@ class AlgebraicHierarchyTests(unittest.TestCase):
             m = tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(m.close)
             path = Path(directory)/"hierarchy.sqlite"
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 source = admit_probe(m,"law",["Nat","left_distrib"])
                 lab = h.HierarchyLab(path,m)
                 self.assertEqual(lab.seed(source),["Nat"])
@@ -145,7 +145,7 @@ class AlgebraicHierarchyTests(unittest.TestCase):
         self.addCleanup(m.close)
         lab = h.HierarchyLab(":memory:",m)
         self.addCleanup(lab.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             event = lab._work()
             self.assertEqual(event["status"],"pending")
         self.assertIsNone(lab.result("generic",["image",0,0]))

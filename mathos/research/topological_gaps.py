@@ -7,8 +7,8 @@ MathOS lacks every component.
 """
 import json
 
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.tga_level6 import report, replay
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.tga_level6 import report, replay
 
 WORK = {
     "general_topology": "Integrate Mathlib spaces, filters, continuous maps and compact images with typed replay",

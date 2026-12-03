@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from fractions import Fraction
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.operator_algebra import _encode
 from mathos.research.polynomial_conservation import polynomial_map
 from mathos.research.observable_closure import problem,ObservableClosure,verify,prove

@@ -3,7 +3,7 @@ import argparse
 import json
 import time
 from mathos.research.domain_router import obligation_id,compute,verify
-from mathos.memory.theorem_memory import _json
+from remetheon.memory.theorem_memory import _json
 
 
 def evaluate(rows):

@@ -1,6 +1,6 @@
 # Topological Gap Analysis Ω — Curriculum practicum
 
-**Status:** proposed instructional application of MathOS's structural gap framework. This does not validate a topological theorem, mathematical research outcome, or causal impact. Use [the MathOS architecture](../../docs/architecture.md) and [proof-dependency semantics](../../mathos/proof_analysis/gap_analysis.py) as the existing operational boundary.
+**Status:** proposed instructional application of MathOS's structural gap framework. This does not validate a topological theorem, mathematical research outcome, or causal impact. Use [the MathOS architecture](../../docs/architecture.md) and [proof-dependency semantics](../../remetheon/proof_analysis/gap_analysis.py) as the existing operational boundary.
 
 ## Study goal
 
@@ -30,7 +30,7 @@ The modeled minimal completion set is `{proof_scope, reproduction, external_revi
 ## Reproduce with the repository analyzer
 
 ```python
-from mathos.proof_analysis.gap_analysis import Claim, analyze
+from remetheon.proof_analysis.gap_analysis import Claim, analyze
 
 graph = {
     "logic": Claim("Foundational logic (assumed for this model)", "established_external"),

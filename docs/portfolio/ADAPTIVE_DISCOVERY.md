@@ -17,8 +17,8 @@ Persistence is opt-in and records the existing provenance policy.
 
 ```sh
 python -m unittest discover -s tests -p 'test_adaptive_discovery.py' -v
-python -m mathos.memory.adaptive_benchmark --output artifacts/discovery/adaptive.json
-python -m mathos.memory.adaptive_benchmark --timing
+python -m remetheon.memory.adaptive_benchmark --output artifacts/discovery/adaptive.json
+python -m remetheon.memory.adaptive_benchmark --timing
 ```
 
 The seven-case synthetic benchmark intentionally includes an exact cache hit,

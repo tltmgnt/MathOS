@@ -6,17 +6,17 @@
   "items": {
     "persistent_mathematical_memory": {
       "state": "implemented_scoped",
-      "evidence": ["mathos/memory/store.py", "tests/test_memory_verify.py", "mathos/research/pnp_hall_witness_memory.py"],
+      "evidence": ["remetheon/memory/store.py", "tests/test_memory_verify.py", "remetheon/research/pnp_hall_witness_memory.py"],
       "not_established": ["integration with existing template library", "Lean proof-term hashing", "shipped Remetheon Chronicle service"]
     },
     "general_autonomous_theorem_discovery": {
       "state": "partial_scoped_to_registered_finite_systems",
-      "evidence": ["mathosx/autonomy.py"],
+      "evidence": ["remetheonx/autonomy.py"],
       "not_established": ["general held-out benchmark", "generality beyond registered families"]
     },
     "independent_scientific_validation": {
       "state": "outstanding",
-      "evidence": ["mathos/verify/rup.py", "mathos/research/pnp_indexed_rup.py"],
+      "evidence": ["remetheon/verify/rup.py", "remetheon/research/pnp_indexed_rup.py"],
       "external_independent_reproduction_completed": false,
       "not_established": ["external replication of headline claims", "independent expert acceptance"]
     },

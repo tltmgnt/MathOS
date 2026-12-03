@@ -6,13 +6,13 @@ This is a developer reproduction path, not external independent evaluation.
 """
 import json
 
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     MATHLIB_PROFILE, ReplayFailure, TheoremMemory, _contract, _dependencies, _digest, _id, _json,
 )
-from mathos.memory.portable_theorems import export_records, import_records
-from mathos.memory.proof_dependency_audit import audit
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.memory.portable_theorems import export_records, import_records
+from remetheon.memory.proof_dependency_audit import audit
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import unified_dynamics as u
 from mathos.research.replay_audit_status import audit_failure
 

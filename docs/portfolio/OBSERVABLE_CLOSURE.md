@@ -21,7 +21,7 @@ closes on H=(y,x^2). Its linear abstraction is G(u,v)=(u+v,v).
 
 ```python
 from fractions import Fraction
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.operator_algebra import _encode
 from mathos.research.polynomial_conservation import polynomial_map
 from mathos.research.observable_closure import problem, ObservableClosure, verify

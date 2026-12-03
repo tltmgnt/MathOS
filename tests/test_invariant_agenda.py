@@ -5,7 +5,7 @@ from fractions import Fraction
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory,_digest
+from remetheon.memory.theorem_memory import TheoremMemory,_digest
 from mathos.research.operator_algebra import _encode
 from mathos.research.polynomial_conservation import polynomial_map,verify
 from mathos.research.invariant_transport import bridge

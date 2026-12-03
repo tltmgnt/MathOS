@@ -4,9 +4,9 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
-from mathos.memory.proof_dependency_audit import audit, impacted
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
+from remetheon.memory.proof_dependency_audit import audit, impacted
 
 
 def graph(*nodes):
@@ -37,11 +37,11 @@ class ProofDependencyAuditTests(unittest.TestCase):
     def setUp(self):
         self.m=TheoremMemory(":memory:")
         self.addCleanup(self.m.close)
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated):
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated):
             self.leaf,self.fn,self.middle,self.root=fixture(self.m)
 
     def test_structure_budget_and_fresh_replay(self):
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated) as checker:
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated) as checker:
             report=audit(self.m,[self.root,self.fn],work_cap=100000,check_cap=0)
             self.assertEqual([r["status"] for r in report["reports"]],
                              ["structural_only","structural_only"])
@@ -70,7 +70,7 @@ class ProofDependencyAuditTests(unittest.TestCase):
         with self.m.db:
             self.m.db.execute("DELETE FROM theorem_dependency WHERE parent=? AND child=?",
                               (self.middle,self.leaf))
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated) as checker:
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated) as checker:
             report=audit(self.m,[self.root,self.middle,self.leaf,self.fn],
                          work_cap=100000,check_cap=10)
             self.assertEqual([r["status"] for r in report["reports"]],
@@ -83,7 +83,7 @@ class ProofDependencyAuditTests(unittest.TestCase):
     def test_index_only_anomaly_and_recipe_tamper(self):
         with self.m.db:
             self.m.db.execute("INSERT INTO theorem_dependency VALUES (?,?)",(self.root,self.leaf))
-        with patch("mathos.memory.general_theorem.check",side_effect=simulated) as checker:
+        with patch("remetheon.memory.general_theorem.check",side_effect=simulated) as checker:
             report=audit(self.m,[self.root],work_cap=100000,check_cap=10)
             self.assertEqual(report["reports"][0]["status"],"index_inconsistent")
             self.assertEqual(checker.call_count,0)
@@ -102,11 +102,11 @@ class ProofDependencyAuditTests(unittest.TestCase):
             self.assertEqual(checker.call_count,0)
 
     def test_unavailable_and_wrong_goal_not_falsity(self):
-        with patch("mathos.memory.general_theorem.check",return_value={"status":"unavailable"}):
+        with patch("remetheon.memory.general_theorem.check",return_value={"status":"unavailable"}):
             report=audit(self.m,[self.root],work_cap=100000,check_cap=10)
             self.assertEqual(report["reports"][0]["status"],"replay_unconfirmed")
             self.assertEqual(report["reports"][0]["checker_status"],"unavailable")
-        with patch("mathos.memory.general_theorem.check",
+        with patch("remetheon.memory.general_theorem.check",
                    return_value={**obligation(ARROW),"status":"kernel_checked"}):
             report=audit(self.m,[self.leaf],work_cap=100000,check_cap=10)
             self.assertEqual(report["reports"][0]["status"],"replay_unconfirmed")

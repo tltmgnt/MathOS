@@ -2,6 +2,7 @@ name: PNP proof library v17
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_proof_library.py'
       - 'mathos/research/pnp_library_frontier.py'
       - 'tests/test_pnp_proof_library.py'

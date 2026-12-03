@@ -6,7 +6,7 @@ on:
     paths:
       - 'mathos/research/tga_all_problems.py'
       - 'mathos/research/millennium_followup*.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'docs/research/CLAY_*.json'
       - 'docs/proof-analysis/OBLIGATIONS.v1.json'
       - 'tests/test_tga_all_problems.py'
@@ -16,7 +16,7 @@ on:
     paths:
       - 'mathos/research/tga_all_problems.py'
       - 'mathos/research/millennium_followup*.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'docs/research/CLAY_*.json'
       - 'docs/proof-analysis/OBLIGATIONS.v1.json'
       - 'tests/test_tga_all_problems.py'

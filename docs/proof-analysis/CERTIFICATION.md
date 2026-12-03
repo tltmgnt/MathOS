@@ -57,7 +57,7 @@ Python 3.10+; standard library only. Run from the MathOS repository root:
 
 ```sh
 python -m unittest discover -s tests -p "test_proof_*.py" -v
-python -m mathos.proof_analysis --run-tests --output-dir artifacts/proof-analysis
+python -m remetheon.proof_analysis --run-tests --output-dir artifacts/proof-analysis
 ```
 
 Inspect certification_audit.json for separate gates. Any unmet mathematical gate

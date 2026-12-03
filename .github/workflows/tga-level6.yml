@@ -3,7 +3,7 @@ name: TGA exact gap analysis and replay
 on:
   pull_request:
     paths:
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'mathos/research/tga_universal_bridges.py'
       - 'mathos/research/tga_u003.py'
       - 'tests/test_proof_*.py'
@@ -15,7 +15,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'mathos/research/tga_universal_bridges.py'
       - 'mathos/research/tga_u003.py'
       - 'tests/test_proof_*.py'
@@ -49,7 +49,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_tga_universal_bridges.py' -v
           python -m unittest discover -s tests -p 'test_tga_u003.py' -v
       - name: Replay current research route models
-        run: python -m mathos.proof_analysis.tga_level6 suite "$RUNNER_TEMP/tga-replay"
+        run: python -m remetheon.proof_analysis.tga_level6 suite "$RUNNER_TEMP/tga-replay"
       - name: Compare old and new on fixed software workloads
         run: python scripts/tga_exact_benchmark.py --output "$RUNNER_TEMP/tga-benchmark.json"
       - uses: actions/upload-artifact@v4

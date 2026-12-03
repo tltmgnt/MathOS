@@ -35,6 +35,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(bm.rename(old.upper() + "_HOST"), "REMETHEON_HOST")
         self.assertEqual(bm.rename("https://github.com/tltmgnt/" + old + "/pull/1"),
                          "https://github.com/tltmgnt/REMETHEON-AI/pull/1")
+        self.assertEqual(bm.rename("tltmgnt/" + old), "tltmgnt/REMETHEON-AI")
 
     def test_read_only_plan_and_protection(self):
         old = bm.OLD
@@ -55,6 +56,61 @@ class MigrationTests(unittest.TestCase):
         self.write("remetheon/core.py", "x=2")
         self.commit()
         with self.assertRaises(ValueError):
+            bm.plan(self.root)
+
+    def test_explicit_transitional_bridge_is_retained(self):
+        old = bm.OLD + "/core.py"
+        self.write(old, bm.BRIDGE_MARKER.decode() + "from remetheon import core\n")
+        self.write("remetheon/core.py", "x=2")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertNotIn(old, changes)
+        self.assertIn({"path":old,"reason":"transitional-import-review"},
+                      packet["body"]["manual_review"])
+
+    def test_distinct_canonical_and_regression_test_destinations(self):
+        self.write("tests/test_remetheon_core.py", "canonical suite")
+        self.write("tests/test_remetheon_core_regression.py", "original regression suite")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(changes, {})
+        self.assertEqual(packet["body"]["manual_review"], [])
+        self.assertEqual(packet["body"]["tracked_files"], 2)
+
+    def test_known_research_initializer_collision_is_retained_for_review(self):
+        old = bm.OLD + "/research/__init__.py"
+        self.write(old, '"""Bounded mathematical research probes; not Millennium proof certification."""\n')
+        self.write("remetheon/research/__init__.py",
+                   '"""Scoped mathematical research and governed repair; not theorem certification."""\n')
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(changes, {})
+        self.assertIn({"path": old, "reason": "research-package-initializer-review"},
+                      packet["body"]["manual_review"])
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_unknown_research_initializer_collision_rejected(self):
+        self.write(bm.OLD + "/research/__init__.py", "x = 1\n")
+        self.write("remetheon/research/__init__.py", "x = 2\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Destination collision"):
+            bm.plan(self.root)
+
+    def test_research_alias_is_retained_for_manual_review(self):
+        old = bm.OLD + "/research/pnp_algebra_frontier.py"
+        alias = ('"""Transitional module alias for canonical research."""\n'
+                 'import sys\nfrom remetheon.research import pnp_algebra_frontier as _implementation\n'
+                 'sys.modules[__name__] = _implementation\n')
+        self.write(old, alias)
+        self.write("remetheon/research/pnp_algebra_frontier.py", "x=2\n")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertNotIn(old, changes)
+        self.assertIn({"path": old, "reason": "transitional-research-import-review"},
+                      packet["body"]["manual_review"])
+        self.write(old, alias + "x=1\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Destination collision"):
             bm.plan(self.root)
 
     def test_dirty_source_rejected(self):

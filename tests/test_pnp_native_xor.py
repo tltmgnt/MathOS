@@ -3,14 +3,14 @@ import json
 import random
 import unittest
 from itertools import product
-from mathos.research import pnp_native_xor_conflict as native
-from mathos.research import pnp_native_xor_portfolio as portfolio
-from mathos.research.pnp_native_xor_frontier import manifest,reference,control,hidden
-from mathos.research.pnp_xor_frontier import encode
-from mathos.research.pnp_xor_subsystem import extract
-from mathos.research.pnp_conflict_frontier import bitset20
-from mathos.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research import pnp_native_xor_conflict as native
+from remetheon.research import pnp_native_xor_portfolio as portfolio
+from remetheon.research.pnp_native_xor_frontier import manifest,reference,control,hidden
+from remetheon.research.pnp_xor_frontier import encode
+from remetheon.research.pnp_xor_subsystem import extract
+from remetheon.research.pnp_conflict_frontier import bitset20
+from remetheon.research.pnp_structural_kernel import Budget
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 
 
 def budget():

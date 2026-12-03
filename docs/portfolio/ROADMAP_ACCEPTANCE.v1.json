@@ -13,13 +13,13 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/open_research.py",
+          "reference": "remetheon/memory/open_research.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/open_affine.py",
+          "reference": "remetheon/memory/open_affine.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -42,13 +42,13 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/open_research.py",
+          "reference": "remetheon/memory/open_research.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/open_agenda.py",
+          "reference": "remetheon/memory/open_agenda.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -129,13 +129,13 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/universal_ir.py",
+          "reference": "remetheon/memory/universal_ir.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/mathlib_adapter.py",
+          "reference": "remetheon/memory/mathlib_adapter.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
         }
@@ -152,13 +152,13 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/theorem_memory.py",
+          "reference": "remetheon/memory/theorem_memory.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/proof_dependency_audit.py",
+          "reference": "remetheon/memory/proof_dependency_audit.py",
           "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
           "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
         },
@@ -229,7 +229,7 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/proof_discovery.py",
+          "reference": "remetheon/memory/proof_discovery.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -252,7 +252,7 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/theorem_schema.py",
+          "reference": "remetheon/memory/theorem_schema.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -275,7 +275,7 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/adaptive_research.py",
+          "reference": "remetheon/memory/adaptive_research.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -298,7 +298,7 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/theory_discovery.py",
+          "reference": "remetheon/memory/theory_discovery.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -321,13 +321,13 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/parallel_research.py",
+          "reference": "remetheon/memory/parallel_research.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/portable_theorems.py",
+          "reference": "remetheon/memory/portable_theorems.py",
           "source_sha": "981a2d5053377f67a3f56cffba6dcc5b3b65c734",
           "scope": "Source inspected at Ω-102 selected stack head; implementation, proof or regression source only; acceptance and execution not established."
         },
@@ -362,7 +362,7 @@
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/structural_type_inference.py",
+          "reference": "remetheon/memory/structural_type_inference.py",
           "source_sha": "42d22305f2a377028949ebf43ac0f0b06a4fa434",
           "scope": "Scoped simple type inference, polymorphic instantiation, occurs-check unification and typed schema specialization."
         },
@@ -661,7 +661,7 @@
       "evidence": [
         {
           "kind": "source",
-          "reference": "mathos/memory/mathlib_adapter.py",
+          "reference": "remetheon/memory/mathlib_adapter.py",
           "source_sha": "008126c6ac7d2e48bcb9a94b45e0fe9c67788f4a",
           "scope": "Implementation or proof source; not acceptance evidence."
         },
@@ -708,7 +708,7 @@
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/proof_archive.py",
+          "reference": "remetheon/memory/proof_archive.py",
           "source_sha": "70f8b5c559f6fd38d84e90deed23c0a78f752c41",
           "scope": "Normalized content-addressed graph and recipe storage, paged copy and fresh dependency replay."
         },
@@ -1151,7 +1151,7 @@
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/proof_dependency_audit.py",
+          "reference": "remetheon/memory/proof_dependency_audit.py",
           "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
           "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
         },
@@ -1518,7 +1518,7 @@
         },
         {
           "kind": "source",
-          "reference": "mathos/memory/proof_dependency_audit.py",
+          "reference": "remetheon/memory/proof_dependency_audit.py",
           "source_sha": "eab5977f5d107b9c5203943ab995171fddcb341d",
           "scope": "Read-only recipe dependency graph integrity audit, scoped impact report and fresh native replay."
         },

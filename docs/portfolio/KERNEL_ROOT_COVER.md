@@ -95,8 +95,8 @@ statement or general Sturm variation theorem.
 ## Admission and replay
 
 ```python
-from mathos.memory import kernel_root_cover as k
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_root_cover as k
+from remetheon.memory.theorem_memory import TheoremMemory
 
 f = [{"powers":[4],"coefficient":"1"},
      {"powers":[2],"coefficient":"-4"},

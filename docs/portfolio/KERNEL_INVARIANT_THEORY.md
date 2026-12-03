@@ -51,7 +51,7 @@ discovery mechanism.
 ## Running and recovery
 
 ```python
-from mathos.memory.kernel_invariant_theory import InvariantLab
+from remetheon.memory.kernel_invariant_theory import InvariantLab
 
 lab = InvariantLab("algebraic.sqlite", theorem_memory)
 try:

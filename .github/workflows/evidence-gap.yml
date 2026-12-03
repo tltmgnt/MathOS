@@ -2,14 +2,14 @@ name: Research evidence gap gate
 on:
   pull_request:
     paths:
-      - 'mathos/evidence_gap.py'
+      - 'remetheon/evidence_gap.py'
       - 'tests/test_evidence_gap.py'
       - 'docs/implementation/RESEARCH_EVIDENCE_GAP.md'
       - '.github/workflows/evidence-gap.yml'
   push:
     branches: [main]
     paths:
-      - 'mathos/evidence_gap.py'
+      - 'remetheon/evidence_gap.py'
       - 'tests/test_evidence_gap.py'
       - 'docs/implementation/RESEARCH_EVIDENCE_GAP.md'
       - '.github/workflows/evidence-gap.yml'
@@ -30,4 +30,4 @@ jobs:
       - name: Verify offline evidence lineage and negative controls
         run: python -m unittest discover -s tests -p 'test_evidence_gap.py' -v
       - name: Compile audit module
-        run: python -m py_compile mathos/evidence_gap.py
+        run: python -m py_compile remetheon/evidence_gap.py

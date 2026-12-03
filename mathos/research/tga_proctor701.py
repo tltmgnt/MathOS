@@ -9,7 +9,7 @@ import subprocess
 from urllib.request import Request,urlopen
 from mathos.research.tga_agent import ROOT
 from mathos.research.tga_proctor_advanced import canonical
-from mathos.proof_analysis.gap_analysis import Claim,analyze
+from remetheon.proof_analysis.gap_analysis import Claim,analyze
 from scripts.millennium_docx import make_docx,verify
 
 REG=ROOT/"curriculum/academy/proctor/701-contracts.json"

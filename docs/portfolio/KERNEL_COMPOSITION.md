@@ -58,8 +58,8 @@ its theorem record identity on successful replay. It does not mine
 arbitrary subexpressions inside existential or dependent binders.
 
 ```python
-from mathos.memory import kernel_composition as c
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_composition as c
+from remetheon.memory.theorem_memory import TheoremMemory
 
 memory = TheoremMemory("theorems.sqlite", mathlib_root="/trusted/mathlib4")
 # source is an already admitted Mathlib theorem record identity.
@@ -94,7 +94,7 @@ identity for the same goal, so an expanded theory can revisit previous
 unresolved conjectures.
 
 ```python
-from mathos.memory.kernel_conjecture_agenda import ConjectureAgenda
+from remetheon.memory.kernel_conjecture_agenda import ConjectureAgenda
 
 agenda = ConjectureAgenda("conjectures.sqlite", memory)
 job = agenda.add(goal_graph)

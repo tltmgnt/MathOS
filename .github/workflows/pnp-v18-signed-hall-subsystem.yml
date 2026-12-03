@@ -2,8 +2,10 @@ name: PNP v18 signed Hall subsystem
 on:
   pull_request:
     paths:
-      - 'mathos/research/pnp_signed_hall_subsystem.py'
-      - 'mathos/research/pnp_bounded_matching.py'
+      - 'remetheon/research/pnp_signed_hall_subsystem.py'
+      - 'remetheon/research/pnp_hall_embedding_search.py'
+      - 'remetheon/research/pnp_hall_rectangular_embedding.py'
+      - 'remetheon/research/pnp_bounded_matching.py'
       - 'tests/independent_pnp_v18_signed_hall_probe.py'
       - '.github/workflows/pnp-v18-signed-hall-subsystem.yml'
   workflow_dispatch:

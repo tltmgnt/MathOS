@@ -15,6 +15,35 @@ import zipfile
 OLD = "math" + "os"
 PATTERN = re.compile(OLD, re.IGNORECASE)
 MAX_FILE = 16 * 1024 * 1024
+BRIDGE_NAMES = ("__init__", "math_engine", "agents", "ai_engine", "core", "cli", "web")
+BRIDGE_MARKER = b'"""Transitional import for existing research consumers; implementation lives in remetheon."""\n'
+
+
+# Known research compatibility aliases are retained, not overwritten.
+RESEARCH_BRIDGES = frozenset("""
+pnp_algebra_frontier pnp_certificate_routes pnp_compositional pnp_constraint_algebra
+pnp_evidence_benchmark pnp_evidence_scheduler pnp_failure_synthesis pnp_outcome_engine
+pnp_outcome_registry pnp_recursive_frontier pnp_recursive_separators pnp_reduction_portfolio
+pnp_resolution_refutation pnp_structural_kernel pnp_triple_parity pnp_unified_portfolio
+""".split())
+
+
+def research_bridge(name, raw):
+    path = Path(name)
+    if path.parent.as_posix() != OLD + "/research" or path.suffix != ".py" or path.stem not in RESEARCH_BRIDGES:
+        return False
+    try:
+        lines = raw.decode("utf-8").splitlines()
+    except UnicodeError:
+        return False
+    if not lines or not re.fullmatch(r'"""Transitional [^"\n]+"""', lines[0]):
+        return False
+    body = "\n".join(line for line in lines[1:] if line.strip())
+    prefix = "import sys\nfrom remetheon.research import " + path.stem + " as _implementation\n"
+    alias = "sys.modules[__name__] = _implementation"
+    cli = 'if __name__ == "__main__":\n    raise SystemExit(_implementation.main())\n'
+    return body in (prefix + alias, prefix + cli + alias,
+                    prefix + cli + "else:\n    " + alias)
 
 
 def rename(value, *, path=False):
@@ -26,7 +55,7 @@ def rename(value, *, path=False):
             return "remetheon"
         return "Remetheon"
     if not path:
-        value = re.sub(r"(?i)(github\.com/tltmgnt/)" + OLD + r"(?=/|[\s#?)]|$)",
+        value = re.sub(r"(?i)(\btltmgnt/)" + OLD + r"(?=/|[\s#?)]|$)",
                        r"\g<1>REMETHEON-AI", value)
     return PATTERN.sub(replacement, value)
 
@@ -95,6 +124,33 @@ def plan(root):
             continue
         raw = file.read_bytes()
         target = rename(name, path=True)
+        # Retain explicitly identified compatibility files pending consumer migration.
+        # A normal conflicting implementation must still fail closed.
+        if (name in {OLD + "/" + n + ".py" for n in BRIDGE_NAMES}
+                and (root / target).is_file() and target != name
+                and (raw.startswith(BRIDGE_MARKER)
+                     or (name == OLD + "/__init__.py" and
+                         raw == (root / target).read_bytes()))):
+            blocked.append({"path": name, "reason": "transitional-import-review"})
+            continue
+        if (target != name and target in tracked and (root / target).is_file()
+                and not (root / target).is_symlink()
+                and not any(p.is_symlink() for p in (root / target).parents
+                            if p != root and p.is_relative_to(root))
+                and research_bridge(name, raw)):
+            blocked.append({"path": name, "reason": "transitional-research-import-review"})
+            continue
+        # Both research package initializers are currently docstring-only.
+        # Preserve the exact known pair for manual review, never overwrite either.
+        if (name == OLD + "/research/__init__.py"
+                and target == "remetheon/research/__init__.py"
+                and target in tracked and not (root / target).is_symlink()
+                and not (root / target).parent.is_symlink()
+                and (root / target).is_file()
+                and raw == b'"""Bounded mathematical research probes; not Millennium proof certification."""\n'
+                and (root / target).read_bytes() == b'"""Scoped mathematical research and governed repair; not theorem certification."""\n'):
+            blocked.append({"path": name, "reason": "research-package-initializer-review"})
+            continue
         if target in destinations and destinations[target] != name:
             raise ValueError("Destination collision: " + target)
         destinations[target] = name

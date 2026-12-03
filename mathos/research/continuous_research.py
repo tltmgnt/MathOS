@@ -8,11 +8,11 @@ import json
 import math
 import time
 
-from mathos.memory.adaptive_research import AdaptiveResearch
-from mathos.memory.theorem_memory import (
+from remetheon.memory.adaptive_research import AdaptiveResearch
+from remetheon.memory.theorem_memory import (
     INIT_PROFILE, MATHLIB_PROFILE, ReplayFailure, TheoremMemory, _digest, _json,
 )
-from mathos.memory.theory_discovery import TheoryDiscovery
+from remetheon.memory.theory_discovery import TheoryDiscovery
 from mathos.research import external_prover
 from mathos.research.research_acceleration import GapAgenda, worker_packet
 from mathos.research.research_acceleration_cli import read

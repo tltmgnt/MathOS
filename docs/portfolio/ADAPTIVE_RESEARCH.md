@@ -8,8 +8,8 @@ to other goals with the same coarse syntactic context.
 ## Usage
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.adaptive_research import AdaptiveResearch
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.adaptive_research import AdaptiveResearch
 
 goal = {"nodes": [
     {"op": "prop"},

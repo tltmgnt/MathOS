@@ -2,10 +2,10 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.proof_discovery import ProofDiscovery
-from mathos.memory.theorem_memory import TheoremMemory, _digest, _json
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.memory.proof_discovery import ProofDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory, _digest, _json
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def graph(*nodes):
@@ -30,7 +30,7 @@ def rows(mem):
 
 class DiscoveryGapTests(unittest.TestCase):
     def test_read_only_planning_is_not_proof(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._logical_lifecycle()
 
     def _logical_lifecycle(self):
@@ -63,7 +63,7 @@ class DiscoveryGapTests(unittest.TestCase):
             mem.close()
 
     def test_cycle_rejected_and_quarantined_routes(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._cycle_lifecycle()
 
     def _cycle_lifecycle(self):
@@ -92,7 +92,7 @@ class DiscoveryGapTests(unittest.TestCase):
             mem.close()
 
     def test_rehashed_wrong_route_and_wrong_goal_pointer(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 plan = ProofDiscovery(mem, AND)

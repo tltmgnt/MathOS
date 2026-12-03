@@ -3,7 +3,7 @@ import math
 import tempfile
 import unittest
 from pathlib import Path
-from mathos.r3b import (
+from remetheon.r3b import (
     Observation, REQUIRED_METADATA, advantage, factorial_design, holm_adjust,
     interaction, paired_comparison, replication_fidelity, replication_resistance,
     write_record, FIDELITY_DIMENSIONS,
@@ -57,7 +57,7 @@ class R3BTests(unittest.TestCase):
 
 class MatchedRunnerTests(unittest.TestCase):
     def test_inputs_are_isolated_and_budgets_matched(self):
-        from mathos.r3b import BASELINES, run_matched
+        from remetheon.r3b import BASELINES, run_matched
         calls = []
         class Adapter:
             def evaluate(self, task, *, seed, budget):

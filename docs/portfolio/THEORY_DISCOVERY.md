@@ -13,8 +13,8 @@ example for a higher-level abstraction.
 ## Example: abstracting over types
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.theory_discovery import TheoryDiscovery, pattern_term
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theory_discovery import TheoryDiscovery, pattern_term
 
 def family(name):
     return {"nodes": [

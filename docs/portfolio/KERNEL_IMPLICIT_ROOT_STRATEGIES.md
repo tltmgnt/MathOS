@@ -97,8 +97,8 @@ the proposed guards form a complete kernel-certified partition.
 ## Usage
 
 ```python
-from mathos.memory import kernel_implicit_root_strategies as r
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_implicit_root_strategies as r
+from remetheon.memory.theorem_memory import TheoremMemory
 
 data = dict(
     free=1, quantifiers=["exists","exists"],

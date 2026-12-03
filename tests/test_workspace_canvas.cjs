@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {test}=require("node:test");
-const canvas=require("../mathos/workspace_assets/canvas.js");
+const canvas=require("../remetheon/workspace_assets/canvas.js");
 test("coordinates clamp and normalize reverse selection",()=>{
  assert.deepEqual(canvas.point(-10,999),{x:0,y:540});
  assert.deepEqual(canvas.region({x:80,y:90},{x:20,y:10}),{x:20,y:10,w:60,h:80});

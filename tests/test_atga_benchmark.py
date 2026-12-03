@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.research import atga_benchmark as bench
+from remetheon.research import atga_benchmark as bench
 
 
 class BenchmarkTests(unittest.TestCase):

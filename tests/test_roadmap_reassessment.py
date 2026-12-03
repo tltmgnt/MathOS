@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research.roadmap_reassessment import reassess
 
 ROOT=Path(__file__).resolve().parents[1]

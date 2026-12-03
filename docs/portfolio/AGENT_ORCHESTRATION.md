@@ -5,7 +5,7 @@ The queue retains responsibility for task identity, fenced leases and
 central admission. The dispatcher accepts an ordered, data-only roster:
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
 from mathos.research.unified_research import UnifiedResearch, theorem_request
 from mathos.research.domain_router import request
 from mathos.research.agent_orchestration import AgentOrchestrator

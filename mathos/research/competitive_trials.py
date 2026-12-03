@@ -7,7 +7,7 @@ supplied externally. This protocol is not an independent curator or reviewer.
 import math
 import statistics
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research import research_review, theorem_benchmark as bench
 
 

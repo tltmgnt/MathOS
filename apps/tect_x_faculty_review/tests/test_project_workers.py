@@ -15,7 +15,7 @@ TRUE={"nodes":[{"op":"const","name":"True"}],"root":0}
 
 
 def init_agenda(paths):
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
     from mathos.research.research_acceleration import GapAgenda
     jobs=[]
     for path in paths:
@@ -28,8 +28,8 @@ def init_agenda(paths):
 
 def test_identical_job_different_project_and_revocation(stores):
     from mathos.research import managed_workers as managed
-    from mathos.memory.theorem_memory import TheoremMemory
-    from mathos.memory.universal_ir import obligation
+    from remetheon.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.universal_ir import obligation
     from mathos.research.research_acceleration import worker_packet
     review,config,body,paths,ids,users=stores
     jobs=init_agenda(paths)
@@ -49,7 +49,7 @@ def test_identical_job_different_project_and_revocation(stores):
             pw.issue(ra,alpha,"worker-a",SEED,jobs[0],actions=1,now=101)
         worker=TheoremMemory(":memory:")
         try:
-            with patch("mathos.memory.general_theorem.check",side_effect=lambda g,**kw:
+            with patch("remetheon.memory.general_theorem.check",side_effect=lambda g,**kw:
                        {**obligation(g),"status":"kernel_checked"}):
                 rid=worker.admit(TRUE,{"kind":"term","term":{"nodes":[{"op":"const","name":"True.intro"}],"root":0}})
                 packet=worker_packet(worker,request["body"]["exchange"]["body"]["request"],rid)

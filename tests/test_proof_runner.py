@@ -6,15 +6,15 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.proof_analysis.runner import run, result_contracts
-from mathos.proof_analysis.adversarial_analysis import ATTACKS
+from remetheon.proof_analysis.runner import run, result_contracts
+from remetheon.proof_analysis.adversarial_analysis import ATTACKS
 
 
 class RunnerTests(unittest.TestCase):
     def test_cli_reports_and_scope(self):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'evidence'
-            proc=subprocess.run([sys.executable,'-m','mathos.proof_analysis','--output-dir',str(out)],
+            proc=subprocess.run([sys.executable,'-m','remetheon.proof_analysis','--output-dir',str(out)],
                                 capture_output=True,text=True,check=True)
             self.assertIn('Reports written',proc.stdout)
             status=json.loads((out/'verification_run.json').read_text())
@@ -43,7 +43,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_failed_tests_do_not_write_reports(self):
         with tempfile.TemporaryDirectory() as temp:
-            with patch('mathos.proof_analysis.runner.unittest.defaultTestLoader.discover',return_value=unittest.TestSuite()):
+            with patch('remetheon.proof_analysis.runner.unittest.defaultTestLoader.discover',return_value=unittest.TestSuite()):
                 with self.assertRaisesRegex(RuntimeError,'failed'):
                     run(temp,run_tests=True)
             self.assertEqual(list(Path(temp).iterdir()),[])

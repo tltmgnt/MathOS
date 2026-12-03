@@ -16,7 +16,7 @@ if __package__:
 else:
     import project_access as projects
 
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest, _id
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest, _id
 from mathos.research.research_acceleration import GapAgenda
 from mathos.research import managed_workers as managed
 from mathos.research import managed_worker_cli as files

@@ -36,7 +36,7 @@ def test_operational_snapshot_read_only_and_no_secret_fields(stores,capsys):
 
 
 def test_expired_overdue_stale_and_lease_alerts(stores):
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
     from mathos.research.research_acceleration import GapAgenda
     from mathos.research.managed_workers import ManagedWorkers
     review,config,body,paths,ids,users=stores

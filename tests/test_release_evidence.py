@@ -108,7 +108,7 @@ class ReleaseEvidenceTests(unittest.TestCase):
             packet = gaps.analyze(release_sha=SHA)
             fake = copy.deepcopy(packet)
             fake["body"]["release_audit"]["accepted"] = True
-            from mathos.memory.theorem_memory import _digest
+            from remetheon.memory.theorem_memory import _digest
             fake["digest"] = _digest(fake["body"])
             self.assertFalse(gaps.verify(fake, release_sha=SHA))
 

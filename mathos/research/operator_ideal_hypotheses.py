@@ -8,9 +8,9 @@ about the entire executable ideal checker.
 """
 from fractions import Fraction
 
-from mathos.memory.theorem_memory import _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.memory.theorem_memory import _digest
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.operator_algebra import _read, _key, relation_graph
 from mathos.research.operator_ideal import (
     _action, _monomials, verify_ideal, reduce_operator, verify_reduction,

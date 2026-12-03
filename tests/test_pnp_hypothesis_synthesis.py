@@ -6,14 +6,33 @@ import random
 import tempfile
 import unittest
 
-from mathos.research.pnp_certificate_routes import ROUTES, propose, verify, execute
+from remetheon.research.pnp_certificate_routes import (
+    ROUTES, CORE_SEARCH_LIMIT, CORE_WIDTH, propose, verify, execute,
+)
 from mathos.research.pnp_hypothesis_synthesis import (
     controls, covered, evaluate, minimize, select_program, synthesize,
 )
-from mathos.research.pnp_structural_kernel import Budget, brute, normalize
+from remetheon.research.pnp_structural_kernel import Budget, brute, normalize
 
 
 class TestCertificateRoutes(unittest.TestCase):
+    def test_historical_certificate_contract(self):
+        self.assertEqual(ROUTES, ("constant", "two_sat", "horn", "renamable_horn", "bounded_core"))
+        self.assertEqual((CORE_SEARCH_LIMIT, CORE_WIDTH), (12, 5))
+        sat = {"route": "constant", "kind": "sat_witness", "assignment": [True],
+               "n": 0, "clauses": []}
+        unsat = {"route": "two_sat", "kind": "opposing_paths", "variable": 1,
+                 "positive_to_negative": [1, -1], "negative_to_positive": [-1, 1],
+                 "n": 0, "clauses": [[]]}
+        self.assertTrue(verify(1, [[1]], sat, Budget()))
+        self.assertTrue(verify(1, [[1], [-1]], unsat, Budget()))
+        self.assertEqual(json.loads(json.dumps(propose(1, [[1]], "constant", Budget()))), sat)
+        self.assertEqual(json.loads(json.dumps(propose(1, [[1], [-1]], "two_sat", Budget()))), unsat)
+        with self.assertRaises(ValueError):
+            verify(1, [[1], [-1]], {**unsat, "clauses": []}, Budget())
+        with self.assertRaises(ValueError):
+            execute(1, [[1]], ["constant", "constant"], Budget())
+
     def test_all_binary_formulas_on_two_variables(self):
         choices = [(1,), (-1,), (2,), (-2,)] + [
             tuple(sorted((a, b))) for a, b in itertools.product((1, -1), (2, -2))]

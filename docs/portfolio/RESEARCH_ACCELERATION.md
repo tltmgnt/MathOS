@@ -20,7 +20,7 @@ eight research problems are finished.
 ## Example: weighted net-radius refinement
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.weak_compactness import compactness
 from mathos.research.research_acceleration import refine_compactness, replay_compactness
 

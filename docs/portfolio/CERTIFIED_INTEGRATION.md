@@ -36,7 +36,7 @@ lemmas do not constitute a formal refinement proof of the Python
 implementation, arbitrary-width encoding, or affine recognition.
 
 ```python
-from mathos.memory.certified_integration import (
+from remetheon.memory.certified_integration import (
     export_proof, verify_bundle, replay_and_admit, integrated_discovery,
 )
 
@@ -49,7 +49,7 @@ lid = replay_and_admit(knowledge, bundle)
 
 ```sh
 python -m unittest discover -s tests -p 'test_certified_integration.py' -v
-python -m mathos.memory.certified_integration_benchmark --output artifacts/discovery/certified-integration.json
+python -m remetheon.memory.certified_integration_benchmark --output artifacts/discovery/certified-integration.json
 python -m mathos.research.lean_first verify --registry docs/research/LEAN_TRANSFORM_CLAIMS.v1.json --output artifacts/discovery/lean-transform.json
 ```
 

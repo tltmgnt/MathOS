@@ -10,7 +10,7 @@ from itertools import combinations
 from mathos.research.pnp_evidence_benchmark import digest
 from mathos.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_library_frontier import audit as audit_library, case_key
-from mathos.research.pnp_unified_discovery_frontier_v18 import ARMS, isolated, replay_arm
+from remetheon.research.pnp_unified_discovery_frontier_v18 import ARMS, isolated, replay_arm
 
 SEED=180831
 BASE="103991fbe57b808c042356aaa5e7058f48f616e8"

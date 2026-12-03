@@ -43,14 +43,14 @@ The JSON checksum is not a signature or approval.
 
 Example offline inventory:
 ```sh
-python -m mathos.research.atga_release /path/to/clean-source --output /private/release-audit.json
+python -m remetheon.research.atga_release /path/to/clean-source --output /private/release-audit.json
 ```
 
 For live observations, supply a JSON object with distinct numeric run IDs
 for integration, execution and benchmark, and the independently reviewed
 benchmark packet and digest:
 ```sh
-python -m mathos.research.atga_release /path/to/clean-main --benchmark /private/atga-benchmark.json --expected-benchmark-sha256 REVIEWED_DIGEST --runs /private/run-ids.json --allow-live-public-ci --output /private/release-audit.json
+python -m remetheon.research.atga_release /path/to/clean-main --benchmark /private/atga-benchmark.json --expected-benchmark-sha256 REVIEWED_DIGEST --runs /private/run-ids.json --allow-live-public-ci --output /private/release-audit.json
 ```
 
 No credentials are sent and requests are limited to fixed public repository
@@ -103,7 +103,7 @@ clean checkout. All evidence and policy inputs must be outside it. An
 offline inventory needs no keys and leaves missing observations open:
 
 ```sh
-python -m mathos.research.atga_production /path/to/subject --output /private/production-assessment.json
+python -m remetheon.research.atga_production /path/to/subject --output /private/production-assessment.json
 ```
 
 For the full assessment, independently retain the current public policy

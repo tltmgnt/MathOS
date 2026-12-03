@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {test}=require("node:test");
-const proof=require("../mathos/workspace_assets/verify.js");
+const proof=require("../remetheon/workspace_assets/verify.js");
 test("declared operations and exact operands parse",()=>{
  assert.deepEqual(proof.parseSteps("subtract 5: 2x=8\ndivide 2: x=4"),[
  {rule:"subtract",equation:"2x=8",operand:"5"},{rule:"divide",equation:"x=4",operand:"2"}]);

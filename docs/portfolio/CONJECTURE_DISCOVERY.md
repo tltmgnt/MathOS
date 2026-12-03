@@ -8,7 +8,7 @@ theory invention. Every new candidate starts unproved.
 ## Generate and refine arithmetic laws
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory, MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import TheoremMemory, MATHLIB_PROFILE
 from mathos.research import nat_conjectures as nat
 from mathos.research.conjecture_lab import ConjectureLab
 

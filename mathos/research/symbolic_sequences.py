@@ -5,7 +5,7 @@ and q(n+1)=q(n)+k*p(n) by exact coefficient comparison. The
 resulting conjecture is k * sum_{i<n} p(i) = q(n) for all n.
 No claim about convergence of infinite series is inferred.
 """
-from mathos.memory.theorem_memory import MATHLIB_PROFILE,_contract,_digest
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE,_contract,_digest
 from mathos.research import nat_conjectures as nat
 from mathos.research.symbolic_polynomials import certify,verify
 

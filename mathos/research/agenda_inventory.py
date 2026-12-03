@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 from contextlib import closing
 
-from mathos.memory.theorem_memory import _digest, _id, INIT_PROFILE, MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import _digest, _id, INIT_PROFILE, MATHLIB_PROFILE
 from mathos.research.topological_gaps import TRACKS
 
 MAX_JOBS=128

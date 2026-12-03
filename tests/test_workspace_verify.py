@@ -1,5 +1,5 @@
 import unittest
-from mathos.workspace_verify import verify, equation, Unsupported
+from remetheon.workspace_verify import verify, equation, Unsupported
 
 
 def check(problem, *steps):

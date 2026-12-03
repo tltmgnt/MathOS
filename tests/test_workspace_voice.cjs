@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {test}=require("node:test");
-const voice=require("../mathos/workspace_assets/voice.js");
+const voice=require("../remetheon/workspace_assets/voice.js");
 test("spoken integer equation maps to editable syntax",()=>{
  assert.equal(voice.normalize("two x plus five equals thirteen."),"2 x + 5 = 13");
  assert.equal(voice.normalize("three times x is equal to nine"),"3 * x = 9");

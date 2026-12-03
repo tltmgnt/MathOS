@@ -2,6 +2,14 @@ name: PNP indexed RUP external ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_structural_kernel.py'
+      - 'remetheon/research/pnp_affine_projected*.py'
+      - 'remetheon/research/pnp_incremental_xor*.py'
+      - 'remetheon/research/pnp_native_xor*.py'
+      - 'remetheon/research/pnp_xor_*.py'
+      - 'remetheon/research/pnp_conflict_*.py'
+      - 'remetheon/research/pnp_coloring*'
+      - 'remetheon/research/pnp_indexed_rup*'
       - 'mathos/research/pnp_indexed_rup*'
       - 'tests/test_pnp_indexed_rup.py'
       - '.github/workflows/pnp-indexed-rup.yml'
@@ -36,14 +44,14 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_native_xor.py' -v
           python -m unittest discover -s tests -p 'test_pnp_incremental_xor.py' -v
           mkdir -p artifacts/pnp-indexed-rup
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-indexed-rup/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-indexed-rup/source.json --checkpoint artifacts/pnp-indexed-rup/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --checkpoint artifacts/pnp-indexed-rup/failures.json > /dev/null
-          python -m mathos.research.pnp_indexed_rup_external --corpus external-satlib --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --checkpoint artifacts/pnp-indexed-rup/report.json | tee artifacts/pnp-indexed-rup/summary.json
-          python -m mathos.research.pnp_indexed_rup_internal --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --checkpoint artifacts/pnp-indexed-rup/archived.json
-          python -m mathos.research.pnp_indexed_rup_internal --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --audit artifacts/pnp-indexed-rup/archived.json
+          python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-indexed-rup/source.json > /dev/null
+          python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-indexed-rup/source.json --checkpoint artifacts/pnp-indexed-rup/scheduler.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --checkpoint artifacts/pnp-indexed-rup/failures.json > /dev/null
+          python -m remetheon.research.pnp_indexed_rup_external --corpus external-satlib --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --checkpoint artifacts/pnp-indexed-rup/report.json | tee artifacts/pnp-indexed-rup/summary.json
+          python -m remetheon.research.pnp_indexed_rup_internal --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --checkpoint artifacts/pnp-indexed-rup/archived.json
+          python -m remetheon.research.pnp_indexed_rup_internal --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --audit artifacts/pnp-indexed-rup/archived.json
       - run: |
-          python -m mathos.research.pnp_indexed_rup_external --corpus external-satlib --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --audit artifacts/pnp-indexed-rup/report.json --gate
+          python -m remetheon.research.pnp_indexed_rup_external --corpus external-satlib --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --audit artifacts/pnp-indexed-rup/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

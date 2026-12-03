@@ -42,7 +42,7 @@ are generated.
 ## Persistent exploration
 
 ```python
-from mathos.memory.kernel_higher_coherence import HigherCoherenceLab
+from remetheon.memory.kernel_higher_coherence import HigherCoherenceLab
 lab = HigherCoherenceLab("coherence.sqlite", theorem_memory)
 try:
     lab.schedule([0, 1, 2])

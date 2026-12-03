@@ -5,13 +5,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory.antecedent_pareto import antecedent_layers
-from mathos.memory.case_research import expand_proof_portfolio_multistep, proof_portfolio
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.memory.antecedent_pareto import antecedent_layers
+from remetheon.memory.case_research import expand_proof_portfolio_multistep, proof_portfolio
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import eq, rule
 from scripts.contextual_strategy_evaluation import binary
 
@@ -88,7 +88,7 @@ class AntecedentParetoTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_round_robin_restart(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")

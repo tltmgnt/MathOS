@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 import threading
 from http.client import HTTPConnection
-from mathos.workspace import LocalServer, WorkspaceHandler, strict_json, solve_problem
+from remetheon.workspace import LocalServer, WorkspaceHandler, strict_json, solve_problem
 
 
 class PrivacyTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class PrivacyTests(unittest.TestCase):
                 LocalServer((host,0),WorkspaceHandler,bind_and_activate=False)
 
     def test_native_solver_never_constructs_external_adapter(self):
-        with patch("mathos.ai_engine.AIEngine.__init__",side_effect=AssertionError("external adapter")):
+        with patch("remetheon.ai_engine.AIEngine.__init__",side_effect=AssertionError("external adapter")):
             self.assertEqual(solve_problem({"problem":"2x=8"})["answer"],"4")
 
     def test_response_headers_and_cross_site_rejection(self):

@@ -1,16 +1,16 @@
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.registry import XOR, encode, xor_problem
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.discovery_benchmark import oracle, _check_result
-from mathos.memory.xor_abstraction import prove_renamed
-from mathos.memory.higher_abstraction import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.registry import XOR, encode, xor_problem
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.discovery_benchmark import oracle, _check_result
+from remetheon.memory.xor_abstraction import prove_renamed
+from remetheon.memory.higher_abstraction import (
     linear_signature, discover_schemas, prove_schema, SchemaOptimizer,
 )
-from mathos.memory.research_frontier import explore_frontier
-from mathos.memory.xor_transfer import PROVED
+from remetheon.memory.research_frontier import explore_frontier
+from remetheon.memory.xor_transfer import PROVED
 
 
 class HigherAbstraction(unittest.TestCase):

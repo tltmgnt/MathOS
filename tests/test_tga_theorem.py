@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from mathos.tga_theorem import decide, verify
+from remetheon.tga_theorem import decide, verify
 
 
 def spec():
@@ -117,10 +117,10 @@ class FiniteTGATheoremTests(unittest.TestCase):
             source = root / "input.json"
             cert_path = root / "certificate.json"
             source.write_text(json.dumps(spec()), encoding="utf-8")
-            run = subprocess.run([sys.executable, "-m", "mathos.tga_theorem", "prove", str(source)],
+            run = subprocess.run([sys.executable, "-m", "remetheon.tga_theorem", "prove", str(source)],
                                  capture_output=True, text=True, check=True)
             cert_path.write_text(run.stdout, encoding="utf-8")
-            replay = subprocess.run([sys.executable, "-m", "mathos.tga_theorem", "verify",
+            replay = subprocess.run([sys.executable, "-m", "remetheon.tga_theorem", "verify",
                                      str(source), str(cert_path)], capture_output=True, text=True, check=True)
             self.assertTrue(json.loads(replay.stdout)["verified"])
 

@@ -2,6 +2,7 @@ name: PNP counterexample guard refinement v17.14
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_library_guard_refinement*.py'
       - 'tests/test_pnp_library_guard_refinement.py'
       - '.github/workflows/pnp-proof-library-guard-refinement.yml'

@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 from fractions import Fraction as F
 from mathos.research import tga_agent as agent
-from mathos.proof_analysis.gap_analysis import Claim,analyze
+from remetheon.proof_analysis.gap_analysis import Claim,analyze
 
 ROOT=agent.ROOT
 MODULES=(

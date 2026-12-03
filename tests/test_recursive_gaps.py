@@ -1,9 +1,9 @@
 import itertools
 import unittest
 
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.recursive_gaps import analyze_recursive
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError, analyze_exact
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.recursive_gaps import analyze_recursive
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError, analyze_exact
 
 
 def oracle(graph, target):

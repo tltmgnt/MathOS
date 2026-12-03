@@ -7,9 +7,9 @@ Run sequentially: python -m scripts.contextual_strategy_evaluation
 import argparse
 import json
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import _arrow
-from mathos.memory.theorem_memory import TheoremMemory, _append, _digest
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.proof_discovery import _arrow
+from remetheon.memory.theorem_memory import TheoremMemory, _append, _digest
 from scripts.contextual_strategy_benchmark import ARMS, FALSE, TRUE, compare, eq, fixture, graph, rule
 
 

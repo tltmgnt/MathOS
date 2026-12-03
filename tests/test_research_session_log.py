@@ -4,13 +4,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.governed_research import replay_session_receipt
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.research_session_log import ResearchSessionLog
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory import general_theorem
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.governed_research import replay_session_receipt
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.research_session_log import ResearchSessionLog
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_benchmark import TRUE
 
 
@@ -40,7 +40,7 @@ class ResearchSessionLogTests(unittest.TestCase):
                 receipt = state["sessions"][0]["receipt"]
                 self.assertEqual(receipt["final_status"], "kernel_checked")
                 self.assertEqual(receipt["contract"]["allocation_policy"], "pareto")
-                with patch("mathos.memory.research_session_log.run_governed_session",
+                with patch("remetheon.memory.research_session_log.run_governed_session",
                            side_effect=RuntimeError("interrupted")):
                     with self.assertRaises(RuntimeError):
                         log.advance(check_cap=5, work_cap=2000,

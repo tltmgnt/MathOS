@@ -7,9 +7,9 @@ on:
       - 'scripts/validate_resilience_calibration.py'
       - 'scripts/resilience_budget_stability.py'
       - 'scripts/resilience_policy_regret.py'
-      - 'mathos/memory/case_research.py'
-      - 'mathos/memory/theorem_memory.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/memory/case_research.py'
+      - 'remetheon/memory/theorem_memory.py'
+      - 'remetheon/proof_analysis/**'
       - '.github/workflows/resilience-cost-calibration.yml'
   workflow_dispatch:
 permissions:

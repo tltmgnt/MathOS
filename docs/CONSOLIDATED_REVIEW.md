@@ -1,0 +1,251 @@
+# Consolidated development review
+
+This branch preserves both development histories with a two-parent merge
+of PR #701 head 94e37671c7fd9721ebd0f9def4f010ee4c958365 and PR #700 head
+21494dae5e3b82f31d8aaa2f78d3a3474df7ed20. It does not change main.
+
+## Distinct evidence scopes
+
+The synthesis and isolated feature fixtures intentionally exercise a
+pre-workspace baseline. The exact historical replay uses the retained
+pre-feature commit 70ed2945a47a79d0eb441f801058d867db210553. Its browser
+report is historical candidate evidence only. The installed-workspace
+browser report is a separate schema, bound to the exact clean combined
+commit/tree and requiring all sixteen installed interaction scenarios
+and twelve timing samples. The release auditor now requires the latter
+rather than treating historical synthesis as installed acceptance.
+Reports remain consistency checks, not authenticated runner evidence.
+
+## Identity migration
+
+The identity-migration workflow creates an actual proposed tracked-tree
+rename patch in a disposable worktree, retains its exact input plan,
+diff statistics and residual text/path lists, and checks patch
+applicability against the original checkout. It has read-only repository
+permissions and never pushes the migration. The reviewed-residual
+override is used only to construct this isolated candidate; it does not
+authorize publication or certify that the protected records are safe to
+rename. The resulting patch requires review, application in a separate
+branch and complete post-migration compatibility checks. Binary records,
+legal notices and protected evidence require independent handling.
+
+Legacy protocol schemas, pinned external compatibility, research records,
+document contents and public import compatibility require deliberate
+migration decisions. Do not modify signed evidence or its claimed
+digests silently. Preserve historical Git commits.
+
+## Release boundary
+
+The combined implementation is a draft. Full Python, Node, isolated
+TopoRepair and browser validation has not been observed passing.
+The migration candidate is not yet applied to the active combined tree.
+Independent acceptance and authorization remain outstanding. HOLD.
+
+The installed workspace now resides in `remetheon/workspace.py` and adjacent assets and helper modules. The historical synthesis fixture and older research core still use their original technical namespace until coordinated migration; this is a partial namespace migration, not complete removal.
+
+### Core namespace migration batch
+
+The canonical implementation of the six core modules now lives in `remetheon`: mathematical engine, agents, AI engine, core, CLI and web entry point. Transitional imports preserve existing research consumers and legacy model configuration while they migrate. The historical candidate fixtures read their original source bytes from the pinned pre-feature commit, not the new compatibility imports. The full-tree migration planner flags these bridges for manual review, retaining its ordinary collision rejection.
+
+The previous exact-subject migration run generated 1,876 proposed changes, zero residual legacy filenames and 55 manual-review records. The patch has not been applied to the branch. Native HTTP and candidate execution passed on that earlier subject; the Chromium job failed before executing any scenarios because of runner sandbox availability. Browser jobs now request an Ubuntu 22.04 runner and explicitly test unprivileged user namespaces; sandboxing remains required. New-subject tests remain pending.
+
+### Formal verification and Millennium Ω migration
+
+The six files comprising the bounded SAT/RUP verification package and
+Millennium Ω framework are now relocated to `remetheon.verify` and
+`remetheon.millennium_omega`. Their active Python consumers, tests,
+workflow filters and documented launch paths have been updated; no
+duplicate implementation or compatibility shim is retained for these
+two subpackages. Existing serialized research packet schema identifiers
+and proof-status fields are intentionally preserved as historical
+protocol identities. No prior evidence is re-signed, and no proof is
+promoted.
+
+The downloaded identity migration archive for subject
+`7f5c6a394d59cd19d7debfdfc7a3ffc9188a119c` was inspected directly.
+Its ZIP SHA-256 matches the workflow artifact metadata
+(`184d1242433d1ad2c2f150ad12c60bd3a09f29c02361ee4f58c9b67f66789cc3`);
+the inventory digest was recomputed and the applied plan is identical.
+The 55 manual review entries consist of 40 documents, ten historical
+evidence files and five digest/signature-bearing records. This older
+patch must not be applied blindly to a different subject. The selected
+migration was reconstructed against the current committed tree instead.
+
+The remaining proof-analysis, memory and research packages still need
+coordinated consumer migration. Existing historical identifiers are not
+a claim of complete branding removal. Validation of this commit is
+required; HOLD.
+
+The bounded finite XOR engine and its workflows/test were also relocated to `remetheonx`. Both registry JSON blobs are unchanged; the proposal workflow retains its existing main-only, human-review boundary. Historical daily research logs retain original names and commands for provenance. Active consumers and reference documentation were updated; rerun the finite-prover and memory regression workflows before accepting this migration.
+
+### Proof-analysis dependency migration
+
+All eleven proof-analysis Python files have moved into `remetheon/proof_analysis` without retaining the old package directory. The previous migration inventory identified 149 external consumer files, including 28 memory modules, 49 research modules, 16 workflows, 35 tests, five scripts and 16 documentation/register files. Their package import paths and source references have been migrated together. The inventory was generated for an earlier subject; fresh whole-tree reference scanning and runtime validation remain required. The proof-analysis schema identifiers and mathematical logic remain unchanged; new source path references may change derived report digests. Retained evidence is not re-signed or promoted. The mathematical memory and broader research package directories themselves are not yet relocated.
+
+### Mathematical memory migration
+
+All 102 mathematical memory package files are now located under `remetheon/memory`. The earlier archived migration inventory was used to identify 294 external consumer files; the exact staged tree comparison confirms changes to 79 research modules, 118 top-level tests, ten faculty-review files, 14 workflows, 12 scripts, 60 portfolio files and the research catalog. The migration removes the old memory package without a duplicate implementation or import hook. New namespace tests check tracked active-source imports and representative canonical module imports. Historical serialized schema identifiers, existing database defaults, proof records and Git history remain unchanged; regenerated reports may reference new source paths. The inventory is older than the current subject, so new full-tree and runtime tests remain required. The remaining research package and transitional core imports are not yet migrated. HOLD.
+
+The namespace regression suite also checks literal dynamic imports, mock targets, workflow command/path references and the retained lemma database default. This is a static migration check plus representative import tests; it is not proof of complete runtime compatibility.
+
+### Resume: migration collision remediation
+
+The exact committed memory-migration subject `b802a4d33db35d63aba84385356b03d942d532a7` contains all 102 canonical memory files and no tracked files in the old memory directory. The native HTTP workflow passed canonical imports, HTTP, privacy, all editor/tutor/proof/practice/evidence tests, OCR contract checks and migration planner unit tests before the whole-tree inventory failed on a duplicate destination for the original core regression test and new canonical core test. Both suites are retained: `tests/test_remetheon_core_regression.py` and `tests/test_remetheon_core.py`. Six other older test filenames and two roadmap filenames have also been renamed; direct workflow and documentation references updated. The browser job was cancelled after successful user-namespace preflight, so actual browser scenarios remain unconfirmed. The earlier ATGA candidate execution succeeded on that exact subject. Current changes require fresh CI. The remaining 511 research files and transitional imports are not yet migrated; release HOLD.
+
+### Resumed validation corrections
+
+The memory relocation and namespace regression tests are present. At subject 462c8c88c019519d018e624a80f7ab9422e8dd09 the native HTTP and logic suites passed before the rename inventory failed on a core test filename collision. The concurrent test rename resolves that collision without dropping either suite. Chromium started with sandboxing enabled but interaction assertions failed. The capture script's undefined document alias is corrected. Browser failure reports retain fixture line/function and blocked-request/page-error counts without learner payloads. The ATGA benchmark executed 77 tests with one dashboard failure; the patch-privacy fixture now tests a unique sentinel rather than the public word private, and benchmark errors identify failing tests without traceback text. These fixes require fresh CI; HOLD.
+
+### Standalone verification and reasoning migration
+
+The memory migration was already committed on the resumed branch at subject
+`3e00454da382213bac0d3cc5f51fac2dd0e4a9c9`: all 102 memory files reside in
+the canonical namespace. Its completed identity migration artifact
+(15674049562) has ZIP SHA-256
+`220750443f75f75a3975da6999ce098494544262ebfb9b9b24c9069a8c2b55e4`.
+The inventory digest was independently recomputed. The candidate records
+1,710 proposed changes, 62 manual-review entries, seven residual name paths
+and 18 residual text files; this full candidate remains unapplied.
+
+Ten additional standalone modules (EFO and its integration, evidence gap,
+proof review and benchmark, R3B and report, TGA Lean bridge and finite theorem
+prover, and external validation) have been relocated to `remetheon/`.
+Direct imports and active command/path references identified in the current
+inventory were updated; the new finite theorem module resolves its relative
+proof-analysis imports in the canonical package. Historical protocol/version
+strings and proof records have not been deliberately rewritten. Namespace
+regression checks cover imports and tracked-source references. Full runtime
+validation and the remaining research package migration are still required.
+No merge or release authorization. HOLD.
+
+### ATGA-R namespace migration
+
+The 20 ATGA-R/interface-gap files, including static assets and the historical pre-feature workspace templates, now reside in `remetheon/research`. The corresponding tests, installed-workspace browser harness, workflow filters and module commands use the canonical namespace. Historical baseline source paths and serialized evidence schemas remain unchanged. The broader research package is still partially migrated; fresh validation and independent acceptance remain required. Release HOLD.
+
+### PNP research namespace migration (coloring and focused SAT)
+
+Seventeen Python modules covering coloring repair, color-domain routing, domain-first inference and focused SAT are relocated to `remetheon/research`. Four remaining indexed-RUP and bucket-CDCL consumers now import their relocated dependencies through the canonical namespace; four direct test suites and six workflows have been updated. The new modules explicitly import still-unmigrated dependencies from the previous package, rather than relying on broken relative imports. The held-out JSON manifests remain at their original locations and are read via the existing corpus module location. Their bytes, frozen evaluation subject constraints and evidence identifiers are not altered. The full research migration remains incomplete; the dependency search uses an earlier inventory and default-branch code search plus exact-head source inspection, and cannot prove absence of other callers. A tracked-source AST/reference check is added to detect missed incoming imports. Run the relevant PNP workflows and full namespace regression suite on this exact commit before accepting it. Frozen historical benchmark workflows that require the original source tree must remain scoped to that original subject; do not weaken their checks to pass on the migrated tree. HOLD.
+
+### PNP indexed-RUP adapter migration
+
+The indexed-RUP internal and external replay adapters and portfolio now reside in `remetheon/research`. The legacy indexed-RUP kernel and held-out manifest remain in place; the canonical external adapter resolves the manifest via the existing corpus module and invokes its own canonical worker entry point. The three bucket-CDCL consumers, indexed-RUP tests, workflow commands and namespace regression checks are updated. The historical schemas and held-out manifest bytes are unchanged. Consumer discovery used the preceding inventory, default-branch search and exact-head source inspection; complete runtime validation and whole-tree residual review remain pending. Release HOLD.
+
+### PNP bucket-CDCL adapter migration
+
+The bucket-CDCL internal and external replay adapters and research portfolio now reside in `remetheon/research`. The indexed-RUP and bucket-CDCL solver kernels and held-out manifests remain at their previous locations. The canonical external adapter uses the existing corpus module to locate the unchanged manifest and invokes its canonical worker entry point. Four canonical coloring/domain consumers, the bucket-CDCL unit test, the external v18 probe import, four workflow path filters and the namespace regression test are updated. The frozen v18 subject and digest checks, schema identifiers and manifest bytes are not changed. Consumer discovery used the earlier migration archive, default-branch code search and exact-head source inspection, not a fresh exhaustive scan. Runtime and independent acceptance remain pending. Release HOLD.
+
+### Indexed-RUP and bucket-CDCL solver kernel migration
+
+Both solver kernels now reside in `remetheon/research`; the source changes in these two files are strictly import namespace substitutions, with non-import lines unchanged. Thirteen identified Python consumers, five workflow trigger definitions, the open-items source pointer and namespace regression coverage are updated. The held-out manifests, frozen v18 evaluation manifest, schema identifiers and proof records remain in place. The frozen external evaluation workflow still enforces its exact original research-source diff gate; that gate cannot certify the migrated tree and must be evaluated against an appropriate historical subject separately. No gate has been relaxed. Consumer discovery is based on default-branch search and exact-head source inspection, not exhaustive full-tree runtime validation. Release HOLD.
+
+### PNP v18 routing namespace migration
+
+The general certified fallback and near-Hall portfolio are now canonical research modules. Only their dependency import paths are changed; non-import source lines are identical. Three independent probe import sets and two current-subject workflow filters are updated, with namespace regression coverage extended. The historical frozen external workflow and all evaluation manifest bytes and digest constraints are retained. Its original-tree gate remains a known blocker on a renamed subject and must not be waived. The identified consumers were checked against the exact head, but exhaustive runtime validation remains pending. Release HOLD.
+
+### Hall model recovery, shared indexing and multifamily migration
+
+Near-Hall model recovery, shared Hall indexing and v18 multifamily reasoning now reside in `remetheon/research`. Only dependency imports change in the three relocated modules; all non-import source lines remain identical. Two canonical portfolios, four independent probe import sets, four current-subject workflow filters and namespace regression coverage are updated. The shared Hall-memory wire identifier remains unchanged. Bounded matching and other Hall dependencies remain in the legacy research directory until their broader consumer migration is coordinated. No frozen evidence manifest, digest constraint or historical workflow gate is altered. Consumer discovery used default-branch search and exact-head inspection, not an exhaustive runtime scan. Release HOLD.
+
+### Bounded mathematical matching namespace migration
+
+The bounded matching implementation now resides in `remetheon/research/pnp_bounded_matching.py`. Its Git blob is identical to the former implementation, preserving every source byte. Fifteen identified consumers across mathematical memory, research and tests now use the canonical import; eleven current-subject workflow path filters, namespace regression coverage and the active audit source pointer are updated. Historical evidence and frozen external workflow constraints are unchanged. Discovery used default-branch code search and exact-head inspection, not exhaustive whole-tree runtime validation. The frozen external evaluation still requires its original subject. Release HOLD.
+
+### Hall witness memory and library routing migration
+
+The witness-memory implementation is moved byte-for-byte and the library router changes only dependency imports. Nine identified Python consumer files, the active open-items source pointer, namespace regression checks and relevant workflow filters are updated. The previous head's identity migration and native HTTP inventory failed on the known research package initializer destination collision; the planner now retains only the exact known docstring-only pair for manual review, with regression tests for that pair and rejection of unknown conflicts. No initializer is overwritten or deleted. The ATGA-R non-browser benchmark succeeded, but both native browser jobs failed the voice-confirmation fixture at line 269; the browser cause remains under investigation. Historical evidence and frozen subject gates remain unchanged. No runtime pass or full migration claimed. Release HOLD.
+
+### Signed Hall and embedding migration; voice fixture correction
+
+The signed Hall subsystem, rectangular embedding and automatic embedding search are now located in `remetheon/research`. All three Git blobs are retained byte-for-byte. Seven identified dependent Python files, namespace regression coverage and nine workflow definitions are updated. On the preceding head, native HTTP validation passed, including the corrected inventory planner; native browser validation still failed at voice-confirmation. The browser fixture supplied a bare arrow function to add_init_script; it is now explicitly invoked and checks that the mock recognition callback was installed before delivering a transcript. Production voice code, consent, transcript confirmation, readback and stale-result rejection requirements are unchanged. Fresh CI is necessary to verify this fixture correction; no browser success is asserted. Historical manifests, verification gates and both research initializers remain intact. Release HOLD.
+
+### Hall certificates, frontier, portfolio and matching certificates
+
+Four research modules are relocated to `remetheon/research`. Matching certificates retain the identical Git blob; the remaining three change only dependency imports. Seventeen identified external Python consumer files are updated, alongside four principal workflow definitions, the active Hall command documentation and namespace regression coverage. The preceding head's identity migration candidate and ATGA-R cross-repository benchmark both passed. Historical schema strings, evidence manifests and frozen subject gates are unchanged. Dependency discovery used default-branch search and exact-head inspection; exhaustive runtime validation remains outstanding. Release HOLD.
+
+### Budgeted structural reasoning and unified discovery v18
+
+The budgeted structural portfolio, unified discovery solver and unified discovery frontier now reside in `remetheon/research`. Their source changes are limited to dependency imports and the frontier subprocess module name; mathematical search, quota accounting, schemas, certificate replay and frozen synthetic policy/library checks are unchanged. Seven identified external Python consumers, five workflow definitions, active audit documentation and namespace regression coverage are updated. The historical frozen external evaluation gate is unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Learned mathematical routing v19 migration
+
+The learned routing engine and development frontier now reside in `remetheon/research`. Source changes are restricted to dependency imports and the frontier subprocess worker namespace. Calibration selection, frozen gate validation, verification, reporting schemas and evidence replay are unchanged. The learned routing unit test imports, workflow commands and namespace regression coverage are updated; the existing canonical workflow path filter is retained. The historical frozen external evaluation gate remains unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive runtime validation. Release HOLD.
+
+### Certified conflict learning namespace migration
+
+The conflict-learning engine, portfolio and frontier now reside in `remetheon/research`. Source changes are limited to dependency imports; mathematical search, certificate replay, schemas and resource limits are unchanged. Thirteen research consumers, ten existing test suites, namespace regression coverage and fourteen workflow definitions are updated. The preceding head's repository identity migration candidate passed. Historical manifests and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### XOR structural reasoning migration
+
+The XOR subsystem, portfolio and frontier now reside in `remetheon/research`. Source changes are limited to dependency imports; mathematical inference, search, schemas, resource accounting and certificate replay are unchanged. Ten research consumers, four existing test suites, namespace regression coverage and nine workflow definitions are updated. Historical manifests and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Native XOR conflict explanations migration
+
+The native XOR conflict engine, portfolio and frontier now reside in `remetheon/research`. Their only source changes are dependency imports. Fifteen identified research consumers, two existing test suites, namespace regression coverage and nine workflow definitions are updated. Mathematical search, certificate replay, schemas and resource limits are unchanged. The affine projected dependencies remain in the legacy namespace until separately migrated. Historical manifests, formal proof sources and the frozen external subject gate are unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Incremental XOR state and frontier migration
+
+The incremental XOR state implementation and research frontier now reside in `remetheon/research`. The state implementation is retained byte-for-byte; frontier changes are limited to dependency imports. Seven identified research consumers, the existing incremental XOR test suite, namespace regression coverage and eight workflow definitions are updated. Mathematical inference, state management, certificate replay, schemas and resource limits are unchanged. Historical manifests, formal proof sources and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Affine projected reasoning migration
+
+The affine projected reasoning engine, portfolio and frontier now reside in `remetheon/research`. Source changes are restricted to dependency imports. Thirteen identified research consumers, the existing affine projected test suite, namespace regression coverage and ten workflow definitions are updated. Mathematical search, inference rules, resource accounting, schemas and certificate replay remain unchanged. Historical manifests, formal proof sources and the frozen external subject gate are unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### Shared structural reasoning kernel migration
+
+The CNF structural kernel now resides in `remetheon/research/pnp_structural_kernel.py` with its original Git blob retained byte-for-byte. All 59 previously canonical PNP modules were inspected at the exact prior head; 33 direct consumers now import the canonical kernel. The old source path contains only a transitional module alias, preserving module and exception identity for remaining legacy consumers. Fifteen workflow definitions gain a canonical kernel path trigger. Namespace regression checks enforce canonical imports within the canonical PNP package and module identity across the bridge. The historical subject, formal sources and mathematical inference and resource limits remain unchanged. Default-branch search revealed numerous further consumers; the legacy alias remains until whole-tree dependency and runtime verification permits removal. Release HOLD.
+
+### Unified research portfolio migration
+
+The v10 unified certificate-producing portfolio now resides in `remetheon/research/pnp_unified_portfolio.py`. Source changes are restricted to seven dependency imports; non-import source lines are identical. Proof replay, plan ordering, fingerprinting, resource limits and the historical report schema remain unchanged. Fourteen identified canonical research consumers and fourteen test files use canonical imports. Six workflow definitions gain canonical source triggers. A transitional module alias preserves identity for remaining legacy callers; namespace regression coverage checks alias identity. The six legacy routing dependencies and historical verification sources remain in place. Dependency discovery used default-branch search and exact-head inspection of identified consumers; exhaustive dependency and runtime verification remain outstanding. Release HOLD.
+
+### Reproducible evidence benchmark migration
+
+The v11 evidence benchmark now resides in `remetheon/research/pnp_evidence_benchmark.py`. Six dependency imports were updated; all non-import source lines are identical. Canonical serialization, digests, seeded manifests, report schemas, resource bounds and independent replay logic are unchanged. Twenty-three identified canonical research consumers, ten existing test files and eighteen active workflow definitions were updated. The old module is a transitional alias with a CLI forwarding entry point so remaining legacy imports and commands retain compatibility. Namespace regression coverage checks shared module identity. Four benchmark dependencies remain in the legacy namespace. The frozen external evaluation workflow and historical proof/evidence sources were not modified. Dependency discovery used default-branch search and inspection at the exact prior head; full dependency scanning, runtime validation and independent release acceptance remain outstanding. Release HOLD.
+
+### Evidence-guided scheduler migration
+
+The v12 evidence-guided scheduler now resides in `remetheon/research/pnp_evidence_scheduler.py`. Four dependency imports were updated; all non-import source lines are identical. Policy fitting, deterministic allocation, holdout evaluation, resource limits, report schemas and independent replay are unchanged. Thirty-four identified canonical research consumers, nine existing test files and twenty active workflow definitions were updated. The old module is a transitional alias with CLI forwarding for remaining legacy imports and commands. Namespace regression coverage checks shared module identity. The outcome engine remains a legacy dependency. Frozen external evaluation and historical proof/evidence sources were not modified. Dependency discovery used default-branch search and inspection at the exact prior head; full dependency scanning, runtime validation and independent release acceptance remain outstanding. Release HOLD.
+
+### Failure-directed synthesis migration
+
+The v13 failure-directed synthesis engine now resides in `remetheon/research/pnp_failure_synthesis.py`. Five dependency imports were updated; all non-import source lines are identical. Candidate generation, UNSAT minimization, seeded evaluation, resource bounds, evidence schemas and independent audit logic remain unchanged. Eighteen identified canonical research consumers, seven existing test files and nineteen active workflow definitions were updated. The old module is a transitional alias with CLI forwarding for remaining legacy imports and commands. Namespace regression coverage checks shared module identity. The outcome engine and resolution refutation remain legacy dependencies. Frozen external evaluation and historical proof/evidence sources were not modified. Dependency discovery used default-branch search and inspection at the exact prior head; full dependency scanning, runtime validation and independent release acceptance remain outstanding. Release HOLD.
+
+### Mathematical outcome engine migration
+
+The outcome engine now resides in `remetheon/research/pnp_outcome_engine.py`. Two dependency imports were updated; all non-import source lines are identical. Atomic checkpoint persistence, restart behavior, finite outcome classification, resource accounting, existing public class name and historical report schema remain unchanged. Twenty-one identified canonical research consumers, the outcome-engine tests and its dedicated workflow were updated. Existing broader canonical workflow path filters cover the migrated engine. The former module is a transitional alias with CLI forwarding for remaining legacy imports and commands. Namespace regression coverage checks shared module and class identity. The outcome registry remains a legacy dependency. Frozen external evaluation and formal proof/evidence sources were not modified. Dependency discovery used default-branch search and exact-head inspection; exhaustive dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Mathematical outcome registry migration
+
+The mathematical outcome registry now resides in `remetheon/research/pnp_outcome_registry.py` using the original Git blob byte-for-byte. All 20 objective identifiers, 12 obligations, acceptance conditions, dependency traversal and unresolved statuses remain unchanged. All 65 previously canonical PNP Python modules were inspected at the exact preceding head; the outcome engine and 19 identified legacy research consumers use canonical registry imports. The outcome tests and dedicated workflow use canonical source references, with regression coverage for all objective decomposition orders and shared module, class, mapping and function identity. The former registry path is a transitional module alias. Frozen external evaluation, formal proof and historical evidence sources are outside the migration scope. Dependency discovery used default-branch search plus exact-head inspection; exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Resolution refutation engine migration
+
+The bounded resolution refutation engine now resides in `remetheon/research/pnp_resolution_refutation.py`. Its single structural-kernel import was redirected to the canonical namespace; all other source lines are identical. Resolution inference, trimmed proof DAG construction, independent replay, deterministic strategies, resource limits, unknown-result semantics and historical `mathos-pnp-resolution-dag/1` certificates remain unchanged. All 66 previously canonical PNP Python modules were inspected at the exact preceding head. One canonical consumer, 13 identified legacy research consumers and seven existing test files now use canonical refutation imports. Nine identified active workflow definitions gain canonical source triggers; the existing failure-synthesis workflow already covers canonical PNP modules. Namespace regression coverage checks module, function and exception identity, and the refutation tests include a historical certificate fixture and tamper checks. The old path remains a transitional module alias. Frozen external evaluation, formal proofs and historical evidence are outside the migration scope. Dependency discovery used default-branch search plus exact-head inspection; exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Semantic certificate routing migration
+
+The semantic certificate router now resides in `remetheon/research/pnp_certificate_routes.py`. Its single structural-kernel import was redirected; all other source lines are identical. The five route identifiers and order, constant SAT witnesses, implication-path certificates, Horn and renamable-Horn checks, bounded-core limits, independent replay and first-success execution semantics remain unchanged. All 67 previously canonical PNP Python modules were inspected at the exact preceding head; one canonical consumer, six identified legacy consumers and the hypothesis-synthesis tests use canonical router imports. Five active workflow definitions gain canonical source triggers; the unified-portfolio workflow already covers canonical PNP modules. Namespace regression covers shared module and function identity; historical certificate fixtures cover SAT and UNSAT replay and rejection controls. The old path remains a transitional module alias. Other unified-portfolio routing dependencies (triple parity, constraint algebra, compositional search, recursive separators and reduction portfolio) remain legacy modules. Frozen evaluation, formal proof and historical evidence sources are outside the migration scope. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Triple parity certificate migration
+
+The exact signed triple-block reduction now resides in `remetheon/research/pnp_triple_parity.py`. Its structural-kernel import was redirected to the canonical namespace; all other source lines are identical. The six-clause complementary assignment contract, parity relations, normalized variable mapping, binary assembly, local truth-table replay, nested two-SAT certificate verification, lifted witness checks, signed-family controls and historical `mathos-pnp-triple-parity/1` schema remain unchanged. All 68 previously canonical PNP Python modules were inspected at the exact preceding head; two canonical consumers and one identified legacy consumer use canonical imports. The triple-parity tests gain a historical certificate fixture and namespace tests verify shared module and function identity. Two workflows gain canonical path triggers; the existing unified-portfolio and evidence-audit workflows already cover canonical PNP modules. The former module is a transitional alias. Frozen evaluation, formal proof and historical evidence sources are outside the migration scope. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Constraint algebra migration
+
+The bounded local Boolean relation algebra now resides in `remetheon/research/pnp_constraint_algebra.py`. Its single structural-kernel import was redirected to the canonical namespace; all other source lines are identical. Bijunctive and affine compilation, exact local truth-table checks, Gaussian elimination and XOR provenance replay, bounded conditioning, two-branch UNSAT requirements, lifted witnesses, resource limits and historical `mathos-pnp-relation-algebra/1` and `mathos-pnp-mixed-algebra/1` schemas remain unchanged. All 69 previously canonical PNP Python modules were inspected at the exact preceding head; one canonical consumer and five identified legacy consumers use canonical imports. Six active workflows gain canonical source triggers; the unified-portfolio workflow already covers canonical PNP modules. The algebra tests gain historical certificate fixtures and namespace tests check shared module, function and exception identity. The former module is a transitional alias. Frozen evaluation, formal proof and historical evidence sources are outside the migration scope. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Compositional search migration
+
+The certified componentwise strong-backdoor search now resides in `remetheon/research/pnp_compositional.py`. Its structural-kernel import was redirected to the canonical namespace; all other source lines are identical. Variable-disjoint decomposition, deterministic candidate enumeration, full branch coverage, nested algebra verification, unknown/UNSAT/SAT decision semantics, isolated OR obstruction replay, resource bounds and historical `mathos-pnp-compositional/1` and `mathos-pnp-isolated-or-bound/1` schemas remain unchanged. All 70 previously canonical PNP Python modules were inspected at the exact preceding head; one canonical consumer and two identified legacy consumers use canonical imports. Two workflows gain canonical path triggers; the unified-portfolio workflow already covers canonical PNP modules. Historical certificate fixtures and namespace identity regressions were added. The former module is a transitional alias. Frozen evaluation, formal proof and historical evidence sources are outside the migration scope. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Recursive separator migration
+
+The recursive separator/conditioning engine now resides in `remetheon/research/pnp_recursive_separators.py`. Its structural-kernel import was redirected to the canonical namespace; all other source lines are identical. AND partitioning, OR binary splits, structural separator scoring, algebra leaves, three-valued decision propagation, independent tree replay, resource accounting, exclusive-scope obstruction verification and historical `mathos-pnp-recursive/1` and `mathos-pnp-exclusive-scope/1` schemas remain unchanged. All 71 previously canonical PNP Python modules were inspected at the exact preceding head; one canonical consumer and two identified legacy consumers use canonical imports. Two workflows gain canonical path triggers; the unified-portfolio workflow already covers canonical PNP modules. Historical certificate and namespace identity regressions were added. The former module is a transitional alias. Frozen evaluation, formal proof and historical evidence sources are outside the migration scope. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Reduction portfolio migration
+
+The restricted CNF preprocessing portfolio now resides in `remetheon/research/pnp_reduction_portfolio.py`. Its structural-kernel import was redirected to the canonical namespace; all other source lines are identical. Unit propagation, pure literal elimination, subsumption, bounded resolution, existential satisfiability preservation, neighbor and clause growth caps, variable mapping, independent trace replay and valid-prefix semantics remain unchanged. All 72 previously canonical PNP Python modules were inspected at the exact preceding head; the unified portfolio and one identified legacy consumer use canonical imports. Three workflows gain canonical path triggers. Historical reduction trace fixtures and namespace identity regressions were added, including all six unified portfolio routing modules. The unified portfolio has no remaining direct legacy imports. The former reduction module is a transitional alias. Frozen evaluation, formal proof and historical evidence sources are outside the migration scope. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.
+
+### Evidence benchmark dependency consolidation
+
+The recursive and algebra research frontiers now reside in `remetheon/research/pnp_recursive_frontier.py` and `remetheon/research/pnp_algebra_frontier.py`. Each implementation changes only its structural-kernel and outcome-engine imports; all other lines are identical. The benchmark's remaining two direct legacy imports now reference canonical modules, with no changes to case generation, ordering, seeds, quotas, digests, evidence audit, metrics or historical schemas. All 73 previously canonical PNP Python modules were inspected at the exact preceding head; the benchmark, four identified legacy consumers and three existing frontier/consumer tests use canonical imports. Six workflows gain canonical source triggers; the evidence-audit workflow already covers canonical PNP modules. The two frontier workflows invoke canonical CLI entry points and exercise legacy CLI help. Historical structured benchmark fixtures and namespace identity regressions were added. Former paths remain transitional module and CLI aliases. Historical research documentation, frozen evaluation and formal proof files are outside the migration scope. Both the unified portfolio and evidence benchmark have no remaining direct legacy imports. Exhaustive repository-wide dependency scanning, runtime verification and independent release acceptance remain outstanding. Release HOLD.

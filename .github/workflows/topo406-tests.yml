@@ -142,7 +142,7 @@ jobs:
         run: |
           python -m unittest discover \
             -s tests \
-            -p "test_mathos_core.py" \
+            -p "test_remetheon_core_regression.py" \
             -v
       - name: Run internal reasoning adapter tests
         run: |
@@ -166,25 +166,25 @@ jobs:
         run: |
           python -m unittest discover \
             -s tests \
-            -p "test_mathos_agents.py" \
+            -p "test_remetheon_agents.py" \
             -v
       - name: Run MathOS CLI tests
         run: |
           python -m unittest discover \
             -s tests \
-            -p "test_mathos_cli.py" \
+            -p "test_remetheon_cli.py" \
             -v
       - name: Run MathOS web tests
         run: |
           python -m unittest discover \
             -s tests \
-            -p "test_mathos_web.py" \
+            -p "test_remetheon_web.py" \
             -v
       - name: Run MathOS HTTP integration tests
         run: |
           python -m unittest discover \
             -s tests \
-            -p "test_mathos_http.py" \
+            -p "test_remetheon_http.py" \
             -v
       - name: Run Omega welfare tests
         run: |

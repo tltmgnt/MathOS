@@ -2,15 +2,15 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.research_cost import (
+from remetheon.memory import general_theorem
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.research_cost import (
     charge_check, charge_work, limit_discovery_cost, observe_discovery_cost,
 )
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import TRUE, eq, rule
 
 

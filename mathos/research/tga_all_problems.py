@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 import subprocess
 
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.tga_engine import minimal_blockers, sorted_sets
-from mathos.proof_analysis.tga_level6 import report, replay
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.tga_engine import minimal_blockers, sorted_sets
+from remetheon.proof_analysis.tga_level6 import report, replay
 from mathos.research.clay_proof_topology import audit_clay_proof_topology, ROUTES_PATH
 from mathos.research.hypothesis_pipeline import OBLIGATIONS, ROOT
 from mathos.research import millennium_followup_20261124 as round1
@@ -210,8 +210,8 @@ def campaign(out, workers=7):
                Path(derived_complexes.__file__), Path(filtered_spectral.__file__), Path(chow_correspondences.__file__),
                Path(mixed_tate_filtrations.__file__), Path(projective_k0.__file__),
                Path(elliptic_periods.__file__), Path(cm_elliptic_cycles.__file__),
-               ROOT / "mathos/proof_analysis/tga_engine.py",
-               ROOT / "mathos/proof_analysis/tga_level6.py")
+               ROOT / "remetheon/proof_analysis/tga_engine.py",
+               ROOT / "remetheon/proof_analysis/tga_level6.py")
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     topo = topology()
     write(out / "joint-topology.json", topo)

@@ -7,7 +7,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import INIT_PROFILE, TheoremMemory, _digest
+from remetheon.memory.theorem_memory import INIT_PROFILE, TheoremMemory, _digest
 from mathos.research import authenticated_exchange as auth
 from mathos.research import external_prover as ext
 from mathos.research import theorem_benchmark as bench

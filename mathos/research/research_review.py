@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 from mathos.research import theorem_benchmark as benchmark
 
 

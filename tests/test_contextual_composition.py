@@ -4,12 +4,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_composition import forward_term, prove_with_records
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import _arrow
-from mathos.memory.theorem_memory import TheoremMemory, _append
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits
+from remetheon.memory.contextual_composition import forward_term, prove_with_records
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.proof_discovery import _arrow
+from remetheon.memory.theorem_memory import TheoremMemory, _append
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Limits
 
 
 def graph(*nodes):
@@ -90,7 +90,7 @@ class ContextCompositionTests(unittest.TestCase):
                 mem.close()
 
     def test_lifecycle_simulated(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -98,7 +98,7 @@ class ContextCompositionTests(unittest.TestCase):
         self._lifecycle()
 
     def test_deferred_before_admission(self):
-        with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+        with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
             mem = TheoremMemory(":memory:")
             try:
                 ctx = ContextualDiscovery(mem, [FALSE], FALSE)

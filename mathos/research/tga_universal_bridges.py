@@ -2,7 +2,7 @@
 from itertools import combinations,product
 from fractions import Fraction as F
 import json
-from mathos.proof_analysis.gap_analysis import Claim,analyze
+from remetheon.proof_analysis.gap_analysis import Claim,analyze
 
 def graph():
     g={}

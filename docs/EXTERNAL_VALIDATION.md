@@ -58,7 +58,7 @@ digests. The preregistration artifact should include its external timestamp refe
 the replication report should include verifiable operator and review references.
 
 ```sh
-python -m mathos.validation /path/to/study
+python -m remetheon.validation /path/to/study
 python -m unittest discover -s tests -p 'test_validation.py' -v
 ```
 

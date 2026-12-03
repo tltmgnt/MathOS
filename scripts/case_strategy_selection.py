@@ -7,7 +7,7 @@ certificate for the same proposition, not autonomous invention of a theorem.
 import argparse
 import json
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from scripts.case_recovery_benchmark import ARMS, compare
 
 CALIBRATION = ("calibration",)

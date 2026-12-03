@@ -8,7 +8,7 @@ The translator is not a formally verified sparse-data decoder.
 from fractions import Fraction
 from math import lcm
 
-from mathos.proof_analysis.research_cost import charge_work
+from remetheon.proof_analysis.research_cost import charge_work
 from mathos.research.operator_algebra import _decode
 from mathos.research.operator_ideal import _basis
 from mathos.research.operator_trace import verify_trace

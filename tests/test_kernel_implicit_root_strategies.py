@@ -4,11 +4,11 @@ import unittest
 from itertools import islice
 from unittest.mock import patch
 
-from mathos.memory import kernel_implicit_root_strategies as r
-from mathos.memory import kernel_parameter_witnesses as k
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory import kernel_implicit_root_strategies as r
+from remetheon.memory import kernel_parameter_witnesses as k
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
 
 
 def t(k,c=1):
@@ -106,7 +106,7 @@ class ImplicitRootStrategyTests(unittest.TestCase):
             ml.check(wrong,mathlib_root="unused",implicit_root_strategy=recipe)
         m=TheoremMemory(":memory:",mathlib_root="unused")
         self.addCleanup(m.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             with self.assertRaises(ReplayFailure):
                 r.admit(m,recipe)
         self.assertEqual(list(m.exact_candidates(g,profile=ml.PROFILE)),[])

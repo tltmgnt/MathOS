@@ -8,9 +8,9 @@ from mathos.research.pnp_guided_inference import derive,replay,compact_view,veri
 from mathos.research.pnp_guided_frontier import control_results,run,audit
 from mathos.research.pnp_knowledge_library import budget
 from mathos.research.pnp_structural_kernel import Budget
-from mathos.research.pnp_evidence_benchmark import benchmark
-from mathos.research.pnp_evidence_scheduler import evaluate
-from mathos.research.pnp_failure_synthesis import run as failures
+from remetheon.research.pnp_evidence_benchmark import benchmark
+from remetheon.research.pnp_evidence_scheduler import evaluate
+from remetheon.research.pnp_failure_synthesis import run as failures
 from mathos.research.pnp_abstraction_frontier import run as abstraction
 from mathos.research.pnp_knowledge_frontier import run as knowledge
 from mathos.research.pnp_analogy_frontier import run as analogy

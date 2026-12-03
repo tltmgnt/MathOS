@@ -6,9 +6,9 @@ claim in README, releases or marketing without linked acceptance evidence.
 
 | Item | Status | Evidence |
 |---|---|---|
-| Persistent mathematical memory | Scoped prototype implemented | `mathos/memory/store.py` |
-| General autonomous theorem discovery | Partial, finite registered systems | `mathosx/autonomy.py` |
-| Independent scientific validation | Outstanding; internal reference checker exists | `mathos/verify/rup.py` |
+| Persistent mathematical memory | Scoped prototype implemented | `remetheon/memory/store.py` |
+| General autonomous theorem discovery | Partial, finite registered systems | `remetheonx/autonomy.py` |
+| Independent scientific validation | Outstanding; internal reference checker exists | `remetheon/verify/rup.py` |
 | P versus NP resolution | Unresolved; not claimed | This register |
 | Production readiness | Not established | `tests/test_memory_verify.py` |
 
@@ -37,7 +37,7 @@ Non-claim: persistent storage and replay are not general learning.
 ## 2. General autonomous theorem discovery
 
 Existing bounded discovery and certification apply to registered finite families,
-including the finite parity fragment in `mathosx/autonomy.py`. Existing family-level
+including the finite parity fragment in `remetheonx/autonomy.py`. Existing family-level
 held-out tests do not establish generality.
 
 Next: held-out families not used in development, logged propose/search/certify/store/reuse

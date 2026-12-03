@@ -6,7 +6,7 @@ from mathos.research.pnp_dual_degree import from_closure,static,verify
 from mathos.research.pnp_degree_closure import derive
 from mathos.research.pnp_dual_degree_frontier import cases,tetrahedron,run,audit
 from mathos.research.pnp_resolution_algebra import lift,verify as verify_lift
-from mathos.research.pnp_resolution_refutation import propose
+from remetheon.research.pnp_resolution_refutation import propose
 from mathos.research.pnp_inference_complexity import budget
 
 

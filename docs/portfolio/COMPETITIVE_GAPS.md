@@ -142,7 +142,7 @@ decay estimate. The analytic continuation implication and the norm bound
 are explicit hypotheses. A second theorem shows that removing the bound
 invalidates universal ball invariance.
 
-Run `python -m mathos.proof_review_benchmark` to score shared open
+Run `python -m remetheon.proof_review_benchmark` to score shared open
 dependencies on five frozen, project-authored graphs against a direct-input
 comparator. Cases were authored separately from the existing analyzer and
 include alternative and closed routes. The score measures structured graph

@@ -1,12 +1,19 @@
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_release as rel
-from mathos.research import atga_benchmark as bench
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import interface_gaps as gaps
-from test_atga_native_browser import report as browser_report
+from remetheon.research import atga_release as rel
+from remetheon.research import atga_benchmark as bench
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import interface_gaps as gaps
+from remetheon.research import atga_installed_browser as installed
+from remetheon.research import atga_native_browser as native
+
+
+def browser_report():
+    return installed.report(SUBJECT, "fixture",
+                            [{"case": k, "status": "PASS", "elapsed_ms": 1} for k in installed.CASES],
+                            native.timing_summary(list(range(native.TRIALS))))
 
 SUBJECT = {"commit": "a" * 40, "tree": "b" * 40}
 
@@ -108,6 +115,16 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(body["execution_authorized"])
         self.assertFalse(body["publication_authorized"])
         self.assertEqual(body["release_disposition"], "HOLD")
+
+    def test_installed_summary_rejects_wrong_subject_and_missing_cases(self):
+        report = browser_report()
+        self.assertEqual(installed.check_summary(report, SUBJECT, report["digest"])["cases"], 16)
+        with self.assertRaises(ValueError):
+            installed.check_summary(report, {"commit": "d" * 40, "tree": "e" * 40}, report["digest"])
+        report["body"]["cases"].pop()
+        report["digest"] = ex.fingerprint(report["body"])
+        with self.assertRaises(ValueError):
+            installed.check_summary(report, SUBJECT, report["digest"])
 
     def test_no_arbitrary_destination(self):
         with self.assertRaises(ValueError):

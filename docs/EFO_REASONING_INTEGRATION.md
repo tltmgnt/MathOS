@@ -4,7 +4,7 @@ MathOS now accepts an optional EFO evidence bundle while preserving independent 
 
 ```python
 from mathos.core import MathOS
-from mathos.efo import record, export_chain
+from remetheon.efo import record, export_chain
 
 obs = record("observation", "2026-11-01T00:00:00Z", "2026-11-01T01:00:00Z",
              "fixture:experiment", "Observed latency", {"latency_ms": 10})
@@ -23,4 +23,4 @@ print(result.empirical_evidence)
 - Invalid bundles fail before model invocation.
 - No new paid API dependencies, autonomous interventions, or broker connectivity.
 
-Run `python -m unittest discover -s tests -p 'test_mathos_efo_integration.py' -v`.
+Run `python -m unittest discover -s tests -p 'test_remetheon_efo_integration.py' -v`.

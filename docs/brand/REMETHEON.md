@@ -1,4 +1,4 @@
-# REMETHEON
+# REMETHEON AI
 
 **Mathematical Memory Intelligence**
 
@@ -18,7 +18,7 @@ REMETHEON AI is the mathematical research and learning platform, including the *
 
 **Voice:** Rigorous, curious, intelligible, precise about scope. Avoid claims of universal theorem proving, guaranteed semantic fidelity, independent proof approval, or cross-session memory until demonstrated.
 
-**Primary name:** `REMETHEON` (uppercase wordmark) or `Remetheon` in prose.
+**Primary name:** `REMETHEON AI` (public platform) or `Remetheon` in product-family names.
 
 **Descriptor:** `Mathematical Memory Intelligence`.
 
@@ -34,7 +34,7 @@ REMETHEON AI is the mathematical research and learning platform, including the *
 | **Remetheon Research** | Researcher-facing exploration, candidate bridges, chronological evidence review | **Planned integrated product experience**; individual research modules exist |
 | **Remetheon Scholar** | Adaptive student instruction with a history of mathematical understanding | **Planned**; no completed learning assistant or long-term learner memory is claimed |
 
-TECT-X remains a technical/research subsystem identifier. The repository is REMETHEON-AI; a reviewed migration is required for legacy Python namespaces, CLI contracts and historical identifiers.
+TECT-X remains a technical/research subsystem identifier. The repository is REMETHEON-AI. The installed local workspace now uses `remetheon.workspace`. The older research core, CLI contracts and historical identifiers require coordinated migration; do not claim complete removal.
 
 ## Temporal remembrance: proposed semantics
 

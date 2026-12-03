@@ -4,12 +4,43 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from mathos.research.pnp_recursive_separators import search,verify_certificate,scope_obstruction,verify_obstruction
-from mathos.research.pnp_recursive_frontier import family,probe,run
-from mathos.research.pnp_structural_kernel import Budget,brute,Exhausted
+from remetheon.research.pnp_recursive_separators import (
+    MAX_DEPTH, MAX_NODES, MAX_CANDIDATES, search, verify_certificate,
+    scope_obstruction, verify_obstruction,
+)
+from remetheon.research.pnp_recursive_frontier import family,probe,run
+from remetheon.research.pnp_structural_kernel import Budget,brute,Exhausted
 
 
 class TestRecursive(unittest.TestCase):
+    def test_historical_recursive_certificate_contract(self):
+        self.assertEqual((MAX_DEPTH, MAX_NODES, MAX_CANDIDATES), (12, 4096, 32))
+        f = [(1, 2, 3)]
+        unknown = {
+            "schema": "mathos-pnp-recursive/1", "normalized_n": 3,
+            "new_to_old": [1, 2, 3], "depth_limit": 0,
+            "node_limit": 4096, "candidate_limit": 32,
+            "tree": {"kind": "unknown", "decision": "unknown"},
+            "decision": "unknown",
+            "metrics": {"nodes": 1, "and_nodes": 0, "split_nodes": 0,
+                        "separator_splits": 0, "fallback_splits": 0, "leaves": 1,
+                        "algebra_leaves": 0, "unknown_leaves": 1,
+                        "max_split_depth": 0, "literal_visit_proxy": 3},
+        }
+        self.assertTrue(verify_certificate(3, f, unknown, Budget()))
+        self.assertEqual(json.loads(json.dumps(search(3, f, Budget(), depth=0))), unknown)
+        ob = {"schema": "mathos-pnp-exclusive-scope/1", "new_to_old": [1, 2, 3],
+              "clause_indices": [0], "global_backdoor_lower": 1}
+        self.assertTrue(verify_obstruction(3, f, ob, Budget()))
+        self.assertEqual(json.loads(json.dumps(scope_obstruction(3, f, Budget()))), ob)
+        with self.assertRaises(ValueError):
+            verify_certificate(3, f, {**unknown, "decision": "sat"}, Budget())
+        with self.assertRaises(ValueError):
+            verify_certificate(3, f, {**unknown, "metrics": {
+                **unknown["metrics"], "literal_visit_proxy": 0}}, Budget())
+        with self.assertRaises(ValueError):
+            verify_obstruction(3, f, {**ob, "global_backdoor_lower": 2}, Budget())
+
     def test_connected_family(self):
         for m in (2,4,16,64):
             r=probe(m,Budget(seconds=30,max_steps=10_000_000))

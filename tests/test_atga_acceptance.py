@@ -6,10 +6,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_acceptance as ac
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
-from mathos.research import interface_gaps as gaps
+from remetheon.research import atga_acceptance as ac
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
+from remetheon.research import interface_gaps as gaps
 
 
 def git(root, *args):

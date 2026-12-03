@@ -74,8 +74,8 @@ or conjectures without polynomial strategies or rational certificates
 may leave the search unresolved indefinitely.
 
 ```python
-from mathos.memory import kernel_dependent_strategies as d
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_dependent_strategies as d
+from remetheon.memory.theorem_memory import TheoremMemory
 
 # forall x exists y: y=x
 fs = [[{"powers":[0,1],"coefficient":"1"},

@@ -9,7 +9,7 @@ independent reproduction has been performed by adding this code.
 
 ```bash
 python -m unittest discover -s tests -p 'test_proof_review.py' -v
-python -m mathos.proof_review benchmarks/proof_review/example.json --repeats 7 > local-report.json
+python -m remetheon.proof_review benchmarks/proof_review/example.json --repeats 7 > local-report.json
 ```
 
 The example is synthetic. The report includes a claim review packet, all inclusion-minimal
@@ -47,7 +47,7 @@ assisted observation per reviewer/case pair. Each observation contains `reviewer
 refer to the same independently adjudicated set in both conditions.
 
 ```bash
-python -m mathos.proof_review observations.json --reviews > review-report.json
+python -m remetheon.proof_review observations.json --reviews > review-report.json
 ```
 
 The report retains review time, missed findings and false positives together. Missing,

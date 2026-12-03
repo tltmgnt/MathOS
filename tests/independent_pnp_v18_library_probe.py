@@ -1,9 +1,9 @@
 import json,random,sys
 from collections import Counter
 from itertools import combinations
-from mathos.research.pnp_hall_library_router import solve
-from mathos.research.pnp_signed_hall_subsystem import solve as cold
-from mathos.research.pnp_hall_witness_memory import admit
+from remetheon.research.pnp_hall_library_router import solve
+from remetheon.research.pnp_signed_hall_subsystem import solve as cold
+from remetheon.research.pnp_hall_witness_memory import admit
 from independent_pnp_v18_auto_embedding_audit import witness
 
 def record(h):

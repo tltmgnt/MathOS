@@ -7,9 +7,9 @@ from mathos.research.symbolic_polynomials import certify,verify,theorem
 from mathos.research.symbolic_sequences import (
     summation_certificate,verify_summation,summation_graph,prove_summation,
 )
-from mathos.memory.theorem_memory import TheoremMemory,MATHLIB_PROFILE,ReplayFailure
-from mathos.memory.universal_ir import render
-from mathos.memory.mathlib_adapter import MATHLIB_CONSTANTS
+from remetheon.memory.theorem_memory import TheoremMemory,MATHLIB_PROFILE,ReplayFailure
+from remetheon.memory.universal_ir import render
+from remetheon.memory.mathlib_adapter import MATHLIB_CONSTANTS
 
 
 def universe(n,*nodes):
@@ -117,7 +117,7 @@ class SymbolicInfiniteTests(unittest.TestCase):
 class AlgebraicDiscoveryTests(unittest.TestCase):
     def test_discover_identity_and_transport(self):
         from mathos.research.algebraic_discovery import identity_candidates, analogy_graph, CARRIERS
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         self.assertIn((4, 7), list(identity_candidates(DISTRIBUTIVE)))
         self.assertNotIn((4, 5), list(identity_candidates(DISTRIBUTIVE)))
         goals = []
@@ -151,8 +151,8 @@ class AlgebraicDiscoveryTests(unittest.TestCase):
         self.assertEqual(signed["status"],"unsupported_signed_coefficients")
         self.assertEqual(signed["scale"],2)
         self.assertEqual(signed["coefficients"],[[1,"-1"],[2,"1"]])
-        from mathos.proof_analysis.research_cost import limit_discovery_cost
-        from mathos.proof_analysis.tga_engine import ResourceLimitError
+        from remetheon.proof_analysis.research_cost import limit_discovery_cost
+        from remetheon.proof_analysis.tga_engine import ResourceLimitError
         with limit_discovery_cost(work_cap=1,check_cap=0):
             with self.assertRaises(ResourceLimitError):
                 synthesize_summation(odd,4)
@@ -189,12 +189,12 @@ class AlgebraicDiscoveryTests(unittest.TestCase):
 
     def test_simulated_independent_carrier_replay(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
         m=TheoremMemory(":memory:",mathlib_root="/simulated")
         try:
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 self._verification(m)
         finally:
             m.close()
@@ -216,7 +216,7 @@ class SignedRecurrenceTests(unittest.TestCase):
         from mathos.research.signed_recurrence import (
             SignedRecurrenceResearch, verify_candidate, signed_sum_graph,
         )
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         u = universe(1,var(0))
         with TemporaryDirectory() as directory:
             path = Path(directory) / "signed.sqlite"
@@ -275,10 +275,10 @@ class SignedRecurrenceTests(unittest.TestCase):
 
     def test_simulated_signed_restart(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -348,7 +348,7 @@ class HigherDifferenceResearchTests(unittest.TestCase):
         from mathos.research.higher_difference import (
             HigherDifferenceResearch, recurrence_graph, verify_recurrence,
         )
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         u=self._multivariate()
         direction=[1,0]
         with TemporaryDirectory() as directory:
@@ -404,10 +404,10 @@ class HigherDifferenceResearchTests(unittest.TestCase):
 
     def test_simulated_higher_difference_restart(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -454,7 +454,7 @@ class MixedInvariantResearchTests(unittest.TestCase):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from mathos.research.mixed_invariants import MixedInvariantResearch, mixed_graph
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         u=self._polynomial()
         with TemporaryDirectory() as directory:
             path=Path(directory)/"mixed.sqlite"
@@ -514,10 +514,10 @@ class MixedInvariantResearchTests(unittest.TestCase):
 
     def test_simulated_mixed_invariant_restart(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -574,7 +574,7 @@ class OperatorAlgebraResearchTests(unittest.TestCase):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from mathos.research.operator_algebra import OperatorAlgebraResearch, relation_graph
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         problem=self._problem()
         with TemporaryDirectory() as directory:
             path=Path(directory)/"operators.sqlite"
@@ -632,10 +632,10 @@ class OperatorAlgebraResearchTests(unittest.TestCase):
 
     def test_simulated_operator_restart(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -706,7 +706,7 @@ class OperatorIdealTests(unittest.TestCase):
     def _kernel(self,mathlib_root):
         from mathos.research.operator_ideal import reduce_operator,prove_member
         from mathos.research.operator_algebra import relation_graph
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
         try:
             problem,c=self._certificate(m)
@@ -730,10 +730,10 @@ class OperatorIdealTests(unittest.TestCase):
 
     def test_simulated_ideal_member_replay(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._kernel("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -813,10 +813,10 @@ class PersistentOperatorReductionTests(unittest.TestCase):
 
     def test_simulated_persistent_reduction(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -847,7 +847,7 @@ class OperatorRefinementTests(unittest.TestCase):
         from mathos.research.operator_ideal import certificate_from_research,reduce_operator
         from mathos.research.operator_refinement import quotient_graph,prove_quotient
         from mathos.research.persistent_operator_reduction import PersistentOperatorReduction
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
         try:
             p=signed_polynomial(2,[([1,0],1),([0,1],-1)])
@@ -876,10 +876,10 @@ class OperatorRefinementTests(unittest.TestCase):
 
     def test_simulated_quotient_equation_replay(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._kernel("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -968,7 +968,7 @@ class KernelOperatorTraceTests(unittest.TestCase):
         import copy
         from pathlib import Path
         from tempfile import TemporaryDirectory
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         from mathos.research.kernel_operator_trace import (
             KernelTraceResearch,obligation_count,trace_obligation,
         )
@@ -1041,10 +1041,10 @@ class KernelOperatorTraceTests(unittest.TestCase):
 
     def test_simulated_trace_obligations(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -1057,9 +1057,9 @@ class ComposedOperatorTraceTests(unittest.TestCase):
     def _lifecycle(self,mathlib_root):
         from mathos.research.kernel_operator_trace import KernelTraceResearch,obligation_count
         from mathos.research.composed_operator_trace import compose_trace,bundle_graph
-        from mathos.memory.kernel_composition import translate
-        from mathos.memory.theorem_memory import MATHLIB_PROFILE
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.kernel_composition import translate
+        from remetheon.memory.theorem_memory import MATHLIB_PROFILE
+        from remetheon.memory.mathlib_adapter import contract
         m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
         try:
             p,c,op,trace=KernelOperatorTraceTests()._inputs(m)
@@ -1100,16 +1100,16 @@ class ComposedOperatorTraceTests(unittest.TestCase):
 
     def test_simulated_composed_trace(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             # Exercise the real data-only composition renderer even with
             # a simulated kernel backend.
             if kwargs.get("composition") is not None:
-                from mathos.memory.kernel_composition import translate
+                from remetheon.memory.kernel_composition import translate
                 c=kwargs["composition"]
                 translate(graph,c["recipe"],c["records"])
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -1126,7 +1126,7 @@ class RationalOperatorTraceTests(unittest.TestCase):
             RationalTraceResearch,rational_obligation_count,rational_obligation,
         )
         from mathos.research.composed_operator_trace import compose_trace
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         m=TheoremMemory(":memory:",mathlib_root=mathlib_root,timeout=60)
         try:
             p,c,op,trace=KernelOperatorTraceTests()._inputs(m)
@@ -1172,14 +1172,14 @@ class RationalOperatorTraceTests(unittest.TestCase):
 
     def test_simulated_rational_trace(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             if kwargs.get("composition") is not None:
-                from mathos.memory.kernel_composition import translate
+                from remetheon.memory.kernel_composition import translate
                 c=kwargs["composition"]
                 translate(graph,c["recipe"],c["records"])
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -1240,7 +1240,7 @@ class OperatorIdealHypothesisTests(unittest.TestCase):
             build_hypotheses,hypothesis_count,hypothesis_obligation,IdealHypothesisResearch,
         )
         from mathos.research.composed_operator_trace import compose_trace
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         m=TheoremMemory(":memory:",mathlib_root=root,timeout=60)
         try:
             p,c=self._inputs(m)
@@ -1275,14 +1275,14 @@ class OperatorIdealHypothesisTests(unittest.TestCase):
 
     def test_simulated_ideal_hypothesis_replay(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             if kwargs.get("composition") is not None:
-                from mathos.memory.kernel_composition import translate
+                from remetheon.memory.kernel_composition import translate
                 c=kwargs["composition"]
                 translate(graph,c["recipe"],c["records"])
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")
@@ -1338,7 +1338,7 @@ class OperatorQuotientActionTests(unittest.TestCase):
             action_count,action_obligation,QuotientActionResearch,
         )
         from mathos.research.composed_operator_trace import compose_trace
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         m=TheoremMemory(":memory:",mathlib_root=root,timeout=60)
         try:
             p,c,h,a=self._inputs(m)
@@ -1372,14 +1372,14 @@ class OperatorQuotientActionTests(unittest.TestCase):
 
     def test_simulated_quotient_action(self):
         from unittest.mock import patch
-        from mathos.memory.mathlib_adapter import contract
+        from remetheon.memory.mathlib_adapter import contract
         def simulated(graph,**kwargs):
             if kwargs.get("composition") is not None:
-                from mathos.memory.kernel_composition import translate
+                from remetheon.memory.kernel_composition import translate
                 c=kwargs["composition"]
                 translate(graph,c["recipe"],c["records"])
             return {**contract(graph),"status":"kernel_checked"}
-        with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+        with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
             self._lifecycle("/simulated")
 
     @unittest.skipUnless(os.getenv("MATHOS_MATHLIB_ROOT"),"requires pinned Mathlib")

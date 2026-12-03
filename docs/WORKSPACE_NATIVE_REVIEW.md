@@ -7,7 +7,7 @@ This branch stages the deterministic workspace candidate as ordinary application
 From a reviewed checkout, run:
 
 ```sh
-python -m mathos.workspace
+python -m remetheon.workspace
 ```
 
 Open http://127.0.0.1:8001/ in a browser. The loopback server supports the existing deterministic linear-equation solver, exposes its verification status, and keeps the most recent ten successful interactions in page memory. Refresh or clear the page to remove the visible session history. It does not provide user accounts, cross-device sync, arbitrary symbolic mathematics, or a general AI tutor.
@@ -16,7 +16,7 @@ Open http://127.0.0.1:8001/ in a browser. The loopback server supports the exist
 
 ```sh
 python -m unittest discover -s tests -p test_workspace_native.py -v
-node --check mathos/workspace_assets/workspace.js
+node --check remetheon/workspace_assets/workspace.js
 ```
 
 The separate browser check requires Playwright 1.57.0 and its Chromium browser, a disposable reviewed Linux environment, a nonroot user, and an enabled browser sandbox:
@@ -69,8 +69,8 @@ Run the direct native tests and notation tests:
 ```sh
 python -m unittest discover -s tests -p test_workspace_native.py -v
 node --test tests/test_workspace_notation.cjs
-node --check mathos/workspace_assets/notation.js
-node --check mathos/workspace_assets/workspace.js
+node --check remetheon/workspace_assets/notation.js
+node --check remetheon/workspace_assets/workspace.js
 ```
 
 The browser suite adds an editable-notation scenario for structured

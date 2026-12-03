@@ -1,0 +1,389 @@
+"""Regression contracts for relocated research subpackages."""
+import ast
+import importlib
+import inspect
+import re
+import subprocess
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def legacy_memory_reference(value):
+    old = "math" + "os"
+    return old + ".memory" in value or old + "/memory" in value
+
+
+class ResearchNamespaceTests(unittest.TestCase):
+    def test_relocated_subpackages_have_no_old_source_files(self):
+        for name in ("verify", "millennium_omega", "proof_analysis", "memory"):
+            self.assertTrue((ROOT / "remetheon" / name / "__init__.py").is_file())
+            self.assertFalse((ROOT / ("math" + "os") / name).exists())
+
+    def test_canonical_verification_imports(self):
+        for name in ("rup", "bounded_dpll"):
+            mod = importlib.import_module("remetheon.verify." + name)
+            self.assertEqual(mod.__package__, "remetheon.verify")
+
+    def test_proof_analysis_namespace(self):
+        for name in ("gap_analysis", "research_cost", "tga_engine", "runner"):
+            mod = importlib.import_module("remetheon.proof_analysis." + name)
+            self.assertEqual(mod.__package__, "remetheon.proof_analysis")
+
+    def test_canonical_atga_imports(self):
+        for name in ("atga_repair", "atga_execute", "atga_release", "interface_gaps"):
+            mod = importlib.import_module("remetheon.research." + name)
+            self.assertEqual(mod.__package__, "remetheon.research")
+        old = ROOT / ("math" + "os") / "research"
+        self.assertFalse(list(old.glob("atga_*")))
+        self.assertFalse((old / "interface_gaps.py").exists())
+
+    def test_canonical_memory_imports(self):
+        for name in ("store", "registry", "theorem_memory", "research_cli"):
+            mod = importlib.import_module("remetheon.memory." + name)
+            self.assertEqual(mod.__package__, "remetheon.memory")
+
+    def test_no_active_legacy_memory_imports(self):
+        old = "math" + "os"
+        prefix = old + ".memory"
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "*.py"], cwd=ROOT
+        ).decode().split("\0")
+        failures = []
+        for path in filter(None, paths):
+            if path.split("/")[0] not in (old, "remetheon", "remetheonx", "tests", "scripts", "apps"):
+                continue
+            source = (ROOT / path).read_text(encoding="utf-8")
+            if old not in source or "memory" not in source:
+                continue
+            for node in ast.walk(ast.parse(source, filename=path)):
+                if isinstance(node, ast.Import):
+                    names = [a.name for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and not node.level:
+                    names = [node.module or ""]
+                    if node.module == old and any(a.name == "memory" for a in node.names):
+                        names.append(prefix)
+                elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    # Dynamic imports, mock patch targets and executable command strings.
+                    if legacy_memory_reference(node.value):
+                        failures.append(f"{path}:{node.lineno}")
+                    continue
+                else:
+                    continue
+                if any(n == prefix or n.startswith(prefix + ".") for n in names):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Unmigrated active memory imports")
+
+    def test_workflows_use_canonical_memory_paths(self):
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", ".github/workflows"], cwd=ROOT
+        ).decode().split("\0")
+        failures = []
+        for path in filter(None, paths):
+            if not path.endswith((".yml", ".yaml")):
+                continue
+            for line, source in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
+                if legacy_memory_reference(source):
+                    failures.append(f"{path}:{line}")
+        self.assertEqual(failures, [], "Unmigrated workflow memory references")
+
+    def test_reference_detection_and_legacy_storage_contract(self):
+        old = "math" + "os"
+        for text in (old + ".memory.general_theorem.check",
+                     "python -m " + old + ".memory.research_cli",
+                     old + "/memory/**"):
+            self.assertTrue(legacy_memory_reference(text))
+        for text in ("remetheon.memory.store", old + "_memory.db",
+                     old + ".research-evidence-chain/v1"):
+            self.assertFalse(legacy_memory_reference(text))
+        from remetheon.memory.store import MathMemory
+        self.assertEqual(inspect.signature(MathMemory).parameters["path"].default,
+                         old + "_memory.db")
+
+    def test_standalone_verification_namespace(self):
+        names = ("efo", "efo_integration", "evidence_gap", "proof_review",
+                 "proof_review_benchmark", "r3b", "r3b_report", "tga_lean_bridge",
+                 "tga_theorem", "validation")
+        old = "math" + "os"
+        for name in names:
+            with self.subTest(name=name):
+                self.assertFalse((ROOT / old / (name + ".py")).exists())
+                self.assertEqual(importlib.import_module("remetheon." + name).__package__,
+                                 "remetheon")
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "*.py", ".github/workflows"], cwd=ROOT
+        ).decode().split("\0")
+        modules = set(names)
+        reference = re.compile(r"\b" + old + r"[./](" +
+                               "|".join(re.escape(n) for n in names) +
+                               r")\b(?!/)")
+        failures = []
+        for path in filter(None, paths):
+            source = (ROOT / path).read_text(encoding="utf-8")
+            if path.startswith(".github/workflows/"):
+                for line, value in enumerate(source.splitlines(), 1):
+                    if reference.search(value):
+                        failures.append(f"{path}:{line}")
+                continue
+            if path.split("/")[0] not in (old, "remetheon", "remetheonx", "tests", "scripts", "apps"):
+                continue
+            for node in ast.walk(ast.parse(source, filename=path)):
+                if isinstance(node, ast.ImportFrom) and not node.level:
+                    name = node.module or ""
+                    if name == old and any(a.name in modules for a in node.names):
+                        failures.append(f"{path}:{node.lineno}")
+                    elif reference.search(name):
+                        failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Import) and any(reference.search(a.name) for a in node.names):
+                    failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Constant) and isinstance(node.value, str) and reference.search(node.value):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Unmigrated standalone module references")
+
+    def test_relocated_pnp_research_batch(self):
+        names = ("pnp_color_domain","pnp_color_domain_external","pnp_color_domain_internal","pnp_color_domain_portfolio","pnp_coloring_external","pnp_coloring_internal","pnp_coloring_portfolio","pnp_coloring_repair","pnp_domain_first_controls","pnp_domain_first_external","pnp_domain_first_internal","pnp_domain_first_portfolio","pnp_focused_sat","pnp_focused_sat_controls","pnp_focused_sat_external","pnp_focused_sat_internal","pnp_focused_sat_portfolio", "pnp_indexed_rup_internal", "pnp_indexed_rup_external", "pnp_indexed_rup_portfolio", "pnp_bucket_cdcl_internal", "pnp_bucket_cdcl_external", "pnp_bucket_cdcl_portfolio", "pnp_indexed_rup", "pnp_bucket_cdcl", "pnp_v18_general_fallback", "pnp_v18_near_hall_portfolio", "pnp_near_hall_model", "pnp_hall_shared_index", "pnp_v18_multifamily", "pnp_bounded_matching", "pnp_hall_witness_memory", "pnp_hall_library_router", "pnp_signed_hall_subsystem", "pnp_hall_rectangular_embedding", "pnp_hall_embedding_search", "pnp_hall_certificate", "pnp_hall_frontier", "pnp_hall_portfolio", "pnp_matching_certificates", "pnp_budgeted_structural_v18", "pnp_unified_discovery_v18", "pnp_unified_discovery_frontier_v18", "pnp_learned_routing_v19", "pnp_learned_routing_frontier_v19", "pnp_conflict_learning", "pnp_conflict_portfolio", "pnp_conflict_frontier", "pnp_xor_subsystem", "pnp_xor_portfolio", "pnp_xor_frontier", "pnp_native_xor_conflict", "pnp_native_xor_portfolio", "pnp_native_xor_frontier", "pnp_incremental_xor_state", "pnp_incremental_xor_frontier", "pnp_affine_projected", "pnp_affine_projected_portfolio", "pnp_affine_projected_frontier")
+        old = "math" + "os"
+        for name in names:
+            with self.subTest(name=name):
+                self.assertFalse((ROOT / old / "research" / (name + ".py")).exists())
+                self.assertEqual(importlib.import_module("remetheon.research." + name).__package__,
+                                 "remetheon.research")
+        paths = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "*.py", ".github/workflows"], cwd=ROOT
+        ).decode().split("\0")
+        reference = re.compile(r"\b" + old + r"\.research\.(" +
+                               "|".join(names) + r")\b")
+        failures = []
+        for path in filter(None, paths):
+            source = (ROOT / path).read_text(encoding="utf-8")
+            if path.startswith(".github/workflows/"):
+                # The old data paths are deliberately retained until frozen-replay review.
+                for line, value in enumerate(source.splitlines(), 1):
+                    if reference.search(value):
+                        failures.append(f"{path}:{line}")
+                continue
+            if path.split("/")[0] not in (old, "remetheon", "remetheonx", "tests", "scripts", "apps"):
+                continue
+            for node in ast.walk(ast.parse(source, filename=path)):
+                if isinstance(node, ast.ImportFrom):
+                    module = node.module or ""
+                    if not node.level and module == old + ".research":
+                        if any(a.name in names for a in node.names):
+                            failures.append(f"{path}:{node.lineno}")
+                    elif node.level == 1 and path.startswith(old + "/research/"):
+                        if module in names or (not module and any(a.name in names for a in node.names)):
+                            failures.append(f"{path}:{node.lineno}")
+                    elif not node.level and reference.search(module):
+                        failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Import) and any(reference.search(a.name) for a in node.names):
+                    failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Constant) and isinstance(node.value, str) and reference.search(node.value):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Unmigrated PNP research imports or commands")
+
+    def test_structural_kernel_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        legacy = importlib.import_module("math" + "os.research.pnp_structural_kernel")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.Budget, canonical.Budget)
+        self.assertIs(legacy.Exhausted, canonical.Exhausted)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        old = "math" + "os"
+        failures = []
+        for path in (ROOT / "remetheon" / "research").glob("pnp_*.py"):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"), filename=str(path))):
+                if isinstance(node, ast.ImportFrom) and not node.level:
+                    name = node.module or ""
+                    if name == old + ".research.pnp_structural_kernel" or (name == old + ".research" and any(a.name == "pnp_structural_kernel" for a in node.names)):
+                        failures.append(f"{path}:{node.lineno}")
+                elif isinstance(node, ast.Import) and any(a.name == old + ".research.pnp_structural_kernel" for a in node.names):
+                    failures.append(f"{path}:{node.lineno}")
+        self.assertEqual(failures, [], "Canonical consumers must use the canonical structural kernel")
+
+    def test_unified_portfolio_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_unified_portfolio")
+        legacy = importlib.import_module("math" + "os.research.pnp_unified_portfolio")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.Slice, canonical.Slice)
+        self.assertIs(legacy.DEFAULT_PLANS, canonical.DEFAULT_PLANS)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
+    def test_evidence_benchmark_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        legacy = importlib.import_module("math" + "os.research.pnp_evidence_benchmark")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.digest, canonical.digest)
+        self.assertIs(legacy.audit, canonical.audit)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
+    def test_evidence_scheduler_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_evidence_scheduler")
+        legacy = importlib.import_module("math" + "os.research.pnp_evidence_scheduler")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.train, canonical.train)
+        self.assertIs(legacy.audit, canonical.audit)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
+    def test_failure_synthesis_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_failure_synthesis")
+        legacy = importlib.import_module("math" + "os.research.pnp_failure_synthesis")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.run, canonical.run)
+        self.assertIs(legacy.audit, canonical.audit)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
+    def test_outcome_engine_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_outcome_engine")
+        legacy = importlib.import_module("math" + "os.research.pnp_outcome_engine")
+        self.assertIs(legacy, canonical)
+        self.assertIs(legacy.checkpoint, canonical.checkpoint)
+        self.assertIs(legacy.MathOSResearchEngine, canonical.MathOSResearchEngine)
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
+    def test_outcome_registry_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_outcome_registry")
+        legacy = importlib.import_module("math" + "os.research.pnp_outcome_registry")
+        self.assertIs(legacy, canonical)
+        for name in ("Obligation", "OBLIGATIONS", "OBJECTIVES", "decompose"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+
+    def test_resolution_refutation_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_resolution_refutation")
+        legacy = importlib.import_module("math" + "os.research.pnp_resolution_refutation")
+        self.assertIs(legacy, canonical)
+        for name in ("propose", "verify", "STRATEGIES", "Exhausted", "normalize"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        self.assertIs(canonical.Exhausted, kernel.Exhausted)
+        self.assertIs(canonical.normalize, kernel.normalize)
+
+    def test_certificate_routes_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_certificate_routes")
+        legacy = importlib.import_module("math" + "os.research.pnp_certificate_routes")
+        self.assertIs(legacy, canonical)
+        for name in ("propose", "verify", "execute", "ROUTES", "normalize", "truth", "brute"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        for name in ("normalize", "truth", "brute"):
+            self.assertIs(getattr(canonical, name), getattr(kernel, name))
+
+    def test_triple_parity_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_triple_parity")
+        legacy = importlib.import_module("math" + "os.research.pnp_triple_parity")
+        self.assertIs(legacy, canonical)
+        for name in ("propose", "verify", "block", "signed_family", "BITS"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        router = importlib.import_module("remetheon.research.pnp_certificate_routes")
+        self.assertIs(canonical.normalize, kernel.normalize)
+        self.assertIs(canonical.truth, kernel.truth)
+        self.assertIs(canonical.propose_route, router.propose)
+        self.assertIs(canonical.verify_route, router.verify)
+
+    def test_constraint_algebra_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_constraint_algebra")
+        legacy = importlib.import_module("math" + "os.research.pnp_constraint_algebra")
+        self.assertIs(legacy, canonical)
+        for name in ("propose", "verify", "solve", "verify_solution", "MODES"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        router = importlib.import_module("remetheon.research.pnp_certificate_routes")
+        for name in ("normalize", "truth", "Exhausted"):
+            self.assertIs(getattr(canonical, name), getattr(kernel, name))
+        self.assertIs(canonical.binary_propose, router.propose)
+        self.assertIs(canonical.binary_verify, router.verify)
+
+    def test_compositional_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_compositional")
+        legacy = importlib.import_module("math" + "os.research.pnp_compositional")
+        self.assertIs(legacy, canonical)
+        for name in ("components", "search", "verify_certificate",
+                     "isolated_obstruction", "verify_obstruction"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        algebra = importlib.import_module("remetheon.research.pnp_constraint_algebra")
+        self.assertIs(canonical.normalize, kernel.normalize)
+        for name in ("MODES", "propose", "verify"):
+            self.assertIs(getattr(canonical, name), getattr(algebra, name))
+
+    def test_recursive_separators_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_recursive_separators")
+        legacy = importlib.import_module("math" + "os.research.pnp_recursive_separators")
+        self.assertIs(legacy, canonical)
+        for name in ("search", "verify_certificate", "scope_obstruction", "verify_obstruction"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        algebra = importlib.import_module("remetheon.research.pnp_constraint_algebra")
+        compositional = importlib.import_module("remetheon.research.pnp_compositional")
+        self.assertIs(canonical.normalize, kernel.normalize)
+        self.assertIs(canonical.Exhausted, kernel.Exhausted)
+        self.assertIs(canonical.components, compositional.components)
+        for name in ("MODES", "propose", "verify"):
+            self.assertIs(getattr(canonical, name), getattr(algebra, name))
+
+    def test_reduction_portfolio_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_reduction_portfolio")
+        legacy = importlib.import_module("math" + "os.research.pnp_reduction_portfolio")
+        self.assertIs(legacy, canonical)
+        for name in ("PROFILES", "reduce_cnf", "verify_reduction"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        self.assertIs(canonical.normalize, kernel.normalize)
+
+    def test_unified_portfolio_canonical_routes(self):
+        unified = importlib.import_module("remetheon.research.pnp_unified_portfolio")
+        for alias, name in (
+            ("semantic", "pnp_certificate_routes"),
+            ("parity", "pnp_triple_parity"),
+            ("algebra", "pnp_constraint_algebra"),
+            ("components", "pnp_compositional"),
+            ("recursive", "pnp_recursive_separators"),
+            ("reduction", "pnp_reduction_portfolio"),
+        ):
+            module = importlib.import_module("remetheon.research." + name)
+            self.assertIs(getattr(unified, alias), module)
+            self.assertEqual(module.__package__, "remetheon.research")
+
+    def test_evidence_frontiers_canonical_identity(self):
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        outcome = importlib.import_module("remetheon.research.pnp_outcome_engine")
+        for name, public, alias in (
+            ("pnp_recursive_frontier", "family", "hub_family"),
+            ("pnp_algebra_frontier", "xor_block", "xor_block"),
+        ):
+            canonical = importlib.import_module("remetheon.research." + name)
+            legacy = importlib.import_module("math" + "os.research." + name)
+            self.assertIs(legacy, canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+            for attr in (public, "run", "main"):
+                self.assertIs(getattr(legacy, attr), getattr(canonical, attr))
+            self.assertIs(getattr(benchmark, alias), getattr(canonical, public))
+            self.assertIs(canonical.Budget, kernel.Budget)
+            self.assertIs(canonical.Exhausted, kernel.Exhausted)
+            self.assertIs(canonical.checkpoint, outcome.checkpoint)
+
+    def test_finite_prover_namespace(self):
+        self.assertFalse((ROOT / ("math" + "osx")).exists())
+        module = importlib.import_module("remetheonx.autonomy")
+        self.assertEqual(module.__package__, "remetheonx")
+        self.assertTrue(module.PROGRAMS.is_file())
+        self.assertTrue(module.KNOWN.is_file())
+
+    def test_historical_wire_contract_is_unchanged(self):
+        framework = importlib.import_module("remetheon.millennium_omega.framework")
+        self.assertEqual(framework.SCHEMA, "math" + "os.millennium_omega/1")
+        self.assertEqual(framework.__package__, "remetheon.millennium_omega")
+
+
+if __name__ == "__main__":
+    unittest.main()

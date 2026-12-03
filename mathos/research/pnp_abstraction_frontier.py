@@ -6,7 +6,7 @@ from pathlib import Path
 from .pnp_evidence_benchmark import digest,canonical
 from .pnp_failure_synthesis import audit as audit_v13,fresh_cases
 from .pnp_structural_kernel import Budget,Exhausted,normalize,brute
-from .pnp_resolution_refutation import propose
+from remetheon.research.pnp_resolution_refutation import propose
 from .pnp_proof_abstraction import compress,verify_embedding,find_embedding
 from .pnp_outcome_engine import checkpoint
 

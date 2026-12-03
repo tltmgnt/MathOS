@@ -1,5 +1,5 @@
 import unittest
-from mathos.proof_analysis.gap_analysis import Claim, analyze, models
+from remetheon.proof_analysis.gap_analysis import Claim, analyze, models
 
 
 class GapTests(unittest.TestCase):

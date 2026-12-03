@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "created_date": "2026-11-13",
   "title": "MathOS Millennium proof-obligation register",
-  "scope": "Research work packages from mathos.proof_analysis.gap_analysis.models(), not complete definitions or verified sufficient mathematical proof routes.",
-  "source_file": "mathos/proof_analysis/gap_analysis.py",
+  "scope": "Research work packages from remetheon.proof_analysis.gap_analysis.models(), not complete definitions or verified sufficient mathematical proof routes.",
+  "source_file": "remetheon/proof_analysis/gap_analysis.py",
   "source_review": "docs/proof-analysis/HANDOFF.md",
   "external_result": {
     "claim_id": "POINCARE.published",

@@ -20,7 +20,7 @@ necessarily injective, surjective, invertible or dynamically complete.
 
 ```python
 from fractions import Fraction
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_memory import TheoremMemory
 from mathos.research.operator_algebra import _encode
 from mathos.research.polynomial_conservation import polynomial_map, candidate
 from mathos.research.polynomial_bridge_discovery import BridgeResearch, verify

@@ -1,7 +1,7 @@
 # MathOS Lean verification — bounded stage 1
 
 This directory contains a small Lean 4 source file for the Boolean logic underlying the
-finite AND/OR dependency model in `mathos/proof_analysis/gap_analysis.py`.
+finite AND/OR dependency model in `remetheon/proof_analysis/gap_analysis.py`.
 
 ## Scope
 

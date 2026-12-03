@@ -13,8 +13,8 @@ and stored with dependencies, rather than trusting the search plan.
 ## Example
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.proof_discovery import ProofDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.proof_discovery import ProofDiscovery
 
 goal = {"nodes": [
     {"op": "const", "name": "True"},

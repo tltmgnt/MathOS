@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from mathos.memory.universal_ir import render, obligation
-from mathos.memory.general_theorem import check, search
+from remetheon.memory.universal_ir import render, obligation
+from remetheon.memory.general_theorem import check, search
 
 
 def graph(*nodes):

@@ -2,7 +2,7 @@ name: TGA Lean kernel bridge
 on:
   pull_request:
     paths:
-      - 'mathos/tga_lean_bridge.py'
+      - 'remetheon/tga_lean_bridge.py'
       - 'tests/test_tga_lean_bridge.py'
       - 'benchmarks/lean/tga_graph_smoke.json'
       - 'docs/implementation/TGA_LEAN_BRIDGE.md'
@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mathos/tga_lean_bridge.py'
+      - 'remetheon/tga_lean_bridge.py'
       - 'tests/test_tga_lean_bridge.py'
       - 'benchmarks/lean/tga_graph_smoke.json'
       - 'docs/implementation/TGA_LEAN_BRIDGE.md'
@@ -32,7 +32,7 @@ jobs:
       - name: Run bridge and failure-path tests
         run: python -m unittest discover -s tests -p 'test_tga_lean_bridge.py' -v
       - name: Check Python syntax
-        run: python -m py_compile mathos/tga_lean_bridge.py
+        run: python -m py_compile remetheon/tga_lean_bridge.py
       - name: Install pinned Lean 4.14.0
         shell: bash
         run: |
@@ -41,7 +41,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Generate a scoped theorem and check it with the Lean kernel
         run: |
-          python -m mathos.tga_lean_bridge emit benchmarks/lean/tga_graph_smoke.json --output /tmp/MathOSTGA.lean
-          python -m mathos.tga_lean_bridge check benchmarks/lean/tga_graph_smoke.json
+          python -m remetheon.tga_lean_bridge emit benchmarks/lean/tga_graph_smoke.json --output /tmp/MathOSTGA.lean
+          python -m remetheon.tga_lean_bridge check benchmarks/lean/tga_graph_smoke.json
       - name: Independently replay the finite graph decision
         run: python -m unittest discover -s tests -p 'test_tga_theorem.py' -v

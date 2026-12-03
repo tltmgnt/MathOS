@@ -5,7 +5,7 @@ must be None. The finite tables are checked exhaustively; no claim of
 formal refinement or arbitrary infinite category construction is made.
 """
 from itertools import product
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 
 
 def _idx(x,n):
@@ -280,7 +280,7 @@ def algebra_category(objects):
     """
     from mathos.research.finite_algebra import checked as algebra_checked
     from mathos.research.algebra_morphisms import discover
-    from mathos.memory.theorem_memory import _json
+    from remetheon.memory.theorem_memory import _json
     if type(objects) is not list:
         raise ValueError("expected algebra objects")
     objects=[algebra_checked(a) for a in objects]

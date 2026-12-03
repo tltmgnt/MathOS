@@ -2,10 +2,10 @@ import copy
 import random
 import unittest
 
-from mathos.proof_analysis.gap_analysis import Claim, analyze, analyze_legacy, models
-from mathos.proof_analysis.certification_audit import exhaustive_check
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError, minimal_blockers, solve
-from mathos.proof_analysis.tga_level6 import digest, report, replay
+from remetheon.proof_analysis.gap_analysis import Claim, analyze, analyze_legacy, models
+from remetheon.proof_analysis.certification_audit import exhaustive_check
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError, minimal_blockers, solve
+from remetheon.proof_analysis.tga_level6 import digest, report, replay
 
 
 class ExactTGATests(unittest.TestCase):

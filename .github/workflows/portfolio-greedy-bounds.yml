@@ -2,8 +2,8 @@ name: Greedy portfolio coverage bounds
 on:
   pull_request:
     paths:
-      - 'mathos/memory/portfolio_selection.py'
-      - 'mathos/memory/portfolio_scenarios.py'
+      - 'remetheon/memory/portfolio_selection.py'
+      - 'remetheon/memory/portfolio_scenarios.py'
       - 'tests/test_portfolio_greedy_bounds.py'
       - 'formal/PortfolioGreedyBounds.lean'
       - '.github/workflows/portfolio-greedy-bounds.yml'

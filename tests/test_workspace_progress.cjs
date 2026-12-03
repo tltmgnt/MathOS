@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {test}=require("node:test");
-const {model}=require("../mathos/workspace_assets/practice.js");
+const {model}=require("../remetheon/workspace_assets/practice.js");
 function submit(m,correct=true,assisted=false){
  const current=m.current();assert.ok(m.begin());
  if(assisted)m.hint();

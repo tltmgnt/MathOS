@@ -11,7 +11,7 @@ on:
       - 'mathos/research/benchmark_coverage.py'
       - 'mathos/research/theorem_benchmark*.py'
       - 'mathos/research/external_prover.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'mathos/research/local_workbench.py'
       - 'mathos/research/local_replay.py'
       - 'tests/test_local_replay.py'

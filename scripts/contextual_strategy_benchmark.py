@@ -13,15 +13,15 @@ import json
 from time import perf_counter
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.contextual_composition import prove_with_records
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_minimization import minimize_records
-from mathos.memory.contextual_support import prove_guided
-from mathos.memory.proof_discovery import _arrow
-from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _append, _id
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.memory import general_theorem
+from remetheon.memory.contextual_composition import prove_with_records
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_minimization import minimize_records
+from remetheon.memory.contextual_support import prove_guided
+from remetheon.memory.proof_discovery import _arrow
+from remetheon.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _append, _id
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 ARMS = ("full_pool", "guided", "full_then_minimize")

@@ -67,8 +67,8 @@ An empty conjunction is true; an empty disjunction is false.
 Constant and identically zero polynomials are supported.
 
 ```python
-from mathos.memory import kernel_univariate_qe as k
-from mathos.memory.theorem_memory import TheoremMemory
+from remetheon.memory import kernel_univariate_qe as k
+from remetheon.memory.theorem_memory import TheoremMemory
 f = [{"powers":[2],"coefficient":"1"},
      {"powers":[0],"coefficient":"-2"}]
 x = [{"powers":[1],"coefficient":"1"}]

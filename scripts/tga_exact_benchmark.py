@@ -12,7 +12,7 @@ import tracemalloc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.tga_gap_benchmark import fixture
-from mathos.proof_analysis.gap_analysis import analyze, analyze_legacy
+from remetheon.proof_analysis.gap_analysis import analyze, analyze_legacy
 
 
 def benchmark():

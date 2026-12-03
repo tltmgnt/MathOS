@@ -4,7 +4,7 @@ import unittest
 from mathos.research.pnp_cross_model import prism,propose,verify,first_step_width
 from mathos.research.pnp_cross_model_frontier import run,audit,budget
 from mathos.research.pnp_structural_kernel import brute
-from mathos.research.pnp_algebra_frontier import xor_block
+from remetheon.research.pnp_algebra_frontier import xor_block
 
 
 class TestCrossModel(unittest.TestCase):

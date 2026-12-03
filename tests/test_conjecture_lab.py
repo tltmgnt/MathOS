@@ -5,8 +5,8 @@ import unittest
 from itertools import islice
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
-from mathos.memory.universal_ir import render
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.universal_ir import render
 from mathos.research import nat_conjectures as nat
 from mathos.research.conjecture_lab import ConjectureLab,screen,implication,generalize_verified
 

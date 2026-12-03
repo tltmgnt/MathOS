@@ -8,7 +8,7 @@ import subprocess
 from mathos.research.tga_proctor_gf2_solver import ROOT,certificate_solver,verify_result,parity,NAMES as SOLVER_NAMES
 from mathos.research.tga_proctor_gf2 import digest,check,NAMES as GF_NAMES
 from mathos.research.tga_proctor_pnp import NAMES as PNP_NAMES
-from mathos.proof_analysis.gap_analysis import Claim,analyze
+from remetheon.proof_analysis.gap_analysis import Claim,analyze
 from scripts.millennium_docx import make_docx,verify
 
 NAMES=("certify","dual_sound","dual_complete")

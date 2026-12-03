@@ -1,10 +1,10 @@
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.discovery_benchmark import oracle, _check_result
-from mathos.memory.research_frontier import explore_frontier
-from mathos.memory.xor_transfer import PROVED
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.discovery_benchmark import oracle, _check_result
+from remetheon.memory.research_frontier import explore_frontier
+from remetheon.memory.xor_transfer import PROVED
 
 
 def positive():
@@ -29,7 +29,7 @@ class ResearchFrontier(unittest.TestCase):
             self.assertTrue(_check_result(p, r))
             self.assertFalse(row["novelty_established"])
             if r["status"] == PROVED:
-                from mathos.memory.registry import XOR, encode, xor_problem
+                from remetheon.memory.registry import XOR, encode, xor_problem
                 self.assertTrue(self.k.registry.verify(encode(XOR, xor_problem(p)), row["certificate"]))
             else:
                 self.assertIsNone(row["certificate"])

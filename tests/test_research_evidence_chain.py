@@ -4,15 +4,15 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.research_session_log import ResearchSessionLog
-from mathos.memory.research_evidence_chain import (
+from remetheon.memory import general_theorem
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.research_session_log import ResearchSessionLog
+from remetheon.memory.research_evidence_chain import (
     export_evidence_chain, validate_evidence_chain, replay_evidence_chain,
 )
-from mathos.memory.theorem_memory import TheoremMemory, _digest
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory, _digest
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_benchmark import TRUE
 
 
@@ -65,7 +65,7 @@ class ResearchEvidenceChainTests(unittest.TestCase):
             try:
                 ctx = ContextualDiscovery(mem, [], TRUE)
                 log = ResearchSessionLog(ctx, name="pending", check_cap=5, work_cap=5000)
-                with patch("mathos.memory.research_session_log.run_governed_session",
+                with patch("remetheon.memory.research_session_log.run_governed_session",
                            side_effect=RuntimeError("interruption")):
                     with self.assertRaises(RuntimeError):
                         log.advance(check_cap=2, work_cap=1000, replay_checks=1,

@@ -4,8 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from mathos.research import atga_repair as atga
-from mathos.research import interface_gaps as gaps
+from remetheon.research import atga_repair as atga
+from remetheon.research import interface_gaps as gaps
 
 
 class PlanningTests(unittest.TestCase):

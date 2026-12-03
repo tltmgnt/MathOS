@@ -1,13 +1,27 @@
 import copy
 import json
 import unittest
-from mathos.research.pnp_evidence_benchmark import manifest,digest,benchmark,audit,DEFAULT_PLANS
+from remetheon.research.pnp_evidence_benchmark import manifest,digest,benchmark,audit,DEFAULT_PLANS
 
 
 class TestEvidenceBenchmark(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report=benchmark(random_count=4)
+
+    def test_historical_structured_manifest_contract(self):
+        cases = {case["id"]: case for case in manifest(123, 0)}
+        self.assertEqual(len(cases), 11)
+        hub = [[2, 3, 4], [5, 6, 7], [8, 9, 10], [1, 2], [1, 5], [1, 8]]
+        affine = [[1, 2, -3], [1, -2, 3], [-1, 2, 3], [-1, -2, -3],
+                  [3, 4, 5, 6], [3, 4, -5, -6], [3, -4, 5, -6],
+                  [3, -4, -5, 6], [-3, 4, 5, -6], [-3, 4, -5, 6],
+                  [-3, -4, 5, 6], [-3, -4, -5, -6]]
+        self.assertEqual(cases["hub"], {"id": "hub", "group": "structured",
+                                         "n": 10, "clauses": hub})
+        self.assertEqual(cases["hub_conflict"]["clauses"], hub + [[1], [-1]])
+        self.assertEqual(cases["affine"], {"id": "affine", "group": "structured",
+                                            "n": 6, "clauses": affine})
 
     def test_manifest(self):
         a=manifest(123,4)

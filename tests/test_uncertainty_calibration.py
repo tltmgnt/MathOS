@@ -4,8 +4,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 from mathos.research.uncertainty_calibration import (
     pilot,freeze,evaluate,counterexample,verify_counterexample,prove_counterinstance,_seal,
 )
@@ -80,7 +80,7 @@ class UncertaintyCalibrationTests(unittest.TestCase):
             m.close()
 
     def test_simulated_counterinstance_replay(self):
-        with patch("mathos.memory.general_theorem.check",
+        with patch("remetheon.memory.general_theorem.check",
                    side_effect=lambda g,**kw:{**obligation(g),"status":"kernel_checked"}):
             self._replay()
 

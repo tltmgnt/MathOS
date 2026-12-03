@@ -2,9 +2,9 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_native_browser as native
-from mathos.research import atga_execute as ex
-from mathos.research import atga_repair as planner
+from remetheon.research import atga_native_browser as native
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_repair as planner
 
 SUBJECT = {"commit": "a" * 40, "tree": "b" * 40}
 

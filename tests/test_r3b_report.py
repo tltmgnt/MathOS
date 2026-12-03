@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from mathos.r3b import Observation, REQUIRED_METADATA, write_record
-from mathos.r3b_report import compare_record, load_record, main
+from remetheon.r3b import Observation, REQUIRED_METADATA, write_record
+from remetheon.r3b_report import compare_record, load_record, main
 
 
 class ReportTests(unittest.TestCase):

@@ -4,7 +4,7 @@ import random
 import unittest
 from itertools import combinations, product
 
-from mathos.research.pnp_bounded_matching import Meter, Limit, propose, check, solve, replay
+from remetheon.research.pnp_bounded_matching import Meter, Limit, propose, check, solve, replay
 
 
 def encode(ns, holes):

@@ -4,11 +4,11 @@ import unittest
 from itertools import islice
 from unittest.mock import patch
 
-from mathos.memory import kernel_dependent_strategies as d
-from mathos.memory import kernel_parameter_witnesses as k
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory import kernel_dependent_strategies as d
+from remetheon.memory import kernel_parameter_witnesses as k
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
 from mathos.research import semialgebraic_certificates as s
 
 
@@ -107,7 +107,7 @@ class DependentStrategyTests(unittest.TestCase):
             ml.check(wrong,mathlib_root="unused",dependent_strategy=r)
         m=TheoremMemory(":memory:",mathlib_root="unused")
         self.addCleanup(m.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             with self.assertRaises(ReplayFailure):
                 d.admit(m,r)
         self.assertEqual(list(m.exact_candidates(g,profile=ml.PROFILE)),[])

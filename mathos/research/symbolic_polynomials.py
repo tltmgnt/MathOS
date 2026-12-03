@@ -5,7 +5,7 @@ ranges over every natural-number assignment. A separate Lean/Mathlib replay
 is required for theorem admission. Negative results use an explicit
 separating assignment, not failed proof search.
 """
-from mathos.memory.theorem_memory import MATHLIB_PROFILE,_contract,_digest
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE,_contract,_digest
 from mathos.research import nat_conjectures as nat
 
 

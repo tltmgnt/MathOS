@@ -18,18 +18,18 @@ Run these commands from the repository root. The workers and verifier
 may run concurrently in separate terminals:
 
 ```sh
-python -m mathos.memory.research_cli --queue queue.sqlite submit goal.json --method adaptive --work-budget 8
-python -m mathos.memory.research_cli --queue queue.sqlite submit goal.json --method tactic:reflexivity
-python -m mathos.memory.research_cli --queue queue.sqlite worker --name worker-a --memory worker-a.sqlite --watch
-python -m mathos.memory.research_cli --queue queue.sqlite worker --name worker-b --memory worker-b.sqlite --watch
-python -m mathos.memory.research_cli --queue queue.sqlite verify --memory central.sqlite --watch
+python -m remetheon.memory.research_cli --queue queue.sqlite submit goal.json --method adaptive --work-budget 8
+python -m remetheon.memory.research_cli --queue queue.sqlite submit goal.json --method tactic:reflexivity
+python -m remetheon.memory.research_cli --queue queue.sqlite worker --name worker-a --memory worker-a.sqlite --watch
+python -m remetheon.memory.research_cli --queue queue.sqlite worker --name worker-b --memory worker-b.sqlite --watch
+python -m remetheon.memory.research_cli --queue queue.sqlite verify --memory central.sqlite --watch
 ```
 
 Use the returned task identifier with:
 
 ```sh
-python -m mathos.memory.research_cli --queue queue.sqlite status TASK_ID --memory central.sqlite
-python -m mathos.memory.research_cli --queue queue.sqlite retry TASK_ID
+python -m remetheon.memory.research_cli --queue queue.sqlite status TASK_ID --memory central.sqlite
+python -m remetheon.memory.research_cli --queue queue.sqlite retry TASK_ID
 ```
 
 Stop watch processes with Ctrl+C. Without --watch they exit when no work

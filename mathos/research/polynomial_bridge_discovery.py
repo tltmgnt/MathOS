@@ -8,9 +8,9 @@ No configured degree ceiling; each step needs a sufficient work grant.
 import json
 from fractions import Fraction
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import polynomial_conservation as c
 from mathos.research import invariant_transport as t
 from mathos.research.operator_algebra import _encode, _decode, _primitive

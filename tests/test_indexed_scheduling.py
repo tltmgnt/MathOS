@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from mathos.memory.theorem_memory import INIT_PROFILE,MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import INIT_PROFILE,MATHLIB_PROFILE
 from mathos.research.indexed_scheduling import IndexedResearch
 from mathos.research.unified_research import UnifiedResearch,theorem_request
 from mathos.research.domain_router import request,compute

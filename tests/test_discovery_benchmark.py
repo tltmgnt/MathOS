@@ -2,10 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.memory.discovery_benchmark import corpus, run, oracle
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.xor_transfer import prove_with_transfer
+from remetheon.memory.discovery_benchmark import corpus, run, oracle
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.xor_transfer import prove_with_transfer
 
 
 class Benchmark(unittest.TestCase):

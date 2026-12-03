@@ -4,11 +4,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_type_adjunctions as a
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import theorem_memory as tm
-from mathos.memory import portable_theorems as portable
+from remetheon.memory import kernel_type_adjunctions as a
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import theorem_memory as tm
+from remetheon.memory import portable_theorems as portable
 
 
 def simulated(graph,**kwargs):
@@ -59,7 +59,7 @@ class TypeAdjunctionTests(unittest.TestCase):
             memory = tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(memory.close)
             path = Path(directory)/"adjunction.sqlite"
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 lab = a.AdjunctionLab(path,memory)
                 self.assertEqual(lab.step()["construction"],"currying_naturality")
                 rid = lab.step()["proof"]
@@ -85,7 +85,7 @@ class TypeAdjunctionTests(unittest.TestCase):
         lab = a.AdjunctionLab(":memory:",memory)
         self.addCleanup(lab.close)
         attempted = []
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             for _ in range(24):
                 event = lab.step()
                 if event["status"]=="pending":

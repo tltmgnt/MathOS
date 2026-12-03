@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.research import atga_feature_execute as feature
-from mathos.research import atga_execute as ex
-from mathos.research import atga_synthesis as syn
+from remetheon.research import atga_feature_execute as feature
+from remetheon.research import atga_execute as ex
+from remetheon.research import atga_synthesis as syn
 
 SOURCE = Path(__file__).resolve().parents[1]
 
@@ -18,10 +18,11 @@ class FeatureFixture(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "source"
-        # Exact pre-feature fixture; do not synthesize over installed workspace code.
+        # Historical candidate fixture must retain the exact pre-feature implementation.
         files = {p: subprocess.run(["git", "-C", str(SOURCE), "show",
                     "70ed2945a47a79d0eb441f801058d867db210553:" + p],
                     check=True, capture_output=True).stdout for p in feature.DEPENDENCIES}
+        # Reconstruct a synthetic pre-feature fixture, not the installed workspace.
         ex.stage(self.root, files)
         for args in (("init",), ("config", "user.email", "fixture@example.invalid"),
                      ("config", "user.name", "fixture"), ("add", "."), ("commit", "-m", "fixture")):

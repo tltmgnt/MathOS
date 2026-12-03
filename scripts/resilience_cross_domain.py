@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from scripts.contextual_strategy_source_evaluation import CROSS_DOMAIN_CASES
 from scripts.resilience_cost_calibration import CONTRACT
 from scripts.resilience_policy_regret import minimax

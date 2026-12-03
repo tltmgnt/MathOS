@@ -27,7 +27,7 @@ def config(tmp_path,monkeypatch):
     init_db(review,DEFAULT_SEED)
     create_user(review,"admin@example.org","Staging admin",PW,"admin")
     review.chmod(0o600)
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
     research=folder/"research.sqlite"
     m=TheoremMemory(research)
     m.close()

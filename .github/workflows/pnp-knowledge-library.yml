@@ -2,12 +2,14 @@ name: PNP knowledge library
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_knowledge_library.py'
       - 'formal/PnpKnowledgeLibrary.lean'
       - '.github/workflows/pnp-knowledge-library.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_knowledge_library.py'
       - 'formal/PnpKnowledgeLibrary.lean'

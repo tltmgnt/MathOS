@@ -1,12 +1,34 @@
+import json
 import random
 import unittest
-from mathos.research.pnp_structural_kernel import Budget, brute
-from mathos.research.pnp_reduction_portfolio import PROFILES, reduce_cnf, verify_reduction
+from remetheon.research.pnp_structural_kernel import Budget, brute
+from remetheon.research.pnp_reduction_portfolio import PROFILES, reduce_cnf, verify_reduction
 from mathos.research.pnp_reduction_arena import family_evidence, research
 from mathos.research.pnp_semantic_escape import propose, verify
 
 
 class TestReductionArena(unittest.TestCase):
+    def test_historical_reduction_contract(self):
+        self.assertEqual(PROFILES, ("unit", "simplify", "bounded_resolution"))
+        f = [[1], [-1, 2]]
+        artifact = {"profile": "unit", "neighbor_cap": 4,
+                    "steps": [{"rule": "unit", "literal": 1},
+                              {"rule": "unit", "literal": 2}],
+                    "n": 0, "clauses": [], "new_to_old": []}
+        self.assertTrue(verify_reduction(2, f, artifact, Budget()))
+        self.assertEqual(json.loads(json.dumps(reduce_cnf(2, f, Budget(), profile="unit"))),
+                         artifact)
+        prefix = {**artifact, "steps": artifact["steps"][:1],
+                  "n": 1, "clauses": [[1]], "new_to_old": [2]}
+        self.assertTrue(verify_reduction(2, f, prefix, Budget()))
+        with self.assertRaises(ValueError):
+            verify_reduction(2, f, {**prefix, "new_to_old": [1]}, Budget())
+        with self.assertRaises(ValueError):
+            verify_reduction(2, f, {**artifact, "neighbor_cap": 13}, Budget())
+        with self.assertRaises(ValueError):
+            verify_reduction(2, f, {**artifact, "steps": [
+                {"rule": "pure", "literal": 1}]}, Budget())
+
     def test_rule_traces(self):
         cases = [
             ([[1], [-1, 2]], "unit", 4, "unit"),

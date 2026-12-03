@@ -43,7 +43,7 @@ This is a specification to prove, not a proved theorem. A mathematical proof of 
 
 ### Implementation and cross check
 
-mathos/proof_analysis/gap_analysis.py builds completion candidates recursively using unions for AND routes, combines alternatives for OR routes, then removes duplicates and strict supersets. The certification audit module instead topologically evaluates the Boolean graph on every open-leaf assignment and compares its truth function with the reported completion sets. Its exhaustive check is capped at 16 open leaves.
+remetheon/proof_analysis/gap_analysis.py builds completion candidates recursively using unions for AND routes, combines alternatives for OR routes, then removes duplicates and strict supersets. The certification audit module instead topologically evaluates the Boolean graph on every open-leaf assignment and compares its truth function with the reported completion sets. Its exhaustive check is capped at 16 open leaves.
 
 Cycles, missing dependencies and invalid state/route combinations are rejected. Tests deliberately supply incorrect certificates, omitted alternatives, nonminimal sets and false empty certificates. The second implementation provides corroborating finite evidence; it is not independently developed or externally audited.
 
@@ -145,14 +145,14 @@ For each finding, record the claim ID, exact statement reviewed, added assumptio
 
 From the MathOS repository root, using Python 3.10 or newer, run:
 
-python -m mathos.proof_analysis --run-tests
+python -m remetheon.proof_analysis --run-tests
 
 Expected current result: 46 proof-analysis tests pass; all seven original attempted routes remain blocked; seven narrowly scoped shortcut findings are produced. The run regenerates reports and content hashes. Test elapsed times vary. There is no network requirement or external runtime dependency beyond Python for this package.
 
 | File or directory | Purpose |
 | --- | --- |
 | docs/proof-analysis/README.md | Entry point and limitations |
-| mathos/proof_analysis | Single reproduction command |
+| remetheon/proof_analysis | Single reproduction command |
 | Generated adversarial results | Claim statements, witnesses, limits and route links |
 | Generated test record and log | Recorded test results |
 | Generated certification audit | Boolean checks and unmet certification gates |

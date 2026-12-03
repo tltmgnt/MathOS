@@ -2,13 +2,13 @@ import copy
 import json
 import random
 import unittest
-from mathos.research import pnp_native_xor_conflict as native
-from mathos.research import pnp_incremental_xor_state as inc
-from mathos.research.pnp_native_xor_frontier import control
-from mathos.research.pnp_xor_subsystem import extract
-from mathos.research.pnp_xor_frontier import encode
-from mathos.research.pnp_conflict_frontier import bitset20
-from mathos.research.pnp_structural_kernel import Budget, Exhausted
+from remetheon.research import pnp_native_xor_conflict as native
+from remetheon.research import pnp_incremental_xor_state as inc
+from remetheon.research.pnp_native_xor_frontier import control
+from remetheon.research.pnp_xor_subsystem import extract
+from remetheon.research.pnp_xor_frontier import encode
+from remetheon.research.pnp_conflict_frontier import bitset20
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
 
 
 def budget(steps=4_000_000):

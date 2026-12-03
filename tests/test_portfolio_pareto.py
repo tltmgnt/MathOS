@@ -3,12 +3,12 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.portfolio_pareto import pareto_portfolios, pareto_checked_portfolios
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.theorem_memory import TheoremMemory, _append
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.portfolio_pareto import pareto_portfolios, pareto_checked_portfolios
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.theorem_memory import TheoremMemory, _append
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import TRUE
 
 
@@ -84,7 +84,7 @@ class ParetoPortfolioTests(unittest.TestCase):
             mem.close()
 
     def test_simulated_replay(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._replay()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")

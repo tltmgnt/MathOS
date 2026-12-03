@@ -16,7 +16,7 @@ class Markup(HTMLParser):
 
 class AccessibilityWebTests(unittest.TestCase):
     def test_native_labels_and_navigation(self):
-        source = Path(__file__).resolve().parents[1] / "mathos" / "web.py"
+        source = Path(__file__).resolve().parents[1] / "remetheon" / "web.py"
         tree = ast.parse(source.read_text(encoding="utf-8"))
         page = next(ast.literal_eval(node.value) for node in tree.body
                     if isinstance(node, ast.Assign)

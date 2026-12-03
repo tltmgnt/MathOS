@@ -9,7 +9,7 @@ import hmac
 import re
 import time
 
-from mathos.memory.theorem_memory import _digest, _json, _id
+from remetheon.memory.theorem_memory import _digest, _json, _id
 from mathos.research import authenticated_exchange as legacy
 
 MAX_ACTIONS = 16

@@ -4,10 +4,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine, revalidate, rebuild
-from mathos.memory.lean_bridge import remember_registered
-from mathos.memory.registry import RUP, LEAN, encode
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine, revalidate, rebuild
+from remetheon.memory.lean_bridge import remember_registered
+from remetheon.memory.registry import RUP, LEAN, encode
 
 
 class Lifecycle(unittest.TestCase):

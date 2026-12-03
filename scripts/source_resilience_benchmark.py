@@ -12,15 +12,15 @@ from collections import Counter
 import json
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.case_research import (
+from remetheon.memory import general_theorem
+from remetheon.memory.case_research import (
     expand_proof_portfolio, expand_proof_portfolio_multistep, proof_portfolio,
 )
-from mathos.memory.contextual_composition import prove_with_records
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.proof_discovery import primitive
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
-from mathos.proof_analysis.tga_engine import Budget, ResourceLimitError
+from remetheon.memory.contextual_composition import prove_with_records
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.proof_discovery import primitive
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
+from remetheon.proof_analysis.tga_engine import Budget, ResourceLimitError
 from scripts.contextual_strategy_benchmark import Meter, TRUE, eq
 from scripts.contextual_strategy_source_evaluation import CASES, PROSPECTIVE_CASES, CROSS_DOMAIN_CASES, UPSTREAM, provenance, source_fixture
 from scripts.contextual_strategy_evaluation import binary

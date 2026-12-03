@@ -101,8 +101,8 @@ are replayed by the existing theorem memory. Exact problem indexing
 returns candidate identities only; it does not confer assurance.
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.cad_research_memory import CADResearchMemory
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.cad_research_memory import CADResearchMemory
 
 memory = TheoremMemory("research.sqlite")
 research = CADResearchMemory(memory)

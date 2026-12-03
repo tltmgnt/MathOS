@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from mathos.memory.theorem_memory import _digest, _json
+from remetheon.memory.theorem_memory import _digest, _json
 from mathos.research import domain_router as router
 
 ARMS=("native_replay","envelope_replay")
@@ -78,8 +78,8 @@ def freeze(plan,rows,source_sha):
 
 
 def _worker(body,arm,budget,source_sha):
-    from mathos.proof_analysis.research_cost import limit_discovery_cost,charge_check,charge_work
-    from mathos.proof_analysis.tga_engine import ResourceLimitError
+    from remetheon.proof_analysis.research_cost import limit_discovery_cost,charge_check,charge_work
+    from remetheon.proof_analysis.tga_engine import ResourceLimitError
     from mathos.research.evidence_contracts import claim,evidence,replay
     try:
         with limit_discovery_cost(work_cap=budget["work_cap"],check_cap=budget["check_cap"]) as allowance:

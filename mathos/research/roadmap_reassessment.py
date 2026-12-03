@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from mathos.research.roadmap_acceptance import audit, _REQUIRED
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 
 
 def reassess(readme,register,*,root=None):

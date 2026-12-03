@@ -10,7 +10,7 @@ and rendered goal; it does not identify semantically equivalent statements.
 ## Example
 
 ```python
-from mathos.memory.general_theorem import check, search
+from remetheon.memory.general_theorem import check, search
 
 goal = {"nodes": [
     {"op": "prop"},

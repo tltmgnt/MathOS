@@ -48,7 +48,7 @@ Without an available source record the independently verified CNF may
 be admitted without a cross-type dependency.
 
 ```python
-from mathos.memory.mathematical_ir import (
+from remetheon.memory.mathematical_ir import (
     MathematicalObject, bridge_xor_cnf, verify_translation, knowledge_graph,
 )
 
@@ -60,7 +60,7 @@ graph = knowledge_graph(knowledge)
 
 ```sh
 python -m unittest discover -s tests -p 'test_mathematical_ir.py' -v
-python -m mathos.memory.mathematical_ir_benchmark --output artifacts/discovery/mathematical-ir.json
+python -m remetheon.memory.mathematical_ir_benchmark --output artifacts/discovery/mathematical-ir.json
 ```
 
 Seven test methods (one requires pinned Lean) and seven designed cases

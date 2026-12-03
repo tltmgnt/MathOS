@@ -1,12 +1,12 @@
 import unittest
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.adaptive_discovery import AdaptiveDiscovery
-from mathos.memory.discovery_benchmark import oracle, _check_result
-from mathos.memory.xor_topology import analyze_topology, prove_gap
-from mathos.memory.xor_transfer import PROVED
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.adaptive_discovery import AdaptiveDiscovery
+from remetheon.memory.discovery_benchmark import oracle, _check_result
+from remetheon.memory.xor_topology import analyze_topology, prove_gap
+from remetheon.memory.xor_transfer import PROVED
 
 
 class Topology(unittest.TestCase):

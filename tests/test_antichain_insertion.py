@@ -2,7 +2,7 @@
 from itertools import combinations, permutations
 import unittest
 
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 UNIVERSE = ("a", "b", "c", "d")

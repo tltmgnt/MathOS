@@ -4,8 +4,8 @@ import unittest
 from fractions import Fraction
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.mathlib_adapter import contract
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.mathlib_adapter import contract
 from mathos.research.operator_algebra import _encode
 from mathos.research import polynomial_conservation as c
 from mathos.research.invariant_transport import bridge,transport,verify,obligations,prove

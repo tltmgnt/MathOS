@@ -4,10 +4,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theory_discovery import TheoryDiscovery, generalize_scoped, pattern_term
-from mathos.memory.theorem_schema import alpha_equal, match_schema, reflexive_schema_term
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theory_discovery import TheoryDiscovery, generalize_scoped, pattern_term
+from remetheon.memory.theorem_schema import alpha_equal, match_schema, reflexive_schema_term
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -53,7 +53,7 @@ class TheoryTests(unittest.TestCase):
 
     def test_durable_hierarchy_and_quarantine(self):
         with tempfile.TemporaryDirectory() as d, patch(
-                "mathos.memory.general_theorem.check",side_effect=simulated_check):
+                "remetheon.memory.general_theorem.check",side_effect=simulated_check):
             path=Path(d)/"theory.sqlite"
             mem=TheoremMemory(path)
             theory=TheoryDiscovery(mem,"test")

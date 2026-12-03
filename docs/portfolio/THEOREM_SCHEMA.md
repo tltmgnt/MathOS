@@ -14,8 +14,8 @@ types of every argument. Tactic-only recipes remain nonexportable.
 ## Generalizing examples
 
 ```python
-from mathos.memory.theorem_memory import TheoremMemory
-from mathos.memory.theorem_schema import (
+from remetheon.memory.theorem_memory import TheoremMemory
+from remetheon.memory.theorem_schema import (
     generalize_pair, verify_generalization, specialize_matching,
 )
 

@@ -8,8 +8,8 @@ authentication mechanism against direct database access.
 import json
 import uuid
 
-from mathos.memory.parallel_research import ResearchQueue, _positive, execute_task
-from mathos.memory.theorem_memory import INIT_PROFILE, _digest, _json
+from remetheon.memory.parallel_research import ResearchQueue, _positive, execute_task
+from remetheon.memory.theorem_memory import INIT_PROFILE, _digest, _json
 from mathos.research import domain_router as router
 
 

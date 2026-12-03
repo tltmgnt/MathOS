@@ -4,13 +4,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import autonomous_kernel_theory as t
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import theorem_memory as tm
-from mathos.memory import portable_theorems as portable
-from mathos.memory.theory_discovery import generalize_scoped
-from mathos.memory.theorem_schema import alpha_equal
+from remetheon.memory import autonomous_kernel_theory as t
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import theorem_memory as tm
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory.theory_discovery import generalize_scoped
+from remetheon.memory.theorem_schema import alpha_equal
 
 
 def nat(n):
@@ -88,7 +88,7 @@ class AutonomousTheoryTests(unittest.TestCase):
             m=tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(m.close)
             path=Path(directory)/"lab.sqlite"
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 for n in (1,2):
                     m.admit(equality(n),{"kind":"strategy","strategy":"reflexivity"},profile=tm.MATHLIB_PROFILE)
                 lab=t.TheoryLab(path,m)
@@ -113,7 +113,7 @@ class AutonomousTheoryTests(unittest.TestCase):
     def test_failed_numeric_probe_is_not_refutation(self):
         m=tm.TheoremMemory(":memory:",mathlib_root="unused")
         self.addCleanup(m.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             with self.assertRaises(tm.ReplayFailure):
                 t.refute(m,order(),[nat(1),nat(0)])
         self.assertEqual(m.db.execute("SELECT count(*) FROM theorem_record").fetchone()[0],0)

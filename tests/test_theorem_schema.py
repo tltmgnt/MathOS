@@ -2,13 +2,13 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_schema import (
+from remetheon.memory.theorem_schema import (
     alpha_equal, match_schema, generalize_pair, verify_generalization,
     specialize_matching,
 )
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
-from mathos.memory.proof_discovery import ProofDiscovery
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory.proof_discovery import ProofDiscovery
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -72,7 +72,7 @@ class SchemaTests(unittest.TestCase):
         self.assertTrue(alpha_equal(g, g))
 
     def test_deferred_is_not_proof(self):
-        with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+        with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
             mem = TheoremMemory(":memory:")
             candidate = generalize_pair(eq(2, 2), eq(7, 7), NAT)
             self.assertEqual(verify_generalization(mem, candidate)["status"], "deferred")
@@ -80,7 +80,7 @@ class SchemaTests(unittest.TestCase):
             mem.close()
 
     def test_dependency_recipe(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             candidate = generalize_pair(eq(2, 2), eq(7, 7), NAT)
             parent = verify_generalization(mem, candidate)["proof"]

@@ -6,7 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 import subprocess
 
-from mathos.tga_lean_bridge import compile_lean, check_lean
+from remetheon.tga_lean_bridge import compile_lean, check_lean
 
 
 def example():
@@ -75,13 +75,13 @@ class TGALeanBridgeTests(TestCase):
             compile_lean(case)
 
     def test_wrong_lean_version_rejected(self):
-        with patch("mathos.tga_lean_bridge.subprocess.run") as run:
+        with patch("remetheon.tga_lean_bridge.subprocess.run") as run:
             run.return_value = subprocess.CompletedProcess([], 0, "Lean (version 4.13.0, x)", "")
             with self.assertRaisesRegex(ValueError, "4.14.0"):
                 check_lean(example())
 
     def test_lean_rejection_does_not_promote(self):
-        with patch("mathos.tga_lean_bridge.subprocess.run") as run:
+        with patch("remetheon.tga_lean_bridge.subprocess.run") as run:
             run.side_effect = [
                 subprocess.CompletedProcess([], 0, "Lean (version 4.14.0, x)", ""),
                 subprocess.CompletedProcess([], 1, "", "invalid proof"),
@@ -90,7 +90,7 @@ class TGALeanBridgeTests(TestCase):
                 check_lean(example())
 
     def test_missing_axiom_report_is_rejected(self):
-        with patch("mathos.tga_lean_bridge.subprocess.run") as run:
+        with patch("remetheon.tga_lean_bridge.subprocess.run") as run:
             run.side_effect = [
                 subprocess.CompletedProcess([], 0, "Lean (version 4.14.0, x)", ""),
                 subprocess.CompletedProcess([], 0, "", ""),

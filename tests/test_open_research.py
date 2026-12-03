@@ -5,13 +5,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mathos.memory.open_research import (
+from remetheon.memory.open_research import (
     solve_sat, verify_sat, solve_linear, verify_linear, parity_cnf,
     prove_parity, verify_parity, prove_equivalence, verify_chain,
     export_bundle, verify_bundle, normalize, parity_objectives,
 )
-from mathos.memory.open_affine import recognize, verify_recognition
-from mathos.memory.open_agenda import ResearchAgenda
+from remetheon.memory.open_affine import recognize, verify_recognition
+from remetheon.memory.open_agenda import ResearchAgenda
 
 
 class OpenResearchTests(unittest.TestCase):

@@ -6,7 +6,7 @@ automatically invented axioms. Each generated proposition is unproved.
 """
 import json
 
-from mathos.memory.theorem_memory import INIT_PROFILE,_contract,_digest,_json
+from remetheon.memory.theorem_memory import INIT_PROFILE,_contract,_digest,_json
 from mathos.research.theorem_benchmark import negation
 
 SORTS=("Nat","Bool","Prop")

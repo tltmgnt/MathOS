@@ -4,11 +4,11 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from .pnp_certificate_routes import ROUTES, propose as old_propose
+from remetheon.research.pnp_certificate_routes import ROUTES, propose as old_propose
 from .pnp_structural_kernel import Budget, Exhausted, normalize, brute
 from .pnp_outcome_engine import checkpoint
-from .pnp_outcome_registry import decompose
-from .pnp_triple_parity import signed_family, propose, verify
+from remetheon.research.pnp_outcome_registry import decompose
+from remetheon.research.pnp_triple_parity import signed_family, propose, verify
 
 THEOREM_SCOPE = {
     "T01": {"claim": "Every finite conjunction of supported signed triple blocks is pointwise equivalent to its pair parity constraints.",
@@ -46,7 +46,7 @@ def probe(n, c, budget):
         for route in ROUTES:
             old = old_propose(nn, normalized, route, budget)
             if old is not None:
-                from .pnp_certificate_routes import verify as old_verify
+                from remetheon.research.pnp_certificate_routes import verify as old_verify
                 old_verify(nn, normalized, old, budget)
                 covered.append(route)
         if not inconsistent and covered:

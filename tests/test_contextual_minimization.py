@@ -4,13 +4,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_composition import prove_with_records
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_minimization import minimize_records
-from mathos.memory.contextual_research import ContextualResearch
-from mathos.memory.proof_discovery import _arrow
-from mathos.memory.theorem_memory import TheoremMemory, _append
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.contextual_composition import prove_with_records
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_minimization import minimize_records
+from remetheon.memory.contextual_research import ContextualResearch
+from remetheon.memory.proof_discovery import _arrow
+from remetheon.memory.theorem_memory import TheoremMemory, _append
+from remetheon.memory.universal_ir import obligation
 
 
 def graph(*nodes):
@@ -86,7 +86,7 @@ class ContextualMinimizationTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_reduction_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -94,13 +94,13 @@ class ContextualMinimizationTests(unittest.TestCase):
         self._lifecycle()
 
     def test_deferred_trial_retains_checked_incumbent(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 noise = rule(mem, TRUE, 99)
                 ctx = ContextualDiscovery(mem, [FALSE], FALSE)
                 original = prove_with_records(ctx, [noise])["proof"]
-                with patch("mathos.memory.contextual_minimization.prove_with_records",
+                with patch("remetheon.memory.contextual_minimization.prove_with_records",
                            return_value={"status": "deferred"}):
                     result = minimize_records(ctx, original)
                 self.assertEqual(result["status"], "kernel_checked")
@@ -116,7 +116,7 @@ class ContextualMinimizationTests(unittest.TestCase):
                 mem.close()
 
     def test_persistent_optimization_observation(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a, b = rule(mem, FALSE, 0), rule(mem, eq(0), 1)

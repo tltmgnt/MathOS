@@ -3,7 +3,7 @@ from io import BytesIO
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from mathos import workspace_ocr as ocr
+from remetheon import workspace_ocr as ocr
 
 
 class OCRTests(unittest.TestCase):

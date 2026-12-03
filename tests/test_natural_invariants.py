@@ -2,9 +2,9 @@ import copy
 import os
 import unittest
 
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
 from mathos.research import natural_invariants as n
-from mathos.memory.mathlib_adapter import contract
+from remetheon.memory.mathlib_adapter import contract
 
 
 class NaturalInvariantTests(unittest.TestCase):

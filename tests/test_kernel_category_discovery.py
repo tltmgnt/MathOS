@@ -4,11 +4,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_category_discovery as cat
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory import theorem_memory as tm
+from remetheon.memory import kernel_category_discovery as cat
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory import theorem_memory as tm
 
 
 def simulated(graph, **kwargs):
@@ -60,7 +60,7 @@ class CategoryDiscoveryTests(unittest.TestCase):
             memory = tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(memory.close)
             path = Path(directory)/"category.sqlite"
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 lab = cat.CategoryLab(path,memory)
                 lab.schedule([1,0,2])
                 event = lab.step()
@@ -92,7 +92,7 @@ class CategoryDiscoveryTests(unittest.TestCase):
         self.addCleanup(memory.close)
         lab = cat.CategoryLab(":memory:",memory)
         self.addCleanup(lab.close)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             a,b = lab._work(),lab._work()
         self.assertEqual(a["status"],"pending")
         self.assertEqual(b["status"],"pending")

@@ -9,7 +9,7 @@ from mathos.research.public_theorem_corpus import public_corpus,build
 from mathos.research.theorem_benchmark import (
     validate_corpus,run,verify_package,summarize,negation,
 )
-from mathos.memory.theorem_memory import INIT_PROFILE,MATHLIB_PROFILE
+from remetheon.memory.theorem_memory import INIT_PROFILE,MATHLIB_PROFILE
 
 
 def fixture():

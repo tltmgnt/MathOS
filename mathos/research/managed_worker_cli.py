@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
 from mathos.research.research_acceleration import GapAgenda
 from mathos.research import managed_workers as workers
 

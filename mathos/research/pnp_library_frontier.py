@@ -9,7 +9,7 @@ from .pnp_abstraction_frontier import targets, reference, bytesize
 from .pnp_evidence_benchmark import digest
 from .pnp_failure_synthesis import fresh_cases
 from .pnp_proof_abstraction import compress, find_embedding, verify_embedding, _original_clauses
-from .pnp_resolution_refutation import propose
+from remetheon.research.pnp_resolution_refutation import propose
 from .pnp_structural_kernel import Budget, Exhausted
 from .pnp_proof_library import build, Index, reuse, reconstruct, verify_certificate, mapped, clause
 

@@ -80,8 +80,8 @@ collision bridge, not finite cardinality arithmetic or Python code.
 
 Run with the previous audited source/scheduler/failure artifacts:
 
-    python -m mathos.research.pnp_hall_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --checkpoint hall.json
-    python -m mathos.research.pnp_hall_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --audit hall.json --gate
+    python -m remetheon.research.pnp_hall_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --checkpoint hall.json
+    python -m remetheon.research.pnp_hall_frontier --benchmark source.json --scheduler scheduler.json --failures failures.json --audit hall.json --gate
 
 Do not merge before integrated evidence and review. Stress and mixed
 failures, if any, remain explicit. No changes to the v18 integration.

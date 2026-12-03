@@ -7,9 +7,9 @@ No configured degree ceiling; absence at a finite prefix is not global absence.
 import json
 from fractions import Fraction
 
-from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.operator_algebra import _encode, _decode, _primitive
 from mathos.research.rational_operator_trace import _RationalGraph
 from mathos.research.polynomial_conservation import polynomial_map, _add, _mul, _next

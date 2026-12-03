@@ -4,8 +4,8 @@ Statements are manually translated or specialized from pinned Mathlib
 declarations. Mutation controls are authored false propositions.
 The solver receives only the graph, not the source name or expected label.
 """
-from mathos.memory.theorem_memory import INIT_PROFILE,MATHLIB_PROFILE
-from mathos.memory.mathlib_adapter import MATHLIB_REV
+from remetheon.memory.theorem_memory import INIT_PROFILE,MATHLIB_PROFILE
+from remetheon.memory.mathlib_adapter import MATHLIB_REV
 
 
 def build(profile,variables,expression):

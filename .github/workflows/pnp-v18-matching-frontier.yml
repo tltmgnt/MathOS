@@ -2,7 +2,9 @@ name: PNP v18 matching certificate frontier
 on:
   pull_request:
     paths:
-      - 'mathos/research/pnp_matching_certificates.py'
+      - 'remetheon/research/pnp_unified_discovery_v18.py'
+      - 'remetheon/research/pnp_unified_discovery_frontier_v18.py'
+      - 'remetheon/research/pnp_matching_certificates.py'
       - 'tests/independent_pnp_v18_matching_frontier.py'
       - '.github/workflows/pnp-v18-matching-frontier.yml'
   workflow_dispatch:

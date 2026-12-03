@@ -4,10 +4,10 @@ import unittest
 from fractions import Fraction as Q
 from unittest.mock import patch
 
-from mathos.memory import kernel_root_cover as k
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure
+from remetheon.memory import kernel_root_cover as k
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory.theorem_memory import TheoremMemory, ReplayFailure
 from mathos.research import navier_stokes_polynomial_lyapunov as p
 from mathos.research.analytic_intervals import unpack
 
@@ -80,7 +80,7 @@ class KernelRootCoverTests(unittest.TestCase):
         self.addCleanup(m.close)
         c=k.discover([t(1),t(0,-1)],3)
         g,_=k.translate(c,True)
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             with self.assertRaises(ReplayFailure):
                 k.admit(m,c,decision=True)
         self.assertEqual(list(m.exact_candidates(g,profile=ml.PROFILE)),[])

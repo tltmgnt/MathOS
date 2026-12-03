@@ -36,8 +36,8 @@ metacognitive optimizer on failure. Schema-route work is reported
 separately; it does not train the existing cost-aware route policy.
 
 ```python
-from mathos.memory.higher_abstraction import discover_schemas, SchemaOptimizer
-from mathos.memory.research_frontier import explore_frontier
+from remetheon.memory.higher_abstraction import discover_schemas, SchemaOptimizer
+from remetheon.memory.research_frontier import explore_frontier
 
 catalog = discover_schemas(knowledge)
 result = SchemaOptimizer(knowledge, metacognition=True).prove(problem)
@@ -47,7 +47,7 @@ report = explore_frontier(knowledge, seeds, schema_abstraction=True,
 
 ```sh
 python -m unittest discover -s tests -p 'test_higher_abstraction.py' -v
-python -m mathos.memory.higher_abstraction_benchmark --output artifacts/discovery/higher-abstraction.json
+python -m remetheon.memory.higher_abstraction_benchmark --output artifacts/discovery/higher-abstraction.json
 ```
 
 Seven test methods and five paired synthetic controls check hierarchy

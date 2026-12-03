@@ -5,7 +5,7 @@ on:
     paths:
       - 'scripts/tga_gap_benchmark.py'
       - 'tests/test_proof_gap_benchmark.py'
-      - 'mathos/proof_analysis/gap_analysis.py'
+      - 'remetheon/proof_analysis/gap_analysis.py'
       - 'docs/proof-analysis/TGA_PERFORMANCE.md'
       - '.github/workflows/tga-gap-benchmark.yml'
   workflow_dispatch:

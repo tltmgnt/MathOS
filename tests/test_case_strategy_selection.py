@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.universal_ir import obligation
 from scripts.case_recovery_benchmark import compare
 from scripts.case_strategy_selection import calibrate, evaluate, run
 
@@ -13,7 +13,7 @@ def simulated_check(goal, **kwargs):
 
 class CaseStrategySelectionTests(unittest.TestCase):
     def test_distinct_replacement_recovers_both_policies(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = compare(mode="preacquired", replacement=True)
         for arm in report["runs"]:
             self.assertTrue(arm["recovered_verified_success"], arm)
@@ -22,7 +22,7 @@ class CaseStrategySelectionTests(unittest.TestCase):
                          report["runs"][1]["after_withdrawal"]["replacement_record"])
 
     def test_frozen_split_and_resource_contract(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             report = run(check_cap=1)
         policy = report["policy"]
         self.assertEqual(policy, calibrate(report["calibration_runs"]))

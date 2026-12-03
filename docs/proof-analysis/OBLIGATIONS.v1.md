@@ -1,6 +1,6 @@
 # MathOS proof-obligation register v1.0.0
 
-Date: 2026-11-13. Source: [gap_analysis.py](../../mathos/proof_analysis/gap_analysis.py) and [review handoff](HANDOFF.md).
+Date: 2026-11-13. Source: [gap_analysis.py](../../remetheon/proof_analysis/gap_analysis.py) and [review handoff](HANDOFF.md).
 
 **Scope:** This is a review register for *authored routes*, not seven solved proofs, a formal certificate, or a list of independent mathematical axioms. Mathematical edges and generic background assumptions remain unverified. Current overall certification: **NOT_CERTIFIED**.
 

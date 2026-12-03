@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE
+from remetheon.memory.universal_ir import obligation
 from mathos.research.agent_orchestration import AgentOrchestrator, roster
 from mathos.research.unified_research import UnifiedResearch, theorem_request
 from mathos.research import domain_router as router
@@ -129,7 +129,7 @@ class AgentOrchestrationTests(unittest.TestCase):
             verifier.close()
 
     def test_simulated_mixed_agents(self):
-        with patch("mathos.memory.general_theorem.check",
+        with patch("remetheon.memory.general_theorem.check",
                    side_effect=lambda g,**kw:{**obligation(g),"status":"kernel_checked"}):
             self._mixed()
 

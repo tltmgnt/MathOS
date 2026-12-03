@@ -12,11 +12,11 @@
 
 ```bash
 # Emit the exact theorem source for inspection.
-python -m mathos.tga_lean_bridge emit \
+python -m remetheon.tga_lean_bridge emit \
   benchmarks/lean/tga_graph_smoke.json --output /tmp/TGA.lean
 
 # Verify its proof under an installed, pinned Lean 4.14.0.
-python -m mathos.tga_lean_bridge check \
+python -m remetheon.tga_lean_bridge check \
   benchmarks/lean/tga_graph_smoke.json
 
 # Test correct generation and adversarial failures.
@@ -46,4 +46,4 @@ Unlike a human-written mathlib proof, the theorem is a generated finite Boolean 
 
 ## Related work
 
-`mathos.tga_theorem` remains the bounded Boolean decision procedure; `formal/FiniteRouteDAG.lean` formalizes related smaller DAG semantics; `mathos.research.lean_benchmark` provides separate Lean tactic-benchmark infrastructure; `mathos.evidence_gap` supports artifact lineage, not theorem correctness.
+`remetheon.tga_theorem` remains the bounded Boolean decision procedure; `formal/FiniteRouteDAG.lean` formalizes related smaller DAG semantics; `mathos.research.lean_benchmark` provides separate Lean tactic-benchmark infrastructure; `remetheon.evidence_gap` supports artifact lineage, not theorem correctness.

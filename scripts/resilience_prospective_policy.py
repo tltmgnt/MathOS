@@ -7,7 +7,7 @@ Every arm has a fresh matched baseline and separate resource caps.
 import argparse
 import json
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from scripts.contextual_strategy_source_evaluation import PROSPECTIVE_CASES, provenance
 from scripts.resilience_cost_calibration import CALIBRATION, CONTRACT, DEFAULT_WEIGHTS, summarize
 from scripts.resilience_policy_regret import minimax

@@ -4,11 +4,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from mathos.memory import kernel_universal_structures as u
-from mathos.memory import kernel_composition as c
-from mathos.memory import mathlib_adapter as ml
-from mathos.memory import portable_theorems as portable
-from mathos.memory import theorem_memory as tm
+from remetheon.memory import kernel_universal_structures as u
+from remetheon.memory import kernel_composition as c
+from remetheon.memory import mathlib_adapter as ml
+from remetheon.memory import portable_theorems as portable
+from remetheon.memory import theorem_memory as tm
 
 
 def simulated(graph,**kwargs):
@@ -64,7 +64,7 @@ class UniversalStructureTests(unittest.TestCase):
             memory = tm.TheoremMemory(":memory:",mathlib_root="unused")
             self.addCleanup(memory.close)
             path = Path(directory)/"universal.sqlite"
-            with patch("mathos.memory.mathlib_adapter.check",side_effect=simulated):
+            with patch("remetheon.memory.mathlib_adapter.check",side_effect=simulated):
                 lab = u.UniversalLab(path,memory)
                 self.assertEqual(lab.step()["construction"],"equalizer")
                 rid = lab.step()["proof"]
@@ -90,7 +90,7 @@ class UniversalStructureTests(unittest.TestCase):
         lab = u.UniversalLab(":memory:",memory)
         self.addCleanup(lab.close)
         attempted = []
-        with patch("mathos.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
+        with patch("remetheon.memory.mathlib_adapter.check",return_value={"status":"deferred"}):
             for _ in range(20):
                 event = lab.step()
                 if event["status"]=="pending":

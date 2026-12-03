@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import TheoremMemory, INIT_PROFILE, _digest
-from mathos.memory.universal_ir import obligation
-from mathos.memory.proof_archive import ProofArchive
+from remetheon.memory.theorem_memory import TheoremMemory, INIT_PROFILE, _digest
+from remetheon.memory.universal_ir import obligation
+from remetheon.memory.proof_archive import ProofArchive
 
 TRUE={"nodes":[{"op":"const","name":"True"}],"root":0}
 INTRO={"nodes":[{"op":"const","name":"True.intro"}],"root":0}
@@ -63,7 +63,7 @@ class ProofArchiveTests(unittest.TestCase):
                 archive.close()
 
     def test_simulated_lifecycle(self):
-        with patch("mathos.memory.general_theorem.check",
+        with patch("remetheon.memory.general_theorem.check",
                    side_effect=lambda g,**kw:{**obligation(g),"status":"kernel_checked"}):
             self._lifecycle()
 
@@ -81,7 +81,7 @@ class ProofArchiveTests(unittest.TestCase):
             archive.stage(rid,body)
             self.assertEqual(archive.candidates(TRUE,profile=INIT_PROFILE),[rid])
             self.assertEqual(archive.replay(verifier,rid,work_cap=0,check_cap=1)["status"],"deferred")
-            with patch("mathos.memory.general_theorem.check",return_value={"status":"rejected"}):
+            with patch("remetheon.memory.general_theorem.check",return_value={"status":"rejected"}):
                 self.assertNotEqual(archive.replay(verifier,rid,work_cap=100,check_cap=1)["status"],
                                     "kernel_checked_archive")
             archive.db.execute("UPDATE proof_archive_blob SET body='{}' WHERE id=?",(_digest(TRUE),))

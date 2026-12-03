@@ -2,14 +2,14 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from mathos.memory.knowledge import Knowledge
-from mathos.memory.lifecycle import quarantine
-from mathos.memory.abstraction_benchmark import eq, problem
-from mathos.memory.discovery_benchmark import oracle, _check_result
-from mathos.memory.recursive_optimization import (
+from remetheon.memory.knowledge import Knowledge
+from remetheon.memory.lifecycle import quarantine
+from remetheon.memory.abstraction_benchmark import eq, problem
+from remetheon.memory.discovery_benchmark import oracle, _check_result
+from remetheon.memory.recursive_optimization import (
     RecursiveOptimizer, select_library, propose_repairs, MAX_HISTORY,
 )
-from mathos.memory.xor_transfer import PROVED
+from remetheon.memory.xor_transfer import PROVED
 
 
 def fixture(k):

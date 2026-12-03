@@ -10,11 +10,11 @@ from collections import Counter
 import json
 from unittest.mock import patch
 
-from mathos.memory import general_theorem
-from mathos.memory.case_research import CaseResearch
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _append, _json
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.memory import general_theorem
+from remetheon.memory.case_research import CaseResearch
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _append, _json
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import FALSE, Meter, fingerprint
 from scripts.contextual_strategy_evaluation import binary
 from scripts.contextual_strategy_source_evaluation import add_identity, provenance

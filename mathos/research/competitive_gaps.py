@@ -9,9 +9,9 @@ import argparse
 import json
 from pathlib import Path
 
-from mathos.memory.theorem_memory import _digest
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.tga_level6 import report, replay
+from remetheon.memory.theorem_memory import _digest
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.tga_level6 import report, replay
 from mathos.research.benchmark_coverage import audit
 from mathos.research.theorem_benchmark import verify_package
 

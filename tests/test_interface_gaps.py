@@ -1,8 +1,8 @@
 import copy
 import unittest
 
-from mathos.research import interface_gaps as gaps
-from mathos.proof_analysis.tga_level6 import digest
+from remetheon.research import interface_gaps as gaps
+from remetheon.proof_analysis.tga_level6 import digest
 
 
 class InterfaceGapTests(unittest.TestCase):

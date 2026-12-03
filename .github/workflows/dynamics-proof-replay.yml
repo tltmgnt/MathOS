@@ -3,8 +3,8 @@ on:
   pull_request:
     paths:
       - 'mathos/research/**'
-      - 'mathos/memory/**'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/memory/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_*dynamics*.py'
       - 'tests/test_*invariant*.py'
       - 'tests/test_lyapunov_synthesis.py'

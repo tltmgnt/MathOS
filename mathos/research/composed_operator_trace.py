@@ -4,11 +4,11 @@ The balanced conjunction records all individual arithmetic statements.
 It is not a proof that the Python translator is a correct formal
 representation of sparse polynomials or a proof of ideal completeness.
 """
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     MATHLIB_PROFILE, ReplayFailure, _append, _contract, _digest,
 )
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 
 def bundle_graph(graphs):

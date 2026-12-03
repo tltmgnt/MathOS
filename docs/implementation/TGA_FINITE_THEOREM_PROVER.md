@@ -2,7 +2,7 @@
 
 **Status:** implemented decision procedure for finite Boolean entailment **relative to an explicitly supplied AND/OR dependency graph**. This is *not* a theorem prover for arbitrary mathematical statements, arbitrary topology, continuous mathematics, or Millennium problems.
 
-The repository's existing `gap_analysis.py` finds minimal sets of author-described open obligations. The new `mathos.tga_theorem` takes the next bounded step: it decides a precisely specified logical proposition of the form
+The repository's existing `gap_analysis.py` finds minimal sets of author-described open obligations. The new `remetheon.tga_theorem` takes the next bounded step: it decides a precisely specified logical proposition of the form
 
 `(premise_1 AND ... AND premise_n) -> goal`
 
@@ -32,8 +32,8 @@ Create `example.json`:
 From the repository root:
 
 ```sh
-python -m mathos.tga_theorem prove example.json > certificate.json
-python -m mathos.tga_theorem verify example.json certificate.json
+python -m remetheon.tga_theorem prove example.json > certificate.json
+python -m remetheon.tga_theorem verify example.json certificate.json
 python -m unittest discover -s tests -p 'test_tga_theorem.py' -v
 ```
 
@@ -65,4 +65,4 @@ The complete result also records `verdict`, `assignments_checked`, `premise_sati
 
 **Do not convert** `ENTAILED_WITHIN_GRAPH` into `FORMALLY_VERIFIED`, `CERTIFIED` or a Millennium proof. The next meaningful research milestone is a verified translation of concrete mathematical statements into Lean propositions, with trusted kernel proofs for each essential inference and a formal Python/refinement correspondence. Independent mathematicians must check the statement's fidelity and novelty.
 
-The existing `mathos.proof_analysis.certification_audit`, `mathos.research.lean_benchmark`, `mathos.validation`, and `mathos.evidence_gap` (when merged) remain separate tools with their own assurance scopes.
+The existing `remetheon.proof_analysis.certification_audit`, `mathos.research.lean_benchmark`, `remetheon.validation`, and `remetheon.evidence_gap` (when merged) remain separate tools with their own assurance scopes.

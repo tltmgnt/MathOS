@@ -7,14 +7,14 @@ records to the receiving database. Local quarantine is respected.
 import json
 import re
 
-from mathos.memory.theorem_memory import (
+from remetheon.memory.theorem_memory import (
     _contract, _dependencies, _digest, _json, INIT_PROFILE, MATHLIB_PROFILE,
     ReplayFailure,
 )
-from mathos.memory.mathlib_adapter import MATHLIB_REV
+from remetheon.memory.mathlib_adapter import MATHLIB_REV
 from mathos.research.lean_first import ALLOWED_AXIOMS, VERSION_RE
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 _HEX = re.compile(r"[0-9a-f]{64}")
 _SHA = re.compile(r"[0-9a-f]{40}")

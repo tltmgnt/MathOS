@@ -8,7 +8,7 @@ require sorting; no asymptotic latency or multi-host claim is made.
 import json
 import uuid
 
-from mathos.memory.parallel_research import _positive
+from remetheon.memory.parallel_research import _positive
 from mathos.research.unified_research import UnifiedResearch
 from mathos.research import domain_router as router
 

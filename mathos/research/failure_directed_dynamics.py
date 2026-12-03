@@ -8,7 +8,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from mathos.memory.theorem_memory import _digest
+from remetheon.memory.theorem_memory import _digest
 from mathos.research import autonomous_theory as a
 from mathos.research import bounded_dynamics_evaluation as e
 from mathos.research import unified_dynamics as u

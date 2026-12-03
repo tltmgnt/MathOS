@@ -12,8 +12,8 @@ From the MathOS repository root, use a separate local checkout:
 ```sh
 git clone https://github.com/tltmgnt/TopoRepair-Universal.git /path/to/reviewed-tru
 git -C /path/to/reviewed-tru checkout --detach 65d04ec12495374a79572614496fec4020a3a27e
-python -m mathos.research.atga_repair /path/to/reviewed-tru --target accessible_entry > atga-plan.json
-python -m mathos.research.atga_repair /path/to/reviewed-tru --target accessible_entry --verify atga-plan.json
+python -m remetheon.research.atga_repair /path/to/reviewed-tru --target accessible_entry > atga-plan.json
+python -m remetheon.research.atga_repair /path/to/reviewed-tru --target accessible_entry --verify atga-plan.json
 ATGA_TRU_CHECKOUT=/path/to/reviewed-tru python -m unittest discover -s tests -p test_atga_repair.py -v
 ```
 
@@ -93,13 +93,13 @@ No target code or gate script is executed directly on the host by the bridge.
 
 Generate and inspect the exact campaign digest locally:
 ```sh
-python -c 'from mathos.research.atga_execute import read_json,fingerprint; print(fingerprint(read_json("campaign.json")))'
+python -c 'from remetheon.research.atga_execute import read_json,fingerprint; print(fingerprint(read_json("campaign.json")))'
 ```
 
 After independently reviewing the campaign, source manifest, scripts, runner
 and exact digest, the operator may opt into the nonproduction experiment:
 ```sh
-python -m mathos.research.atga_execute /path/to/reviewed-tru /path/to/source campaign.json --approve-sha256 REVIEWED_DIGEST --allow-experimental-run > execution-report.json
+python -m remetheon.research.atga_execute /path/to/reviewed-tru /path/to/source campaign.json --approve-sha256 REVIEWED_DIGEST --allow-experimental-run > execution-report.json
 ```
 
 Do not treat a report digest as authorization or provenance. A passing
@@ -168,8 +168,8 @@ Use ex.fingerprint(statement) to identify a revoked statement.
 Run with the receipts JSON array (initially empty) and private artifact and
 trust paths:
 ```sh
-python -m mathos.research.atga_acceptance /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json > /private/replan.json
-python -m mathos.research.atga_acceptance /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json --verify /private/replan.json
+python -m remetheon.research.atga_acceptance /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json > /private/replan.json
+python -m remetheon.research.atga_acceptance /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json --verify /private/replan.json
 ```
 
 All criterion artifacts are hash-checked, and reviewed gate source paths
@@ -205,7 +205,7 @@ files, including reviewed validation scripts, must already exist in the
 committed tree. The CLI uses default costs and risk weight.
 
 ```sh
-python -m mathos.research.atga_cycle /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json /private/campaign.json --approve-sha256 REVIEWED_CAMPAIGN_DIGEST --allow-experimental-run > /private/round1.json
+python -m remetheon.research.atga_cycle /path/to/reviewed-tru /path/to/source /private/artifacts /private/receipts.json /private/trust.json /private/campaign.json --approve-sha256 REVIEWED_CAMPAIGN_DIGEST --allow-experimental-run > /private/round1.json
 ```
 
 On success, the checkpoint contains the selected candidate byte digest and
@@ -221,7 +221,7 @@ After regenerating the acceptance plan and independently approving the next
 campaign, resume:
 
 ```sh
-python -m mathos.research.atga_cycle /path/to/reviewed-tru /path/to/source /private/artifacts /private/new-receipts.json /private/trust.json /private/next-campaign.json --approve-sha256 NEW_REVIEWED_CAMPAIGN_DIGEST --previous /private/round1.json --previous-sha256 INDEPENDENTLY_RETAINED_ROUND1_DIGEST --allow-experimental-run > /private/round2.json
+python -m remetheon.research.atga_cycle /path/to/reviewed-tru /path/to/source /private/artifacts /private/new-receipts.json /private/trust.json /private/next-campaign.json --approve-sha256 NEW_REVIEWED_CAMPAIGN_DIGEST --previous /private/round1.json --previous-sha256 INDEPENDENTLY_RETAINED_ROUND1_DIGEST --allow-experimental-run > /private/round2.json
 ```
 
 The successor must contain the exact selected candidate bytes and preserve
@@ -254,14 +254,14 @@ network requests or browser access to reviewer keys. Open the generated file
 in a browser. A baseline view requires no TopoRepair checkout:
 
 ```sh
-python -m mathos.research.atga_dashboard --output /private/atga-baseline.html
+python -m remetheon.research.atga_dashboard --output /private/atga-baseline.html
 ```
 
 Import a previously generated planning or acceptance report and optional
 execution, round or cycle reports (repeat --history for additional reports):
 
 ```sh
-python -m mathos.research.atga_dashboard --plan /private/replan.json --history /private/round1.json --output /private/atga-dashboard.html
+python -m remetheon.research.atga_dashboard --plan /private/replan.json --history /private/round1.json --output /private/atga-dashboard.html
 ```
 
 The topology inspector highlights downstream impact and shows the acceptance
@@ -305,7 +305,7 @@ checkout outside that tree. On a reviewed disposable unprivileged Linux
 runner with Bubblewrap acceptance, run:
 
 ```sh
-python -m mathos.research.atga_benchmark /path/to/reviewed-tru --allow-synthetic-benchmark --output /private/atga-benchmark.json
+python -m remetheon.research.atga_benchmark /path/to/reviewed-tru --allow-synthetic-benchmark --output /private/atga-benchmark.json
 ```
 
 The report binds the observed subject commit and tree, upstream commit and
@@ -347,7 +347,7 @@ models do not generate or execute patches through this bridge.
 Generate a context (no model requests):
 
 ```sh
-python -m mathos.research.atga_advisory /path/to/reviewed-tru context --gate workspace --category review-security > /private/context.json
+python -m remetheon.research.atga_advisory /path/to/reviewed-tru context --gate workspace --category review-security > /private/context.json
 ```
 
 For an offline panel prepare a JSON object with context (the complete
@@ -359,8 +359,8 @@ profile contracts. Missing, stale and invalid submissions cannot contribute
 to consensus. Offline fixtures are not proof of actual provider authorship.
 
 ```sh
-python -m mathos.research.atga_advisory /path/to/reviewed-tru offline /private/panel.json > /private/panel-report.json
-python -m mathos.research.atga_advisory /path/to/reviewed-tru offline /private/panel.json --verify /private/panel-report.json
+python -m remetheon.research.atga_advisory /path/to/reviewed-tru offline /private/panel.json > /private/panel-report.json
+python -m remetheon.research.atga_advisory /path/to/reviewed-tru offline /private/panel.json --verify /private/panel-report.json
 ```
 
 Live mode is a separate experimental path. It requires a request object
@@ -411,8 +411,8 @@ no-store and CSP headers. It is not a multiuser or production server.
 
 Generate and replay the candidate against the clean reviewed source:
 ```sh
-python -m mathos.research.atga_synthesis /path/to/reviewed-tru /path/to/clean-source > /private/workspace-candidate.json
-python -m mathos.research.atga_synthesis /path/to/reviewed-tru /path/to/clean-source --verify /private/workspace-candidate.json
+python -m remetheon.research.atga_synthesis /path/to/reviewed-tru /path/to/clean-source > /private/workspace-candidate.json
+python -m remetheon.research.atga_synthesis /path/to/reviewed-tru /path/to/clean-source --verify /private/workspace-candidate.json
 ```
 
 The candidate contains exact before/after file digests, UTF-8 contents,
@@ -447,7 +447,7 @@ candidate code on the host or introduce an unsandboxed fallback.
 Prepare a campaign from the exact clean reviewed source:
 
 ```sh
-python -m mathos.research.atga_feature_execute /path/to/reviewed-tru /path/to/clean-source > /private/feature-campaign.json
+python -m remetheon.research.atga_feature_execute /path/to/reviewed-tru /path/to/clean-source > /private/feature-campaign.json
 ```
 
 The campaign binds commit/tree, candidate and planning digests, six native
@@ -457,7 +457,7 @@ retain the campaign sha256. On a separately approved disposable unprivileged
 Linux runner, opt into experimental validation:
 
 ```sh
-python -m mathos.research.atga_feature_execute /path/to/reviewed-tru /path/to/clean-source --campaign /private/feature-campaign.json --approve-sha256 REVIEWED_CAMPAIGN_DIGEST --allow-experimental-run > /private/feature-execution.json
+python -m remetheon.research.atga_feature_execute /path/to/reviewed-tru /path/to/clean-source --campaign /private/feature-campaign.json --approve-sha256 REVIEWED_CAMPAIGN_DIGEST --allow-experimental-run > /private/feature-execution.json
 ```
 
 A fresh exact campaign replay and successful Bubblewrap probe are mandatory.
@@ -494,7 +494,7 @@ of model authorship.
 
 Generate the context:
 ```sh
-python -m mathos.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source > /private/model-context.json
+python -m remetheon.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source > /private/model-context.json
 ```
 
 Prepare a JSON array of one to four proposals, each containing exactly
@@ -508,14 +508,14 @@ Review the context before any external transmission.
 
 Prepare a digest-bound comparison campaign:
 ```sh
-python -m mathos.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source --submissions /private/proposals.json > /private/model-campaign.json
+python -m remetheon.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source --submissions /private/proposals.json > /private/model-campaign.json
 ```
 
 After separately reviewing all proposal bytes and retaining the exact
 campaign digest, a reviewed disposable unprivileged Linux runner may
 perform experimental isolated comparison:
 ```sh
-python -m mathos.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source --submissions /private/proposals.json --campaign /private/model-campaign.json --approve-sha256 REVIEWED_DIGEST --allow-experimental-run > /private/model-comparison.json
+python -m remetheon.research.atga_model_candidates /path/to/reviewed-tru /path/to/clean-source --submissions /private/proposals.json --campaign /private/model-campaign.json --approve-sha256 REVIEWED_DIGEST --allow-experimental-run > /private/model-comparison.json
 ```
 
 All proposals must bind the same fresh context; duplicate provider/model
@@ -571,7 +571,7 @@ No source modification is performed by this bridge.
 
 With freshly authenticated workspace acceptance on that successor:
 ```sh
-python -m mathos.research.atga_feature_cycle /path/to/reviewed-tru /path/to/baseline /path/to/successor /private/artifacts /private/receipts.json /private/trust.json /private/feature-execution.json /private/feature-campaign.json --report-sha256 RETAINED_REPORT_DIGEST --approve-sha256 REVIEWED_CAMPAIGN_DIGEST > /private/feature-handoff.json
+python -m remetheon.research.atga_feature_cycle /path/to/reviewed-tru /path/to/baseline /path/to/successor /private/artifacts /private/receipts.json /private/trust.json /private/feature-execution.json /private/feature-campaign.json --report-sha256 RETAINED_REPORT_DIGEST --approve-sha256 REVIEWED_CAMPAIGN_DIGEST > /private/feature-handoff.json
 ```
 
 The handoff includes the exact new acceptance replan and next actionable
@@ -637,7 +637,7 @@ independent acceptance requirement.
 On a separately reviewed unprivileged Linux environment with Playwright
 1.57.0 and Chromium installed:
 ```sh
-python -m mathos.research.atga_native_browser /path/to/reviewed-tru /path/to/clean-source --allow-reviewed-browser-run --output /private/atga-native-browser.json
+python -m remetheon.research.atga_native_browser /path/to/reviewed-tru /path/to/clean-source --allow-reviewed-browser-run --output /private/atga-native-browser.json
 ```
 
 The benchmark report identifies the source commit/tree, candidate and

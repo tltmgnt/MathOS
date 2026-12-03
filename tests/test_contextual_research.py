@@ -4,12 +4,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.contextual_research import ContextualResearch
-from mathos.memory.proof_discovery import _arrow
-from mathos.memory.theorem_memory import TheoremMemory, _append
-from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.contextual_research import ContextualResearch
+from remetheon.memory.proof_discovery import _arrow
+from remetheon.memory.theorem_memory import TheoremMemory, _append
+from remetheon.memory.universal_ir import obligation
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def graph(*nodes):
@@ -90,7 +90,7 @@ class ContextualResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_simulated_restart_and_quarantine(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._lifecycle()
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")
@@ -98,7 +98,7 @@ class ContextualResearchTests(unittest.TestCase):
         self._lifecycle()
 
     def test_inventory_zero_overlap_and_atomic_refresh(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 a = mem.admit(eq(0), {"kind": "term", "term": graph(
@@ -121,13 +121,13 @@ class ContextualResearchTests(unittest.TestCase):
                 mem.close()
 
     def test_deferred_candidate_does_not_advance(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             mem = TheoremMemory(":memory:")
             try:
                 rule(mem, FALSE, 0)
                 research = ContextualResearch(ContextualDiscovery(mem, [FALSE], eq(0)))
                 self.assertEqual(research.step()["cursor"], 1)
-                with patch("mathos.memory.general_theorem.check", return_value={"status": "deferred"}):
+                with patch("remetheon.memory.general_theorem.check", return_value={"status": "deferred"}):
                     result = research.step()
                 self.assertEqual(result["status"], "deferred")
                 self.assertEqual(result["cursor"], 1)

@@ -3,7 +3,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import INIT_PROFILE, _digest
+from remetheon.memory.theorem_memory import INIT_PROFILE, _digest
 from mathos.research import competitive_gaps as gaps
 from mathos.research import theorem_benchmark as bench
 

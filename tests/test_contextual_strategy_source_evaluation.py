@@ -3,8 +3,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-from mathos.memory.theorem_memory import _digest
-from mathos.memory.universal_ir import obligation
+from remetheon.memory.theorem_memory import _digest
+from remetheon.memory.universal_ir import obligation
 from scripts.contextual_strategy_source_evaluation import CASES, UPSTREAM, provenance, run
 
 
@@ -31,7 +31,7 @@ class SourceEvaluationTests(unittest.TestCase):
         self.assertEqual([a["direct_selected_records"] for a in arithmetic], [3, 2, 2])
 
     def test_simulated_source_manifest_and_scope(self):
-        with patch("mathos.memory.general_theorem.check", side_effect=simulated_check):
+        with patch("remetheon.memory.general_theorem.check", side_effect=simulated_check):
             self._check(run())
 
     @unittest.skipUnless(os.getenv("MATHOS_TEST_LEAN") == "1", "requires pinned Lean")

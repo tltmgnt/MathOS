@@ -8,8 +8,8 @@ supplied record and final proof. No source text is downloaded at runtime.
 import argparse
 import json
 
-from mathos.memory.contextual_discovery import ContextualDiscovery
-from mathos.memory.theorem_memory import TheoremMemory, _digest
+from remetheon.memory.contextual_discovery import ContextualDiscovery
+from remetheon.memory.theorem_memory import TheoremMemory, _digest
 from scripts.contextual_strategy_benchmark import ARMS, TRUE, compare, eq, graph, rule
 from scripts.contextual_strategy_evaluation import (
     CALIBRATION, binary, calibrate, measure_case, rank, summarize,

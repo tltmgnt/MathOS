@@ -7,7 +7,7 @@ Formal cases evaluate exact proof packets, not autonomous proof discovery.
 import json
 import re
 import platform
-from mathos.memory.theorem_memory import _contract, _digest, _json
+from remetheon.memory.theorem_memory import _contract, _digest, _json
 from mathos.research.kernel_replay_packet import validate_packet, replay_packet
 from mathos.research.lab_evaluation import ARMS, DOMAINS, freeze, run
 
@@ -187,7 +187,7 @@ def compare_reproduction(frozen,rows,original,reproduced,*,reviewer,disclosure):
 def main(argv=None):
     import argparse
     from pathlib import Path
-    from mathos.memory.theorem_memory import TheoremMemory
+    from remetheon.memory.theorem_memory import TheoremMemory
 
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="command",required=True)

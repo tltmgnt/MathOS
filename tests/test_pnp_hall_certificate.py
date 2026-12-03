@@ -2,12 +2,12 @@ import copy
 import json
 import random
 import unittest
-from mathos.research import pnp_hall_certificate as hall
-from mathos.research import pnp_hall_portfolio as portfolio
-from mathos.research.pnp_hall_frontier import manifest, reference
+from remetheon.research import pnp_hall_certificate as hall
+from remetheon.research import pnp_hall_portfolio as portfolio
+from remetheon.research.pnp_hall_frontier import manifest, reference
 from mathos.research.pnp_v16_stress import pigeon, bitset_reference
-from mathos.research.pnp_structural_kernel import Budget, Exhausted
-from mathos.research.pnp_unified_portfolio import DEFAULT_PLANS
+from remetheon.research.pnp_structural_kernel import Budget, Exhausted
+from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS
 
 
 def budget(steps=20_000):

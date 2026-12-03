@@ -81,8 +81,8 @@ topos profiles.
 ## Durable research
 
 ```python
-from mathos.memory.kernel_categorical_theory import CategoryLab
-from mathos.memory.kernel_topos_logic import ToposLab
+from remetheon.memory.kernel_categorical_theory import CategoryLab
+from remetheon.memory.kernel_topos_logic import ToposLab
 
 categories = CategoryLab("categories.sqlite", theorem_memory)
 lab = ToposLab("topos.sqlite", categories)

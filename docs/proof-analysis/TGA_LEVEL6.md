@@ -33,8 +33,8 @@ The default result fields are unchanged for exact successful calls.
 ## Reproduce
 
     python -m unittest discover -s tests -p 'test_proof_*.py' -v
-    python -m mathos.proof_analysis.tga_level6 suite /tmp/tga-replay
-    python -m mathos.proof_analysis.tga_level6 replay /tmp/tga-replay/Riemann.json
+    python -m remetheon.proof_analysis.tga_level6 suite /tmp/tga-replay
+    python -m remetheon.proof_analysis.tga_level6 replay /tmp/tga-replay/Riemann.json
     python scripts/tga_exact_benchmark.py --output /tmp/tga-benchmark.json
 
 Use a fresh output directory. The report binds the authored graph, target,

@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from mathos.memory import rank_factorization as f
+from remetheon.memory import rank_factorization as f
 
 
 def span(columns):

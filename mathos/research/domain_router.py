@@ -7,7 +7,7 @@ text, arbitrary callable, or worker-supplied verdict can enter admission.
 import json
 from dataclasses import dataclass
 
-from mathos.memory.theorem_memory import _json, _digest
+from remetheon.memory.theorem_memory import _json, _digest
 from mathos.research import (
     navier_stokes_continuation as continuation,
     pnp_circuit_engine as circuit, riemann_engine as zeta,
