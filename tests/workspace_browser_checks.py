@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from mathos.workspace import LocalServer, WorkspaceHandler
 
 CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation")
+         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation")
 TRIALS = 12
 
 def require(condition, message):
@@ -29,8 +29,8 @@ def allowed_request(url, method, origin):
         local = urlsplit(origin)
         return (parts.scheme == local.scheme and parts.netloc == local.netloc
                 and not parts.query and not parts.fragment
-                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"),
-                                             ("POST", "/api/solve")})
+                and (method, parts.path) in {("GET", "/"), ("GET", "/workspace.js"), ("GET", "/notation.js"), ("GET", "/capture.js"),
+                                             ("POST", "/api/solve"), ("POST", "/api/ocr")})
     except ValueError:
         return False
 
@@ -192,7 +192,29 @@ def run_cases(browser, origin):
         page.get_by_role("button", name="Clear workspace").click()
         expect(preview).to_have_text("No expression yet.")
 
-    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation)
+    def capture(page):
+        # Mock the OCR transport; verify the actual browser confirmation flow.
+        import base64
+        png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l0sAAAAASUVORK5CYII=")
+        page.route("**/api/ocr", lambda route: route.fulfill(
+            status=200, content_type="application/json",
+            body=json.dumps({"text":"2x + 5 = 18", "confirmation_required":True,
+                             "verification_status":"unverified"})))
+        page.locator("#capture-file").set_input_files({"name":"equation.png","mimeType":"image/png","buffer":png})
+        page.get_by_role("button", name="Recognize locally").click()
+        expect(page.locator("#capture-text")).to_have_value("2x + 5 = 18")
+        expect(page.locator("#problem")).to_have_value("")
+        expect(page.locator("#history li")).to_have_count(0)
+        page.locator("#capture-text").fill("2x + 5 = 13")
+        page.get_by_role("button", name="Confirm and insert equation").click()
+        expect(page.locator("#problem")).to_have_value("2x + 5 = 13")
+        expect(page.locator("#history li")).to_have_count(0)
+        require(solve(page,"2x + 5 = 13")[0]=="4","Confirmed equation solve failed")
+        page.get_by_role("button", name="Clear workspace").click()
+        expect(page.locator("#capture-text")).to_have_value("")
+        expect(page.locator("#capture-confirm")).to_be_disabled()
+
+    functions = (native_math, unsupported, keyboard, responsive, history, clear_inflight, measure, notation, capture)
     results = []
     for name, fn in zip(CASES, functions):
         ctx = None
