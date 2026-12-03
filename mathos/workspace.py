@@ -52,7 +52,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                   "/workspace.js": ("workspace.js", "text/javascript; charset=utf-8"),
                   "/notation.js": ("notation.js", "text/javascript; charset=utf-8"),
                   "/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
-                  "/canvas.js": ("canvas.js", "text/javascript; charset=utf-8")}
+                  "/canvas.js": ("canvas.js", "text/javascript; charset=utf-8"),
+                  "/voice.js": ("voice.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self.json_response(404, {"error": "Not found"})
             return
