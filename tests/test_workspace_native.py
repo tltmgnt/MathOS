@@ -99,6 +99,16 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(self.solve("x=1/2")[0], 400)
         self.assertEqual(self.solve("sqrt(x)=2")[0], 400)
 
+    def test_tutor_http_contract(self):
+        headers = {"Origin": self.origin, "Content-Type": "application/json"}
+        body = json.dumps({"problem":"3x=1","action":"check-answer","answer":"2/6"})
+        self.assertEqual(self.request("POST", "/api/tutor", body)[0], 403)
+        status, response, data = self.request("POST", "/api/tutor", body, headers)
+        self.assertEqual(status, 200)
+        self.assertEqual(response["Cache-Control"], "no-store")
+        self.assertTrue(json.loads(data)["correct"])
+        self.assertEqual(self.request("POST", "/api/tutor", '{"problem":"x^2=4","action":"derive"}', headers)[0], 400)
+
     def test_no_shared_result_state(self):
         first = self.solve("x = 41")
         second = self.solve("x = 7")
