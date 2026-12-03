@@ -3,18 +3,22 @@
  const file=document.getElementById("capture-file"), read=document.getElementById("capture-read"),
        status=document.getElementById("capture-status"), text=document.getElementById("capture-text"),
        confirm=document.getElementById("capture-confirm"), clear=document.getElementById("capture-clear");
- let generation=0, controller=null;
+ let generation=0, controller=null, staged=null;
  function discard(message, resetFile=true){
   generation++;if(controller)controller.abort();controller=null;
-  if(resetFile)file.value="";
+  if(resetFile){file.value="";staged=null;}
   text.value="";text.disabled=true;confirm.disabled=true;read.disabled=false;
   status.textContent=message;
  }
- file.addEventListener("change",()=>discard(file.files.length?"Image selected. Choose recognize locally.":"No image selected.",false));
+ file.addEventListener("change",()=>{staged=null;discard(file.files.length?"Image selected. Choose recognize locally.":"No image selected.",false);});
+ document.addEventListener("workspace-crop-ready",e=>{
+  const blob=e.detail;if(!(blob instanceof Blob)||blob.type!=="image/png"||blob.size<1||blob.size>2*1024*1024)return;
+  discard("Canvas region staged. Choose Recognize locally to process it.");staged=blob;read.focus();
+ });
  clear.addEventListener("click",()=>discard("Image and text discarded."));
  document.getElementById("clear").addEventListener("click",()=>discard("Image and text discarded."));
  read.addEventListener("click",async()=>{
-  const image=file.files[0];
+  const image=staged||file.files[0];
   if(!image||!["image/png","image/jpeg"].includes(image.type)||image.size<1||image.size>2*1024*1024){
    discard("Choose a PNG or JPEG of at most 2 MiB.",false);return;
   }
@@ -25,7 +29,7 @@
    const result=await response.json();
    if(current!==generation)return;
    if(!response.ok||typeof result.text!=="string"||result.text.length>512||!result.text.trim()||result.confirmation_required!==true||result.verification_status!=="unverified")throw Error("OCR unavailable");
-   file.value="";text.value=result.text;text.disabled=false;confirm.disabled=false;
+   file.value="";staged=null;text.value=result.text;text.disabled=false;confirm.disabled=false;
    status.textContent="Unverified recognition. Check every character before confirming.";text.focus();
   }catch(error){
    if(current===generation){status.textContent="Recognition unavailable. Check image format or install local OCR dependencies.";text.value="";text.disabled=true;confirm.disabled=true;}
