@@ -14,7 +14,7 @@ from remetheon.research import pnp_triple_parity as parity
 from remetheon.research import pnp_constraint_algebra as algebra
 from remetheon.research import pnp_compositional as components
 from remetheon.research import pnp_recursive_separators as recursive
-from mathos.research import pnp_reduction_portfolio as reduction
+from remetheon.research import pnp_reduction_portfolio as reduction
 
 DIRECT = semantic.ROUTES + ("triple_parity", "bijunctive", "affine",
                             "mixed", "components", "recursive")

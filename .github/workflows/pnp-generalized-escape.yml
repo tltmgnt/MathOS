@@ -2,6 +2,7 @@ name: PNP generalized semantic escape
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_reduction_portfolio.py'
       - 'remetheon/research/pnp_recursive_separators.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_generalized_escape.py'
@@ -9,6 +10,7 @@ on:
       - '.github/workflows/pnp-generalized-escape.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_reduction_portfolio.py'
       - 'remetheon/research/pnp_recursive_separators.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_generalized_escape.py'

@@ -2,12 +2,14 @@ name: PNP certified reduction arena
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_reduction_portfolio.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_reduction_arena.py'
       - 'formal/PnpReductionRules.lean'
       - '.github/workflows/pnp-reduction-arena.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_reduction_portfolio.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_reduction_arena.py'
       - 'formal/PnpReductionRules.lean'

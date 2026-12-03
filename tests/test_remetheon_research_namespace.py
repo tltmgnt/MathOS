@@ -329,6 +329,30 @@ class ResearchNamespaceTests(unittest.TestCase):
         for name in ("MODES", "propose", "verify"):
             self.assertIs(getattr(canonical, name), getattr(algebra, name))
 
+    def test_reduction_portfolio_canonical_identity(self):
+        canonical = importlib.import_module("remetheon.research.pnp_reduction_portfolio")
+        legacy = importlib.import_module("math" + "os.research.pnp_reduction_portfolio")
+        self.assertIs(legacy, canonical)
+        for name in ("PROFILES", "reduce_cnf", "verify_reduction"):
+            self.assertIs(getattr(legacy, name), getattr(canonical, name))
+        self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        self.assertIs(canonical.normalize, kernel.normalize)
+
+    def test_unified_portfolio_canonical_routes(self):
+        unified = importlib.import_module("remetheon.research.pnp_unified_portfolio")
+        for alias, name in (
+            ("semantic", "pnp_certificate_routes"),
+            ("parity", "pnp_triple_parity"),
+            ("algebra", "pnp_constraint_algebra"),
+            ("components", "pnp_compositional"),
+            ("recursive", "pnp_recursive_separators"),
+            ("reduction", "pnp_reduction_portfolio"),
+        ):
+            module = importlib.import_module("remetheon.research." + name)
+            self.assertIs(getattr(unified, alias), module)
+            self.assertEqual(module.__package__, "remetheon.research")
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
