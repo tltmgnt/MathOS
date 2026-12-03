@@ -17,7 +17,7 @@ from mathos.research.pnp_library_ablation import independent_replay, oracle
 from remetheon.research.pnp_proof_library import Index, reuse, reconstruct
 from remetheon.research.pnp_library_canonical import compact
 from remetheon.research.pnp_library_orbit_split import Registry, select
-from mathos.research.pnp_library_memo import memo_reuse
+from remetheon.research.pnp_library_memo import memo_reuse
 from mathos.research.pnp_implication_paths_frontier import controls as path_controls
 from mathos.research.pnp_composite_paths_frontier import controls as composite_controls
 from remetheon.research.pnp_evidence_benchmark import digest

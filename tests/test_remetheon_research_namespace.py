@@ -919,6 +919,33 @@ class ResearchNamespaceTests(unittest.TestCase):
             consumer = importlib.import_module("remetheon.research." + name)
             self.assertIs(consumer.refine_library, engine.refine_library)
 
+    def test_library_memo_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_library_memo")
+        frontier = importlib.import_module("remetheon.research.pnp_library_memo_frontier")
+        for name, canonical in (("pnp_library_memo", engine),
+                                ("pnp_library_memo_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        proof = importlib.import_module("remetheon.research.pnp_proof_library")
+        abstraction = importlib.import_module("remetheon.research.pnp_proof_abstraction")
+        admission = importlib.import_module("remetheon.research.pnp_library_admission")
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        orbit_frontier = importlib.import_module("remetheon.research.pnp_library_orbit_split_frontier")
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine._original_clauses, abstraction._original_clauses)
+        for name in ("variables", "mapped", "verify_certificate", "reconstruct"):
+            self.assertIs(getattr(engine, name), getattr(proof, name))
+        self.assertIs(frontier.Index, proof.Index)
+        self.assertIs(frontier.memo_reuse, engine.memo_reuse)
+        self.assertIs(orbit_frontier.memo_reuse, engine.memo_reuse)
+        self.assertIs(frontier.admit, admission.admit)
+        self.assertIs(frontier.digest, benchmark.digest)
+        self.assertEqual(engine.CACHE_CAP, 4096)
+        self.assertEqual(frontier.SEED, 17903)
+        self.assertEqual(frontier.ARMS, ("base_plain", "base_memo",
+                                         "expanded_plain", "expanded_memo"))
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
