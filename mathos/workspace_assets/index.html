@@ -8,6 +8,9 @@
 *{box-sizing:border-box}body{margin:0;background:#101827;color:#f2f5fa;font:16px/1.55 system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:24px}h1,h2{line-height:1.2}section{background:#1e293b;padding:20px;border-radius:12px;margin:16px 0}label{display:block;font-weight:600}textarea,button{font:inherit;padding:12px;border-radius:6px}textarea{width:100%;background:#0f172a;color:white;border:1px solid #94a3b8}button{background:#b8dcff;color:#10233b;border:0;margin:8px 8px 8px 0;cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #facc15;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#b8dcff}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding:12px}}
  fieldset{min-width:0;margin:12px 0;padding:10px;border:1px solid #64748b;border-radius:8px}.notation-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.notation-tools button{margin:0;padding:8px 12px;background:#dbeafe}.notation-preview{background:#0f172a;border:1px solid #64748b;padding:12px;border-radius:8px;overflow:auto;max-width:100%;min-height:64px}.notation-preview math{font-size:1.25em}.notation-note{font-size:.9rem;color:#cbd5e1;overflow-wrap:anywhere}.layout section{min-width:0}#history{overflow-wrap:anywhere}
 .scratch-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#fff;overflow:hidden;border-radius:4px}.scratch-wrap canvas{display:block;width:100%;height:100%;touch-action:none}.scratch-region{position:absolute;border:2px dashed #2563eb;background:#2563eb20;pointer-events:none}.scratch-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.scratch-tools button{margin:0}.scratch-tools button[aria-pressed="true"]{outline:2px solid #facc15}.scratch-coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scratch-coords input{width:100%;min-width:0}input[type=file]{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
+
+.skip-link{position:absolute;left:12px;top:8px;transform:translateY(-200%);background:#facc15;color:#172033;padding:12px;border-radius:6px;z-index:10}.skip-link:focus{transform:none}input,select{font:inherit;max-width:100%;min-width:0}input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #facc15;outline-offset:3px}button{min-height:44px;overflow-wrap:anywhere}legend{max-width:100%;overflow-wrap:anywhere}label{overflow-wrap:anywhere}textarea{resize:vertical}.privacy-summary{overflow-wrap:anywhere}.privacy-summary p{margin:8px 0}nav ul{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}nav a{display:inline-block;padding:8px 0}#solve-heading,#history-heading,#result-heading{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 <script src="/notation.js" defer></script>
 <script src="/workspace.js" defer></script>
@@ -19,11 +22,18 @@
 <script src="/practice.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#problem">Skip to equation editor</a>
 <main>
 <header><h1>REMETHEON AI learner workspace</h1><p>Edit mathematical notation and preview it locally. Verification supports integer-coefficient linear equations only.</p></header>
+<nav aria-label="Workspace sections"><ul><li><a href="#problem">Equation editor</a></li><li><a href="#tutor-panel">Tutor</a></li><li><a href="#proof-panel">Proof steps</a></li><li><a href="#practice-panel">Practice</a></li><li><a href="#capture-panel">Image recognition</a></li><li><a href="#voice-panel">Voice</a></li><li><a href="#scratch-panel">Scratchpad</a></li><li><a href="#result-heading">Result</a></li></ul></nav>
+<section class="privacy-summary" aria-labelledby="privacy-heading"><h2 id="privacy-heading">Privacy and accessibility</h2>
+<p>Typed mathematics, proof checking and practice use the local server. Images chosen for recognition are processed locally with optional OCR software. Browser speech recognition may send audio to its provider; leave it off for local-only use. The app does not save a learner account or persistent session.</p>
+<p>Clear workspace removes this page's equations, results, drawings, staged images, transcripts and practice progress, and cancels pending browser requests. Work already received by the server or a speech provider may finish; clearing is not secure deletion from the OS or provider.</p>
+<p>Use typed notation and numeric region coordinates instead of drawing or speech. All submission and confirmation buttons are keyboard accessible; full assistive-technology compatibility has not yet been independently assessed.</p>
+<button type="button" id="privacy-clear">Clear all workspace data</button><p id="privacy-status" role="status" aria-live="polite">Session data stays in this page until cleared or navigated away.</p></section>
 <div class="layout">
 <section aria-labelledby="solve-heading"><h2 id="solve-heading">Solve a problem</h2>
-<form id="solve-form"><label for="problem">Equation</label><textarea id="problem" aria-describedby="notation-help" rows="3" maxlength="512" required placeholder="2x + 5 = 13"></textarea>
+<form id="solve-form"><label for="problem">Equation</label><textarea id="problem" autocomplete="off" spellcheck="false" aria-describedby="notation-help" rows="3" maxlength="512" required placeholder="2x + 5 = 13"></textarea>
 <button type="submit" id="solve">Solve and verify</button><button type="button" id="clear">Clear workspace</button>
 <fieldset><legend>Insert mathematical notation</legend>
 <div class="notation-tools">
@@ -51,7 +61,7 @@
 </fieldset>
 <fieldset id="proof-panel"><legend>Step-level mathematical verification</legend>
 <p class="notation-note">Use the original equation above. Enter one declared operation and resulting equation per line. Supports rational affine expressions in x; nonlinear terms and variable denominators are outside scope. Use explicit parentheses for division and multiplication.</p>
-<label for="proof-steps">Your algebraic steps</label><textarea id="proof-steps" rows="5" maxlength="3000" placeholder="subtract 5: 2x = 8&#10;divide 2: x = 4"></textarea>
+<label for="proof-steps">Your algebraic steps</label><textarea id="proof-steps" autocomplete="off" spellcheck="false" rows="5" maxlength="3000" placeholder="subtract 5: 2x = 8&#10;divide 2: x = 4"></textarea>
 <p class="notation-note">Rules: simplify, swap, add NUMBER, subtract NUMBER, multiply NUMBER, divide NUMBER, classify: all or none. Nonzero multipliers and divisors only.</p>
 <button type="button" id="proof-check">Verify each step</button><p id="proof-status" role="status" aria-live="polite">Enter steps with a rule and resulting equation.</p>
 <div id="proof-output" aria-label="Per-step verification evidence"></div></fieldset>
@@ -68,7 +78,7 @@
 <label for="capture-file">Image file</label><input type="file" id="capture-file" accept="image/png,image/jpeg">
 <button type="button" id="capture-read">Recognize locally</button>
 <p id="capture-status" role="status" aria-live="polite">No image selected.</p>
-<label for="capture-text">Review and correct recognized text</label><textarea id="capture-text" rows="2" maxlength="512" disabled></textarea>
+<label for="capture-text">Review and correct recognized text</label><textarea id="capture-text" autocomplete="off" spellcheck="false" rows="2" maxlength="512" disabled></textarea>
 <button type="button" id="capture-confirm" disabled>Confirm and insert equation</button>
 <button type="button" id="capture-clear">Discard image and text</button>
 </fieldset>
@@ -76,7 +86,7 @@
 <p class="notation-note">Optional speech recognition is provided by your browser and may send audio to its own service. It is not guaranteed offline. Nothing is recorded by this application. Typed input remains available. Spoken results use only a browser voice marked local.</p>
 <label><input type="checkbox" id="voice-consent"> I consent to browser speech processing for this session.</label>
 <button type="button" id="voice-start" disabled>Start listening</button><button type="button" id="voice-stop" disabled>Stop listening</button>
-<label for="voice-text">Review spoken equation</label><textarea id="voice-text" rows="2" maxlength="512"></textarea>
+<label for="voice-text">Review spoken equation</label><textarea id="voice-text" autocomplete="off" spellcheck="false" rows="2" maxlength="512"></textarea>
 <button type="button" id="voice-insert" disabled>Confirm and insert spoken equation</button>
 <button type="button" id="voice-speak">Read answer aloud</button><button type="button" id="voice-silence">Stop readback</button>
 <p id="voice-status" role="status" aria-live="polite">Voice input is off.</p></fieldset>
@@ -93,7 +103,7 @@
 <button type="button" id="scratch-set-region">Set region</button><button type="button" id="scratch-ocr" disabled>Stage selected region for OCR</button>
 <p id="scratch-status" role="status" aria-live="polite">Ready. Draw with mouse, touch or pen.</p></fieldset>
 <p id="status" role="status" aria-live="polite">Ready.</p>
-<h2>Result</h2><pre id="result" aria-live="polite">No result yet.</pre></section>
+<h2 id="result-heading" tabindex="-1">Result</h2><pre id="result" aria-live="polite">No result yet.</pre></section>
 <section aria-labelledby="history-heading"><h2 id="history-heading">This page's history</h2><p>Only held in this page's memory; reload or clear to discard.</p><ol id="history"></ol></section>
 </div>
 <noscript>Enable JavaScript to submit equations in this local workspace.</noscript>
