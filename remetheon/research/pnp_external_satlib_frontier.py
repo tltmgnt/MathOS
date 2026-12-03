@@ -8,13 +8,13 @@ import sys
 import time
 
 from . import pnp_external_satlib as corpus
-from mathos.research import pnp_adaptive_decision as v16
+from remetheon.research import pnp_adaptive_decision as v16
 from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_affine_projected_portfolio as projected
 from remetheon.research import pnp_native_xor_portfolio as native
 from remetheon.research import pnp_incremental_xor_state as incremental
 from . import pnp_external_satlib_reference as refs
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train

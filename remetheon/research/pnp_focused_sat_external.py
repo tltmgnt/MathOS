@@ -8,7 +8,7 @@ import sys
 import time
 
 from remetheon.research import pnp_external_satlib as corpus
-from mathos.research import pnp_adaptive_decision as v16
+from remetheon.research import pnp_adaptive_decision as v16
 from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_affine_projected_portfolio as projected
 from remetheon.research import pnp_native_xor_portfolio as native
@@ -21,7 +21,7 @@ from . import pnp_focused_sat as focused
 from . import pnp_focused_sat_portfolio as candidate
 from . import pnp_domain_first_portfolio as baseline
 from .pnp_domain_first_external import manifest as old_manifest
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train

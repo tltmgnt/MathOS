@@ -3,7 +3,7 @@ import time
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, validate
 from remetheon.research.pnp_unified_portfolio import fingerprint
 from remetheon.research.pnp_evidence_benchmark import digest
-from mathos.research.pnp_adaptive_decision import solve as adaptive, verify_report
+from remetheon.research.pnp_adaptive_decision import solve as adaptive, verify_report
 from mathos.research.pnp_proof_library import Index, reuse, reconstruct, verify_certificate
 from remetheon.research.pnp_evidence_scheduler import _limits
 
@@ -142,7 +142,7 @@ def abstract_verified_tree(n, clauses, result, budget):
     parent blocker. Hence postorder blockers are RUP, ending with empty.
     No optimality, semantic minimality, or uniform complexity is claimed.
     """
-    from mathos.research.pnp_adaptive_decision import verify_search
+    from remetheon.research.pnp_adaptive_decision import verify_search
     f = validate(n, clauses)
     if result["decision"] != "unsat":
         raise ValueError("abstraction requires a checked contradiction")

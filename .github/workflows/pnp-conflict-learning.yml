@@ -2,6 +2,7 @@ name: PNP certified conflict learning
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_adaptive_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_conflict_*.py'
       - 'remetheon/research/pnp_hall_*.py'

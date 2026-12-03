@@ -10,7 +10,7 @@ from remetheon.research import pnp_conflict_learning as cdcl
 from remetheon.research import pnp_conflict_portfolio as candidate
 from remetheon.research import pnp_hall_portfolio as baseline
 from remetheon.research.pnp_hall_frontier import manifest as prior_manifest, reference as prior_reference
-from mathos.research.pnp_adaptive_frontier import certificate_bytes
+from remetheon.research.pnp_adaptive_frontier import certificate_bytes
 from remetheon.research.pnp_failure_synthesis import audit as audit_v13, fresh_cases
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train

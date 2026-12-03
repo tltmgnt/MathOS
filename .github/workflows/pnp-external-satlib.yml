@@ -2,6 +2,7 @@ name: PNP external SATLIB certificate audit
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_adaptive_*.py'
       - 'remetheon/research/pnp_external_satlib*.py'
       - 'remetheon/research/pnp_structural_kernel.py'
       - 'remetheon/research/pnp_affine_projected*.py'

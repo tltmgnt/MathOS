@@ -2,6 +2,7 @@ name: PNP indexed RUP external ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_adaptive_*.py'
       - 'remetheon/research/pnp_external_satlib*.py'
       - 'mathos/research/pnp_external_satlib*'
       - 'remetheon/research/pnp_structural_kernel.py'

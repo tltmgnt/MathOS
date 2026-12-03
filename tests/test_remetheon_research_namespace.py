@@ -400,6 +400,27 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(consumer.corpus, engine)
             self.assertIs(consumer.refs, reference)
 
+    def test_adaptive_decision_canonical_identity(self):
+        engine = importlib.import_module("remetheon.research.pnp_adaptive_decision")
+        frontier = importlib.import_module("remetheon.research.pnp_adaptive_frontier")
+        for name, canonical in (("pnp_adaptive_decision", engine),
+                                ("pnp_adaptive_frontier", frontier)):
+            self.assertIs(importlib.import_module("math" + "os.research." + name), canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        scheduler = importlib.import_module("remetheon.research.pnp_evidence_scheduler")
+        self.assertIs(engine.Budget, kernel.Budget)
+        self.assertIs(engine.Exhausted, kernel.Exhausted)
+        self.assertIs(engine.execute, scheduler.execute)
+        self.assertIs(engine.replay, scheduler.replay)
+        self.assertIs(frontier.solve, engine.solve)
+        self.assertIs(frontier.verify_report, engine.verify_report)
+        self.assertEqual(engine.SCHEMA, "mathos-pnp-adaptive-decision/1")
+        self.assertEqual(frontier.SCHEMA, "mathos-pnp-adaptive-frontier/1")
+        satlib = importlib.import_module("remetheon.research.pnp_external_satlib_frontier")
+        self.assertIs(satlib.v16, engine)
+        self.assertIs(satlib.certificate_bytes, frontier.certificate_bytes)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")

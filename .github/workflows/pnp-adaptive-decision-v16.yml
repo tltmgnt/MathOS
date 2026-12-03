@@ -2,6 +2,7 @@ name: PNP adaptive decision v16
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_adaptive_*.py'
       - 'mathos/research/pnp_*.py'
       - 'tests/test_pnp_adaptive_decision.py'
       - 'formal/PnpAdaptiveDecision.lean'
@@ -22,14 +23,16 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m unittest discover -s tests -p 'test_pnp_adaptive_decision.py' -v
+          python -m remetheon.research.pnp_adaptive_frontier --help > /dev/null
+          python -m mathos.research.pnp_adaptive_frontier --help > /dev/null
           mkdir -p artifacts/pnp-adaptive
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-adaptive/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-adaptive/source.json --checkpoint artifacts/pnp-adaptive/scheduler.json > /dev/null
           python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-adaptive/source.json --scheduler artifacts/pnp-adaptive/scheduler.json --checkpoint artifacts/pnp-adaptive/failures.json > /dev/null
-          python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/pnp-adaptive/source.json --scheduler artifacts/pnp-adaptive/scheduler.json --failures artifacts/pnp-adaptive/failures.json --checkpoint artifacts/pnp-adaptive/report.json | tee artifacts/pnp-adaptive/summary.json
+          python -m remetheon.research.pnp_adaptive_frontier --benchmark artifacts/pnp-adaptive/source.json --scheduler artifacts/pnp-adaptive/scheduler.json --failures artifacts/pnp-adaptive/failures.json --checkpoint artifacts/pnp-adaptive/report.json | tee artifacts/pnp-adaptive/summary.json
         shell: bash
       - run: |
-          python -m mathos.research.pnp_adaptive_frontier --benchmark artifacts/pnp-adaptive/source.json --scheduler artifacts/pnp-adaptive/scheduler.json --failures artifacts/pnp-adaptive/failures.json --audit artifacts/pnp-adaptive/report.json --gate
+          python -m remetheon.research.pnp_adaptive_frontier --benchmark artifacts/pnp-adaptive/source.json --scheduler artifacts/pnp-adaptive/scheduler.json --failures artifacts/pnp-adaptive/failures.json --audit artifacts/pnp-adaptive/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
