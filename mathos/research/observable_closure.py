@@ -8,8 +8,8 @@ import json
 from fractions import Fraction
 
 from mathos.memory.theorem_memory import _digest, _json
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import polynomial_conservation as c
 from mathos.research import invariant_transport as t
 from mathos.research import polynomial_bridge_discovery as b

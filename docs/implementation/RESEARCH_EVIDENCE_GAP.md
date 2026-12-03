@@ -30,7 +30,7 @@ A minimal incomplete example (all roles except source are pending):
 }
 ```
 
-Each recorded role requires an existing regular file under the package directory and its exact file SHA-256; symlinks, absolute paths, parent traversal, duplicates, altered data, missing predecessors and missing steps fail closed. The version-1 contract permits only these five fields at the manifest root and five fields per record. Artifact bytes are capped at 32 MiB and the manifest at 1 MiB. It is intentionally a **single linear evidence chain**; branching and logical alternatives remain modeled separately by `mathos.proof_analysis.gap_analysis`.
+Each recorded role requires an existing regular file under the package directory and its exact file SHA-256; symlinks, absolute paths, parent traversal, duplicates, altered data, missing predecessors and missing steps fail closed. The version-1 contract permits only these five fields at the manifest root and five fields per record. Artifact bytes are capped at 32 MiB and the manifest at 1 MiB. It is intentionally a **single linear evidence chain**; branching and logical alternatives remain modeled separately by `remetheon.proof_analysis.gap_analysis`.
 
 ## Run
 
@@ -49,7 +49,7 @@ All responses explicitly set `mathematical_truth_verified=false`, `external_vali
 
 ## Relationship to MathOS
 
-- **Proof routes:** `mathos.proof_analysis.gap_analysis` computes author-modelled minimal completion sets, not mathematical necessity. This evidence gate checks materialized lineage, not dependency theorem truth.
+- **Proof routes:** `remetheon.proof_analysis.gap_analysis` computes author-modelled minimal completion sets, not mathematical necessity. This evidence gate checks materialized lineage, not dependency theorem truth.
 - **Expert studies:** `mathos.validation` audits richer external-study manifest packages, which require preregistration, observations and human independence checks. This evidence gate **does not** replace those gates.
 - **First Proof public replay:** its run and grade artifacts may be referenced by suitable evidence records, but a user-supplied grade is not authenticated refereeing, private held-out evaluation, or formal proof.
 - **Curriculum:** learner exercises and Academy checkers remain software/educational evidence, not externally demonstrated effectiveness.

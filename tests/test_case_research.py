@@ -11,8 +11,8 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _json, _append
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
-from mathos.proof_analysis.research_cost import observe_discovery_cost
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.research_cost import observe_discovery_cost
 from scripts.contextual_strategy_benchmark import eq,rule,TRUE
 from scripts.contextual_strategy_evaluation import binary
 

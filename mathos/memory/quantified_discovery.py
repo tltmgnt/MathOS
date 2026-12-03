@@ -6,7 +6,7 @@ No specialization, induction, arbitrary tactics or type inference. Lean
 checks the complete lambda against the original quantified proposition.
 """
 from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _contract
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def quantified_term(graph, *, profile=INIT_PROFILE, limits=None, extended=False, extra_arrows=()):

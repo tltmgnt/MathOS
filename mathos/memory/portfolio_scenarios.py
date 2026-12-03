@@ -3,7 +3,7 @@ from itertools import combinations
 
 from mathos.memory.theorem_memory import _id
 from mathos.memory.portfolio_selection import select_portfolio
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def derive_scenarios(supports, *, max_records=12, max_order=2,

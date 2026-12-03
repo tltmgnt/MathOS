@@ -1,7 +1,7 @@
 from dataclasses import replace
 from fractions import Fraction
 import unittest
-from mathos.proof_analysis.adversarial_analysis import (ATTACKS, ZERO, add, mul, gaussian_derivative,
+from remetheon.proof_analysis.adversarial_analysis import (ATTACKS, ZERO, add, mul, gaussian_derivative,
     gaussian_field, ns_attack, rh_attack, sat_polynomial, sat_attack, rank,
     bsd_attack, hodge_attack, a5_certificate, poincare_attack, ym_attack,
     route_statuses, complex_mul)

@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 from mathos.research import interface_gaps as gaps
-from mathos.proof_analysis.tga_level6 import digest
+from remetheon.proof_analysis.tga_level6 import digest
 
 TRU_COMMIT = "65d04ec12495374a79572614496fec4020a3a27e"
 TRU_BLOB = "be0eb13336571fc8cca02f1e1762e3dc0447034b"

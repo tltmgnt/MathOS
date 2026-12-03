@@ -8,7 +8,7 @@ from mathos.memory.contextual_composition import prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.universal_ir import obligation, render
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import eq, rule, TRUE
 from scripts.contextual_strategy_evaluation import binary
 

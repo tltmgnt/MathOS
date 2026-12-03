@@ -10,8 +10,8 @@ import json
 from math import lcm
 
 from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.operator_algebra import _decode, _key
 from mathos.research.operator_ideal import _basis
 from mathos.research.operator_refinement import quotient_graph

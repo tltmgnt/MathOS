@@ -9,7 +9,7 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _id
 from mathos.memory.theorem_schema import _BIND, _REFS, _match, alpha_equal
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def _positive_int(value, label):

@@ -4,7 +4,7 @@ on:
     paths:
       - 'mathos/research/**'
       - 'mathos/memory/**'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_integrated_dynamics_audit.py'
       - 'tests/test_dynamics_polynomial_oracle.py'
       - 'tests/test_native_dynamics_arithmetic.py'

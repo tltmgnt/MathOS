@@ -8,7 +8,7 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.contextual_schema import _joint_bindings, prove_with_schemas, specialize_contextual
 from mathos.memory.theorem_memory import INIT_PROFILE, TheoremMemory
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def graph(*nodes):

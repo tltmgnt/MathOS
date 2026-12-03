@@ -10,7 +10,7 @@ from mathos.memory.contextual_composition import _forward_term, prove_with_recor
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import subgraph
 from mathos.memory.theorem_memory import _append, _contract
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def _join(hypotheses, index, left, right, branch_left, branch_right, goal, profile, budget,

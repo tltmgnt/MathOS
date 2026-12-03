@@ -8,7 +8,7 @@ import json
 from itertools import islice
 from fractions import Fraction
 
-from mathos.proof_analysis.research_cost import observe_discovery_cost
+from remetheon.proof_analysis.research_cost import observe_discovery_cost
 
 from mathos.memory.context_gap_analysis import context_gaps
 from mathos.memory.contextual_composition import _forward_term, prove_with_records
@@ -16,7 +16,7 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.contextual_minimization import minimize_records
 from mathos.memory.proof_discovery import ProofDiscovery, subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _digest, _id, _json
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError, ordered, sorted_sets
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError, ordered, sorted_sets
 
 
 def aggregate_completion_families(families, *, limits=None):

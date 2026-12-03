@@ -10,8 +10,8 @@ import json
 import re
 
 from mathos.memory.theorem_memory import _digest, _json, _contract, MATHLIB_PROFILE, ReplayFailure
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 _Q=re.compile(r"-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?\Z")
 

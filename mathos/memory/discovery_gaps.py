@@ -7,9 +7,9 @@ import json
 
 from mathos.memory.proof_discovery import logical_routes, subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _contract, _digest, _id
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.recursive_gaps import analyze_recursive
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError, minimal_blockers
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.recursive_gaps import analyze_recursive
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError, minimal_blockers
 
 
 def snapshot(plan, *, limits=None, max_replays=1000):

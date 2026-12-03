@@ -151,8 +151,8 @@ class AlgebraicDiscoveryTests(unittest.TestCase):
         self.assertEqual(signed["status"],"unsupported_signed_coefficients")
         self.assertEqual(signed["scale"],2)
         self.assertEqual(signed["coefficients"],[[1,"-1"],[2,"1"]])
-        from mathos.proof_analysis.research_cost import limit_discovery_cost
-        from mathos.proof_analysis.tga_engine import ResourceLimitError
+        from remetheon.proof_analysis.research_cost import limit_discovery_cost
+        from remetheon.proof_analysis.tga_engine import ResourceLimitError
         with limit_discovery_cost(work_cap=1,check_cap=0):
             with self.assertRaises(ResourceLimitError):
                 synthesize_summation(odd,4)

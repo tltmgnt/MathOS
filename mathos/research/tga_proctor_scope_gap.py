@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from mathos.research import tga_agent as a
 from mathos.research import tga_proctor as p
 from mathos.research import tga_proctor_unified as u
-from mathos.proof_analysis.gap_analysis import Claim, analyze
+from remetheon.proof_analysis.gap_analysis import Claim, analyze
 
 GAPS={
  "G01":"Formal target registry",

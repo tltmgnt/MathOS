@@ -13,7 +13,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from mathos.proof_analysis.gap_analysis import Claim, analyze
+from remetheon.proof_analysis.gap_analysis import Claim, analyze
 from mathos.research.clay_alignment import TARGETS_PATH, audit_clay_alignment
 from mathos.research.hypothesis_pipeline import HYPOTHESES, OBLIGATIONS, ROOT
 

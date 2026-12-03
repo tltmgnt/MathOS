@@ -9,7 +9,7 @@ from mathos.memory.quantified_discovery import prove_quantified, quantified_term
 from mathos.memory.theorem_memory import TheoremMemory, _contract, INIT_PROFILE
 from mathos.memory.theorem_schema import generalize_pair, match_schema
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits
+from remetheon.proof_analysis.tga_engine import Limits
 
 
 def graph(*nodes):

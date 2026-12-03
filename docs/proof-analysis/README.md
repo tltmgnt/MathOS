@@ -8,7 +8,7 @@ proof-planning and software-checking tool, not mathematical certification.
 Python 3.10+; the module uses only the standard library and no API or network.
 
 ```sh
-python -m mathos.proof_analysis --run-tests --output-dir artifacts/proof-analysis
+python -m remetheon.proof_analysis --run-tests --output-dir artifacts/proof-analysis
 python -m unittest discover -s tests -p 'test_proof_*.py' -v
 ```
 
@@ -21,10 +21,10 @@ working directory is not changed. Generated local artifacts are ignored by git.
 
 | Component | Location | Scope |
 |---|---|---|
-| Claim graph and completion sets | `mathos/proof_analysis/gap_analysis.py` | Inclusion-minimal sets relative to authored AND/OR routes |
-| Exhaustive checker | `mathos/proof_analysis/certification_audit.py` | All Boolean assignments, capped at 16 open leaves |
-| Seven adversarial witnesses | `mathos/proof_analysis/adversarial_analysis.py` | Fixed exact examples, not autonomous discovery |
-| Repository runner and result contract | `mathos/proof_analysis/runner.py` | Outputs, source/report hashes and explicit verification states |
+| Claim graph and completion sets | `remetheon/proof_analysis/gap_analysis.py` | Inclusion-minimal sets relative to authored AND/OR routes |
+| Exhaustive checker | `remetheon/proof_analysis/certification_audit.py` | All Boolean assignments, capped at 16 open leaves |
+| Seven adversarial witnesses | `remetheon/proof_analysis/adversarial_analysis.py` | Fixed exact examples, not autonomous discovery |
+| Repository runner and result contract | `remetheon/proof_analysis/runner.py` | Outputs, source/report hashes and explicit verification states |
 | Tests | `tests/test_proof_*.py` | Original 42 checks plus four integration checks |
 | CI | `.github/workflows/proof-analysis-tests.yml` | Python 3.10, 3.11 and 3.12; evidence uploaded as artifacts |
 

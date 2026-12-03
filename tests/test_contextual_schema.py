@@ -6,7 +6,7 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.contextual_schema import specialize_contextual, prove_with_schemas
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits
+from remetheon.proof_analysis.tga_engine import Limits
 
 
 def graph(*nodes):

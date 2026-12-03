@@ -43,9 +43,9 @@ These are proposed roles, not a claim that these agents currently exist or have 
 
 ### Implemented proof analysis prototype
 
-`mathos.proof_analysis` implements finite AND/OR dependency calculations,
+`remetheon.proof_analysis` implements finite AND/OR dependency calculations,
 a separate exhaustive Boolean checker, and seven fixed exact adversarial
-witnesses. Run `python -m mathos.proof_analysis --run-tests` from the repository
+witnesses. Run `python -m remetheon.proof_analysis --run-tests` from the repository
 root. Its `result_contracts.json` records scoped claims, assumptions, evidence,
 limitations and required human review using the root result contract.
 

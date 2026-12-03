@@ -9,8 +9,8 @@ import json
 
 from mathos.memory.quantified_discovery import prove_quantified
 from mathos.memory.theorem_memory import INIT_PROFILE, _contract, _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def _seeds(graph):

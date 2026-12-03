@@ -8,8 +8,8 @@ from fractions import Fraction
 import json
 
 from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest, _json
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import polynomial_conservation as conservation
 from mathos.research.operator_algebra import _encode, _decode
 from mathos.research.rational_operator_trace import _RationalGraph

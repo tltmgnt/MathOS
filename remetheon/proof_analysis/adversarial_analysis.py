@@ -303,7 +303,7 @@ def main(output_dir="."):
                   '**Result:** '+f.reasoning, '', '**Limit:** '+f.limitation, '',
                   '**Next obligation:** '+f.next_obligation]
     lines += ['', '## Reproduce', '', 'Python 3.10+ and standard library only.', '',
-              '```sh', 'python -m unittest discover -s tests -p "test_proof_*.py" -v', 'python -m mathos.proof_analysis --output-dir artifacts/proof-analysis',
+              '```sh', 'python -m unittest discover -s tests -p "test_proof_*.py" -v', 'python -m remetheon.proof_analysis --output-dir artifacts/proof-analysis',
                '```', '',
               'This is a fixed suite of exact witnesses and authored arguments, not a general counterexample search engine. Passing tests establish program behavior; formal proof checking and external mathematical review remain outstanding.']
     (output_dir / 'adversarial_results.md').write_text('\n'.join(lines)+'\n')

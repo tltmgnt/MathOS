@@ -2,7 +2,7 @@
 
 Edges describe user-authored sufficient proof routes. Computed sets are minimal
 unresolved obligations RELATIVE TO THIS MODEL, not mathematical necessity.
-Run: python -m mathos.proof_analysis --output-dir artifacts/proof-analysis; python -m unittest discover -s tests -p "test_proof_*.py" -v
+Run: python -m remetheon.proof_analysis --output-dir artifacts/proof-analysis; python -m unittest discover -s tests -p "test_proof_*.py" -v
 """
 from dataclasses import dataclass
 from itertools import product
@@ -153,7 +153,7 @@ def main(output_dir="."):
     lines += ['', 'Poincare is externally established; only our independent reconstruction is blocked.', '',
               '## SAT route rejection', '', payload['sat_counterexample']['proof'],
               'Exact monomial count: 3**m. This rejects explicit expansion as a generally polynomial-size step; it does not resolve P versus NP.', '',
-              '## Reproduce', '', '`python -m unittest discover -s tests -p "test_proof_*.py" -v`', '', '`python -m mathos.proof_analysis --output-dir artifacts/proof-analysis`', '',
+              '## Reproduce', '', '`python -m unittest discover -s tests -p "test_proof_*.py" -v`', '', '`python -m remetheon.proof_analysis --output-dir artifacts/proof-analysis`', '',
               'No numerical confidence, independent-verification Boolean, or graph status is treated as mathematical proof.']
     (output_dir / 'results.md').write_text('\n'.join(lines) + '\n')
     for name, r in results.items():

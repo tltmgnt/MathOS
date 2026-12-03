@@ -8,8 +8,8 @@ import json
 from mathos.memory.theorem_memory import (
     ReplayFailure, _contract, _dependencies, _digest, _id,
 )
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 
 _ERRORS=(ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError)

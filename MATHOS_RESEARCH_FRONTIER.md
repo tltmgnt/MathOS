@@ -73,7 +73,7 @@ Failed routes/witnesses retained:
 - A route needing a and b, plus a-only alternative, requires only {a}.
 - Malformed disconnected dependencies and work exhaustion fail closed.
 
-API: mathos.proof_analysis.recursive_gaps.analyze_recursive, using existing
+API: remetheon.proof_analysis.recursive_gaps.analyze_recursive, using existing
 Claim, Budget and Limits. Existing DAG reports remain unchanged. Result
 NO_GROUNDED_ROUTE differs from ROUTE_CLOSED; neither certifies mathematics.
 Use existing tga_engine.minimal_blockers on the returned completion family:

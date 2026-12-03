@@ -2,7 +2,7 @@
 from itertools import combinations
 
 from mathos.memory.theorem_memory import _id
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def select_portfolio(supports, scenarios, k, *, strategy="exact", limits=None):

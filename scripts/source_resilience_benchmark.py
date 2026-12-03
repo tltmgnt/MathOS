@@ -20,7 +20,7 @@ from mathos.memory.contextual_composition import prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, ReplayFailure, _digest
-from mathos.proof_analysis.tga_engine import Budget, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, ResourceLimitError
 from scripts.contextual_strategy_benchmark import Meter, TRUE, eq
 from scripts.contextual_strategy_source_evaluation import CASES, PROSPECTIVE_CASES, CROSS_DOMAIN_CASES, UPSTREAM, provenance, source_fixture
 from scripts.contextual_strategy_evaluation import binary

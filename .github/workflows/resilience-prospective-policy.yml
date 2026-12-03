@@ -10,7 +10,7 @@ on:
       - 'scripts/contextual_strategy_source_evaluation.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/theorem_memory.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - '.github/workflows/resilience-prospective-policy.yml'
   workflow_dispatch:
 permissions:

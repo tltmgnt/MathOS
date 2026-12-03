@@ -7,7 +7,7 @@ No assumed proposition is admitted as a fact.
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import subgraph
 from mathos.memory.theorem_memory import ReplayFailure, _append, _contract, _id
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def _forward_model(context, budget, extra_graphs=()):

@@ -6,7 +6,7 @@ from unittest.mock import patch
 from mathos.memory.context_gap_analysis import context_gaps
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def graph(*nodes):

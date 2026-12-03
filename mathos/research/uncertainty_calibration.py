@@ -11,8 +11,8 @@ import json
 from mathos.memory.theorem_memory import _digest, _json, _contract, INIT_PROFILE, ReplayFailure
 from mathos.research import nat_conjectures as nat
 from mathos.research.symbolic_polynomials import certify, verify
-from mathos.proof_analysis.research_cost import limit_discovery_cost, charge_work
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import limit_discovery_cost, charge_work
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 SCALE=10000
 BIN_COUNT=10

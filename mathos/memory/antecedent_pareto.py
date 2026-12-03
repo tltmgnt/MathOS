@@ -3,7 +3,7 @@
 These are planning metrics, not proof evidence or measured replay cost.
 """
 from mathos.memory.theorem_memory import _id
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def antecedent_layers(proposals, *, limits=None):

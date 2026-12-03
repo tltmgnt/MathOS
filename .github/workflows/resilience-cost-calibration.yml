@@ -9,7 +9,7 @@ on:
       - 'scripts/resilience_policy_regret.py'
       - 'mathos/memory/case_research.py'
       - 'mathos/memory/theorem_memory.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - '.github/workflows/resilience-cost-calibration.yml'
   workflow_dispatch:
 permissions:

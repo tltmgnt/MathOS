@@ -9,10 +9,10 @@ import json
 
 from mathos.memory.theorem_memory import INIT_PROFILE, MATHLIB_PROFILE, _digest, _json
 from mathos.memory.parallel_research import _positive
-from mathos.proof_analysis.research_cost import (
+from remetheon.proof_analysis.research_cost import (
     limit_discovery_cost, charge_work, charge_check,
 )
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.unified_research import UnifiedResearch
 from mathos.research.domain_router import catalog
 

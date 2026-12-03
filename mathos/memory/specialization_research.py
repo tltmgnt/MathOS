@@ -9,8 +9,8 @@ from math import isqrt
 
 from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _append, _contract, _digest
 from mathos.memory.theorem_schema import alpha_equal
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 _REFS = ("left", "right", "arg", "fn", "domain", "body")
 _BIND = {"forall", "exists", "lambda"}

@@ -4,7 +4,7 @@ on:
     paths:
       - 'mathos/research/**'
       - 'mathos/memory/**'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_bounded_dynamics_evaluation.py'
       - 'tests/test_failure_directed_dynamics.py'
       - '.github/workflows/bounded-dynamics-evaluation.yml'

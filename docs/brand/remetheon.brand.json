@@ -68,7 +68,8 @@
     "migrated_subpackages": [
       "remetheon.verify",
       "remetheon.millennium_omega",
-      "remetheonx"
+      "remetheonx",
+      "remetheon.proof_analysis"
     ]
   }
 }

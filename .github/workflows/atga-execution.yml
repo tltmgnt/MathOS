@@ -27,7 +27,7 @@ on:
       - 'tests/test_atga_cycle.py'
       - 'mathos/research/atga_repair.py'
       - 'mathos/research/interface_gaps.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_atga_execute.py'
       - '.github/workflows/atga-execution.yml'
   push:

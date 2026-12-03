@@ -11,7 +11,7 @@ from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import eq, rule
 from scripts.contextual_strategy_evaluation import binary
 

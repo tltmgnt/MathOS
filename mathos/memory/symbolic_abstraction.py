@@ -5,7 +5,7 @@ judgments. Only independent exact proof and replay may establish a result.
 """
 from mathos.memory.theorem_memory import INIT_PROFILE, _append, _contract
 from mathos.memory.theorem_schema import generalize_pair
-from mathos.proof_analysis.research_cost import charge_work
+from remetheon.proof_analysis.research_cost import charge_work
 
 # Only monomorphic, explicitly applied operations in the trusted IR catalog.
 OPERATIONS = {

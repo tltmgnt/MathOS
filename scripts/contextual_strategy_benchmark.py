@@ -21,7 +21,7 @@ from mathos.memory.contextual_support import prove_guided
 from mathos.memory.proof_discovery import _arrow
 from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, TheoremMemory, _append, _id
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 ARMS = ("full_pool", "guided", "full_then_minimize")

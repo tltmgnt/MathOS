@@ -9,8 +9,8 @@ import json
 import re
 
 from mathos.memory.theorem_memory import _contract, _digest, _json, ReplayFailure
-from mathos.proof_analysis.research_cost import limit_discovery_cost, charge_work, charge_check
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import limit_discovery_cost, charge_work, charge_check
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import domain_router
 
 _HEX = re.compile(r"[0-9a-f]{64}")

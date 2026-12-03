@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from mathos.memory.theorem_memory import _digest, _json
-from mathos.proof_analysis.research_cost import limit_discovery_cost
+from remetheon.proof_analysis.research_cost import limit_discovery_cost
 from mathos.research import continuous_invariants as c
 from mathos.research import differential_relations as r
 from mathos.research.dynamics_polynomial_oracle import _poly, oracle

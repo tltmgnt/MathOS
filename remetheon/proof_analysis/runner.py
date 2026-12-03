@@ -13,7 +13,7 @@ def result_contracts(findings):
     return [{
         'claim': f.tested_claim,
         'evidence': [{'description': f.reasoning,
-                      'source': 'mathos/proof_analysis/adversarial_analysis.py'}],
+                      'source': 'remetheon/proof_analysis/adversarial_analysis.py'}],
         'assumptions': [f.evidence_kind, 'The tested shortcut has exactly the stated scope; transfer to a Millennium Problem is not assumed.'],
         'method': 'Exact fixed witness and authored argument: ' + f.outcome,
         'uncertainty': 'No novelty assessment, formal proof replay, or independent external mathematical review.',

@@ -8,8 +8,8 @@ from dataclasses import asdict
 from mathos.memory.case_research import proof_portfolio, expand_proof_portfolio_multistep
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import ReplayFailure, _digest
-from mathos.proof_analysis.research_cost import limit_discovery_cost
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.research_cost import limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def _snapshot(context, options):

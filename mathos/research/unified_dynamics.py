@@ -6,8 +6,8 @@ dispatches a caller-supplied roster; it does not invent systems or goals.
 import json
 
 from mathos.memory.theorem_memory import _digest, _json
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import polynomial_conservation as d
 from mathos.research import continuous_invariants as c
 from mathos.research import invariant_transport as t

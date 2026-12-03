@@ -6,7 +6,7 @@ parameters, not observed failure probabilities or measured kernel time.
 from itertools import combinations
 
 from mathos.memory.theorem_memory import _id
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def pareto_portfolios(supports, scenarios, k, *, record_costs=None, limits=None):

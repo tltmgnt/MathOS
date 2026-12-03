@@ -5,8 +5,8 @@ checks. This is a proposal/filter, not Lean elaboration or proof.
 No implicit coercions, dependent domains, typeclasses or universe solver.
 """
 from mathos.memory.theorem_memory import INIT_PROFILE, MATHLIB_PROFILE, _contract, _digest, ReplayFailure
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 _BASE={"Nat","Int","Bool","Unit"}
 _MATH={"Rat","Real","Complex"}

@@ -2,7 +2,7 @@ name: Recursive TGA grounded planning
 on:
   pull_request:
     paths:
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_contextual_discovery.py'
       - 'tests/test_contextual_composition.py'
@@ -35,7 +35,7 @@ on:
       - 'scripts/resilience_prospective_policy.py'
       - 'scripts/resilience_cross_domain.py'
       - 'scripts/validate_resilience_calibration.py'
-      - 'mathos/proof_analysis/research_cost.py'
+      - 'remetheon/proof_analysis/research_cost.py'
       - 'mathos/memory/antecedent_pareto.py'
       - 'mathos/memory/governed_research.py'
       - 'mathos/memory/research_session_log.py'
@@ -89,7 +89,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_recursive_gaps.py'
       - 'tests/test_contextual_discovery.py'
       - 'tests/test_contextual_composition.py'
@@ -122,7 +122,7 @@ on:
       - 'scripts/resilience_prospective_policy.py'
       - 'scripts/resilience_cross_domain.py'
       - 'scripts/validate_resilience_calibration.py'
-      - 'mathos/proof_analysis/research_cost.py'
+      - 'remetheon/proof_analysis/research_cost.py'
       - 'mathos/memory/antecedent_pareto.py'
       - 'mathos/memory/governed_research.py'
       - 'mathos/memory/research_session_log.py'

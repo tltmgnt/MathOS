@@ -11,7 +11,7 @@ from mathos.memory.proof_discovery import _arrow
 from mathos.memory.schema_research import SchemaResearch
 from mathos.memory.theorem_memory import TheoremMemory, _append
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits
+from remetheon.proof_analysis.tga_engine import Limits
 
 
 def graph(*nodes):

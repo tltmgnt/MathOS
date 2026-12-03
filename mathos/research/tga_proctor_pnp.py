@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import re
 from mathos.research.tga_agent import ROOT
-from mathos.proof_analysis.gap_analysis import Claim,analyze
+from remetheon.proof_analysis.gap_analysis import Claim,analyze
 from scripts.millennium_docx import make_docx,verify
 
 FORMAL=ROOT/"formal/ProctorPNPProjection.lean"

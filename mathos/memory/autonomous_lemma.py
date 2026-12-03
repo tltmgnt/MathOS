@@ -12,8 +12,8 @@ from mathos.memory.proof_discovery import subgraph
 from mathos.memory.scoped_discovery import ScopedProofResearch
 from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _contract, _digest
 from mathos.memory.theorem_schema import generalize_pair, match_schema
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 _NAT = {"nodes": [{"op": "const", "name": "Nat"}], "root": 0}
 

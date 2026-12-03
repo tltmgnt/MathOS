@@ -9,8 +9,8 @@ import json
 
 from mathos.memory.scoped_discovery import _expand, _emit, _fresh, _REFS, _BIND
 from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _append, _contract, _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 _EXPORTABLE = {"term", "apply", "specialize", "construct", "congruence",
                "transitivity", "scoped_apply"}

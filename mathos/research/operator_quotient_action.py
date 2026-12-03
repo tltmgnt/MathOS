@@ -10,8 +10,8 @@ This is not yet a verified Lean representation of the full quotient ring.
 from fractions import Fraction
 
 from mathos.memory.theorem_memory import _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research.operator_algebra import _read, _decode
 from mathos.research.operator_ideal import _action, _monomials
 from mathos.research.operator_ideal_hypotheses import (

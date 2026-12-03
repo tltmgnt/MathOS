@@ -77,3 +77,7 @@ a claim of complete branding removal. Validation of this commit is
 required; HOLD.
 
 The bounded finite XOR engine and its workflows/test were also relocated to `remetheonx`. Both registry JSON blobs are unchanged; the proposal workflow retains its existing main-only, human-review boundary. Historical daily research logs retain original names and commands for provenance. Active consumers and reference documentation were updated; rerun the finite-prover and memory regression workflows before accepting this migration.
+
+### Proof-analysis dependency migration
+
+All eleven proof-analysis Python files have moved into `remetheon/proof_analysis` without retaining the old package directory. The previous migration inventory identified 149 external consumer files, including 28 memory modules, 49 research modules, 16 workflows, 35 tests, five scripts and 16 documentation/register files. Their package import paths and source references have been migrated together. The inventory was generated for an earlier subject; fresh whole-tree reference scanning and runtime validation remain required. The proof-analysis schema identifiers and mathematical logic remain unchanged; new source path references may change derived report digests. Retained evidence is not re-signed or promoted. The mathematical memory and broader research package directories themselves are not yet relocated.

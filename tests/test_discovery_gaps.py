@@ -5,7 +5,7 @@ from unittest.mock import patch
 from mathos.memory.proof_discovery import ProofDiscovery
 from mathos.memory.theorem_memory import TheoremMemory, _digest, _json
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def graph(*nodes):

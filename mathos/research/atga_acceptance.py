@@ -12,8 +12,8 @@ from pathlib import Path
 import re
 import subprocess
 
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.tga_level6 import report, replay
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.tga_level6 import report, replay
 from mathos.research import atga_repair as planner
 from mathos.research import atga_execute as ex
 from mathos.research import interface_gaps as gaps

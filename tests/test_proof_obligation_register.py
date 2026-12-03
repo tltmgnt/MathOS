@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from mathos.proof_analysis.gap_analysis import models
+from remetheon.proof_analysis.gap_analysis import models
 
 REGISTER = Path(__file__).resolve().parents[1] / "docs/proof-analysis/OBLIGATIONS.v1.json"
 

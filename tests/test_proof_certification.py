@@ -1,6 +1,6 @@
 import unittest
-from mathos.proof_analysis.gap_analysis import Claim, analyze
-from mathos.proof_analysis.certification_audit import exhaustive_check, regression, graph_hash
+from remetheon.proof_analysis.gap_analysis import Claim, analyze
+from remetheon.proof_analysis.certification_audit import exhaustive_check, regression, graph_hash
 
 
 class CertificateTests(unittest.TestCase):

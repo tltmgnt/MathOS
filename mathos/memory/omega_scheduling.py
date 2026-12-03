@@ -5,7 +5,7 @@ Fairness is conditional on continuing progress and stable eligibility.
 """
 from collections import Counter, deque
 
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 
 
 def choose(report):

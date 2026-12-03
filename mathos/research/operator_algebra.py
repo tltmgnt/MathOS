@@ -11,8 +11,8 @@ from fractions import Fraction
 from math import gcd, lcm
 
 from mathos.memory.theorem_memory import MATHLIB_PROFILE, ReplayFailure, _contract, _digest
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import nat_conjectures as nat
 from mathos.research.higher_difference import _delta, _shift, _add_scaled, _pack, _unpack
 from mathos.research.mixed_invariants import _stencil_terms

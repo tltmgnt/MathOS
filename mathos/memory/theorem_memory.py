@@ -302,7 +302,7 @@ class TheoremMemory:
         return body
 
     def _verify(self, body, resolved):
-        from mathos.proof_analysis.research_cost import charge_check
+        from remetheon.proof_analysis.research_cost import charge_check
         profile, graph, recipe = body["profile"], body["graph"], body["recipe"]
         claim = _contract(profile, graph)
         if any(resolved[d]["record"]["profile"] != profile for d in body["dependencies"]):

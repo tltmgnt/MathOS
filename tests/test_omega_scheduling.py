@@ -7,7 +7,7 @@ from mathos.memory.omega_scheduling import choose
 from mathos.memory.proof_discovery import ProofDiscovery
 from mathos.memory.theorem_memory import TheoremMemory
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits
+from remetheon.proof_analysis.tga_engine import Limits
 
 
 def graph(*nodes):

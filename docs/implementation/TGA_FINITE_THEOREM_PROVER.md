@@ -65,4 +65,4 @@ The complete result also records `verdict`, `assignments_checked`, `premise_sati
 
 **Do not convert** `ENTAILED_WITHIN_GRAPH` into `FORMALLY_VERIFIED`, `CERTIFIED` or a Millennium proof. The next meaningful research milestone is a verified translation of concrete mathematical statements into Lean propositions, with trusted kernel proofs for each essential inference and a formal Python/refinement correspondence. Independent mathematicians must check the statement's fidelity and novelty.
 
-The existing `mathos.proof_analysis.certification_audit`, `mathos.research.lean_benchmark`, `mathos.validation`, and `mathos.evidence_gap` (when merged) remain separate tools with their own assurance scopes.
+The existing `remetheon.proof_analysis.certification_audit`, `mathos.research.lean_benchmark`, `mathos.validation`, and `mathos.evidence_gap` (when merged) remain separate tools with their own assurance scopes.

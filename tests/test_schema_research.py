@@ -10,7 +10,7 @@ from mathos.memory.contextual_research import ContextualResearch
 from mathos.memory.schema_research import SchemaResearch
 from mathos.memory.theorem_memory import TheoremMemory, _append
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def graph(*nodes):

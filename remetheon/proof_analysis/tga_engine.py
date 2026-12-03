@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from heapq import heapify, heappop, heappush
 
-from mathos.proof_analysis.research_cost import charge_work
+from remetheon.proof_analysis.research_cost import charge_work
 
 
 class ResourceLimitError(RuntimeError):

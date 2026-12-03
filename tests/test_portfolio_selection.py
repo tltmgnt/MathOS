@@ -2,7 +2,7 @@ import itertools
 import unittest
 
 from mathos.memory.portfolio_selection import select_portfolio
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 
 
 def rid(n):

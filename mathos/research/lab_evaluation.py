@@ -78,8 +78,8 @@ def freeze(plan,rows,source_sha):
 
 
 def _worker(body,arm,budget,source_sha):
-    from mathos.proof_analysis.research_cost import limit_discovery_cost,charge_check,charge_work
-    from mathos.proof_analysis.tga_engine import ResourceLimitError
+    from remetheon.proof_analysis.research_cost import limit_discovery_cost,charge_check,charge_work
+    from remetheon.proof_analysis.tga_engine import ResourceLimitError
     from mathos.research.evidence_contracts import claim,evidence,replay
     try:
         with limit_discovery_cost(work_cap=budget["work_cap"],check_cap=budget["check_cap"]) as allowance:

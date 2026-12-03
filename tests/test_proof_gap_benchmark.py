@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from mathos.proof_analysis.gap_analysis import analyze
+from remetheon.proof_analysis.gap_analysis import analyze
 from scripts.tga_gap_benchmark import benchmark, fixture
 
 

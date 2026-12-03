@@ -1813,7 +1813,7 @@ See [current implementation and shared-core integration](docs/portfolio/INTEGRAT
 The repository includes a deterministic offline proof-planning prototype:
 
 ```sh
-python -m mathos.proof_analysis --run-tests --output-dir artifacts/proof-analysis
+python -m remetheon.proof_analysis --run-tests --output-dir artifacts/proof-analysis
 ```
 
 It computes inclusion-minimal completion sets for finite AND/OR dependency graphs,

@@ -11,7 +11,7 @@ from mathos.memory.contextual_composition import prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.contextual_schema import specialize_contextual, _positive_int
 from mathos.memory.theorem_memory import ReplayFailure, _contract, _digest, _id, _json
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 class SchemaResearch:

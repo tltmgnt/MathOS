@@ -80,7 +80,7 @@ def orientation():
 def joint_gap():
     """All seven official targets, not the optional stronger BSD/reconstruction."""
     from mathos.research.tga_universal_bridges import graph, brute, transversals
-    from mathos.proof_analysis.gap_analysis import Claim, analyze
+    from remetheon.proof_analysis.gap_analysis import Claim, analyze
     g=graph()
     g["RH.sparse_shift"]=Claim("For each fixed d, unbounded even shifts with PSD Hankel matrix","open")
     g["RH"]=Claim("RH by U003 persistent obstruction theorem","derived",(("RH.sparse_shift",),))

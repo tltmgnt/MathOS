@@ -11,8 +11,8 @@ from mathos.memory.theorem_memory import (
 )
 from mathos.memory.portable_theorems import export_records, import_records
 from mathos.memory.proof_dependency_audit import audit
-from mathos.proof_analysis.research_cost import charge_work, limit_discovery_cost
-from mathos.proof_analysis.tga_engine import ResourceLimitError
+from remetheon.proof_analysis.research_cost import charge_work, limit_discovery_cost
+from remetheon.proof_analysis.tga_engine import ResourceLimitError
 from mathos.research import unified_dynamics as u
 from mathos.research.replay_audit_status import audit_failure
 

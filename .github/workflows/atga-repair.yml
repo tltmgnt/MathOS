@@ -26,7 +26,7 @@ on:
       - 'mathos/research/atga_execute.py'
       - 'tests/test_atga_acceptance.py'
       - 'mathos/research/interface_gaps.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_atga_repair.py'
       - '.github/workflows/atga-repair.yml'
   push:
@@ -55,7 +55,7 @@ on:
       - 'mathos/research/atga_execute.py'
       - 'tests/test_atga_acceptance.py'
       - 'mathos/research/interface_gaps.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_atga_repair.py'
       - '.github/workflows/atga-repair.yml'
 permissions:

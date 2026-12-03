@@ -8,7 +8,7 @@ from mathos.memory.portfolio_pareto import pareto_portfolios, pareto_checked_por
 from mathos.memory.proof_discovery import primitive
 from mathos.memory.theorem_memory import TheoremMemory, _append
 from mathos.memory.universal_ir import obligation
-from mathos.proof_analysis.tga_engine import Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Limits, ResourceLimitError
 from scripts.contextual_strategy_benchmark import TRUE
 
 

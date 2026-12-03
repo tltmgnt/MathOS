@@ -68,7 +68,7 @@ def _reserve(index, amount):
         for s in scopes:
             s._denied[index] += 1
         # Lazy import avoids a cycle with Budget.tick.
-        from mathos.proof_analysis.tga_engine import ResourceLimitError
+        from remetheon.proof_analysis.tga_engine import ResourceLimitError
         raise ResourceLimitError("shared discovery allowance exhausted")
     for s in scopes:
         s._used[index] += amount

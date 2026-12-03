@@ -11,7 +11,7 @@ from mathos.memory.proof_discovery import ProofDiscovery, subgraph
 from mathos.memory.theorem_memory import (
     INIT_PROFILE, ReplayFailure, _append, _contract, _json,
 )
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 class ContextualDiscovery:

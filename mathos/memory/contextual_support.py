@@ -7,9 +7,9 @@ No model result is kernel proof evidence.
 from mathos.memory.contextual_composition import _forward_model, prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import ReplayFailure, _contract, _id
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.recursive_gaps import analyze_recursive
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.recursive_gaps import analyze_recursive
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def record_supports(context, records, *, limits=None, max_replays=1000):

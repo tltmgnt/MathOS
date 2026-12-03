@@ -5,10 +5,10 @@ Replayable explicit records may seed the model. No report establishes a theorem.
 """
 from mathos.memory.proof_discovery import subgraph
 from mathos.memory.theorem_memory import INIT_PROFILE, ReplayFailure, _contract, _digest, _id
-from mathos.proof_analysis.completion_algebra import residual_completions
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.recursive_gaps import analyze_recursive
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.completion_algebra import residual_completions
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.recursive_gaps import analyze_recursive
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def context_gaps(memory, hypotheses, conclusion, *, records=None,

@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from mathos.proof_analysis.gap_analysis import Claim
-from mathos.proof_analysis.tga_level6 import report, replay, digest
+from remetheon.proof_analysis.gap_analysis import Claim
+from remetheon.proof_analysis.tga_level6 import report, replay, digest
 
 # Source observations are not acceptance evidence. All integration gates remain open.
 GATES = {

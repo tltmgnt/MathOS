@@ -3,14 +3,14 @@ on:
   pull_request:
     paths:
       - 'mathos/research/interface_gaps.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_interface_gaps.py'
       - '.github/workflows/interface-gaps.yml'
   push:
     branches: [main]
     paths:
       - 'mathos/research/interface_gaps.py'
-      - 'mathos/proof_analysis/**'
+      - 'remetheon/proof_analysis/**'
       - 'tests/test_interface_gaps.py'
       - '.github/workflows/interface-gaps.yml'
 permissions:

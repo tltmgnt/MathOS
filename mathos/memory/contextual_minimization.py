@@ -8,7 +8,7 @@ dependencies of retained records may still include a removed ID.
 from mathos.memory.contextual_composition import prove_with_records
 from mathos.memory.contextual_discovery import ContextualDiscovery
 from mathos.memory.theorem_memory import ReplayFailure, _id
-from mathos.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
+from remetheon.proof_analysis.tga_engine import Budget, Limits, ResourceLimitError
 
 
 def _selected(context, proof):
