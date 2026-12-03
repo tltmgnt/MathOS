@@ -47,7 +47,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             self.json_response(403, {"error": "Local host required"})
             return
         assets = {"/": ("index.html", "text/html; charset=utf-8"),
-                  "/workspace.js": ("workspace.js", "text/javascript; charset=utf-8")}
+                  "/workspace.js": ("workspace.js", "text/javascript; charset=utf-8"),
+                  "/notation.js": ("notation.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self.json_response(404, {"error": "Not found"})
             return
