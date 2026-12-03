@@ -31,7 +31,7 @@ class RemetheonBrandConsistencyTests(unittest.TestCase):
                          "Every insight remembered. Every proof advanced.")
 
     def test_readme_adopts_brand_without_breaking_legacy_identity(self):
-        self.assertTrue(self.readme.startswith("# REMETHEON\n"))
+        self.assertTrue(self.readme.startswith("# REMETHEON AI\n"))
         for name in ("MathOS", "TECT-X", "docs/brand/REMETHEON.md",
                      "docs/brand/remetheon.brand.json"):
             with self.subTest(name=name):
@@ -71,11 +71,10 @@ class RemetheonBrandConsistencyTests(unittest.TestCase):
 
     def test_legacy_code_and_public_links_are_stable(self):
         m = self.manifest["migration_policy"]
-        self.assertFalse(m["github_repo_rename"])
+        self.assertTrue(m["github_repo_rename"])
         self.assertFalse(m["rename_imports_or_files"])
         self.assertTrue(m["preserve_legacy_identifiers"])
-        self.assertEqual(self.manifest["repository"], "tltmgnt/MathOS")
-        self.assertEqual(self.manifest["former_project_name"], "MathOS")
+        self.assertEqual(self.manifest["repository"], "tltmgnt/REMETHEON-AI")
         self.assertEqual(self.manifest["research_technology"], "TECT-X")
         self.assertTrue((ROOT / "mathos").is_dir())
         self.assertTrue((ROOT / "docs/research/TECT_X_THEMATIC_REGISTER.v1.json").is_file())

@@ -56,7 +56,7 @@
     "trademark": "No trademark registration, domain ownership, exclusivity or independent legal clearance is claimed."
   },
   "migration_policy": {
-    "github_repo_rename": false,
+    "github_repo_rename": true,
     "rename_imports_or_files": false,
     "preserve_legacy_identifiers": true,
     "public_facing_name": "REMETHEON",

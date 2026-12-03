@@ -9,6 +9,7 @@ import os
 import statistics
 import threading
 import time
+import traceback
 from urllib.parse import urlsplit
 
 from mathos.workspace import LocalServer, WorkspaceHandler
@@ -262,6 +263,8 @@ def run_cases(browser, origin):
         expect(start).to_be_enabled()
         start.click()
         expect(page.locator("#voice-stop")).to_be_enabled()
+        require(page.evaluate("typeof window.voiceFixture?.onresult === 'function'"),
+                "Speech recognition fixture was not installed")
         page.evaluate("window.voiceFixture.onresult({results:[[{transcript:'two x equals eight'}]]})")
         expect(page.locator("#voice-text")).to_have_value("2 x = 8")
         expect(page.locator("#problem")).to_have_value("")
@@ -279,7 +282,8 @@ def run_cases(browser, origin):
         expect(start).to_be_disabled()
         expect(page.locator("#voice-insert")).to_be_disabled()
 
-    voice_init = """() => {
+    # add_init_script executes source; explicitly invoke the fixture initializer.
+    voice_init = """(() => {
         window.SpeechRecognition = class {
             start(){window.voiceFixture=this;}
             abort(){}
@@ -289,7 +293,7 @@ def run_cases(browser, origin):
             cancel:()=>{},speak:u=>{window.readbackFixture=u.text;}
         }});
         window.SpeechSynthesisUtterance=class {constructor(text){this.text=text;}};
-    }"""
+    })();"""
     def tutor(page):
         page.locator("#problem").fill("3x=1")
         for n in range(1,4):
@@ -424,8 +428,16 @@ def run_cases(browser, origin):
             require(not blocked and not errors, "Unexpected page request or script error")
             row = {"case": name, "status": "PASS"}
         except Exception as error:
-            # Avoid copying potentially sensitive browser diagnostic text into reports.
+            # Report fixture location and counts, not browser or learner content.
             row = {"case": name, "status": "FAIL", "error_type": type(error).__name__}
+            frames = [f for f in traceback.extract_tb(error.__traceback__) if f.filename == __file__]
+            if frames:
+                row["fixture_line"] = frames[-1].lineno
+                row["fixture_function"] = frames[-1].name
+            if ctx is not None:
+                row["blocked_requests"] = len(blocked)
+                row["uncaught_page_errors"] = len(errors)
+            print("Browser fixture failed: " + json.dumps(row, sort_keys=True), flush=True)
         finally:
             if ctx is not None:
                 ctx.close()
