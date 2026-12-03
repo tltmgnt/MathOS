@@ -9,7 +9,7 @@ from mathos.research.pnp_semantic_frontier import control,run,audit
 from mathos.research.pnp_knowledge_library import budget
 from remetheon.research.pnp_evidence_benchmark import benchmark
 from remetheon.research.pnp_evidence_scheduler import evaluate
-from mathos.research.pnp_failure_synthesis import run as failures
+from remetheon.research.pnp_failure_synthesis import run as failures
 from mathos.research.pnp_abstraction_frontier import run as abstraction
 from mathos.research.pnp_knowledge_frontier import run as knowledge
 from mathos.research.pnp_analogy_frontier import run as analogy

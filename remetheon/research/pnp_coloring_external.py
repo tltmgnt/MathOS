@@ -17,7 +17,7 @@ from mathos.research import pnp_external_satlib_reference as refs
 from . import pnp_coloring_repair as coloring
 from . import pnp_coloring_portfolio as candidate
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
-from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint

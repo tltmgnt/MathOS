@@ -30,7 +30,7 @@ jobs:
           mkdir -p artifacts/pnp-hall
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-hall/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-hall/source.json --checkpoint artifacts/pnp-hall/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-hall/source.json --scheduler artifacts/pnp-hall/scheduler.json --checkpoint artifacts/pnp-hall/failures.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-hall/source.json --scheduler artifacts/pnp-hall/scheduler.json --checkpoint artifacts/pnp-hall/failures.json > /dev/null
           python -m remetheon.research.pnp_hall_frontier --benchmark artifacts/pnp-hall/source.json --scheduler artifacts/pnp-hall/scheduler.json --failures artifacts/pnp-hall/failures.json --checkpoint artifacts/pnp-hall/report.json | tee artifacts/pnp-hall/summary.json
       - run: |
           python -m remetheon.research.pnp_hall_frontier --benchmark artifacts/pnp-hall/source.json --scheduler artifacts/pnp-hall/scheduler.json --failures artifacts/pnp-hall/failures.json --audit artifacts/pnp-hall/report.json --gate

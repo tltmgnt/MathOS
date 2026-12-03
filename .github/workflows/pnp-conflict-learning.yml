@@ -32,7 +32,7 @@ jobs:
           mkdir -p artifacts/pnp-conflict
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-conflict/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-conflict/source.json --checkpoint artifacts/pnp-conflict/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-conflict/source.json --scheduler artifacts/pnp-conflict/scheduler.json --checkpoint artifacts/pnp-conflict/failures.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-conflict/source.json --scheduler artifacts/pnp-conflict/scheduler.json --checkpoint artifacts/pnp-conflict/failures.json > /dev/null
           python -m remetheon.research.pnp_conflict_frontier --benchmark artifacts/pnp-conflict/source.json --scheduler artifacts/pnp-conflict/scheduler.json --failures artifacts/pnp-conflict/failures.json --checkpoint artifacts/pnp-conflict/report.json | tee artifacts/pnp-conflict/summary.json
       - run: |
           python -m remetheon.research.pnp_conflict_frontier --benchmark artifacts/pnp-conflict/source.json --scheduler artifacts/pnp-conflict/scheduler.json --failures artifacts/pnp-conflict/failures.json --audit artifacts/pnp-conflict/report.json --gate

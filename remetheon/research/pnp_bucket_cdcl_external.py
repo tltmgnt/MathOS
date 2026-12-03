@@ -20,7 +20,7 @@ from remetheon.research import pnp_bucket_cdcl_portfolio as candidate
 from remetheon.research import pnp_indexed_rup_portfolio as baseline
 from remetheon.research.pnp_indexed_rup_external import manifest as old_manifest
 from mathos.research.pnp_adaptive_frontier import certificate_bytes
-from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint

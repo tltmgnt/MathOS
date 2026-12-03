@@ -51,7 +51,7 @@ jobs:
           mkdir -p artifacts/pnp-focused-sat
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-focused-sat/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-focused-sat/source.json --checkpoint artifacts/pnp-focused-sat/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --checkpoint artifacts/pnp-focused-sat/failures.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --checkpoint artifacts/pnp-focused-sat/failures.json > /dev/null
           python -m remetheon.research.pnp_focused_sat_external --corpus external-satlib --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --checkpoint artifacts/pnp-focused-sat/report.json | tee artifacts/pnp-focused-sat/summary.json
           python -m remetheon.research.pnp_focused_sat_internal --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --checkpoint artifacts/pnp-focused-sat/archived.json
           python -m remetheon.research.pnp_focused_sat_internal --benchmark artifacts/pnp-focused-sat/source.json --scheduler artifacts/pnp-focused-sat/scheduler.json --failures artifacts/pnp-focused-sat/failures.json --audit artifacts/pnp-focused-sat/archived.json

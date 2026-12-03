@@ -46,7 +46,7 @@ jobs:
           mkdir -p artifacts/pnp-indexed-rup
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-indexed-rup/source.json > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark artifacts/pnp-indexed-rup/source.json --checkpoint artifacts/pnp-indexed-rup/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --checkpoint artifacts/pnp-indexed-rup/failures.json > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --checkpoint artifacts/pnp-indexed-rup/failures.json > /dev/null
           python -m remetheon.research.pnp_indexed_rup_external --corpus external-satlib --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --checkpoint artifacts/pnp-indexed-rup/report.json | tee artifacts/pnp-indexed-rup/summary.json
           python -m remetheon.research.pnp_indexed_rup_internal --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --checkpoint artifacts/pnp-indexed-rup/archived.json
           python -m remetheon.research.pnp_indexed_rup_internal --benchmark artifacts/pnp-indexed-rup/source.json --scheduler artifacts/pnp-indexed-rup/scheduler.json --failures artifacts/pnp-indexed-rup/failures.json --audit artifacts/pnp-indexed-rup/archived.json

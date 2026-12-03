@@ -29,7 +29,7 @@ jobs:
           A=artifacts/pnp-v19
           python -m remetheon.research.pnp_evidence_benchmark --checkpoint "$A/source.json" > /dev/null
           python -m remetheon.research.pnp_evidence_scheduler --benchmark "$A/source.json" --checkpoint "$A/scheduler.json" > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --checkpoint "$A/failures.json" > /dev/null
+          python -m remetheon.research.pnp_failure_synthesis --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --checkpoint "$A/failures.json" > /dev/null
           python -m mathos.research.pnp_library_frontier --benchmark "$A/source.json" --scheduler "$A/scheduler.json" --failures "$A/failures.json" --checkpoint "$A/library.json"
           common=(--benchmark "$A/source.json" --scheduler "$A/scheduler.json" --failures "$A/failures.json" --library "$A/library.json")
           python -m remetheon.research.pnp_unified_discovery_frontier_v18 "${common[@]}" --checkpoint "$A/calibration.json"

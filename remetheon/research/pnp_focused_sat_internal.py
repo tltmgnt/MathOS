@@ -10,7 +10,7 @@ from .pnp_focused_sat_controls import controls
 
 def manifest():
     return archived_manifest()+controls()
-from mathos.research.pnp_failure_synthesis import audit as audit_v13
+from remetheon.research.pnp_failure_synthesis import audit as audit_v13
 from remetheon.research.pnp_evidence_benchmark import digest
 from remetheon.research.pnp_evidence_scheduler import train
 from mathos.research.pnp_outcome_engine import checkpoint
