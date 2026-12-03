@@ -1,0 +1,112 @@
+name: ATGA-R integration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mathos/research/atga_repair.py'
+      - 'mathos/research/atga_synthesis.py'
+      - 'mathos/research/feature_templates/**'
+      - 'tests/test_atga_synthesis.py'
+      - 'mathos/web.py'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/math_engine.py'
+      - 'mathos/research/atga_advisory.py'
+      - 'tests/test_atga_advisory.py'
+      - 'mathos/research/atga_dashboard.py'
+      - 'mathos/research/atga_dashboard.html'
+      - 'tests/test_atga_dashboard.py'
+      - 'mathos/research/atga_acceptance.py'
+      - 'mathos/research/atga_execute.py'
+      - 'tests/test_atga_acceptance.py'
+      - 'mathos/research/interface_gaps.py'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_atga_repair.py'
+      - '.github/workflows/atga-repair.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'mathos/research/atga_repair.py'
+      - 'mathos/research/atga_synthesis.py'
+      - 'mathos/research/feature_templates/**'
+      - 'tests/test_atga_synthesis.py'
+      - 'mathos/web.py'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/math_engine.py'
+      - 'mathos/research/atga_advisory.py'
+      - 'tests/test_atga_advisory.py'
+      - 'mathos/research/atga_dashboard.py'
+      - 'mathos/research/atga_dashboard.html'
+      - 'tests/test_atga_dashboard.py'
+      - 'mathos/research/atga_acceptance.py'
+      - 'mathos/research/atga_execute.py'
+      - 'tests/test_atga_acceptance.py'
+      - 'mathos/research/interface_gaps.py'
+      - 'mathos/proof_analysis/**'
+      - 'tests/test_atga_repair.py'
+      - '.github/workflows/atga-repair.yml'
+permissions:
+  contents: read
+jobs:
+  offline-planner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tltmgnt/TopoRepair-Universal
+          ref: 65d04ec12495374a79572614496fec4020a3a27e
+          path: reviewed-tru
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Interface gap tests
+        run: python -m unittest discover -s tests -p test_interface_gaps.py -v
+      - name: Pinned planner tests
+        run: python -m unittest discover -s tests -p test_atga_repair.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+      - name: Plan replay
+        run: |
+          python -m mathos.research.atga_repair reviewed-tru --target accessible_entry > atga-plan.json
+          python -m mathos.research.atga_repair reviewed-tru --target accessible_entry --verify atga-plan.json
+      - name: Review acceptance tests
+        run: python -m unittest discover -s tests -p test_atga_acceptance.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+      - name: Dashboard tests
+        run: python -m unittest discover -s tests -p test_atga_dashboard.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+      - name: Dashboard export and syntax
+        run: |
+          python -m mathos.research.atga_dashboard --plan atga-plan.json --output atga-dashboard.html
+          python -c 'import re,pathlib; s=pathlib.Path("atga-dashboard.html").read_text(); pathlib.Path("atga-dashboard.js").write_text(re.search(r"""<script id="app">(.*?)</script>""",s,re.S)[1])'
+          node --check atga-dashboard.js
+
+      - name: Multi-model advisory fixtures
+        run: python -m unittest discover -s tests -p test_atga_advisory.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+
+      - name: Workspace synthesis fixtures
+        run: python -m unittest discover -s tests -p test_atga_synthesis.py -v
+        env:
+          ATGA_TRU_CHECKOUT: reviewed-tru
+      - name: Workspace JavaScript syntax
+        run: node --check < mathos/research/feature_templates/workspace.js.txt
+      - name: Exact workspace candidate replay
+        run: |
+          temp=$(mktemp -d)
+          git worktree add --detach "$temp/subject" 70ed2945a47a79d0eb441f801058d867db210553
+          trap 'git worktree remove --force "$temp/subject"; rm -rf "$temp"' EXIT
+          # Historical pre-feature synthesis, not installed-workspace evidence.
+          python -m mathos.research.atga_synthesis reviewed-tru "$temp/subject" > "$temp/candidate.json"
+          python -m mathos.research.atga_synthesis reviewed-tru "$temp/subject" --verify "$temp/candidate.json"
+          python -c 'import json,sys; sys.stdout.write(json.load(open(sys.argv[1]))["body"]["patch"])' "$temp/candidate.json" > "$temp/candidate.patch"
+          git -C "$temp/subject" apply --check "$temp/candidate.patch"

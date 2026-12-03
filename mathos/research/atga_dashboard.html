@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ATGA-R | Remetheon</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1727;--panel:#19263a;--line:#394b62;--muted:#a9b9cc;--blue:#a4d0ff;--green:#86efac;--amber:#fde68a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f0f5fb;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:clamp(14px,3vw,40px)}h1{font-size:clamp(25px,4vw,39px);margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}p{margin:8px 0}header{margin-bottom:24px}
+.kicker{letter-spacing:.12em;font-size:12px;color:var(--blue)}.muted{color:var(--muted)}.hold{color:var(--amber);font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}.stats .panel{margin:0}.metric{font-size:30px;font-weight:650;display:block}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button,select{font:inherit;color:inherit;background:#263950;border:1px solid #64809e;border-radius:6px;padding:9px 12px}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button[aria-pressed=true]{outline:2px solid var(--blue)}.graph{width:100%;min-height:280px}.node{stroke:#8ba1b9;stroke-width:1.2}.node.accepted{fill:#185439}.node.ready{fill:#74551e}.node.blocked{fill:#253549}.node.other{fill:#182334}.edge{stroke:#8294ab;stroke-width:1.4;fill:none}.edge.hot{stroke:#f9d875;stroke-width:2.5}.node.hot{stroke:#f9d875;stroke-width:3}.graph text{fill:#fff;font-size:12px;text-anchor:middle;pointer-events:none}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{color:var(--muted)}.scroll{overflow:auto}pre,code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#0c1523;padding:12px;border-radius:8px;max-height:400px;overflow:auto}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}.accepted{color:var(--green)}.ready{color:var(--amber)}.blocked,.other{color:var(--muted)}.notice{border-left:3px solid #eabf60;padding:8px 14px;background:#252a35;margin:12px 0}ul{padding-left:22px}footer{color:var(--muted);font-size:13px;padding:8px 0 22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.graph{min-height:0}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">REMETHEON / RESEARCH INFRASTRUCTURE</div><h1>ATGA-R Control Center</h1><p class="muted">Dependency topology · Remediation planning · Evidence review</p><p class="hold">RELEASE HOLD — READ ONLY</p></header>
+<div class="notice" id="origin" role="status"></div>
+<section class="stats" id="stats" aria-label="Status summary"></section>
+<section class="layout">
+<div class="panel"><h2>Dependency topology</h2><p class="muted">Prerequisite → dependent. Select a gate to trace its modeled downstream footprint.</p>
+<div class="toolbar"><label for="gate">Inspect gate</label><select id="gate"></select><button id="clear" type="button">Clear highlight</button></div>
+<svg id="graph" class="graph" viewBox="0 0 620 465" role="img" aria-label="Scheduling dependency graph"></svg>
+<p class="muted">Accepted review · Ready for review · Blocked · Outside selected route</p></div>
+<div class="panel"><h2>Gate inspector</h2><div id="detail" aria-live="polite"></div><h3>Actionable frontier</h3><ul id="frontier"></ul></div>
+</section>
+<section class="panel"><h2>Route comparison</h2><p class="muted">Score = estimated cost + impact weight × affected gates. Not a measured risk probability.</p><div id="routes" class="scroll"></div></section>
+<section class="panel"><h2>Acceptance evidence</h2><div id="reviews"></div></section>
+<section class="panel"><h2>Repair attempts and checkpoints</h2><p class="muted">Historical imports are not live execution or verified transition provenance.</p><div id="history"></div></section>
+<footer>Offline export · No commands, reviewer keys, network requests, patch application or gate closure. Imported evidence is not independently replayed. Keep exports private.</footer>
+</main>
+<script type="application/json" id="report">__REPORT_DATA__</script>
+<script id="app">
+"use strict";
+const data=JSON.parse(document.getElementById("report").textContent);
+const p=data.plan, gates=data.gates, ids=gates.map(g=>g.id);
+const byId=id=>document.getElementById(id);
+const add=(parent,tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;parent.append(n);return n};
+const list=(parent,values)=>{const u=add(parent,"ul");for(const v of values)add(u,"li",v);return u};
+const label=k=>k.replaceAll("_"," ");
+const state=k=>p.accepted.includes(k)?"accepted":p.frontier.includes(k)?"ready":p.scheduled.includes(k)?"blocked":"other";
+const stateText={accepted:"Review accepted (reported)",ready:"Ready for review",blocked:"Blocked",other:"Outside selected route"};
+byId("origin").textContent=p.origin+". Imported status is not proof of current acceptance. Target: "+label(p.target)+(p.subject?" | Commit "+p.subject.commit:"");
+for(const [title,value] of [["Review accepted (reported)",p.accepted.length],["Open gates",ids.length-p.accepted.length],["Actionable in route",p.frontier.length],["History entries",data.history.length]]){
+ const card=add(byId("stats"),"div",undefined,"panel");add(card,"span",value,"metric");add(card,"span",title,"muted");
+}
+const select=byId("gate");for(const g of gates){const option=add(select,"option",label(g.id));option.value=g.id}
+const positions={workspace:[125,35],privacy:[490,35],notation:[125,125],voice:[310,125],capture:[125,215],tutor:[310,215],canvas:[125,305],verification:[310,305],learning:[490,305],research:[400,410]};
+const ns="http://www.w3.org/2000/svg";
+function svg(tag,attrs){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));byId("graph").append(n);return n}
+function impact(k){const found=new Set(k?[k]:[]);let before;do{before=found.size;for(const g of gates)if(g.prerequisites.some(v=>found.has(v)))found.add(g.id)}while(before!==found.size);return found}
+function draw(k){
+ const found=impact(k);byId("graph").replaceChildren();
+ for(const g of gates)for(const dep of g.prerequisites){const a=positions[dep],b=positions[g.id];svg("path",{d:"M"+a[0]+" "+(a[1]+17)+" L"+b[0]+" "+(b[1]-17),class:"edge"+(found.has(dep)&&found.has(g.id)?" hot":"")})}
+ for(const g of gates){const [x,y]=positions[g.id];svg("rect",{x:x-70,y:y-17,width:140,height:34,rx:7,class:"node "+state(g.id)+(found.has(g.id)?" hot":"")});svg("text",{x,y:y+4}).textContent=label(g.id)}
+ const detail=byId("detail");detail.replaceChildren();
+ if(!k){add(detail,"p","Select a gate to inspect its acceptance criteria and impact.");return}
+ const g=gates.find(v=>v.id===k);add(detail,"h3",g.label);add(detail,"p",stateText[state(k)],state(k));add(detail,"p","Source observation: "+g.observation);add(detail,"code",g.source);
+ add(detail,"p",g.acceptance);add(detail,"p","Prerequisites: "+(g.prerequisites.map(label).join(", ")||"None"));
+ add(detail,"p","Modeled impact: "+found.size+" gates");list(detail,[...found].sort().map(label));
+}
+select.addEventListener("change",()=>draw(select.value));byId("clear").addEventListener("click",()=>draw(null));draw(select.value);
+for(const k of p.frontier)add(byId("frontier"),"li",label(k));if(!p.frontier.length)add(byId("frontier"),"li","No ready tasks in selected route.");
+const routes=byId("routes");if(!p.routes.length)add(routes,"p","No route-cost report imported. Generate an ATGA-R plan to compare routes.");
+else{const table=add(routes,"table");const header=add(table,"thead");const tr=add(header,"tr");for(const k of ["Route","Scheduled gates","Cost","Impact","Score"])add(tr,"th",k);
+ const body=add(table,"tbody");p.routes.forEach((r,i)=>{const tr=add(body,"tr");add(tr,"td",i===0?"Selected route":"Alternative "+i);add(tr,"td",r.scheduled.map(label).join(", ")||"None");add(tr,"td",r.cost);add(tr,"td",r.impact);add(tr,"td",r.score)});
+ add(routes,"p","Impact weight: "+p.risk_weight,"muted");
+}
+const reviews=byId("reviews");for(const [title,values] of [["Reported accepted gates",p.accepted.map(label)],["Reviewed but prerequisite-blocked",p.blocked_reviews.map(label)],["Reported revoked statement hashes",p.revoked]]){add(reviews,"h3",title);if(values.length)list(reviews,values);else add(reviews,"p","None reported.","muted")}
+const history=byId("history");if(!data.history.length)add(history,"p","No execution or cycle reports imported.","muted");
+const digests=new Set(data.history.map(r=>r.digest));
+for(const [index,r] of data.history.entries()){
+ const section=add(history,"details");add(section,"summary","Entry "+(index+1)+" · "+(r.gate?label(r.gate):"execution")+" · "+r.status);
+ add(section,"p","Checkpoint: "+r.digest,"muted");if(r.commit)add(section,"p","Commit: "+r.commit,"muted");
+ if(r.previous)add(section,"p","Predecessor: "+r.previous+(digests.has(r.previous)?" (included)":" (not included)"),"muted");
+ for(const a of r.attempts){add(section,"h3","Candidate "+(a.index+1)+(a.selected?" · Selected for review":""));list(section,Object.entries(a.gates).map(([g,s])=>g+": "+s));
+ if(a.candidate_sha256)add(section,"p","Candidate SHA-256: "+a.candidate_sha256,"muted");
+ if(a.patch!==null){add(section,"pre",a.patch);if(a.patch_truncated)add(section,"p","Patch preview truncated.","muted")}else if(a.selected)add(section,"p","Patch text not exported.","muted");
+ }
+}
+</script>
+</body>
+</html>
