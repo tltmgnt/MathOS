@@ -1,4 +1,4 @@
-"""Standard-library tests for MathOS EFO evidence and falsification."""
+"""Standard-library tests for Remetheon EFO evidence and falsification."""
 import copy
 from dataclasses import replace
 import unittest

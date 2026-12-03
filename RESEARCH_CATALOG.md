@@ -1597,7 +1597,7 @@ From a checkout of this repository, use Python 3.11 to run the deterministic lin
 
 ```sh
 python -m mathos.cli "2x + 5 = 13"
-python -m unittest discover -s tests -p 'test_mathos_cli.py' -v
+python -m unittest discover -s tests -p 'test_remetheon_cli.py' -v
 ```
 
 The CLI is limited to supported linear equations; it does not prove arbitrary theorems. The optional model-backed paths require separate dependencies and configuration, and their generated responses are **unverified** unless independently checked. This repository does not currently advertise a built PyPI distribution.

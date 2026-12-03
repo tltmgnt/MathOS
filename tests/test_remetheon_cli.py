@@ -1,4 +1,4 @@
-"""Tests for the offline MathOS CLI."""
+"""Tests for the offline Remetheon CLI."""
 
 import json
 import subprocess
@@ -6,11 +6,11 @@ import sys
 import unittest
 
 
-class TestMathOSCLI(unittest.TestCase):
+class TestRemetheonCLI(unittest.TestCase):
 
     def run_cli(self, *arguments):
         return subprocess.run(
-            [sys.executable, "-m", "mathos.cli", *arguments],
+            [sys.executable, "-m", "remetheon.cli", *arguments],
             capture_output=True,
             text=True,
             check=False,

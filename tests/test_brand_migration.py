@@ -68,6 +68,15 @@ class MigrationTests(unittest.TestCase):
         self.assertIn({"path":old,"reason":"transitional-import-review"},
                       packet["body"]["manual_review"])
 
+    def test_distinct_canonical_and_regression_test_destinations(self):
+        self.write("tests/test_remetheon_core.py", "canonical suite")
+        self.write("tests/test_remetheon_core_regression.py", "original regression suite")
+        self.commit()
+        packet, changes = bm.plan(self.root)
+        self.assertEqual(changes, {})
+        self.assertEqual(packet["body"]["manual_review"], [])
+        self.assertEqual(packet["body"]["tracked_files"], 2)
+
     def test_dirty_source_rejected(self):
         self.write("README.md", "original")
         self.commit()

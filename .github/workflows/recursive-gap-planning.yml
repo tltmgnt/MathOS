@@ -84,7 +84,7 @@ on:
       - 'remetheon/memory/general_theorem.py'
       - 'remetheon/memory/mathlib_adapter.py'
       - 'formal/RecursiveGapPlanning.lean'
-      - 'MATHOS_RESEARCH_FRONTIER.md'
+      - 'REMETHEON_RESEARCH_FRONTIER.md'
       - '.github/workflows/recursive-gap-planning.yml'
   push:
     branches: [main]
@@ -171,7 +171,7 @@ on:
       - 'remetheon/memory/general_theorem.py'
       - 'remetheon/memory/mathlib_adapter.py'
       - 'formal/RecursiveGapPlanning.lean'
-      - 'MATHOS_RESEARCH_FRONTIER.md'
+      - 'REMETHEON_RESEARCH_FRONTIER.md'
       - '.github/workflows/recursive-gap-planning.yml'
   workflow_dispatch:
 permissions:

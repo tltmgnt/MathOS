@@ -1,6 +1,6 @@
 """EFO reasoning integration regression tests."""
 import unittest
-from mathos.core import MathOS
+from remetheon.core import Remetheon
 from mathos.efo import record, register_test, evaluate_test, export_chain, digest
 
 A="2026-11-01T00:00:00Z"
@@ -25,7 +25,7 @@ class StubAI:
 
 class IntegrationTests(unittest.TestCase):
     def test_math_verification_is_independent(self):
-        system=MathOS(ai_engine=StubAI())
+        system=Remetheon(ai_engine=StubAI())
         before=system.solve("2x + 5 = 13",domain="mathematics")
         after=system.solve("2x + 5 = 13",domain="mathematics",evidence_bundle=bundle())
         self.assertEqual(before.verification_status,after.verification_status)
@@ -33,13 +33,13 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(after.empirical_evidence["verdict_counts"]["supported"],1)
 
     def test_ai_remains_unverified(self):
-        result=MathOS(ai_engine=StubAI()).solve("Explain gravity",domain="science",evidence_bundle=bundle())
+        result=Remetheon(ai_engine=StubAI()).solve("Explain gravity",domain="science",evidence_bundle=bundle())
         self.assertEqual(result.verification_status,"unverified")
         self.assertEqual(result.empirical_evidence["source_authenticity"],"not_verified")
 
     def test_falsified_and_inconclusive(self):
         for value,name in [(99,"falsified"),(None,"inconclusive")]:
-            result=MathOS(ai_engine=StubAI()).solve("Explain",domain="general",evidence_bundle=bundle(value))
+            result=Remetheon(ai_engine=StubAI()).solve("Explain",domain="general",evidence_bundle=bundle(value))
             self.assertEqual(result.empirical_evidence["verdict_counts"][name],1)
             self.assertEqual(result.verification_status,"unverified")
 
@@ -48,21 +48,21 @@ class IntegrationTests(unittest.TestCase):
         data=bundle()
         data["payload"]["records"][0]["claim"]="tampered"
         with self.assertRaises(ValueError):
-            MathOS(ai_engine=ai).solve("Explain",domain="general",evidence_bundle=data)
+            Remetheon(ai_engine=ai).solve("Explain",domain="general",evidence_bundle=data)
         self.assertEqual(ai.calls,0)
         data["digest"]=digest(data["payload"])
         with self.assertRaises(ValueError):
-            MathOS(ai_engine=ai).solve("Explain",domain="general",evidence_bundle=data)
+            Remetheon(ai_engine=ai).solve("Explain",domain="general",evidence_bundle=data)
         self.assertEqual(ai.calls,0)
 
     def test_default_compatibility(self):
-        result=MathOS(ai_engine=StubAI()).solve("Explain",domain="general")
+        result=Remetheon(ai_engine=StubAI()).solve("Explain",domain="general")
         self.assertEqual(result.empirical_evidence,{})
         self.assertEqual(result.verification_status,"unverified")
 
     def test_summary_detached_from_input(self):
         data=bundle()
-        result=MathOS(ai_engine=StubAI()).solve("Explain",domain="general",evidence_bundle=data)
+        result=Remetheon(ai_engine=StubAI()).solve("Explain",domain="general",evidence_bundle=data)
         before=result.empirical_evidence["bundle_digest"]
         data["payload"]["records"][0]["claim"]="changed"
         self.assertEqual(result.empirical_evidence["bundle_digest"],before)

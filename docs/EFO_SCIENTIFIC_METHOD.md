@@ -27,7 +27,7 @@ assert outcome.verdict == "supported"
 assert verify_export(export_chain((obs, hyp), (test,), (outcome,)))
 ```
 
-Run `python -m unittest tests.test_mathos_efo -v` or `python -m unittest discover -s tests -p 'test_mathos_efo.py' -v`.
+Run `python -m unittest tests.test_remetheon_efo -v` or `python -m unittest discover -s tests -p 'test_remetheon_efo.py' -v`.
 
 ## Trust boundaries
 - User-supplied timestamps and source labels are not independently authenticated.

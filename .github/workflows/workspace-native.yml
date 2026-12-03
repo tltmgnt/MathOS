@@ -101,7 +101,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Canonical core import and CLI tests
-        run: python -m unittest discover -s tests -p test_remetheon_core.py -v
+        run: |
+          python -m unittest discover -s tests -p test_remetheon_core.py -v
+          python -m unittest discover -s tests -p test_remetheon_core_regression.py -v
       - name: Research namespace and retained evidence contract
         run: python -m unittest discover -s tests -p test_remetheon_research_namespace.py -v
       - name: Actual workspace HTTP tests

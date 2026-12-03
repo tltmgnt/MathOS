@@ -1,4 +1,4 @@
-# MathOS / REMETHEON research frontier Ω
+# REMETHEON AI research frontier Ω
 
 Cycle: 2026-11-29. Base: c1bac82b311f9e082771335f0ef4ebaa11fe44d3 (main).
 This is an appendable cross-domain research ledger, not a substitute for

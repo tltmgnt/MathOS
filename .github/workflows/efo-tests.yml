@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'mathos/efo.py'
-      - 'tests/test_mathos_efo.py'
+      - 'tests/test_remetheon_efo.py'
       - '.github/workflows/efo-tests.yml'
   pull_request:
     branches: [main]
@@ -26,4 +26,4 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Run offline EFO unit tests
-        run: python -m unittest discover -s tests -p 'test_mathos_efo.py' -v
+        run: python -m unittest discover -s tests -p 'test_remetheon_efo.py' -v

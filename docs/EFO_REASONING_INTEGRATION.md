@@ -23,4 +23,4 @@ print(result.empirical_evidence)
 - Invalid bundles fail before model invocation.
 - No new paid API dependencies, autonomous interventions, or broker connectivity.
 
-Run `python -m unittest discover -s tests -p 'test_mathos_efo_integration.py' -v`.
+Run `python -m unittest discover -s tests -p 'test_remetheon_efo_integration.py' -v`.
