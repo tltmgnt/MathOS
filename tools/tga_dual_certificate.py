@@ -161,12 +161,14 @@ def families(completions, blockers, model):
     return result
 
 
-def uncovered_assignment(clauses, n, budget):
+def uncovered_assignment(clauses, n, budget, *, transcript=None):
     """Independent iterative Boolean search with unit propagation.
 
     Returns one satisfying assignment or None only after exhaustive pruning.
     Clause literals are signed 1-based variable IDs. No external SAT solver.
     """
+    if transcript is not None:
+        require(type(transcript) is list and not transcript, "empty transcript required")
     pending = [{}]
     while pending:
         assignment = pending.pop()
@@ -197,6 +199,8 @@ def uncovered_assignment(clauses, n, budget):
                 elif unresolved is None or len(free) < len(unresolved):
                     unresolved = free
             if conflict:
+                if transcript is not None:
+                    transcript.append(["conflict"])
                 break
             if changed:
                 continue
@@ -204,6 +208,8 @@ def uncovered_assignment(clauses, n, budget):
                 return [i for i in range(1, n + 1) if assignment.get(i, False)]
             # Deterministic depth-first split; both children cover the parent.
             var = abs(unresolved[0])
+            if transcript is not None:
+                transcript.append(["split", var])
             budget.tick(2 * len(assignment) + 2)
             positive, negative = dict(assignment), dict(assignment)
             positive[var], negative[var] = True, False

@@ -13,7 +13,7 @@ class AgentTests(unittest.TestCase):
                 return {"name": name}
             return task
         with patch.object(a, "TASKS", {k: run(k) for k in a.ORDER}):
-            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding", "closure"])
+            result = a.campaign({"commit": "fixture"}, 2, ["scale", "cost", "adversarial", "baseline", "encoding", "closure", "search"])
             self.assertEqual(calls, ["baseline", "scale"])
             self.assertEqual(result["body"]["status"], "TASK_BUDGET_REACHED")
             self.assertFalse(result["body"]["perfect_rating_earned"])
@@ -80,6 +80,21 @@ class AgentTests(unittest.TestCase):
         with patch.object(bridge,"synchronous",return_value=set()):
             with self.assertRaisesRegex(ValueError,"oracle differs"):
                 bridge.evaluate("fixture",g,"t")
+
+    def test_search_certificates(self):
+        from tools import tga_search_certificate as s
+        cnf=[(1,2),(1,-2),(-1,2),(-1,-2)]
+        packet,checked=s.produce(cnf,2)
+        self.assertEqual(checked["splits"],1)
+        self.assertEqual(checked["conflicts"],2)
+        # Checking an existing packet does not invoke the original search.
+        with patch.object(s.producer,"uncovered_assignment",side_effect=AssertionError):
+            self.assertEqual(s.check_certificate(cnf,2,packet),checked)
+        self.assertEqual(len(s.negative_controls()),7)
+        self.assertEqual(s.produce([],0)[0]["verdict"],"SAT")
+        self.assertEqual(s.produce([()],0)[0]["verdict"],"UNSAT")
+        with self.assertRaises(ValueError):
+            s.produce([(0,)],1)
 
     def test_scale_and_cost_are_finite(self):
         # Real sparse and high-output controls, not mocked verification.

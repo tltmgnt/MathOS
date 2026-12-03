@@ -16,7 +16,8 @@ NAMES = (
     "completion_characterization", "blocker_characterization", "dual_acceptance",
     "trace_sound", "trace_contains_seeds", "saturated_trace_exact",
 )
-ENCODING_NAMES = ("mapped_clause_iff", "encoded_cnf_iff", "opposite_iff_not_all", "coverage_encoding_iff")
+ENCODING_NAMES = ("mapped_clause_iff", "encoded_cnf_iff", "opposite_iff_not_all", "coverage_encoding_iff",
+                  "falsified_not_true", "conflict_unsat", "unit_unsat", "split_unsat")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -70,6 +71,7 @@ def run(output):
               "theorem_axioms": rows, "theorem_count": len(rows),
               "scope": "abstract least closure and dual-family acceptance, conditional on monotonicity and no uncovered selection",
               "abstract_signed_encoding_verified": True, "abstract_saturated_trace_verified": True,
+              "abstract_search_rules_verified": True,
               "python_refinement_verified": False, "cnf_search_verified": False,
               "mathematical_certification": "NOT_CERTIFIED", "perfect_rating_earned": False,
               "release_disposition": "HOLD"}

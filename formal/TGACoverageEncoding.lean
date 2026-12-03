@@ -90,9 +90,73 @@ theorem coverage_encoding_iff {n : Nat} (s : Fin n → Bool)
     exact ⟨fun c hc => (opposite_iff_not_all s c true).mpr (h.left c hc),
            fun b hb => (opposite_iff_not_all s b false).mpr (h.right b hb)⟩
 
+-- Partial assignments are conjunctions of signed literals.
+def Agrees {n : Nat} (s : Fin n → Bool) (p : Clause n) : Prop :=
+  ∀ lit, lit ∈ p → s lit.1 = lit.2
+
+def Falsified {n : Nat} (p : Clause n) (lit : Literal n) : Prop :=
+  (lit.1, !lit.2) ∈ p
+
+def UnsatUnder {n : Nat} (cnf : List (Clause n)) (p : Clause n) : Prop :=
+  ∀ s, Agrees s p → ¬ SatCNF s cnf
+
+theorem falsified_not_true {n : Nat} (s : Fin n → Bool)
+    (p : Clause n) (lit : Literal n) (ha : Agrees s p)
+    (hf : Falsified p lit) : s lit.1 ≠ lit.2 := by
+  have h := ha (lit.1, !lit.2) hf
+  intro he
+  have impossible : lit.2 = !lit.2 := he.symm.trans h
+  cases hb : lit.2 <;> simp [hb] at impossible
+
+theorem conflict_unsat {n : Nat} (cnf : List (Clause n)) (p clause : Clause n)
+    (hc : clause ∈ cnf) (hf : ∀ lit, lit ∈ clause → Falsified p lit) :
+    UnsatUnder cnf p := by
+  intro s ha hs
+  obtain ⟨lit, hm, ht⟩ := hs clause hc
+  exact falsified_not_true s p lit ha (hf lit hm) ht
+
+theorem unit_unsat {n : Nat} (cnf : List (Clause n)) (p clause : Clause n)
+    (unit : Literal n) (hc : clause ∈ cnf)
+    (hf : ∀ lit, lit ∈ clause → lit ≠ unit → Falsified p lit)
+    (hu : UnsatUnder cnf (unit :: p)) : UnsatUnder cnf p := by
+  intro s ha hs
+  obtain ⟨lit, hm, ht⟩ := hs clause hc
+  have eq : lit = unit := by
+    apply Classical.byContradiction
+    intro hn
+    exact falsified_not_true s p lit ha (hf lit hm hn) ht
+  subst lit
+  apply hu s _ hs
+  intro x hx
+  cases List.mem_cons.mp hx with
+  | inl he =>
+    subst x
+    exact ht
+  | inr hp => exact ha x hp
+
+theorem split_unsat {n : Nat} (cnf : List (Clause n)) (p : Clause n)
+    (x : Fin n) (hf : UnsatUnder cnf ((x,false) :: p))
+    (ht : UnsatUnder cnf ((x,true) :: p)) : UnsatUnder cnf p := by
+  intro s ha hs
+  have extend : ∀ b : Bool, s x = b → Agrees s ((x,b) :: p) := by
+    intro b hb lit hm
+    cases List.mem_cons.mp hm with
+    | inl he =>
+      subst lit
+      exact hb
+    | inr hp => exact ha lit hp
+  cases he : s x
+  · exact hf s (extend false he) hs
+  · exact ht s (extend true he) hs
+
 end TGACoverage
 
 #print axioms TGACoverage.mapped_clause_iff
 #print axioms TGACoverage.encoded_cnf_iff
 #print axioms TGACoverage.opposite_iff_not_all
 #print axioms TGACoverage.coverage_encoding_iff
+
+#print axioms TGACoverage.falsified_not_true
+#print axioms TGACoverage.conflict_unsat
+#print axioms TGACoverage.unit_unsat
+#print axioms TGACoverage.split_unsat
