@@ -195,7 +195,8 @@ def campaign(current, max_tasks=4, advice=None):
         task = ready[0]
         events.append({"phase": "plan", "ready": ready, "selected": task})
         try:
-            result = TASKS[task](results)
+            # Normalize tuple/list representations before journaling and disk replay.
+            result = json.loads(json.dumps(TASKS[task](results), allow_nan=False))
         except Exception as exc:
             failure = {"task": task, "error_type": type(exc).__name__,
                        "diagnostic": str(exc)[:500],

@@ -19,6 +19,12 @@ class AgentTests(unittest.TestCase):
             self.assertFalse(result["body"]["perfect_rating_earned"])
             self.assertTrue(a.replay(result, {"commit": "fixture"})["reproduced"])
 
+    def test_json_roundtrip_replay(self):
+        import json
+        with patch.object(a, "TASKS", {"baseline": lambda _: {"route": ("a", "b")}}):
+            p = a.campaign({"commit": "fixture"}, 1)
+            self.assertTrue(a.replay(json.loads(json.dumps(p)), {"commit": "fixture"})["reproduced"])
+
     def test_failure_stops_and_never_credits(self):
         def bad(_):
             raise ValueError("fixture failure")
