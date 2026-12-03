@@ -109,6 +109,16 @@ class WorkspaceTests(unittest.TestCase):
         self.assertTrue(json.loads(data)["correct"])
         self.assertEqual(self.request("POST", "/api/tutor", '{"problem":"x^2=4","action":"derive"}', headers)[0], 400)
 
+    def test_proof_http_contract(self):
+        headers = {"Origin": self.origin, "Content-Type": "application/json"}
+        body = json.dumps({"problem":"2x=8","steps":[{"rule":"divide","operand":"2","equation":"x=4"}]})
+        self.assertEqual(self.request("POST", "/api/verify-steps", body)[0], 403)
+        status, response, data = self.request("POST", "/api/verify-steps", body, headers)
+        self.assertEqual(status, 200)
+        self.assertEqual(response["Cache-Control"], "no-store")
+        self.assertEqual(json.loads(data)["status"], "verified-complete")
+        self.assertEqual(self.request("POST", "/api/verify-steps", '{"problem":"x=1/0","steps":[{"rule":"simplify","equation":"x=1"}]}', headers)[0], 400)
+
     def test_no_shared_result_state(self):
         first = self.solve("x = 41")
         second = self.solve("x = 7")
