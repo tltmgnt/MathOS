@@ -140,3 +140,18 @@ confirmation contract; actual recognition accuracy and the native engine
 integration remain to be measured. CI requires nine browser scenarios,
 three OCR contract tests and four migration planner tests in addition to
 the existing native Python and notation suites. Release remains HOLD.
+
+## Interactive mathematical scratchpad
+
+A fixed 960 by 540 pixel drawing surface supports mouse, touch or pen,
+three ink colors and three widths, bounded undo/redo, and region selection.
+Images are decoded into page memory and scaled to fit the surface. The
+client checks dimensions after decoding; this is not a predecode resource
+isolation guarantee. Region selection supports pointer and numeric controls.
+Selecting a region stages only a PNG crop in the OCR panel, without a network
+request. The user must separately choose local recognition, correct the
+unverified result, confirm insertion, and separately solve it. Freehand
+handwriting recognition is not supported. Clear or reload discards the
+scratchpad. No drawing persistence or full keyboard drawing is provided.
+Five model tests and one browser scenario cover the scratchpad. Actual
+browser and OCR results remain subject to CI and independent review.
