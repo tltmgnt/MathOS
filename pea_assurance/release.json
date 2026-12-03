@@ -2,7 +2,7 @@
   "schema_version": 1,
   "version": "0.1.1",
   "canonical_repository": "tltmgnt/ResearchOs",
-  "repository": "tltmgnt/MathOS",
+  "repository": "tltmgnt/REMETHEON-AI",
   "domain": "Mathematical reasoning assurance",
   "domain_adapter_candidate": "mathos",
   "domain_adapter_integrated": false,
