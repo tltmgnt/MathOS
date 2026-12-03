@@ -4,7 +4,7 @@ on:
     paths:
       - 'mathos/research/pnp_hall_embedding_search.py'
       - 'mathos/research/pnp_hall_witness_memory.py'
-      - 'mathos/research/pnp_bounded_matching.py'
+      - 'remetheon/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_signed_hall_subsystem.py'
       - 'tests/independent_pnp_v18_auto_embedding_*.py'
       - 'tests/independent_pnp_v18_hall_memory_probe.py'

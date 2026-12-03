@@ -1,6 +1,6 @@
 """Symmetry-reduced exact signed embedding for rectangular Hall witnesses."""
 from collections import defaultdict
-from .pnp_bounded_matching import Meter, Limit, normalize, order, check
+from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize, order, check
 from .pnp_hall_witness_memory import guards, transport
 
 

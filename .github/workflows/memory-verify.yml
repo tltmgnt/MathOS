@@ -5,7 +5,7 @@ on:
       - 'remetheon/memory/**'
       - 'tests/test_remetheon_research_namespace.py'
       - 'remetheon/verify/**'
-      - 'mathos/research/pnp_bounded_matching.py'
+      - 'remetheon/research/pnp_bounded_matching.py'
       - 'mathos/research/pnp_*hall*.py'
       - 'remetheonx/autonomy.py'
       - 'mathos/research/lean_first.py'

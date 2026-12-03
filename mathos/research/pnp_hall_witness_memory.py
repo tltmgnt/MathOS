@@ -2,7 +2,7 @@
 No automatic isomorphism search or global mutable cache.
 """
 from itertools import combinations
-from .pnp_bounded_matching import Meter, Limit, normalize, order, check
+from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize, order, check
 
 
 def guards(c, b):

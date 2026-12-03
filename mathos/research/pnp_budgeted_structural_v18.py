@@ -1,6 +1,6 @@
 """Experimental budgeted matching-first portfolio. Production v18 is unchanged."""
 import time
-from .pnp_bounded_matching import solve as match, replay as replay_match
+from remetheon.research.pnp_bounded_matching import solve as match, replay as replay_match
 from .pnp_unified_discovery_v18 import solve as fallback_solve, verify as fallback_verify
 from .pnp_evidence_scheduler import _limits
 from .pnp_structural_kernel import Exhausted

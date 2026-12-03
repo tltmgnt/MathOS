@@ -3,7 +3,7 @@ A selected set of disjoint required clauses and a clique partition are
 sufficient for UNSAT even if other clauses are arbitrary.
 """
 from collections import deque
-from .pnp_bounded_matching import Meter, Limit, normalize, order, check
+from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize, order, check
 
 
 def propose(n, f, b):

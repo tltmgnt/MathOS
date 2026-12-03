@@ -1,7 +1,7 @@
 """Bounded multi-record Hall lookup with cold UNSAT-only fallback."""
 import time
 from collections import Counter
-from .pnp_bounded_matching import Meter, Limit, normalize
+from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize
 from .pnp_hall_rectangular_embedding import solve as rectangular
 from .pnp_signed_hall_subsystem import solve as cold
 
