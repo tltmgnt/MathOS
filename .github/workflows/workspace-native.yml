@@ -1,0 +1,64 @@
+name: MathOS native workspace review
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mathos/workspace.py'
+      - 'mathos/workspace_assets/**'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/ai_engine.py'
+      - 'mathos/math_engine.py'
+      - 'mathos/web.py'
+      - 'tests/test_workspace_native.py'
+      - 'tests/workspace_browser_checks.py'
+      - '.github/workflows/workspace-native.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'mathos/workspace.py'
+      - 'mathos/workspace_assets/**'
+      - 'mathos/core.py'
+      - 'mathos/agents.py'
+      - 'mathos/ai_engine.py'
+      - 'mathos/math_engine.py'
+      - 'mathos/web.py'
+      - 'tests/test_workspace_native.py'
+      - 'tests/workspace_browser_checks.py'
+      - '.github/workflows/workspace-native.yml'
+permissions:
+  contents: read
+concurrency:
+  group: workspace-native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Actual workspace HTTP tests
+        run: python -m unittest discover -s tests -p test_workspace_native.py -v
+      - name: Workspace JavaScript syntax
+        run: node --check mathos/workspace_assets/workspace.js
+  native-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned Playwright and Chromium
+        run: |
+          python -m pip install 'playwright==1.57.0'
+          python -m playwright install --with-deps chromium
+      - name: Actual workspace browser checks
+        run: PYTHONPATH=. python tests/workspace_browser_checks.py
