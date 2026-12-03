@@ -8,7 +8,7 @@ import unittest
 from remetheon.research.pnp_constraint_algebra import (
     ARITY, CONDITION_LIMIT, MODES, propose, verify, solve, verify_solution,
 )
-from mathos.research.pnp_algebra_frontier import xor_block, controls, run
+from remetheon.research.pnp_algebra_frontier import xor_block, controls, run
 from remetheon.research.pnp_structural_kernel import Budget, brute
 
 

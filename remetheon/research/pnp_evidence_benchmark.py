@@ -9,9 +9,9 @@ import time
 from remetheon.research.pnp_structural_kernel import Budget, Exhausted, brute, normalize
 from remetheon.research.pnp_unified_portfolio import DEFAULT_PLANS, run, verify_report
 from remetheon.research.pnp_outcome_engine import checkpoint
-from mathos.research.pnp_recursive_frontier import family as hub_family
+from remetheon.research.pnp_recursive_frontier import family as hub_family
 from remetheon.research.pnp_triple_parity import signed_family
-from mathos.research.pnp_algebra_frontier import xor_block
+from remetheon.research.pnp_algebra_frontier import xor_block
 
 VERSION = "mathos-pnp-benchmark/1"
 CONFIG = {"depth": 4, "nodes": 1024, "k": 2, "cap": 4}

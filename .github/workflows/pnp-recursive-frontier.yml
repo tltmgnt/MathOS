@@ -2,6 +2,7 @@ name: PNP recursive separator frontier
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_recursive_frontier.py'
       - 'remetheon/research/pnp_recursive_separators.py'
       - 'remetheon/research/pnp_compositional.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
@@ -11,6 +12,7 @@ on:
       - '.github/workflows/pnp-recursive-frontier.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_recursive_frontier.py'
       - 'remetheon/research/pnp_recursive_separators.py'
       - 'remetheon/research/pnp_compositional.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
@@ -36,7 +38,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_recursive_separators.py' -v
           python -m unittest discover -s tests -p 'test_pnp_compositional.py' -v
           mkdir -p artifacts/pnp-recursive
-          python -m mathos.research.pnp_recursive_frontier --checkpoint artifacts/pnp-recursive/checkpoint.json > artifacts/pnp-recursive/report.json
+          python -m mathos.research.pnp_recursive_frontier --help > /dev/null
+          python -m remetheon.research.pnp_recursive_frontier --checkpoint artifacts/pnp-recursive/checkpoint.json > artifacts/pnp-recursive/report.json
           python -c "import json; r=json.load(open('artifacts/pnp-recursive/report.json')); assert r['completion']=='scoped_recursive_research_completed' and r['family'][-1]['recursive_verified_leaves']==256 and all(o['status']=='unresolved' for o in r['obligations'])"
       - uses: actions/upload-artifact@v4
         if: always()

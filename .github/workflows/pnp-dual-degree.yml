@@ -2,6 +2,7 @@ name: PNP dual algebraic degree certificates
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_algebra_frontier.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_dual_degree*.py'
       - 'mathos/research/pnp_resolution_algebra.py'
@@ -11,6 +12,7 @@ on:
       - '.github/workflows/pnp-dual-degree.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_algebra_frontier.py'
       - 'remetheon/research/pnp_resolution_refutation.py'
       - 'mathos/research/pnp_dual_degree*.py'
       - 'mathos/research/pnp_resolution_algebra.py'

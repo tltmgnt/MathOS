@@ -8,7 +8,7 @@ from remetheon.research.pnp_recursive_separators import (
     MAX_DEPTH, MAX_NODES, MAX_CANDIDATES, search, verify_certificate,
     scope_obstruction, verify_obstruction,
 )
-from mathos.research.pnp_recursive_frontier import family,probe,run
+from remetheon.research.pnp_recursive_frontier import family,probe,run
 from remetheon.research.pnp_structural_kernel import Budget,brute,Exhausted
 
 

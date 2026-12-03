@@ -2,6 +2,7 @@ name: PNP generalized constraint algebra
 on:
   push:
     paths:
+      - 'remetheon/research/pnp_algebra_frontier.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
       - 'remetheon/research/pnp_triple_parity.py'
       - 'remetheon/research/pnp_certificate_routes.py'
@@ -11,6 +12,7 @@ on:
       - '.github/workflows/pnp-constraint-algebra.yml'
   pull_request:
     paths:
+      - 'remetheon/research/pnp_algebra_frontier.py'
       - 'remetheon/research/pnp_constraint_algebra.py'
       - 'remetheon/research/pnp_triple_parity.py'
       - 'remetheon/research/pnp_certificate_routes.py'
@@ -36,7 +38,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_pnp_constraint_algebra.py' -v
           python -m unittest discover -s tests -p 'test_pnp_triple_parity.py' -v
           mkdir -p artifacts/pnp-algebra
-          python -m mathos.research.pnp_algebra_frontier --checkpoint artifacts/pnp-algebra/checkpoint.json > artifacts/pnp-algebra/report.json
+          python -m mathos.research.pnp_algebra_frontier --help > /dev/null
+          python -m remetheon.research.pnp_algebra_frontier --checkpoint artifacts/pnp-algebra/checkpoint.json > artifacts/pnp-algebra/report.json
           python -c "import json; r=json.load(open('artifacts/pnp-algebra/report.json')); assert r['completion']=='scoped_algebra_research_completed' and len(r['controls'])==6 and r['controls'][-1]['status']=='unrecognized' and r['universal_obligation']=='unresolved'"
       - uses: actions/upload-artifact@v4
         if: always()

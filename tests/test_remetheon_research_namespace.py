@@ -353,6 +353,25 @@ class ResearchNamespaceTests(unittest.TestCase):
             self.assertIs(getattr(unified, alias), module)
             self.assertEqual(module.__package__, "remetheon.research")
 
+    def test_evidence_frontiers_canonical_identity(self):
+        benchmark = importlib.import_module("remetheon.research.pnp_evidence_benchmark")
+        kernel = importlib.import_module("remetheon.research.pnp_structural_kernel")
+        outcome = importlib.import_module("remetheon.research.pnp_outcome_engine")
+        for name, public, alias in (
+            ("pnp_recursive_frontier", "family", "hub_family"),
+            ("pnp_algebra_frontier", "xor_block", "xor_block"),
+        ):
+            canonical = importlib.import_module("remetheon.research." + name)
+            legacy = importlib.import_module("math" + "os.research." + name)
+            self.assertIs(legacy, canonical)
+            self.assertEqual(canonical.__package__, "remetheon.research")
+            for attr in (public, "run", "main"):
+                self.assertIs(getattr(legacy, attr), getattr(canonical, attr))
+            self.assertIs(getattr(benchmark, alias), getattr(canonical, public))
+            self.assertIs(canonical.Budget, kernel.Budget)
+            self.assertIs(canonical.Exhausted, kernel.Exhausted)
+            self.assertIs(canonical.checkpoint, outcome.checkpoint)
+
     def test_finite_prover_namespace(self):
         self.assertFalse((ROOT / ("math" + "osx")).exists())
         module = importlib.import_module("remetheonx.autonomy")
