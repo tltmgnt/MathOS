@@ -26,7 +26,7 @@ def rename(value, *, path=False):
             return "remetheon"
         return "Remetheon"
     if not path:
-        value = re.sub(r"(?i)(github\.com/tltmgnt/)" + OLD + r"(?=/|[\s#?)]|$)",
+        value = re.sub(r"(?i)(\btltmgnt/)" + OLD + r"(?=/|[\s#?)]|$)",
                        r"\g<1>REMETHEON-AI", value)
     return PATTERN.sub(replacement, value)
 

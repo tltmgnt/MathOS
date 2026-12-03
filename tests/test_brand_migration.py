@@ -35,6 +35,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(bm.rename(old.upper() + "_HOST"), "REMETHEON_HOST")
         self.assertEqual(bm.rename("https://github.com/tltmgnt/" + old + "/pull/1"),
                          "https://github.com/tltmgnt/REMETHEON-AI/pull/1")
+        self.assertEqual(bm.rename("tltmgnt/" + old), "tltmgnt/REMETHEON-AI")
 
     def test_read_only_plan_and_protection(self):
         old = bm.OLD

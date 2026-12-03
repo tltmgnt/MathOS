@@ -1,0 +1,42 @@
+# Consolidated development review
+
+This branch preserves both development histories with a two-parent merge
+of PR #701 head 94e37671c7fd9721ebd0f9def4f010ee4c958365 and PR #700 head
+21494dae5e3b82f31d8aaa2f78d3a3474df7ed20. It does not change main.
+
+## Distinct evidence scopes
+
+The synthesis and isolated feature fixtures intentionally exercise a
+pre-workspace baseline. The exact historical replay uses the retained
+pre-feature commit 70ed2945a47a79d0eb441f801058d867db210553. Its browser
+report is historical candidate evidence only. The installed-workspace
+browser report is a separate schema, bound to the exact clean combined
+commit/tree and requiring all sixteen installed interaction scenarios
+and twelve timing samples. The release auditor now requires the latter
+rather than treating historical synthesis as installed acceptance.
+Reports remain consistency checks, not authenticated runner evidence.
+
+## Identity migration
+
+The identity-migration workflow creates an actual proposed tracked-tree
+rename patch in a disposable worktree, retains its exact input plan,
+diff statistics and residual text/path lists, and checks patch
+applicability against the original checkout. It has read-only repository
+permissions and never pushes the migration. The reviewed-residual
+override is used only to construct this isolated candidate; it does not
+authorize publication or certify that the protected records are safe to
+rename. The resulting patch requires review, application in a separate
+branch and complete post-migration compatibility checks. Binary records,
+legal notices and protected evidence require independent handling.
+
+Legacy protocol schemas, pinned external compatibility, research records,
+document contents and public import compatibility require deliberate
+migration decisions. Do not modify signed evidence or its claimed
+digests silently. Preserve historical Git commits.
+
+## Release boundary
+
+The combined implementation is a draft. Full Python, Node, isolated
+TopoRepair and browser validation has not been observed passing.
+The migration candidate is not yet applied to the active combined tree.
+Independent acceptance and authorization remain outstanding. HOLD.
