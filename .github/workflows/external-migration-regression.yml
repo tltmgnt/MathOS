@@ -1,0 +1,51 @@
+name: Migrated external namespace regression (read-only)
+on:
+  pull_request:
+    paths:
+      - 'remetheon/research/**'
+      - 'mathos/research/**'
+      - 'tests/independent_pnp_v18_*.py'
+      - 'tools/external_migration_regression.py'
+      - 'tests/test_external_migration_regression.py'
+      - '.github/workflows/external-migration-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: mitchellh/go-sat
+          ref: fc0e735aff48989326f256121b5ed6fc585858c3
+          path: external-satlib
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pnp-v18-frozen-external
+          run-id: '47146610425'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/frozen-external-inputs
+      - run: python -m pip install 'python-sat==1.8.dev24'
+      - run: python -m unittest discover -s tests -p 'test_external_migration_regression.py' -v
+      - run: |
+          python -m tools.external_migration_regression --corpus external-satlib --inputs "${{ runner.temp }}/frozen-external-inputs" --output artifacts/external-migration-regression
+      - run: |
+          cd artifacts/external-migration-regression
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-migration-regression
+          path: artifacts/external-migration-regression/
+          if-no-files-found: warn
