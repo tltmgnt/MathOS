@@ -14,8 +14,8 @@ from mathos.research import pnp_affine_projected_portfolio as projected
 from mathos.research import pnp_native_xor_portfolio as native
 from mathos.research import pnp_incremental_xor_state as incremental
 from mathos.research import pnp_external_satlib_reference as refs
-from mathos.research import pnp_indexed_rup as indexed
-from mathos.research import pnp_bucket_cdcl as optimized
+from remetheon.research import pnp_indexed_rup as indexed
+from remetheon.research import pnp_bucket_cdcl as optimized
 from remetheon.research import pnp_bucket_cdcl_portfolio as candidate
 from remetheon.research import pnp_indexed_rup_portfolio as baseline
 from remetheon.research.pnp_indexed_rup_external import manifest as old_manifest

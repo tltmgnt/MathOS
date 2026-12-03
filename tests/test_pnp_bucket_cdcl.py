@@ -2,10 +2,10 @@ import copy
 import json
 import random
 import unittest
-from mathos.research import pnp_bucket_cdcl as optimized
+from remetheon.research import pnp_bucket_cdcl as optimized
 from remetheon.research import pnp_bucket_cdcl_portfolio as portfolio
 from mathos.research import pnp_conflict_learning as frozen
-from mathos.research import pnp_indexed_rup as indexed
+from remetheon.research import pnp_indexed_rup as indexed
 from mathos.research.pnp_structural_kernel import Budget
 from remetheon.research.pnp_bucket_cdcl_external import manifest
 from mathos.research.pnp_conflict_frontier import bitset20

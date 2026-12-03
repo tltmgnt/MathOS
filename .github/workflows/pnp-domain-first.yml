@@ -5,6 +5,7 @@ on:
       - 'mathos/research/pnp_domain_first*'
       - 'remetheon/research/pnp_domain_first*'
       - 'remetheon/research/pnp_bucket_cdcl*'
+      - 'remetheon/research/pnp_indexed_rup*'
       - 'tests/test_pnp_domain_first.py'
       - '.github/workflows/pnp-domain-first.yml'
       - 'docs/research/PNP_DOMAIN_FIRST.md'

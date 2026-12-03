@@ -5,9 +5,9 @@ branch preference or restart schedule. Only unassigned variables
 reside in score buckets; assigned score changes are installed on undo.
 """
 from collections import defaultdict
-from .pnp_structural_kernel import Exhausted, validate
-from .pnp_proof_library import MAX_ADDITIONS
-from . import pnp_indexed_rup as indexed
+from mathos.research.pnp_structural_kernel import Exhausted, validate
+from mathos.research.pnp_proof_library import MAX_ADDITIONS
+from remetheon.research import pnp_indexed_rup as indexed
 
 
 def propose(n, clauses, b):

@@ -5,7 +5,7 @@ from .pnp_bounded_matching import Meter, Limit
 from .pnp_v18_multifamily import quick, propagation, _attempt
 from .pnp_hall_shared_index import solve as hall
 from .pnp_xor_subsystem import attempt as affine
-from .pnp_bucket_cdcl import attempt as bucket
+from remetheon.research.pnp_bucket_cdcl import attempt as bucket
 
 
 def gate(f,records,b):

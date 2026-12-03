@@ -3,7 +3,7 @@ import json
 import random
 import unittest
 from itertools import product
-from mathos.research import pnp_indexed_rup as indexed
+from remetheon.research import pnp_indexed_rup as indexed
 from remetheon.research import pnp_indexed_rup_portfolio as portfolio
 from mathos.research import pnp_conflict_learning as cdcl
 from mathos.research.pnp_proof_library import rup

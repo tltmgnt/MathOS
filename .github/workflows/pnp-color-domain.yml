@@ -5,6 +5,7 @@ on:
       - 'mathos/research/pnp_color_domain*'
       - 'remetheon/research/pnp_color_domain*'
       - 'remetheon/research/pnp_bucket_cdcl*'
+      - 'remetheon/research/pnp_indexed_rup*'
       - 'tests/test_pnp_color_domain.py'
       - '.github/workflows/pnp-color-domain.yml'
       - 'docs/research/PNP_COLOR_DOMAIN.md'
