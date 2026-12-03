@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 
-from mathos.workspace_verify import verify
+from remetheon.workspace_verify import verify
 
 SCHEMA = "remetheon.workspace-evidence/1"
 MAX_PACKET = 16384

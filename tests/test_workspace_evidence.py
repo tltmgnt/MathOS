@@ -1,6 +1,6 @@
 import copy
 import unittest
-from mathos.workspace_evidence import evidence, digest
+from remetheon.workspace_evidence import evidence, digest
 
 PROOF = {"problem":"2x+5=13","steps":[
     {"rule":"subtract","operand":"5","equation":"2x=8"},

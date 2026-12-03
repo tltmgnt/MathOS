@@ -2,7 +2,7 @@ import unittest
 from fractions import Fraction
 from unittest.mock import patch
 
-from mathos.workspace_tutor import tutor
+from remetheon.workspace_tutor import tutor
 
 
 class TutorTests(unittest.TestCase):
@@ -63,7 +63,7 @@ class TutorTests(unittest.TestCase):
             self.call("derive",unexpected=True)
 
     def test_native_disagreement_fails_closed(self):
-        with patch("mathos.workspace_tutor.MathEngine.solve_linear",return_value={"answer":"9","verification_status":"verified"}):
+        with patch("remetheon.workspace_tutor.MathEngine.solve_linear",return_value={"answer":"9","verification_status":"verified"}):
             with self.assertRaises(RuntimeError):
                 self.call("derive")
 

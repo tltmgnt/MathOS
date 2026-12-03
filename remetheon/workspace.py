@@ -3,11 +3,11 @@ import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from mathos.workspace_ocr import MAX_IMAGE, recognize
-from mathos.workspace_tutor import tutor
-from mathos.workspace_verify import verify
-from mathos.workspace_practice import practice
-from mathos.workspace_evidence import evidence, MAX_PACKET
+from remetheon.workspace_ocr import MAX_IMAGE, recognize
+from remetheon.workspace_tutor import tutor
+from remetheon.workspace_verify import verify
+from remetheon.workspace_practice import practice
+from remetheon.workspace_evidence import evidence, MAX_PACKET
 
 MAX_BODY = 4096
 MAX_JSON_DEPTH = 16
@@ -60,7 +60,7 @@ def solve_problem(payload, solver=None):
         raise ValueError("Enter a problem of 1–512 characters.")
     if solver is None:
         # Reject unsupported or oversized syntax consistently with the tutor.
-        from mathos.workspace_tutor import coefficients, canonical_equation
+        from remetheon.workspace_tutor import coefficients, canonical_equation
         problem = canonical_equation(*coefficients(payload["problem"].strip()))
         # Do not even construct the external-model adapter on this local path.
         from mathos.agents import MultiAgentMathOS

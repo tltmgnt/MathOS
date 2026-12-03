@@ -25,17 +25,20 @@ class RemetheonBrandConsistencyTests(unittest.TestCase):
     def test_public_name_descriptor_and_tagline(self):
         self.assertEqual(self.manifest["schema_version"], "1.0")
         self.assertEqual(self.manifest["brand_id"], "remetheon")
-        self.assertEqual(self.manifest["display_name"], "REMETHEON")
+        self.assertEqual(self.manifest["display_name"], "REMETHEON AI")
         self.assertEqual(self.manifest["descriptor"], "Mathematical Memory Intelligence")
         self.assertEqual(self.manifest["tagline"],
                          "Every insight remembered. Every proof advanced.")
 
-    def test_readme_adopts_brand_without_breaking_legacy_identity(self):
-        self.assertTrue(self.readme.startswith("# REMETHEON\n"))
-        for name in ("MathOS", "TECT-X", "docs/brand/REMETHEON.md",
+    def test_readme_uses_canonical_public_identity(self):
+        self.assertTrue(self.readme.startswith("# REMETHEON AI\n"))
+        self.assertNotIn("math" + "os", self.readme.casefold())
+        for name in ("REMETHEON AI", "TECT-X", "docs/brand/REMETHEON.md",
                      "docs/brand/remetheon.brand.json"):
             with self.subTest(name=name):
                 self.assertIn(name, self.readme)
+        self.assertIn("python -m remetheon.workspace", self.readme)
+        self.assertTrue((ROOT / "RESEARCH_CATALOG.md").is_file())
         self.assertIn("## Millennium Ω research assurance", self.readme)
         self.assertIn("## TECT-X: source-scoped thematic research assurance", self.readme)
 
@@ -69,15 +72,19 @@ class RemetheonBrandConsistencyTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), name)
             self.assertIn("research", path)
 
-    def test_legacy_code_and_public_links_are_stable(self):
+    def test_partial_migration_matches_installed_workspace(self):
         m = self.manifest["migration_policy"]
-        self.assertFalse(m["github_repo_rename"])
-        self.assertFalse(m["rename_imports_or_files"])
+        self.assertTrue(m["github_repo_rename"])
+        self.assertTrue(m["rename_imports_or_files"])
         self.assertTrue(m["preserve_legacy_identifiers"])
-        self.assertEqual(self.manifest["repository"], "tltmgnt/MathOS")
-        self.assertEqual(self.manifest["former_project_name"], "MathOS")
+        self.assertEqual(self.manifest["repository"], "tltmgnt/REMETHEON-AI")
+        self.assertNotIn("former_project_name", self.manifest)
+        self.assertEqual(m["status"], "partial_workspace_namespace_migration")
+        self.assertEqual(m["installed_workspace"], "remetheon.workspace")
+        self.assertTrue((ROOT / "remetheon/workspace.py").is_file())
+        self.assertFalse((ROOT / ("math" + "os") / "workspace.py").exists())
         self.assertEqual(self.manifest["research_technology"], "TECT-X")
-        self.assertTrue((ROOT / "mathos").is_dir())
+        self.assertTrue((ROOT / ("math" + "os")).is_dir())
         self.assertTrue((ROOT / "docs/research/TECT_X_THEMATIC_REGISTER.v1.json").is_file())
 
     def test_proof_scope_and_brand_legal_claims_remain_unverified(self):

@@ -1,7 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const {test} = require("node:test");
-const notation = require("../mathos/workspace_assets/notation.js");
+const notation = require("../remetheon/workspace_assets/notation.js");
 
 function semantic(node) {
   if (node.kind === "group") return semantic(node.value);

@@ -114,7 +114,7 @@ pre {
 <pre>{result}</pre>
 
 <p>Offline mathematical engine — no API key required.</p>
-<p>Optional local learner workspace: start <code>python -m mathos.workspace</code> and visit http://127.0.0.1:8001.</p>
+<p>Optional local learner workspace: start <code>python -m remetheon.workspace</code> and visit http://127.0.0.1:8001.</p>
 <hr>
 <section id="omega-calculator">
   <h2>Ω Welfare Calculator</h2>

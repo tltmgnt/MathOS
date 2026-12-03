@@ -40,3 +40,5 @@ The combined implementation is a draft. Full Python, Node, isolated
 TopoRepair and browser validation has not been observed passing.
 The migration candidate is not yet applied to the active combined tree.
 Independent acceptance and authorization remain outstanding. HOLD.
+
+The installed workspace now resides in `remetheon/workspace.py` and adjacent assets and helper modules. The historical synthesis fixture and older research core still use their original technical namespace until coordinated migration; this is a partial namespace migration, not complete removal.

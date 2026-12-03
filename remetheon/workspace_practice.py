@@ -1,7 +1,7 @@
 """Supplemental algebra practice, not Academy assessment or accreditation."""
 from fractions import Fraction
 
-from mathos.workspace_tutor import tutor, rational, canonical_equation
+from remetheon.workspace_tutor import tutor, rational, canonical_equation
 
 SKILLS = ("isolate", "divide", "signed", "fraction", "classify")
 MAX_INDEX = 59

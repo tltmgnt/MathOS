@@ -1,6 +1,6 @@
 import unittest
 from fractions import Fraction
-from mathos.workspace_practice import practice, exercise, SKILLS
+from remetheon.workspace_practice import practice, exercise, SKILLS
 
 
 class PracticeTests(unittest.TestCase):

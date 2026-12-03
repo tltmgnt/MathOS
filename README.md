@@ -33,7 +33,13 @@ See [workspace usage and validation](docs/WORKSPACE_NATIVE_REVIEW.md), [independ
 
 ### Quick start
 
-The launch command and dependency instructions are maintained in the [native workspace guide](docs/WORKSPACE_NATIVE_REVIEW.md). Run only from a reviewed checkout, and open the loopback address http://127.0.0.1:8001/ after launching. The typed workspace needs no API key. Optional OCR requires trusted Pillow and Tesseract installations. The workspace is not a hosted or multiuser service.
+From the repository root with Python 3.11 or later, run:
+
+```sh
+python -m remetheon.workspace
+```
+
+Additional dependency instructions are maintained in the [native workspace guide](docs/WORKSPACE_NATIVE_REVIEW.md). Run only from a reviewed checkout, and open the loopback address http://127.0.0.1:8001/ after launching. The typed workspace needs no API key. Optional OCR requires trusted Pillow and Tesseract installations. The workspace is not a hosted or multiuser service.
 
 ## ATGA-R and Topological Gap Analysis
 

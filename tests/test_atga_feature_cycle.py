@@ -38,7 +38,7 @@ class Fixture(unittest.TestCase):
         self.artifacts.mkdir()
         (self.artifacts / "review.txt").write_text("Synthetic fixture review only.\n")
         files = {p: (SOURCE / p).read_bytes() for p in fx.DEPENDENCIES}
-        files[syn.WEB] = files[syn.WEB].replace(syn.LINK.encode(), syn.ANCHOR.encode(), 1)
+        files[syn.WEB] = files[syn.WEB].replace(syn.LINK.replace("mathos.workspace", "remetheon.workspace").encode(), syn.ANCHOR.encode(), 1).replace(syn.LINK.encode(), syn.ANCHOR.encode(), 1)
         files.update({"regression.py": b"raise SystemExit(42)\n",
                       "security.py": b"raise SystemExit(0)\n",
                       "independent.py": b"raise SystemExit(0)\n"})

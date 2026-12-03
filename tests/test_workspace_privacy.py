@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 import threading
 from http.client import HTTPConnection
-from mathos.workspace import LocalServer, WorkspaceHandler, strict_json, solve_problem
+from remetheon.workspace import LocalServer, WorkspaceHandler, strict_json, solve_problem
 
 
 class PrivacyTests(unittest.TestCase):

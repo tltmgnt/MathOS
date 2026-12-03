@@ -13,7 +13,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from mathos.workspace import LocalServer, WorkspaceHandler
+from remetheon.workspace import LocalServer, WorkspaceHandler
 from mathos.research import atga_acceptance as ac
 from mathos.research import atga_installed_browser as installed
 

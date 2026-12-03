@@ -4,7 +4,7 @@ from http.client import HTTPConnection
 import threading
 import unittest
 
-from mathos.workspace import LocalServer, WorkspaceHandler, solve_problem
+from remetheon.workspace import LocalServer, WorkspaceHandler, solve_problem
 
 
 class WorkspaceTests(unittest.TestCase):

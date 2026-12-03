@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'mathos/workspace.py'
-      - 'mathos/workspace_ocr.py'
-      - 'mathos/workspace_tutor.py'
-      - 'mathos/workspace_verify.py'
-      - 'mathos/workspace_practice.py'
-      - 'mathos/workspace_evidence.py'
+      - 'remetheon/workspace.py'
+      - 'remetheon/workspace_ocr.py'
+      - 'remetheon/workspace_tutor.py'
+      - 'remetheon/workspace_verify.py'
+      - 'remetheon/workspace_practice.py'
+      - 'remetheon/workspace_evidence.py'
       - 'tests/test_workspace_evidence.py'
       - 'tests/test_workspace_practice.py'
       - 'tests/test_workspace_progress.cjs'
@@ -19,7 +19,7 @@ on:
       - 'tests/test_workspace_ocr.py'
       - 'tools/brand_migration.py'
       - 'tests/test_brand_migration.py'
-      - 'mathos/workspace_assets/**'
+      - 'remetheon/workspace_assets/**'
       - 'mathos/core.py'
       - 'mathos/agents.py'
       - 'mathos/ai_engine.py'
@@ -35,12 +35,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mathos/workspace.py'
-      - 'mathos/workspace_ocr.py'
-      - 'mathos/workspace_tutor.py'
-      - 'mathos/workspace_verify.py'
-      - 'mathos/workspace_practice.py'
-      - 'mathos/workspace_evidence.py'
+      - 'remetheon/workspace.py'
+      - 'remetheon/workspace_ocr.py'
+      - 'remetheon/workspace_tutor.py'
+      - 'remetheon/workspace_verify.py'
+      - 'remetheon/workspace_practice.py'
+      - 'remetheon/workspace_evidence.py'
       - 'tests/test_workspace_evidence.py'
       - 'tests/test_workspace_practice.py'
       - 'tests/test_workspace_progress.cjs'
@@ -51,7 +51,7 @@ on:
       - 'tests/test_workspace_ocr.py'
       - 'tools/brand_migration.py'
       - 'tests/test_brand_migration.py'
-      - 'mathos/workspace_assets/**'
+      - 'remetheon/workspace_assets/**'
       - 'mathos/core.py'
       - 'mathos/agents.py'
       - 'mathos/ai_engine.py'
@@ -86,15 +86,15 @@ jobs:
         run: python -m unittest discover -s tests -p test_workspace_privacy.py -v
       - name: Workspace JavaScript syntax
         run: |
-          node --check mathos/workspace_assets/workspace.js
-          node --check mathos/workspace_assets/notation.js
-          node --check mathos/workspace_assets/capture.js
-          node --check mathos/workspace_assets/canvas.js
-          node --check mathos/workspace_assets/voice.js
-          node --check mathos/workspace_assets/tutor.js
-          node --check mathos/workspace_assets/verify.js
-          node --check mathos/workspace_assets/practice.js
-          node --check mathos/workspace_assets/evidence.js
+          node --check remetheon/workspace_assets/workspace.js
+          node --check remetheon/workspace_assets/notation.js
+          node --check remetheon/workspace_assets/capture.js
+          node --check remetheon/workspace_assets/canvas.js
+          node --check remetheon/workspace_assets/voice.js
+          node --check remetheon/workspace_assets/tutor.js
+          node --check remetheon/workspace_assets/verify.js
+          node --check remetheon/workspace_assets/practice.js
+          node --check remetheon/workspace_assets/evidence.js
       - name: Structured notation parser and renderer tests
         run: node --test tests/test_workspace_notation.cjs
       - name: Scratchpad model and region checks

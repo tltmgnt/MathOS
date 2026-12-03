@@ -1,6 +1,6 @@
-# Contributing to MathOS
+# Contributing to REMETHEON AI
 
-Thanks for helping improve MathOS. Contributions should make claims easier to inspect, reproduce, test, and responsibly apply.
+Thanks for helping improve REMETHEON AI. Contributions should make claims easier to inspect, reproduce, test, and responsibly apply.
 
 ## Contribution expectations
 
