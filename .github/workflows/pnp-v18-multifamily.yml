@@ -2,6 +2,7 @@ name: PNP v18 multi-family certificate routing
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_xor_*.py'
       - 'mathos/research/pnp_hall_*.py'
       - 'remetheon/research/pnp_hall_library_router.py'
       - 'remetheon/research/pnp_hall_witness_memory.py'
@@ -11,7 +12,7 @@ on:
       - 'remetheon/research/pnp_hall_embedding_search.py'
       - 'remetheon/research/pnp_hall_rectangular_embedding.py'
       - 'remetheon/research/pnp_v18_multifamily.py'
-      - 'mathos/research/pnp_xor_subsystem.py'
+      - 'remetheon/research/pnp_xor_subsystem.py'
       - 'mathos/research/pnp_structural_kernel.py'
       - 'formal/PnpCompositePaths.lean'
       - 'formal/PnpSignedHorn.lean'

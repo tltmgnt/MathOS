@@ -1,7 +1,7 @@
 """Dense ternary CDCL with indexed replay; preserve coloring fallback."""
 import time
 from remetheon.research import pnp_indexed_rup as indexed
-from mathos.research.pnp_xor_subsystem import eligible as xor_eligible
+from remetheon.research.pnp_xor_subsystem import eligible as xor_eligible
 from remetheon.research import pnp_coloring_portfolio as baseline
 from mathos.research.pnp_structural_kernel import validate
 from mathos.research.pnp_unified_portfolio import fingerprint

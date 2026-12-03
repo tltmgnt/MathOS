@@ -4,7 +4,7 @@ from collections import defaultdict, deque
 from itertools import combinations
 from remetheon.research.pnp_bounded_matching import Meter, Limit, normalize, check
 from remetheon.research.pnp_hall_shared_index import solve as hall
-from mathos.research.pnp_xor_subsystem import attempt as xor_attempt
+from remetheon.research.pnp_xor_subsystem import attempt as xor_attempt
 
 
 def verify_unit(n,f,c,b):

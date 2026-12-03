@@ -173,3 +173,7 @@ The learned routing engine and development frontier now reside in `remetheon/res
 ### Certified conflict learning namespace migration
 
 The conflict-learning engine, portfolio and frontier now reside in `remetheon/research`. Source changes are limited to dependency imports; mathematical search, certificate replay, schemas and resource limits are unchanged. Thirteen research consumers, ten existing test suites, namespace regression coverage and fourteen workflow definitions are updated. The preceding head's repository identity migration candidate passed. Historical manifests and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.
+
+### XOR structural reasoning migration
+
+The XOR subsystem, portfolio and frontier now reside in `remetheon/research`. Source changes are limited to dependency imports; mathematical inference, search, schemas, resource accounting and certificate replay are unchanged. Ten research consumers, four existing test suites, namespace regression coverage and nine workflow definitions are updated. Historical manifests and the frozen external subject gate remain unchanged. Dependency discovery used default-branch search and exact-head inspection, not exhaustive whole-tree runtime validation. Release HOLD.

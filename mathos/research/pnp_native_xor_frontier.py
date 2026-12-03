@@ -9,7 +9,7 @@ from . import pnp_native_xor_portfolio as candidate
 from . import pnp_affine_projected_portfolio as baseline
 from . import pnp_affine_projected as projected
 from .pnp_affine_projected_frontier import manifest as old_manifest, reference as old_reference, GROUPS as OLD_GROUPS
-from .pnp_xor_frontier import encode
+from remetheon.research.pnp_xor_frontier import encode
 from remetheon.research.pnp_conflict_frontier import bitset20
 from .pnp_adaptive_frontier import certificate_bytes
 from .pnp_failure_synthesis import audit as audit_v13

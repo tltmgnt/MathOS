@@ -2,6 +2,7 @@ name: PNP partial XOR subsystem certificates
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_xor_*.py'
       - 'tests/test_pnp_xor_subsystem.py'
@@ -31,9 +32,9 @@ jobs:
           python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-xor/source.json > /dev/null
           python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-xor/source.json --checkpoint artifacts/pnp-xor/scheduler.json > /dev/null
           python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --checkpoint artifacts/pnp-xor/failures.json > /dev/null
-          python -m mathos.research.pnp_xor_frontier --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --failures artifacts/pnp-xor/failures.json --checkpoint artifacts/pnp-xor/report.json | tee artifacts/pnp-xor/summary.json
+          python -m remetheon.research.pnp_xor_frontier --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --failures artifacts/pnp-xor/failures.json --checkpoint artifacts/pnp-xor/report.json | tee artifacts/pnp-xor/summary.json
       - run: |
-          python -m mathos.research.pnp_xor_frontier --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --failures artifacts/pnp-xor/failures.json --audit artifacts/pnp-xor/report.json --gate
+          python -m remetheon.research.pnp_xor_frontier --benchmark artifacts/pnp-xor/source.json --scheduler artifacts/pnp-xor/scheduler.json --failures artifacts/pnp-xor/failures.json --audit artifacts/pnp-xor/report.json --gate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

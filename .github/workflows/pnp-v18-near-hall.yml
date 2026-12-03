@@ -2,6 +2,7 @@ name: PNP v18 near Hall model recovery
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_hall_*.py'
       - 'remetheon/research/pnp_hall_library_router.py'
@@ -21,7 +22,7 @@ on:
       - 'mathos/research/pnp_proof_library.py'
       - 'mathos/research/pnp_proof_abstraction.py'
       - 'formal/PnpConflictLearning.lean'
-      - 'mathos/research/pnp_xor_subsystem.py'
+      - 'remetheon/research/pnp_xor_subsystem.py'
       - 'mathos/research/pnp_structural_kernel.py'
       - 'formal/PnpCompositePaths.lean'
       - 'formal/PnpSignedHorn.lean'

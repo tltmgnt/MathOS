@@ -2,6 +2,7 @@ name: PNP focused SAT repair seed ablation
 on:
   pull_request:
     paths:
+      - 'remetheon/research/pnp_xor_*.py'
       - 'remetheon/research/pnp_conflict_*.py'
       - 'mathos/research/pnp_focused_sat*'
       - 'remetheon/research/pnp_focused_sat*'
