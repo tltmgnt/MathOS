@@ -29,9 +29,9 @@ def require(ok,message):
         raise ValueError(message)
 
 
-def candidate(n,clauses):
+def candidate(n,clauses,*,limits=None):
     search.validate(clauses,n)
-    budget=c.Budget(CANDIDATE_LIMITS)
+    budget=c.Budget(CANDIDATE_LIMITS if limits is None else limits)
     trace=[]
     start=time.perf_counter_ns()
     result={"decision":"UNKNOWN","verified":False}
