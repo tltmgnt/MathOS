@@ -31,6 +31,9 @@ theorem checked_conflict {n : Nat} (cnf : List (Clause n))
     Refutation cnf p := by
   apply Refutation.conflict (clause := clause) hc
   intro lit hm
+  -- Expose the decidable list membership before using of_decide_eq_true.
+  -- Falsified is an abstract proposition, not a registered decidable predicate.
+  change (lit.1, !lit.2) ∈ p
   exact of_decide_eq_true (all_at clause _ h lit hm)
 
 theorem checked_unit {n : Nat} (cnf : List (Clause n))

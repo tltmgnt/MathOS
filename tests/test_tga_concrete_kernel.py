@@ -12,6 +12,15 @@ class ConcreteKernelTests(unittest.TestCase):
         source=(k.ROOT/"formal/TGAConcreteRefutation.lean").read_text(encoding="utf-8")
         self.assertEqual(source.splitlines()[0],"import TGACoverageEncoding")
 
+    def test_conflict_adapter_exposes_decidable_membership(self):
+        source=(k.ROOT/"formal/TGAConcreteRefutation.lean").read_text(encoding="utf-8")
+        conflict=source.split("theorem checked_conflict",1)[1].split("theorem checked_unit",1)[0]
+        self.assertIn("change (lit.1, !lit.2) ∈ p",conflict)
+        self.assertLess(conflict.index("change (lit.1, !lit.2) ∈ p"),
+                        conflict.index("exact of_decide_eq_true"))
+        # A source-level regression guard is not the Lean kernel proof.
+        self.assertNotIn("classical",conflict)
+
     def test_partition_is_complete_and_disjoint(self):
         rows={}
         for name in k.EXPECTED_CASES:
