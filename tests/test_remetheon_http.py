@@ -59,6 +59,7 @@ class TestRemetheonHTTP(unittest.TestCase):
 
         self.assertEqual(status, 200)
         self.assertIn("<title>REMETHEON AI</title>", page)
+        self.assertIn("<h1>REMETHEON AI</h1>", page)
         self.assertIn("Solve & Verify", page)
 
     def test_equation_solution(self):

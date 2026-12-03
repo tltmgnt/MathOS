@@ -11,6 +11,7 @@ class TestRemetheonWeb(unittest.TestCase):
 
     def test_page_has_title(self):
         self.assertIn("<title>REMETHEON AI</title>", PAGE)
+        self.assertIn("<h1>REMETHEON AI</h1>", PAGE)
 
     def test_page_has_equation_input(self):
         self.assertIn('name="problem"', PAGE)
