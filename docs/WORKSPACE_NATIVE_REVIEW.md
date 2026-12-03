@@ -215,3 +215,46 @@ trials remain required. These are required counts, not confirmed passing
 CI results. Independent educational, accessibility and mathematical
 acceptance remain outstanding. Full repository identity migration has
 not yet been applied. Release HOLD.
+
+## Step-level affine proof verification
+
+The learner can enter an original affine equation in x, then up to twelve
+lines of declared algebraic transformations. For example, with
+2x + 5 = 13 in the original equation field:
+
+```text
+subtract 5: 2x = 8
+divide 2: x = 4
+```
+
+The endpoint /api/verify-steps parses both sides into exact rational
+coefficient/constant pairs. It independently computes the expected
+next pair on each side for simplify, swap, add/subtract a rational
+constant, and multiply/divide by a nonzero rational constant. A different
+operation producing the same solution is not sufficient to pass the
+declared rule. Simplification includes expansion and combining affine
+terms. The parser does not evaluate executable text. It supports
+parentheses and constant denominators, but rejects nonlinear variable
+products, variable denominators, powers and out-of-bound arithmetic.
+Use explicit parentheses to avoid ambiguous multiplication/division.
+
+For degenerate equations, classify: all or classify: none checks the
+constant solution set; classification must be the final step. Each
+accepted transformation returns before/expected/actual coefficients
+and solution-set preservation evidence. An invalid step returns a
+reason and, where the next equation parses, expected/actual evidence.
+Unsupported syntax is distinguished from a false transformation.
+Later steps are blocked after the first unverified step. Verified
+intermediate steps are not a completed proof: completion requires
+normalized x isolated on the left and a constant on the right, or
+a valid degenerate classification. No general proof certification,
+inequality solving, nonlinear theorem proving or independent acceptance
+is claimed. The verifier does not change the native solver's scope.
+
+The editor uses local requests and clears stale evidence when the
+original equation or proof text changes. No persistent learner record
+is introduced. Required coverage adds eight Python verifier methods,
+three JavaScript editor tests, one HTTP test and one browser scenario.
+The three editor tests passed in the V8 smoke adapter; complete
+Python/Node/browser CI remains unconfirmed. The legacy repository
+namespace migration remains pending; release HOLD.
