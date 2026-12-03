@@ -1,5 +1,5 @@
 """
-MathOS — Unified AI Reasoning System.
+REMETHEON AI — Unified AI Reasoning System.
 
 Core capabilities:
 - Mathematical intelligence
