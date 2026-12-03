@@ -7,10 +7,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101827;color:#f2f5fa;font:16px/1.55 system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:24px}h1,h2{line-height:1.2}section{background:#1e293b;padding:20px;border-radius:12px;margin:16px 0}label{display:block;font-weight:600}textarea,button{font:inherit;padding:12px;border-radius:6px}textarea{width:100%;background:#0f172a;color:white;border:1px solid #94a3b8}button{background:#b8dcff;color:#10233b;border:0;margin:8px 8px 8px 0;cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #facc15;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#b8dcff}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding:12px}}
  fieldset{min-width:0;margin:12px 0;padding:10px;border:1px solid #64748b;border-radius:8px}.notation-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.notation-tools button{margin:0;padding:8px 12px;background:#dbeafe}.notation-preview{background:#0f172a;border:1px solid #64748b;padding:12px;border-radius:8px;overflow:auto;max-width:100%;min-height:64px}.notation-preview math{font-size:1.25em}.notation-note{font-size:.9rem;color:#cbd5e1;overflow-wrap:anywhere}.layout section{min-width:0}#history{overflow-wrap:anywhere}
+.scratch-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#fff;overflow:hidden;border-radius:4px}.scratch-wrap canvas{display:block;width:100%;height:100%;touch-action:none}.scratch-region{position:absolute;border:2px dashed #2563eb;background:#2563eb20;pointer-events:none}.scratch-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.scratch-tools button{margin:0}.scratch-tools button[aria-pressed="true"]{outline:2px solid #facc15}.scratch-coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scratch-coords input{width:100%;min-width:0}input[type=file]{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <script src="/notation.js" defer></script>
 <script src="/workspace.js" defer></script>
 <script src="/capture.js" defer></script>
+<script src="/canvas.js" defer></script>
 </head>
 <body>
 <main>
@@ -43,6 +45,18 @@
 <button type="button" id="capture-confirm" disabled>Confirm and insert equation</button>
 <button type="button" id="capture-clear">Discard image and text</button>
 </fieldset>
+<fieldset id="scratch-panel"><legend>Mathematical scratchpad</legend>
+<p class="notation-note">Draw or annotate locally. Import a printed equation image, select a rectangle, and stage only that region for recognition. Drawings are not verified mathematics.</p>
+<div class="scratch-tools"><button type="button" id="scratch-draw" aria-pressed="true">Draw</button><button type="button" id="scratch-select" aria-pressed="false">Select region</button>
+<label for="scratch-color">Ink</label><select id="scratch-color"><option value="#172033">Black</option><option value="#2563eb">Blue</option><option value="#b91c1c">Red</option></select>
+<label for="scratch-width">Width</label><select id="scratch-width"><option value="2">Thin</option><option value="4" selected>Medium</option><option value="8">Thick</option></select>
+<button type="button" id="scratch-undo" disabled>Undo stroke</button><button type="button" id="scratch-redo" disabled>Redo stroke</button><button type="button" id="scratch-clear">Clear scratchpad</button></div>
+<label for="scratch-file">Load local background image</label><input type="file" id="scratch-file" accept="image/png,image/jpeg">
+<div class="scratch-wrap"><canvas id="scratch-canvas" width="960" height="540" role="img" aria-label="Drawing surface; use typed notation as an alternative">Use the equation editor if drawing is unavailable.</canvas><div id="scratch-selection" class="scratch-region" hidden></div></div>
+<p class="notation-note">Keyboard alternative for selection: enter rectangle coordinates in canvas pixels.</p>
+<div class="scratch-coords"><label>X <input id="scratch-x" type="number" min="0" max="952" value="0"></label><label>Y <input id="scratch-y" type="number" min="0" max="532" value="0"></label><label>Width <input id="scratch-w" type="number" min="8" max="960" value="960"></label><label>Height <input id="scratch-h" type="number" min="8" max="540" value="540"></label></div>
+<button type="button" id="scratch-set-region">Set region</button><button type="button" id="scratch-ocr" disabled>Stage selected region for OCR</button>
+<p id="scratch-status" role="status" aria-live="polite">Ready. Draw with mouse, touch or pen.</p></fieldset>
 <p id="status" role="status" aria-live="polite">Ready.</p>
 <h2>Result</h2><pre id="result" aria-live="polite">No result yet.</pre></section>
 <section aria-labelledby="history-heading"><h2 id="history-heading">This page's history</h2><p>Only held in this page's memory; reload or clear to discard.</p><ol id="history"></ol></section>
