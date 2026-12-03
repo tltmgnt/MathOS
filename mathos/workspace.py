@@ -5,6 +5,7 @@ from pathlib import Path
 
 from mathos.workspace_ocr import MAX_IMAGE, recognize
 from mathos.workspace_tutor import tutor
+from mathos.workspace_verify import verify
 
 MAX_BODY = 4096
 ASSETS = Path(__file__).with_name("workspace_assets")
@@ -55,7 +56,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                   "/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
                   "/canvas.js": ("canvas.js", "text/javascript; charset=utf-8"),
                   "/voice.js": ("voice.js", "text/javascript; charset=utf-8"),
-                  "/tutor.js": ("tutor.js", "text/javascript; charset=utf-8")}
+                  "/tutor.js": ("tutor.js", "text/javascript; charset=utf-8"),
+                  "/verify.js": ("verify.js", "text/javascript; charset=utf-8")}
         if self.path not in assets:
             self.json_response(404, {"error": "Not found"})
             return
@@ -67,7 +69,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 ["http://127.0.0.1:" + str(self.server.server_port)]):
             self.json_response(403, {"error": "Same-origin request required"})
             return
-        if self.path not in ("/api/solve", "/api/ocr", "/api/tutor"):
+        if self.path not in ("/api/solve", "/api/ocr", "/api/tutor", "/api/verify-steps"):
             self.json_response(404, {"error": "Not found"})
             return
         ocr = self.path == "/api/ocr"
@@ -91,8 +93,9 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 self.json_response(200, recognize(raw, types[0]))
                 return
             data = json.loads(raw.decode("utf-8"))
-            self.json_response(200, tutor(data) if self.path == "/api/tutor" else solve_problem(data))
-        except (ValueError, TypeError, KeyError, OverflowError):
+            handler = {"/api/tutor": tutor, "/api/verify-steps": verify, "/api/solve": solve_problem}[self.path]
+            self.json_response(200, handler(data))
+        except (ValueError, TypeError, KeyError, ArithmeticError):
             self.json_response(400, {"error": "Unsupported or invalid input"})
         except (OSError, RuntimeError):
             self.json_response(503, {"error": "Local processing unavailable"})
