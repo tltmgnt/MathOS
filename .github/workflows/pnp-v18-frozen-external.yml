@@ -31,15 +31,37 @@ jobs:
       - run: python -m pip install 'python-sat==1.8.dev24'
       - run: |
           set -euo pipefail
-          git diff --exit-code 837e2083970b9af0a873a399b9035aa474eda9fe HEAD -- 'mathos/research/*.py'
-          mkdir -p artifacts/pnp-v18-frozen-external
-          python -m mathos.research.pnp_evidence_benchmark --checkpoint artifacts/pnp-v18-frozen-external/source.json > /dev/null
-          python -m mathos.research.pnp_evidence_scheduler --benchmark artifacts/pnp-v18-frozen-external/source.json --checkpoint artifacts/pnp-v18-frozen-external/scheduler.json > /dev/null
-          python -m mathos.research.pnp_failure_synthesis --benchmark artifacts/pnp-v18-frozen-external/source.json --scheduler artifacts/pnp-v18-frozen-external/scheduler.json --checkpoint artifacts/pnp-v18-frozen-external/failures.json > /dev/null
-          export PYTHONPATH=.
-          python tests/independent_pnp_v18_external_probe.py --corpus external-satlib --benchmark artifacts/pnp-v18-frozen-external/source.json --scheduler artifacts/pnp-v18-frozen-external/scheduler.json --failures artifacts/pnp-v18-frozen-external/failures.json --report artifacts/pnp-v18-frozen-external/report.json
-          python tests/independent_pnp_v18_external_probe.py --corpus external-satlib --benchmark artifacts/pnp-v18-frozen-external/source.json --scheduler artifacts/pnp-v18-frozen-external/scheduler.json --failures artifacts/pnp-v18-frozen-external/failures.json --audit artifacts/pnp-v18-frozen-external/report.json | tee artifacts/pnp-v18-frozen-external/audit.json
-          (cd artifacts/pnp-v18-frozen-external && sha256sum *.json > SHA256SUMS && sha256sum --check SHA256SUMS)
+          # Replay the frozen engines from their original Git subject, not the
+          # migrated PR tree. Keep the pre-scoring manifest and historical harness.
+          frozen=837e2083970b9af0a873a399b9035aa474eda9fe
+          harness=9ea17bc93a08988ff6349cb149a957007df62637
+          manifest=mathos/research/pnp_v18_frozen_external_manifest.json
+          test "$(git rev-parse "HEAD:$manifest")" = ed8b5a119e4875b7000bb83f9c69e324a86284f3
+          test "$(git rev-parse "$harness:$manifest")" = ed8b5a119e4875b7000bb83f9c69e324a86284f3
+          out="$GITHUB_WORKSPACE/artifacts/pnp-v18-frozen-external"
+          corpus="$GITHUB_WORKSPACE/external-satlib"
+          mkdir -p "$out"
+          work="$(mktemp -d)"
+          git worktree add --detach "$work/frozen" "$frozen"
+          trap 'git worktree remove --force "$work/frozen"; rm -rf "$work"' EXIT
+          cd "$work/frozen"
+          test "$(git rev-parse HEAD)" = "$frozen"
+          test ! -e "$manifest"
+          test ! -e tests/independent_pnp_v18_external_probe.py
+          git show "$harness:$manifest" > "$manifest"
+          git show "$harness:tests/independent_pnp_v18_external_probe.py" > tests/independent_pnp_v18_external_probe.py
+          git diff --exit-code "$frozen" HEAD -- 'mathos/research/*.py'
+          git diff --exit-code "$frozen" -- 'mathos/research/*.py'
+          printf '%s\n' "$frozen" > "$out/FROZEN_ENGINE_SHA"
+          printf '%s\n' "$harness" > "$out/HARNESS_SHA"
+          export PYTHONPATH="$PWD"
+          python -m mathos.research.pnp_evidence_benchmark --checkpoint "$out/source.json" > /dev/null
+          python -m mathos.research.pnp_evidence_scheduler --benchmark "$out/source.json" --checkpoint "$out/scheduler.json" > /dev/null
+          python -m mathos.research.pnp_failure_synthesis --benchmark "$out/source.json" --scheduler "$out/scheduler.json" --checkpoint "$out/failures.json" > /dev/null
+          python tests/independent_pnp_v18_external_probe.py --corpus "$corpus" --benchmark "$out/source.json" --scheduler "$out/scheduler.json" --failures "$out/failures.json" --report "$out/report.json"
+          python tests/independent_pnp_v18_external_probe.py --corpus "$corpus" --benchmark "$out/source.json" --scheduler "$out/scheduler.json" --failures "$out/failures.json" --audit "$out/report.json" | tee "$out/audit.json"
+          git diff --exit-code "$frozen" -- 'mathos/research/*.py'
+          (cd "$out" && sha256sum *.json FROZEN_ENGINE_SHA HARNESS_SHA > SHA256SUMS && sha256sum --check SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: pnp-v18-frozen-external

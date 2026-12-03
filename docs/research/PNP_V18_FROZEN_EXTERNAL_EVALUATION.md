@@ -38,3 +38,7 @@ Five arms: frozen phase14, phase13, bucket standalone, full current-base bucket 
 ## Obligations
 
 Do not optimize against the newly frozen 24-case manifest before completing and recording the comparison. Only after that evaluate a separately frozen routing hypothesis on a new disjoint sample, e.g. reserve a sufficient affine quota when complete parity patterns are detected. Larger external corpora, independent third-party selection, robust timing, full implementation formalization and unrestricted complexity remain unresolved. No claim of P versus NP resolution.
+
+## Historical replay after the namespace migration
+
+The frozen evaluation workflow uses a detached worktree at engine revision `837e2083970b9af0a873a399b9035aa474eda9fe`, with the original external probe and pre-scoring manifest taken from historical revision `9ea17bc93a08988ff6349cb149a957007df62637`. The manifest blob must match the preregistered identifier both in the submitted tree and historical harness. Engine source is checked before and after replay; the original independent audit dependencies are supplied by the frozen worktree. Both source revisions are recorded with the output digests. This replay is historical evidence only, not validation of migrated engine implementations or release authorization. The current namespace must pass its separate regression workflows.
