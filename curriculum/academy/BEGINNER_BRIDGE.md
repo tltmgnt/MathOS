@@ -49,3 +49,5 @@ for n in range(-10, 11):
 - **Proof and transfer standard:** [TOPO-406](../TOPO-406-proof-explanation-transfer.md).
 
 A teacher may waive prerequisites after documenting an equivalent capability, but the academy validator only checks the default pathway's metadata; it cannot evaluate waiver decisions.
+
+Optional preparation: [private supplemental algebra practice](ALGEBRA_PRACTICE.md). Practice targets do not replace the human-reviewed course assessments.
