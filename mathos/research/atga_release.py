@@ -13,7 +13,7 @@ import ssl
 from mathos.research import atga_acceptance as ac
 from mathos.research import atga_advisory as adv
 from mathos.research import atga_benchmark as bench
-from mathos.research import atga_native_browser as native
+from mathos.research import atga_installed_browser as installed
 from mathos.research import atga_execute as ex
 from mathos.research import atga_repair as planner
 from mathos.research import interface_gaps as gaps
@@ -156,7 +156,7 @@ def audit(source, benchmark=None, expected_digest=None, runs=None, *, allow_live
             failures["benchmark_summary"] = "rejected"
     if browser_report is not None:
         try:
-            checks["native_browser_summary"] = native.check_summary(browser_report, current, expected_browser_digest)
+            checks["native_browser_summary"] = installed.check_summary(browser_report, current, expected_browser_digest)
         except (ValueError, TypeError, KeyError, AttributeError):
             failures["native_browser_summary"] = "rejected"
     if allow_live is True:
@@ -199,7 +199,7 @@ def audit(source, benchmark=None, expected_digest=None, runs=None, *, allow_live
             "external_open": EXTERNAL, "independent_security_certified": False,
             "release_disposition": "HOLD", "execution_authorized": False,
             "publication_authorized": False,
-            "scope": "Benchmark and candidate browser summary consistency and public CI metadata only; external gates cannot self-close"}
+            "scope": "Benchmark and installed browser summary consistency and public CI metadata only; external gates cannot self-close"}
     return {"body": body, "digest": ex.fingerprint(body)}
 
 

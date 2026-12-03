@@ -142,4 +142,9 @@ jobs:
           python -m pip install 'playwright==1.57.0'
           python -m playwright install --with-deps chromium
       - name: Actual workspace browser checks
-        run: PYTHONPATH=. python tests/workspace_browser_checks.py
+        run: PYTHONPATH=. python tests/workspace_browser_checks.py --output "$RUNNER_TEMP/installed-browser.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-browser-observations
+          path: ${{ runner.temp }}/installed-browser.json

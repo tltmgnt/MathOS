@@ -93,13 +93,23 @@ jobs:
       - name: Native browser harness tests
         working-directory: subject
         run: python -m unittest discover -s tests -p test_atga_native_browser.py -v
-      - name: Native workspace browser benchmark
+      - name: Historical candidate browser fixture
         working-directory: subject
         run: |
           temp=$(mktemp -d)
           git worktree add --detach "$temp/subject" 70ed2945a47a79d0eb441f801058d867db210553
           trap 'git worktree remove --force "$temp/subject"; rm -rf "$temp"' EXIT
-          python -m mathos.research.atga_native_browser ../reviewed-tru "$temp/subject" --allow-reviewed-browser-run --output ../atga-native-browser.json
+          python -m mathos.research.atga_native_browser ../reviewed-tru "$temp/subject" --allow-reviewed-browser-run --output ../atga-historical-browser.json
+      - name: Native workspace browser benchmark
+        working-directory: subject
+        run: PYTHONPATH=. python tests/workspace_browser_checks.py --output ../atga-native-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atga-browser-observations
+          path: |
+            atga-native-browser.json
+            atga-historical-browser.json
       - if: always()
         run: |
           if test -f atga-native-browser.json; then

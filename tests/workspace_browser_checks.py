@@ -3,7 +3,9 @@
 Run on a separately reviewed, disposable nonroot Linux runner.
 No external model assets, no disabled Chromium sandbox.
 """
+import argparse
 import json
+from pathlib import Path
 import math
 import os
 import statistics
@@ -12,9 +14,10 @@ import time
 from urllib.parse import urlsplit
 
 from mathos.workspace import LocalServer, WorkspaceHandler
+from mathos.research import atga_acceptance as ac
+from mathos.research import atga_installed_browser as installed
 
-CASES = ("native-math", "unsupported-input", "keyboard-controls", "responsive-layout",
-         "page-history-isolation", "clear-inflight", "interaction-timing", "editable-notation", "image-confirmation", "scratchpad-region", "voice-confirmation", "contextual-tutor", "step-verification", "adaptive-practice", "privacy-accessibility", "research-evidence")
+CASES = installed.CASES
 TRIALS = 12
 
 def require(condition, message):
@@ -436,6 +439,13 @@ def run_cases(browser, origin):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    subject = ac.subject(root)
+    if args.output and (args.output.resolve().is_relative_to(root) or args.output.exists()):
+        raise ValueError("Use a new output path outside the source checkout")
     if os.name != "posix" or os.geteuid() == 0:
         raise ValueError("Unprivileged browser runner required")
     from importlib.metadata import version
@@ -450,14 +460,18 @@ def main():
                 browser = p.chromium.launch(headless=True, chromium_sandbox=True, timeout=20000)
                 try:
                     rows, timings = run_cases(browser, "http://127.0.0.1:" + str(server.server_port))
-                    result = {"schema": "mathos.workspace-native-observations/1",
-                              "browser": browser.version, "cases": rows, "interaction_timings": timings,
-                              "release_disposition": "HOLD", "verified_gate_count": 0}
+                    result = installed.report(subject, browser.version, rows, timings)
                 finally:
                     browser.close()
         finally:
             server.shutdown()
             thread.join(timeout=5)
+    if ac.subject(root) != subject:
+        raise ValueError("Installed source changed during browser run")
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as out:
+            json.dump(result, out, indent=2, sort_keys=True)
+            out.write("\n")
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if len(rows) == len(CASES) and all(row["status"] == "PASS" for row in rows) else 1
 
