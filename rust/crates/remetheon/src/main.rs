@@ -1,5 +1,5 @@
 use remetheon::{ai_solve, audit_evidence, digest_json, solve_linear};
-use remetheon::efo::{export_chain, verify_export, EfoExport, EfoRecord, FalsificationTest, TestOutcome};
+use remetheon::efo::{evaluate_test, export_chain, register_test, verify_export, EfoExport, EfoRecord, FalsificationTest, TestOutcome};
 use remetheon::memory::{append_memory, verify_ledger, ResearchMemory};
 use serde_json::{json, Value};
 use std::{env, fs, path::Path};
@@ -34,6 +34,26 @@ fn main() {
             .and_then(|entry|serde_json::to_string_pretty(&entry).map_err(|e|e.to_string())),
         "memory-list" if args.len() >= 3 => verify_ledger(Path::new(&args[2]))
             .and_then(|entries|serde_json::to_string_pretty(&entries).map_err(|e|e.to_string())),
+        "efo-register" if args.len() == 9 => {
+            read_json::<EfoRecord>(&args[2]).and_then(|hypothesis| {
+                let threshold = args[5].parse::<f64>().map_err(|_| "threshold must be a finite number".to_string())?;
+                register_test(&hypothesis, &args[3], &args[4], threshold, &args[6], &args[7])
+            }).and_then(|test| {
+                let bytes = serde_json::to_vec_pretty(&test).map_err(|e| e.to_string())?;
+                fs::write(&args[8], bytes).map_err(|e| format!("write {}: {e}", args[8]))?;
+                serde_json::to_string_pretty(&json!({"status":"registered","test_digest":test.digest()?,"path":args[8],"research_only":true})).map_err(|e|e.to_string())
+            })
+        },
+        "efo-evaluate" if args.len() == 9 => {
+            read_json::<FalsificationTest>(&args[2]).and_then(|test| {
+                let value = if args[7] == "unknown" { None } else { Some(args[7].parse::<f64>().map_err(|_| "value must be numeric or 'unknown'".to_string())?) };
+                evaluate_test(&test, &args[3], &args[4], &args[5], &args[6], value)
+            }).and_then(|outcome| {
+                let bytes = serde_json::to_vec_pretty(&outcome).map_err(|e| e.to_string())?;
+                fs::write(&args[8], bytes).map_err(|e| format!("write {}: {e}", args[8]))?;
+                serde_json::to_string_pretty(&json!({"status":outcome.verdict,"outcome_digest":outcome.digest()?,"path":args[8],"research_only":true})).map_err(|e|e.to_string())
+            })
+        },
         "efo-export" if args.len() == 6 => {
             let records: Result<Vec<EfoRecord>, String> = read_json(&args[2]);
             let tests: Result<Vec<FalsificationTest>, String> = read_json(&args[3]);
