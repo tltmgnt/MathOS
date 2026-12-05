@@ -21,6 +21,17 @@ Configure model with `REMETHEON_AI_MODEL` (fallback `MATHOS_AI_MODEL`, default `
 
 The `efo` module ports the Python MathOS EFO v1 record, preregistered falsification-test, outcome, chain-validation and integrity-export contracts. Example APIs are exercised in integration tests. EFO remains research-only: record digests and valid chains attest structure and byte consistency, not source authenticity or scientific truth.
 
+## Append-only research memory
+
+The `memory` module stores typed research notes in a JSONL ledger. Each event includes an ordered sequence, prior-event digest, timestamp, optional evidence digests, and an integrity hash. Writes use a filesystem lock, append-only semantics, and sync to disk. Verification detects altered records and broken ordering. This is local plaintext persistence—not encryption, distributed concurrency, semantic search, or verification of the claims themselves.
+
+CLI examples:
+
+\`\`\`sh
+cargo run -- memory-add ./memory.jsonl 2025-01-01T12:00:00Z '{"id":"note-1","title":"Observation","content":"Measured result...","tags":["lab"],"evidence_digests":[],"supersedes":null}'
+cargo run -- memory-list ./memory.jsonl
+\`\`\`
+
 ## Compatibility and scope
 
 This is a real, testable Rust entry point, not a claim that every Python feature has been ported. The upstream repository contains a broad evolving research system (many workflows, domain agents, research modules, web apps, curriculum and Lean artifacts). Full feature parity requires module-by-module migration and golden tests against Python. Rust and Python remain side-by-side; Lean remains the authoritative formal proof checker where configured.
