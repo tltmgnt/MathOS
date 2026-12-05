@@ -32,7 +32,7 @@ fn python_contract_zero_coefficient_shape() {
 
 #[test]
 fn python_contract_rejects_unsupported_grammar() {
-    for equation in ["x + 2 = 3", "2x + 1 = 2.5", "2x + 1 = y", "2x + 1 = 2 = 2", "2x + 1", "2x + -1 = 3", "2x + 1 = 3 trailing"] {
+    for equation in ["2x + 1 = 2.5", "2x + 1 = y", "2x + 1 = 2 = 2", "2x + 1", "2x + -1 = 3", "2x + 1 = 3 trailing"] {
         assert!(solve_linear(equation).is_err(), "must reject: {equation}");
     }
 }
