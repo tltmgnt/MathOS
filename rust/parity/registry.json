@@ -83,9 +83,13 @@
       "dependencies": [
         "contracts.core"
       ],
-      "status": "inventoried",
-      "tests": [],
-      "acceptance": "Cross-language canonicalization and digest golden vectors, including invalid input rejection."
+      "status": "differential_tests_pending",
+      "tests": [
+        "rust/crates/remetheon/tests/canonical_digest_vectors.json",
+        "rust/crates/remetheon/tests/canonical_digest_vectors.rs",
+        "rust/parity/canonical_digest_differential.py"
+      ],
+      "acceptance": "Python-compatible canonical JSON and SHA-256 shared vectors pass in Rust unit tests and Python-driven CLI differential CI, including nested values, Unicode, escaping, numeric edge cases, and invalid-input rejection; document unsupported JSON numeric domains before parity_verified."
     },
     {
       "id": "evidence.efo",
@@ -275,7 +279,10 @@
         "rust/crates/remetheon/tests/math_python_contract.rs",
         "rust/crates/remetheon/tests/math_golden_vectors.rs",
         "rust/crates/remetheon/tests/math_contract_vectors.json",
-        "rust/parity/math_differential.py"
+        "rust/parity/math_differential.py",
+        "rust/crates/remetheon/tests/canonical_digest_vectors.json",
+        "rust/crates/remetheon/tests/canonical_digest_vectors.rs",
+        "rust/parity/canonical_digest_differential.py"
       ],
       "acceptance": "Automated differential corpus and registry validation gate CI; math large-integer boundary regression passes; no capability parity claim without complete capability-specific evidence."
     }
