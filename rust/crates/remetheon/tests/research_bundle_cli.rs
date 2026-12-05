@@ -63,7 +63,7 @@ fn combined_research_verifier_reports_efo_and_evidence_integrity_separately() {
     fs::create_dir_all(&bad).unwrap();
     manifest(&bad,true);
     let failed = run(&bad);
-    assert!(failed.status.success(), "{}",String::from_utf8_lossy(&failed.stderr));
+    assert!(!failed.status.success(), "invalid evidence bundle must fail the CLI exit status");
     let report: Value = serde_json::from_slice(&failed.stdout).unwrap();
     assert_eq!(report["status"],"incomplete_or_invalid");
     assert_eq!(report["efo_export_integrity_verified"],true);
