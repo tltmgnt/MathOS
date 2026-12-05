@@ -1,7 +1,0 @@
-{
-  "version": "remetheon-staging/v1",
-  "profile": "local-staging",
-  "review_db": "/absolute/private/staging/review.sqlite",
-  "research_db": "/absolute/private/staging/research.sqlite",
-  "port": 8765
-}

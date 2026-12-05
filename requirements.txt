@@ -1,3 +1,0 @@
-# Exact direct SDK pin; transitive dependencies are not locked.
-# Update together with the offline SDK compatibility checks.
-openai==2.51.0
