@@ -25,5 +25,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
+      - name: Validate Rust parity registry
+        run: python ../rust/parity/validate_registry.py --root ..
       - run: cargo fmt --all
       - run: cargo test --workspace

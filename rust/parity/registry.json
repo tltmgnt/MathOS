@@ -1,0 +1,275 @@
+{
+  "registry_version": "1.0.0",
+  "purpose": "Track behavior-level Python to Rust replication; file counts are inventory signals, not parity claims.",
+  "parity_states": [
+    "not_inventoried",
+    "inventoried",
+    "contract_frozen",
+    "port_in_progress",
+    "differential_tests_pending",
+    "parity_verified",
+    "deprecated_with_approval"
+  ],
+  "capabilities": [
+    {
+      "id": "contracts.core",
+      "name": "Canonical API, schemas, errors and compatibility",
+      "priority": "P0",
+      "python": [
+        "mathos/core.py",
+        "mathos/agents.py",
+        "mathos/ai_engine.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/lib.rs"
+      ],
+      "dependencies": [],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Freeze normalized inputs, result/error semantics, and serialization; prove differential fixtures."
+    },
+    {
+      "id": "math.engine",
+      "name": "Deterministic mathematical engine",
+      "priority": "P0",
+      "python": [
+        "mathos/math_engine.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/main.rs",
+        "rust/crates/remetheon/src/lib.rs"
+      ],
+      "dependencies": [
+        "contracts.core"
+      ],
+      "status": "port_in_progress",
+      "tests": [
+        "rust/crates/remetheon/tests/core.rs"
+      ],
+      "acceptance": "Run shared corpus including malformed, boundary, unsupported and overflow inputs; match approved results."
+    },
+    {
+      "id": "reasoning.model_adapter",
+      "name": "Model adapter and reasoning response contract",
+      "priority": "P0",
+      "python": [
+        "mathos/ai_engine.py",
+        "mathos/agents.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/lib.rs"
+      ],
+      "dependencies": [
+        "contracts.core"
+      ],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Provider-independent adapter contract, error mapping, timeout/retry policy and deterministic mock tests."
+    },
+    {
+      "id": "evidence.digest",
+      "name": "Canonical digest and evidence identity",
+      "priority": "P0",
+      "python": [
+        "mathos/research/evidence_contracts.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/lib.rs"
+      ],
+      "dependencies": [
+        "contracts.core"
+      ],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Cross-language canonicalization and digest golden vectors, including invalid input rejection."
+    },
+    {
+      "id": "evidence.efo",
+      "name": "EFO observation, falsification and export chain",
+      "priority": "P0",
+      "python": [
+        "mathos/research/evidence_contracts.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/efo.rs"
+      ],
+      "dependencies": [
+        "evidence.digest"
+      ],
+      "status": "port_in_progress",
+      "tests": [],
+      "acceptance": "Python/Rust round-trip fixtures and tamper, ordering, schema and falsification edge cases."
+    },
+    {
+      "id": "evidence.manifest",
+      "name": "Evidence manifest audit and replay",
+      "priority": "P0",
+      "python": [
+        "mathos/research/evidence_inventory.py",
+        "mathos/research/local_replay.py",
+        "mathos/research/kernel_replay_packet.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/lib.rs"
+      ],
+      "dependencies": [
+        "evidence.digest"
+      ],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Parity for missing, malformed, stale, mismatched and valid evidence; fail-closed exit semantics."
+    },
+    {
+      "id": "memory.ledger",
+      "name": "Research memory persistence and revision semantics",
+      "priority": "P0",
+      "python": [
+        "mathos/research/local_workbench.py",
+        "mathos/research/evidence_contracts.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/memory.rs"
+      ],
+      "dependencies": [
+        "evidence.digest"
+      ],
+      "status": "port_in_progress",
+      "tests": [],
+      "acceptance": "Schema migration, append/revision, concurrency, corruption, recovery and cross-language fixtures."
+    },
+    {
+      "id": "research.discovery",
+      "name": "Research discovery and hypothesis pipeline",
+      "priority": "P1",
+      "python": [
+        "mathos/research/discovery.py",
+        "mathos/research/conjecture_lab.py",
+        "mathos/research/hypothesis_pipeline.py"
+      ],
+      "rust": [],
+      "dependencies": [
+        "contracts.core",
+        "evidence.manifest"
+      ],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Port public behavior and persisted artifacts; compare golden research fixtures."
+    },
+    {
+      "id": "research.formal",
+      "name": "Formal verification and Lean integration",
+      "priority": "P1",
+      "python": [
+        "mathos/research/lemma_verification.py",
+        "mathos/research/lean_axiom_audit.py",
+        "mathos/research/external_prover.py"
+      ],
+      "rust": [],
+      "dependencies": [
+        "contracts.core",
+        "evidence.manifest"
+      ],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Rust orchestration parity while retaining Lean/Mathlib as proof authority unless explicitly replaced."
+    },
+    {
+      "id": "research.atga",
+      "name": "ATGA-R and topological gap analysis",
+      "priority": "P1",
+      "python": [
+        "mathos/research/agenda_inventory.py",
+        "mathos/research/clay_proof_topology.py",
+        "mathos/research/independent_evaluation.py"
+      ],
+      "rust": [],
+      "dependencies": [
+        "research.discovery",
+        "evidence.manifest"
+      ],
+      "status": "inventoried",
+      "tests": [],
+      "acceptance": "Port graph model, gap classifications, evidence gates and regression corpus."
+    },
+    {
+      "id": "research.domain_engines",
+      "name": "Domain-specific mathematical research engines",
+      "priority": "P1",
+      "python": [
+        "mathos/research/navier_stokes_engine.py",
+        "mathos/research/bsd_engine.py",
+        "mathos/research/operator_trace.py"
+      ],
+      "rust": [],
+      "dependencies": [
+        "math.engine",
+        "research.formal",
+        "evidence.efo"
+      ],
+      "status": "not_inventoried",
+      "tests": [],
+      "acceptance": "Module-level inventory and approved port/retain decisions; domain golden tests."
+    },
+    {
+      "id": "orchestration.cli",
+      "name": "CLI and workflow orchestration",
+      "priority": "P2",
+      "python": [
+        "mathos/cli.py",
+        "remetheon/cli.py"
+      ],
+      "rust": [
+        "rust/crates/remetheon/src/main.rs"
+      ],
+      "dependencies": [
+        "contracts.core",
+        "math.engine"
+      ],
+      "status": "inventoried",
+      "tests": [
+        "rust/crates/remetheon/tests/efo_cli.rs",
+        "rust/crates/remetheon/tests/efo_lifecycle_cli.rs"
+      ],
+      "acceptance": "Command, flags, output format, exit codes and failure behavior parity."
+    },
+    {
+      "id": "product.integrations",
+      "name": "Apps, tools and external integrations",
+      "priority": "P2",
+      "python": [
+        "apps",
+        "tools"
+      ],
+      "rust": [],
+      "dependencies": [
+        "contracts.core",
+        "reasoning.model_adapter"
+      ],
+      "status": "not_inventoried",
+      "tests": [],
+      "acceptance": "Inventory API boundaries, classify Rust-native, retained service, or approved exclusion."
+    },
+    {
+      "id": "assurance.differential",
+      "name": "Cross-language parity assurance and release gates",
+      "priority": "P1",
+      "python": [
+        "tests"
+      ],
+      "rust": [
+        "rust/crates/remetheon/tests"
+      ],
+      "dependencies": [
+        "contracts.core",
+        "math.engine",
+        "evidence.efo",
+        "memory.ledger"
+      ],
+      "status": "inventoried",
+      "tests": [
+        "rust/crates/remetheon/tests/core.rs"
+      ],
+      "acceptance": "Automated differential corpus and registry validation gate CI; no parity claim without evidence."
+    }
+  ]
+}
