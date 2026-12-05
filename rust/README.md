@@ -17,6 +17,10 @@ OPENAI_API_KEY=... cargo run -- solve research 'Explain the conjecture and limit
 
 Configure model with `REMETHEON_AI_MODEL` (fallback `MATHOS_AI_MODEL`, default `gpt-4.1-mini`). AI responses are marked `unverified`. The audit checks file hashes and declared roles only; it cannot establish mathematical truth, authenticity, reviewer independence, or external validation.
 
+## EFO research records and falsification
+
+The `efo` module ports the Python MathOS EFO v1 record, preregistered falsification-test, outcome, chain-validation and integrity-export contracts. Example APIs are exercised in integration tests. EFO remains research-only: record digests and valid chains attest structure and byte consistency, not source authenticity or scientific truth.
+
 ## Compatibility and scope
 
 This is a real, testable Rust entry point, not a claim that every Python feature has been ported. The upstream repository contains a broad evolving research system (many workflows, domain agents, research modules, web apps, curriculum and Lean artifacts). Full feature parity requires module-by-module migration and golden tests against Python. Rust and Python remain side-by-side; Lean remains the authoritative formal proof checker where configured.
