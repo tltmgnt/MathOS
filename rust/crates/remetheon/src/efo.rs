@@ -3,10 +3,15 @@
 
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value};
+use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 
 pub const VERSION: &str = "mathos-efo-v1";
+/// Constructor matching the upstream EFO helper API.
+pub fn record(kind:&str, observed_at:&str, recorded_at:&str, source_id:&str, claim:&str, measurements:Value, evidence_digests:Vec<String>)->Result<EfoRecord,String>{
+    EfoRecord::new(kind,observed_at,recorded_at,source_id,claim,measurements,evidence_digests)
+}
+
 const KINDS: &[&str] = &["experience", "observation", "fact", "hypothesis"];
 
 fn timestamp(s: &str) -> Result<DateTime<FixedOffset>, String> {
