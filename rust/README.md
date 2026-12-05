@@ -47,3 +47,17 @@ cargo run -- efo-verify efo-export.json
 ```
 
 The three input files are JSON arrays matching the Rust EFO v1 `EfoRecord`, `FalsificationTest`, and `TestOutcome` types. Export refuses invalid or disconnected chains. Verification reports structural integrity only; the output remains research-only and does not certify mathematical truth or external validation.
+
+### Create a preregistered test and evaluate an observation
+
+Given a serialized hypothesis record, preregister its criterion/operator/threshold and time window before evaluating:
+
+```sh
+cargo run -- efo-register hypothesis.json measurement gt 3 \
+  2025-01-02T00:00:00Z 2025-01-03T00:00:00Z test.json
+
+cargo run -- efo-evaluate test.json measurement \
+  2025-01-03T00:00:00Z 2025-01-03T00:00:00Z source-2 4 outcome.json
+```
+
+Use `unknown` instead of a numeric value to record an inconclusive outcome. The evaluator enforces the registered criterion and horizon and returns supported/falsified/inconclusive. These labels describe the preregistered test outcome, not proof of a broad scientific claim.
