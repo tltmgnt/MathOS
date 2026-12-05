@@ -178,3 +178,5 @@ pub fn ai_solve(problem: &str, domain: &str) -> Result<ReasoningResult, String> 
 
 
 pub mod efo;
+
+pub mod memory;
