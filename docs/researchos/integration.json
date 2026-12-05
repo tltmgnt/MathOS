@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "repository": "tltmgnt/REMETHEON-AI",
+  "paper_version": "0.1.0",
+  "paper_file": "TECT_WHITE_PAPER.md",
+  "paper_sha256": "16223d17fd71790f7595bd158af897970ed592cb7d2fb3f60ad00e096299852e",
+  "change_scope": "concept_documentation_only",
+  "domain": "Mathematical reasoning assurance",
+  "adapter_candidate_path": "mathos",
+  "adapter_status": "not_integrated_by_this_change",
+  "full_researchos_implemented": false,
+  "independent_empirical_evaluation_completed": false,
+  "execution_authorized": false,
+  "clinical_use_authorized": false,
+  "next_step": "Attach independently checked proof or counterexample artifacts; distinguish conjectures from checked results.",
+  "required_future_capabilities": [
+    "versioned_claim_registry",
+    "authenticated_provenance",
+    "evidence_independence_estimation",
+    "policy_bound_transition_controller",
+    "change_triggered_dependency_revalidation",
+    "independent_reproduction",
+    "held_out_adversarial_evaluation",
+    "externally_reviewed_assurance_records"
+  ],
+  "pea": {
+    "version": "0.1.1",
+    "status": "experimental_offline_measurement_sidecar",
+    "specification": "PEA_RESEARCH.md",
+    "module": "../../pea_assurance",
+    "pilot": "../../pea_assurance/pilot_protocol.json",
+    "live_controller_adapter_implemented": false,
+    "independent_empirical_evaluation_completed": false
+  }
+}

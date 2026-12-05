@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lean_version": "4.14.0",
+  "policy": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "automatic_claim_promotion": false,
+    "informal_statement_fidelity": "REQUIRES_INDEPENDENT_REVIEW"
+  },
+  "claims": [
+    {
+      "claim_id": "PARITY2_EVEN",
+      "source": "formal/CertifiedTransform.lean",
+      "theorem": "MathOS.parity2_even_cnf",
+      "expected_type": "∀ x y : Bool, MathOS.parity2 x y = false ↔ ((x = true ∨ y = false) ∧ (x = false ∨ y = true))",
+      "research_claim": "The two-bit even-parity condition is equivalent to the displayed pair of Boolean clauses.",
+      "scope": "Exact registered core Lean proposition; Boolean two-bit clauses or abstract predicates on a common type.",
+      "limitations": "Does not formally certify the Python recognizer, arbitrary-width CNF encoding, runtime, novelty, or any open mathematical problem.",
+      "statement_review": "PENDING",
+      "external_review": "PENDING",
+      "proves_open_problem": false
+    },
+    {
+      "claim_id": "PARITY2_ODD",
+      "source": "formal/CertifiedTransform.lean",
+      "theorem": "MathOS.parity2_odd_cnf",
+      "expected_type": "∀ x y : Bool, MathOS.parity2 x y = true ↔ ((x = true ∨ y = true) ∧ (x = false ∨ y = false))",
+      "research_claim": "The two-bit odd-parity condition is equivalent to the displayed pair of Boolean clauses.",
+      "scope": "Exact registered core Lean proposition; Boolean two-bit clauses or abstract predicates on a common type.",
+      "limitations": "Does not formally certify the Python recognizer, arbitrary-width CNF encoding, runtime, novelty, or any open mathematical problem.",
+      "statement_review": "PENDING",
+      "external_review": "PENDING",
+      "proves_open_problem": false
+    },
+    {
+      "claim_id": "MODEL_EQUIV_COMPOSE",
+      "source": "formal/CertifiedTransform.lean",
+      "theorem": "MathOS.model_equiv_compose",
+      "expected_type": "∀ (α : Type) (p q r : α → Prop), (∀ a, p a ↔ q a) → (∀ a, q a ↔ r a) → (∀ a, p a ↔ r a)",
+      "research_claim": "Pointwise equivalence of predicates on a common type composes transitively.",
+      "scope": "Exact registered core Lean proposition; Boolean two-bit clauses or abstract predicates on a common type.",
+      "limitations": "Does not formally certify the Python recognizer, arbitrary-width CNF encoding, runtime, novelty, or any open mathematical problem.",
+      "statement_review": "PENDING",
+      "external_review": "PENDING",
+      "proves_open_problem": false
+    },
+    {
+      "claim_id": "MODEL_EQUIV_ENTAILMENT",
+      "source": "formal/CertifiedTransform.lean",
+      "theorem": "MathOS.model_equiv_entailment",
+      "expected_type": "∀ (α : Type) (p q g : α → Prop), (∀ a, p a ↔ q a) → ((∀ a, p a → g a) ↔ (∀ a, q a → g a))",
+      "research_claim": "Pointwise equivalent model predicates entail exactly the same unchanged goal predicate.",
+      "scope": "Exact registered core Lean proposition; Boolean two-bit clauses or abstract predicates on a common type.",
+      "limitations": "Does not formally certify the Python recognizer, arbitrary-width CNF encoding, runtime, novelty, or any open mathematical problem.",
+      "statement_review": "PENDING",
+      "external_review": "PENDING",
+      "proves_open_problem": false
+    }
+  ]
+}

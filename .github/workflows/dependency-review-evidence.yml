@@ -1,0 +1,37 @@
+name: Dependency security and license evidence (read-only)
+on:
+  pull_request:
+    paths:
+      - 'evidence/distribution/optional-wheel-lock.json'
+      - 'tools/optional_feature_rehearsal.py'
+      - 'tools/distribution_contract_probe.py'
+      - 'tools/dependency_review_evidence.py'
+      - 'tests/test_dependency_review_evidence.py'
+      - '.github/workflows/dependency-review-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_dependency_review_evidence.py' -v
+      - run: python -m tools.dependency_review_evidence --stage --wheelhouse "$RUNNER_TEMP/dependency-review-wheels"
+      - run: python -m tools.dependency_review_evidence --wheelhouse "$RUNNER_TEMP/dependency-review-wheels" --output artifacts/dependency-review
+      - run: |
+          cd artifacts/dependency-review
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-review-evidence
+          path: artifacts/dependency-review/
+          if-no-files-found: warn

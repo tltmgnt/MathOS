@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-28",
+  "weights_bps": {
+    "retained_buffer": 3000,
+    "research": 2500,
+    "infrastructure": 2000,
+    "customer_acquisition": 1500,
+    "owner_compensation": 1000
+  },
+  "max_allocation_cents": 100000,
+  "additional_commitments_cents": 0,
+  "current_available_cash_cents": 378540,
+  "prior_reserved_allocations_cents": 0,
+  "cash_review_ref": "synthetic cash review",
+  "commitment_review_ref": "synthetic obligations review",
+  "policy_review_ref": "synthetic policy review"
+}

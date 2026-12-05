@@ -1,0 +1,533 @@
+{
+  "schema_version": 2,
+  "status": "curriculum_metadata_only",
+  "automatic_certification": false,
+  "external_validation_established": false,
+  "courses": [
+    {
+      "id": "bridge",
+      "title": "Mathematical reasoning bridge",
+      "level": "beginner",
+      "duration_weeks": 4,
+      "prerequisites": [],
+      "syllabus": "curriculum/academy/BEGINNER_BRIDGE.md",
+      "verification": "python -m unittest discover -s tests -p test_curriculum_academy.py -v",
+      "evidence_type": "learner_work_reviewed_by_human",
+      "outcome": "Distinguish examples from proofs, write quantified claims and reproduce finite checks"
+    },
+    {
+      "id": "zeta-tda",
+      "title": "AI, zeta functions and TDA",
+      "level": "intermediate",
+      "duration_weeks": 6,
+      "prerequisites": [
+        "bridge"
+      ],
+      "syllabus": "curriculum/tect_x_zeta_tda_standalone/README.md",
+      "verification": "python -m unittest discover -s curriculum/tect_x_zeta_tda_standalone -p test_lab.py -v",
+      "evidence_type": "human_scored_capstone",
+      "outcome": "Compute bounded examples and describe gaps between finite evidence and universal theorems"
+    },
+    {
+      "id": "topology",
+      "title": "Topology compatibility laboratory",
+      "level": "intermediate",
+      "duration_weeks": 1,
+      "prerequisites": [
+        "bridge"
+      ],
+      "syllabus": "docs/portfolio/TOPOLOGY_CURRICULUM_V2.md",
+      "verification": "python curriculum/lab.py --verify",
+      "evidence_type": "human_scored_lab",
+      "outcome": "Evaluate structural invariants and compare TDA with simpler baselines"
+    },
+    {
+      "id": "proof",
+      "title": "Proof analysis and verification",
+      "level": "advanced",
+      "duration_weeks": 24,
+      "prerequisites": [
+        "bridge"
+      ],
+      "syllabus": "curriculum/proof-analysis-verification.md",
+      "verification": "python -m unittest discover -s tests -p test_agentic_curriculum.py -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Audit Lean proof assumptions, dependency soundness and reproducibility"
+    },
+    {
+      "id": "agentic-clay",
+      "title": "Agentic Clay research apprenticeship",
+      "level": "research",
+      "duration_weeks": 24,
+      "prerequisites": [
+        "proof"
+      ],
+      "syllabus": "curriculum/agentic-clay-24-week.md",
+      "verification": "python -m mathos.research.agentic_curriculum --track all",
+      "evidence_type": "external_review_required",
+      "outcome": "Produce a scoped research dossier without claiming Millennium certification"
+    },
+    {
+      "id": "topo406",
+      "title": "Proof, explanation and transfer standards",
+      "level": "cross_cutting",
+      "duration_weeks": 1,
+      "prerequisites": [
+        "bridge"
+      ],
+      "syllabus": "curriculum/TOPO-406-proof-explanation-transfer.md",
+      "verification": "python -m unittest discover -s tests -p test_curriculum_academy.py -v",
+      "evidence_type": "human_reviewed_traceability",
+      "outcome": "Classify claim evidence, falsification and transfer limitations"
+    },
+    {
+      "id": "math-501",
+      "title": "Certified polynomial algebra",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "proof"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-501.md",
+      "verification": "python -m unittest discover -s tests -p 'test_kernel_algebraic.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Translate exact polynomial certificates and distinguish domain replay from kernel admission",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Polynomial normalization",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Nonnegativity certificates",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Kernel translation",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Sturm obligations",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/KERNEL_ALGEBRAIC.md"
+    },
+    {
+      "id": "math-502",
+      "title": "Real algebraic geometry and quantifier elimination",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "math-501"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-502.md",
+      "verification": "python -m unittest discover -s tests -p 'test_kernel_univariate_qe.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Construct exact sign-cell classifications and distinguish univariate proof from multivariate CAD evidence",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Root isolation",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Boolean sign cells",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Quantified Lean replay",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Parameters and CAD",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/KERNEL_UNIVARIATE_QE.md"
+    },
+    {
+      "id": "math-503",
+      "title": "Constructive witnesses and dependent strategies",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "math-502"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-503.md",
+      "verification": "python -m unittest discover -s tests -p 'test_kernel_dependent_strategies.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Build causal witnesses for alternating real quantifiers and independently check the exact game",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Witnesses and quantifier order",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Polynomial implications",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Causal strategies",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Positive and negative games",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/KERNEL_DEPENDENT_STRATEGIES.md"
+    },
+    {
+      "id": "math-504",
+      "title": "Autonomous theorem discovery",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "proof"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-504.md",
+      "verification": "python -m unittest discover -s tests -p 'test_adaptive_research.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Use persistent adaptive proof search with verified memory and distinguish exhaustion from refutation",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Exact representation",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Proof memory",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Adaptive search",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Restart and learning",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/ADAPTIVE_RESEARCH.md"
+    },
+    {
+      "id": "math-505",
+      "title": "Persistent and distributed mathematical research",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "math-503",
+        "math-504"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-505.md",
+      "verification": "python -m unittest discover -s tests -p 'test_distributed_cad.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Recover checkpointed research and exchange proof data without trusting remote status claims",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Persistent CAD",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Checkpoint recovery",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Distributed evidence",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Authenticated proof exchange",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/DISTRIBUTED_CAD.md"
+    },
+    {
+      "id": "math-506",
+      "title": "AI-assisted proof synthesis",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "math-504"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-506.md",
+      "verification": "python -m unittest discover -s tests -p 'test_competitive_research.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Evaluate structured proof proposals with exact goal binding, replay and benchmark provenance",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Proposal contracts",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Independent checking",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Benchmark design",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Provider comparison",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/COMPETITIVE_RESEARCH.md"
+    },
+    {
+      "id": "math-507",
+      "title": "Autonomous theory formation",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "math-503",
+        "math-504"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-507.md",
+      "verification": "python -m unittest discover -s tests -p 'test_theory_discovery.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Generalize checked examples, validate specialization and recognize unsupported semantic extrapolation",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Structural generalization",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Specialization",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Theory frontier",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Dependent definitions",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/THEORY_DISCOVERY.md"
+    },
+    {
+      "id": "math-508",
+      "title": "Continuous adaptive research",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "math-505",
+        "math-506",
+        "math-507"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-508.md",
+      "verification": "python -m unittest discover -s tests -p 'test_continuous_research.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Operate the persistent prove/refute coordinator and audit search, restart, and proof admission",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Campaign setup",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Fair scheduling",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Resume and replay",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Research feedback",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/CONTINUOUS_RESEARCH.md"
+    },
+    {
+      "id": "math-509",
+      "title": "Advanced Topological Gap Analysis",
+      "level": "advanced",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "topo406",
+        "math-504"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-509.md",
+      "verification": "python -m unittest discover -s tests -p 'test_competitive_gaps.py' -v",
+      "evidence_type": "expert_reviewed_proof_dossier",
+      "outcome": "Model evidence gates and minimal blocking sets without confusing logical dependencies with mathematical proofs",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Dependency semantics",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Counterfactual analysis",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Evidence-gated readiness",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Research application",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/COMPETITIVE_GAPS.md"
+    },
+    {
+      "id": "math-510",
+      "title": "Independent mathematical research capstone",
+      "level": "research",
+      "duration_weeks": 4,
+      "prerequisites": [
+        "agentic-clay",
+        "math-508",
+        "math-509"
+      ],
+      "syllabus": "curriculum/academy/advanced/MATH-510.md",
+      "verification": "python -m unittest discover -s tests -p 'test_research_acceleration.py' -v",
+      "evidence_type": "external_review_required",
+      "outcome": "Deliver a reproducible scoped mathematical result or unresolved research dossier for independent critique",
+      "assessments": [
+        {
+          "id": "week-1",
+          "title": "Proposal and literature",
+          "kind": "lab"
+        },
+        {
+          "id": "week-2",
+          "title": "Proof and falsification",
+          "kind": "lab"
+        },
+        {
+          "id": "week-3",
+          "title": "Reproducibility and transfer",
+          "kind": "lab"
+        },
+        {
+          "id": "week-4",
+          "title": "Independent critique",
+          "kind": "lab"
+        },
+        {
+          "id": "exam",
+          "title": "Practical examination",
+          "kind": "exam"
+        }
+      ],
+      "source": "docs/portfolio/RESEARCH_ACCELERATION.md"
+    }
+  ],
+  "quality_dimensions": [
+    {
+      "id": "breadth",
+      "gate": "All curricula have identified outcomes and prerequisite paths",
+      "external": false
+    },
+    {
+      "id": "rigor",
+      "gate": "Human proof-scope review and counterexamples documented",
+      "external": true
+    },
+    {
+      "id": "reproducibility",
+      "gate": "Offline examples pass CI at pinned commit; independent replay documented",
+      "external": true
+    },
+    {
+      "id": "specialization",
+      "gate": "Seven Clay tracks each have source, scope and missing-proof handoff",
+      "external": true
+    },
+    {
+      "id": "accessibility",
+      "gate": "Beginner no-code and code routes tested with real novice learners",
+      "external": true
+    },
+    {
+      "id": "external_validation",
+      "gate": "Preregistered independent multi-site educational outcomes replicated",
+      "external": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Legacy research consumer inventory (read-only)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_legacy_research_consumer_audit.py' -v
+      - run: |
+          mkdir -p artifacts/legacy-research-consumers
+          python -m tools.legacy_research_consumer_audit --report artifacts/legacy-research-consumers/inventory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-research-consumer-inventory
+          path: artifacts/legacy-research-consumers/
+          if-no-files-found: warn

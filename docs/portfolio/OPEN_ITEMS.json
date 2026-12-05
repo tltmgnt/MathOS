@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "repository": "tltmgnt/MathOS",
+  "as_of": "2026-11-28",
+  "status_file": "docs/portfolio/STATUS.json",
+  "items": {
+    "persistent_mathematical_memory": {
+      "state": "implemented_scoped",
+      "evidence": ["remetheon/memory/store.py", "tests/test_memory_verify.py", "remetheon/research/pnp_hall_witness_memory.py"],
+      "not_established": ["integration with existing template library", "Lean proof-term hashing", "shipped Remetheon Chronicle service"]
+    },
+    "general_autonomous_theorem_discovery": {
+      "state": "partial_scoped_to_registered_finite_systems",
+      "evidence": ["remetheonx/autonomy.py"],
+      "not_established": ["general held-out benchmark", "generality beyond registered families"]
+    },
+    "independent_scientific_validation": {
+      "state": "outstanding",
+      "evidence": ["remetheon/verify/rup.py", "remetheon/research/pnp_indexed_rup.py"],
+      "external_independent_reproduction_completed": false,
+      "not_established": ["external replication of headline claims", "independent expert acceptance"]
+    },
+    "p_versus_np_resolution": {
+      "state": "unresolved_not_claimed",
+      "not_established": ["any resolution; scoped results do not imply one"]
+    },
+    "production_readiness": {
+      "state": "not_established",
+      "evidence": ["tests/test_memory_verify.py"],
+      "deployment_authorization_granted_by_this_change": false
+    }
+  },
+  "new_scheduled_triggers_added": false,
+  "new_paid_services_provisioned": false,
+  "scope": "Software and documentation; external validation remains separate"
+}

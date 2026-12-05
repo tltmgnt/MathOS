@@ -1,0 +1,72 @@
+name: REMETHEON commercialization readiness (synthetic only)
+on:
+  pull_request:
+    paths:
+      - 'commercialization/**'
+      - '.github/workflows/commercialization-readiness.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'commercialization/**'
+      - '.github/workflows/commercialization-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: commercialization-readiness-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Run readiness and synthetic demo tests
+        run: python -m unittest commercialization.test_readiness commercialization.test_demo commercialization.test_reconcile -v
+      - name: Reconcile synthetic transactions
+        run: python -m commercialization.reconcile commercialization/ledger.synthetic.json
+      - name: Generate and replay synthetic evidence
+        run: |
+          python -m commercialization.demo > "$RUNNER_TEMP/remetheon-demo.json"
+          python -m commercialization.demo --replay "$RUNNER_TEMP/remetheon-demo.json"
+          cat "$RUNNER_TEMP/remetheon-demo.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: remetheon-synthetic-demo
+          path: ${{ runner.temp }}/remetheon-demo.json
+          retention-days: 7
+      - name: Validate synthetic acquisition funnel
+        run: |
+          python -m unittest commercialization.acquisition.test_pipeline -v
+          python -m commercialization.acquisition.pipeline commercialization/acquisition/pipeline.synthetic.json
+      - name: Validate static preview release
+        run: |
+          python -m unittest commercialization.test_release -v
+          python -m commercialization.release commercialization/release.preview.json "$RUNNER_TEMP/remetheon-preview"
+      - name: Validate financial policy examples
+        run: |
+          python -m commercialization.sustainability commercialization/sustainability.synthetic.json
+          python -m commercialization.allocation commercialization/sustainability.synthetic.json commercialization/allocation.synthetic.json
+      - name: Validate integrated synthetic funding rehearsal
+        run: |
+          python -m unittest commercialization.test_funding_release -v
+          python -m commercialization.funding_release "$RUNNER_TEMP/funding-release-preview"
+      - name: Retain synthetic funding preview for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-funding-synthetic-preview
+          path: ${{ runner.temp }}/funding-release-preview
+          retention-days: 7
+          if-no-files-found: error
+      - name: Retain synthetic preview for operator review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: remetheon-commercial-preview
+          path: ${{ runner.temp }}/remetheon-preview
+          retention-days: 7
+          if-no-files-found: error

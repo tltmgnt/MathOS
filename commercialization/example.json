@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "gates": {
+    "offer": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "buyer": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "payment": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "accepted_delivery": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "governance": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "cost_measurement": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "positive_margin": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "pilot_sample": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "hosted_product": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "isolated_compute": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "renewal": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "institutional_contract": {
+      "status": "open",
+      "evidence_ref": ""
+    },
+    "external_review": {
+      "status": "open",
+      "evidence_ref": ""
+    }
+  },
+  "financial_model": {
+    "mode": "scenario",
+    "projects": 4,
+    "price_cents": 75000,
+    "fixed_cents": 75000,
+    "labor_per_project_cents": 20000,
+    "compute_per_project_cents": 2500,
+    "other_per_project_cents": 0,
+    "fee_bps": 290,
+    "fee_fixed_cents": 30,
+    "refunds_cents": 0,
+    "tax_reserve_cents": 0
+  }
+}

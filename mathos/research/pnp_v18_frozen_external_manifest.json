@@ -1,0 +1,185 @@
+{
+  "schema": "mathos-v18-frozen-external/1",
+  "repository": "mitchellh/go-sat",
+  "revision": "fc0e735aff48989326f256121b5ed6fc585858c3",
+  "selection": "Four largest previously unlisted Git blob IDs per stratum; exclude six existing MathOS manifests by blob; no scores examined",
+  "exclusions": [
+    "pnp_bucket_cdcl_heldout.json",
+    "pnp_color_domain_heldout.json",
+    "pnp_coloring_heldout.json",
+    "pnp_domain_first_heldout.json",
+    "pnp_external_satlib_manifest.json",
+    "pnp_indexed_rup_heldout.json"
+  ],
+  "excluded_blobs": 72,
+  "cases": [
+    {
+      "group": "uf20",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-uniform-20-91/uf20-0880.cnf",
+      "blob": "ffafa206011c947235980bb986e35555ff721882",
+      "size": 1160
+    },
+    {
+      "group": "uf20",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-uniform-20-91/uf20-0658.cnf",
+      "blob": "ff972ed165a7fc9214cae314a0e0de29da94ec5f",
+      "size": 1162
+    },
+    {
+      "group": "uf20",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-uniform-20-91/uf20-0727.cnf",
+      "blob": "ff901e42c80222800b37d5b85e89bb948e61d9b6",
+      "size": 1143
+    },
+    {
+      "group": "uf20",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-uniform-20-91/uf20-0807.cnf",
+      "blob": "ff757dff9b1e4bbf2795b8122174a4b754e4cafc",
+      "size": 1156
+    },
+    {
+      "group": "uuf50",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-uniform-50-218/uuf50-0379.cnf",
+      "blob": "ffffeb981b49570dccbce61c41806b4cd7889e71",
+      "size": 2760
+    },
+    {
+      "group": "uuf50",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-uniform-50-218/uuf50-0522.cnf",
+      "blob": "ff9ad21003f5cc5385b830e2e08ac94663f9d0ea",
+      "size": 2725
+    },
+    {
+      "group": "uuf50",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-uniform-50-218/uuf50-0230.cnf",
+      "blob": "ff86649798d7ba57151a33c43c8d9dade73fb373",
+      "size": 2722
+    },
+    {
+      "group": "uuf50",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-uniform-50-218/uuf50-0928.cnf",
+      "blob": "ff73bbb3386629383cedb5485640810ce311bc4d",
+      "size": 2732
+    },
+    {
+      "group": "aim_sat",
+      "expected": "sat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-50-3_4-yes1-2.cnf",
+      "blob": "fa1e43309d0bf81a33169ceba03cac432191662f",
+      "size": 2331
+    },
+    {
+      "group": "aim_sat",
+      "expected": "sat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-100-1_6-yes1-3.cnf",
+      "blob": "f6d6aab1f5da47eb26b66d6d04a129ec2aed4e40",
+      "size": 2262
+    },
+    {
+      "group": "aim_sat",
+      "expected": "sat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-50-1_6-yes1-3.cnf",
+      "blob": "ede7d8bea2ee763fe9f16efbf92935a172c9e263",
+      "size": 1241
+    },
+    {
+      "group": "aim_sat",
+      "expected": "sat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-100-3_4-yes1-1.cnf",
+      "blob": "e06a178879edbb946a412fc485d8007ec7cbd8eb",
+      "size": 4469
+    },
+    {
+      "group": "aim_unsat",
+      "expected": "unsat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-100-1_6-no-3.cnf",
+      "blob": "f4db0f186b58fdba9d2ade4884e4320fb04ae667",
+      "size": 2269
+    },
+    {
+      "group": "aim_unsat",
+      "expected": "unsat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-50-1_6-no-4.cnf",
+      "blob": "f49386d0393d7ffdebcae68180f5dce9b42125dd",
+      "size": 1253
+    },
+    {
+      "group": "aim_unsat",
+      "expected": "unsat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-200-2_0-no-1.cnf",
+      "blob": "eeb123be6f65b2d5f1003cc603a40424f7330c33",
+      "size": 5852
+    },
+    {
+      "group": "aim_unsat",
+      "expected": "unsat",
+      "path": "testdata/satlib/file-dimacs-aim/aim-50-2_0-no-1.cnf",
+      "blob": "d01ccdacbab99d27377deb7311a69c9e2a8b7952",
+      "size": 1498
+    },
+    {
+      "group": "flat",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-flat125-301/flat125-17.cnf",
+      "blob": "fea35a0cf7dc696e29658f77cef02e177b7ca612",
+      "size": 16900
+    },
+    {
+      "group": "flat",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-flat125-301/flat125-82.cnf",
+      "blob": "fe92c2dfed4e9ac9f6c420a3f070259eb95df1f5",
+      "size": 16858
+    },
+    {
+      "group": "flat",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-flat125-301/flat125-40.cnf",
+      "blob": "fc853db2aac4e3a31173797833d5ecef99903935",
+      "size": 16864
+    },
+    {
+      "group": "flat",
+      "expected": "sat",
+      "path": "testdata/satlib/sat-flat125-301/flat125-70.cnf",
+      "blob": "fc66a1aed43d874f6146648c9176cff8c7b8f7c1",
+      "size": 16786
+    },
+    {
+      "group": "dubois",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-dimacs-dubois/dubois20.cnf",
+      "blob": "fbad81bb8793f08cd9b12b0028d4d741263edb5b",
+      "size": 2603
+    },
+    {
+      "group": "dubois",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-dimacs-dubois/dubois28.cnf",
+      "blob": "e5bb4601eb074cd43e9b82a13f4d5a219e2a0e8a",
+      "size": 3563
+    },
+    {
+      "group": "dubois",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-dimacs-dubois/dubois26.cnf",
+      "blob": "d52ccedf5d9d8b927b562952faf5ec4619318b60",
+      "size": 3323
+    },
+    {
+      "group": "dubois",
+      "expected": "unsat",
+      "path": "testdata/satlib/unsat-dimacs-dubois/dubois27.cnf",
+      "blob": "c97cc225459138cf9119aea3c440eaefb1f94f85",
+      "size": 3443
+    }
+  ]
+}

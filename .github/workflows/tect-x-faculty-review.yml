@@ -1,0 +1,59 @@
+name: TECT-X faculty review human-in-loop MVP
+
+on:
+  pull_request:
+    paths:
+      - 'apps/tect_x_faculty_review/**'
+      - 'mathos/research/operational_recovery.py'
+      - 'mathos/research/evidence_inventory.py'
+      - 'mathos/research/local_replay.py'
+      - 'mathos/research/agenda_inventory.py'
+      - 'mathos/research/managed_workers.py'
+      - 'mathos/research/authenticated_exchange.py'
+      - 'mathos/research/local_workbench.py'
+      - 'curriculum/tect_x_zeta_tda_standalone/EXERCISES.md'
+      - '.github/workflows/tect-x-faculty-review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  academic-review-gates:
+    name: Invitation security, independent review, editorial scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: apps/tect_x_faculty_review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install app and testing dependencies
+        run: python -m pip install -r requirements.txt pytest httpx
+      - name: Install opt-in OIDC regression dependencies
+        run: python -m pip install -r requirements-oidc.txt
+      - name: Verify original source and curriculum review seed
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import json
+          source=Path('source/ResearchOS_TECT_X_Standalone_Zeta_TDA_Curriculum.docx')
+          assert source.read_bytes()[:2]==b'PK'
+          with ZipFile(source) as z:
+              assert 'word/document.xml' in z.namelist()
+          seed=json.loads(Path('data/seed_claims.json').read_text(encoding='utf-8'))
+          assert len(seed['claims'])==14
+          assert sum(c['category']=='lesson' for c in seed['claims'])==12
+          assert all(c['status']=='open_for_review' for c in seed['claims'])
+          print('Original DOCX and source-grounded 12-lesson review seed verified')
+          PY
+      - name: Adversarial human-in-loop workflow tests
+        run: python -m pytest -q tests/test_workflow.py tests/test_operational_recovery.py tests/test_evidence_inventory.py tests/test_project_access.py tests/test_staging.py tests/test_project_workspace.py tests/test_project_replay.py tests/test_project_agenda.py tests/test_project_workers.py tests/test_operations.py tests/test_account_lifecycle.py tests/test_federation_policy.py tests/test_oidc_core.py
+      - name: Compile app backend
+        run: python -m py_compile app.py project_access.py staging.py project_replay.py project_workers.py operations.py account_lifecycle.py federation_policy.py oidc_core.py
+      - name: Check project browser JavaScript syntax
+        run: node --check static/projects.js && node --check static/app.js && node tests/test_project_request_lanes.cjs

@@ -1,0 +1,316 @@
+name: Recursive TGA grounded planning
+on:
+  pull_request:
+    paths:
+      - 'remetheon/proof_analysis/**'
+      - 'tests/test_recursive_gaps.py'
+      - 'tests/test_contextual_discovery.py'
+      - 'tests/test_contextual_composition.py'
+      - 'tests/test_contextual_cases.py'
+      - 'tests/test_inferred_contextual_cases.py'
+      - 'tests/test_case_research.py'
+      - 'tests/test_case_recovery_benchmark.py'
+      - 'tests/test_case_strategy_selection.py'
+      - 'scripts/case_strategy_selection.py'
+      - 'scripts/case_recovery_benchmark.py'
+      - 'remetheon/memory/case_research.py'
+      - 'remetheon/memory/contextual_cases.py'
+      - 'tests/test_contextual_research.py'
+      - 'tests/test_contextual_minimization.py'
+      - 'tests/test_contextual_schema.py'
+      - 'tests/test_multi_anchor_schema.py'
+      - 'tests/test_scoped_schema.py'
+      - 'tests/test_schema_research.py'
+      - 'tests/test_contextual_support.py'
+      - 'tests/test_contextual_strategy_benchmark.py'
+      - 'scripts/contextual_strategy_benchmark.py'
+      - 'scripts/contextual_strategy_evaluation.py'
+      - 'tests/test_contextual_strategy_evaluation.py'
+      - 'tests/test_contextual_strategy_source_evaluation.py'
+      - 'scripts/contextual_strategy_source_evaluation.py'
+      - 'scripts/source_resilience_benchmark.py'
+      - 'scripts/resilience_cost_calibration.py'
+      - 'scripts/resilience_budget_stability.py'
+      - 'scripts/resilience_policy_regret.py'
+      - 'scripts/resilience_prospective_policy.py'
+      - 'scripts/resilience_cross_domain.py'
+      - 'scripts/validate_resilience_calibration.py'
+      - 'remetheon/proof_analysis/research_cost.py'
+      - 'remetheon/memory/antecedent_pareto.py'
+      - 'remetheon/memory/governed_research.py'
+      - 'remetheon/memory/research_session_log.py'
+      - 'remetheon/memory/research_evidence_chain.py'
+      - 'tests/test_antecedent_pareto.py'
+      - 'tests/test_governed_research.py'
+      - 'tests/test_research_allowance.py'
+      - 'tests/test_research_session_log.py'
+      - 'tests/test_research_evidence_chain.py'
+      - 'tests/test_source_resilience_benchmark.py'
+      - 'remetheon/memory/contextual_support.py'
+      - 'remetheon/memory/schema_research.py'
+      - 'tests/test_theorem_schema.py'
+      - 'tests/test_quantified_discovery.py'
+      - 'remetheon/memory/quantified_discovery.py'
+      - 'remetheon/memory/quantified_research.py'
+      - 'remetheon/memory/specialization_research.py'
+      - 'remetheon/memory/scoped_discovery.py'
+      - 'remetheon/memory/indexed_discovery.py'
+      - 'remetheon/memory/autonomous_lemma.py'
+      - 'remetheon/memory/symbolic_abstraction.py'
+      - 'remetheon/memory/contextual_schema.py'
+      - 'remetheon/memory/theorem_schema.py'
+      - 'remetheon/memory/contextual_minimization.py'
+      - 'remetheon/memory/contextual_research.py'
+      - 'remetheon/memory/contextual_composition.py'
+      - 'tests/test_context_gap_analysis.py'
+      - 'remetheon/memory/context_gap_analysis.py'
+      - 'formal/RecursiveGapContextGaps.lean'
+      - 'remetheon/memory/contextual_discovery.py'
+      - 'formal/ContextualProofPlanning.lean'
+      - 'tests/test_executable_gap_refinement.py'
+      - 'tests/test_graph_translation.py'
+      - 'formal/RecursiveGapGraphTranslation.lean'
+      - 'formal/RecursiveGapUnified.lean'
+      - 'tests/test_antichain_insertion.py'
+      - 'tests/test_completion_algebra.py'
+      - 'tests/test_discovery_gaps.py'
+      - 'tests/test_omega_scheduling.py'
+      - 'remetheon/memory/omega_scheduling.py'
+      - 'remetheon/memory/adaptive_research.py'
+      - 'remetheon/memory/discovery_gaps.py'
+      - 'remetheon/memory/proof_discovery.py'
+      - 'remetheon/memory/theorem_memory.py'
+      - 'remetheon/memory/universal_ir.py'
+      - 'remetheon/memory/general_theorem.py'
+      - 'remetheon/memory/mathlib_adapter.py'
+      - 'formal/RecursiveGapPlanning.lean'
+      - 'REMETHEON_RESEARCH_FRONTIER.md'
+      - '.github/workflows/recursive-gap-planning.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'remetheon/proof_analysis/**'
+      - 'tests/test_recursive_gaps.py'
+      - 'tests/test_contextual_discovery.py'
+      - 'tests/test_contextual_composition.py'
+      - 'tests/test_contextual_cases.py'
+      - 'tests/test_inferred_contextual_cases.py'
+      - 'tests/test_case_research.py'
+      - 'tests/test_case_recovery_benchmark.py'
+      - 'tests/test_case_strategy_selection.py'
+      - 'scripts/case_strategy_selection.py'
+      - 'scripts/case_recovery_benchmark.py'
+      - 'remetheon/memory/case_research.py'
+      - 'remetheon/memory/contextual_cases.py'
+      - 'tests/test_contextual_research.py'
+      - 'tests/test_contextual_minimization.py'
+      - 'tests/test_contextual_schema.py'
+      - 'tests/test_multi_anchor_schema.py'
+      - 'tests/test_scoped_schema.py'
+      - 'tests/test_schema_research.py'
+      - 'tests/test_contextual_support.py'
+      - 'tests/test_contextual_strategy_benchmark.py'
+      - 'scripts/contextual_strategy_benchmark.py'
+      - 'scripts/contextual_strategy_evaluation.py'
+      - 'tests/test_contextual_strategy_evaluation.py'
+      - 'tests/test_contextual_strategy_source_evaluation.py'
+      - 'scripts/contextual_strategy_source_evaluation.py'
+      - 'scripts/source_resilience_benchmark.py'
+      - 'scripts/resilience_cost_calibration.py'
+      - 'scripts/resilience_budget_stability.py'
+      - 'scripts/resilience_policy_regret.py'
+      - 'scripts/resilience_prospective_policy.py'
+      - 'scripts/resilience_cross_domain.py'
+      - 'scripts/validate_resilience_calibration.py'
+      - 'remetheon/proof_analysis/research_cost.py'
+      - 'remetheon/memory/antecedent_pareto.py'
+      - 'remetheon/memory/governed_research.py'
+      - 'remetheon/memory/research_session_log.py'
+      - 'remetheon/memory/research_evidence_chain.py'
+      - 'tests/test_antecedent_pareto.py'
+      - 'tests/test_governed_research.py'
+      - 'tests/test_research_allowance.py'
+      - 'tests/test_research_session_log.py'
+      - 'tests/test_research_evidence_chain.py'
+      - 'tests/test_source_resilience_benchmark.py'
+      - 'remetheon/memory/contextual_support.py'
+      - 'remetheon/memory/schema_research.py'
+      - 'tests/test_theorem_schema.py'
+      - 'tests/test_quantified_discovery.py'
+      - 'remetheon/memory/quantified_discovery.py'
+      - 'remetheon/memory/quantified_research.py'
+      - 'remetheon/memory/specialization_research.py'
+      - 'remetheon/memory/scoped_discovery.py'
+      - 'remetheon/memory/indexed_discovery.py'
+      - 'remetheon/memory/autonomous_lemma.py'
+      - 'remetheon/memory/symbolic_abstraction.py'
+      - 'remetheon/memory/contextual_schema.py'
+      - 'remetheon/memory/theorem_schema.py'
+      - 'remetheon/memory/contextual_minimization.py'
+      - 'remetheon/memory/contextual_research.py'
+      - 'remetheon/memory/contextual_composition.py'
+      - 'tests/test_context_gap_analysis.py'
+      - 'remetheon/memory/context_gap_analysis.py'
+      - 'formal/RecursiveGapContextGaps.lean'
+      - 'remetheon/memory/contextual_discovery.py'
+      - 'formal/ContextualProofPlanning.lean'
+      - 'tests/test_executable_gap_refinement.py'
+      - 'tests/test_graph_translation.py'
+      - 'formal/RecursiveGapGraphTranslation.lean'
+      - 'formal/RecursiveGapUnified.lean'
+      - 'tests/test_antichain_insertion.py'
+      - 'tests/test_completion_algebra.py'
+      - 'tests/test_discovery_gaps.py'
+      - 'tests/test_omega_scheduling.py'
+      - 'remetheon/memory/omega_scheduling.py'
+      - 'remetheon/memory/adaptive_research.py'
+      - 'remetheon/memory/discovery_gaps.py'
+      - 'remetheon/memory/proof_discovery.py'
+      - 'remetheon/memory/theorem_memory.py'
+      - 'remetheon/memory/universal_ir.py'
+      - 'remetheon/memory/general_theorem.py'
+      - 'remetheon/memory/mathlib_adapter.py'
+      - 'formal/RecursiveGapPlanning.lean'
+      - 'REMETHEON_RESEARCH_FRONTIER.md'
+      - '.github/workflows/recursive-gap-planning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_recursive_gaps.py' -v
+      - name: Exhaustive concrete antichain insertion checks
+        run: python -m unittest discover -s tests -p 'test_antichain_insertion.py' -v
+      - name: Install pinned Lean 4.14.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          lean formal/RecursiveGapPlanning.lean | tee recursive-gap-axioms.log
+          if grep -q 'sorryAx' recursive-gap-axioms.log; then exit 1; fi
+      - name: Compare executable Lean rounds against Python
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_executable_gap_refinement.py' -v
+      - name: Graph translation and unified semantic kernel replay
+        shell: bash
+        run: |
+          set -o pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          lean -o "$tmp/RecursiveGapPlanning.olean" formal/RecursiveGapPlanning.lean
+          LEAN_PATH="$tmp" lean -o "$tmp/RecursiveGapGraphTranslation.olean" formal/RecursiveGapGraphTranslation.lean | tee graph-translation-axioms.log
+          LEAN_PATH="$tmp" lean formal/RecursiveGapUnified.lean | tee unified-axioms.log
+          LEAN_PATH="$tmp" lean formal/ContextualProofPlanning.lean | tee contextual-axioms.log
+          LEAN_PATH="$tmp" lean formal/RecursiveGapContextGaps.lean | tee context-gaps-axioms.log
+          if grep -q 'sorryAx' graph-translation-axioms.log unified-axioms.log contextual-axioms.log context-gaps-axioms.log; then exit 1; fi
+      - name: Concrete graph translation checks
+        run: python -m unittest discover -s tests -p 'test_graph_translation.py' -v
+      - name: Check contextual proof discovery and kernel discharge
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_contextual_discovery.py' -v
+      - name: Check contextual gap and proof-carrying reuse
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: |
+          python -m unittest discover -s tests -p 'test_context_gap_analysis.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_composition.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_cases.py' -v
+          python -m unittest discover -s tests -p 'test_inferred_contextual_cases.py' -v
+          python -m unittest discover -s tests -p 'test_case_research.py' -v
+          python -m unittest discover -s tests -p 'test_antecedent_pareto.py' -v
+          python -m unittest discover -s tests -p 'test_governed_research.py' -v
+          python -m unittest discover -s tests -p 'test_research_allowance.py' -v
+          python -m unittest discover -s tests -p 'test_research_session_log.py' -v
+          python -m unittest discover -s tests -p 'test_research_evidence_chain.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_research.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_minimization.py' -v
+          python -m unittest discover -s tests -p 'test_theorem_schema.py' -v
+          python -m unittest discover -s tests -p 'test_quantified_discovery.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_schema.py' -v
+          python -m unittest discover -s tests -p 'test_multi_anchor_schema.py' -v
+          python -m unittest discover -s tests -p 'test_scoped_schema.py' -v
+          python -m unittest discover -s tests -p 'test_schema_research.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_support.py' -v
+      - name: Controlled contextual strategy benchmark
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: |
+          python -m unittest discover -s tests -p 'test_contextual_strategy_benchmark.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_strategy_evaluation.py' -v
+          python -m unittest discover -s tests -p 'test_contextual_strategy_source_evaluation.py' -v
+          python -m unittest discover -s tests -p 'test_source_resilience_benchmark.py' -v
+      - name: Check residual completion algebra
+        run: python -m unittest discover -s tests -p 'test_completion_algebra.py' -v
+
+      - name: Check agenda snapshot semantics and kernel replay
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_discovery_gaps.py' -v
+
+      - name: Check topological scheduler and existing adaptive policy
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: |
+          python -m unittest discover -s tests -p 'test_omega_scheduling.py' -v
+          python -m unittest discover -s tests -p 'test_adaptive_research.py' -v
+
+  case-recovery-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean 4.14.0
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Benchmark contract regressions
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_case_recovery_benchmark.py' -v
+      - name: Measure paired policies with pinned kernel
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.case_recovery_benchmark --mode preacquired --check-cap 192 --steps 32 | tee case-preacquired.json
+          python -m scripts.case_recovery_benchmark --mode library --check-cap 192 --steps 32 | tee case-library.json
+      - name: Replacement and frozen policy regressions
+        env:
+          MATHOS_TEST_LEAN: '1'
+        run: python -m unittest discover -s tests -p 'test_case_strategy_selection.py' -v
+      - name: Frozen recovery policy evaluation
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.case_strategy_selection --mode preacquired --check-cap 256 | tee case-strategy-selection.json
+      - name: Retain paired observations
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: case-recovery-benchmark
+          path: |
+            case-preacquired.json
+            case-library.json
+            case-strategy-selection.json
+          if-no-files-found: error

@@ -1,0 +1,74 @@
+name: Polynomial conservation regression
+on:
+  pull_request:
+    paths:
+      - 'mathos/research/polynomial_conservation.py'
+      - 'tests/test_polynomial_conservation.py'
+      - 'mathos/research/invariant_transport.py'
+      - 'tests/test_invariant_transport.py'
+      - 'mathos/research/invariant_agenda.py'
+      - 'tests/test_invariant_agenda.py'
+      - 'mathos/research/polynomial_bridge_discovery.py'
+      - 'tests/test_polynomial_bridge_discovery.py'
+      - 'mathos/research/observable_closure.py'
+      - 'tests/test_observable_closure.py'
+      - 'mathos/research/continuous_invariants.py'
+      - 'tests/test_continuous_invariants.py'
+      - 'mathos/research/differential_relations.py'
+      - 'tests/test_differential_relations.py'
+      - 'mathos/research/lyapunov_synthesis.py'
+      - 'tests/test_lyapunov_synthesis.py'
+      - 'mathos/research/nonlinear_stability.py'
+      - 'tests/test_nonlinear_stability.py'
+      - 'mathos/research/unified_dynamics.py'
+      - 'tests/test_unified_dynamics.py'
+      - 'mathos/research/autonomous_theory.py'
+      - 'tests/test_autonomous_theory.py'
+      - 'mathos/research/operator_algebra.py'
+      - 'mathos/research/rational_operator_trace.py'
+      - 'remetheon/proof_analysis/research_cost.py'
+      - 'remetheon/memory/theorem_memory.py'
+      - 'mathos/research/bounded_dynamics_evaluation.py'
+      - 'tests/test_bounded_dynamics_evaluation.py'
+      - '.github/workflows/polynomial-conservation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_polynomial_conservation.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_invariant_transport.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_invariant_agenda.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_polynomial_bridge_discovery.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_observable_closure.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_continuous_invariants.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_differential_relations.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_lyapunov_synthesis.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_nonlinear_stability.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_unified_dynamics.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_autonomous_theory.py' -v
+
+      - run: python -m unittest discover -s tests -p 'test_bounded_dynamics_evaluation.py' -v
+      - name: Record exact checkout identity
+        if: always()
+        run: git rev-parse HEAD

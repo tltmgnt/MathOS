@@ -1,0 +1,61 @@
+name: Prospective robust resilience policy
+on:
+  pull_request:
+    paths:
+      - 'scripts/resilience_prospective_policy.py'
+      - 'scripts/resilience_cross_domain.py'
+      - 'scripts/resilience_policy_regret.py'
+      - 'scripts/resilience_cost_calibration.py'
+      - 'scripts/source_resilience_benchmark.py'
+      - 'scripts/contextual_strategy_source_evaluation.py'
+      - 'remetheon/memory/case_research.py'
+      - 'remetheon/memory/theorem_memory.py'
+      - 'remetheon/proof_analysis/**'
+      - '.github/workflows/resilience-prospective-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prospective:
+    env:
+      # Separate Python processes must construct the same ordered benchmark fixture.
+      PYTHONHASHSEED: '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Execute prospective policy validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p prospective-evidence
+          git rev-parse HEAD > prospective-evidence/source-commit.txt
+          lean --version | tee prospective-evidence/lean-version.txt
+          python -m scripts.resilience_prospective_policy > prospective-evidence/report.json
+          python -c 'import json; r=json.load(open("prospective-evidence/report.json")); print("PROSPECTIVE_RESILIENCE_POLICY " + json.dumps({k:r[k] for k in ("status","policy","summary","study_id")},sort_keys=True)); assert r["status"] == "evaluated"'
+      - name: Evaluate frozen policy on arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.resilience_cross_domain \
+            --reference prospective-evidence/report.json > prospective-evidence/cross-domain.json
+          python -c 'import json; r=json.load(open("prospective-evidence/cross-domain.json")); print("CROSS_DOMAIN_RESILIENCE " + json.dumps({k:v for k,v in r.items() if k != "observations"},sort_keys=True)); assert r["status"] == "evaluated"'
+      - name: Preserve observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prospective-resilience-evidence
+          path: prospective-evidence/
+          if-no-files-found: warn
+          retention-days: 30

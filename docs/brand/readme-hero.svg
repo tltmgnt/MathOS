@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1780" viewBox="0 0 1200 1780" role="img" aria-labelledby="title description">
+  <title id="title">REMETHEON AI — Mathematical Memory Intelligence</title>
+  <desc id="description">Every insight remembered. Every proof advanced. Research and development capability inventory: Mathematical intelligence; Exact verification; Topological gap analysis; Adaptive learning; Research discovery; Evidence replay; External SATLIB verification; Adaptive decision v16; Certified mathematical learning; Independent lemma verification; Proof abstraction; Structural proof compression; Mathematical proof library; Indexed certificate retrieval; Verified knowledge library; Premise strengthening; Certified mathematical analogy; Structural knowledge transfer; Semantic implication transfer; Logical entailment verification; Guided multi-wave inference; Compact mathematical representations; Guarded implication paths; Guarded certificate verification; Guarded library portfolio; Cooperative proof scheduling; Adaptive budget scheduler; Protected resource reserves; Evidence-trained fallback gate; Learned mathematical routing; Adaptive proof reuse; Adaptive structural matching; Offline knowledge admission; Certified fragment expansion; Signed orbit compaction; Canonical mathematical representations; Orbit-disjoint proof transfer; Structural evaluation separation; Signed incidence retrieval; Structural incidence indexing; Failure-directed resolution cones; Failure-guided knowledge discovery; Hierarchical lemma macros; Compositional mathematical certificates; Counterexample guard refinement; Guarded entailment repair; Memoized proof retrieval; Bounded mathematical memory; Mathematical library ablation; Independent reference oracle; Parameterized proof paths; Signed implication certificates; Signed Horn proof schemas; Certified Horn propagation; Composite proof schemas; Certified residual reductions; Unified proof schema portfolio. Inclusion does not establish independent validation or release readiness. The accessible inventory and scope are in the README.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2142"/>
+      <stop offset=".5" stop-color="#091b36"/>
+      <stop offset="1" stop-color="#071327"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#407bba"/>
+      <stop offset=".5" stop-color="#1e477d"/>
+      <stop offset="1" stop-color="#407bba"/>
+    </linearGradient>
+    <linearGradient id="rule">
+      <stop offset="0" stop-color="#356195"/>
+      <stop offset=".5" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#356195"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="1778" rx="32" fill="#061124" stroke="#25446a" stroke-width="2"/>
+  <rect x="18" y="18" width="1164" height="1744" rx="26" fill="url(#panel)" stroke="url(#edge)" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="600" y="99" fill="#f8fafc" font-size="64" font-weight="700" letter-spacing="1">REMETHEON AI</text>
+    <text x="600" y="155" fill="#a4d0ff" font-size="32">Mathematical Memory Intelligence</text>
+    <text x="600" y="207" fill="#e2e8f0" font-size="28" font-style="italic">Every insight remembered. Every proof advanced.</text>
+    <path d="M65 241H1135" stroke="url(#rule)" stroke-width="2"/>
+    <text x="600" y="281" fill="#a4d0ff" font-size="20" font-weight="700" letter-spacing="1.4">57 RESEARCH AND DEVELOPMENT CAPABILITIES</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f8fafc">
+    <g transform="translate(65 323)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Mathematical intelligence</text>
+    </g>
+    <g transform="translate(615 323)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Exact verification</text>
+    </g>
+    <g transform="translate(65 365)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Topological gap analysis</text>
+    </g>
+    <g transform="translate(615 365)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Adaptive learning</text>
+    </g>
+    <g transform="translate(65 407)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Research discovery</text>
+    </g>
+    <g transform="translate(615 407)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Evidence replay</text>
+    </g>
+    <g transform="translate(65 449)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">External SATLIB verification</text>
+    </g>
+    <g transform="translate(615 449)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Adaptive decision v16</text>
+    </g>
+    <g transform="translate(65 491)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Certified mathematical learning</text>
+    </g>
+    <g transform="translate(615 491)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Independent lemma verification</text>
+    </g>
+    <g transform="translate(65 533)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Proof abstraction</text>
+    </g>
+    <g transform="translate(615 533)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Structural proof compression</text>
+    </g>
+    <g transform="translate(65 575)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Mathematical proof library</text>
+    </g>
+    <g transform="translate(615 575)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Indexed certificate retrieval</text>
+    </g>
+    <g transform="translate(65 617)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Verified knowledge library</text>
+    </g>
+    <g transform="translate(615 617)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Premise strengthening</text>
+    </g>
+    <g transform="translate(65 659)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Certified mathematical analogy</text>
+    </g>
+    <g transform="translate(615 659)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Structural knowledge transfer</text>
+    </g>
+    <g transform="translate(65 701)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Semantic implication transfer</text>
+    </g>
+    <g transform="translate(615 701)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Logical entailment verification</text>
+    </g>
+    <g transform="translate(65 743)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Guided multi-wave inference</text>
+    </g>
+    <g transform="translate(615 743)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Compact mathematical representations</text>
+    </g>
+    <g transform="translate(65 785)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Guarded implication paths</text>
+    </g>
+    <g transform="translate(615 785)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Guarded certificate verification</text>
+    </g>
+    <g transform="translate(65 827)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Guarded library portfolio</text>
+    </g>
+    <g transform="translate(615 827)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Cooperative proof scheduling</text>
+    </g>
+    <g transform="translate(65 869)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Adaptive budget scheduler</text>
+    </g>
+    <g transform="translate(615 869)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Protected resource reserves</text>
+    </g>
+    <g transform="translate(65 911)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Evidence-trained fallback gate</text>
+    </g>
+    <g transform="translate(615 911)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Learned mathematical routing</text>
+    </g>
+    <g transform="translate(65 953)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Adaptive proof reuse</text>
+    </g>
+    <g transform="translate(615 953)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Adaptive structural matching</text>
+    </g>
+    <g transform="translate(65 995)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Offline knowledge admission</text>
+    </g>
+    <g transform="translate(615 995)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Certified fragment expansion</text>
+    </g>
+    <g transform="translate(65 1037)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Signed orbit compaction</text>
+    </g>
+    <g transform="translate(615 1037)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Canonical mathematical representations</text>
+    </g>
+    <g transform="translate(65 1079)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Orbit-disjoint proof transfer</text>
+    </g>
+    <g transform="translate(615 1079)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Structural evaluation separation</text>
+    </g>
+    <g transform="translate(65 1121)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Signed incidence retrieval</text>
+    </g>
+    <g transform="translate(615 1121)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Structural incidence indexing</text>
+    </g>
+    <g transform="translate(65 1163)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Failure-directed resolution cones</text>
+    </g>
+    <g transform="translate(615 1163)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Failure-guided knowledge discovery</text>
+    </g>
+    <g transform="translate(65 1205)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Hierarchical lemma macros</text>
+    </g>
+    <g transform="translate(615 1205)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Compositional mathematical certificates</text>
+    </g>
+    <g transform="translate(65 1247)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Counterexample guard refinement</text>
+    </g>
+    <g transform="translate(615 1247)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Guarded entailment repair</text>
+    </g>
+    <g transform="translate(65 1289)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Memoized proof retrieval</text>
+    </g>
+    <g transform="translate(615 1289)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Bounded mathematical memory</text>
+    </g>
+    <g transform="translate(65 1331)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Mathematical library ablation</text>
+    </g>
+    <g transform="translate(615 1331)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Independent reference oracle</text>
+    </g>
+    <g transform="translate(65 1373)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Parameterized proof paths</text>
+    </g>
+    <g transform="translate(615 1373)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Signed implication certificates</text>
+    </g>
+    <g transform="translate(65 1415)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Signed Horn proof schemas</text>
+    </g>
+    <g transform="translate(615 1415)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Certified Horn propagation</text>
+    </g>
+    <g transform="translate(65 1457)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Composite proof schemas</text>
+    </g>
+    <g transform="translate(615 1457)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Certified residual reductions</text>
+    </g>
+    <g transform="translate(65 1499)">
+      <circle cx="11" cy="-7" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <path d="m6 -7 3.5 3.5 6.5-7" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="0">Unified proof schema portfolio</text>
+    </g>
+  </g>
+  <path d="M65 1530H1135" stroke="url(#rule)" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#cbd5e1" text-anchor="middle">
+    <text x="600" y="1570">Scoped implementations, prototypes and research directions.</text>
+    <text x="600" y="1602">Independent verification and release readiness are not implied.</text>
+  </g>
+  <rect x="65" y="1640" width="1070" height="77" rx="38.5" fill="#0b2546" stroke="#7eb6f2" stroke-width="2"/>
+  <text x="600" y="1688" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="29" text-anchor="middle">View updated README</text>
+</svg>

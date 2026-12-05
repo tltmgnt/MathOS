@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "mode": "synthetic",
+  "month": "2026-11",
+  "statement_ref": "synthetic fixture, not a processor statement",
+  "opening_processor_cents": 0,
+  "closing_processor_cents": 0,
+  "payouts_cents": 291180,
+  "entries": [
+    {
+      "id": "synthetic-0",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "receipt",
+      "amount_cents": 75000,
+      "evidence_ref": "synthetic-fixture-0"
+    },
+    {
+      "id": "synthetic-1",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "receipt",
+      "amount_cents": 75000,
+      "evidence_ref": "synthetic-fixture-1"
+    },
+    {
+      "id": "synthetic-2",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "receipt",
+      "amount_cents": 75000,
+      "evidence_ref": "synthetic-fixture-2"
+    },
+    {
+      "id": "synthetic-3",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "receipt",
+      "amount_cents": 75000,
+      "evidence_ref": "synthetic-fixture-3"
+    },
+    {
+      "id": "synthetic-4",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "fee",
+      "amount_cents": 8820,
+      "evidence_ref": "synthetic-fixture-4"
+    },
+    {
+      "id": "synthetic-5",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "labor",
+      "amount_cents": 80000,
+      "evidence_ref": "synthetic-fixture-5"
+    },
+    {
+      "id": "synthetic-6",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "compute",
+      "amount_cents": 10000,
+      "evidence_ref": "synthetic-fixture-6"
+    },
+    {
+      "id": "synthetic-7",
+      "date": "2026-11-28",
+      "mode": "synthetic",
+      "kind": "overhead",
+      "amount_cents": 75000,
+      "evidence_ref": "synthetic-fixture-7"
+    }
+  ]
+}
