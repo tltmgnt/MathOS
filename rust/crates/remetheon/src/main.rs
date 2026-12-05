@@ -13,7 +13,7 @@ fn usage() {
   remetheon memory-add <ledger.jsonl> <RFC3339> '<memory JSON>'
   remetheon memory-list <ledger.jsonl>
   remetheon efo-register <hypothesis.json> <criterion> <operator> <threshold> <registered-at> <horizon-end> <test.json>\n  remetheon efo-evaluate <test.json> <criterion> <observed-at> <recorded-at> <source-id> <value|unknown> <outcome.json>\n  remetheon efo-export <records.json> <tests.json> <outcomes.json> <export.json>
-  remetheon efo-verify <export.json>");
+  remetheon efo-verify <export.json>\n  remetheon research-verify <export.json> <evidence-directory>");
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(path: &str) -> Result<T, String> {
@@ -65,6 +65,23 @@ fn main() {
                     fs::write(&args[5], bytes).map_err(|e| format!("write {}: {e}", args[5]))?;
                     serde_json::to_string_pretty(&json!({"status":"exported","digest":bundle.digest,"path":args[5]})).map_err(|e|e.to_string())
                 })
+        },
+        "research-verify" if args.len() == 4 => {
+            read_json::<EfoExport>(&args[2]).and_then(|bundle| {
+                let efo_integrity = verify_export(&bundle);
+                let evidence = audit_evidence(Path::new(&args[3]));
+                let evidence_complete = evidence.structural_lineage_complete;
+                let overall = efo_integrity && evidence_complete;
+                serde_json::to_string_pretty(&json!({
+                    "schema_version":"remetheon-research-bundle-verification/1",
+                    "status":if overall {"structurally_verified"} else {"incomplete_or_invalid"},
+                    "efo_export_integrity_verified":efo_integrity,
+                    "evidence_manifest":evidence,
+                    "research_only":true,
+                    "mathematical_truth_verified":false,
+                    "external_validation_established":false
+                })).map_err(|e|e.to_string())
+            })
         },
         "efo-verify" if args.len() == 3 => read_json::<EfoExport>(&args[2]).and_then(|bundle| {
             if !verify_export(&bundle) { return Err("EFO export failed integrity or chain verification".into()); }
