@@ -8,6 +8,9 @@ description = "Rust companion runtime for REMETHEON AI"
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }
 hex = "0.4"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
 reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls"], default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
