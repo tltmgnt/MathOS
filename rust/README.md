@@ -35,3 +35,15 @@ cargo run -- memory-list ./memory.jsonl
 ## Compatibility and scope
 
 This is a real, testable Rust entry point, not a claim that every Python feature has been ported. The upstream repository contains a broad evolving research system (many workflows, domain agents, research modules, web apps, curriculum and Lean artifacts). Full feature parity requires module-by-module migration and golden tests against Python. Rust and Python remain side-by-side; Lean remains the authoritative formal proof checker where configured.
+
+
+## EFO command-line round trip
+
+The CLI can serialize a validated EFO chain to a portable JSON export and then verify its integrity and links:
+
+```sh
+cargo run -- efo-export records.json tests.json outcomes.json efo-export.json
+cargo run -- efo-verify efo-export.json
+```
+
+The three input files are JSON arrays matching the Rust EFO v1 `EfoRecord`, `FalsificationTest`, and `TestOutcome` types. Export refuses invalid or disconnected chains. Verification reports structural integrity only; the output remains research-only and does not certify mathematical truth or external validation.
