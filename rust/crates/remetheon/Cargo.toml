@@ -1,0 +1,18 @@
+[package]
+name = "remetheon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Rust companion runtime for REMETHEON AI"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+hex = "0.4"
+reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls"], default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[[bin]]
+name = "remetheon"
+path = "src/main.rs"

@@ -1,0 +1,22 @@
+# REMETHEON Rust companion
+
+This workspace adds a Rust-native runtime beside the Python implementation. It does not replace Python, TECT-X, or Lean/Mathlib. The first Rust parity tranche implements the core deterministic linear-equation path, response contract, OpenAI Responses API adapter, JSON SHA-256 evidence fingerprints, and a fail-closed structural evidence-manifest audit.
+
+## Build and test
+
+Requires stable Rust (edition 2021):
+
+```sh
+cd rust
+cargo test --workspace
+cargo run -- math '2x + 5 = 13'
+cargo run -- digest '{"claim":"example","version":1}'
+cargo run -- audit ./evidence
+OPENAI_API_KEY=... cargo run -- solve research 'Explain the conjecture and limitations'
+```
+
+Configure model with `REMETHEON_AI_MODEL` (fallback `MATHOS_AI_MODEL`, default `gpt-4.1-mini`). AI responses are marked `unverified`. The audit checks file hashes and declared roles only; it cannot establish mathematical truth, authenticity, reviewer independence, or external validation.
+
+## Compatibility and scope
+
+This is a real, testable Rust entry point, not a claim that every Python feature has been ported. The upstream repository contains a broad evolving research system (many workflows, domain agents, research modules, web apps, curriculum and Lean artifacts). Full feature parity requires module-by-module migration and golden tests against Python. Rust and Python remain side-by-side; Lean remains the authoritative formal proof checker where configured.
