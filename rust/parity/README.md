@@ -35,3 +35,13 @@ or test report. A passing Rust unit test alone is not Python/Rust parity evidenc
 Registry validation is an inventory integrity check, not a correctness proof or a complete
 repository inventory. Update it as the source tree is inspected and migration decisions are
 reviewed.
+
+## Current roadmap checkpoint
+
+- **P0 / math engine:** Python contract alignment merged; shared JSON golden vectors merged and now registered. Status is `differential_tests_pending`, not parity-verified. Remaining acceptance work: a Python-driven differential harness plus boundary/overflow corpus.
+- **P0 / canonical contracts, model adapter, digest, manifest:** inventoried; contract fixtures and executable parity evidence are still missing.
+- **P0 / EFO and memory ledger:** Rust port work is underway; cross-language round-trip, tamper, persistence, and recovery fixtures remain required.
+- **P1 / research discovery, formal verification, ATGA-R, domain engines:** inventory exists; Rust capability mapping and port/retain decisions are the next stage.
+- **P2 / CLI, workflows, integrations:** partial Rust CLI exists; public command/error/output compatibility and integration boundaries need systematic inventory.
+
+Roadmap percentages are intentionally not inferred from source-file counts. A capability advances only when its registry state and acceptance evidence support it; currently no capability is marked `parity_verified`.

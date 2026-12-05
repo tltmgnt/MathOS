@@ -42,11 +42,14 @@
       "dependencies": [
         "contracts.core"
       ],
-      "status": "port_in_progress",
+      "status": "differential_tests_pending",
       "tests": [
-        "rust/crates/remetheon/tests/core.rs"
+        "rust/crates/remetheon/tests/core.rs",
+        "rust/crates/remetheon/tests/math_python_contract.rs",
+        "rust/crates/remetheon/tests/math_golden_vectors.rs",
+        "rust/crates/remetheon/tests/math_contract_vectors.json"
       ],
-      "acceptance": "Run shared corpus including malformed, boundary, unsupported and overflow inputs; match approved results."
+      "acceptance": "Shared golden vectors now cover representative accepted, rejected and zero-coefficient inputs; complete boundary/overflow coverage and a Python-generated differential runner before parity_verified."
     },
     {
       "id": "reasoning.model_adapter",
@@ -267,7 +270,10 @@
       ],
       "status": "inventoried",
       "tests": [
-        "rust/crates/remetheon/tests/core.rs"
+        "rust/crates/remetheon/tests/core.rs",
+        "rust/crates/remetheon/tests/math_python_contract.rs",
+        "rust/crates/remetheon/tests/math_golden_vectors.rs",
+        "rust/crates/remetheon/tests/math_contract_vectors.json"
       ],
       "acceptance": "Automated differential corpus and registry validation gate CI; no parity claim without evidence."
     }
