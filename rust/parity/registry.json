@@ -50,7 +50,7 @@
         "rust/crates/remetheon/tests/math_contract_vectors.json",
         "rust/parity/math_differential.py"
       ],
-      "acceptance": "Shared golden vectors and seeded Python-driven CLI differential corpus run in CI; known Python arbitrary-precision versus Rust i128 gap is surfaced explicitly; resolve numeric boundary differences and broaden corpus before parity_verified."
+      "acceptance": "Shared golden vectors, seeded Python-driven CLI differential corpus, arbitrary-precision boundary cases, and Rust CI pass; broaden supported-grammar corpus and verify release acceptance before parity_verified."
     },
     {
       "id": "reasoning.model_adapter",
@@ -277,7 +277,7 @@
         "rust/crates/remetheon/tests/math_contract_vectors.json",
         "rust/parity/math_differential.py"
       ],
-      "acceptance": "Automated differential corpus and registry validation gate CI; no parity claim without evidence."
+      "acceptance": "Automated differential corpus and registry validation gate CI; math large-integer boundary regression passes; no capability parity claim without complete capability-specific evidence."
     }
   ]
 }
