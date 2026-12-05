@@ -60,3 +60,14 @@ cargo run -- efo-evaluate test.json score 2025-01-05T00:00:00Z 2025-01-05T00:01:
 ```
 
 The registration command requires an EFO hypothesis record; evaluation enforces the registered criterion and observation horizon. CLI integration tests exercise supported, falsified, and inconclusive results. These outputs are research-only and do not establish truth or source authenticity.
+
+
+## Combined research bundle verification
+
+Use `research-verify` to check the EFO export and evidence-manifest artifacts in one machine-readable report:
+
+```sh
+cargo run -- research-verify efo-export.json ./evidence-directory
+```
+
+The command reports EFO export integrity and evidence-manifest lineage separately, plus an overall structural status. It intentionally does not claim mathematical truth, source authenticity, or external validation.
