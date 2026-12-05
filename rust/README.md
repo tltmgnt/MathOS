@@ -47,3 +47,16 @@ cargo run -- efo-verify efo-export.json
 ```
 
 The three input files are JSON arrays matching the Rust EFO v1 `EfoRecord`, `FalsificationTest`, and `TestOutcome` types. Export refuses invalid or disconnected chains. Verification reports structural integrity only; the output remains research-only and does not certify mathematical truth or external validation.
+
+
+## EFO preregistration and outcome CLI
+
+The CLI supports the lifecycle from a typed hypothesis record to a preregistered test and a typed outcome:
+
+```sh
+cargo run -- efo-register hypothesis.json score gt 2.0 2025-01-03T00:00:00Z 2025-01-05T00:00:00Z test.json
+cargo run -- efo-evaluate test.json score 2025-01-05T00:00:00Z 2025-01-05T00:01:00Z dataset-a 3.0 outcome.json
+# Use "unknown" instead of a numeric value for an inconclusive outcome.
+```
+
+The registration command requires an EFO hypothesis record; evaluation enforces the registered criterion and observation horizon. CLI integration tests exercise supported, falsified, and inconclusive results. These outputs are research-only and do not establish truth or source authenticity.
