@@ -39,7 +39,7 @@ reviewed.
 ## Current roadmap checkpoint
 
 - **P0 / math engine:** Python contract alignment, shared golden vectors, and seeded Python-driven CLI differential harness are merged. Rust now uses arbitrary-precision `BigInt`; the large-integer regression and differential workflow pass on the merge commit. Status remains `differential_tests_pending` until broader grammar coverage and complete acceptance evidence are established.
-- **P0 / canonical contracts, model adapter, manifest:** inventoried; contract fixtures and executable parity evidence are still missing. **Digest:** shared canonical JSON vectors and a Python-driven Rust CLI differential gate are now added; status awaits CI.
+- **P0 / canonical contracts, model adapter, manifest:** inventoried; contract fixtures and executable parity evidence are still missing. **Digest:** three shared canonical JSON fixtures and a Python-driven Rust CLI differential gate are added. The initial fixture hashes were incorrect and have been recomputed from Python's exact `json.dumps(..., sort_keys=True, separators=(',', ':'), ensure_ascii=False)` bytes. Coverage is fixture-scoped (including one ordinary decimal float and the u64 maximum); broader float formatting and out-of-range integer parity remain unproven.
 - **P0 / EFO and memory ledger:** Rust port work is underway; cross-language round-trip, tamper, persistence, and recovery fixtures remain required.
 - **P1 / research discovery, formal verification, ATGA-R, domain engines:** inventory exists; Rust capability mapping and port/retain decisions are the next stage.
 - **P2 / CLI, workflows, integrations:** partial Rust CLI exists; public command/error/output compatibility and integration boundaries need systematic inventory.

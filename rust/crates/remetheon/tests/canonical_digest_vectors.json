@@ -1,5 +1,5 @@
 [
-  {"value":{"a":1,"b":true,"c":null,"nested":[-2,0,7],"text":"café/λ"},"sha256":"21dd48542a97d6ab6ffd008160ec8ecd2f6e49a1e37050f754c987ff97f94d37"},
-  {"value":{"z":"quote \" and slash \\","é":"雪","alpha":{"k":1.25,"flag":false}},"sha256":"0cf5e2e89a8bd8a56c147a17a84de4352a2e977579b339e814e199cfa9d18acc"},
-  {"value":[{"x":0},{"x":-9},{"x":18446744073709551615}],"sha256":"4c3247274968a82e27173b8b5591ad8f92ec14f597f8c199d74c506c609e1b51"}
+  {"value":{"a":1,"b":true,"c":null,"nested":[-2,0,7],"text":"café/λ"},"sha256":"575908bc7ec49fadcdafdc3697b2bbda8c8525af2e9c8224e0c5d2d13a429354"},
+  {"value":{"z":"quote \" and slash \\","é":"雪","alpha":{"k":1.25,"flag":false}},"sha256":"7f1b947c8fa26522b591e241c015a8879a5fe72968933a5a9cf2cb7df4a101f8"},
+  {"value":[{"x":0},{"x":-9},{"x":18446744073709551615}],"sha256":"18b76230ce5688c5a14a1a7801f7cc425dd6e695d59edc82098a887a61611f5a"}
 ]
