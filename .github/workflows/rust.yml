@@ -33,3 +33,5 @@ jobs:
         run: cargo build --bin remetheon
       - name: Run Python/Rust math differential corpus
         run: python ../rust/parity/math_differential.py --root ..
+      - name: Run Python/Rust canonical digest differential corpus
+        run: python ../rust/parity/canonical_digest_differential.py --root ..
