@@ -1,6 +1,7 @@
 use remetheon::{ai_solve, audit_evidence, digest_json, solve_linear};
+use remetheon::efo::{export_chain, verify_export, EfoExport, EfoRecord, FalsificationTest, TestOutcome};
 use remetheon::memory::{append_memory, verify_ledger, ResearchMemory};
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::{env, fs, path::Path};
 
 fn usage() {
@@ -10,8 +11,16 @@ fn usage() {
   remetheon digest '<JSON>'
   remetheon audit <evidence-directory>
   remetheon memory-add <ledger.jsonl> <RFC3339> '<memory JSON>'
-  remetheon memory-list <ledger.jsonl>");
+  remetheon memory-list <ledger.jsonl>
+  remetheon efo-export <records.json> <tests.json> <outcomes.json> <export.json>
+  remetheon efo-verify <export.json>");
 }
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &str) -> Result<T, String> {
+    let bytes = fs::read(path).map_err(|e| format!("read {path}: {e}"))?;
+    serde_json::from_slice(&bytes).map_err(|e| format!("parse {path}: {e}"))
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let Some(cmd) = args.get(1).map(String::as_str) else { usage(); std::process::exit(2) };
@@ -25,6 +34,30 @@ fn main() {
             .and_then(|entry|serde_json::to_string_pretty(&entry).map_err(|e|e.to_string())),
         "memory-list" if args.len() >= 3 => verify_ledger(Path::new(&args[2]))
             .and_then(|entries|serde_json::to_string_pretty(&entries).map_err(|e|e.to_string())),
+        "efo-export" if args.len() == 6 => {
+            let records: Result<Vec<EfoRecord>, String> = read_json(&args[2]);
+            let tests: Result<Vec<FalsificationTest>, String> = read_json(&args[3]);
+            let outcomes: Result<Vec<TestOutcome>, String> = read_json(&args[4]);
+            records.and_then(|r| tests.and_then(|t| outcomes.and_then(|o| export_chain(&r, &t, &o))))
+                .and_then(|bundle| {
+                    let bytes = serde_json::to_vec_pretty(&bundle).map_err(|e| e.to_string())?;
+                    fs::write(&args[5], bytes).map_err(|e| format!("write {}: {e}", args[5]))?;
+                    serde_json::to_string_pretty(&json!({"status":"exported","digest":bundle.digest,"path":args[5]})).map_err(|e|e.to_string())
+                })
+        },
+        "efo-verify" if args.len() == 3 => read_json::<EfoExport>(&args[2]).and_then(|bundle| {
+            if !verify_export(&bundle) { return Err("EFO export failed integrity or chain verification".into()); }
+            let payload = &bundle.payload;
+            serde_json::to_string_pretty(&json!({
+                "status":"verified_structural_integrity",
+                "digest":bundle.digest,
+                "records":payload["records"].as_array().map_or(0, Vec::len),
+                "tests":payload["tests"].as_array().map_or(0, Vec::len),
+                "outcomes":payload["outcomes"].as_array().map_or(0, Vec::len),
+                "research_only":true,
+                "mathematical_truth_verified":false
+            })).map_err(|e|e.to_string())
+        }),
         _ => { usage(); std::process::exit(2) }
     };
     match result { Ok(out) => println!("{out}"), Err(err) => { eprintln!("error: {err}"); std::process::exit(1); } }
