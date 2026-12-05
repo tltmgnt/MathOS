@@ -20,15 +20,11 @@ fn main() {
         "solve" if args.len() >= 4 => ai_solve(&args[3], &args[2]).and_then(|r| serde_json::to_string_pretty(&r).map_err(|e| e.to_string())),
         "digest" if args.len() >= 3 => serde_json::from_str::<Value>(&args[2]).map_err(|e| e.to_string()).and_then(|v| digest_json(&v)),
         "audit" if args.len() >= 3 => serde_json::to_string_pretty(&audit_evidence(Path::new(&args[2]))).map_err(|e| e.to_string()),
-        "memory-add" if args.len() >= 5 => {
-            let path=Path::new(&args[2]);
-            let memory:ResearchMemory=serde_json::from_str(&args[4]).map_err(|e|e.to_string())?;
-            append_memory(path,memory,&args[3]).and_then(|e|serde_json::to_string_pretty(&e).map_err(|e|e.to_string()))
-        },
-        "memory-list" if args.len() >= 3 => {
-            let entries=verify_ledger(Path::new(&args[2]))?;
-            serde_json::to_string_pretty(&entries).map_err(|e|e.to_string())
-        },
+        "memory-add" if args.len() >= 5 => serde_json::from_str::<ResearchMemory>(&args[4]).map_err(|e|e.to_string())
+            .and_then(|memory| append_memory(Path::new(&args[2]),memory,&args[3]))
+            .and_then(|entry|serde_json::to_string_pretty(&entry).map_err(|e|e.to_string())),
+        "memory-list" if args.len() >= 3 => verify_ledger(Path::new(&args[2]))
+            .and_then(|entries|serde_json::to_string_pretty(&entries).map_err(|e|e.to_string())),
         _ => { usage(); std::process::exit(2) }
     };
     match result { Ok(out) => println!("{out}"), Err(err) => { eprintln!("error: {err}"); std::process::exit(1); } }
