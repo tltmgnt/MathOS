@@ -98,5 +98,5 @@ fn main() {
         }),
         _ => { usage(); std::process::exit(2) }
     };
-    match result { Ok(out) => println!("{out}"), Err(err) => { eprintln!("error: {err}"); std::process::exit(1); } }
+    match result { Ok(out) => {\n        println!("{out}");\n        if cmd == "research-verify" {\n            let failed = serde_json::from_str::<Value>(&out).ok()\n                .and_then(|report| report["status"].as_str().map(|status| status != "structurally_verified"))\n                .unwrap_or(false);\n            if failed { std::process::exit(1); }\n        }\n    }, Err(err) => { eprintln!("error: {err}"); std::process::exit(1); } }
 }
