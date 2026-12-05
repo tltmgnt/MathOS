@@ -2,7 +2,7 @@
 //! Hashes establish byte integrity only; AI output remains explicitly unverified.
 
 use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value};
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::{env, fs, path::{Path, PathBuf}};
 
@@ -98,42 +98,62 @@ pub struct AuditReport {
     pub external_validation_established: bool,
 }
 #[derive(Deserialize)]
-struct Manifest { schema_version: String, records: Vec<Record> }
+#[serde(deny_unknown_fields)]
+struct Manifest { schema_version: String, claim_id: String, source_commit: String, scope: String, records: Vec<Record> }
 #[derive(Deserialize)]
-struct Record { kind: String, state: String, path: Option<String>, sha256: Option<String> }
+#[serde(deny_unknown_fields)]
+struct Record { kind: String, state: String, path: Option<String>, sha256: Option<String>, depends_on: Vec<String> }
 
-/// Safe, read-only minimal verifier for the contracted evidence manifest roles.
+/// Read-only fail-closed audit of the Python evidence-manifest/1 contract.
+/// It verifies declared lineage and bytes only; it does not certify truth or provenance.
 pub fn audit_evidence(root: &Path) -> AuditReport {
+    use std::collections::HashSet;
     let mut errors = Vec::new();
-    let manifest_path = root.join("manifest.json");
-    let manifest: Manifest = match fs::read(&manifest_path).ok().and_then(|b| serde_json::from_slice(&b).ok()) {
-        Some(m) => m, None => {
-            errors.push("manifest missing or invalid JSON".into());
-            return audit_result(errors, false);
-        }
+    let root = root.to_path_buf();
+    let raw = match fs::read(root.join("manifest.json")) {
+        Ok(b) if b.len() <= 1_048_576 => b,
+        Ok(_) => { errors.push("manifest size limit exceeded".into()); return audit_result(errors,false); },
+        Err(_) => { errors.push("manifest missing or unreadable".into()); return audit_result(errors,false); }
+    };
+    let manifest: Manifest = match serde_json::from_slice(&raw) {
+        Ok(m) => m, Err(_) => { errors.push("manifest invalid or violates exact schema".into()); return audit_result(errors,false); }
     };
     if manifest.schema_version != "research_evidence_manifest/1" { errors.push("unsupported manifest schema".into()); }
-    let roles = ["source", "analysis", "verification", "review", "export"];
-    let mut seen = std::collections::HashSet::new();
+    if !valid_ident(&manifest.claim_id) { errors.push("invalid claim_id".into()); }
+    if manifest.source_commit.len()!=40 || !manifest.source_commit.bytes().all(|b|b.is_ascii_hexdigit()&&!b.is_ascii_uppercase()) { errors.push("invalid source_commit".into()); }
+    if manifest.scope.trim().is_empty() { errors.push("missing scope".into()); }
+    let roles = ["source","analysis","verification","review","export"];
+    let mut seen = HashSet::new(); let mut paths=HashSet::new();
     for rec in &manifest.records {
-        if !roles.contains(&rec.kind.as_str()) || !seen.insert(rec.kind.as_str()) { errors.push(format!("unknown or duplicate role: {}", rec.kind)); continue; }
-        if rec.state == "pending" { continue; }
-        let (Some(name), Some(expected)) = (&rec.path, &rec.sha256) else { errors.push(format!("{} lacks path/hash", rec.kind)); continue; };
-        let rel = Path::new(name);
-        if rel.is_absolute() || rel.components().any(|c| !matches!(c, std::path::Component::Normal(_))) {
-            errors.push(format!("unsafe path: {name}")); continue;
+        if !roles.contains(&rec.kind.as_str()) || !seen.insert(rec.kind.as_str()) { errors.push(format!("unknown or duplicate role: {}",rec.kind)); continue; }
+        let predecessor=match rec.kind.as_str(){"source"=>None,"analysis"=>Some("source"),"verification"=>Some("analysis"),"review"=>Some("verification"),"export"=>Some("review"),_=>None};
+        let expected:Vec<String>=predecessor.into_iter().map(str::to_string).collect();
+        if rec.depends_on!=expected {errors.push(format!("invalid dependency for {}",rec.kind));}
+        if rec.state=="pending" {
+            if rec.path.is_some()||rec.sha256.is_some(){errors.push(format!("pending role {} claims artifact",rec.kind));}
+            errors.push(format!("role {} remains pending",rec.kind));continue;
         }
-        let path: PathBuf = root.join(rel);
-        if path.components().any(|_| false) {} // no filesystem mutation
-        match fs::symlink_metadata(&path) {
-            Ok(meta) if meta.file_type().is_symlink() || !meta.is_file() => errors.push(format!("not a regular file: {name}")),
-            Ok(meta) if meta.len() > 32 * 1024 * 1024 => errors.push(format!("file too large: {name}")),
-            Ok(_) => match fs::read(&path) { Ok(bytes) if sha256_bytes(&bytes) == *expected => {}, Ok(_) => errors.push(format!("hash mismatch: {name}")), Err(_) => errors.push(format!("cannot read: {name}")) },
-            Err(_) => errors.push(format!("missing artifact: {name}")),
+        if rec.state!="recorded" {errors.push(format!("invalid state for {}",rec.kind));continue;}
+        let (Some(name),Some(expected_hash))=(&rec.path,&rec.sha256) else {errors.push(format!("{} lacks path/hash",rec.kind));continue;};
+        if name.is_empty()||name.len()>256||name.contains('\\')||name=="manifest.json"||!paths.insert(name.clone()) {errors.push(format!("unsafe or duplicate artifact path: {name}"));continue;}
+        let rel=Path::new(name);
+        if rel.is_absolute()||rel.components().any(|c|!matches!(c,std::path::Component::Normal(_))){errors.push(format!("unsafe artifact path: {name}"));continue;}
+        if expected_hash.len()!=64||!expected_hash.bytes().all(|b|b.is_ascii_hexdigit()&&!b.is_ascii_uppercase()){errors.push(format!("invalid SHA-256 for {name}"));continue;}
+        let mut path=root.clone();let mut unsafe_link=false;
+        for component in rel.components(){if let std::path::Component::Normal(part)=component{path.push(part);if fs::symlink_metadata(&path).map(|m|m.file_type().is_symlink()).unwrap_or(false){unsafe_link=true;break;}}}
+        if unsafe_link {errors.push(format!("symlink forbidden: {name}"));continue;}
+        match fs::symlink_metadata(&path){
+            Ok(meta) if !meta.is_file()=>errors.push(format!("artifact is not regular: {name}")),
+            Ok(meta) if meta.len()>32*1024*1024=>errors.push(format!("artifact size limit exceeded: {name}")),
+            Ok(_)=>match fs::read(&path){Ok(bytes) if sha256_bytes(&bytes)==*expected_hash=>{},Ok(_)=>errors.push(format!("digest mismatch: {name}")),Err(_)=>errors.push(format!("artifact unreadable: {name}"))},
+            Err(_)=>errors.push(format!("artifact missing: {name}")),
         }
     }
-    for role in roles { if !seen.contains(role) { errors.push(format!("missing role: {role}")); } }
-    audit_result(errors, true)
+    for role in roles {if !seen.contains(role){errors.push(format!("missing role: {role}"));}}
+    audit_result(errors,true)
+}
+fn valid_ident(s:&str)->bool{
+    let b=s.as_bytes();!b.is_empty()&&b.len()<=64&&b[0].is_ascii_lowercase()&&b.iter().all(|c|c.is_ascii_lowercase()||c.is_ascii_digit()||*c==b'_'||*c==b'-')
 }
 fn audit_result(errors: Vec<String>, parsed: bool) -> AuditReport {
     let complete = parsed && errors.is_empty();
@@ -152,6 +172,12 @@ pub fn ai_solve(problem: &str, domain: &str) -> Result<ReasoningResult, String> 
     let mut answer = String::new();
     if let Some(outputs) = response["output"].as_array() {
         for item in outputs { if let Some(content) = item["content"].as_array() { for part in content { if part["type"]=="output_text" { answer.push_str(part["text"].as_str().unwrap_or("")); } } } }
+    }
     if answer.trim().is_empty() { return Err("AI response did not contain output_text".into()); }
     Ok(ReasoningResult { problem: problem.into(), domain: domain.into(), answer, explanation: "Generated by an AI model; independent verification has not been performed.".into(), verification_status: "unverified".into(), evidence: vec![format!("Model: {model}"), "AI-generated response only".into()] })
 }
+
+
+pub mod efo;
+
+pub mod memory;
