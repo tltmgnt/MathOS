@@ -18,10 +18,14 @@ pub struct ReasoningResult {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct LinearResult {
-    pub equation: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub equation: Option<String>,
     pub answer: String,
     pub verification_status: String,
-    pub verification_method: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub explanation: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub verification_method: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -31,7 +35,7 @@ impl Rational {
     pub fn new(n: i128, d: i128) -> Result<Self, String> {
         if d == 0 { return Err("division by zero".into()); }
         let (mut n, mut d) = (n, d);
-        if d < 0 { n = n.checked_neg().ok_or("integer overflow")?; d = -d; }
+        if d < 0 { n = n.checked_neg().ok_or("integer overflow")?; d = d.checked_neg().ok_or("integer overflow")?; }
         let g = gcd(n.unsigned_abs(), d as u128) as i128;
         Ok(Self { numerator: n / g, denominator: d / g })
     }
@@ -47,30 +51,46 @@ fn gcd(mut a: u128, mut b: u128) -> u128 {
     while b != 0 { let r = a % b; a = b; b = r; } a.max(1)
 }
 
-/// Supports signed integer forms ax+b=c, including x, -x and omitted b.
-/// This intentionally rejects expressions outside the original Python engine's scope.
+fn signed_integer(text: &str) -> Option<i128> {
+    if text.is_empty() || text == "+" || text == "-" { return None; }
+    text.parse::<i128>().ok()
+}
+
+/// Matches the supported Python MathEngine grammar, returning the same result shape.
 pub fn solve_linear(input: &str) -> Result<LinearResult, String> {
-    let s = input.trim().replace(' ', "").replace('*', "");
-    let (lhs, rhs) = s.split_once('=').ok_or("expected equation like 2x + 5 = 13")?;
-    if rhs.contains('=') || !rhs.chars().all(|c| c.is_ascii_digit() || c == '+' || c == '-') {
-        return Err("right side must be a signed integer".into());
+    let compact: String = input.chars().filter(|c| !c.is_ascii_whitespace()).collect();
+    let (lhs, rhs) = compact.split_once('=').ok_or("Unsupported equation. Example: 2x + 5 = 13")?;
+    if rhs.contains('=') { return Err("Unsupported equation. Example: 2x + 5 = 13".into()); }
+    let c = signed_integer(rhs).ok_or("Unsupported equation. Example: 2x + 5 = 13")?;
+    let (coefficient, rest) = lhs.split_once('x').ok_or("Unsupported equation. Example: 2x + 5 = 13")?;
+    if rest.contains('x') { return Err("Unsupported equation. Example: 2x + 5 = 13".into()); }
+    let coefficient = coefficient.strip_suffix('*').unwrap_or(coefficient);
+    if !coefficient.chars().all(|ch| ch.is_ascii_digit() || ch == '+' || ch == '-') ||
+       coefficient.matches('+').count() + coefficient.matches('-').count() > 1 {
+        return Err("Unsupported equation. Example: 2x + 5 = 13".into());
     }
-    let c: i128 = rhs.parse().map_err(|_| "invalid right side")?;
-    let x_at = lhs.find('x').ok_or("equation must contain x")?;
-    if lhs[x_at+1..].contains('x') { return Err("only one variable is supported".into()); }
-    let coef_text = &lhs[..x_at];
-    let a: i128 = match coef_text { "" | "+" => 1, "-" => -1, _ => coef_text.parse().map_err(|_| "invalid coefficient")? };
-    let b_text = &lhs[x_at+1..];
-    let b: i128 = if b_text.is_empty() { 0 } else { b_text.parse().map_err(|_| "invalid constant")? };
+    let a = if coefficient.is_empty() || coefficient == "+" { 1 }
+        else if coefficient == "-" { -1 }
+        else { signed_integer(coefficient).ok_or("Unsupported equation. Example: 2x + 5 = 13")? };
+    let b = if rest.is_empty() { 0 } else {
+        if !(rest.starts_with('+') || rest.starts_with('-')) || rest.len() < 2 ||
+           !rest[1..].chars().all(|ch| ch.is_ascii_digit()) {
+            return Err("Unsupported equation. Example: 2x + 5 = 13".into());
+        }
+        signed_integer(rest).ok_or("Unsupported equation. Example: 2x + 5 = 13")?
+    };
     if a == 0 {
-        let answer = if b == c { "Infinitely many solutions" } else { "No solution" };
-        return Ok(LinearResult { equation: input.into(), answer: answer.into(), verification_status: "verified".into(), verification_method: "Exact integer identity check".into() });
+        return Ok(LinearResult { equation: None,
+            answer: if b == c { "Infinitely many solutions" } else { "No solution" }.into(),
+            verification_status: "verified".into(), explanation: None, verification_method: None });
     }
     let x = Rational::checked_sub_div(c, b, a)?;
-    let left_n = a.checked_mul(x.numerator).and_then(|v| v.checked_add(b.checked_mul(x.denominator)?)).ok_or("integer overflow")?;
-    let right_n = c.checked_mul(x.denominator).ok_or("integer overflow")?;
-    let verified = left_n == right_n;
-    Ok(LinearResult { equation: input.into(), answer: x.display(), verification_status: if verified {"verified"} else {"failed"}.into(), verification_method: "Exact rational substitution using integer arithmetic".into() })
+    let verified = a.checked_mul(x.numerator).and_then(|v| v.checked_add(b.checked_mul(x.denominator)?))
+        == c.checked_mul(x.denominator);
+    Ok(LinearResult { equation: Some(input.into()), answer: x.display(),
+        verification_status: if verified { "verified" } else { "failed" }.into(),
+        explanation: Some(format!("Subtract {} from both sides, then divide by {}.", b, a)),
+        verification_method: Some("Exact substitution using rational arithmetic".into()) })
 }
 
 pub fn canonical_json(value: &Value) -> Result<Vec<u8>, String> {
